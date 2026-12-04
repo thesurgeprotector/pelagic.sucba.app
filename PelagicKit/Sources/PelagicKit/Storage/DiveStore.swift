@@ -1,0 +1,120 @@
+#if canImport(SwiftData)
+import Foundation
+import Observation
+import SwiftData
+
+/// Reads and writes dives in the local SwiftData store. Every write lands
+/// here first; sync picks changes up from `updatedAt` later.
+@MainActor
+@Observable
+public final class DiveStore {
+    public let container: ModelContainer
+    private var context: ModelContext { container.mainContext }
+
+    /// Bumped on every write so views can refresh derived values.
+    public private(set) var revision = 0
+
+    public static let schema = Schema([DiveRecord.self, LogbookSettings.self])
+
+    public init(container: ModelContainer) {
+        self.container = container
+    }
+
+    /// On-disk store for the app.
+    public static func live() throws -> DiveStore {
+        DiveStore(container: try ModelContainer(for: schema))
+    }
+
+    /// In-memory store, optionally seeded. For previews and tests.
+    public static func inMemory(seed: [DiveLog] = []) -> DiveStore {
+        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        // In-memory containers only fail on programmer error.
+        let container = try! ModelContainer(for: schema, configurations: config)
+        let store = DiveStore(container: container)
+        for dive in seed { store.context.insert(DiveRecord(dive)) }
+        try? store.context.save()
+        return store
+    }
+
+    // MARK: Reading
+
+    /// Every dive, newest first.
+    public func allDives() throws -> [DiveLog] {
+        let descriptor = FetchDescriptor<DiveRecord>(sortBy: [SortDescriptor(\.startTime, order: .reverse)])
+        return try context.fetch(descriptor).map(\.log)
+    }
+
+    public func dive(id: UUID) throws -> DiveLog? {
+        try record(id: id)?.log
+    }
+
+    public var startingNumber: Int {
+        _ = revision // re-read after writes
+        let row = try? context.fetch(FetchDescriptor<LogbookSettings>()).first
+        return row?.startingNumber ?? DiveNumbering.defaultStartingNumber
+    }
+
+    /// Log numbers for every dive, by id.
+    public func numbers() throws -> [UUID: Int] {
+        let entries = try context.fetch(FetchDescriptor<DiveRecord>()).map {
+            DiveNumbering.Entry(id: $0.id, startTime: $0.startTime, manualNumber: $0.manualNumber)
+        }
+        return DiveNumbering.numbers(for: entries, startingNumber: startingNumber)
+    }
+
+    // MARK: Writing
+
+    /// Inserts or updates a dive.
+    public func save(_ dive: DiveLog) throws {
+        if let existing = try record(id: dive.id) {
+            existing.update(dive)
+        } else {
+            context.insert(DiveRecord(dive))
+        }
+        try commit()
+    }
+
+    public func delete(id: UUID) throws {
+        guard let existing = try record(id: id) else { return }
+        context.delete(existing)
+        try commit()
+    }
+
+    public func setStartingNumber(_ number: Int) throws {
+        let row = try settings()
+        row.startingNumber = number
+        row.updatedAt = .now
+        try commit()
+    }
+
+    /// Clears every hand-typed number so all dives count from the start.
+    public func clearManualNumbers() throws {
+        for record in try context.fetch(FetchDescriptor<DiveRecord>()) where record.manualNumber != nil {
+            var log = record.log
+            log.manualNumber = nil
+            record.update(log)
+        }
+        try commit()
+    }
+
+    // MARK: Private
+
+    private func record(id: UUID) throws -> DiveRecord? {
+        var descriptor = FetchDescriptor<DiveRecord>(predicate: #Predicate { $0.id == id })
+        descriptor.fetchLimit = 1
+        return try context.fetch(descriptor).first
+    }
+
+    private func settings() throws -> LogbookSettings {
+        if let row = try context.fetch(FetchDescriptor<LogbookSettings>()).first { return row }
+        let row = LogbookSettings()
+        context.insert(row)
+        return row
+    }
+
+    private func commit() throws {
+        try context.save()
+        revision += 1
+    }
+}
+#endif
