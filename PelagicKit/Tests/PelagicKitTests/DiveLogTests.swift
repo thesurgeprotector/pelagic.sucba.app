@@ -52,7 +52,7 @@ struct DiveLogTests {
     @Test func surfaceIntervalFromPreviousDive() {
         let all = SampleDives.all
         // Morning dive: 01:30 + 52 min = 02:22; afternoon starts 05:10 → 2 h 48 min.
-        #expect(SurfaceInterval.seconds(for: SampleDives.afternoonReef, in: all) == 2 * 3600 + 48 * 60)
+        #expect(SurfaceInterval.seconds(for: SampleDives.afternoonReef, in: all) == TimeInterval(2 * 3600 + 48 * 60))
         #expect(SurfaceInterval.seconds(for: SampleDives.morningReef, in: all) == nil)
 
         var typed = SampleDives.afternoonReef
