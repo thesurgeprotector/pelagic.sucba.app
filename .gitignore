@@ -1,0 +1,18 @@
+# Secrets: Supabase URL and anon key (see Config/SupabaseConfig.example.plist)
+Resources/SupabaseConfig.plist
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcscmblueprint
+*.xccheckout
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved.bak
+
+# macOS
+.DS_Store

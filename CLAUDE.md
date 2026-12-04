@@ -1,0 +1,118 @@
+# CLAUDE.md
+
+Guidance for every Claude session working on this repository. Read it fully before writing code. If a request conflicts with a rule here, say so and ask before going ahead.
+
+## What we are building
+
+A scuba dive log app. **Working name: Pelagic.** The name may change, so the display name lives in exactly one place: `APP_DISPLAY_NAME` in `Config/Brand.xcconfig`. Code reads it through `Brand.appName` (and the paid tier through `Brand.proName`). Never hard-code the display name in Swift, strings, assets or copy. Code identifiers (`Pelagic` target, `PelagicKit`, `PelagicTests`) are internal code names and do not need to change with the brand.
+
+### Product vision
+
+A dive log that feels as good as Slopes does for skiing: beautiful, fast, effortless to log, fun to share. Today's dive log apps feel dated or half-finished. Ours should feel like a premium consumer app, not a spreadsheet.
+
+### Pillars
+
+1. **Effortless logging.** Logging a dive by hand takes under a minute. Importing from other apps and dive computers takes zero typing.
+2. **Every dive is a rich page:** site and map, the full profile chart (depth, time, tank pressure, temperature), gear used, photos, species seen, buddies, notes.
+3. **Social:** friends in the app, shared trips where everyone logs their own dives, buddy tagging, and share cards for Instagram and Stories.
+4. **Dive site registry**, like Slopes' resort pages. It grows site by site; users can submit sites for review.
+5. **Gear locker** that tracks use and says when each item needs service, cleaning or a warranty check.
+
+## Stack
+
+- Swift 6 (language mode 6, strict concurrency) + SwiftUI, iOS 18+.
+- All models, calculations, parsers and sync live in the local Swift package **PelagicKit**. App targets stay thin so iPad, Mac and Watch targets can reuse it.
+- **SwiftData** for local, offline-first storage.
+- **Supabase**: Postgres + PostGIS, Auth (Sign in with Apple + email), Storage for photos. Supabase is the shared backend for every platform: devices sync through it, **not iCloud**, so Android and the web can join later.
+- **Swift Charts** for dive profiles, **MapKit** for maps, **StoreKit 2** for purchases.
+- **Swift Package Manager only.** No CocoaPods, no Carthage.
+- Tests use **Swift Testing** (`import Testing`, `@Test`, `#expect`).
+
+## Platforms, in order
+
+1. iPhone (v1)
+2. iPad and Mac (same SwiftUI code, adapted layouts)
+3. Apple Watch companion
+4. Android (native app on the same Supabase backend) and a web app for PC
+
+Never bury logic that Android or the web will also need inside a view or an Apple-only API. **The Supabase schema and the PelagicKit tests are the spec other platforms will follow.** Write tests so another team could port them.
+
+## Free vs Pelagic Pro
+
+(The tier is "<display name> Pro"; use `Brand.proName` in UI.)
+
+- **Free:** log dives by hand and edit any field (including the dive title), dive count, file import and dive computer sync, a map pin per dive, export, friends, and sharing dives to Instagram and with friends.
+- **Pro (paid):** everything else: the full interactive profile chart and advanced stats, dive site registry pages, gear locker and maintenance, photos, species, trips and buddy dives, year in review, conditions.
+- Every Pro feature checks the one **`EntitlementsService`** (`PelagicKit/Sources/PelagicKit/Services/EntitlementsService.swift`) with `access(to: ProFeature)`. Never check StoreKit, a flag or a user default directly from a feature. Free features are never gated and must not be added to `ProFeature`.
+- Debug builds can switch Pro on and off (`EntitlementsService.debugOverride`). Debug builds start as Pro. Only expose the switch in `#if DEBUG` UI.
+- **If Pro lapses, nothing is deleted or hidden: Pro data becomes read-only** (`FeatureAccess.readOnly`). It stays visible and exportable.
+
+## Rules for every session
+
+- **Store everything in metric:** meters, bar, °C, liters, seconds, UTC timestamps. Convert only for display, per user setting (metric or imperial, bar or psi: `UnitPreferences`). Never store converted values. Conversions live in `Calculations/UnitConversion.swift`.
+- **Offline first:** every write lands in the local store, then syncs. The app must work fully with no signal (dive boats). A missing backend config or no network must never block logging.
+- **Every screen ships with an empty state, loading state, error state and dark mode.** Add a Preview for each, including a dark one.
+- **Unit-test every calculation:** SAC and RMV, unit conversion, maintenance due dates, import parsing.
+- **Keep views small. Logic lives in PelagicKit, not in views.**
+- **Keep a set of realistic sample dives** so every screen works in Xcode Previews. (Not created yet; add them to PelagicKit with the first dive model.)
+- **Never present invented real-world facts** (dive sites, species, service intervals) as true. Use clearly labelled placeholders, e.g. "Sample Reef (placeholder)".
+- **Ask Serge before adding any third-party dependency.** This includes build tools such as XcodeGen or SwiftLint, not just packages.
+
+## Release plan
+
+- **v1:** manual logging, dive detail with profile chart, file import, site registry, gear locker, photos, basic species tags, friends, shared trips, share cards, free tier + Pelagic Pro.
+- **v2:** Bluetooth sync from dive computers.
+- **v3:** species catalog per region, "who saw what" on each dive.
+- **v4:** weather, tides and dive conditions.
+
+## Repository layout
+
+```
+Pelagic.xcodeproj         iPhone app project (Xcode 16+ folder-synced groups)
+App/                      App entry point and wiring (PelagicApp, AppEnvironment)
+Features/                 One folder per feature; small SwiftUI views only
+DesignSystem/             Brand, colors, typography, reusable components
+Resources/                Assets.xcassets; SupabaseConfig.plist (gitignored)
+PelagicTests/             App test target (wiring, not logic)
+Config/                   xcconfigs (Brand = display name + bundle ID) and the Supabase example plist
+PelagicKit/               Local Swift package: all non-view code
+  Sources/PelagicKit/
+    Models/               Domain types (SwiftData models go here)
+    Services/             Entitlements, and later auth, photos, sharing
+    Calculations/         Unit conversion, SAC/RMV, maintenance due dates
+    Import/               File and dive computer parsers
+    Sync/                 Supabase config and client, sync engine
+  Tests/PelagicKitTests/  Package test target: the cross-platform spec
+```
+
+The project uses **folder-synced groups**: any file you add under `App/`, `Features/`, `DesignSystem/`, `Resources/` or `PelagicTests/` is picked up by its target automatically. Do not hand-edit `project.pbxproj` to add files. Anything placed in `Resources/` is bundled into the app.
+
+PelagicKit folders are organisation inside one module. Split into separate modules only if build times or boundaries call for it, and ask first.
+
+## Configuration and secrets
+
+- Supabase URL and key are read from `Resources/SupabaseConfig.plist`, which is **gitignored**. Copy `Config/SupabaseConfig.example.plist` there and fill in `SUPABASE_URL` and `SUPABASE_ANON_KEY` (Supabase dashboard, Project Settings > API).
+- Only the anon (publishable) key goes in the app. **Never the service role key.** Security comes from Row Level Security policies in Postgres.
+- If the file is missing or still holds `REPLACE_ME`, the app runs offline (`AppEnvironment.Backend.unavailable`) rather than crashing.
+- Bundle ID is set in `Config/Brand.xcconfig` (`PELAGIC_BUNDLE_ID`).
+
+## How to build and test
+
+- App: open `Pelagic.xcodeproj` in Xcode 16 or later, scheme **Pelagic**, run on an iPhone simulator. `Cmd-U` runs both the app tests and the PelagicKit tests.
+- Package only: `cd PelagicKit && swift test` (on a Mac; the package targets Apple platforms).
+- Run the tests for what you changed before saying it works. If you could not build or test (e.g. no Xcode in your environment), say so plainly.
+
+## Conventions
+
+- Swift 6 strict concurrency: UI-facing services are `@MainActor @Observable`; value types and protocols crossing actors are `Sendable`.
+- Inject services through `AppEnvironment` and the SwiftUI environment, not singletons.
+- Write new calculations as pure functions or value types in PelagicKit with tests next to them in `PelagicKitTests`.
+- Name Pro checks after the feature (`entitlements.access(to: .gearLocker)`), and handle `.readOnly` by disabling edits, never by hiding data.
+- The Supabase schema will live in the repo as migrations (planned location `supabase/migrations/`, a guess until the Supabase project is set up).
+
+## Open decisions
+
+- **Supabase SDK.** `PelagicKit/Sources/PelagicKit/Sync/SupabaseBackend.swift` is a stub holding config and endpoints. The official `supabase-swift` package is the likely client but is a third-party dependency and has not been approved yet.
+- **Bundle ID** `com.example.pelagic` is a placeholder (guess).
+- **App icon and accent color** are empty placeholders.
+- **Supported orientations:** portrait only on iPhone for now (guess; revisit for iPad).

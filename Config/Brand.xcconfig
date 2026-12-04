@@ -1,0 +1,7 @@
+// The ONE place the product's display name lives. Change it here only.
+// Code reads it via Brand.appName (Info.plist CFBundleDisplayName).
+APP_DISPLAY_NAME = Pelagic
+
+// GUESS: placeholder bundle identifier. Replace with your own reverse-DNS ID
+// before the first device build or App Store Connect setup.
+PELAGIC_BUNDLE_ID = com.example.pelagic

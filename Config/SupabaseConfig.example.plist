@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Copy this file to Resources/SupabaseConfig.plist (gitignored) and fill in
+  your project's values from the Supabase dashboard (Project Settings > API).
+  Use the anon / publishable key only. Never the service role key.
+-->
+<plist version="1.0">
+<dict>
+	<key>SUPABASE_URL</key>
+	<string>https://REPLACE_ME.supabase.co</string>
+	<key>SUPABASE_ANON_KEY</key>
+	<string>REPLACE_ME</string>
+</dict>
+</plist>
