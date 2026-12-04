@@ -1,0 +1,304 @@
+import SwiftUI
+import PelagicKit
+
+// The fields inside each collapsible section of the log form. Each view only
+// binds to its part of the dive; calculations come from PelagicKit.
+
+struct DetailsFields: View {
+    @Binding var details: DiveDetails
+    let units: UnitPreferences
+    let suggestedTypes: [DiveType]
+
+    var body: some View {
+        MinutesField(title: "Duration", seconds: $details.durationSeconds)
+        MinutesField(title: "Bottom time", seconds: $details.bottomTimeSeconds)
+        MeasureField(title: "Max depth", value: $details.maxDepthMeters, kind: .length, units: units)
+        MeasureField(title: "Average depth", value: $details.averageDepthMeters, kind: .length, units: units)
+        DiveTypePicker(selection: $details.diveTypes, suggested: suggestedTypes)
+        Toggle("Safety stop", isOn: safetyStopOn)
+        if details.safetyStop != nil {
+            MeasureField(title: "Stop depth", value: stopDepth, kind: .length, units: units)
+            MinutesField(title: "Stop time", seconds: stopTime)
+        }
+        MinutesField(title: "Surface interval", seconds: $details.surfaceIntervalOverrideSeconds)
+    }
+
+    private var safetyStopOn: Binding<Bool> {
+        Binding(
+            get: { details.safetyStop != nil },
+            set: { details.safetyStop = $0 ? SafetyStop(depthMeters: 5, durationSeconds: 180) : nil }
+        )
+    }
+
+    private var stopDepth: Binding<Double?> {
+        Binding(get: { details.safetyStop?.depthMeters }, set: { if let v = $0 { details.safetyStop?.depthMeters = v } })
+    }
+
+    private var stopTime: Binding<TimeInterval?> {
+        Binding(get: { details.safetyStop?.durationSeconds }, set: { if let v = $0 { details.safetyStop?.durationSeconds = v } })
+    }
+}
+
+/// Multi-select capsules for dive types. Most used types come first.
+struct DiveTypePicker: View {
+    @Binding var selection: Set<DiveType>
+    let suggested: [DiveType]
+
+    private var ordered: [DiveType] {
+        suggested + DiveType.allCases.filter { !suggested.contains($0) }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Dive type")
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack {
+                    ForEach(ordered, id: \.self) { type in
+                        let isOn = selection.contains(type)
+                        Button(Labels.diveType(type)) {
+                            if isOn { selection.remove(type) } else { selection.insert(type) }
+                        }
+                        .font(.subheadline)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(isOn ? AnyShapeStyle(.tint) : AnyShapeStyle(.quaternary), in: Capsule())
+                        .foregroundStyle(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(isOn ? .isSelected : [])
+                    }
+                }
+            }
+        }
+    }
+}
+
+struct GasFields: View {
+    @Binding var dive: DiveLog
+    let units: UnitPreferences
+    let suggestions: DiveSuggestions
+
+    var body: some View {
+        if let setup = suggestions.tankSetup, setup != dive.gas.primary?.setup {
+            SuggestionChip(label: Text("\(Formatting.tank(setup.tank, units)), \(Formatting.gas(setup.mix))")) {
+                tank.wrappedValue.tank = setup.tank
+                tank.wrappedValue.mix = setup.mix
+            }
+        }
+        NumberField(title: "Tank size (water capacity)", value: tank.tank.waterCapacityLiters, suffix: "L")
+        MeasureField(title: "Working pressure", value: tank.tank.workingPressureBar, kind: .pressure, units: units)
+        OptionalPicker(title: "Material", selection: tank.tank.material, label: Labels.material)
+        Toggle("Doubles", isOn: tank.tank.isDoubles)
+        NumberField(title: "Oxygen", value: oxygenPercent, suffix: "%", placeholder: "21", fractionDigits: 0)
+        NumberField(title: "Helium", value: heliumPercent, suffix: "%", placeholder: "0", fractionDigits: 0)
+        MeasureField(title: "Start pressure", value: tank.startPressureBar, kind: .pressure, units: units, suggestion: suggestions.startPressureBar)
+        MeasureField(title: "End pressure", value: tank.endPressureBar, kind: .pressure, units: units)
+        ConsumptionRow(result: GasConsumption.forDive(dive), units: units)
+    }
+
+    /// The first tank, created on first edit.
+    private var tank: Binding<TankUse> {
+        Binding(get: { dive.gas.primary ?? TankUse() }, set: { dive.gas.primary = $0 })
+    }
+
+    private var oxygenPercent: Binding<Double?> {
+        Binding(get: { tank.wrappedValue.mix.oxygen * 100 }, set: { if let v = $0 { tank.wrappedValue.mix.oxygen = min(100, max(0, v)) / 100 } })
+    }
+
+    private var heliumPercent: Binding<Double?> {
+        Binding(get: { tank.wrappedValue.mix.helium * 100 }, set: { if let v = $0 { tank.wrappedValue.mix.helium = min(100, max(0, v)) / 100 } })
+    }
+}
+
+struct ConsumptionRow: View {
+    let result: GasConsumption.Result?
+    let units: UnitPreferences
+
+    var body: some View {
+        if let result {
+            LabeledContent("SAC", value: "\(Formatting.measure(result.sacBarPerMinute, .pressure, units))/min")
+            if let rmv = result.rmvLitersPerMinute {
+                LabeledContent("RMV", value: "\(units.displayVolume(rmv).formatted(.number.precision(.fractionLength(units.system == .metric ? 0 : 2)))) \(units.volumeSymbol)/min")
+            }
+        } else {
+            Text("Add pressures, duration and average depth to see your air consumption.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
+struct EnvironmentFields: View {
+    @Binding var environment: DiveEnvironment
+    let units: UnitPreferences
+    let suggestedWater: WaterType?
+
+    var body: some View {
+        Picker("Water", selection: $environment.water) {
+            Text("Not set").tag(WaterType?.none)
+            ForEach(WaterType.allCases, id: \.self) { Text(Labels.water($0)).tag(WaterType?.some($0)) }
+        }
+        .pickerStyle(.segmented)
+        if environment.water == nil, let suggestedWater {
+            SuggestionChip(label: Text(Labels.water(suggestedWater))) { environment.water = suggestedWater }
+        }
+        MeasureField(title: "Bottom temp", value: $environment.bottomTemperatureCelsius, kind: .temperature, units: units)
+        MeasureField(title: "Surface temp", value: $environment.surfaceTemperatureCelsius, kind: .temperature, units: units)
+        MeasureField(title: "Air temp", value: $environment.airTemperatureCelsius, kind: .temperature, units: units)
+        MeasureField(title: "Visibility", value: $environment.visibilityMeters, kind: .length, units: units)
+        OptionalPicker(title: "Current", selection: $environment.current, label: Labels.strength)
+        OptionalPicker(title: "Surge", selection: $environment.surge, label: Labels.strength)
+        OptionalPicker(title: "Waves", selection: $environment.waves, label: Labels.strength)
+        OptionalPicker(title: "Weather", selection: $environment.weather, label: Labels.weather)
+    }
+}
+
+struct GearFields: View {
+    @Binding var gear: DiveGear
+    let units: UnitPreferences
+    let suggestions: DiveSuggestions
+
+    var body: some View {
+        MeasureField(title: "Weight", value: $gear.weightKilograms, kind: .weight, units: units, suggestion: suggestions.weightKilograms)
+        OptionalPicker(title: "Exposure suit", selection: suitKind, label: Labels.suit)
+        if let kind = gear.suit?.kind, [ExposureSuit.Kind.shorty, .wetsuit, .semiDry].contains(kind) {
+            NumberField(title: "Thickness", value: thickness, suffix: "mm")
+        }
+        if let suit = suggestions.suit, suit != gear.suit {
+            SuggestionChip(label: Text(Labels.suit(suit, units: units))) { gear.suit = suit }
+        }
+        TextField("BCD", text: $gear.bcd)
+        TextField("Regulator", text: $gear.regulator)
+        TextField("Computer", text: $gear.computer)
+        if gear.computer.isEmpty, let computer = suggestions.computer {
+            SuggestionChip(label: Text(computer)) { gear.computer = computer }
+        }
+        ListEditor(title: "Other gear", items: $gear.other, placeholder: "Add item (torch, SMB…)")
+    }
+
+    private var suitKind: Binding<ExposureSuit.Kind?> {
+        Binding(
+            get: { gear.suit?.kind },
+            set: { kind in gear.suit = kind.map { ExposureSuit(kind: $0, thicknessMillimeters: gear.suit?.thicknessMillimeters) } }
+        )
+    }
+
+    private var thickness: Binding<Double?> {
+        Binding(get: { gear.suit?.thicknessMillimeters }, set: { gear.suit?.thicknessMillimeters = $0 })
+    }
+}
+
+struct LocationFields: View {
+    @Binding var location: DiveLocation
+    let suggestions: DiveSuggestions
+    @State private var pickingPin = false
+
+    var body: some View {
+        TextField("Dive site", text: $location.siteName)
+        if location.siteName.isEmpty, let site = suggestions.siteName {
+            SuggestionChip(label: Text(site)) { location.siteName = site }
+        }
+        TextField("Region", text: $location.region)
+        TextField("Dive shop or boat", text: $location.operatorName)
+        if location.operatorName.isEmpty, let name = suggestions.operatorName {
+            SuggestionChip(label: Text(name)) { location.operatorName = name }
+        }
+        Button {
+            pickingPin = true
+        } label: {
+            Label(location.coordinate == nil ? "Drop a map pin" : "Move map pin", systemImage: "mappin")
+        }
+        .sheet(isPresented: $pickingPin) {
+            PinPickerView(coordinate: $location.coordinate)
+        }
+    }
+}
+
+struct PeopleFields: View {
+    @Binding var people: DivePeople
+    let suggestedBuddies: [String]
+
+    var body: some View {
+        ListEditor(title: "Buddies", items: $people.buddies, placeholder: "Add buddy", suggestions: suggestedBuddies)
+        TextField("Guide or instructor", text: $people.guide)
+    }
+}
+
+struct NotesFields: View {
+    @Binding var notes: DiveNotes
+
+    var body: some View {
+        RatingPicker(rating: $notes.rating)
+        TextField("What did you see? How did it go?", text: $notes.text, axis: .vertical)
+            .lineLimit(3...10)
+        ListEditor(title: "Tags", items: $notes.tags, placeholder: "Add tag")
+    }
+}
+
+struct RatingPicker: View {
+    @Binding var rating: Int?
+
+    var body: some View {
+        LabeledContent("Rating") {
+            HStack(spacing: 6) {
+                ForEach(1...5, id: \.self) { star in
+                    Button {
+                        rating = (rating == star) ? nil : star
+                    } label: {
+                        Image(systemName: star <= (rating ?? 0) ? "star.fill" : "star")
+                            .foregroundStyle(.yellow)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("\(star) stars"))
+                }
+            }
+        }
+    }
+}
+
+/// Editable list of short strings, with optional one-tap suggestions.
+struct ListEditor: View {
+    let title: LocalizedStringKey
+    @Binding var items: [String]
+    let placeholder: LocalizedStringKey
+    var suggestions: [String] = []
+    @State private var newItem = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+            ForEach(items, id: \.self) { item in
+                HStack {
+                    Text(item)
+                    Spacer()
+                    Button {
+                        items.removeAll { $0 == item }
+                    } label: {
+                        Image(systemName: "minus.circle.fill").foregroundStyle(.secondary)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("Remove \(item)"))
+                }
+            }
+            TextField(placeholder, text: $newItem)
+                .onSubmit(add)
+                .submitLabel(.done)
+            let unused = suggestions.filter { !items.contains($0) }
+            if !unused.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack {
+                        ForEach(unused, id: \.self) { name in
+                            SuggestionChip(label: Text(name)) { items.append(name) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func add() {
+        let trimmed = newItem.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, !items.contains(trimmed) else { return }
+        items.append(trimmed)
+        newItem = ""
+    }
+}

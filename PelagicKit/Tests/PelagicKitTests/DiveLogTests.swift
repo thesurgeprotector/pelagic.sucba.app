@@ -60,3 +60,57 @@ struct DiveLogTests {
         #expect(SurfaceInterval.seconds(for: typed, in: all) == 3600)
     }
 }
+
+struct DiveValidationTests {
+    private let now = Date(timeIntervalSince1970: 1_800_000_000)
+
+    @Test func sampleDivesAreClean() {
+        for dive in SampleDives.all {
+            #expect(DiveValidation.warnings(for: dive, now: now).isEmpty)
+        }
+    }
+
+    @Test func catchesImpossibleValues() {
+        var dive = SampleDives.morningReef
+        dive.details.averageDepthMeters = 30
+        dive.details.bottomTimeSeconds = 90 * 60
+        dive.gas.tanks[0].endPressureBar = 210
+        dive.details.safetyStop = SafetyStop(depthMeters: 40, durationSeconds: 180)
+        let warnings = DiveValidation.warnings(for: dive, now: now)
+        #expect(warnings == [.averageDeeperThanMax, .bottomTimeLongerThanDuration, .endPressureAboveStart, .safetyStopDeeperThanMax])
+    }
+
+    @Test func futureAndExtremeDives() {
+        var dive = SampleDives.blank
+        dive.startTime = now.addingTimeInterval(86_400)
+        dive.details.maxDepthMeters = 120
+        dive.details.durationSeconds = 7 * 3600
+        #expect(DiveValidation.warnings(for: dive, now: now) == [.startInFuture, .unusuallyDeep, .unusuallyLong])
+    }
+
+    @Test func missingValuesNeverWarn() {
+        #expect(DiveValidation.warnings(for: SampleDives.blank, now: now).isEmpty)
+    }
+}
+
+@MainActor
+struct PreferencesStoreTests {
+    private func freshDefaults() -> UserDefaults {
+        let name = "PreferencesStoreTests.\(UUID().uuidString)"
+        return UserDefaults(suiteName: name)!
+    }
+
+    @Test func firstLaunchFollowsRegionThenPersists() {
+        let defaults = freshDefaults()
+        let us = PreferencesStore(defaults: defaults, locale: Locale(identifier: "en_US"))
+        #expect(us.units == .imperial)
+
+        us.units = UnitPreferences(system: .metric, pressure: .psi)
+        let reopened = PreferencesStore(defaults: defaults, locale: Locale(identifier: "en_US"))
+        #expect(reopened.units == UnitPreferences(system: .metric, pressure: .psi))
+    }
+
+    @Test func metricRegion() {
+        #expect(PreferencesStore(defaults: freshDefaults(), locale: Locale(identifier: "de_DE")).units == .metric)
+    }
+}

@@ -1,0 +1,162 @@
+import SwiftUI
+import PelagicKit
+
+/// Root screen: the list of logged dives, newest first.
+struct LogbookView: View {
+    @Environment(AppEnvironment.self) private var env
+    @State private var dives: [DiveLog]?
+    @State private var numbers: [UUID: Int] = [:]
+    @State private var loadError: String?
+    @State private var path: [UUID] = []
+    @State private var newDive: DiveLog?
+    @State private var showingSettings = false
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            content
+                .navigationTitle(Brand.appName)
+                .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Logbook settings", systemImage: "gearshape") { showingSettings = true }
+                    }
+                    ToolbarItem(placement: .primaryAction) {
+                        Button("Log a dive", systemImage: "plus") { startNewDive() }
+                    }
+                }
+                .safeAreaInset(edge: .top) {
+                    if env.storageError != nil { StorageWarning() }
+                }
+        }
+        .sheet(item: $newDive) { dive in
+            LogDiveView(dive: dive, mode: .new) { saved in
+                do {
+                    try env.dives.save(saved)
+                    // Open the new dive's page so details can be added.
+                    path.append(saved.id)
+                } catch {
+                    loadError = error.localizedDescription
+                }
+            }
+        }
+        .sheet(isPresented: $showingSettings) { LogbookSettingsView() }
+        .task(id: env.dives.revision) { reload() }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if let loadError {
+            ContentUnavailableView {
+                Label("Couldn't load your dives", systemImage: "exclamationmark.triangle")
+            } description: {
+                Text(loadError)
+            } actions: {
+                Button("Try Again") { reload() }
+            }
+        } else if let dives {
+            if dives.isEmpty {
+                ContentUnavailableView {
+                    Label("No dives yet", systemImage: "water.waves")
+                } description: {
+                    Text("Log your first dive. It takes under a minute.")
+                } actions: {
+                    Button("Log a Dive") { startNewDive() }
+                        .buttonStyle(.borderedProminent)
+                }
+            } else {
+                let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
+                List(dives) { dive in
+                    NavigationLink(value: dive.id) {
+                        DiveRow(dive: dive, number: numbers[dive.id], isDuplicateNumber: numbers[dive.id].map(duplicates.contains) ?? false, units: env.preferences.units)
+                    }
+                }
+            }
+        } else {
+            ProgressView("Loading dives…")
+        }
+    }
+
+    private func startNewDive() {
+        newDive = DiveLog(startTime: .now, timeZoneIdentifier: TimeZone.current.identifier)
+    }
+
+    private func reload() {
+        do {
+            dives = try env.dives.allDives()
+            numbers = try env.dives.numbers()
+            loadError = nil
+        } catch {
+            loadError = error.localizedDescription
+        }
+    }
+}
+
+private struct DiveRow: View {
+    let dive: DiveLog
+    let number: Int?
+    let isDuplicateNumber: Bool
+    let units: UnitPreferences
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(number.map { "#\($0)" } ?? "")
+                .font(.headline.monospacedDigit())
+                .foregroundStyle(isDuplicateNumber ? AnyShapeStyle(.orange) : AnyShapeStyle(.tint))
+                .frame(minWidth: 44, alignment: .leading)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(dive.displayTitle ?? String(localized: "Untitled dive"))
+                    .font(.headline)
+                Text(subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                if isDuplicateNumber {
+                    Label("Another dive has this number", systemImage: "exclamationmark.triangle")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                }
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private var subtitle: String {
+        var parts = [dive.startTime.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: dive.timeZone))]
+        if let depth = dive.details.maxDepthMeters { parts.append(Formatting.measure(depth, .length, units)) }
+        if let duration = dive.details.durationSeconds { parts.append(Formatting.duration(duration)) }
+        return parts.joined(separator: " · ")
+    }
+}
+
+private struct StorageWarning: View {
+    var body: some View {
+        Label("Your logbook couldn't be opened, so new dives won't be kept after you close the app.", systemImage: "exclamationmark.triangle.fill")
+            .font(.footnote)
+            .padding(10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.orange.opacity(0.15))
+    }
+}
+
+#Preview("Dives") {
+    LogbookView().environment(AppEnvironment.preview())
+}
+
+#Preview("Dives, dark") {
+    LogbookView().environment(AppEnvironment.preview()).preferredColorScheme(.dark)
+}
+
+#Preview("Empty") {
+    LogbookView().environment(AppEnvironment.preview(dives: []))
+}
+
+#Preview("Duplicate numbers") {
+    LogbookView().environment(AppEnvironment.preview(dives: duplicateNumberSample))
+}
+
+private let duplicateNumberSample: [DiveLog] = {
+    var a = SampleDives.morningReef
+    a.manualNumber = 7
+    var b = SampleDives.afternoonReef
+    b.manualNumber = 7
+    return [a, b]
+}()

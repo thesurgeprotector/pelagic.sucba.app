@@ -18,6 +18,10 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
     public var manualNumber: Int?
     /// Optional custom title. When empty the app shows the site name.
     public var title: String
+    /// Time zone the dive happened in (IANA id, e.g. "Asia/Manila"), so a
+    /// dive keeps its local time when viewed at home. Nil: unknown, show in
+    /// the device's zone.
+    public var timeZoneIdentifier: String?
 
     public var details: DiveDetails
     public var gas: DiveGas
@@ -37,6 +41,7 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
         startTime: Date,
         manualNumber: Int? = nil,
         title: String = "",
+        timeZoneIdentifier: String? = nil,
         details: DiveDetails = .init(),
         gas: DiveGas = .init(),
         environment: DiveEnvironment = .init(),
@@ -51,6 +56,7 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
         self.startTime = startTime
         self.manualNumber = manualNumber
         self.title = title
+        self.timeZoneIdentifier = timeZoneIdentifier
         self.details = details
         self.gas = gas
         self.environment = environment
@@ -60,6 +66,11 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
         self.notes = notes
         self.source = source
         self.samples = samples
+    }
+
+    /// The zone to show this dive's times in.
+    public var timeZone: TimeZone {
+        timeZoneIdentifier.flatMap(TimeZone.init(identifier:)) ?? .current
     }
 
     /// Exit time, when the duration is known.

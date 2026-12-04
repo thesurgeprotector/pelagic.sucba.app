@@ -1,0 +1,216 @@
+import SwiftUI
+import PelagicKit
+
+/// The sections of the log form. Each one collapses.
+enum LogSection: String, CaseIterable, Identifiable {
+    case details, gas, environment, gear, location, people, notes
+    var id: Self { self }
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .details: "Dive Details"
+        case .gas: "Gas & Consumption"
+        case .environment: "Environment"
+        case .gear: "Gear"
+        case .location: "Location"
+        case .people: "Buddies & Guide"
+        case .notes: "Notes & Rating"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .details: "gauge.with.dots.needle.33percent"
+        case .gas: "aqi.medium"
+        case .environment: "thermometer.and.liquid.waves"
+        case .gear: "backpack"
+        case .location: "mappin.and.ellipse"
+        case .people: "person.2"
+        case .notes: "note.text"
+        }
+    }
+}
+
+/// Manual entry and editing of a dive. Only the date is required.
+struct LogDiveView: View {
+    enum Mode { case new, edit }
+
+    @Environment(AppEnvironment.self) private var env
+    @Environment(\.dismiss) private var dismiss
+
+    let mode: Mode
+    let onSave: (DiveLog) -> Void
+
+    @State private var draft: DiveLog
+    @State private var expanded: Set<LogSection>
+    @State private var history: [DiveLog] = []
+    @State private var copiedFromLast = false
+
+    init(dive: DiveLog, mode: Mode, focus: LogSection? = nil, onSave: @escaping (DiveLog) -> Void) {
+        self.mode = mode
+        self.onSave = onSave
+        _draft = State(initialValue: dive)
+        let initial: Set<LogSection> = if let focus { [focus] } else if mode == .new { [.details] } else { [] }
+        _expanded = State(initialValue: initial)
+    }
+
+    private var units: UnitPreferences { env.preferences.units }
+    private var others: [DiveLog] { history.filter { $0.id != draft.id } }
+    private var suggestions: DiveSuggestions { DiveAutofill.suggestions(from: others) }
+    private var lastDive: DiveLog? { DiveAutofill.lastDive(before: draft.startTime, in: others) }
+    private var autoNumber: Int {
+        DiveNumbering.number(forNewDiveAt: draft.startTime, among: others.map(DiveNumbering.Entry.init), startingNumber: env.dives.startingNumber)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if mode == .new, let lastDive {
+                    CopyLastDiveRow(last: lastDive, copied: copiedFromLast) {
+                        withAnimation {
+                            draft = DiveAutofill.copyingLastDive(lastDive, into: draft)
+                            copiedFromLast = true
+                        }
+                    }
+                }
+                HeaderFields(draft: $draft, autoNumber: autoNumber)
+                ForEach(LogSection.allCases) { section in
+                    Section {
+                        DisclosureGroup(isExpanded: binding(for: section)) {
+                            fields(for: section)
+                        } label: {
+                            Label(section.title, systemImage: section.symbol).font(.headline)
+                        }
+                    }
+                }
+                WarningsSection(warnings: DiveValidation.warnings(for: draft))
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle(mode == .new ? "Log a Dive" : "Edit Dive")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        onSave(draft)
+                        dismiss()
+                    }
+                    .bold()
+                }
+            }
+            .task { history = (try? env.dives.allDives()) ?? [] }
+        }
+    }
+
+    @ViewBuilder
+    private func fields(for section: LogSection) -> some View {
+        switch section {
+        case .details: DetailsFields(details: $draft.details, units: units, suggestedTypes: suggestions.diveTypes)
+        case .gas: GasFields(dive: $draft, units: units, suggestions: suggestions)
+        case .environment: EnvironmentFields(environment: $draft.environment, units: units, suggestedWater: suggestions.water)
+        case .gear: GearFields(gear: $draft.gear, units: units, suggestions: suggestions)
+        case .location: LocationFields(location: $draft.location, suggestions: suggestions)
+        case .people: PeopleFields(people: $draft.people, suggestedBuddies: suggestions.buddies)
+        case .notes: NotesFields(notes: $draft.notes)
+        }
+    }
+
+    private func binding(for section: LogSection) -> Binding<Bool> {
+        Binding(
+            get: { expanded.contains(section) },
+            set: { isOpen in
+                if isOpen { expanded.insert(section) } else { expanded.remove(section) }
+            }
+        )
+    }
+}
+
+/// "Copy last dive" button with a one-line summary of that dive.
+private struct CopyLastDiveRow: View {
+    let last: DiveLog
+    let copied: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Section {
+            Button(action: action) {
+                HStack {
+                    Image(systemName: copied ? "checkmark.circle.fill" : "doc.on.doc")
+                        .font(.title3)
+                    VStack(alignment: .leading) {
+                        Text(copied ? "Copied from last dive" : "Copy last dive")
+                            .font(.headline)
+                        Text(summary).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+        } footer: {
+            Text("Fills site, conditions, gear, gas and buddies. Times and depths stay yours.")
+        }
+    }
+
+    private var summary: String {
+        let date = last.startTime.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: last.timeZone))
+        return [last.displayTitle, date].compactMap { $0 }.joined(separator: " · ")
+    }
+}
+
+/// Number, title and date: always visible.
+private struct HeaderFields: View {
+    @Binding var draft: DiveLog
+    let autoNumber: Int
+
+    var body: some View {
+        Section {
+            LabeledContent("Dive number") {
+                TextField(String(autoNumber), value: $draft.manualNumber, format: .number.grouping(.never))
+                    .keyboardType(.numberPad)
+                    .multilineTextAlignment(.trailing)
+            }
+            TextField("Title (optional)", text: $draft.title)
+            DatePicker("Entry time", selection: $draft.startTime)
+                .environment(\.timeZone, draft.timeZone)
+        } footer: {
+            if draft.manualNumber == nil {
+                Text("Numbered automatically as #\(autoNumber). Type a number to set it yourself.")
+            } else {
+                Text("Dives after this one count on from #\(draft.manualNumber ?? autoNumber). Clear it to number automatically.")
+            }
+        }
+    }
+}
+
+private struct WarningsSection: View {
+    let warnings: [DiveValidation.Warning]
+
+    var body: some View {
+        if !warnings.isEmpty {
+            Section {
+                ForEach(warnings, id: \.self) { warning in
+                    Label(Labels.warning(warning), systemImage: "exclamationmark.triangle")
+                        .foregroundStyle(.orange)
+                }
+            } footer: {
+                Text("You can still save.")
+            }
+        }
+    }
+}
+
+#Preview("New dive") {
+    LogDiveView(dive: DiveLog(startTime: .now), mode: .new) { _ in }
+        .environment(AppEnvironment.preview())
+}
+
+#Preview("New dive, no history, dark") {
+    LogDiveView(dive: DiveLog(startTime: .now), mode: .new) { _ in }
+        .environment(AppEnvironment.preview(dives: []))
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Edit, imperial") {
+    LogDiveView(dive: SampleDives.morningReef, mode: .edit, focus: .gas) { _ in }
+        .environment(AppEnvironment.preview(units: .imperial))
+}

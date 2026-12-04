@@ -66,3 +66,37 @@ public extension TankSpec {
         return water * pressure / GasConsumption.surfacePressureBar
     }
 }
+
+/// The kinds of measurement a form field can hold.
+public enum MeasureKind: Sendable, CaseIterable {
+    case length, pressure, temperature, weight
+}
+
+public extension UnitPreferences {
+    func symbol(for kind: MeasureKind) -> String {
+        switch kind {
+        case .length: lengthSymbol
+        case .pressure: pressureSymbol
+        case .temperature: temperatureSymbol
+        case .weight: weightSymbol
+        }
+    }
+
+    func display(_ stored: Double, as kind: MeasureKind) -> Double {
+        switch kind {
+        case .length: displayLength(stored)
+        case .pressure: displayPressure(stored)
+        case .temperature: displayTemperature(stored)
+        case .weight: displayWeight(stored)
+        }
+    }
+
+    func stored(_ display: Double, as kind: MeasureKind) -> Double {
+        switch kind {
+        case .length: storedLength(display)
+        case .pressure: storedPressure(display)
+        case .temperature: storedTemperature(display)
+        case .weight: storedWeight(display)
+        }
+    }
+}

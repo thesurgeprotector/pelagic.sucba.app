@@ -7,7 +7,7 @@ struct PelagicApp: App {
 
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            LogbookView()
                 .environment(environment)
                 .environment(environment.entitlements)
         }
