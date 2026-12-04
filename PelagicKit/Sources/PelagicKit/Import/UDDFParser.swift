@@ -26,8 +26,10 @@ enum UDDFParser: DiveFileParser {
         let sites = Dictionary(root.descendants("site").compactMap { site -> (String, DiveLocation)? in
             guard let id = site.attribute("id") else { return nil }
             var location = DiveLocation(siteName: site.string("name") ?? "")
-            location.region = [site.string("geography/location"), site.string("geography/address/country")]
-                .compactMap { $0 }.joined(separator: ", ")
+            location.region = site.string("geography/location") ?? ""
+            location.country = site.string("geography/address/country")
+            location.stateOrRegion = site.string("geography/address/province")
+            location.city = site.string("geography/address/city")
             if let lat = site.number("geography/latitude"), let lon = site.number("geography/longitude") {
                 location.coordinate = Coordinate(latitude: lat, longitude: lon)
             }

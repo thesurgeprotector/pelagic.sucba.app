@@ -26,7 +26,7 @@ struct DetailsFields: View {
     private var safetyStopOn: Binding<Bool> {
         Binding(
             get: { details.safetyStop != nil },
-            set: { details.safetyStop = $0 ? SafetyStop(depthMeters: 5, durationSeconds: 180) : nil }
+            set: { details.safetyStop = $0 ? SafetyStop.standard(for: units) : nil }
         )
     }
 
@@ -214,6 +214,7 @@ struct GearFields: View {
     @Binding var gear: DiveGear
     let units: UnitPreferences
     let suggestions: DiveSuggestions
+    let locker: GearLockerContext
 
     var body: some View {
         MeasureField(title: "Weight", value: $gear.weightKilograms, kind: .weight, units: units, suggestion: suggestions.weightKilograms)
@@ -224,13 +225,10 @@ struct GearFields: View {
         if let suit = suggestions.suit, suit != gear.suit {
             SuggestionChip(label: Text(Labels.suit(suit, units: units))) { gear.suit = suit }
         }
-        TextField("BCD", text: $gear.bcd)
-        TextField("Regulator", text: $gear.regulator)
-        TextField("Computer", text: $gear.computer)
-        if gear.computer.isEmpty, let computer = suggestions.computer {
-            SuggestionChip(label: Text(computer)) { gear.computer = computer }
-        }
-        ListEditor(title: "Other gear", items: $gear.other, placeholder: "Add item (torch, SMB…)")
+        GearPicker(title: "Computer", kind: .computer, name: $gear.computer, locker: locker)
+        GearPicker(title: "BCD", kind: .bcd, name: $gear.bcd, locker: locker)
+        GearPicker(title: "Regulator", kind: .regulator, name: $gear.regulator, locker: locker)
+        GearListPicker(title: "Other gear", items: $gear.other, locker: locker)
     }
 
     private var suitKind: Binding<ExposureSuit.Kind?> {
@@ -248,14 +246,27 @@ struct GearFields: View {
 struct LocationFields: View {
     @Binding var location: DiveLocation
     let suggestions: DiveSuggestions
+    let sites: PastDiveSites
     @State private var pickingPin = false
+    @State private var pickingSite = false
 
     var body: some View {
-        TextField("Dive site", text: $location.siteName)
-        if location.siteName.isEmpty, let site = suggestions.siteName {
-            SuggestionChip(label: Text(site)) { location.siteName = site }
+        Button {
+            pickingSite = true
+        } label: {
+            LabeledContent("Dive site") {
+                Text(location.siteName.isEmpty ? String(localized: "Choose") : location.siteName)
+                    .foregroundStyle(location.siteName.isEmpty ? .secondary : .primary)
+            }
         }
-        TextField("Region", text: $location.region)
+        .foregroundStyle(.primary)
+        .sheet(isPresented: $pickingSite) {
+            SitePickerView(location: $location, sites: sites)
+        }
+        TextField("Country", text: optional(\.country))
+        TextField("State / region", text: optional(\.stateOrRegion))
+        TextField("City / town", text: optional(\.city))
+        TextField("Area (island, bay, reef…)", text: $location.region)
         TextField("Dive shop or boat", text: $location.operatorName)
         if location.operatorName.isEmpty, let name = suggestions.operatorName {
             SuggestionChip(label: Text(name)) { location.operatorName = name }
@@ -268,6 +279,13 @@ struct LocationFields: View {
         .sheet(isPresented: $pickingPin) {
             PinPickerView(coordinate: $location.coordinate)
         }
+    }
+
+    private func optional(_ keyPath: WritableKeyPath<DiveLocation, String?>) -> Binding<String> {
+        Binding(
+            get: { location[keyPath: keyPath] ?? "" },
+            set: { location[keyPath: keyPath] = $0.isEmpty ? nil : $0 }
+        )
     }
 }
 

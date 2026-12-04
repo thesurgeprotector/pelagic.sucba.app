@@ -170,6 +170,13 @@ public struct SafetyStop: Codable, Sendable, Equatable, Hashable {
         self.depthMeters = depthMeters
         self.durationSeconds = durationSeconds
     }
+
+    /// The usual stop in the diver's units: 3 minutes at 5 m, or at 15 ft
+    /// (4.572 m) for imperial divers, so it reads as a round number.
+    public static func standard(for units: UnitPreferences) -> SafetyStop {
+        let depth = units.system == .metric ? 5 : UnitConversion.meters(fromFeet: 15)
+        return SafetyStop(depthMeters: depth, durationSeconds: 180)
+    }
 }
 
 public struct DecoStop: Codable, Sendable, Equatable, Hashable {
@@ -413,20 +420,30 @@ public struct ExposureSuit: Codable, Sendable, Equatable, Hashable {
 // MARK: - Location
 
 public struct DiveLocation: Codable, Sendable, Equatable {
-    /// Free-text site name. Pro's site registry links `siteID` on top.
+    /// Free-text site name. The site registry links `siteID` on top.
     public var siteName: String
     public var siteID: UUID?
     public var coordinate: Coordinate?
+    /// Country name as typed or imported, e.g. "Thailand".
+    public var country: String?
+    /// State, province or region, e.g. "Baja California".
+    public var stateOrRegion: String?
+    /// City or town, e.g. "San Diego".
+    public var city: String?
+    /// Anything more specific: island, bay, reef system.
     public var region: String
-    /// ISO 3166-1 alpha-2 country code, e.g. "PH".
+    /// ISO 3166-1 alpha-2 country code, e.g. "PH", when known.
     public var countryCode: String?
     /// Dive shop, liveaboard or boat.
     public var operatorName: String
 
-    public init(siteName: String = "", siteID: UUID? = nil, coordinate: Coordinate? = nil, region: String = "", countryCode: String? = nil, operatorName: String = "") {
+    public init(siteName: String = "", siteID: UUID? = nil, coordinate: Coordinate? = nil, country: String? = nil, stateOrRegion: String? = nil, city: String? = nil, region: String = "", countryCode: String? = nil, operatorName: String = "") {
         self.siteName = siteName
         self.siteID = siteID
         self.coordinate = coordinate
+        self.country = country
+        self.stateOrRegion = stateOrRegion
+        self.city = city
         self.region = region
         self.countryCode = countryCode
         self.operatorName = operatorName
@@ -434,6 +451,22 @@ public struct DiveLocation: Codable, Sendable, Equatable {
 
     public var isEmpty: Bool {
         siteName.isEmpty && siteID == nil && coordinate == nil && region.isEmpty && countryCode == nil && operatorName.isEmpty
+            && (country ?? "").isEmpty && (stateOrRegion ?? "").isEmpty && (city ?? "").isEmpty
+    }
+
+    /// "Area, City, State, Country", skipping blanks.
+    public var placeDescription: String {
+        [region, city ?? "", stateOrRegion ?? "", country ?? ""]
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+            .joined(separator: ", ")
+    }
+
+    /// The same site with the dive-specific part (operator) left out.
+    public var site: DiveLocation {
+        var copy = self
+        copy.operatorName = ""
+        return copy
     }
 }
 

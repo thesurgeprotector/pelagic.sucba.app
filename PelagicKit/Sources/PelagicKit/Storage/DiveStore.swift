@@ -14,7 +14,7 @@ public final class DiveStore {
     /// Bumped on every write so views can refresh derived values.
     public private(set) var revision = 0
 
-    public static let schema = Schema([DiveRecord.self, LogbookSettings.self])
+    public static let schema = Schema([DiveRecord.self, LogbookSettings.self, GearLockerRecord.self])
 
     public init(container: ModelContainer) {
         self.container = container
@@ -107,6 +107,30 @@ public final class DiveStore {
             record.update(log)
         }
         try commit()
+    }
+
+    // MARK: Gear locker
+
+    public func lockerItems() throws -> [GearLockerItem] {
+        try context.fetch(FetchDescriptor<GearLockerRecord>(sortBy: [SortDescriptor(\.name)])).map(\.item)
+    }
+
+    /// Adds items to the locker, skipping names already there for that kind.
+    /// Returns the ids to link on the dive (existing ones for duplicates).
+    @discardableResult
+    public func addToLocker(_ items: [GearLockerItem]) throws -> [UUID] {
+        let existing = try lockerItems()
+        var ids: [UUID] = []
+        for item in items {
+            if let match = existing.first(where: { $0.kind == item.kind && $0.name.caseInsensitiveCompare(item.name) == .orderedSame }) {
+                ids.append(match.id)
+            } else {
+                context.insert(GearLockerRecord(item))
+                ids.append(item.id)
+            }
+        }
+        try commit()
+        return ids
     }
 
     // MARK: Private

@@ -23,7 +23,7 @@ public enum SampleDives {
         ]),
         environment: DiveEnvironment(water: .salt, surfaceTemperatureCelsius: 28, bottomTemperatureCelsius: 26, airTemperatureCelsius: 30, visibilityMeters: 20, current: .light, surge: Strength.none, waves: .light, weather: .sunny),
         gear: DiveGear(weightKilograms: 4, suit: ExposureSuit(kind: .wetsuit, thicknessMillimeters: 3), bcd: "Sample BCD", regulator: "Sample Regulator", computer: "Sample Computer"),
-        location: DiveLocation(siteName: "Sample Reef (placeholder)", coordinate: Coordinate(latitude: 10.0, longitude: 120.0), region: "Sample Bay (placeholder)", countryCode: nil, operatorName: "Sample Dive Shop (placeholder)"),
+        location: DiveLocation(siteName: "Sample Reef (placeholder)", coordinate: Coordinate(latitude: 10.0, longitude: 120.0), country: "Sampleland (placeholder)", region: "Sample Bay (placeholder)", operatorName: "Sample Dive Shop (placeholder)"),
         people: DivePeople(buddies: ["Alex (sample)"], guide: "Sam (sample)"),
         notes: DiveNotes(text: "Placeholder notes: gentle drift along the wall, lots of fish life.", rating: 4, tags: ["sample"]),
         samples: profile(maxDepth: 24.3, durationMinutes: 52, startBar: 200, endBar: 60, temperature: 26)
@@ -38,7 +38,7 @@ public enum SampleDives {
         ]),
         environment: DiveEnvironment(water: .salt, surfaceTemperatureCelsius: 28, bottomTemperatureCelsius: 27, visibilityMeters: 18, current: Strength.none, weather: .partlyCloudy),
         gear: DiveGear(weightKilograms: 4, suit: ExposureSuit(kind: .wetsuit, thicknessMillimeters: 3), computer: "Sample Computer"),
-        location: DiveLocation(siteName: "Sample Reef (placeholder)", coordinate: Coordinate(latitude: 10.0, longitude: 120.0), operatorName: "Sample Dive Shop (placeholder)"),
+        location: DiveLocation(siteName: "Sample Reef (placeholder)", coordinate: Coordinate(latitude: 10.0, longitude: 120.0), country: "Sampleland (placeholder)", region: "Sample Bay (placeholder)", operatorName: "Sample Dive Shop (placeholder)"),
         people: DivePeople(buddies: ["Alex (sample)"]),
         notes: DiveNotes(rating: 5),
         samples: profile(maxDepth: 16.1, durationMinutes: 58, startBar: 200, endBar: 80, temperature: 27)
@@ -54,7 +54,7 @@ public enum SampleDives {
         ]),
         environment: DiveEnvironment(water: .salt, bottomTemperatureCelsius: 25, visibilityMeters: 10, current: Strength.none),
         gear: DiveGear(weightKilograms: 2, suit: ExposureSuit(kind: .wetsuit, thicknessMillimeters: 3), computer: "Sample Computer", other: ["Primary torch", "Backup torch"]),
-        location: DiveLocation(siteName: "Sample Jetty (placeholder)"),
+        location: DiveLocation(siteName: "Sample Jetty (placeholder)", coordinate: Coordinate(latitude: 10.05, longitude: 120.02), country: "Sampleland (placeholder)"),
         people: DivePeople(buddies: ["Alex (sample)", "Jo (sample)"]),
         samples: []
     )

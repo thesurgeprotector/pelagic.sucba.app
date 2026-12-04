@@ -53,6 +53,26 @@ public final class DiveRecord {
     private static var decoder: JSONDecoder { JSONDecoder() }
 }
 
+/// One gear locker item.
+@Model
+public final class GearLockerRecord {
+    @Attribute(.unique) public var id: UUID
+    public var kindRaw: String
+    public var name: String
+    public var addedAt: Date
+
+    public init(_ item: GearLockerItem) {
+        self.id = item.id
+        self.kindRaw = item.kind.rawValue
+        self.name = item.name
+        self.addedAt = item.addedAt
+    }
+
+    public var item: GearLockerItem {
+        GearLockerItem(id: id, kind: GearKind(rawValue: kindRaw) ?? .other, name: name, addedAt: addedAt)
+    }
+}
+
 /// Logbook-wide settings. One row.
 @Model
 public final class LogbookSettings {

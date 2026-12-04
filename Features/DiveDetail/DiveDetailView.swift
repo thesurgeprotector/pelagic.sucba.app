@@ -161,7 +161,10 @@ private struct LocationSummary: View {
                 .listRowInsets(EdgeInsets())
             }
             Row("Site", location.siteName)
-            Row("Region", location.region)
+            Row("Area", location.region)
+            Row("City / town", location.city)
+            Row("State / region", location.stateOrRegion)
+            Row("Country", location.country)
             Row("Dive shop or boat", location.operatorName)
             Button(location.coordinate == nil ? "Add map pin" : "Edit location", action: edit)
         }

@@ -46,6 +46,8 @@ struct LogDiveView: View {
     @State private var draft: DiveLog
     @State private var expanded: Set<LogSection>
     @State private var history: [DiveLog] = []
+    @State private var lockerItems: [GearLockerItem] = []
+    @State private var pendingLocker: [GearLockerItem] = []
     @State private var copiedFromLast = false
 
     init(dive: DiveLog, mode: Mode, focus: LogSection? = nil, onSave: @escaping (DiveLog) -> Void) {
@@ -96,13 +98,16 @@ struct LogDiveView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-                        onSave(draft)
+                        onSave(savingPendingGear(draft))
                         dismiss()
                     }
                     .bold()
                 }
             }
-            .task { history = (try? env.dives.allDives()) ?? [] }
+            .task {
+                history = (try? env.dives.allDives()) ?? []
+                lockerItems = (try? env.dives.lockerItems()) ?? []
+            }
         }
     }
 
@@ -113,11 +118,31 @@ struct LogDiveView: View {
         case .gas: GasFields(dive: $draft, units: units, suggestions: suggestions)
         case .tech: TechDivingFields(dive: $draft, units: units, access: env.entitlements.access(to: .techDiving))
         case .environment: EnvironmentFields(environment: $draft.environment, units: units)
-        case .gear: GearFields(gear: $draft.gear, units: units, suggestions: suggestions)
-        case .location: LocationFields(location: $draft.location, suggestions: suggestions)
+        case .gear: GearFields(gear: $draft.gear, units: units, suggestions: suggestions, locker: lockerContext)
+        case .location: LocationFields(location: $draft.location, suggestions: suggestions, sites: PastDiveSites(dives: others))
         case .people: PeopleFields(people: $draft.people, suggestedBuddies: suggestions.buddies)
         case .notes: NotesFields(notes: $draft.notes)
         }
+    }
+
+    private var lockerContext: GearLockerContext {
+        var options: [GearKind: [GearOption]] = [:]
+        for kind in GearKind.allCases {
+            options[kind] = GearOptions.options(for: kind, locker: lockerItems, dives: others)
+        }
+        return GearLockerContext(options: options, canSave: env.entitlements.access(to: .gearLocker).canEdit, pending: $pendingLocker)
+    }
+
+    /// Saves gear marked "Save to Gear Locker?" that is still on the dive,
+    /// and links the locker items to the dive.
+    private func savingPendingGear(_ dive: DiveLog) -> DiveLog {
+        let stillUsed = pendingLocker.filter { item in
+            GearOptions.names(of: item.kind, in: dive.gear).contains { $0.caseInsensitiveCompare(item.name) == .orderedSame }
+        }
+        guard !stillUsed.isEmpty, let ids = try? env.dives.addToLocker(stillUsed) else { return dive }
+        var result = dive
+        for id in ids where !result.gear.lockerItemIDs.contains(id) { result.gear.lockerItemIDs.append(id) }
+        return result
     }
 
     private func binding(for section: LogSection) -> Binding<Bool> {

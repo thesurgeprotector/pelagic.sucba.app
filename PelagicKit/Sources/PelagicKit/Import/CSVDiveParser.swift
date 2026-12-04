@@ -83,7 +83,8 @@ enum CSVDiveParser: DiveFileParser {
             dive.details.averageDepthMeters = number(.averageDepth).map { isImperialLength(unit(.averageDepth)) || feet ? UnitConversion.meters(fromFeet: $0) : $0 }
             dive.details.durationSeconds = field(.duration).flatMap { durationSeconds($0, header: unit(.duration)) }
             dive.location.siteName = field(.site) ?? ""
-            dive.location.region = [field(.region), field(.country)].compactMap { $0 }.joined(separator: ", ")
+            dive.location.region = field(.region) ?? ""
+            dive.location.country = field(.country)
             if let lat = number(.latitude), let lon = number(.longitude) { dive.location.coordinate = Coordinate(latitude: lat, longitude: lon) }
             dive.people.buddies = field(.buddy).map { $0.split(whereSeparator: { ",;/".contains($0) }).map { $0.trimmingCharacters(in: .whitespaces) } } ?? []
             dive.people.guide = field(.guide) ?? ""

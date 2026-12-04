@@ -47,7 +47,8 @@ enum MacDiveParser: DiveFileParser {
 
             if let site = element.child("site") {
                 dive.location.siteName = site.string("name") ?? ""
-                dive.location.region = [site.string("location"), site.string("country")].compactMap { $0 }.joined(separator: ", ")
+                dive.location.region = site.string("location") ?? ""
+                dive.location.country = site.string("country")
                 if let lat = site.number("lat"), let lon = site.number("lon"), lat != 0 || lon != 0 {
                     dive.location.coordinate = Coordinate(latitude: lat, longitude: lon)
                 }
