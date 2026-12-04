@@ -23,15 +23,17 @@ enum Formatting {
     }
 
     static func tank(_ spec: TankSpec, _ units: UnitPreferences) -> String {
-        var parts: [String] = []
-        if units.system == .imperial, let free = spec.nominalGasVolumeLiters {
-            let cubicFeet = UnitConversion.cubicFeet(fromLiters: free)
-            parts.append(cubicFeet.formatted(.number.precision(.fractionLength(0))) + " " + units.volumeSymbol)
-        } else if let liters = spec.totalWaterCapacityLiters {
-            parts.append(liters.formatted(.number.precision(.fractionLength(0...1))) + " L")
+        var name: String
+        if let preset = TankPreset.matching(spec) {
+            name = preset.name
+        } else if units.system == .imperial, let free = spec.nominalGasVolumeLiters {
+            name = UnitConversion.cubicFeet(fromLiters: free).formatted(.number.precision(.fractionLength(0))) + " " + units.volumeSymbol
+        } else if let liters = spec.waterCapacityLiters {
+            name = liters.formatted(.number.precision(.fractionLength(0...1))) + " L"
+        } else {
+            name = String(localized: "Tank")
         }
-        if let material = spec.material { parts.append(Labels.material(material)) }
-        if spec.isDoubles { parts.append(String(localized: "doubles")) }
-        return parts.joined(separator: " ")
+        if spec.isDoubles { name = String(localized: "Twin \(name)") }
+        return name
     }
 }

@@ -30,6 +30,10 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
     public var location: DiveLocation
     public var people: DivePeople
     public var notes: DiveNotes
+    /// Technical diving extras (Pro). Trimix mixes, doubles, stage and deco
+    /// tanks (`gas.tanks` after the first) and deco stops (`details`) are
+    /// part of the core model; this holds what only tech dives have.
+    public var tech: DiveTech
 
     /// Where the dive came from, and dive computer data if any.
     public var source: DiveSource
@@ -49,6 +53,7 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
         location: DiveLocation = .init(),
         people: DivePeople = .init(),
         notes: DiveNotes = .init(),
+        tech: DiveTech = .init(),
         source: DiveSource = .manual,
         samples: [DiveSample] = []
     ) {
@@ -64,8 +69,36 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
         self.location = location
         self.people = people
         self.notes = notes
+        self.tech = tech
         self.source = source
         self.samples = samples
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, startTime, manualNumber, title, timeZoneIdentifier, details, gas, environment, gear, location, people, notes, tech, source, samples
+    }
+
+    /// Decodes leniently: any section missing from older or partial JSON
+    /// (other apps, older app versions) falls back to empty.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            id: try c.decode(UUID.self, forKey: .id),
+            startTime: try c.decode(Date.self, forKey: .startTime),
+            manualNumber: try c.decodeIfPresent(Int.self, forKey: .manualNumber),
+            title: try c.decodeIfPresent(String.self, forKey: .title) ?? "",
+            timeZoneIdentifier: try c.decodeIfPresent(String.self, forKey: .timeZoneIdentifier),
+            details: try c.decodeIfPresent(DiveDetails.self, forKey: .details) ?? .init(),
+            gas: try c.decodeIfPresent(DiveGas.self, forKey: .gas) ?? .init(),
+            environment: try c.decodeIfPresent(DiveEnvironment.self, forKey: .environment) ?? .init(),
+            gear: try c.decodeIfPresent(DiveGear.self, forKey: .gear) ?? .init(),
+            location: try c.decodeIfPresent(DiveLocation.self, forKey: .location) ?? .init(),
+            people: try c.decodeIfPresent(DivePeople.self, forKey: .people) ?? .init(),
+            notes: try c.decodeIfPresent(DiveNotes.self, forKey: .notes) ?? .init(),
+            tech: try c.decodeIfPresent(DiveTech.self, forKey: .tech) ?? .init(),
+            source: try c.decodeIfPresent(DiveSource.self, forKey: .source) ?? .manual,
+            samples: try c.decodeIfPresent([DiveSample].self, forKey: .samples) ?? []
+        )
     }
 
     /// The zone to show this dive's times in.
@@ -127,7 +160,7 @@ public struct DiveDetails: Codable, Sendable, Equatable {
 
 public enum DiveType: String, Codable, Sendable, CaseIterable, Hashable {
     case boat, shore, night, drift, wreck, deep, cave, cavern, reef, wall,
-         muck, ice, altitude, training, photo, freedive
+         muck, ice, altitude, training, photo, freedive, pool
 }
 
 public struct SafetyStop: Codable, Sendable, Equatable, Hashable {
@@ -204,12 +237,15 @@ public struct TankSpec: Codable, Sendable, Equatable, Hashable {
     public var material: TankMaterial?
     /// Twinset / doubles: two identical cylinders breathed as one.
     public var isDoubles: Bool
+    /// `TankPreset.id` when picked from the list, nil for a typed size.
+    public var presetID: String?
 
-    public init(waterCapacityLiters: Double? = nil, workingPressureBar: Double? = nil, material: TankMaterial? = nil, isDoubles: Bool = false) {
+    public init(waterCapacityLiters: Double? = nil, workingPressureBar: Double? = nil, material: TankMaterial? = nil, isDoubles: Bool = false, presetID: String? = nil) {
         self.waterCapacityLiters = waterCapacityLiters
         self.workingPressureBar = workingPressureBar
         self.material = material
         self.isDoubles = isDoubles
+        self.presetID = presetID
     }
 
     /// Total water capacity, counting both cylinders of a twinset.
@@ -244,6 +280,27 @@ public struct GasMix: Codable, Sendable, Equatable, Hashable {
         if abs(oxygen - 0.21) < 0.005 { return .air }
         if oxygen > 0.995 { return .oxygen }
         return .nitrox
+    }
+}
+
+public extension GasMix {
+    /// Recreational gas: air or nitrox, no helium.
+    var isRecreational: Bool { helium < 0.0005 }
+}
+
+// MARK: - Tech Diving
+
+public struct DiveTech: Codable, Sendable, Equatable {
+    /// Tech-only equipment (stage rigging, reels, spare masks, scooter…).
+    public var equipment: [String]
+    /// Gradient factors in percent, e.g. 30/70.
+    public var gradientFactorLow: Int?
+    public var gradientFactorHigh: Int?
+
+    public init(equipment: [String] = [], gradientFactorLow: Int? = nil, gradientFactorHigh: Int? = nil) {
+        self.equipment = equipment
+        self.gradientFactorLow = gradientFactorLow
+        self.gradientFactorHigh = gradientFactorHigh
     }
 }
 

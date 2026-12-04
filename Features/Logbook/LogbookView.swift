@@ -77,7 +77,7 @@ struct LogbookView: View {
     }
 
     private func startNewDive() {
-        newDive = DiveLog(startTime: .now, timeZoneIdentifier: TimeZone.current.identifier)
+        newDive = DiveAutofill.newDive(startTime: .now, timeZone: .current, history: dives ?? [])
     }
 
     private func reload() {

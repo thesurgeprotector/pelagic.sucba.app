@@ -10,10 +10,18 @@ public enum DiveAutofill {
         return (earlier.isEmpty ? dives : earlier).max { $0.startTime < $1.startTime }
     }
 
+    /// A blank manual dive. Water type starts on the diver's most used
+    /// value, else salt, since the form has no "not set" for it.
+    public static func newDive(id: UUID = UUID(), startTime: Date, timeZone: TimeZone, history: [DiveLog]) -> DiveLog {
+        var dive = DiveLog(id: id, startTime: startTime, timeZoneIdentifier: timeZone.identifier)
+        dive.environment.water = suggestions(from: history).water ?? .salt
+        return dive
+    }
+
     /// "Copy last dive": takes what usually repeats between dives and keeps
     /// what is unique to this one.
     ///
-    /// Copied: location, environment, gear, buddies and guide, dive types,
+    /// Copied: location, environment, gear, tech extras, buddies and guide, dive types,
     /// and each tank's size, gas and start pressure.
     /// Kept from `draft`: id, number, title, start time, duration, depths,
     /// stops, end pressures, notes, rating, source and samples.
@@ -23,6 +31,7 @@ public enum DiveAutofill {
         result.environment = last.environment
         result.gear = last.gear
         result.people = last.people
+        result.tech = last.tech
         result.details.diveTypes = last.details.diveTypes
         result.gas.tanks = last.gas.tanks.enumerated().map { index, tank in
             TankUse(

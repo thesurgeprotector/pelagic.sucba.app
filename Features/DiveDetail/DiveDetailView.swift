@@ -36,6 +36,7 @@ struct DiveDetailView: View {
             }
             DetailsSummary(dive: dive, units: units, surfaceInterval: SurfaceInterval.seconds(for: dive, in: all))
             GasSummary(dive: dive, units: units)
+            TechSummary(dive: dive, units: units)
             EnvironmentSummary(environment: dive.environment, units: units)
             if dive.gear == DiveGear() {
                 AddPrompt(title: "Add gear", systemImage: "backpack") { editRequest = EditRequest(section: .gear) }
@@ -203,6 +204,36 @@ private struct GasSummary: View {
         guard let start = tank.startPressureBar else { return nil }
         let end = tank.endPressureBar.map { Formatting.measure($0, .pressure, units) } ?? "–"
         return "\(Formatting.measure(start, .pressure, units)) → \(end)"
+    }
+}
+
+/// Shown only for dives with tech data. Always visible, even without Pro
+/// (lapsed Pro data stays readable).
+private struct TechSummary: View {
+    let dive: DiveLog
+    let units: UnitPreferences
+
+    private var hasTechData: Bool {
+        dive.gas.tanks.count > 1 || dive.gas.primary?.tank.isDoubles == true
+            || dive.gas.primary.map { !$0.mix.isRecreational } == true
+            || !dive.details.decoStops.isEmpty || dive.tech != DiveTech()
+    }
+
+    var body: some View {
+        if hasTechData {
+            Section("Tech Diving") {
+                ForEach(Array(dive.gas.tanks.dropFirst().enumerated()), id: \.offset) { index, tank in
+                    Row("Stage \(index + 1)", "\(Formatting.tank(tank.tank, units)), \(Formatting.gas(tank.mix))")
+                }
+                ForEach(Array(dive.details.decoStops.enumerated()), id: \.offset) { index, stop in
+                    Row("Deco stop \(index + 1)", "\(Formatting.duration(stop.durationSeconds)) @ \(Formatting.measure(stop.depthMeters, .length, units))")
+                }
+                if let low = dive.tech.gradientFactorLow, let high = dive.tech.gradientFactorHigh {
+                    Row("Gradient factors", "\(low)/\(high)")
+                }
+                Row("Equipment", dive.tech.equipment.isEmpty ? nil : dive.tech.equipment.joined(separator: ", "))
+            }
+        }
     }
 }
 

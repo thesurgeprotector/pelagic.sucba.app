@@ -114,3 +114,45 @@ struct PreferencesStoreTests {
         #expect(PreferencesStore(defaults: freshDefaults(), locale: Locale(identifier: "de_DE")).units == .metric)
     }
 }
+
+struct TankPresetTests {
+    @Test func idsAreUniqueAndSpecsCarryTheirID() {
+        let ids = TankPreset.all.map(\.id)
+        #expect(Set(ids).count == ids.count)
+        for preset in TankPreset.all {
+            #expect(preset.spec.presetID == preset.id)
+            #expect(preset.spec.material != nil)
+            #expect((preset.spec.waterCapacityLiters ?? 0) > 0)
+        }
+    }
+
+    @Test func aluminum80IsAbout80CubicFeet() throws {
+        let al80 = try #require(TankPreset.preset(id: "al80"))
+        let cubicFeet = UnitConversion.cubicFeet(fromLiters: try #require(al80.spec.nominalGasVolumeLiters))
+        #expect(abs(cubicFeet - 80) < 1)
+    }
+
+    @Test func matchingFindsPresetBySpecWithoutID() {
+        let typed = TankSpec(waterCapacityLiters: 11.1, workingPressureBar: 207, material: .aluminum)
+        #expect(TankPreset.matching(typed)?.id == "al80")
+        #expect(TankPreset.matching(TankSpec(waterCapacityLiters: 3)) == nil)
+    }
+}
+
+struct DiveLogDecodingTests {
+    @Test func missingSectionsDecodeAsEmpty() throws {
+        let json = #"{"id":"00000000-0000-0000-0000-00000000D009","startTime":0}"#
+        let dive = try JSONDecoder().decode(DiveLog.self, from: Data(json.utf8))
+        #expect(dive.startTime == Date(timeIntervalSinceReferenceDate: 0))
+        #expect(dive.tech == DiveTech())
+        #expect(dive.gas.tanks.isEmpty)
+        #expect(dive.source == .manual)
+        #expect(dive.title.isEmpty)
+    }
+
+    @Test func gasMixRecreational() {
+        #expect(GasMix.air.isRecreational)
+        #expect(GasMix.nitrox(36).isRecreational)
+        #expect(GasMix(oxygen: 0.21, helium: 0.35).isRecreational == false)
+    }
+}

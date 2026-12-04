@@ -3,13 +3,14 @@ import PelagicKit
 
 /// The sections of the log form. Each one collapses.
 enum LogSection: String, CaseIterable, Identifiable {
-    case details, gas, environment, gear, location, people, notes
+    case details, gas, tech, environment, gear, location, people, notes
     var id: Self { self }
 
     var title: LocalizedStringKey {
         switch self {
         case .details: "Dive Details"
         case .gas: "Gas & Consumption"
+        case .tech: "Tech Diving"
         case .environment: "Environment"
         case .gear: "Gear"
         case .location: "Location"
@@ -22,6 +23,7 @@ enum LogSection: String, CaseIterable, Identifiable {
         switch self {
         case .details: "gauge.with.dots.needle.33percent"
         case .gas: "aqi.medium"
+        case .tech: "dial.high"
         case .environment: "thermometer.and.liquid.waves"
         case .gear: "backpack"
         case .location: "mappin.and.ellipse"
@@ -109,7 +111,8 @@ struct LogDiveView: View {
         switch section {
         case .details: DetailsFields(details: $draft.details, units: units, suggestedTypes: suggestions.diveTypes)
         case .gas: GasFields(dive: $draft, units: units, suggestions: suggestions)
-        case .environment: EnvironmentFields(environment: $draft.environment, units: units, suggestedWater: suggestions.water)
+        case .tech: TechDivingFields(dive: $draft, units: units, access: env.entitlements.access(to: .techDiving))
+        case .environment: EnvironmentFields(environment: $draft.environment, units: units)
         case .gear: GearFields(gear: $draft.gear, units: units, suggestions: suggestions)
         case .location: LocationFields(location: $draft.location, suggestions: suggestions)
         case .people: PeopleFields(people: $draft.people, suggestedBuddies: suggestions.buddies)

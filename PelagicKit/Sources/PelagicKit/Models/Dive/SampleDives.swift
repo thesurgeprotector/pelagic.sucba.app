@@ -19,7 +19,7 @@ public enum SampleDives {
             safetyStop: SafetyStop(depthMeters: 5, durationSeconds: 180)
         ),
         gas: DiveGas(tanks: [
-            TankUse(tank: TankSpec(waterCapacityLiters: 11.1, workingPressureBar: 207, material: .aluminum), mix: .nitrox(32), startPressureBar: 200, endPressureBar: 60),
+            TankUse(tank: TankPreset.preset(id: "al80")!.spec, mix: .nitrox(32), startPressureBar: 200, endPressureBar: 60),
         ]),
         environment: DiveEnvironment(water: .salt, surfaceTemperatureCelsius: 28, bottomTemperatureCelsius: 26, airTemperatureCelsius: 30, visibilityMeters: 20, current: .light, surge: Strength.none, waves: .light, weather: .sunny),
         gear: DiveGear(weightKilograms: 4, suit: ExposureSuit(kind: .wetsuit, thicknessMillimeters: 3), bcd: "Sample BCD", regulator: "Sample Regulator", computer: "Sample Computer"),
@@ -34,7 +34,7 @@ public enum SampleDives {
         startTime: date("2026-03-14T05:10:00Z"),
         details: DiveDetails(durationSeconds: 58 * 60, maxDepthMeters: 16.1, averageDepthMeters: 10.2, diveTypes: [.boat, .reef], safetyStop: SafetyStop(depthMeters: 5, durationSeconds: 180)),
         gas: DiveGas(tanks: [
-            TankUse(tank: TankSpec(waterCapacityLiters: 11.1, workingPressureBar: 207, material: .aluminum), mix: .nitrox(32), startPressureBar: 200, endPressureBar: 80),
+            TankUse(tank: TankPreset.preset(id: "al80")!.spec, mix: .nitrox(32), startPressureBar: 200, endPressureBar: 80),
         ]),
         environment: DiveEnvironment(water: .salt, surfaceTemperatureCelsius: 28, bottomTemperatureCelsius: 27, visibilityMeters: 18, current: Strength.none, weather: .partlyCloudy),
         gear: DiveGear(weightKilograms: 4, suit: ExposureSuit(kind: .wetsuit, thicknessMillimeters: 3), computer: "Sample Computer"),
@@ -50,7 +50,7 @@ public enum SampleDives {
         title: "First night dive",
         details: DiveDetails(durationSeconds: 45 * 60, maxDepthMeters: 12.0, averageDepthMeters: 7.5, diveTypes: [.shore, .night]),
         gas: DiveGas(tanks: [
-            TankUse(tank: TankSpec(waterCapacityLiters: 12, workingPressureBar: 232, material: .steel), mix: .air, startPressureBar: 210, endPressureBar: 90),
+            TankUse(tank: TankPreset.preset(id: "steel12-232")!.spec, mix: .air, startPressureBar: 210, endPressureBar: 90),
         ]),
         environment: DiveEnvironment(water: .salt, bottomTemperatureCelsius: 25, visibilityMeters: 10, current: Strength.none),
         gear: DiveGear(weightKilograms: 2, suit: ExposureSuit(kind: .wetsuit, thicknessMillimeters: 3), computer: "Sample Computer", other: ["Primary torch", "Backup torch"]),

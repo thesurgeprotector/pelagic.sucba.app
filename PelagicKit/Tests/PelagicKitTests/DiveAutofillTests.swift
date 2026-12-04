@@ -67,4 +67,15 @@ struct DiveAutofillTests {
         a.location.siteName = "   "
         #expect(DiveAutofill.suggestions(from: [a]).siteName == nil)
     }
+
+    @Test func newDiveStartsWithMostUsedWaterElseSalt() {
+        let zone = TimeZone(identifier: "Asia/Manila")!
+        let blank = DiveAutofill.newDive(startTime: .now, timeZone: zone, history: [])
+        #expect(blank.environment.water == .salt)
+        #expect(blank.timeZoneIdentifier == "Asia/Manila")
+
+        var lake = SampleDives.blank
+        lake.environment.water = .fresh
+        #expect(DiveAutofill.newDive(startTime: .now, timeZone: zone, history: [lake]).environment.water == .fresh)
+    }
 }

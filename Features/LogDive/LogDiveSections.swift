@@ -84,12 +84,20 @@ struct GasFields: View {
                 tank.wrappedValue.mix = setup.mix
             }
         }
-        NumberField(title: "Tank size (water capacity)", value: tank.tank.waterCapacityLiters, suffix: "L")
-        MeasureField(title: "Working pressure", value: tank.tank.workingPressureBar, kind: .pressure, units: units)
-        OptionalPicker(title: "Material", selection: tank.tank.material, label: Labels.material)
-        Toggle("Doubles", isOn: tank.tank.isDoubles)
-        NumberField(title: "Oxygen", value: oxygenPercent, suffix: "%", placeholder: "21", fractionDigits: 0)
-        NumberField(title: "Helium", value: heliumPercent, suffix: "%", placeholder: "0", fractionDigits: 0)
+        TankPicker(spec: tank.tank, units: units)
+        if tank.wrappedValue.mix.isRecreational {
+            Picker("Gas", selection: isNitrox) {
+                Text("Air").tag(false)
+                Text("Nitrox (EAN)").tag(true)
+            }
+            .pickerStyle(.segmented)
+            if isNitrox.wrappedValue {
+                NumberField(title: "Oxygen", value: oxygenPercent, suffix: "%", placeholder: "32", fractionDigits: 0)
+            }
+        } else {
+            LabeledContent("Gas", value: Formatting.gas(tank.wrappedValue.mix))
+            Text("Trimix is edited under Tech Diving.").font(.footnote).foregroundStyle(.secondary)
+        }
         MeasureField(title: "Start pressure", value: tank.startPressureBar, kind: .pressure, units: units, suggestion: suggestions.startPressureBar)
         MeasureField(title: "End pressure", value: tank.endPressureBar, kind: .pressure, units: units)
         ConsumptionRow(result: GasConsumption.forDive(dive), units: units)
@@ -100,12 +108,67 @@ struct GasFields: View {
         Binding(get: { dive.gas.primary ?? TankUse() }, set: { dive.gas.primary = $0 })
     }
 
+    private var isNitrox: Binding<Bool> {
+        Binding(
+            get: { tank.wrappedValue.mix.kind != .air },
+            set: { tank.wrappedValue.mix = $0 ? .nitrox(32) : .air }
+        )
+    }
+
     private var oxygenPercent: Binding<Double?> {
         Binding(get: { tank.wrappedValue.mix.oxygen * 100 }, set: { if let v = $0 { tank.wrappedValue.mix.oxygen = min(100, max(0, v)) / 100 } })
     }
+}
 
-    private var heliumPercent: Binding<Double?> {
-        Binding(get: { tank.wrappedValue.mix.helium * 100 }, set: { if let v = $0 { tank.wrappedValue.mix.helium = min(100, max(0, v)) / 100 } })
+/// Pick a tank from the common list, or "Other" to type its size.
+struct TankPicker: View {
+    @Binding var spec: TankSpec
+    let units: UnitPreferences
+    var title: LocalizedStringKey = "Tank"
+    @State private var typingSize = false
+
+    private enum Choice: Hashable { case none, preset(String), other }
+
+    var body: some View {
+        Picker(title, selection: choice) {
+            Text("Not set").tag(Choice.none)
+            ForEach(TankPreset.all) { preset in
+                Text(preset.name).tag(Choice.preset(preset.id))
+            }
+            Text("Other…").tag(Choice.other)
+        }
+        if choice.wrappedValue == .other {
+            NumberField(title: "Size (water capacity)", value: $spec.waterCapacityLiters, suffix: "L")
+            MeasureField(title: "Working pressure", value: $spec.workingPressureBar, kind: .pressure, units: units)
+        }
+    }
+
+    private var choice: Binding<Choice> {
+        Binding(
+            get: {
+                if typingSize { return .other }
+                if let preset = TankPreset.matching(spec) { return .preset(preset.id) }
+                if spec.waterCapacityLiters != nil || spec.workingPressureBar != nil { return .other }
+                return .none
+            },
+            set: { newValue in
+                let doubles = spec.isDoubles
+                switch newValue {
+                case .none:
+                    typingSize = false
+                    spec = TankSpec(isDoubles: doubles)
+                case .preset(let id):
+                    typingSize = false
+                    if var preset = TankPreset.preset(id: id)?.spec {
+                        preset.isDoubles = doubles
+                        spec = preset
+                    }
+                case .other:
+                    typingSize = true
+                    spec.presetID = nil
+                }
+            }
+        )
     }
 }
 
@@ -130,17 +193,12 @@ struct ConsumptionRow: View {
 struct EnvironmentFields: View {
     @Binding var environment: DiveEnvironment
     let units: UnitPreferences
-    let suggestedWater: WaterType?
 
     var body: some View {
         Picker("Water", selection: $environment.water) {
-            Text("Not set").tag(WaterType?.none)
             ForEach(WaterType.allCases, id: \.self) { Text(Labels.water($0)).tag(WaterType?.some($0)) }
         }
         .pickerStyle(.segmented)
-        if environment.water == nil, let suggestedWater {
-            SuggestionChip(label: Text(Labels.water(suggestedWater))) { environment.water = suggestedWater }
-        }
         MeasureField(title: "Bottom temp", value: $environment.bottomTemperatureCelsius, kind: .temperature, units: units)
         MeasureField(title: "Surface temp", value: $environment.surfaceTemperatureCelsius, kind: .temperature, units: units)
         MeasureField(title: "Air temp", value: $environment.airTemperatureCelsius, kind: .temperature, units: units)

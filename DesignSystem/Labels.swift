@@ -21,6 +21,7 @@ enum Labels {
         case .training: String(localized: "Training")
         case .photo: String(localized: "Photo")
         case .freedive: String(localized: "Freedive")
+        case .pool: String(localized: "Pool")
         }
     }
 
@@ -28,7 +29,7 @@ enum Labels {
         switch water {
         case .salt: String(localized: "Salt")
         case .fresh: String(localized: "Fresh")
-        case .brackish: String(localized: "Brackish")
+        case .brackish: String(localized: "Brackish/Mixed")
         }
     }
 
