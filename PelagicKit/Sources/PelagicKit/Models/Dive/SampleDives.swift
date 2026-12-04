@@ -21,7 +21,7 @@ public enum SampleDives {
         gas: DiveGas(tanks: [
             TankUse(tank: TankSpec(waterCapacityLiters: 11.1, workingPressureBar: 207, material: .aluminum), mix: .nitrox(32), startPressureBar: 200, endPressureBar: 60),
         ]),
-        environment: DiveEnvironment(water: .salt, surfaceTemperatureCelsius: 28, bottomTemperatureCelsius: 26, airTemperatureCelsius: 30, visibilityMeters: 20, current: .light, surge: .none, waves: .light, weather: .sunny),
+        environment: DiveEnvironment(water: .salt, surfaceTemperatureCelsius: 28, bottomTemperatureCelsius: 26, airTemperatureCelsius: 30, visibilityMeters: 20, current: .light, surge: Strength.none, waves: .light, weather: .sunny),
         gear: DiveGear(weightKilograms: 4, suit: ExposureSuit(kind: .wetsuit, thicknessMillimeters: 3), bcd: "Sample BCD", regulator: "Sample Regulator", computer: "Sample Computer"),
         location: DiveLocation(siteName: "Sample Reef (placeholder)", coordinate: Coordinate(latitude: 10.0, longitude: 120.0), region: "Sample Bay (placeholder)", countryCode: nil, operatorName: "Sample Dive Shop (placeholder)"),
         people: DivePeople(buddies: ["Alex (sample)"], guide: "Sam (sample)"),
@@ -36,7 +36,7 @@ public enum SampleDives {
         gas: DiveGas(tanks: [
             TankUse(tank: TankSpec(waterCapacityLiters: 11.1, workingPressureBar: 207, material: .aluminum), mix: .nitrox(32), startPressureBar: 200, endPressureBar: 80),
         ]),
-        environment: DiveEnvironment(water: .salt, surfaceTemperatureCelsius: 28, bottomTemperatureCelsius: 27, visibilityMeters: 18, current: .none, weather: .partlyCloudy),
+        environment: DiveEnvironment(water: .salt, surfaceTemperatureCelsius: 28, bottomTemperatureCelsius: 27, visibilityMeters: 18, current: Strength.none, weather: .partlyCloudy),
         gear: DiveGear(weightKilograms: 4, suit: ExposureSuit(kind: .wetsuit, thicknessMillimeters: 3), computer: "Sample Computer"),
         location: DiveLocation(siteName: "Sample Reef (placeholder)", coordinate: Coordinate(latitude: 10.0, longitude: 120.0), operatorName: "Sample Dive Shop (placeholder)"),
         people: DivePeople(buddies: ["Alex (sample)"]),
@@ -52,7 +52,7 @@ public enum SampleDives {
         gas: DiveGas(tanks: [
             TankUse(tank: TankSpec(waterCapacityLiters: 12, workingPressureBar: 232, material: .steel), mix: .air, startPressureBar: 210, endPressureBar: 90),
         ]),
-        environment: DiveEnvironment(water: .salt, bottomTemperatureCelsius: 25, visibilityMeters: 10, current: .none),
+        environment: DiveEnvironment(water: .salt, bottomTemperatureCelsius: 25, visibilityMeters: 10, current: Strength.none),
         gear: DiveGear(weightKilograms: 2, suit: ExposureSuit(kind: .wetsuit, thicknessMillimeters: 3), computer: "Sample Computer", other: ["Primary torch", "Backup torch"]),
         location: DiveLocation(siteName: "Sample Jetty (placeholder)"),
         people: DivePeople(buddies: ["Alex (sample)", "Jo (sample)"]),
