@@ -77,7 +77,7 @@ struct SubsurfaceImportTests {
         let dive = try #require(result.dives.first)
         #expect(dive.startTime == utc("2024-06-02T07:15:00Z"))
         #expect(dive.manualNumber == 7)
-        #expect(dive.details.durationSeconds == 28 * 60)
+        #expect(dive.details.durationSeconds == TimeInterval(28 * 60))
         #expect(dive.notes.rating == 4)
         #expect(dive.notes.tags == ["boat", "wreck"])
         #expect(dive.location.siteName == "Sample Wreck (placeholder)")
@@ -136,14 +136,14 @@ struct CSVImportTests {
         #expect(first.startTime == utc("2024-03-02T09:30:00Z"))
         #expect(first.location.siteName == "Sample Reef (placeholder)")
         #expect(close(first.details.maxDepthMeters, 18.288))
-        #expect(first.details.durationSeconds == 45 * 60)
+        #expect(first.details.durationSeconds == TimeInterval(45 * 60))
         #expect(close(first.environment.bottomTemperatureCelsius, 26.11))
         #expect(close(first.gas.primary?.startPressureBar, 206.84))
         #expect(first.gas.primary?.mix == .nitrox(32))
         #expect(first.people.buddies == ["Alex", "Jo"])
         #expect(first.notes.text == "Turtle, \"big\" one")
 
-        #expect(result.dives[1].details.durationSeconds == 52 * 60) // "0:52" read as h:mm
+        #expect(result.dives[1].details.durationSeconds == TimeInterval(52 * 60)) // "0:52" read as h:mm
     }
 
     @Test func semicolonAndTabDelimiters() {
