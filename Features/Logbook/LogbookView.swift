@@ -10,6 +10,7 @@ struct LogbookView: View {
     @State private var path: [UUID] = []
     @State private var newDive: DiveLog?
     @State private var showingSettings = false
+    @State private var showingImport = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -21,7 +22,12 @@ struct LogbookView: View {
                         Button("Logbook settings", systemImage: "gearshape") { showingSettings = true }
                     }
                     ToolbarItem(placement: .primaryAction) {
-                        Button("Log a dive", systemImage: "plus") { startNewDive() }
+                        Menu("Add", systemImage: "plus") {
+                            Button("Log a Dive", systemImage: "square.and.pencil") { startNewDive() }
+                            Button("Import from File", systemImage: "square.and.arrow.down") { showingImport = true }
+                        } primaryAction: {
+                            startNewDive()
+                        }
                     }
                 }
                 .safeAreaInset(edge: .top) {
@@ -40,6 +46,7 @@ struct LogbookView: View {
             }
         }
         .sheet(isPresented: $showingSettings) { LogbookSettingsView() }
+        .sheet(isPresented: $showingImport) { ImportView() }
         .task(id: env.dives.revision) { reload() }
     }
 
@@ -62,6 +69,7 @@ struct LogbookView: View {
                 } actions: {
                     Button("Log a Dive") { startNewDive() }
                         .buttonStyle(.borderedProminent)
+                    Button("Import from Another App") { showingImport = true }
                 }
             } else {
                 let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)

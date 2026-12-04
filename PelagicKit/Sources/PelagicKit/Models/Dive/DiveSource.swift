@@ -6,6 +6,15 @@ public enum DiveSource: Codable, Sendable, Equatable {
     case manual
     case file(FileImportInfo)
     case diveComputer(DiveComputerInfo)
+
+    /// Computer info from either a direct download or an imported file.
+    public var computer: DiveComputerInfo? {
+        switch self {
+        case .manual: nil
+        case .file(let info): info.computer
+        case .diveComputer(let info): info
+        }
+    }
 }
 
 public struct FileImportInfo: Codable, Sendable, Equatable {
@@ -13,11 +22,14 @@ public struct FileImportInfo: Codable, Sendable, Equatable {
     /// The dive's id inside the source file, when it has one.
     public var sourceDiveID: String?
     public var importedAt: Date
+    /// The dive computer that recorded the dive, when the file says.
+    public var computer: DiveComputerInfo?
 
-    public init(format: ImportFormat, sourceDiveID: String? = nil, importedAt: Date) {
+    public init(format: ImportFormat, sourceDiveID: String? = nil, importedAt: Date, computer: DiveComputerInfo? = nil) {
         self.format = format
         self.sourceDiveID = sourceDiveID
         self.importedAt = importedAt
+        self.computer = computer
     }
 }
 

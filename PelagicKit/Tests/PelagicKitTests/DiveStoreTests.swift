@@ -47,3 +47,14 @@ struct DiveStoreTests {
     }
 }
 #endif
+
+#if canImport(SwiftData)
+@MainActor
+struct DiveStoreBatchTests {
+    @Test func batchSaveInsertsAll() throws {
+        let store = DiveStore.inMemory()
+        try store.save(SampleDives.all)
+        #expect(try store.allDives().count == 3)
+    }
+}
+#endif

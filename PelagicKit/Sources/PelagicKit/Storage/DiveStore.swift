@@ -74,6 +74,18 @@ public final class DiveStore {
         try commit()
     }
 
+    /// Inserts or updates many dives in one save (imports).
+    public func save(_ dives: [DiveLog]) throws {
+        for dive in dives {
+            if let existing = try record(id: dive.id) {
+                existing.update(dive)
+            } else {
+                context.insert(DiveRecord(dive))
+            }
+        }
+        try commit()
+    }
+
     public func delete(id: UUID) throws {
         guard let existing = try record(id: id) else { return }
         context.delete(existing)

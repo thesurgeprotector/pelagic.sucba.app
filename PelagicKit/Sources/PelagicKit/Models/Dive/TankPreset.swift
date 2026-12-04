@@ -41,14 +41,14 @@ public struct TankPreset: Sendable, Equatable, Identifiable, Hashable {
         return all.first { $0.id == id }
     }
 
-    /// The preset a spec came from, or one with the same size, pressure and
-    /// material (for dives logged or imported without a preset id).
+    /// The preset a spec came from, or one with the same size and pressure
+    /// (and material, when known), for dives imported without a preset id.
     public static func matching(_ spec: TankSpec) -> TankPreset? {
         if let preset = preset(id: spec.presetID) { return preset }
         return all.first {
             $0.spec.waterCapacityLiters == spec.waterCapacityLiters
                 && $0.spec.workingPressureBar == spec.workingPressureBar
-                && $0.spec.material == spec.material
+                && (spec.material == nil || $0.spec.material == spec.material)
         }
     }
 }
