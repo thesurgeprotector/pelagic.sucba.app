@@ -51,7 +51,7 @@ struct DiveProfileCard: View {
     @ViewBuilder
     private var footer: some View {
         if profile.isEstimated {
-            Label("Estimated from the depth, time and safety stop you logged. Import from your dive computer for the real profile.", systemImage: "wand.and.stars")
+            Label("Estimated from your logged depth and time, with an easy descent and ascent and a 3 minute safety stop. Import from your dive computer for the real profile.", systemImage: "wand.and.stars")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         } else if !access.canEdit {
