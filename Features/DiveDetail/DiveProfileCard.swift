@@ -261,7 +261,6 @@ private struct StripChart: View {
     let duration: TimeInterval
     @Binding var selectedTime: Double?
 
-    private static let tankColors: [Color] = [.purple, .green, .pink, .yellow]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -281,7 +280,7 @@ private struct StripChart: View {
                         ForEach(Array(points.enumerated()), id: \.offset) { _, point in
                             if let bar = point.tankPressuresBar[tank] {
                                 LineMark(x: .value("Time", point.timeSeconds), y: .value("Pressure", units.displayPressure(bar)), series: .value("Tank", tank))
-                                    .foregroundStyle(Self.tankColors[tank % Self.tankColors.count])
+                                    .foregroundStyle(TankColors.color(tank))
                             }
                         }
                     }

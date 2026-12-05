@@ -37,7 +37,7 @@ struct DivePageSettingsView: View {
                         withAnimation { layout.setStat(stat, shown: true) }
                     } label: {
                         Label {
-                            Text(Self.title(stat)).foregroundStyle(.primary)
+                            Text("Add \(Text(Self.title(stat)))").foregroundStyle(.primary)
                         } icon: {
                             Image(systemName: "plus.circle.fill").foregroundStyle(.green)
                         }
@@ -46,7 +46,7 @@ struct DivePageSettingsView: View {
             } header: {
                 Text("Stat Cards")
             } footer: {
-                Text("Swipe to remove a stat. Stats with nothing logged are skipped on each dive.")
+                Text("Tap the red button to remove a stat. Stats with nothing logged are skipped on each dive.")
             }
 
             Section {

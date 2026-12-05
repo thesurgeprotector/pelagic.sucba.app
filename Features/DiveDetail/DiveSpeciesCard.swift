@@ -91,7 +91,8 @@ struct DiveSpeciesCard: View {
                 .foregroundStyle(.secondary)
 
             VStack(alignment: .leading, spacing: 0) {
-                ForEach(suggestions, id: \.self) { name in
+                ForEach(Array(suggestions.enumerated()), id: \.element) { index, name in
+                    if index > 0 { Divider() }
                     Button { add(name) } label: {
                         HStack {
                             Text(name).foregroundStyle(.primary)
@@ -102,7 +103,6 @@ struct DiveSpeciesCard: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    Divider()
                 }
                 let typed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
                 if !typed.isEmpty, !suggestions.contains(where: { $0.caseInsensitiveCompare(typed) == .orderedSame }) {

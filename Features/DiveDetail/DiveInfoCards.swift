@@ -108,7 +108,7 @@ struct GasCard: View {
         if !dive.gas.tanks.isEmpty {
             Card(title: dive.gas.tanks.count > 1 ? "Tanks & Gas" : "Tank & Gas", systemImage: "gauge.with.dots.needle.67percent", actionTitle: "Edit", action: edit) {
                 ForEach(Array(dive.gas.tanks.enumerated()), id: \.offset) { index, tank in
-                    TankRow(tank: tank, label: dive.gas.tanks.count > 1 ? (index == 0 ? String(localized: "Back gas") : String(localized: "Stage \(index)")) : nil, units: units)
+                    TankRow(tank: tank, index: index, label: dive.gas.tanks.count > 1 ? (index == 0 ? String(localized: "Back gas") : String(localized: "Stage \(index)")) : nil, units: units)
                 }
                 TechRows(dive: dive, units: units)
             }
@@ -119,6 +119,8 @@ struct GasCard: View {
 /// One tank: name, gas, and a bar showing how much was breathed.
 private struct TankRow: View {
     let tank: TankUse
+    /// Position in the dive's tanks; picks the bar color (matches the chart).
+    let index: Int
     let label: String?
     let units: UnitPreferences
 
@@ -145,9 +147,9 @@ private struct TankRow: View {
                         let remaining = (end ?? start) / full
                         ZStack(alignment: .leading) {
                             Capsule().fill(Color(.tertiarySystemFill))
-                            Capsule().fill(gasColor.gradient).frame(width: geo.size.width * max(0.02, min(1, start / full)))
+                            Capsule().fill(TankColors.color(index).gradient).frame(width: geo.size.width * max(0.02, min(1, start / full)))
                                 .opacity(0.35)
-                            Capsule().fill(gasColor.gradient).frame(width: geo.size.width * max(0.02, min(1, remaining)))
+                            Capsule().fill(TankColors.color(index).gradient).frame(width: geo.size.width * max(0.02, min(1, remaining)))
                         }
                     }
                     .frame(height: 8)
@@ -244,8 +246,24 @@ struct GearCard: View {
         if !gear.bcd.isEmpty { result.append((gear.bcd, Image("GearBCD"))) }
         if !gear.regulator.isEmpty { result.append((gear.regulator, Image(systemName: "wind"))) }
         for computer in gear.computers { result.append((computer, Image(systemName: "applewatch"))) }
-        for other in gear.other { result.append((other, Image(systemName: "wrench.and.screwdriver"))) }
+        for other in gear.other { result.append((other, Image(systemName: Self.symbol(forOther: other)))) }
         return result
+    }
+
+    /// A fitting icon for typed "other" gear, by keyword (English for now).
+    static func symbol(forOther name: String) -> String {
+        let text = name.lowercased()
+        let table: [([String], String)] = [
+            (["torch", "light", "lamp", "strobe"], "flashlight.on.fill"),
+            (["camera", "gopro", "housing"], "camera"),
+            (["fin"], "figure.pool.swim"),
+            (["mask"], "eyeglasses"),
+            (["knife", "cutter", "shears"], "scissors"),
+            (["reel", "spool", "smb", "dsmb", "buoy"], "flag.fill"),
+            (["hood", "glove", "boot", "sock"], "hand.raised"),
+            (["compass"], "location.north.circle"),
+        ]
+        return table.first { keys, _ in keys.contains { text.contains($0) } }?.1 ?? "wrench.and.screwdriver"
     }
 
     var body: some View {

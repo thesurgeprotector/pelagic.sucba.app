@@ -76,9 +76,8 @@ struct StatCard: View {
                 .font(.title2.weight(.semibold).monospacedDigit())
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
-            if let detail {
-                Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-            }
+            // Always take the detail line, so cards side by side match.
+            Text(detail ?? " ").font(.caption).foregroundStyle(.secondary).lineLimit(1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
@@ -187,6 +186,13 @@ struct InitialsAvatar: View {
             .background(color.gradient, in: Circle())
             .accessibilityHidden(true)
     }
+}
+
+/// One color per tank, shared by the gas card's pressure bars and the
+/// profile chart's pressure lines, so tank 2 is the same color in both.
+enum TankColors {
+    static let palette: [Color] = [.blue, .orange, .purple, .pink]
+    static func color(_ index: Int) -> Color { palette[index % palette.count] }
 }
 
 /// A small "part of Pro" line with a lock.
