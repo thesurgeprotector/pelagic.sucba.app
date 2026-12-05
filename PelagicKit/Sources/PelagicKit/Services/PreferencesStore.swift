@@ -1,28 +1,82 @@
 import Foundation
 import Observation
 
-/// Device-local display preferences (units). Storage of dive data is always
-/// metric; this only changes what the user sees and types.
+/// Device-local display preferences (units, clock, date format). Storage of
+/// dive data is always metric and UTC; this only changes what the user sees
+/// and types.
 @MainActor
 @Observable
 public final class PreferencesStore {
     private let defaults: UserDefaults
-    private static let systemKey = "units.system"
-    private static let pressureKey = "units.pressure"
+
+    private enum Key {
+        static let legacySystem = "units.system"
+        static let depth = "units.depth"
+        static let pressure = "units.pressure"
+        static let temperature = "units.temperature"
+        static let weight = "units.weight"
+        static let volume = "units.volume"
+        static let clock = "time.clock"
+        static let dateOrder = "time.dateOrder"
+        static let firstWeekday = "time.firstWeekday"
+        static let appearance = "appearance"
+        static let logging = "logging.defaults"
+    }
 
     public var units: UnitPreferences {
         didSet {
-            defaults.set(units.system.rawValue, forKey: Self.systemKey)
-            defaults.set(units.pressure.rawValue, forKey: Self.pressureKey)
+            defaults.set(units.depth.rawValue, forKey: Key.depth)
+            defaults.set(units.pressure.rawValue, forKey: Key.pressure)
+            defaults.set(units.temperature.rawValue, forKey: Key.temperature)
+            defaults.set(units.weight.rawValue, forKey: Key.weight)
+            defaults.set(units.volume.rawValue, forKey: Key.volume)
         }
     }
 
-    /// Reads saved units, or picks them from the region on first launch.
+    public var dateTime: DateTimePreferences {
+        didSet {
+            defaults.set(dateTime.clock.rawValue, forKey: Key.clock)
+            defaults.set(dateTime.dateOrder.rawValue, forKey: Key.dateOrder)
+        }
+    }
+
+    public var firstWeekday: FirstWeekday {
+        didSet { defaults.set(firstWeekday.rawValue, forKey: Key.firstWeekday) }
+    }
+
+    public var appearance: AppAppearance {
+        didSet { defaults.set(appearance.rawValue, forKey: Key.appearance) }
+    }
+
+    /// What new dives start with.
+    public var logging: LoggingDefaults {
+        didSet { defaults.set(try? JSONEncoder().encode(logging), forKey: Key.logging) }
+    }
+
+    /// Reads saved settings, or picks units from the region on first launch.
+    /// A single "metric or imperial" choice from an earlier version is kept.
     public init(defaults: UserDefaults = .standard, locale: Locale = .current) {
         self.defaults = defaults
-        let fallback = UnitPreferences.defaultFor(locale: locale)
-        let system = defaults.string(forKey: Self.systemKey).flatMap(UnitPreferences.DistanceSystem.init(rawValue:)) ?? fallback.system
-        let pressure = defaults.string(forKey: Self.pressureKey).flatMap(UnitPreferences.PressureUnit.init(rawValue:)) ?? fallback.pressure
-        self.units = UnitPreferences(system: system, pressure: pressure)
+        let legacy = defaults.string(forKey: Key.legacySystem).flatMap(UnitPreferences.DistanceSystem.init(rawValue:))
+        var fallback = UnitPreferences.defaultFor(locale: locale)
+        if let legacy { fallback = UnitPreferences(system: legacy, pressure: fallback.pressure) }
+
+        func read<T: RawRepresentable>(_ key: String, _ otherwise: T) -> T where T.RawValue == String {
+            defaults.string(forKey: key).flatMap(T.init(rawValue:)) ?? otherwise
+        }
+        self.units = UnitPreferences(
+            depth: read(Key.depth, fallback.depth),
+            pressure: read(Key.pressure, fallback.pressure),
+            temperature: read(Key.temperature, fallback.temperature),
+            weight: read(Key.weight, fallback.weight),
+            volume: read(Key.volume, fallback.volume)
+        )
+        self.dateTime = DateTimePreferences(
+            clock: read(Key.clock, DateTimePreferences.Clock.system),
+            dateOrder: read(Key.dateOrder, DateTimePreferences.DateOrder.system)
+        )
+        self.firstWeekday = read(Key.firstWeekday, FirstWeekday.system)
+        self.appearance = read(Key.appearance, AppAppearance.system)
+        self.logging = defaults.data(forKey: Key.logging).flatMap { try? JSONDecoder().decode(LoggingDefaults.self, from: $0) } ?? LoggingDefaults()
     }
 }

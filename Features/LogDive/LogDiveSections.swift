@@ -8,6 +8,8 @@ struct DetailsFields: View {
     @Binding var details: DiveDetails
     let units: UnitPreferences
     let suggestedTypes: [DiveType]
+    /// The diver's own safety stop from Settings, if set.
+    var defaultStop: SafetyStop? = nil
 
     var body: some View {
         MinutesField(title: "Duration", seconds: $details.durationSeconds)
@@ -15,6 +17,9 @@ struct DetailsFields: View {
         MeasureField(title: "Max depth", value: $details.maxDepthMeters, kind: .length, units: units)
         MeasureField(title: "Average depth", value: $details.averageDepthMeters, kind: .length, units: units)
         DiveTypePicker(selection: $details.diveTypes, suggested: suggestedTypes)
+        if details.diveTypes.contains(.training) {
+            CoursePicker(course: $details.course)
+        }
         Toggle("Safety stop", isOn: safetyStopOn)
         if details.safetyStop != nil {
             MeasureField(title: "Stop depth", value: stopDepth, kind: .length, units: units)
@@ -26,7 +31,7 @@ struct DetailsFields: View {
     private var safetyStopOn: Binding<Bool> {
         Binding(
             get: { details.safetyStop != nil },
-            set: { details.safetyStop = $0 ? SafetyStop.standard(for: units) : nil }
+            set: { details.safetyStop = $0 ? (defaultStop ?? .standard(for: units)) : nil }
         )
     }
 
@@ -180,7 +185,7 @@ struct ConsumptionRow: View {
         if let result {
             LabeledContent("SAC", value: "\(Formatting.measure(result.sacBarPerMinute, .pressure, units))/min")
             if let rmv = result.rmvLitersPerMinute {
-                LabeledContent("RMV", value: "\(units.displayVolume(rmv).formatted(.number.precision(.fractionLength(units.system == .metric ? 0 : 2)))) \(units.volumeSymbol)/min")
+                LabeledContent("RMV", value: "\(units.displayVolume(rmv).formatted(.number.precision(.fractionLength(units.volume == .liters ? 0 : 2)))) \(units.volumeSymbol)/min")
             }
         } else {
             Text("Add pressures, duration and average depth to see your air consumption.")
@@ -225,7 +230,7 @@ struct GearFields: View {
         if let suit = suggestions.suit, suit != gear.suit {
             SuggestionChip(label: Text(Labels.suit(suit, units: units))) { gear.suit = suit }
         }
-        GearPicker(title: "Computer", kind: .computer, name: $gear.computer, locker: locker)
+        GearListPicker(title: "Computers", kind: .computer, items: $gear.computers, locker: locker)
         GearPicker(title: "BCD", kind: .bcd, name: $gear.bcd, locker: locker)
         GearPicker(title: "Regulator", kind: .regulator, name: $gear.regulator, locker: locker)
         GearListPicker(title: "Other gear", items: $gear.other, locker: locker)
@@ -342,16 +347,6 @@ struct LocationFields: View {
             get: { location[keyPath: keyPath] ?? "" },
             set: { location[keyPath: keyPath] = $0.isEmpty ? nil : $0 }
         )
-    }
-}
-
-struct PeopleFields: View {
-    @Binding var people: DivePeople
-    let suggestedBuddies: [String]
-
-    var body: some View {
-        ListEditor(title: "Buddies", items: $people.buddies, placeholder: "Add buddy", suggestions: suggestedBuddies)
-        TextField("Guide or instructor", text: $people.guide)
     }
 }
 

@@ -6,12 +6,12 @@ import Foundation
 public extension UnitPreferences {
     // MARK: Depth and distance (visibility)
 
-    var lengthSymbol: String { system == .metric ? "m" : "ft" }
+    var lengthSymbol: String { depth == .metric ? "m" : "ft" }
     func displayLength(_ meters: Double) -> Double {
-        system == .metric ? meters : UnitConversion.feet(fromMeters: meters)
+        depth == .metric ? meters : UnitConversion.feet(fromMeters: meters)
     }
     func storedLength(_ display: Double) -> Double {
-        system == .metric ? display : UnitConversion.meters(fromFeet: display)
+        depth == .metric ? display : UnitConversion.meters(fromFeet: display)
     }
 
     // MARK: Pressure
@@ -26,29 +26,29 @@ public extension UnitPreferences {
 
     // MARK: Temperature
 
-    var temperatureSymbol: String { system == .metric ? "°C" : "°F" }
+    var temperatureSymbol: String { temperature == .celsius ? "°C" : "°F" }
     func displayTemperature(_ celsius: Double) -> Double {
-        system == .metric ? celsius : UnitConversion.fahrenheit(fromCelsius: celsius)
+        temperature == .celsius ? celsius : UnitConversion.fahrenheit(fromCelsius: celsius)
     }
     func storedTemperature(_ display: Double) -> Double {
-        system == .metric ? display : UnitConversion.celsius(fromFahrenheit: display)
+        temperature == .celsius ? display : UnitConversion.celsius(fromFahrenheit: display)
     }
 
     // MARK: Weight
 
-    var weightSymbol: String { system == .metric ? "kg" : "lb" }
+    var weightSymbol: String { weight == .kilograms ? "kg" : "lb" }
     func displayWeight(_ kilograms: Double) -> Double {
-        system == .metric ? kilograms : UnitConversion.pounds(fromKilograms: kilograms)
+        weight == .kilograms ? kilograms : UnitConversion.pounds(fromKilograms: kilograms)
     }
     func storedWeight(_ display: Double) -> Double {
-        system == .metric ? display : UnitConversion.kilograms(fromPounds: display)
+        weight == .kilograms ? display : UnitConversion.kilograms(fromPounds: display)
     }
 
     // MARK: Gas volume (RMV)
 
-    var volumeSymbol: String { system == .metric ? "L" : "cu ft" }
+    var volumeSymbol: String { volume == .liters ? "L" : "cu ft" }
     func displayVolume(_ liters: Double) -> Double {
-        system == .metric ? liters : UnitConversion.cubicFeet(fromLiters: liters)
+        volume == .liters ? liters : UnitConversion.cubicFeet(fromLiters: liters)
     }
 
     /// Starting units from the device region: imperial for regions that

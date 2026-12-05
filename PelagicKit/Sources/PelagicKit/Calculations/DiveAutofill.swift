@@ -10,11 +10,25 @@ public enum DiveAutofill {
         return (earlier.isEmpty ? dives : earlier).max { $0.startTime < $1.startTime }
     }
 
-    /// A blank manual dive. Water type starts on the diver's most used
-    /// value, else salt, since the form has no "not set" for it.
-    public static func newDive(id: UUID = UUID(), startTime: Date, timeZone: TimeZone, history: [DiveLog]) -> DiveLog {
+    /// A blank manual dive with the diver's defaults from Settings. Water
+    /// type starts on the default, else the most used value, else salt,
+    /// since the form has no "not set" for it.
+    public static func newDive(
+        id: UUID = UUID(),
+        startTime: Date,
+        timeZone: TimeZone,
+        history: [DiveLog],
+        defaults: LoggingDefaults = .init(),
+        units: UnitPreferences = .metric
+    ) -> DiveLog {
         var dive = DiveLog(id: id, startTime: startTime, timeZoneIdentifier: timeZone.identifier)
-        dive.environment.water = suggestions(from: history).water ?? .salt
+        dive.environment.water = defaults.water ?? suggestions(from: history).water ?? .salt
+        dive.details.diveTypes = defaults.diveTypes
+        if defaults.logsSafetyStop { dive.details.safetyStop = defaults.safetyStop(for: units) }
+        let preset = TankPreset.preset(id: defaults.tankPresetID)
+        if defaults.gas != nil || preset != nil {
+            dive.gas.tanks = [TankUse(tank: preset?.spec ?? .init(), mix: defaults.gas ?? .air)]
+        }
         return dive
     }
 

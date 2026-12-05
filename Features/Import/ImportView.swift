@@ -124,6 +124,7 @@ struct ImportView: View {
 }
 
 private struct ImportPreview: View {
+    @Environment(\.dateTimePreferences) private var dateTime
     let fileName: String
     let result: ImportResult
     let new: [DiveLog]
@@ -174,7 +175,7 @@ private struct ImportPreview: View {
     }
 
     private func summary(_ dive: DiveLog) -> String {
-        var parts = [dive.startTime.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, timeZone: dive.timeZone))]
+        var parts = [dateTime.dateAndTime(dive.startTime, timeZone: dive.timeZone)]
         if let depth = dive.details.maxDepthMeters { parts.append(Formatting.measure(depth, .length, units)) }
         if let duration = dive.details.durationSeconds { parts.append(Formatting.duration(duration)) }
         return parts.joined(separator: " · ")

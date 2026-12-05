@@ -52,7 +52,7 @@ public enum GearOptions {
     /// The typed names for one kind of gear on a dive.
     public static func names(of kind: GearKind, in gear: DiveGear) -> [String] {
         let raw: [String] = switch kind {
-        case .computer: [gear.computer]
+        case .computer: gear.computers
         case .bcd: [gear.bcd]
         case .regulator: [gear.regulator]
         case .other: gear.other

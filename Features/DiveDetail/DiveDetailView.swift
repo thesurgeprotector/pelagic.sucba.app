@@ -89,6 +89,7 @@ private struct EditRequest: Identifiable {
 // MARK: - Pieces
 
 private struct DiveHeader: View {
+    @Environment(\.dateTimePreferences) private var dateTime
     let dive: DiveLog
     let number: Int?
     let units: UnitPreferences
@@ -99,7 +100,7 @@ private struct DiveHeader: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(dive.displayTitle ?? String(localized: "Untitled dive"))
                         .font(.title2.bold())
-                    Text(dive.startTime.formatted(Date.FormatStyle(date: .complete, time: .shortened, timeZone: dive.timeZone)))
+                    Text(dateTime.fullDateAndTime(dive.startTime, timeZone: dive.timeZone))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -182,6 +183,7 @@ private struct DetailsSummary: View {
             Row("Bottom time", d.bottomTimeSeconds.map(Formatting.duration))
             Row("Average depth", d.averageDepthMeters.map { Formatting.measure($0, .length, units) })
             Row("Type", d.diveTypes.isEmpty ? nil : d.diveTypes.map(Labels.diveType).sorted().joined(separator: ", "))
+            Row("Course", d.course?.displayName)
             Row("Safety stop", d.safetyStop.map { "\(Formatting.duration($0.durationSeconds)) @ \(Formatting.measure($0.depthMeters, .length, units))" })
             Row("Surface interval", surfaceInterval.map(Formatting.duration))
         }
@@ -270,7 +272,7 @@ private struct GearSummary: View {
             Row("Exposure suit", gear.suit.map { Labels.suit($0, units: units) })
             Row("BCD", gear.bcd)
             Row("Regulator", gear.regulator)
-            Row("Computer", gear.computer)
+            Row("Computers", gear.computers.isEmpty ? nil : gear.computers.joined(separator: ", "))
             Row("Other", gear.other.isEmpty ? nil : gear.other.joined(separator: ", "))
         }
     }
@@ -283,6 +285,10 @@ private struct PeopleSummary: View {
         Section("Buddies & Guide") {
             Row("Buddies", people.buddies.isEmpty ? nil : people.buddies.joined(separator: ", "))
             Row("Guide", people.guide)
+            Row("Dive center", people.guideCenter)
+            Row("Instructor number", people.guideNumber.map { number in
+                [people.guideAgency.map { $0 == .other ? "" : $0.shortName } ?? "", number].filter { !$0.isEmpty }.joined(separator: " ")
+            })
         }
     }
 }

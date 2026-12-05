@@ -114,13 +114,13 @@ struct LogDiveView: View {
     @ViewBuilder
     private func fields(for section: LogSection) -> some View {
         switch section {
-        case .details: DetailsFields(details: $draft.details, units: units, suggestedTypes: suggestions.diveTypes)
+        case .details: DetailsFields(details: $draft.details, units: units, suggestedTypes: suggestions.diveTypes, defaultStop: env.preferences.logging.safetyStop)
         case .gas: GasFields(dive: $draft, units: units, suggestions: suggestions)
         case .tech: TechDivingFields(dive: $draft, units: units, access: env.entitlements.access(to: .techDiving))
         case .environment: EnvironmentFields(environment: $draft.environment, units: units)
         case .gear: GearFields(gear: $draft.gear, units: units, suggestions: suggestions, locker: lockerContext)
         case .location: LocationFields(location: $draft.location, suggestions: suggestions, sites: PastDiveSites(dives: others))
-        case .people: PeopleFields(people: $draft.people, suggestedBuddies: suggestions.buddies)
+        case .people: PeopleFields(people: $draft.people, past: PastPeople(dives: others))
         case .notes: NotesFields(notes: $draft.notes)
         }
     }
@@ -157,6 +157,7 @@ struct LogDiveView: View {
 
 /// "Copy last dive" button with a one-line summary of that dive.
 private struct CopyLastDiveRow: View {
+    @Environment(\.dateTimePreferences) private var dateTime
     let last: DiveLog
     let copied: Bool
     let action: () -> Void
@@ -180,7 +181,7 @@ private struct CopyLastDiveRow: View {
     }
 
     private var summary: String {
-        let date = last.startTime.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: last.timeZone))
+        let date = dateTime.date(last.startTime, timeZone: last.timeZone)
         return [last.displayTitle, date].compactMap { $0 }.joined(separator: " · ")
     }
 }

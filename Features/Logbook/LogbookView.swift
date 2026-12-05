@@ -85,7 +85,7 @@ struct LogbookView: View {
     }
 
     private func startNewDive() {
-        newDive = DiveAutofill.newDive(startTime: .now, timeZone: .current, history: dives ?? [])
+        newDive = DiveAutofill.newDive(startTime: .now, timeZone: .current, history: dives ?? [], defaults: env.preferences.logging, units: env.preferences.units)
     }
 
     private func reload() {
@@ -100,6 +100,7 @@ struct LogbookView: View {
 }
 
 private struct DiveRow: View {
+    @Environment(\.dateTimePreferences) private var dateTime
     let dive: DiveLog
     let number: Int?
     let isDuplicateNumber: Bool
@@ -128,7 +129,7 @@ private struct DiveRow: View {
     }
 
     private var subtitle: String {
-        var parts = [dive.startTime.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: dive.timeZone))]
+        var parts = [dateTime.date(dive.startTime, timeZone: dive.timeZone)]
         if let depth = dive.details.maxDepthMeters { parts.append(Formatting.measure(depth, .length, units)) }
         if let duration = dive.details.durationSeconds { parts.append(Formatting.duration(duration)) }
         return parts.joined(separator: " · ")

@@ -28,72 +28,42 @@ struct GearLockerContext {
     ) }
 }
 
-/// One piece of gear: pick from the list, or "Other…" to type it, with the
-/// option to save it to the gear locker.
+/// One piece of gear (BCD, regulator): a pop-up list of the gear locker and
+/// past dives, ending in "Other…" to type one, with the option to save it
+/// to the gear locker.
 struct GearPicker: View {
     let title: LocalizedStringKey
     let kind: GearKind
     @Binding var name: String
     let locker: GearLockerContext
-    @State private var typing = false
-
-    private enum Choice: Hashable { case none, option(String), other }
 
     var body: some View {
-        Picker(title, selection: choice) {
-            Text("None").tag(Choice.none)
-            ForEach(locker.options(for: kind)) { option in
-                Text(option.name).tag(Choice.option(option.name))
-            }
-            Text("Other…").tag(Choice.other)
-        }
-        if choice.wrappedValue == .other {
-            TextField("Type the make and model", text: $name)
-                .onChange(of: name) { oldValue, newValue in
-                    // Keep a pending locker add in step with the typed name.
-                    if locker.isPending(kind, oldValue) {
-                        locker.setPending(kind, oldValue, false)
-                        locker.setPending(kind, newValue, true)
-                    }
-                }
-            SaveToLockerToggle(kind: kind, name: name, locker: locker)
-        }
-    }
-
-    private var choice: Binding<Choice> {
-        Binding(
-            get: {
-                if typing { return .other }
-                if name.isEmpty { return .none }
-                if locker.options(for: kind).contains(where: { $0.name == name }) { return .option(name) }
-                return .other
-            },
-            set: { newValue in
-                switch newValue {
-                case .none:
-                    typing = false
-                    locker.setPending(kind, name, false)
-                    name = ""
-                case .option(let picked):
-                    typing = false
-                    locker.setPending(kind, name, false)
-                    name = picked
-                case .other:
-                    typing = true
-                    if locker.options(for: kind).contains(where: { $0.name == name }) { name = "" }
-                }
-            }
-        )
+        GearMenuRow(title: title, kind: kind, multiple: false, locker: locker, selection: Binding(
+            get: { name.isEmpty ? [] : [name] },
+            set: { name = $0.last ?? "" }
+        ))
     }
 }
 
-/// Extra gear (torch, SMB, camera…): a dropdown with multiple selection
-/// from the gear locker's "Other gear" and past dives, ending in "Other…"
-/// to type a new item.
+/// Several pieces of gear (computers, torches, SMB…): the same pop-up with
+/// multiple selection.
 struct GearListPicker: View {
     let title: LocalizedStringKey
+    var kind: GearKind = .other
     @Binding var items: [String]
     let locker: GearLockerContext
+
+    var body: some View {
+        GearMenuRow(title: title, kind: kind, multiple: true, locker: locker, selection: $items)
+    }
+}
+
+private struct GearMenuRow: View {
+    let title: LocalizedStringKey
+    let kind: GearKind
+    let multiple: Bool
+    let locker: GearLockerContext
+    @Binding var selection: [String]
     @State private var open = false
 
     var body: some View {
@@ -102,28 +72,30 @@ struct GearListPicker: View {
         } label: {
             LabeledContent(title) {
                 Text(summary)
-                    .foregroundStyle(items.isEmpty ? .secondary : .primary)
+                    .foregroundStyle(selection.isEmpty ? .secondary : .primary)
                     .lineLimit(1)
             }
         }
         .foregroundStyle(.primary)
         .sheet(isPresented: $open) {
-            GearMultiSelectSheet(title: title, items: $items, locker: locker)
+            GearSelectSheet(title: title, kind: kind, multiple: multiple, items: $selection, locker: locker)
                 .presentationDetents([.medium, .large])
         }
     }
 
     private var summary: String {
-        switch items.count {
+        switch selection.count {
         case 0: String(localized: "None")
-        case 1, 2: items.joined(separator: ", ")
-        default: String(localized: "\(items.count) items")
+        case 1, 2: selection.joined(separator: ", ")
+        default: String(localized: "\(selection.count) items")
         }
     }
 }
 
-private struct GearMultiSelectSheet: View {
+private struct GearSelectSheet: View {
     let title: LocalizedStringKey
+    let kind: GearKind
+    let multiple: Bool
     @Binding var items: [String]
     let locker: GearLockerContext
     @Environment(\.dismiss) private var dismiss
@@ -134,17 +106,33 @@ private struct GearMultiSelectSheet: View {
 
     /// Locker and past-dive options, plus anything already on this dive.
     private var choices: [String] {
-        var names = locker.options(for: .other).map(\.name)
+        var names = locker.options(for: kind).map(\.name)
         for item in items where !names.contains(where: { $0.caseInsensitiveCompare(item) == .orderedSame }) {
             names.append(item)
         }
         return names
     }
 
+    private var placeholder: LocalizedStringKey {
+        kind == .other ? "Type an item (torch, SMB, camera…)" : "Type the make and model"
+    }
+
     var body: some View {
         NavigationStack {
             List {
                 Section {
+                    if !multiple {
+                        Button {
+                            setSelection([])
+                            dismiss()
+                        } label: {
+                            HStack {
+                                Text("None").foregroundStyle(.primary)
+                                Spacer()
+                                if items.isEmpty { Image(systemName: "checkmark").foregroundStyle(.tint) }
+                            }
+                        }
+                    }
                     if choices.isEmpty {
                         Text("Gear you add here or to your Gear Locker shows up in this list.")
                             .foregroundStyle(.secondary)
@@ -152,16 +140,11 @@ private struct GearMultiSelectSheet: View {
                     ForEach(choices, id: \.self) { name in
                         let selected = items.contains(name)
                         Button {
-                            if selected {
-                                items.removeAll { $0 == name }
-                                locker.setPending(.other, name, false)
-                            } else {
-                                items.append(name)
-                            }
+                            toggle(name, selected: selected)
                         } label: {
                             HStack {
                                 Text(name).foregroundStyle(.primary)
-                                if locker.isPending(.other, name) {
+                                if locker.isPending(kind, name) {
                                     Image(systemName: "archivebox").foregroundStyle(.secondary)
                                         .accessibilityLabel(Text("Saving to Gear Locker"))
                                 }
@@ -177,10 +160,12 @@ private struct GearMultiSelectSheet: View {
                     } label: {
                         Label("Other…", systemImage: "plus.circle")
                     }
+                } footer: {
+                    if multiple { Text("Choose as many as you used.") }
                 }
                 if addingOther {
                     Section {
-                        TextField("Type an item (torch, SMB, camera…)", text: $typed)
+                        TextField(placeholder, text: $typed)
                             .focused($typing)
                             .onSubmit(add)
                             .submitLabel(.done)
@@ -208,41 +193,47 @@ private struct GearMultiSelectSheet: View {
         }
     }
 
+    private func toggle(_ name: String, selected: Bool) {
+        if multiple {
+            if selected {
+                items.removeAll { $0 == name }
+                locker.setPending(kind, name, false)
+            } else {
+                items.append(name)
+            }
+        } else {
+            setSelection(selected ? [] : [name])
+            dismiss()
+        }
+    }
+
+    /// Replaces the selection, dropping locker adds for gear no longer used.
+    private func setSelection(_ new: [String]) {
+        for old in items where !new.contains(old) { locker.setPending(kind, old, false) }
+        items = new
+    }
+
     private func add() {
         let trimmed = typed.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        if !items.contains(where: { $0.caseInsensitiveCompare(trimmed) == .orderedSame }) { items.append(trimmed) }
-        if saveTyped, locker.canSave { locker.setPending(.other, trimmed, true) }
+        let existing = items.first { $0.caseInsensitiveCompare(trimmed) == .orderedSame }
+        if multiple {
+            if existing == nil { items.append(trimmed) }
+        } else {
+            setSelection([existing ?? trimmed])
+        }
+        if saveTyped, locker.canSave { locker.setPending(kind, existing ?? trimmed, true) }
         typed = ""
         saveTyped = false
         addingOther = false
-    }
-}
-
-/// "Save to Gear Locker?" Yes saves the item to the locker when the dive is
-/// saved; No keeps it on this dive only. The locker is part of Pro.
-struct SaveToLockerToggle: View {
-    let kind: GearKind
-    let name: String
-    let locker: GearLockerContext
-
-    var body: some View {
-        Toggle(isOn: Binding(get: { locker.isPending(kind, name) }, set: { locker.setPending(kind, name, $0) })) {
-            VStack(alignment: .leading) {
-                Text("Save to Gear Locker?")
-                if !locker.canSave {
-                    Text("The Gear Locker is part of \(Brand.proName).").font(.caption).foregroundStyle(.secondary)
-                }
-            }
-        }
-        .disabled(!locker.canSave || name.trimmingCharacters(in: .whitespaces).isEmpty)
+        if !multiple { dismiss() }
     }
 }
 
 #Preview("Gear pickers") {
     @Previewable @State var gear = SampleDives.morningReef.gear
     Form {
-        GearPicker(title: "Computer", kind: .computer, name: $gear.computer, locker: .preview)
+        GearListPicker(title: "Computers", kind: .computer, items: $gear.computers, locker: .preview)
         GearPicker(title: "BCD", kind: .bcd, name: $gear.bcd, locker: .preview)
         GearListPicker(title: "Other gear", items: $gear.other, locker: .preview)
     }
@@ -251,7 +242,8 @@ struct SaveToLockerToggle: View {
 #Preview("Gear pickers, dark") {
     @Previewable @State var gear = DiveGear()
     Form {
-        GearPicker(title: "Computer", kind: .computer, name: $gear.computer, locker: .preview)
+        GearListPicker(title: "Computers", kind: .computer, items: $gear.computers, locker: .preview)
+        GearPicker(title: "Regulator", kind: .regulator, name: $gear.regulator, locker: .preview)
     }
     .preferredColorScheme(.dark)
 }

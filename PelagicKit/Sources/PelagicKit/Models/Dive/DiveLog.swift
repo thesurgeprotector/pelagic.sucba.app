@@ -136,6 +136,8 @@ public struct DiveDetails: Codable, Sendable, Equatable {
     /// Repetitive dive surface interval if the user typed one. Normally
     /// worked out from the previous dive instead (`SurfaceInterval`).
     public var surfaceIntervalOverrideSeconds: TimeInterval?
+    /// The course a training dive counts toward.
+    public var course: TrainingCourse?
 
     public init(
         durationSeconds: TimeInterval? = nil,
@@ -145,7 +147,8 @@ public struct DiveDetails: Codable, Sendable, Equatable {
         diveTypes: Set<DiveType> = [],
         safetyStop: SafetyStop? = nil,
         decoStops: [DecoStop] = [],
-        surfaceIntervalOverrideSeconds: TimeInterval? = nil
+        surfaceIntervalOverrideSeconds: TimeInterval? = nil,
+        course: TrainingCourse? = nil
     ) {
         self.durationSeconds = durationSeconds
         self.bottomTimeSeconds = bottomTimeSeconds
@@ -155,6 +158,7 @@ public struct DiveDetails: Codable, Sendable, Equatable {
         self.safetyStop = safetyStop
         self.decoStops = decoStops
         self.surfaceIntervalOverrideSeconds = surfaceIntervalOverrideSeconds
+        self.course = course
     }
 }
 
@@ -174,7 +178,7 @@ public struct SafetyStop: Codable, Sendable, Equatable, Hashable {
     /// The usual stop in the diver's units: 3 minutes at 5 m, or at 15 ft
     /// (4.572 m) for imperial divers, so it reads as a round number.
     public static func standard(for units: UnitPreferences) -> SafetyStop {
-        let depth = units.system == .metric ? 5 : UnitConversion.meters(fromFeet: 15)
+        let depth = units.depth == .metric ? 5 : UnitConversion.meters(fromFeet: 15)
         return SafetyStop(depthMeters: depth, durationSeconds: 180)
     }
 }
@@ -378,7 +382,8 @@ public struct DiveGear: Codable, Sendable, Equatable {
     public var suit: ExposureSuit?
     public var bcd: String
     public var regulator: String
-    public var computer: String
+    /// Every computer worn on the dive (main first). Many divers wear a backup.
+    public var computers: [String]
     public var other: [String]
     /// Gear locker item ids (Pro). Empty for free users.
     public var lockerItemIDs: [UUID]
@@ -389,6 +394,7 @@ public struct DiveGear: Codable, Sendable, Equatable {
         bcd: String = "",
         regulator: String = "",
         computer: String = "",
+        computers: [String] = [],
         other: [String] = [],
         lockerItemIDs: [UUID] = []
     ) {
@@ -396,9 +402,51 @@ public struct DiveGear: Codable, Sendable, Equatable {
         self.suit = suit
         self.bcd = bcd
         self.regulator = regulator
-        self.computer = computer
+        self.computers = computer.isEmpty ? computers : [computer] + computers.filter { $0 != computer }
         self.other = other
         self.lockerItemIDs = lockerItemIDs
+    }
+
+    /// The main computer ("" when none). Setting it replaces the main one
+    /// and keeps any backups.
+    public var computer: String {
+        get { computers.first ?? "" }
+        set {
+            let rest = computers.dropFirst()
+            computers = newValue.isEmpty ? Array(rest) : [newValue] + rest
+        }
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case weightKilograms, suit, bcd, regulator, computers, computer, other, lockerItemIDs
+    }
+
+    /// Lenient: older payloads stored a single `computer`.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        weightKilograms = try c.decodeIfPresent(Double.self, forKey: .weightKilograms)
+        suit = try c.decodeIfPresent(ExposureSuit.self, forKey: .suit)
+        bcd = try c.decodeIfPresent(String.self, forKey: .bcd) ?? ""
+        regulator = try c.decodeIfPresent(String.self, forKey: .regulator) ?? ""
+        if let list = try c.decodeIfPresent([String].self, forKey: .computers) {
+            computers = list
+        } else {
+            let single = try c.decodeIfPresent(String.self, forKey: .computer) ?? ""
+            computers = single.isEmpty ? [] : [single]
+        }
+        other = try c.decodeIfPresent([String].self, forKey: .other) ?? []
+        lockerItemIDs = try c.decodeIfPresent([UUID].self, forKey: .lockerItemIDs) ?? []
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encodeIfPresent(weightKilograms, forKey: .weightKilograms)
+        try c.encodeIfPresent(suit, forKey: .suit)
+        try c.encode(bcd, forKey: .bcd)
+        try c.encode(regulator, forKey: .regulator)
+        try c.encode(computers, forKey: .computers)
+        try c.encode(other, forKey: .other)
+        try c.encode(lockerItemIDs, forKey: .lockerItemIDs)
     }
 }
 
@@ -485,11 +533,21 @@ public struct Coordinate: Codable, Sendable, Equatable, Hashable {
 public struct DivePeople: Codable, Sendable, Equatable {
     /// Buddy names as typed. Friend tagging (user ids) comes with social.
     public var buddies: [String]
+    /// Guide or instructor.
     public var guide: String
+    /// The guide's dive center or company.
+    public var guideCenter: String?
+    /// The agency the instructor number belongs to.
+    public var guideAgency: TrainingAgency?
+    /// The agency's instructor or professional number, as typed.
+    public var guideNumber: String?
 
-    public init(buddies: [String] = [], guide: String = "") {
+    public init(buddies: [String] = [], guide: String = "", guideCenter: String? = nil, guideAgency: TrainingAgency? = nil, guideNumber: String? = nil) {
         self.buddies = buddies
         self.guide = guide
+        self.guideCenter = guideCenter
+        self.guideAgency = guideAgency
+        self.guideNumber = guideNumber
     }
 }
 

@@ -1,5 +1,10 @@
-import Foundation
+import SwiftUI
 import PelagicKit
+
+extension EnvironmentValues {
+    /// The diver's clock and date format, set once at the app root.
+    @Entry var dateTimePreferences = DateTimePreferences()
+}
 
 /// Display strings for stored metric values. Presentation only.
 enum Formatting {
@@ -26,7 +31,7 @@ enum Formatting {
         var name: String
         if let preset = TankPreset.matching(spec) {
             name = preset.name
-        } else if units.system == .imperial, let free = spec.nominalGasVolumeLiters {
+        } else if units.volume == .cubicFeet, let free = spec.nominalGasVolumeLiters {
             name = UnitConversion.cubicFeet(fromLiters: free).formatted(.number.precision(.fractionLength(0))) + " " + units.volumeSymbol
         } else if let liters = spec.waterCapacityLiters {
             name = liters.formatted(.number.precision(.fractionLength(0...1))) + " L"
