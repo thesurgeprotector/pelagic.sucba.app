@@ -87,66 +87,135 @@ struct GearPicker: View {
     }
 }
 
-/// A list of extra gear (torch, SMB, camera…) picked the same way.
+/// Extra gear (torch, SMB, camera…): a dropdown with multiple selection
+/// from the gear locker's "Other gear" and past dives, ending in "Other…"
+/// to type a new item.
 struct GearListPicker: View {
     let title: LocalizedStringKey
     @Binding var items: [String]
     let locker: GearLockerContext
-    @State private var typed = ""
-    @State private var saveTyped = false
+    @State private var open = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(title)
-            ForEach(items, id: \.self) { item in
-                HStack {
-                    Text(item)
-                    if locker.isPending(.other, item) {
-                        Image(systemName: "archivebox").foregroundStyle(.secondary).accessibilityLabel(Text("Saving to Gear Locker"))
+        Button {
+            open = true
+        } label: {
+            LabeledContent(title) {
+                Text(summary)
+                    .foregroundStyle(items.isEmpty ? .secondary : .primary)
+                    .lineLimit(1)
+            }
+        }
+        .foregroundStyle(.primary)
+        .sheet(isPresented: $open) {
+            GearMultiSelectSheet(title: title, items: $items, locker: locker)
+                .presentationDetents([.medium, .large])
+        }
+    }
+
+    private var summary: String {
+        switch items.count {
+        case 0: String(localized: "None")
+        case 1, 2: items.joined(separator: ", ")
+        default: String(localized: "\(items.count) items")
+        }
+    }
+}
+
+private struct GearMultiSelectSheet: View {
+    let title: LocalizedStringKey
+    @Binding var items: [String]
+    let locker: GearLockerContext
+    @Environment(\.dismiss) private var dismiss
+    @State private var addingOther = false
+    @State private var typed = ""
+    @State private var saveTyped = false
+    @FocusState private var typing: Bool
+
+    /// Locker and past-dive options, plus anything already on this dive.
+    private var choices: [String] {
+        var names = locker.options(for: .other).map(\.name)
+        for item in items where !names.contains(where: { $0.caseInsensitiveCompare(item) == .orderedSame }) {
+            names.append(item)
+        }
+        return names
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    if choices.isEmpty {
+                        Text("Gear you add here or to your Gear Locker shows up in this list.")
+                            .foregroundStyle(.secondary)
                     }
-                    Spacer()
+                    ForEach(choices, id: \.self) { name in
+                        let selected = items.contains(name)
+                        Button {
+                            if selected {
+                                items.removeAll { $0 == name }
+                                locker.setPending(.other, name, false)
+                            } else {
+                                items.append(name)
+                            }
+                        } label: {
+                            HStack {
+                                Text(name).foregroundStyle(.primary)
+                                if locker.isPending(.other, name) {
+                                    Image(systemName: "archivebox").foregroundStyle(.secondary)
+                                        .accessibilityLabel(Text("Saving to Gear Locker"))
+                                }
+                                Spacer()
+                                if selected { Image(systemName: "checkmark").foregroundStyle(.tint) }
+                            }
+                        }
+                        .accessibilityAddTraits(selected ? .isSelected : [])
+                    }
                     Button {
-                        items.removeAll { $0 == item }
-                        locker.setPending(.other, item, false)
+                        addingOther = true
+                        typing = true
                     } label: {
-                        Image(systemName: "minus.circle.fill").foregroundStyle(.secondary)
+                        Label("Other…", systemImage: "plus.circle")
                     }
-                    .buttonStyle(.borderless)
-                    .accessibilityLabel(Text("Remove \(item)"))
+                }
+                if addingOther {
+                    Section {
+                        TextField("Type an item (torch, SMB, camera…)", text: $typed)
+                            .focused($typing)
+                            .onSubmit(add)
+                            .submitLabel(.done)
+                        Toggle(isOn: $saveTyped) {
+                            VStack(alignment: .leading) {
+                                Text("Save to Gear Locker?")
+                                if !locker.canSave {
+                                    Text("The Gear Locker is part of \(Brand.proName).").font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                        .disabled(!locker.canSave)
+                        Button("Add Gear", action: add)
+                            .disabled(typed.trimmingCharacters(in: .whitespaces).isEmpty)
+                    } footer: {
+                        Text("Yes adds it to your Gear Locker. No keeps it on this dive only.")
+                    }
                 }
             }
-            let unused = locker.options(for: .other).filter { !items.contains($0.name) }
-            if !unused.isEmpty {
-                Menu {
-                    ForEach(unused) { option in
-                        Button(option.name) { items.append(option.name) }
-                    }
-                } label: {
-                    Label("Add from your gear", systemImage: "plus.circle")
-                }
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
-        }
-        HStack {
-            TextField("Other… (type an item)", text: $typed)
-                .onSubmit(add)
-                .submitLabel(.done)
-            Button("Add", action: add)
-                .buttonStyle(.borderless)
-                .disabled(typed.trimmingCharacters(in: .whitespaces).isEmpty)
-        }
-        if !typed.isEmpty {
-            Toggle("Save to Gear Locker?", isOn: $saveTyped)
-                .disabled(!locker.canSave)
         }
     }
 
     private func add() {
         let trimmed = typed.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        if !items.contains(trimmed) { items.append(trimmed) }
+        if !items.contains(where: { $0.caseInsensitiveCompare(trimmed) == .orderedSame }) { items.append(trimmed) }
         if saveTyped, locker.canSave { locker.setPending(.other, trimmed, true) }
         typed = ""
         saveTyped = false
+        addingOther = false
     }
 }
 
