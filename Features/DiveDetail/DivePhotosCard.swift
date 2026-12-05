@@ -261,14 +261,7 @@ private struct PhotoViewer: View {
         NavigationStack {
             TabView(selection: $current) {
                 ForEach(working) { photo in
-                    Group {
-                        if photo.kind == .video, let assetID = photo.libraryAssetID {
-                            LibraryVideo(assetID: assetID, isCurrent: current == photo.id)
-                        } else {
-                            FullImage(url: store.hasImage(for: photo.id) ? store.imageURL(for: photo.id) : store.thumbnailURL(for: photo.id))
-                        }
-                    }
-                    .tag(Optional(photo.id))
+                    page(for: photo).tag(Optional(photo.id))
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: working.count > 1 ? .automatic : .never))
@@ -312,6 +305,16 @@ private struct PhotoViewer: View {
         .onAppear {
             working = photos
             current = startAt.id
+        }
+    }
+
+    @ViewBuilder
+    private func page(for photo: DivePhoto) -> some View {
+        if photo.kind == .video, let assetID = photo.libraryAssetID {
+            LibraryVideo(assetID: assetID, isCurrent: current == photo.id)
+        } else {
+            let url: URL = store.hasImage(for: photo.id) ? store.imageURL(for: photo.id) : store.thumbnailURL(for: photo.id)
+            FullImage(url: url)
         }
     }
 
