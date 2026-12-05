@@ -5,3 +5,7 @@ IPHONEOS_DEPLOYMENT_TARGET = 18.0
 SWIFT_VERSION = 6.0
 MARKETING_VERSION = 0.1.0
 CURRENT_PROJECT_VERSION = 1
+
+// Photo library: read access only when the diver taps "Find photos from
+// this dive". Adding photos with the picker needs no permission.
+INFOPLIST_KEY_NSPhotoLibraryUsageDescription = Finds the photos you took during a dive so you can add them to the dive's page.

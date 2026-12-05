@@ -1,0 +1,166 @@
+import Foundation
+import Testing
+@testable import PelagicKit
+
+struct DiveProfileTests {
+    private func close(_ a: Double?, _ b: Double, tolerance: Double = 1e-6) -> Bool {
+        guard let a else { return false }
+        return abs(a - b) <= tolerance
+    }
+
+    // MARK: Measured
+
+    @Test func measuredProfileStartsAtZeroAndSorts() throws {
+        let samples = [
+            DiveSample(timeSeconds: 120, depthMeters: 10),
+            DiveSample(timeSeconds: 60, depthMeters: 5, temperatureCelsius: 24),
+            DiveSample(timeSeconds: 180, depthMeters: -0.2),
+        ]
+        let profile = try #require(DiveProfile.measured(samples))
+        #expect(profile.points.map(\.timeSeconds) == [0, 60, 120])
+        // Negative depth (sensor noise at the surface) clamps to 0.
+        #expect(profile.points.last?.depthMeters == 0)
+        #expect(profile.isEstimated == false)
+    }
+
+    @Test func duplicateTimestampsKeepTheLaterSample() throws {
+        let samples = [
+            DiveSample(timeSeconds: 0, depthMeters: 0),
+            DiveSample(timeSeconds: 10, depthMeters: 3),
+            DiveSample(timeSeconds: 10, depthMeters: 4),
+        ]
+        let profile = try #require(DiveProfile.measured(samples))
+        #expect(profile.points.count == 2)
+        #expect(profile.points[1].depthMeters == 4)
+    }
+
+    @Test func fewerThanTwoSamplesIsNoProfile() {
+        #expect(DiveProfile.measured([]) == nil)
+        #expect(DiveProfile.measured([DiveSample(timeSeconds: 0, depthMeters: 5)]) == nil)
+    }
+
+    @Test func ascentRatesArePositiveGoingUp() throws {
+        let profile = try #require(DiveProfile.measured([
+            DiveSample(timeSeconds: 0, depthMeters: 0),
+            DiveSample(timeSeconds: 60, depthMeters: 18),   // 18 m/min down
+            DiveSample(timeSeconds: 120, depthMeters: 9),   // 9 m/min up
+        ]))
+        #expect(profile.points[0].ascentRateMetersPerMinute == 0)
+        #expect(close(profile.points[1].ascentRateMetersPerMinute, -18))
+        #expect(close(profile.points[2].ascentRateMetersPerMinute, 9))
+    }
+
+    @Test func eventsBecomeMarkersAtTheirDepth() throws {
+        let profile = try #require(DiveProfile.make(for: SampleDives.computerLogged))
+        let gasSwitch = try #require(profile.markers.first { $0.event == .gasSwitch(tankIndex: 1) })
+        #expect(gasSwitch.timeSeconds == 36 * 60)
+        #expect(close(gasSwitch.depthMeters, 6))
+        #expect(profile.markers.contains { $0.event == .bookmark })
+    }
+
+    // MARK: Reading
+
+    @Test func summaryValues() throws {
+        let profile = try #require(DiveProfile.make(for: SampleDives.computerLogged))
+        #expect(profile.durationSeconds == 48 * 60)
+        #expect(close(profile.maxDepthMeters, 32))
+        #expect(profile.deepestPoint?.timeSeconds == 150)
+        #expect(profile.temperatureRange == 21...27)
+        #expect(profile.tanksWithPressure == [0, 1])
+    }
+
+    @Test func fastAscentIsFoundAndMerged() throws {
+        let profile = try #require(DiveProfile.make(for: SampleDives.computerLogged))
+        // 12 m → 4 m between 34:00 and 34:36 is about 13 m/min.
+        let fast = profile.fastAscents(limitMetersPerMinute: 10)
+        #expect(fast.count == 1)
+        let stretch = try #require(fast.first)
+        #expect(stretch.startSeconds >= 33 * 60 && stretch.endSeconds <= 35 * 60)
+        #expect(stretch.peakRateMetersPerMinute > 10 && stretch.peakRateMetersPerMinute < 15)
+        // A higher limit finds nothing.
+        #expect(profile.fastAscents(limitMetersPerMinute: 18).isEmpty)
+        #expect(profile.maxAscentRate() > 10)
+    }
+
+    @Test func oneNoisySampleIsNotAFastAscent() throws {
+        // A 1 s blip of 1 m reads as 60 m/min sample to sample, but over a
+        // 30 s window it is far below the limit.
+        var samples = (0...12).map { DiveSample(timeSeconds: Double($0) * 10, depthMeters: 15) }
+        samples.insert(DiveSample(timeSeconds: 61, depthMeters: 14), at: 7)
+        let profile = try #require(DiveProfile.measured(samples))
+        #expect(profile.fastAscents(limitMetersPerMinute: 10).isEmpty)
+    }
+
+    @Test func interpolatesBetweenSamples() throws {
+        let profile = try #require(DiveProfile.measured([
+            DiveSample(timeSeconds: 0, depthMeters: 10, temperatureCelsius: 20, tankPressuresBar: [0: 200]),
+            DiveSample(timeSeconds: 100, depthMeters: 20, temperatureCelsius: 18, tankPressuresBar: [0: 180]),
+        ]))
+        let middle = try #require(profile.point(at: 25))
+        #expect(close(middle.depthMeters, 12.5))
+        #expect(close(middle.temperatureCelsius, 19.5))
+        #expect(close(middle.tankPressuresBar[0], 195))
+        // Clamps outside the dive.
+        #expect(profile.point(at: -5)?.depthMeters == 10)
+        #expect(profile.point(at: 500)?.depthMeters == 20)
+    }
+
+    @Test func downsamplingKeepsTheDeepestPointAndEnds() throws {
+        let samples = (0...3600).map { t in
+            DiveSample(timeSeconds: Double(t), depthMeters: t == 1234 ? 40 : 10 + sin(Double(t) / 50))
+        }
+        let profile = try #require(DiveProfile.measured(samples))
+        let small = profile.downsampled(maxPoints: 300)
+        #expect(small.count <= 300)
+        #expect(small.first?.timeSeconds == 0)
+        #expect(small.last?.timeSeconds == 3600)
+        #expect(small.contains { $0.timeSeconds == 1234 && $0.depthMeters == 40 })
+        // Already small: unchanged.
+        #expect(profile.downsampled(maxPoints: 10_000) == profile.points)
+    }
+
+    // MARK: Estimated
+
+    @Test func manualDiveGetsEstimatedShape() throws {
+        let dive = DiveLog(startTime: .now, details: DiveDetails(durationSeconds: 45 * 60, maxDepthMeters: 18, safetyStop: SafetyStop(depthMeters: 5, durationSeconds: 180)))
+        let profile = try #require(DiveProfile.make(for: dive))
+        #expect(profile.isEstimated)
+        #expect(profile.points.first?.depthMeters == 0)
+        #expect(profile.points.last?.depthMeters == 0)
+        #expect(profile.durationSeconds == 45 * 60)
+        #expect(close(profile.maxDepthMeters, 18))
+        // The safety stop shows as a flat stretch of 3 minutes at 5 m.
+        let atStop = profile.points.filter { $0.depthMeters == 5 }
+        #expect(atStop.count == 2)
+        #expect(close(atStop[1].timeSeconds - atStop[0].timeSeconds, 180))
+        // Times only go forward.
+        #expect(zip(profile.points, profile.points.dropFirst()).allSatisfy { $0.timeSeconds < $1.timeSeconds })
+    }
+
+    @Test func estimateNeedsDepthAndDuration() {
+        #expect(DiveProfile.make(for: SampleDives.blank) == nil)
+        let depthOnly = DiveLog(startTime: .now, details: DiveDetails(maxDepthMeters: 12))
+        #expect(DiveProfile.make(for: depthOnly) == nil)
+    }
+
+    @Test func veryShortDiveStillFitsItsDuration() throws {
+        // 4 minutes to 20 m with a 3 minute stop: the stop and ascent are squeezed.
+        let dive = DiveLog(startTime: .now, details: DiveDetails(durationSeconds: 240, maxDepthMeters: 20, safetyStop: SafetyStop(depthMeters: 5, durationSeconds: 180)))
+        let profile = try #require(DiveProfile.make(for: dive))
+        #expect(profile.durationSeconds == 240)
+        #expect(zip(profile.points, profile.points.dropFirst()).allSatisfy { $0.timeSeconds < $1.timeSeconds })
+    }
+
+    @Test func multilevelEstimateEndsBottomShallower() throws {
+        let dive = DiveLog(startTime: .now, details: DiveDetails(durationSeconds: 50 * 60, maxDepthMeters: 20, averageDepthMeters: 12))
+        let profile = try #require(DiveProfile.make(for: dive))
+        // Corners: surface, max depth, end of bottom, surface.
+        #expect(profile.points.count == 4)
+        #expect(close(profile.points[2].depthMeters, 8))
+    }
+
+    @Test func samplesWinOverEstimate() throws {
+        let profile = try #require(DiveProfile.make(for: SampleDives.morningReef))
+        #expect(profile.isEstimated == false)
+    }
+}

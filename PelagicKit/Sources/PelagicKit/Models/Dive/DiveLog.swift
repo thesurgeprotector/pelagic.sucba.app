@@ -39,6 +39,10 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
     public var source: DiveSource
     /// Depth/temperature/pressure samples over time (empty for most manual dives).
     public var samples: [DiveSample]
+    /// Photos attached to the dive (Pro). Image files live in `PhotoStore`.
+    public var photos: [DivePhoto]
+    /// Species seen (Pro). Free text until the species catalog arrives.
+    public var species: [SpeciesSighting]
 
     public init(
         id: UUID = UUID(),
@@ -55,7 +59,9 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
         notes: DiveNotes = .init(),
         tech: DiveTech = .init(),
         source: DiveSource = .manual,
-        samples: [DiveSample] = []
+        samples: [DiveSample] = [],
+        photos: [DivePhoto] = [],
+        species: [SpeciesSighting] = []
     ) {
         self.id = id
         self.startTime = startTime
@@ -72,10 +78,12 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
         self.tech = tech
         self.source = source
         self.samples = samples
+        self.photos = photos
+        self.species = species
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, startTime, manualNumber, title, timeZoneIdentifier, details, gas, environment, gear, location, people, notes, tech, source, samples
+        case id, startTime, manualNumber, title, timeZoneIdentifier, details, gas, environment, gear, location, people, notes, tech, source, samples, photos, species
     }
 
     /// Decodes leniently: any section missing from older or partial JSON
@@ -97,7 +105,9 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
             notes: try c.decodeIfPresent(DiveNotes.self, forKey: .notes) ?? .init(),
             tech: try c.decodeIfPresent(DiveTech.self, forKey: .tech) ?? .init(),
             source: try c.decodeIfPresent(DiveSource.self, forKey: .source) ?? .manual,
-            samples: try c.decodeIfPresent([DiveSample].self, forKey: .samples) ?? []
+            samples: try c.decodeIfPresent([DiveSample].self, forKey: .samples) ?? [],
+            photos: try c.decodeIfPresent([DivePhoto].self, forKey: .photos) ?? [],
+            species: try c.decodeIfPresent([SpeciesSighting].self, forKey: .species) ?? []
         )
     }
 

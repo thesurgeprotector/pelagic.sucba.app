@@ -1,0 +1,354 @@
+import SwiftUI
+import PelagicKit
+
+// The dive page's free cards: stats, details, gas, tech, conditions, site,
+// gear, buddies and notes. Each hides when it has nothing to show, and
+// offers an "Add" prompt for what is still missing.
+
+/// Two-column grid of big numbers under the hero.
+struct DiveStatsGrid: View {
+    let dive: DiveLog
+    let units: UnitPreferences
+    let surfaceInterval: TimeInterval?
+
+    private var stats: [(LocalizedStringKey, String, String, String?)] {
+        var result: [(LocalizedStringKey, String, String, String?)] = []
+        let d = dive.details
+        if let depth = d.maxDepthMeters {
+            result.append(("Max depth", Formatting.measure(depth, .length, units), "arrow.down.to.line", d.averageDepthMeters.map { String(localized: "Avg \(Formatting.measure($0, .length, units))") }))
+        }
+        if let duration = d.durationSeconds {
+            result.append(("Dive time", Formatting.duration(duration), "clock", d.bottomTimeSeconds.map { String(localized: "Bottom \(Formatting.duration($0))") }))
+        }
+        if let water = dive.environment.bottomTemperatureCelsius ?? dive.samples.compactMap(\.temperatureCelsius).min() {
+            result.append(("Water", Formatting.measure(water, .temperature, units), "thermometer.medium", dive.environment.surfaceTemperatureCelsius.map { String(localized: "Surface \(Formatting.measure($0, .temperature, units))") }))
+        }
+        if let consumption = GasConsumption.forDive(dive) {
+            let rmv = consumption.rmvLitersPerMinute.map { liters in
+                units.volume == .liters
+                    ? liters.formatted(.number.precision(.fractionLength(1))) + " L/min"
+                    : UnitConversion.cubicFeet(fromLiters: liters).formatted(.number.precision(.fractionLength(2))) + " cu ft/min"
+            }
+            result.append(("SAC", Formatting.measure(consumption.sacBarPerMinute, .pressure, units) + "/min", "lungs", rmv.map { String(localized: "RMV \($0)") }))
+        }
+        if let visibility = dive.environment.visibilityMeters {
+            result.append(("Visibility", Formatting.measure(visibility, .length, units), "eye", nil))
+        }
+        if let surfaceInterval {
+            result.append(("Surface interval", Formatting.duration(surfaceInterval), "sun.max", nil))
+        }
+        return result
+    }
+
+    var body: some View {
+        let items = stats
+        if !items.isEmpty {
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                ForEach(Array(items.enumerated()), id: \.offset) { _, stat in
+                    StatCard(label: stat.0, value: stat.1, systemImage: stat.2, detail: stat.3)
+                }
+            }
+        }
+    }
+}
+
+/// A tappable card-sized prompt for something not logged yet.
+struct AddCard: View {
+    let title: LocalizedStringKey
+    let systemImage: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack {
+                Label(title, systemImage: systemImage).font(.headline)
+                Spacer()
+                Image(systemName: "plus.circle.fill").font(.title3)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(.tint)
+    }
+}
+
+struct DetailsCard: View {
+    let dive: DiveLog
+    let units: UnitPreferences
+    let edit: () -> Void
+
+    var body: some View {
+        let d = dive.details
+        let hasRows = !d.diveTypes.isEmpty || d.course != nil || d.safetyStop != nil
+        if hasRows {
+            Card(title: "Dive", systemImage: "water.waves", actionTitle: "Edit", action: edit) {
+                if !d.diveTypes.isEmpty {
+                    FlowLayout {
+                        ForEach(d.diveTypes.map(Labels.diveType).sorted(), id: \.self) { Chip(text: $0) }
+                    }
+                }
+                CardRow("Course", d.course?.displayName)
+                CardRow("Safety stop", d.safetyStop.map { "\(Formatting.duration($0.durationSeconds)) @ \(Formatting.measure($0.depthMeters, .length, units))" })
+            }
+        }
+    }
+}
+
+struct GasCard: View {
+    let dive: DiveLog
+    let units: UnitPreferences
+    let edit: () -> Void
+
+    var body: some View {
+        if !dive.gas.tanks.isEmpty {
+            Card(title: dive.gas.tanks.count > 1 ? "Tanks & Gas" : "Tank & Gas", systemImage: "gauge.with.dots.needle.67percent", actionTitle: "Edit", action: edit) {
+                ForEach(Array(dive.gas.tanks.enumerated()), id: \.offset) { index, tank in
+                    TankRow(tank: tank, label: dive.gas.tanks.count > 1 ? (index == 0 ? String(localized: "Back gas") : String(localized: "Stage \(index)")) : nil, units: units)
+                }
+                TechRows(dive: dive, units: units)
+            }
+        }
+    }
+}
+
+/// One tank: name, gas, and a bar showing how much was breathed.
+private struct TankRow: View {
+    let tank: TankUse
+    let label: String?
+    let units: UnitPreferences
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 2) {
+                    if let label { Text(label).font(.caption).foregroundStyle(.secondary) }
+                    Text(Formatting.tank(tank.tank, units)).font(.subheadline.weight(.medium))
+                }
+                Spacer()
+                Text(Formatting.gas(tank.mix))
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(gasColor.opacity(0.18), in: Capsule())
+                    .foregroundStyle(gasColor)
+            }
+            if let start = tank.startPressureBar {
+                let end = tank.endPressureBar
+                VStack(alignment: .leading, spacing: 4) {
+                    GeometryReader { geo in
+                        let full = max(start, tank.tank.workingPressureBar ?? start)
+                        let remaining = (end ?? start) / full
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(Color(.tertiarySystemFill))
+                            Capsule().fill(gasColor.gradient).frame(width: geo.size.width * max(0.02, min(1, start / full)))
+                                .opacity(0.35)
+                            Capsule().fill(gasColor.gradient).frame(width: geo.size.width * max(0.02, min(1, remaining)))
+                        }
+                    }
+                    .frame(height: 8)
+                    HStack {
+                        Text(Formatting.measure(start, .pressure, units))
+                        Image(systemName: "arrow.right").imageScale(.small)
+                        Text(end.map { Formatting.measure($0, .pressure, units) } ?? "–")
+                        Spacer()
+                        if let end, start > end {
+                            Text("Used \(Formatting.measure(start - end, .pressure, units))")
+                        }
+                    }
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private var gasColor: Color {
+        switch tank.mix.kind {
+        case .air: .blue
+        case .nitrox: .green
+        case .trimix, .heliox: .purple
+        case .oxygen: .teal
+        }
+    }
+}
+
+/// Tech rows inside the gas card. Always shown when present, even without
+/// Pro (lapsed Pro data stays readable).
+private struct TechRows: View {
+    let dive: DiveLog
+    let units: UnitPreferences
+
+    var body: some View {
+        ForEach(Array(dive.details.decoStops.enumerated()), id: \.offset) { index, stop in
+            CardRow("Deco stop \(index + 1)", "\(Formatting.duration(stop.durationSeconds)) @ \(Formatting.measure(stop.depthMeters, .length, units))")
+        }
+        if let low = dive.tech.gradientFactorLow, let high = dive.tech.gradientFactorHigh {
+            CardRow("Gradient factors", "\(low)/\(high)")
+        }
+        CardRow("Tech equipment", dive.tech.equipment.isEmpty ? nil : dive.tech.equipment.joined(separator: ", "))
+    }
+}
+
+struct ConditionsCard: View {
+    let environment: DiveEnvironment
+    let units: UnitPreferences
+    let edit: () -> Void
+
+    var body: some View {
+        if environment != DiveEnvironment() {
+            Card(title: "Conditions", systemImage: "cloud.sun", actionTitle: "Edit", action: edit) {
+                CardRow("Water", environment.water.map(Labels.water))
+                CardRow("Air temp", environment.airTemperatureCelsius.map { Formatting.measure($0, .temperature, units) })
+                CardRow("Current", environment.current.map(Labels.strength))
+                CardRow("Surge", environment.surge.map(Labels.strength))
+                CardRow("Waves", environment.waves.map(Labels.strength))
+                CardRow("Weather", environment.weather.map(Labels.weather))
+            }
+        }
+    }
+}
+
+struct SiteCard: View {
+    let location: DiveLocation
+    let edit: () -> Void
+
+    var body: some View {
+        Card(title: "Site", systemImage: "mappin.and.ellipse", actionTitle: "Edit", action: edit) {
+            CardRow("Site", location.siteName)
+            CardRow("Area", location.region)
+            CardRow("City / town", location.city)
+            CardRow("State / region", location.stateOrRegion)
+            CardRow("Country", location.resolvedCountry().map { "\($0.flag) \($0.name)" } ?? location.country)
+            CardRow("Dive shop or boat", location.operatorName)
+            if let coordinate = location.coordinate {
+                CardRow("Pin", "\(coordinate.latitude.formatted(.number.precision(.fractionLength(4)))), \(coordinate.longitude.formatted(.number.precision(.fractionLength(4))))")
+            }
+        }
+    }
+}
+
+struct GearCard: View {
+    let gear: DiveGear
+    let units: UnitPreferences
+    let edit: () -> Void
+
+    private var items: [(String, String)] {
+        var result: [(String, String)] = []
+        if let suit = gear.suit, suit.kind != .none { result.append((Labels.suit(suit, units: units), "figure.water.fitness")) }
+        if let weight = gear.weightKilograms { result.append((Formatting.measure(weight, .weight, units), "scalemass")) }
+        if !gear.bcd.isEmpty { result.append((gear.bcd, "lifepreserver")) }
+        if !gear.regulator.isEmpty { result.append((gear.regulator, "wind")) }
+        for computer in gear.computers { result.append((computer, "applewatch")) }
+        for other in gear.other { result.append((other, "wrench.and.screwdriver")) }
+        return result
+    }
+
+    var body: some View {
+        Card(title: "Gear", systemImage: "backpack", actionTitle: "Edit", action: edit) {
+            FlowLayout {
+                ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                    Chip(text: item.0, systemImage: item.1)
+                }
+            }
+        }
+    }
+}
+
+struct BuddiesCard: View {
+    let people: DivePeople
+    let edit: () -> Void
+
+    var body: some View {
+        Card(title: "Buddies", systemImage: "person.2", actionTitle: "Edit", action: edit) {
+            if !people.buddies.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(alignment: .top, spacing: 16) {
+                        ForEach(people.buddies, id: \.self) { name in
+                            VStack(spacing: 6) {
+                                InitialsAvatar(name: name, size: 52)
+                                Text(name).font(.caption).lineLimit(1).frame(maxWidth: 72)
+                            }
+                        }
+                    }
+                }
+            }
+            if !people.guide.isEmpty {
+                HStack(spacing: 12) {
+                    InitialsAvatar(name: people.guide, size: 40)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(people.guide).font(.subheadline.weight(.medium))
+                        Text(guideLine).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+        }
+    }
+
+    private var guideLine: String {
+        let number = people.guideNumber.map { number in
+            [people.guideAgency.map { $0 == .other ? "" : $0.shortName } ?? "", number].filter { !$0.isEmpty }.joined(separator: " ")
+        }
+        return [String(localized: "Guide"), people.guideCenter, number].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+}
+
+struct NotesCard: View {
+    let notes: DiveNotes
+    let edit: () -> Void
+
+    var body: some View {
+        Card(title: "Notes", systemImage: "note.text", actionTitle: "Edit", action: edit) {
+            if let rating = notes.rating {
+                HStack(spacing: 2) {
+                    ForEach(1...5, id: \.self) { star in
+                        Image(systemName: star <= rating ? "star.fill" : "star")
+                            .foregroundStyle(star <= rating ? AnyShapeStyle(.yellow) : AnyShapeStyle(.tertiary))
+                    }
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("\(rating) of 5 stars"))
+            }
+            if !notes.text.isEmpty {
+                Text(notes.text).font(.body)
+            }
+            if !notes.tags.isEmpty {
+                FlowLayout {
+                    ForEach(notes.tags, id: \.self) { Chip(text: "#\($0)") }
+                }
+            }
+        }
+    }
+}
+
+#Preview("Info cards") {
+    ScrollView {
+        VStack(spacing: 12) {
+            DiveStatsGrid(dive: SampleDives.morningReef, units: .metric, surfaceInterval: 3600 * 2)
+            DetailsCard(dive: SampleDives.morningReef, units: .metric, edit: {})
+            GasCard(dive: SampleDives.computerLogged, units: .metric, edit: {})
+            ConditionsCard(environment: SampleDives.morningReef.environment, units: .metric, edit: {})
+            GearCard(gear: SampleDives.nightShore.gear, units: .metric, edit: {})
+            BuddiesCard(people: SampleDives.morningReef.people, edit: {})
+            NotesCard(notes: SampleDives.morningReef.notes, edit: {})
+            AddCard(title: "Add notes and rating", systemImage: "note.text", action: {})
+        }
+        .padding()
+    }
+    .background(Color(.systemGroupedBackground))
+}
+
+#Preview("Info cards, imperial, dark") {
+    ScrollView {
+        VStack(spacing: 12) {
+            DiveStatsGrid(dive: SampleDives.morningReef, units: .imperial, surfaceInterval: nil)
+            GasCard(dive: SampleDives.morningReef, units: .imperial, edit: {})
+            GearCard(gear: SampleDives.morningReef.gear, units: .imperial, edit: {})
+        }
+        .padding()
+    }
+    .background(Color(.systemGroupedBackground))
+    .preferredColorScheme(.dark)
+}
