@@ -97,7 +97,7 @@ public struct DiveProfile: Sendable, Equatable {
 
     /// Average descent speed for estimates, m/min. Gentler than a fast
     /// descent so the shape reads as a relaxed dive.
-    static let estimatedDescentMetersPerMinute = 9.0
+    static let estimatedDescentMetersPerMinute = 4.5
     /// Average ascent speed for estimates, m/min. The curve peaks at about
     /// 1.25× this mid-ascent, which stays under the usual 9–10 m/min.
     static let estimatedAscentMetersPerMinute = 7.0

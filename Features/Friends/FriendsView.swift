@@ -11,6 +11,7 @@ struct FriendsView: View {
                 Text("Add friends, tag buddies on your dives, and log shared trips where everyone logs their own dives. This arrives with accounts and sync.")
             }
             .navigationTitle("Friends")
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { ProfileButton() } }
         }
     }
 }

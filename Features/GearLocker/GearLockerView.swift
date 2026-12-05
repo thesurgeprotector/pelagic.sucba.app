@@ -18,6 +18,7 @@ struct GearLockerView: View {
             content
                 .navigationTitle("Gear Locker")
                 .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) { ProfileButton() }
                     if access.canEdit {
                         ToolbarItem(placement: .primaryAction) {
                             Button("Add Gear", systemImage: "plus") { adding = true }

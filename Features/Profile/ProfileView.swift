@@ -4,7 +4,10 @@ import PelagicKit
 /// Profile tab: lifetime totals and the way into Settings. Accounts and
 /// the diver's own profile come with sync.
 struct ProfileView: View {
+    /// Shown from `ProfileButton`: adds a Done button.
+    var isSheet = false
     @Environment(AppEnvironment.self) private var env
+    @Environment(\.dismiss) private var dismiss
     @State private var totals: LogbookTotals?
     @State private var loadError: String?
     @State private var showingSettings = false
@@ -49,6 +52,11 @@ struct ProfileView: View {
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Profile")
+            .toolbar {
+                if isSheet {
+                    ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+                }
+            }
             .sheet(isPresented: $showingSettings) { LogbookSettingsView() }
         }
         .task(id: env.dives.revision) { reload() }

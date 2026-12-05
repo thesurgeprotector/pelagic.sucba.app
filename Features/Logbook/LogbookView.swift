@@ -18,6 +18,7 @@ struct LogbookView: View {
                 .navigationTitle(Brand.appName)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) { ProfileButton() }
                     ToolbarItem(placement: .primaryAction) {
                         Menu("Add", systemImage: "plus") {
                             Button("Log a Dive", systemImage: "square.and.pencil") { startNewDive() }

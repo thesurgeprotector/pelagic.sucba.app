@@ -68,6 +68,8 @@ struct DiveMapView: View {
             }
             .overlay(alignment: .topTrailing) {
                 VStack(spacing: 10) {
+                    ProfileButton()
+                    Divider().frame(width: 24)
                     Button(satellite ? "Map" : "Satellite", systemImage: satellite ? "map" : "globe.americas") { satellite.toggle() }
                     Button("Show All Dives", systemImage: "scope") { fitPins() }
                 }

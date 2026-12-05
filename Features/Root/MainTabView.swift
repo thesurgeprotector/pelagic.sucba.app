@@ -1,9 +1,10 @@
 import SwiftUI
 import PelagicKit
 
-/// The app's tab bar.
+/// The app's tab bar. Profile is a button at the top right of each tab
+/// (`ProfileButton`), which keeps room in the bar for a feed later.
 struct MainTabView: View {
-    enum TabID: Hashable { case log, map, gear, friends, profile }
+    enum TabID: Hashable { case log, map, gear, friends }
     @State private var selection = TabID.log
 
     var body: some View {
@@ -19,9 +20,6 @@ struct MainTabView: View {
             }
             Tab("Friends", systemImage: "person.2", value: .friends) {
                 FriendsView()
-            }
-            Tab("Profile", systemImage: "person.crop.circle", value: .profile) {
-                ProfileView()
             }
         }
     }
