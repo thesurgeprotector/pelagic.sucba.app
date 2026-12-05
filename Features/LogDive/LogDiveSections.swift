@@ -249,6 +249,12 @@ struct LocationFields: View {
     let sites: PastDiveSites
     @State private var pickingPin = false
     @State private var pickingSite = false
+    @State private var autofill = PlaceAutofill()
+    /// A pin the diver just dropped, waiting for its country and state.
+    @State private var droppedPin: Coordinate?
+    /// The typed place, waiting to drop a pin.
+    @State private var typedPlace: [String]?
+    @State private var lookingUp = false
 
     var body: some View {
         Button {
@@ -263,8 +269,8 @@ struct LocationFields: View {
         .sheet(isPresented: $pickingSite) {
             SitePickerView(location: $location, sites: sites)
         }
-        TextField("Country", text: optional(\.country))
-        TextField("State / region", text: optional(\.stateOrRegion))
+        CountryPicker(location: $location)
+        StatePicker(location: $location)
         TextField("City / town", text: optional(\.city))
         TextField("Area (island, bay, reef…)", text: $location.region)
         TextField("Dive shop or boat", text: $location.operatorName)
@@ -274,11 +280,61 @@ struct LocationFields: View {
         Button {
             pickingPin = true
         } label: {
-            Label(location.coordinate == nil ? "Drop a map pin" : "Move map pin", systemImage: "mappin")
+            HStack {
+                Label(location.coordinate == nil ? "Drop a map pin" : "Move map pin", systemImage: "mappin")
+                if lookingUp {
+                    Spacer()
+                    ProgressView().accessibilityLabel(Text("Finding the place"))
+                }
+            }
         }
         .sheet(isPresented: $pickingPin) {
-            PinPickerView(coordinate: $location.coordinate)
+            PinPickerView(coordinate: Binding(
+                get: { location.coordinate },
+                set: { pin in
+                    location.coordinate = pin
+                    autofill.diverPlacedPin(nil, on: &location)
+                    droppedPin = pin
+                }
+            ))
         }
+        .onChange(of: PlaceAutofill.queries(for: location)) { _, queries in
+            typedPlace = queries
+        }
+        .task(id: droppedPin) { await fillFromPin() }
+        .task(id: typedPlace) { await placePinFromTypedPlace() }
+        if let query = autofill.automaticPinQuery, location.coordinate == autofill.automaticPin {
+            Text("Pin placed at \(query). Move it to the exact spot.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    /// A dropped pin fills in the country and state the diver hasn't chosen.
+    private func fillFromPin() async {
+        guard let pin = droppedPin else { return }
+        lookingUp = true
+        defer { lookingUp = false }
+        let place = await PlaceGeocoder.place(at: pin)
+        guard !Task.isCancelled, location.coordinate == pin else { return }
+        autofill.diverPlacedPin(place, on: &location)
+    }
+
+    /// A typed place drops the pin at its most precise part, unless the
+    /// diver placed the pin by hand.
+    private func placePinFromTypedPlace() async {
+        guard let queries = typedPlace, autofill.mayPlacePin(on: location) else { return }
+        if queries.isEmpty {
+            autofill.clearAutomaticPin(on: &location)
+            return
+        }
+        try? await Task.sleep(for: .seconds(1)) // Wait for typing to pause.
+        guard !Task.isCancelled else { return }
+        lookingUp = true
+        defer { lookingUp = false }
+        guard let hit = await PlaceGeocoder.firstMatch(queries), !Task.isCancelled,
+              autofill.mayPlacePin(on: location) else { return }
+        autofill.placedPin(hit.coordinate, from: hit.query, on: &location)
     }
 
     private func optional(_ keyPath: WritableKeyPath<DiveLocation, String?>) -> Binding<String> {

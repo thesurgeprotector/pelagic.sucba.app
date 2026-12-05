@@ -164,7 +164,7 @@ private struct LocationSummary: View {
             Row("Area", location.region)
             Row("City / town", location.city)
             Row("State / region", location.stateOrRegion)
-            Row("Country", location.country)
+            Row("Country", location.resolvedCountry().map { "\($0.flag) \($0.name)" } ?? location.country)
             Row("Dive shop or boat", location.operatorName)
             Button(location.coordinate == nil ? "Add map pin" : "Edit location", action: edit)
         }
