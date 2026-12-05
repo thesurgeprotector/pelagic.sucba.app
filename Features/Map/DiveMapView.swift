@@ -54,12 +54,14 @@ struct DiveMapView: View {
         } else {
             Map(position: $position, selection: $selected) {
                 ForEach(pins) { pin in
-                    Marker(pin.title, systemImage: "water.waves", coordinate: pin.coordinate)
-                        .tint(.teal)
-                        .tag(pin.id)
+                    Annotation(pin.title, coordinate: pin.coordinate, anchor: .bottom) {
+                        DivePin(selected: selected == pin.id)
+                    }
+                    .tag(pin.id)
                 }
             }
-            .mapStyle(satellite ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic))
+            .mapStyle(satellite ? .hybrid : .standard)
+            .onAppear { fitPins() }
             .mapControls {
                 MapCompass()
                 MapScaleView()
@@ -97,19 +99,33 @@ struct DiveMapView: View {
             minLon = min(minLon, c.longitude); maxLon = max(maxLon, c.longitude)
         }
         let center = CLLocationCoordinate2D(latitude: (minLat + maxLat) / 2, longitude: (minLon + maxLon) / 2)
-        let span = MKCoordinateSpan(latitudeDelta: min(170, max(0.2, (maxLat - minLat) * 1.6)), longitudeDelta: min(360, max(0.2, (maxLon - minLon) * 1.6)))
+        let span = MKCoordinateSpan(latitudeDelta: min(170, max(0.4, (maxLat - minLat) * 1.8)), longitudeDelta: min(360, max(0.4, (maxLon - minLon) * 1.8)))
         withAnimation { position = .region(MKCoordinateRegion(center: center, span: span)) }
     }
 
     private func reload() {
         do {
-            let firstLoad = dives == nil
             dives = try env.dives.allDives()
-            if firstLoad { fitPins() }
             loadError = nil
         } catch {
             loadError = error.localizedDescription
         }
+    }
+}
+
+/// A dive pin that always draws, whatever the zoom.
+private struct DivePin: View {
+    let selected: Bool
+
+    var body: some View {
+        Image(systemName: "water.waves")
+            .font(.system(size: selected ? 16 : 12, weight: .bold))
+            .foregroundStyle(.white)
+            .frame(width: selected ? 38 : 28, height: selected ? 38 : 28)
+            .background(Color.teal, in: Circle())
+            .overlay(Circle().stroke(.white, lineWidth: 2))
+            .shadow(radius: 3)
+            .animation(.snappy, value: selected)
     }
 }
 
