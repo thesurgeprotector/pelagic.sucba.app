@@ -15,24 +15,47 @@ final class AppEnvironment {
 
     let entitlements: EntitlementsService
     let backend: Backend
+    let dives: DiveStore
+    let preferences: PreferencesStore
+    /// Set when the on-disk store could not open and dives are kept in
+    /// memory for this session. The logbook shows an error state.
+    let storageError: (any Error)?
 
-    init(entitlements: EntitlementsService, backend: Backend) {
+    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, storageError: (any Error)? = nil) {
         self.entitlements = entitlements
         self.backend = backend
+        self.dives = dives
+        self.preferences = preferences
+        self.storageError = storageError
     }
 
     static func live(bundle: Bundle = .main) -> AppEnvironment {
-        AppEnvironment(
+        let dives: DiveStore
+        var storageError: (any Error)?
+        do {
+            dives = try DiveStore.live()
+        } catch {
+            dives = DiveStore.inMemory()
+            storageError = error
+        }
+        return AppEnvironment(
             entitlements: .defaultForBuild(),
-            backend: loadBackend(from: bundle)
+            backend: loadBackend(from: bundle),
+            dives: dives,
+            preferences: PreferencesStore(),
+            storageError: storageError
         )
     }
 
-    /// For Xcode Previews and tests: Pro on, no backend.
-    static func preview() -> AppEnvironment {
-        AppEnvironment(
+    /// For Xcode Previews and tests: Pro on, no backend, in-memory dives.
+    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric) -> AppEnvironment {
+        let preferences = PreferencesStore(defaults: UserDefaults(suiteName: "preview")!)
+        preferences.units = units
+        return AppEnvironment(
             entitlements: EntitlementsService(source: StubEntitlementSource(tier: .pro), initialTier: .pro),
-            backend: .unavailable(.fileMissing)
+            backend: .unavailable(.fileMissing),
+            dives: DiveStore.inMemory(seed: seed),
+            preferences: preferences
         )
     }
 

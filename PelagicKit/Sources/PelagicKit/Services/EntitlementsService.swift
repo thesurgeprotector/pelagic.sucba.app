@@ -20,6 +20,8 @@ public enum ProFeature: String, CaseIterable, Sendable {
     case tripsAndBuddyDives
     case yearInReview
     case conditions
+    /// Tech diving section: trimix, doubles, stage/deco tanks, deco stops.
+    case techDiving
 }
 
 /// What the user may do with a Pro feature.

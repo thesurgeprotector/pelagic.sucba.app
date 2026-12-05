@@ -42,7 +42,7 @@ Never bury logic that Android or the web will also need inside a view or an Appl
 (The tier is "<display name> Pro"; use `Brand.proName` in UI.)
 
 - **Free:** log dives by hand and edit any field (including the dive title), dive count, file import and dive computer sync, a map pin per dive, export, friends, and sharing dives to Instagram and with friends.
-- **Pro (paid):** everything else: the full interactive profile chart and advanced stats, dive site registry pages, gear locker and maintenance, photos, species, trips and buddy dives, year in review, conditions.
+- **Pro (paid):** everything else: the full interactive profile chart and advanced stats, dive site registry pages, gear locker and maintenance, photos, species, trips and buddy dives, year in review, conditions, the tech diving section (trimix, doubles, stage and deco tanks, deco stops, tech equipment).
 - Every Pro feature checks the one **`EntitlementsService`** (`PelagicKit/Sources/PelagicKit/Services/EntitlementsService.swift`) with `access(to: ProFeature)`. Never check StoreKit, a flag or a user default directly from a feature. Free features are never gated and must not be added to `ProFeature`.
 - Debug builds can switch Pro on and off (`EntitlementsService.debugOverride`). Debug builds start as Pro. Only expose the switch in `#if DEBUG` UI.
 - **If Pro lapses, nothing is deleted or hidden: Pro data becomes read-only** (`FeatureAccess.readOnly`). It stays visible and exportable.

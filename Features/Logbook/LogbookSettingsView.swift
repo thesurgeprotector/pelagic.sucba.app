@@ -1,0 +1,150 @@
+import SwiftUI
+import PelagicKit
+
+/// Dive numbering, units, and date and time format.
+struct LogbookSettingsView: View {
+    @Environment(AppEnvironment.self) private var env
+    @Environment(\.dismiss) private var dismiss
+    @State private var startingNumber = DiveNumbering.defaultStartingNumber
+    @State private var confirmingReset = false
+    @State private var errorMessage: String?
+
+    var body: some View {
+        @Bindable var preferences = env.preferences
+        NavigationStack {
+            Form {
+                Section {
+                    Stepper(value: $startingNumber, in: 0...99_999) {
+                        LabeledContent("First dive number") {
+                            TextField("1", value: $startingNumber, format: .number.grouping(.never))
+                                .keyboardType(.numberPad)
+                                .multilineTextAlignment(.trailing)
+                                .frame(maxWidth: 90)
+                        }
+                    }
+                    Button("Number every dive automatically") { confirmingReset = true }
+                } header: {
+                    Text("Dive Numbers")
+                } footer: {
+                    Text("Coming from another logbook? Set the number of your first dive here and every dive renumbers to match.")
+                }
+
+                Section {
+                    Picker("Depth and distance", selection: $preferences.units.depth) {
+                        Text("Meters").tag(UnitPreferences.DistanceSystem.metric)
+                        Text("Feet").tag(UnitPreferences.DistanceSystem.imperial)
+                    }
+                    Picker("Temperature", selection: $preferences.units.temperature) {
+                        Text(verbatim: "°C").tag(UnitPreferences.TemperatureUnit.celsius)
+                        Text(verbatim: "°F").tag(UnitPreferences.TemperatureUnit.fahrenheit)
+                    }
+                    Picker("Tank pressure", selection: $preferences.units.pressure) {
+                        Text(verbatim: "bar").tag(UnitPreferences.PressureUnit.bar)
+                        Text(verbatim: "psi").tag(UnitPreferences.PressureUnit.psi)
+                    }
+                    Picker("Weight", selection: $preferences.units.weight) {
+                        Text(verbatim: "kg").tag(UnitPreferences.WeightUnit.kilograms)
+                        Text(verbatim: "lb").tag(UnitPreferences.WeightUnit.pounds)
+                    }
+                    Picker("Gas volume", selection: $preferences.units.volume) {
+                        Text("Liters").tag(UnitPreferences.VolumeUnit.liters)
+                        Text("Cubic feet").tag(UnitPreferences.VolumeUnit.cubicFeet)
+                    }
+                    Button("Use All Metric") { preferences.units = .metric }
+                        .disabled(preferences.units == .metric)
+                    Button("Use All Imperial") { preferences.units = .imperial }
+                        .disabled(preferences.units == .imperial)
+                } header: {
+                    Text("Units")
+                } footer: {
+                    Text("Dives are saved in metric, so switching units never changes your data.")
+                }
+
+                Section {
+                    Picker("Clock", selection: $preferences.dateTime.clock) {
+                        Text("Phone Setting").tag(DateTimePreferences.Clock.system)
+                        Text("12-hour").tag(DateTimePreferences.Clock.twelveHour)
+                        Text("24-hour").tag(DateTimePreferences.Clock.twentyFourHour)
+                    }
+                    Picker("Date format", selection: $preferences.dateTime.dateOrder) {
+                        Text("Phone Setting").tag(DateTimePreferences.DateOrder.system)
+                        ForEach([DateTimePreferences.DateOrder.dayMonthYear, .monthDayYear, .yearMonthDay], id: \.self) { order in
+                            Text(verbatim: DateTimePreferences(dateOrder: order).date(Self.sampleDate, timeZone: .current)).tag(order)
+                        }
+                    }
+                    Picker("First day of week", selection: $preferences.firstWeekday) {
+                        Text("Phone Setting").tag(FirstWeekday.system)
+                        Text("Sunday").tag(FirstWeekday.sunday)
+                        Text("Monday").tag(FirstWeekday.monday)
+                        Text("Saturday").tag(FirstWeekday.saturday)
+                    }
+                    LabeledContent("Example", value: preferences.dateTime.dateAndTime(Self.sampleDate, timeZone: .current))
+                } header: {
+                    Text("Date and Time")
+                } footer: {
+                    Text("Dive times always show in the time zone where you dived.")
+                }
+
+                Section {
+                    NavigationLink("New Dive Defaults") {
+                        NewDiveDefaultsView(defaults: $preferences.logging, units: preferences.units)
+                    }
+                } footer: {
+                    Text("Dive type, water, tank, gas and safety stop that every new dive starts with.")
+                }
+
+                Section("Appearance") {
+                    Picker("Appearance", selection: $preferences.appearance) {
+                        Text("Phone Setting").tag(AppAppearance.system)
+                        Text("Light").tag(AppAppearance.light)
+                        Text("Dark").tag(AppAppearance.dark)
+                    }
+                    .pickerStyle(.segmented)
+                }
+
+                if let errorMessage {
+                    Section { Label(errorMessage, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
+                }
+            }
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+            .onAppear { startingNumber = env.dives.startingNumber }
+            .onChange(of: startingNumber) { _, newValue in
+                guard newValue != env.dives.startingNumber else { return }
+                perform { try env.dives.setStartingNumber(newValue) }
+            }
+            .confirmationDialog("Number every dive automatically?", isPresented: $confirmingReset, titleVisibility: .visible) {
+                Button("Clear Typed Numbers", role: .destructive) {
+                    perform { try env.dives.clearManualNumbers() }
+                }
+            } message: {
+                Text("Numbers you typed on single dives are cleared, and every dive counts on from the first dive number.")
+            }
+        }
+    }
+
+    /// 5 December, mid-afternoon, so day and month can't be mixed up.
+    private static let sampleDate = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 5, hour: 14, minute: 7)) ?? .now
+
+    private func perform(_ action: () throws -> Void) {
+        do {
+            try action()
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+}
+
+#Preview("Settings") {
+    LogbookSettingsView().environment(AppEnvironment.preview())
+}
+
+#Preview("Settings, dark") {
+    LogbookSettingsView().environment(AppEnvironment.preview()).preferredColorScheme(.dark)
+}

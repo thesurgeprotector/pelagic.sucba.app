@@ -15,7 +15,12 @@ let package = Package(
         .library(name: "PelagicKit", targets: ["PelagicKit"]),
     ],
     targets: [
-        .target(name: "PelagicKit"),
+        .target(
+            name: "PelagicKit",
+            // Subdivisions.json: state/province lists from Unicode CLDR
+            // (Unicode License v3, notice in CLDR-LICENSE.txt).
+            resources: [.process("Resources")]
+        ),
         .testTarget(name: "PelagicKitTests", dependencies: ["PelagicKit"]),
     ]
 )
