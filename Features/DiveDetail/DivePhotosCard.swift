@@ -1,11 +1,14 @@
 import SwiftUI
 import PhotosUI
 import Photos
+import AVKit
+import UniformTypeIdentifiers
 import PelagicKit
 
-/// Photos on the dive page (Pro). Pro adds from the picker or from the
-/// library photos taken during the dive. Without Pro, photos already added
-/// stay visible (read-only) and nothing new can be added.
+/// Photos and videos on the dive page (Pro). Pro adds from the picker or
+/// from library items taken during the dive. Photos are copied; videos link
+/// to the clip in the photo library. Without Pro, what was added stays
+/// visible (read-only) and nothing new can be added.
 struct DivePhotosCard: View {
     let dive: DiveLog
     let access: FeatureAccess
@@ -24,13 +27,13 @@ struct DivePhotosCard: View {
         if photos.isEmpty && !access.canEdit {
             lockedTeaser
         } else {
-            Card(title: "Photos", systemImage: "photo.on.rectangle.angled") {
+            Card(title: "Photos & Videos", systemImage: "photo.on.rectangle.angled") {
                 if !photos.isEmpty || importing > 0 {
                     PhotoGrid(photos: photos, pending: importing, store: store) { viewing = $0 }
                 }
                 if access.canEdit {
                     if photos.isEmpty && importing == 0 {
-                        Text("Add the shots from this dive. They stay on this phone and sync once your account is set up.")
+                        Text("Add the shots and clips from this dive. Photos are copied into the app; videos link to the clip in your Photos library.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -38,8 +41,8 @@ struct DivePhotosCard: View {
                         Task { await addFromLibrary(ids) }
                     }
                     HStack {
-                        PhotosPicker(selection: $pickerItems, maxSelectionCount: 30, matching: .images, photoLibrary: .shared()) {
-                            Label("Add Photos", systemImage: "plus")
+                        PhotosPicker(selection: $pickerItems, maxSelectionCount: 30, matching: .any(of: [.images, .videos]), photoLibrary: .shared()) {
+                            Label("Add Photos & Videos", systemImage: "plus")
                                 .font(.subheadline.weight(.semibold))
                                 .padding(.horizontal, 14)
                                 .padding(.vertical, 8)
@@ -100,6 +103,11 @@ struct DivePhotosCard: View {
         for item in items {
             defer { importing -= 1 }
             do {
+                if item.supportedContentTypes.contains(where: { $0.conforms(to: .movie) }) {
+                    guard let id = item.itemIdentifier, let video = try await linkVideo(id) else { failures += 1; continue }
+                    added.append(video)
+                    continue
+                }
                 guard let data = try await item.loadTransferable(type: Data.self) else { failures += 1; continue }
                 added.append(try await saveFile(data: data, assetID: item.itemIdentifier))
             } catch {
@@ -116,6 +124,11 @@ struct DivePhotosCard: View {
         for id in ids {
             defer { importing -= 1 }
             do {
+                if LibraryPhotoFinder.isVideo(id) {
+                    guard let video = try await linkVideo(id) else { failures += 1; continue }
+                    added.append(video)
+                    continue
+                }
                 guard let data = await LibraryPhotoFinder.imageData(for: id) else { failures += 1; continue }
                 added.append(try await saveFile(data: data, assetID: id))
             } catch {
@@ -124,6 +137,20 @@ struct DivePhotosCard: View {
         }
         finder.reset()
         commit(added, failures: failures)
+    }
+
+    /// Links a library video: needs photo library access to read its poster
+    /// frame and length, and later to play it.
+    private func linkVideo(_ id: String) async throws -> DivePhoto? {
+        guard await LibraryPhotoFinder.requestAccess() else {
+            errorMessage = String(localized: "Allow photo library access in Settings to link videos.")
+            return nil
+        }
+        guard let info = await LibraryPhotoFinder.videoInfo(for: id) else { return nil }
+        let store = self.store
+        return try await Task.detached(priority: .userInitiated) {
+            try store.addVideoLink(libraryAssetID: id, posterImageData: info.posterData, takenAt: info.takenAt, durationSeconds: info.duration, pixelWidth: info.width, pixelHeight: info.height)
+        }.value
     }
 
     /// File work off the main actor.
@@ -136,7 +163,7 @@ struct DivePhotosCard: View {
     }
 
     private func commit(_ added: [DivePhoto], failures: Int) {
-        errorMessage = failures > 0 ? String(localized: "\(failures) photos couldn't be added.") : nil
+        if failures > 0 { errorMessage = errorMessage ?? String(localized: "\(failures) items couldn't be added.") } else { errorMessage = nil }
         guard !added.isEmpty else { return }
         var copy = dive
         let known = Set(copy.photos.compactMap(\.libraryAssetID))
@@ -158,6 +185,18 @@ private struct PhotoGrid: View {
             ForEach(photos) { photo in
                 Button { open(photo) } label: {
                     Thumbnail(url: store.thumbnailURL(for: photo.id))
+                        .overlay(alignment: .bottomLeading) {
+                            if photo.kind == .video {
+                                HStack(spacing: 3) {
+                                    Image(systemName: "play.fill")
+                                    if let seconds = photo.durationSeconds { Text(Formatting.elapsed(seconds)) }
+                                }
+                                .font(.caption2.weight(.semibold).monospacedDigit())
+                                .foregroundStyle(.white)
+                                .shadow(radius: 2)
+                                .padding(6)
+                            }
+                        }
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(photo.caption.isEmpty ? Text("Photo") : Text(photo.caption))
@@ -222,8 +261,14 @@ private struct PhotoViewer: View {
         NavigationStack {
             TabView(selection: $current) {
                 ForEach(working) { photo in
-                    FullImage(url: store.hasImage(for: photo.id) ? store.imageURL(for: photo.id) : store.thumbnailURL(for: photo.id))
-                        .tag(Optional(photo.id))
+                    Group {
+                        if photo.kind == .video, let assetID = photo.libraryAssetID {
+                            LibraryVideo(assetID: assetID, isCurrent: current == photo.id)
+                        } else {
+                            FullImage(url: store.hasImage(for: photo.id) ? store.imageURL(for: photo.id) : store.thumbnailURL(for: photo.id))
+                        }
+                    }
+                    .tag(Optional(photo.id))
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: working.count > 1 ? .automatic : .never))
@@ -238,7 +283,7 @@ private struct PhotoViewer: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
                 ToolbarItemGroup(placement: .primaryAction) {
-                    if let photo = currentPhoto, store.hasImage(for: photo.id) {
+                    if let photo = currentPhoto, photo.kind == .photo, store.hasImage(for: photo.id) {
                         ShareLink(item: store.imageURL(for: photo.id)) { Label("Share", systemImage: "square.and.arrow.up") }
                     }
                     if canEdit {
@@ -252,8 +297,8 @@ private struct PhotoViewer: View {
                     }
                 }
             }
-            .confirmationDialog("Remove this photo from the dive?", isPresented: $confirmingDelete, titleVisibility: .visible) {
-                Button("Remove Photo", role: .destructive) { removeCurrent() }
+            .confirmationDialog(currentPhoto?.kind == .video ? "Remove this video from the dive?" : "Remove this photo from the dive?", isPresented: $confirmingDelete, titleVisibility: .visible) {
+                Button("Remove", role: .destructive) { removeCurrent() }
             } message: {
                 Text("The copy in your photo library is not touched.")
             }
@@ -361,7 +406,7 @@ final class LibraryPhotoFinder {
             return
         }
         let options = PHFetchOptions()
-        options.predicate = NSPredicate(format: "mediaType == %d AND creationDate >= %@ AND creationDate <= %@", PHAssetMediaType.image.rawValue, window.start as NSDate, window.end as NSDate)
+        options.predicate = NSPredicate(format: "(mediaType == %d OR mediaType == %d) AND creationDate >= %@ AND creationDate <= %@", PHAssetMediaType.image.rawValue, PHAssetMediaType.video.rawValue, window.start as NSDate, window.end as NSDate)
         options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
         let result = PHAsset.fetchAssets(with: options)
         let known = Set(dive.photos.compactMap(\.libraryAssetID))
@@ -370,6 +415,31 @@ final class LibraryPhotoFinder {
             if !known.contains(asset.localIdentifier) { ids.append(asset.localIdentifier) }
         }
         state = ids.isEmpty ? .nothingFound : .found(ids)
+    }
+
+    /// Asks for library access if not decided yet. True when allowed.
+    static func requestAccess() async -> Bool {
+        let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
+        return status == .authorized || status == .limited
+    }
+
+    nonisolated static func isVideo(_ localIdentifier: String) -> Bool {
+        PHAsset.fetchAssets(withLocalIdentifiers: [localIdentifier], options: nil).firstObject?.mediaType == .video
+    }
+
+    struct VideoInfo: Sendable {
+        let posterData: Data?
+        let takenAt: Date?
+        let duration: Double
+        let width: Int
+        let height: Int
+    }
+
+    /// Length, size, date and a poster frame for a library video.
+    nonisolated static func videoInfo(for localIdentifier: String) async -> VideoInfo? {
+        guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [localIdentifier], options: nil).firstObject, asset.mediaType == .video else { return nil }
+        let poster = await thumbnail(for: localIdentifier, side: 400)
+        return VideoInfo(posterData: poster?.jpegData(compressionQuality: 0.85), takenAt: asset.creationDate, duration: asset.duration, width: asset.pixelWidth, height: asset.pixelHeight)
     }
 
     /// The original image bytes, downloading from iCloud if needed.
@@ -402,6 +472,55 @@ final class LibraryPhotoFinder {
     }
 }
 
+/// A linked library video, played in place. Says so plainly when the clip
+/// is not in this phone's library (deleted, or another device).
+private struct LibraryVideo: View {
+    let assetID: String
+    let isCurrent: Bool
+    @State private var player: AVPlayer?
+    @State private var missing = false
+
+    var body: some View {
+        ZStack {
+            if let player {
+                VideoPlayer(player: player)
+            } else if missing {
+                ContentUnavailableView("Video not on this phone", systemImage: "video.slash", description: Text("It links to a clip in your Photos library that this phone can't find."))
+                    .foregroundStyle(.white)
+            } else {
+                ProgressView().tint(.white)
+            }
+        }
+        .task(id: assetID) {
+            guard await LibraryPhotoFinder.requestAccess(), let item = await Self.playerItem(for: assetID) else {
+                missing = true
+                return
+            }
+            player = AVPlayer(playerItem: item)
+        }
+        .onChange(of: isCurrent) { _, current in
+            if !current { player?.pause() }
+        }
+        .onDisappear { player?.pause() }
+    }
+
+    /// Carries a player item out of PhotoKit's callback queue.
+    private struct ItemBox: @unchecked Sendable { let item: AVPlayerItem? }
+
+    private static func playerItem(for id: String) async -> AVPlayerItem? {
+        guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject else { return nil }
+        let options = PHVideoRequestOptions()
+        options.isNetworkAccessAllowed = true
+        options.deliveryMode = .automatic
+        let box: ItemBox = await withCheckedContinuation { continuation in
+            PHImageManager.default().requestPlayerItem(forVideo: asset, options: options) { @Sendable item, _ in
+                continuation.resume(returning: ItemBox(item: item))
+            }
+        }
+        return box.item
+    }
+}
+
 /// "Found 6 photos from this dive" with previews and Add All.
 private struct LibrarySuggestions: View {
     let finder: LibraryPhotoFinder
@@ -418,7 +537,7 @@ private struct LibrarySuggestions: View {
                 Text("Looking for photos from this dive…").font(.subheadline).foregroundStyle(.secondary)
             }
         case .nothingFound:
-            Label("No other photos from this dive's time in your library.", systemImage: "photo.badge.checkmark")
+            Label("No other photos or videos from this dive's time in your library.", systemImage: "photo.badge.checkmark")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         case .denied:
@@ -433,7 +552,7 @@ private struct LibrarySuggestions: View {
         case .found(let ids):
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text("\(ids.count) photos taken during this dive").font(.subheadline.weight(.semibold))
+                    Text("\(ids.count) photos and videos from this dive").font(.subheadline.weight(.semibold))
                     Spacer()
                     Button("Add All") { add(ids) }
                         .font(.subheadline.weight(.semibold))

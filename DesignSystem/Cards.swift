@@ -90,11 +90,24 @@ struct StatCard: View {
 /// A rounded tag, e.g. a piece of gear or a dive type.
 struct Chip: View {
     let text: String
-    var systemImage: String? = nil
+    var icon: Image? = nil
+
+    init(text: String, systemImage: String? = nil) {
+        self.text = text
+        self.icon = systemImage.map { Image(systemName: $0) }
+    }
+
+    /// A chip with a drawn icon from the asset catalog (template image).
+    init(text: String, icon: Image) {
+        self.text = text
+        self.icon = icon
+    }
 
     var body: some View {
         HStack(spacing: 5) {
-            if let systemImage { Image(systemName: systemImage).imageScale(.small) }
+            if let icon {
+                icon.resizable().scaledToFit().frame(width: 16, height: 16)
+            }
             Text(text)
         }
         .font(.subheadline)

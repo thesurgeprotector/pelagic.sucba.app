@@ -23,8 +23,12 @@ struct DiveHero: View {
             )
             .allowsHitTesting(false)
             titleBlock
-                .padding(.horizontal, 20)
+                .padding(.leading, 20)
+                .padding(.trailing, 72)
                 .padding(.bottom, 20)
+            cornerButton
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                .padding(16)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
@@ -44,15 +48,6 @@ struct DiveHero: View {
                 }
             }
             .mapStyle(.imagery(elevation: .realistic))
-            .overlay(alignment: .topTrailing) {
-                Button("Open map", systemImage: "arrow.up.left.and.arrow.down.right", action: openMap)
-                    .labelStyle(.iconOnly)
-                    .font(.subheadline.weight(.semibold))
-                    .padding(10)
-                    .background(.ultraThinMaterial, in: Circle())
-                    .padding(.top, 110)
-                    .padding(.trailing, 16)
-            }
             .onTapGesture(perform: openMap)
         } else {
             ZStack {
@@ -62,18 +57,26 @@ struct DiveHero: View {
                     .foregroundStyle(.white.opacity(0.12))
                     .offset(x: 90, y: -30)
             }
-            .overlay(alignment: .topTrailing) {
-                Button(action: addLocation) {
-                    Label("Add location", systemImage: "mappin.and.ellipse")
-                        .font(.subheadline.weight(.semibold))
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 8)
-                        .background(.ultraThinMaterial, in: Capsule())
-                }
+        }
+    }
+
+    /// Bottom-right: full-screen map, or "Add location" when there's no pin.
+    @ViewBuilder
+    private var cornerButton: some View {
+        if dive.location.coordinate != nil {
+            Button("Open map", systemImage: "arrow.up.left.and.arrow.down.right", action: openMap)
+                .labelStyle(.iconOnly)
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.white)
-                .padding(.top, 110)
-                .padding(.trailing, 16)
-            }
+                .padding(11)
+                .background(.ultraThinMaterial, in: Circle())
+        } else {
+            Button("Add location", systemImage: "mappin.and.ellipse", action: addLocation)
+                .labelStyle(.iconOnly)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
+                .padding(11)
+                .background(.ultraThinMaterial, in: Circle())
         }
     }
 

@@ -121,45 +121,58 @@ private struct DivePage: View {
         }
     }
 
-    @ViewBuilder
+    /// Cards in the order chosen in Settings (Dive Page).
     private var cards: some View {
-        DiveStatsGrid(dive: dive, units: units, surfaceInterval: SurfaceInterval.seconds(for: dive, in: allDives))
-
-        if let profile = DiveProfile.make(for: dive) {
-            DiveProfileCard(profile: profile, tanks: dive.gas.tanks, units: units, ascentLimit: env.preferences.ascentRateLimitMetersPerMinute, access: env.entitlements.access(to: .profileChart))
-        } else {
-            AddCard(title: "Add depth and time for a profile", systemImage: "chart.xyaxis.line") { edit(.details) }
+        ForEach(env.preferences.divePage.visibleCards) { card in
+            self.card(card)
         }
+    }
 
-        DivePhotosCard(dive: dive, access: env.entitlements.access(to: .photos), store: env.photos, save: save)
-        DiveSpeciesCard(dive: dive, otherDives: otherDives, access: env.entitlements.access(to: .species), save: save)
-
-        if dive.people == DivePeople() {
-            AddCard(title: "Add buddies", systemImage: "person.2") { edit(.people) }
-        } else {
-            BuddiesCard(people: dive.people) { edit(.people) }
-        }
-
-        if dive.notes == DiveNotes() {
-            AddCard(title: "Add notes and rating", systemImage: "note.text") { edit(.notes) }
-        } else {
-            NotesCard(notes: dive.notes) { edit(.notes) }
-        }
-
-        if dive.gear == DiveGear() {
-            AddCard(title: "Add gear", systemImage: "backpack") { edit(.gear) }
-        } else {
-            GearCard(gear: dive.gear, units: units) { edit(.gear) }
-        }
-
-        GasCard(dive: dive, units: units) { edit(.gas) }
-        DetailsCard(dive: dive, units: units) { edit(.details) }
-        ConditionsCard(environment: dive.environment, units: units) { edit(.environment) }
-
-        if dive.location.isEmpty {
-            AddCard(title: "Add location", systemImage: "mappin.and.ellipse") { edit(.location) }
-        } else {
-            SiteCard(location: dive.location) { edit(.location) }
+    @ViewBuilder
+    private func card(_ card: DivePageLayout.Card) -> some View {
+        switch card {
+        case .stats:
+            DiveStatsGrid(dive: dive, stats: env.preferences.divePage.stats, units: units, surfaceInterval: SurfaceInterval.seconds(for: dive, in: allDives))
+        case .profile:
+            if let profile = DiveProfile.make(for: dive) {
+                DiveProfileCard(profile: profile, tanks: dive.gas.tanks, units: units, ascentLimit: env.preferences.ascentRateLimitMetersPerMinute, access: env.entitlements.access(to: .profileChart))
+            } else {
+                AddCard(title: "Add depth and time for a profile", systemImage: "chart.xyaxis.line") { edit(.details) }
+            }
+        case .gas:
+            GasCard(dive: dive, units: units) { edit(.gas) }
+        case .gear:
+            if dive.gear == DiveGear() {
+                AddCard(title: "Add gear", systemImage: "backpack") { edit(.gear) }
+            } else {
+                GearCard(gear: dive.gear, units: units) { edit(.gear) }
+            }
+        case .diveType:
+            DetailsCard(dive: dive, units: units) { edit(.details) }
+        case .conditions:
+            ConditionsCard(environment: dive.environment, units: units) { edit(.environment) }
+        case .photos:
+            DivePhotosCard(dive: dive, access: env.entitlements.access(to: .photos), store: env.photos, save: save)
+        case .species:
+            DiveSpeciesCard(dive: dive, otherDives: otherDives, access: env.entitlements.access(to: .species), save: save)
+        case .buddies:
+            if dive.people == DivePeople() {
+                AddCard(title: "Add buddies", systemImage: "person.2") { edit(.people) }
+            } else {
+                BuddiesCard(people: dive.people) { edit(.people) }
+            }
+        case .notes:
+            if dive.notes == DiveNotes() {
+                AddCard(title: "Add notes and rating", systemImage: "note.text") { edit(.notes) }
+            } else {
+                NotesCard(notes: dive.notes) { edit(.notes) }
+            }
+        case .site:
+            if dive.location.isEmpty {
+                AddCard(title: "Add location", systemImage: "mappin.and.ellipse") { edit(.location) }
+            } else {
+                SiteCard(location: dive.location) { edit(.location) }
+            }
         }
     }
 

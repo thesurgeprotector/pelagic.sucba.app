@@ -40,6 +40,18 @@ public struct PhotoStore: Sendable {
         return photo
     }
 
+    /// Links a video from the photo library: keeps a poster thumbnail made
+    /// from `posterImageData` (any image ImageIO reads) and the details the
+    /// library gave. The clip itself stays in the library.
+    public func addVideoLink(libraryAssetID: String, posterImageData: Data?, takenAt: Date?, durationSeconds: Double?, pixelWidth: Int?, pixelHeight: Int?, now: Date = .now) throws -> DivePhoto {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let video = DivePhoto(kind: .video, takenAt: takenAt, addedAt: now, pixelWidth: pixelWidth, pixelHeight: pixelHeight, libraryAssetID: libraryAssetID, durationSeconds: durationSeconds)
+        if let posterImageData, let thumbnail = Self.thumbnail(of: posterImageData, maxPixels: Self.thumbnailMaxPixels) {
+            try thumbnail.write(to: thumbnailURL(for: video.id), options: .atomic)
+        }
+        return video
+    }
+
     public func imageURL(for id: UUID) -> URL {
         directory.appendingPathComponent(id.uuidString, isDirectory: false)
     }

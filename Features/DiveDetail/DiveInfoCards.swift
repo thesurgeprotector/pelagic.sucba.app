@@ -5,47 +5,49 @@ import PelagicKit
 // gear, buddies and notes. Each hides when it has nothing to show, and
 // offers an "Add" prompt for what is still missing.
 
-/// Two-column grid of big numbers under the hero.
+/// Two-column grid of big numbers under the hero, in the order the diver
+/// chose in Settings. Stats with no value are skipped.
 struct DiveStatsGrid: View {
     let dive: DiveLog
+    let stats: [DivePageLayout.Stat]
     let units: UnitPreferences
     let surfaceInterval: TimeInterval?
 
-    private var stats: [(LocalizedStringKey, String, String, String?)] {
-        var result: [(LocalizedStringKey, String, String, String?)] = []
+    private struct Item { let label: LocalizedStringKey; let value: String; let symbol: String; let detail: String? }
+
+    private func item(_ stat: DivePageLayout.Stat) -> Item? {
         let d = dive.details
-        if let depth = d.maxDepthMeters {
-            result.append(("Max depth", Formatting.measure(depth, .length, units), "arrow.down.to.line", d.averageDepthMeters.map { String(localized: "Avg \(Formatting.measure($0, .length, units))") }))
-        }
-        if let duration = d.durationSeconds {
-            result.append(("Dive time", Formatting.duration(duration), "clock", d.bottomTimeSeconds.map { String(localized: "Bottom \(Formatting.duration($0))") }))
-        }
-        if let water = dive.environment.bottomTemperatureCelsius ?? dive.samples.compactMap(\.temperatureCelsius).min() {
-            result.append(("Water", Formatting.measure(water, .temperature, units), "thermometer.medium", dive.environment.surfaceTemperatureCelsius.map { String(localized: "Surface \(Formatting.measure($0, .temperature, units))") }))
-        }
-        if let consumption = GasConsumption.forDive(dive) {
-            let rmv = consumption.rmvLitersPerMinute.map { liters in
-                units.volume == .liters
-                    ? liters.formatted(.number.precision(.fractionLength(1))) + " L/min"
-                    : UnitConversion.cubicFeet(fromLiters: liters).formatted(.number.precision(.fractionLength(2))) + " cu ft/min"
+        switch stat {
+        case .maxDepth:
+            return d.maxDepthMeters.map { Item(label: "Max depth", value: Formatting.measure($0, .length, units), symbol: "arrow.down.to.line", detail: d.averageDepthMeters.map { String(localized: "Avg \(Formatting.measure($0, .length, units))") }) }
+        case .diveTime:
+            return d.durationSeconds.map { Item(label: "Dive time", value: Formatting.duration($0), symbol: "clock", detail: d.bottomTimeSeconds.map { String(localized: "Bottom \(Formatting.duration($0))") }) }
+        case .waterTemperature:
+            return (dive.environment.bottomTemperatureCelsius ?? dive.samples.compactMap(\.temperatureCelsius).min()).map {
+                Item(label: "Water", value: Formatting.measure($0, .temperature, units), symbol: "thermometer.medium", detail: dive.environment.surfaceTemperatureCelsius.map { String(localized: "Surface \(Formatting.measure($0, .temperature, units))") })
             }
-            result.append(("SAC", Formatting.measure(consumption.sacBarPerMinute, .pressure, units) + "/min", "lungs", rmv.map { String(localized: "RMV \($0)") }))
+        case .consumption:
+            return GasConsumption.forDive(dive).map { consumption in
+                let rmv = consumption.rmvLitersPerMinute.map { liters in
+                    units.volume == .liters
+                        ? liters.formatted(.number.precision(.fractionLength(1))) + " L/min"
+                        : UnitConversion.cubicFeet(fromLiters: liters).formatted(.number.precision(.fractionLength(2))) + " cu ft/min"
+                }
+                return Item(label: "SAC", value: Formatting.measure(consumption.sacBarPerMinute, .pressure, units) + "/min", symbol: "lungs", detail: rmv.map { String(localized: "RMV \($0)") })
+            }
+        case .visibility:
+            return dive.environment.visibilityMeters.map { Item(label: "Visibility", value: Formatting.measure($0, .length, units), symbol: "eye", detail: nil) }
+        case .surfaceInterval:
+            return surfaceInterval.map { Item(label: "Surface interval", value: Formatting.duration($0), symbol: "sun.max", detail: nil) }
         }
-        if let visibility = dive.environment.visibilityMeters {
-            result.append(("Visibility", Formatting.measure(visibility, .length, units), "eye", nil))
-        }
-        if let surfaceInterval {
-            result.append(("Surface interval", Formatting.duration(surfaceInterval), "sun.max", nil))
-        }
-        return result
     }
 
     var body: some View {
-        let items = stats
+        let items = stats.compactMap(item)
         if !items.isEmpty {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                ForEach(Array(items.enumerated()), id: \.offset) { _, stat in
-                    StatCard(label: stat.0, value: stat.1, systemImage: stat.2, detail: stat.3)
+                ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                    StatCard(label: item.label, value: item.value, systemImage: item.symbol, detail: item.detail)
                 }
             }
         }
@@ -84,7 +86,7 @@ struct DetailsCard: View {
         let d = dive.details
         let hasRows = !d.diveTypes.isEmpty || d.course != nil || d.safetyStop != nil
         if hasRows {
-            Card(title: "Dive", systemImage: "water.waves", actionTitle: "Edit", action: edit) {
+            Card(title: "Dive Type", systemImage: "water.waves", actionTitle: "Edit", action: edit) {
                 if !d.diveTypes.isEmpty {
                     FlowLayout {
                         ForEach(d.diveTypes.map(Labels.diveType).sorted(), id: \.self) { Chip(text: $0) }
@@ -235,14 +237,14 @@ struct GearCard: View {
     let units: UnitPreferences
     let edit: () -> Void
 
-    private var items: [(String, String)] {
-        var result: [(String, String)] = []
-        if let suit = gear.suit, suit.kind != .none { result.append((Labels.suit(suit, units: units), "figure.water.fitness")) }
-        if let weight = gear.weightKilograms { result.append((Formatting.measure(weight, .weight, units), "scalemass")) }
-        if !gear.bcd.isEmpty { result.append((gear.bcd, "lifepreserver")) }
-        if !gear.regulator.isEmpty { result.append((gear.regulator, "wind")) }
-        for computer in gear.computers { result.append((computer, "applewatch")) }
-        for other in gear.other { result.append((other, "wrench.and.screwdriver")) }
+    private var items: [(String, Image)] {
+        var result: [(String, Image)] = []
+        if let suit = gear.suit, suit.kind != .none { result.append((Labels.suit(suit, units: units), Image("GearWetsuit"))) }
+        if let weight = gear.weightKilograms { result.append((Formatting.measure(weight, .weight, units), Image(systemName: "scalemass"))) }
+        if !gear.bcd.isEmpty { result.append((gear.bcd, Image("GearBCD"))) }
+        if !gear.regulator.isEmpty { result.append((gear.regulator, Image(systemName: "wind"))) }
+        for computer in gear.computers { result.append((computer, Image(systemName: "applewatch"))) }
+        for other in gear.other { result.append((other, Image(systemName: "wrench.and.screwdriver"))) }
         return result
     }
 
@@ -250,7 +252,7 @@ struct GearCard: View {
         Card(title: "Gear", systemImage: "backpack", actionTitle: "Edit", action: edit) {
             FlowLayout {
                 ForEach(Array(items.enumerated()), id: \.offset) { _, item in
-                    Chip(text: item.0, systemImage: item.1)
+                    Chip(text: item.0, icon: item.1)
                 }
             }
         }
@@ -326,7 +328,7 @@ struct NotesCard: View {
 #Preview("Info cards") {
     ScrollView {
         VStack(spacing: 12) {
-            DiveStatsGrid(dive: SampleDives.morningReef, units: .metric, surfaceInterval: 3600 * 2)
+            DiveStatsGrid(dive: SampleDives.morningReef, stats: DivePageLayout.defaultStats, units: .metric, surfaceInterval: 3600 * 2)
             DetailsCard(dive: SampleDives.morningReef, units: .metric, edit: {})
             GasCard(dive: SampleDives.computerLogged, units: .metric, edit: {})
             ConditionsCard(environment: SampleDives.morningReef.environment, units: .metric, edit: {})
@@ -343,7 +345,7 @@ struct NotesCard: View {
 #Preview("Info cards, imperial, dark") {
     ScrollView {
         VStack(spacing: 12) {
-            DiveStatsGrid(dive: SampleDives.morningReef, units: .imperial, surfaceInterval: nil)
+            DiveStatsGrid(dive: SampleDives.morningReef, stats: DivePageLayout.Stat.allCases, units: .imperial, surfaceInterval: nil)
             GasCard(dive: SampleDives.morningReef, units: .imperial, edit: {})
             GearCard(gear: SampleDives.morningReef.gear, units: .imperial, edit: {})
         }

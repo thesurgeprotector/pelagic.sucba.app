@@ -8,6 +8,8 @@ struct DiveSpeciesCard: View {
     let dive: DiveLog
     let otherDives: [DiveLog]
     let access: FeatureAccess
+    /// The species database to search. None ships yet; see `SpeciesCatalog`.
+    var catalog: any SpeciesCatalog = EmptySpeciesCatalog()
     let save: (DiveLog) -> Void
 
     @State private var newName = ""
@@ -15,7 +17,7 @@ struct DiveSpeciesCard: View {
     @FocusState private var fieldFocused: Bool
 
     private var suggestions: [String] {
-        DiveMediaMatching.speciesSuggestions(from: otherDives, matching: newName, excluding: dive.species, limit: 6)
+        DiveMediaMatching.speciesSuggestions(for: dive, from: otherDives, matching: newName, catalog: catalog, limit: 5)
     }
 
     var body: some View {
@@ -67,36 +69,61 @@ struct DiveSpeciesCard: View {
     private var addField: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Image(systemName: "plus.circle.fill").foregroundStyle(.tint)
-                TextField("Add a species", text: $newName)
+                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                TextField("Search species", text: $newName)
                     .focused($fieldFocused)
                     .submitLabel(.done)
                     .onSubmit { add(newName) }
                     .textInputAutocapitalization(.sentences)
+                    .autocorrectionDisabled()
+                if !newName.isEmpty {
+                    Button("Clear", systemImage: "xmark.circle.fill") { newName = "" }
+                        .labelStyle(.iconOnly)
+                        .foregroundStyle(.secondary)
+                }
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
             .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
-            let names = suggestions
-            if !names.isEmpty && (fieldFocused || dive.species.isEmpty) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 6) {
-                        ForEach(names, id: \.self) { name in
-                            Button { add(name) } label: {
-                                Label(name, systemImage: "plus")
-                                    .font(.subheadline)
-                                    .padding(.horizontal, 10)
-                                    .padding(.vertical, 6)
-                                    .background(.tint.opacity(0.12), in: Capsule())
-                            }
-                            .buttonStyle(.plain)
-                            .foregroundStyle(.tint)
+            Text(hint)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(suggestions, id: \.self) { name in
+                    Button { add(name) } label: {
+                        HStack {
+                            Text(name).foregroundStyle(.primary)
+                            Spacer()
+                            Image(systemName: "plus.circle.fill").foregroundStyle(.tint)
                         }
+                        .padding(.vertical, 9)
+                        .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
+                    Divider()
+                }
+                let typed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !typed.isEmpty, !suggestions.contains(where: { $0.caseInsensitiveCompare(typed) == .orderedSame }) {
+                    Button { add(typed) } label: {
+                        Label("Add \u{201C}\(typed)\u{201D}", systemImage: "plus")
+                            .padding(.vertical, 9)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.tint)
                 }
             }
         }
+    }
+
+    /// What the list below the field is showing.
+    private var hint: LocalizedStringKey {
+        if !newName.isEmpty { return "Matches" }
+        if suggestions.isEmpty { return "Begin typing to search for species." }
+        return "Begin typing to search for species. Most seen around here:"
     }
 
     private func add(_ name: String) {

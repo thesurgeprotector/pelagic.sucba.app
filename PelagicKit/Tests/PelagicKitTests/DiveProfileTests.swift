@@ -151,12 +151,33 @@ struct DiveProfileTests {
         #expect(zip(profile.points, profile.points.dropFirst()).allSatisfy { $0.timeSeconds < $1.timeSeconds })
     }
 
-    @Test func multilevelEstimateEndsBottomShallower() throws {
-        let dive = DiveLog(startTime: .now, details: DiveDetails(durationSeconds: 50 * 60, maxDepthMeters: 20, averageDepthMeters: 12))
+    @Test func estimateHoldsTheBottomUntilTheLoggedBottomTime() throws {
+        let dive = DiveLog(startTime: .now, details: DiveDetails(durationSeconds: 50 * 60, bottomTimeSeconds: 40 * 60, maxDepthMeters: 20, safetyStop: SafetyStop(depthMeters: 5, durationSeconds: 180)))
         let profile = try #require(DiveProfile.make(for: dive))
-        // Corners: surface, max depth, end of bottom, surface.
-        #expect(profile.points.count == 4)
-        #expect(close(profile.points[2].depthMeters, 8))
+        let atBottom = profile.points.filter { $0.depthMeters == 20 }
+        #expect(close(atBottom.last?.timeSeconds, 40 * 60, tolerance: 1e-6))
+        // The rest (10 min) is a slow ascent plus the 3 min stop.
+        let atStop = profile.points.filter { $0.depthMeters == 5 }
+        #expect(close(atStop[1].timeSeconds - atStop[0].timeSeconds, 180))
+        #expect(profile.durationSeconds == 50 * 60)
+    }
+
+    @Test func estimatedCurvesStayGentle() throws {
+        // No leg of the estimate is faster than 10 m/min up, and the
+        // descent and ascent are curves, not single straight segments.
+        let dive = DiveLog(startTime: .now, details: DiveDetails(durationSeconds: 45 * 60, maxDepthMeters: 30, safetyStop: SafetyStop(depthMeters: 5, durationSeconds: 180)))
+        let profile = try #require(DiveProfile.make(for: dive))
+        #expect(profile.points.map(\.ascentRateMetersPerMinute).max()! <= 10)
+        #expect(profile.points.map(\.ascentRateMetersPerMinute).min()! >= -16)
+        let descending = profile.points.filter { $0.depthMeters > 0 && $0.depthMeters < 30 && $0.ascentRateMetersPerMinute < 0 }
+        #expect(descending.count >= 5)
+    }
+
+    @Test func easingKeepsEndsAndIsMonotonic() {
+        #expect(DiveProfile.ease(0) == 0)
+        #expect(DiveProfile.ease(1) == 1)
+        let values = stride(from: 0.0, through: 1.0, by: 0.05).map(DiveProfile.ease)
+        #expect(zip(values, values.dropFirst()).allSatisfy { $0 < $1 })
     }
 
     @Test func samplesWinOverEstimate() throws {

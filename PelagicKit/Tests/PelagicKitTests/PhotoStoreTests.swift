@@ -52,6 +52,17 @@ struct PhotoStoreTests {
         #expect(info.takenAt == nil)
     }
 
+    @Test func videoLinkKeepsOnlyAPoster() throws {
+        let store = tempStore()
+        let poster = try jpeg(width: 1920, height: 1080)
+        let video = try store.addVideoLink(libraryAssetID: "clip-1", posterImageData: poster, takenAt: nil, durationSeconds: 42, pixelWidth: 3840, pixelHeight: 2160)
+        #expect(video.kind == .video)
+        #expect(video.libraryAssetID == "clip-1")
+        #expect(video.durationSeconds == 42)
+        #expect(!store.hasImage(for: video.id)) // no copy of the clip
+        #expect(FileManager.default.fileExists(atPath: store.thumbnailURL(for: video.id).path))
+    }
+
     @Test func exifOffsets() {
         #expect(PhotoStore.zone(fromOffset: "+05:30")?.secondsFromGMT() == 19_800)
         #expect(PhotoStore.zone(fromOffset: "-03:00")?.secondsFromGMT() == -10_800)

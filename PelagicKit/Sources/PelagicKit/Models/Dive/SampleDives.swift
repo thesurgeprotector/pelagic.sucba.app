@@ -120,23 +120,16 @@ public enum SampleDives {
         return samples
     }
 
-    /// A simple square-ish profile: descent, bottom, ascent, safety stop.
-    /// Synthetic, for chart previews only.
+    /// The estimated dive shape (see `DiveProfile.estimated`), sampled
+    /// every 20 s with a steady pressure drop. Synthetic, for previews only.
     private static func profile(maxDepth: Double, durationMinutes: Int, startBar: Double, endBar: Double, temperature: Double) -> [DiveSample] {
         let total = Double(durationMinutes * 60)
-        let step: TimeInterval = 60
-        return stride(from: 0.0, through: total, by: step).map { t in
-            let f = t / total
-            let depth: Double
-            switch f {
-            case ..<0.1: depth = maxDepth * f / 0.1
-            case ..<0.7: depth = maxDepth * (1 - 0.35 * (f - 0.1) / 0.6)
-            case ..<0.85: depth = maxDepth * 0.65 - (maxDepth * 0.65 - 5) * (f - 0.7) / 0.15
-            case ..<1: depth = 5 * (1 - max(0, f - 0.95) / 0.05)
-            default: depth = 0
-            }
-            let pressure = startBar - (startBar - endBar) * f
-            return DiveSample(timeSeconds: t, depthMeters: max(0, depth), temperatureCelsius: temperature, tankPressuresBar: [0: pressure])
+        let summary = DiveLog(startTime: .distantPast, details: DiveDetails(durationSeconds: total, maxDepthMeters: maxDepth, safetyStop: SafetyStop(depthMeters: 5, durationSeconds: 180)))
+        guard let shape = DiveProfile.estimated(for: summary) else { return [] }
+        return stride(from: 0.0, through: total, by: 20).map { t in
+            let depth = shape.point(at: t)?.depthMeters ?? 0
+            let pressure = startBar - (startBar - endBar) * t / total
+            return DiveSample(timeSeconds: t, depthMeters: depth, temperatureCelsius: temperature, tankPressuresBar: [0: pressure])
         }
     }
 }

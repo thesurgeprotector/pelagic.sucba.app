@@ -94,6 +94,14 @@ struct LogbookSettingsView: View {
                 }
 
                 Section {
+                    NavigationLink("Dive Page") {
+                        DivePageSettingsView(layout: $preferences.divePage)
+                    }
+                } footer: {
+                    Text("Choose the order of the cards on each dive and the numbers in the stat cards.")
+                }
+
+                Section {
                     Picker("Highlight ascents faster than", selection: $preferences.ascentRateLimitMetersPerMinute) {
                         ForEach(Self.ascentLimits(for: preferences.units, including: preferences.ascentRateLimitMetersPerMinute), id: \.self) { limit in
                             Text(verbatim: Formatting.rate(limit, preferences.units)).tag(limit)

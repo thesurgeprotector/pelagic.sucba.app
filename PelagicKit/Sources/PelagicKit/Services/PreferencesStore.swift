@@ -22,6 +22,7 @@ public final class PreferencesStore {
         static let appearance = "appearance"
         static let logging = "logging.defaults"
         static let ascentLimit = "profile.ascentRateLimit"
+        static let divePage = "divePage.layout"
     }
 
     public var units: UnitPreferences {
@@ -60,6 +61,11 @@ public final class PreferencesStore {
         didSet { defaults.set(ascentRateLimitMetersPerMinute, forKey: Key.ascentLimit) }
     }
 
+    /// Card order, hidden cards and stat cards on the dive page.
+    public var divePage: DivePageLayout {
+        didSet { defaults.set(try? JSONEncoder().encode(divePage), forKey: Key.divePage) }
+    }
+
     /// Reads saved settings, or picks units from the region on first launch.
     /// A single "metric or imperial" choice from an earlier version is kept.
     public init(defaults: UserDefaults = .standard, locale: Locale = .current) {
@@ -87,6 +93,7 @@ public final class PreferencesStore {
         self.appearance = read(Key.appearance, AppAppearance.system)
         let savedLimit = defaults.double(forKey: Key.ascentLimit)
         self.ascentRateLimitMetersPerMinute = savedLimit > 0 ? savedLimit : AscentRate.defaultLimitMetersPerMinute
+        self.divePage = defaults.data(forKey: Key.divePage).flatMap { try? JSONDecoder().decode(DivePageLayout.self, from: $0) } ?? DivePageLayout()
         self.logging = defaults.data(forKey: Key.logging).flatMap { try? JSONDecoder().decode(LoggingDefaults.self, from: $0) } ?? LoggingDefaults()
     }
 }

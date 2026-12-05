@@ -95,54 +95,89 @@ public struct DiveProfile: Sendable, Equatable {
         return DiveProfile(points: withAscentRates(points), markers: markers)
     }
 
-    /// Descent speed used only for estimates.
-    static let estimatedDescentMetersPerMinute = 15.0
-    /// Ascent speed used only for estimates.
-    static let estimatedAscentMetersPerMinute = 9.0
+    /// Average descent speed for estimates, m/min. Gentler than a fast
+    /// descent so the shape reads as a relaxed dive.
+    static let estimatedDescentMetersPerMinute = 12.0
+    /// Average ascent speed for estimates, m/min. The curve peaks at about
+    /// 1.25× this mid-ascent, which stays under the usual 9–10 m/min.
+    static let estimatedAscentMetersPerMinute = 7.0
+    /// Points drawn along each curved leg.
+    static let curveSteps = 8
 
-    /// A plausible shape from the logged summary: straight descent, a flat
-    /// bottom at max depth (or a shallowing one when the average depth says
-    /// so), ascent, the logged safety stop, then the surface. Nil without a
-    /// positive max depth and duration.
+    /// A plausible shape from the logged summary: a curved descent, a flat
+    /// bottom at max depth until the bottom time (if logged), a curved ascent
+    /// to the safety stop, the stop, and a curved finish at the surface. Nil
+    /// without a positive max depth and duration.
     public static func estimated(for dive: DiveLog) -> DiveProfile? {
         guard let maxDepth = dive.details.maxDepthMeters, maxDepth > 0,
               let duration = dive.details.durationSeconds, duration > 0 else { return nil }
 
         let stop = dive.details.safetyStop.flatMap { $0.depthMeters < maxDepth ? $0 : nil }
-        let descent = min(duration * 0.2, maxDepth / estimatedDescentMetersPerMinute * 60)
         let stopDepth = stop?.depthMeters ?? 0
-        let ascentToStop = (maxDepth - stopDepth) / estimatedAscentMetersPerMinute * 60
-        let finalAscent = stopDepth / estimatedAscentMetersPerMinute * 60
+        let descent = min(duration * 0.25, maxDepth / estimatedDescentMetersPerMinute * 60)
+        var toStop = (maxDepth - stopDepth) / estimatedAscentMetersPerMinute * 60
+        var finish = stopDepth / estimatedAscentMetersPerMinute * 60
         var stopTime = stop?.durationSeconds ?? 0
-        var ascent = ascentToStop + finalAscent
-        // Squeeze the ascent and stop into a short dive rather than overrun it.
-        let tail = ascent + stopTime
+
+        // Time after the bottom: from the logged bottom time when it fits,
+        // else just what the ascent and stop need.
         let room = duration - descent
-        if tail > room * 0.8 {
-            let scale = room * 0.8 / tail
-            ascent *= scale
+        var tail = toStop + finish + stopTime
+        if let bottom = dive.details.bottomTimeSeconds, bottom > descent, bottom < duration {
+            let loggedTail = duration - bottom
+            if loggedTail > tail {
+                // More time than needed: the extra goes into a slower ascent.
+                let extra = loggedTail - tail
+                let ascent = toStop + finish
+                if ascent > 0 {
+                    toStop += extra * toStop / ascent
+                    finish += extra * finish / ascent
+                }
+            }
+            tail = max(min(loggedTail, room * 0.8), min(tail, room * 0.8))
+        }
+        // Squeeze the ascent and stop into a short dive rather than overrun it.
+        let needed = toStop + finish + stopTime
+        let available = min(tail, room * 0.8)
+        if needed > available, needed > 0 {
+            let scale = available / needed
+            toStop *= scale
+            finish *= scale
             stopTime *= scale
         }
-        let bottomEnd = duration - ascent - stopTime
-        // Multilevel dives (average well below max) end the bottom phase
-        // shallower, so the slope roughly averages out to the logged average.
-        var endOfBottom = maxDepth
-        if let average = dive.details.averageDepthMeters, average > 0, average < maxDepth * 0.9 {
-            endOfBottom = min(maxDepth, max(stopDepth, maxDepth * 0.4, 2 * average - maxDepth))
-        }
-        let ascentScale = ascent / max(1, ascentToStop + finalAscent)
+        let bottomEnd = duration - (toStop + finish + stopTime)
 
-        var corners: [(TimeInterval, Double)] = [(0, 0), (descent, maxDepth), (bottomEnd, endOfBottom)]
-        if stop != nil {
-            let reachStop = bottomEnd + ascentToStop * ascentScale
-            corners.append((reachStop, stopDepth))
-            corners.append((reachStop + stopTime, stopDepth))
+        var points: [Point] = [Point(timeSeconds: 0, depthMeters: 0)]
+        func curve(to time: TimeInterval, depth: Double) {
+            guard let start = points.last, time > start.timeSeconds else { return }
+            for step in 1...curveSteps {
+                let f = Double(step) / Double(curveSteps)
+                points.append(Point(
+                    timeSeconds: start.timeSeconds + (time - start.timeSeconds) * f,
+                    depthMeters: start.depthMeters + (depth - start.depthMeters) * ease(f)
+                ))
+            }
         }
-        corners.append((duration, 0))
+        curve(to: descent, depth: maxDepth)
+        points.append(Point(timeSeconds: bottomEnd, depthMeters: maxDepth))
+        if stop != nil {
+            curve(to: bottomEnd + toStop, depth: stopDepth)
+            if stopTime > 0 { points.append(Point(timeSeconds: bottomEnd + toStop + stopTime, depthMeters: stopDepth)) }
+        }
+        curve(to: duration, depth: 0)
 
         let temperature = dive.environment.bottomTemperatureCelsius
-        let points = corners.map { Point(timeSeconds: $0.0, depthMeters: $0.1, temperatureCelsius: temperature) }
+        for i in points.indices { points[i].temperatureCelsius = temperature }
+        // Snap the last point to exactly the logged duration.
+        points[points.count - 1].timeSeconds = duration
         return DiveProfile(points: withAscentRates(points), isEstimated: true)
+    }
+
+    /// Half straight line, half smoothstep: rounded corners at both ends,
+    /// with the steepest part only 1.25× the average speed.
+    static func ease(_ f: Double) -> Double {
+        let smooth = f * f * (3 - 2 * f)
+        return 0.5 * f + 0.5 * smooth
     }
 
     /// Fills each point's ascent rate from the previous point.
