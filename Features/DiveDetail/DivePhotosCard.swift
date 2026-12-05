@@ -27,7 +27,7 @@ struct DivePhotosCard: View {
         if photos.isEmpty && !access.canEdit {
             lockedTeaser
         } else {
-            Card(title: "Photos & Videos", systemImage: "photo.on.rectangle.angled") {
+            Card(title: "Photos", systemImage: "photo.on.rectangle.angled") {
                 if !photos.isEmpty || importing > 0 {
                     PhotoGrid(photos: photos, pending: importing, store: store) { viewing = $0 }
                 }
@@ -42,7 +42,7 @@ struct DivePhotosCard: View {
                     }
                     HStack {
                         PhotosPicker(selection: $pickerItems, maxSelectionCount: 30, matching: .any(of: [.images, .videos]), photoLibrary: .shared()) {
-                            Label("Add Photos & Videos", systemImage: "plus")
+                            Label("Add Photos", systemImage: "plus")
                                 .font(.subheadline.weight(.semibold))
                                 .padding(.horizontal, 14)
                                 .padding(.vertical, 8)

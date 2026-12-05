@@ -66,6 +66,9 @@ struct DiveSpeciesCard: View {
         }
     }
 
+    private var dropdownOpen: Bool { fieldFocused && (!suggestions.isEmpty || !typedName.isEmpty) }
+    private var typedName: String { newName.trimmingCharacters(in: .whitespacesAndNewlines) }
+
     private var addField: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
@@ -85,45 +88,62 @@ struct DiveSpeciesCard: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
             .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-
-            Text(hint)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(suggestions.enumerated()), id: \.element) { index, name in
-                    if index > 0 { Divider() }
-                    Button { add(name) } label: {
-                        HStack {
-                            Text(name).foregroundStyle(.primary)
-                            Spacer()
-                            Image(systemName: "plus.circle.fill").foregroundStyle(.tint)
-                        }
-                        .padding(.vertical, 9)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                }
-                let typed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
-                if !typed.isEmpty, !suggestions.contains(where: { $0.caseInsensitiveCompare(typed) == .orderedSame }) {
-                    Button { add(typed) } label: {
-                        Label("Add \u{201C}\(typed)\u{201D}", systemImage: "plus")
-                            .padding(.vertical, 9)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.tint)
+            // The suggestions float over the cards below instead of
+            // pushing them down (the dive page raises this card).
+            .overlay(alignment: .bottom) {
+                if dropdownOpen {
+                    dropdown
+                        .alignmentGuide(.bottom) { $0[.top] - 6 }
+                        .transition(.opacity.combined(with: .move(edge: .top)))
                 }
             }
+            .animation(.snappy(duration: 0.2), value: dropdownOpen)
+
+            Text("Begin typing to search for species.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
     }
 
-    /// What the list below the field is showing.
-    private var hint: LocalizedStringKey {
-        if !newName.isEmpty { return "Matches" }
-        if suggestions.isEmpty { return "Begin typing to search for species." }
-        return "Begin typing to search for species. Most seen around here:"
+    private var dropdown: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if newName.isEmpty {
+                Text("Most seen around here")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 10)
+                    .padding(.bottom, 2)
+            }
+            ForEach(Array(suggestions.enumerated()), id: \.element) { index, name in
+                if index > 0 { Divider() }
+                Button { add(name) } label: {
+                    HStack {
+                        Text(name).foregroundStyle(.primary)
+                        Spacer()
+                        Image(systemName: "plus.circle.fill").foregroundStyle(.tint)
+                    }
+                    .padding(.vertical, 11)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+            if !typedName.isEmpty, !suggestions.contains(where: { $0.caseInsensitiveCompare(typedName) == .orderedSame }) {
+                if !suggestions.isEmpty { Divider() }
+                Button { add(typedName) } label: {
+                    Label("Add \u{201C}\(typedName)\u{201D}", systemImage: "plus")
+                        .padding(.vertical, 11)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.tint)
+            }
+        }
+        .padding(.horizontal, 14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .shadow(color: .black.opacity(0.18), radius: 16, y: 6)
     }
 
     private func add(_ name: String) {

@@ -15,7 +15,7 @@ struct PelagicApp: App {
 
     var body: some Scene {
         WindowGroup {
-            LogbookView()
+            MainTabView()
                 .environment(environment)
                 .environment(environment.entitlements)
                 .environment(\.dateTimePreferences, environment.preferences.dateTime)

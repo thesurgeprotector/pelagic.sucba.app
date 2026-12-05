@@ -99,6 +99,7 @@ private struct DivePage: View {
                 .padding(.bottom, 32)
             }
         }
+        .scrollDismissesKeyboard(.interactively)
         .background(Color(.systemGroupedBackground))
         .ignoresSafeArea(edges: .top)
         .onScrollGeometryChange(for: Bool.self) { geometry in
@@ -133,7 +134,8 @@ private struct DivePage: View {
     /// Cards in the order chosen in Settings (Dive Page).
     private var cards: some View {
         ForEach(env.preferences.divePage.visibleCards) { card in
-            self.card(card)
+            // Species' search suggestions float over the cards below it.
+            self.card(card).zIndex(card == .species ? 1 : 0)
         }
     }
 

@@ -174,12 +174,13 @@ struct DiveProfileTests {
     }
 
     @Test func estimatedCurvesStayGentle() throws {
-        // No leg of the estimate is faster than 10 m/min up, and the
+        // No leg of the estimate is faster than 10 m/min up or 12 m/min
+        // down (descent averages 9 m/min), and the
         // descent and ascent are curves, not single straight segments.
         let dive = DiveLog(startTime: .now, details: DiveDetails(durationSeconds: 45 * 60, maxDepthMeters: 30, safetyStop: SafetyStop(depthMeters: 5, durationSeconds: 180)))
         let profile = try #require(DiveProfile.make(for: dive))
         #expect(profile.points.map(\.ascentRateMetersPerMinute).max()! <= 10)
-        #expect(profile.points.map(\.ascentRateMetersPerMinute).min()! >= -16)
+        #expect(profile.points.map(\.ascentRateMetersPerMinute).min()! >= -12)
         let descending = profile.points.filter { $0.depthMeters > 0 && $0.depthMeters < 30 && $0.ascentRateMetersPerMinute < 0 }
         #expect(descending.count >= 5)
     }
