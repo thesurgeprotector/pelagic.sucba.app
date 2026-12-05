@@ -26,7 +26,12 @@ public enum SampleDives {
         location: DiveLocation(siteName: "Sample Reef (placeholder)", coordinate: Coordinate(latitude: 10.0, longitude: 120.0), country: "Sampleland (placeholder)", region: "Sample Bay (placeholder)", operatorName: "Sample Dive Shop (placeholder)"),
         people: DivePeople(buddies: ["Alex (sample)"], guide: "Sam (sample)"),
         notes: DiveNotes(text: "Placeholder notes: gentle drift along the wall, lots of fish life.", rating: 4, tags: ["sample"]),
-        samples: profile(maxDepth: 24.3, durationMinutes: 52, startBar: 200, endBar: 60, temperature: 26)
+        samples: profile(maxDepth: 24.3, durationMinutes: 52, startBar: 200, endBar: 60, temperature: 26),
+        species: [
+            SpeciesSighting(name: "Sea turtle (sample)", count: 2),
+            SpeciesSighting(name: "Reef shark (sample)", count: 1, note: "Placeholder note: resting under a ledge."),
+            SpeciesSighting(name: "Moray eel (sample)"),
+        ]
     )
 
     public static let afternoonReef = DiveLog(
@@ -41,7 +46,8 @@ public enum SampleDives {
         location: DiveLocation(siteName: "Sample Reef (placeholder)", coordinate: Coordinate(latitude: 10.0, longitude: 120.0), country: "Sampleland (placeholder)", region: "Sample Bay (placeholder)", operatorName: "Sample Dive Shop (placeholder)"),
         people: DivePeople(buddies: ["Alex (sample)"]),
         notes: DiveNotes(rating: 5),
-        samples: profile(maxDepth: 16.1, durationMinutes: 58, startBar: 200, endBar: 80, temperature: 27)
+        samples: profile(maxDepth: 16.1, durationMinutes: 58, startBar: 200, endBar: 80, temperature: 27),
+        species: [SpeciesSighting(name: "Sea turtle (sample)", count: 1)]
     )
 
     public static let nightShore = DiveLog(
@@ -59,6 +65,28 @@ public enum SampleDives {
         samples: []
     )
 
+    /// A dive computer download with 10-second samples: a thermocline, a
+    /// gas switch to a deco tank, a bookmark and one too-fast ascent. Not in
+    /// `all`; for chart previews and profile tests. Synthetic data.
+    public static let computerLogged: DiveLog = {
+        var dive = DiveLog(
+            id: UUID(uuidString: "00000000-0000-0000-0000-00000000D004")!,
+            startTime: date("2026-03-16T01:00:00Z"),
+            title: "Sample Wall (placeholder)",
+            details: DiveDetails(durationSeconds: 48 * 60, maxDepthMeters: 32, averageDepthMeters: 18.5, diveTypes: [.boat, .wall, .deep], safetyStop: SafetyStop(depthMeters: 5, durationSeconds: 180)),
+            gas: DiveGas(tanks: [
+                TankUse(tank: TankPreset.preset(id: "al80")!.spec, mix: .nitrox(28), startPressureBar: 210, endPressureBar: 70),
+                TankUse(tank: TankPreset.preset(id: "al80")!.spec, mix: .nitrox(50), startPressureBar: 200, endPressureBar: 150),
+            ]),
+            environment: DiveEnvironment(water: .salt, surfaceTemperatureCelsius: 27, bottomTemperatureCelsius: 21),
+            location: DiveLocation(siteName: "Sample Wall (placeholder)", coordinate: Coordinate(latitude: 10.1, longitude: 120.1), country: "Sampleland (placeholder)"),
+            source: .manual,
+            samples: computerSamples()
+        )
+        dive.notes = DiveNotes(text: "Placeholder: synthetic dive computer profile for previews.", rating: 4)
+        return dive
+    }()
+
     /// An empty manual dive, as the form starts.
     public static let blank = DiveLog(id: UUID(uuidString: "00000000-0000-0000-0000-00000000D000")!, startTime: date("2026-03-16T02:00:00Z"))
 
@@ -66,6 +94,30 @@ public enum SampleDives {
 
     private static func date(_ iso: String) -> Date {
         ISO8601DateFormatter().date(from: iso)!
+    }
+
+    private static func computerSamples() -> [DiveSample] {
+        // (minute, depth) corners; linear in between, sampled every 10 s.
+        let corners: [(Double, Double)] = [(0, 0), (2.5, 32), (12, 30), (20, 22), (30, 15), (34, 12),
+                                           (34.6, 4), (36, 6), (38, 6), (41, 5), (44, 5), (48, 0)]
+        var samples: [DiveSample] = []
+        for t in stride(from: 0.0, through: 48 * 60, by: 10) {
+            let minute = t / 60
+            let i = max(0, (corners.lastIndex { $0.0 <= minute } ?? 0))
+            let a = corners[i], b = corners[min(i + 1, corners.count - 1)]
+            let f = b.0 > a.0 ? (minute - a.0) / (b.0 - a.0) : 0
+            let depth = a.1 + (b.1 - a.1) * f
+            // Thermocline: 27 °C above 12 m, 21 °C below 18 m.
+            let temperature = depth < 12 ? 27 : (depth > 18 ? 21 : 27 - (depth - 12))
+            var pressures: [Int: Double] = [0: 210 - 140 * min(1, minute / 36)]
+            if minute >= 36 { pressures = [0: 70, 1: 200 - 50 * (minute - 36) / 12] }
+            var sample = DiveSample(timeSeconds: t, depthMeters: depth, temperatureCelsius: temperature, tankPressuresBar: pressures)
+            if t == 36 * 60 { sample.events.append(.gasSwitch(tankIndex: 1)) }
+            if t == 12 * 60 { sample.events.append(.bookmark) }
+            if t == 2070 { sample.events.append(.ascentRateWarning) }
+            samples.append(sample)
+        }
+        return samples
     }
 
     /// A simple square-ish profile: descent, bottom, ascent, safety stop.

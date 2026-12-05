@@ -93,6 +93,18 @@ struct LogbookSettingsView: View {
                     Text("Dive type, water, tank, gas and safety stop that every new dive starts with.")
                 }
 
+                Section {
+                    Picker("Highlight ascents faster than", selection: $preferences.ascentRateLimitMetersPerMinute) {
+                        ForEach(Self.ascentLimits(for: preferences.units, including: preferences.ascentRateLimitMetersPerMinute), id: \.self) { limit in
+                            Text(verbatim: Formatting.rate(limit, preferences.units)).tag(limit)
+                        }
+                    }
+                } header: {
+                    Text("Profile Chart")
+                } footer: {
+                    Text("The dive profile colors faster ascents. Training agencies commonly teach about 9 to 10 m (30 ft) a minute; follow your own training and computer.")
+                }
+
                 Section("Appearance") {
                     Picker("Appearance", selection: $preferences.appearance) {
                         Text("Phone Setting").tag(AppAppearance.system)
@@ -126,6 +138,16 @@ struct LogbookSettingsView: View {
                 Text("Numbers you typed on single dives are cleared, and every dive counts on from the first dive number.")
             }
         }
+    }
+
+    /// Ascent highlight choices in m/min: round numbers in the diver's
+    /// depth unit, plus the saved value if it is not one of them.
+    private static func ascentLimits(for units: UnitPreferences, including current: Double) -> [Double] {
+        let round: [Double] = units.depth == .metric
+            ? [6, 9, 10, 12, 18]
+            : [20, 30, 40, 60].map(UnitConversion.meters(fromFeet:))
+        let hasCurrent = round.contains { abs($0 - current) < 0.001 }
+        return (hasCurrent ? round : round + [current]).sorted()
     }
 
     /// 5 December, mid-afternoon, so day and month can't be mixed up.

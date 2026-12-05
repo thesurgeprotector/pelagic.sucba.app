@@ -17,15 +17,18 @@ final class AppEnvironment {
     let backend: Backend
     let dives: DiveStore
     let preferences: PreferencesStore
+    /// Dive photo files on this device.
+    let photos: PhotoStore
     /// Set when the on-disk store could not open and dives are kept in
     /// memory for this session. The logbook shows an error state.
     let storageError: (any Error)?
 
-    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, storageError: (any Error)? = nil) {
+    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), storageError: (any Error)? = nil) {
         self.entitlements = entitlements
         self.backend = backend
         self.dives = dives
         self.preferences = preferences
+        self.photos = photos
         self.storageError = storageError
     }
 
@@ -43,16 +46,17 @@ final class AppEnvironment {
             backend: loadBackend(from: bundle),
             dives: dives,
             preferences: PreferencesStore(),
+            photos: (try? PhotoStore.live()) ?? .temporary(),
             storageError: storageError
         )
     }
 
-    /// For Xcode Previews and tests: Pro on, no backend, in-memory dives.
-    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric) -> AppEnvironment {
+    /// For Xcode Previews and tests: Pro on (unless `tier` says otherwise), no backend, in-memory dives.
+    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro) -> AppEnvironment {
         let preferences = PreferencesStore(defaults: UserDefaults(suiteName: "preview")!)
         preferences.units = units
         return AppEnvironment(
-            entitlements: EntitlementsService(source: StubEntitlementSource(tier: .pro), initialTier: .pro),
+            entitlements: EntitlementsService(source: StubEntitlementSource(tier: tier), initialTier: tier),
             backend: .unavailable(.fileMissing),
             dives: DiveStore.inMemory(seed: seed),
             preferences: preferences
@@ -68,6 +72,14 @@ final class AppEnvironment {
         } catch {
             return .unavailable(error)
         }
+    }
+}
+
+extension PhotoStore {
+    /// A scratch folder, for previews, tests and the rare case where
+    /// Application Support cannot be opened.
+    static func temporary() -> PhotoStore {
+        PhotoStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent("DivePhotos", isDirectory: true))
     }
 }
 
