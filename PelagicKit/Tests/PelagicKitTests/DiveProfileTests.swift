@@ -162,6 +162,17 @@ struct DiveProfileTests {
         #expect(profile.durationSeconds == 50 * 60)
     }
 
+    @Test func estimateAssumesAStopOnDeeperDives() throws {
+        let deep = DiveLog(startTime: .now, details: DiveDetails(durationSeconds: 45 * 60, maxDepthMeters: 12))
+        let profile = try #require(DiveProfile.make(for: deep))
+        let atStop = profile.points.filter { $0.depthMeters == 5 }
+        #expect(atStop.count == 2)
+        #expect(close(atStop[1].timeSeconds - atStop[0].timeSeconds, 180))
+        // Shallow dive: no stop assumed.
+        let shallow = DiveLog(startTime: .now, details: DiveDetails(durationSeconds: 40 * 60, maxDepthMeters: 6))
+        #expect(try #require(DiveProfile.make(for: shallow)).points.filter { $0.depthMeters == 5 }.isEmpty)
+    }
+
     @Test func estimatedCurvesStayGentle() throws {
         // No leg of the estimate is faster than 10 m/min up, and the
         // descent and ascent are curves, not single straight segments.

@@ -101,18 +101,25 @@ public struct DiveProfile: Sendable, Equatable {
     /// Average ascent speed for estimates, m/min. The curve peaks at about
     /// 1.25× this mid-ascent, which stays under the usual 9–10 m/min.
     static let estimatedAscentMetersPerMinute = 7.0
+    /// Estimates of dives deeper than this, m, get a 3 min stop at 5 m when
+    /// none was logged.
+    static let assumedStopMinimumDepth = 8.0
     /// Points drawn along each curved leg.
     static let curveSteps = 8
 
     /// A plausible shape from the logged summary: a curved descent, a flat
     /// bottom at max depth until the bottom time (if logged), a curved ascent
-    /// to the safety stop, the stop, and a curved finish at the surface. Nil
+    /// to the safety stop (logged, or assumed below 8 m), the stop, and a
+    /// curved finish at the surface. Nil
     /// without a positive max depth and duration.
     public static func estimated(for dive: DiveLog) -> DiveProfile? {
         guard let maxDepth = dive.details.maxDepthMeters, maxDepth > 0,
               let duration = dive.details.durationSeconds, duration > 0 else { return nil }
 
-        let stop = dive.details.safetyStop.flatMap { $0.depthMeters < maxDepth ? $0 : nil }
+        // No stop logged: assume the usual 3 minutes at 5 m on dives deep
+        // enough to have one, since most divers make it without logging it.
+        let logged = dive.details.safetyStop ?? (maxDepth > assumedStopMinimumDepth ? SafetyStop(depthMeters: 5, durationSeconds: 180) : nil)
+        let stop = logged.flatMap { $0.depthMeters < maxDepth ? $0 : nil }
         let stopDepth = stop?.depthMeters ?? 0
         let descent = min(duration * 0.25, maxDepth / estimatedDescentMetersPerMinute * 60)
         var toStop = (maxDepth - stopDepth) / estimatedAscentMetersPerMinute * 60
