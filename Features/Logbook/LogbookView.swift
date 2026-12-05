@@ -70,6 +70,12 @@ struct LogbookView: View {
                     Button("Log a Dive") { startNewDive() }
                         .buttonStyle(.borderedProminent)
                     Button("Import from Another App") { showingImport = true }
+                    #if DEBUG
+                    Button("Load Sample Dives (debug)") {
+                        try? env.dives.save(SampleDives.all + [SampleDives.computerLogged])
+                    }
+                    .font(.footnote)
+                    #endif
                 }
             } else {
                 let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
