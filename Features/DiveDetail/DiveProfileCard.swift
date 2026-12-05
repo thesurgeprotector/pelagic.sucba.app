@@ -195,7 +195,7 @@ private struct DepthChart: View {
             }
         }
         .chartXScale(domain: 0...max(profile.durationSeconds, 60))
-        .chartXAxis { TimeAxis(duration: profile.durationSeconds) }
+        .chartXAxis { timeAxis(duration: profile.durationSeconds) }
         .chartXSelection(value: $selection)
         .accessibilityLabel(Text("Dive profile"))
         .accessibilityValue(Text("Maximum depth \(Formatting.measure(profile.maxDepthMeters, .length, units)) over \(Formatting.duration(profile.durationSeconds))"))
@@ -230,22 +230,18 @@ private struct DepthChart: View {
 }
 
 /// Minutes along the bottom, at round steps for the dive's length.
-private struct TimeAxis: AxisContent {
-    let duration: TimeInterval
-
-    var body: some AxisContent {
-        let step: Double = switch duration {
-        case ..<(20 * 60): 5 * 60
-        case ..<(75 * 60): 10 * 60
-        case ..<(150 * 60): 20 * 60
-        default: 30 * 60
-        }
-        AxisMarks(values: .stride(by: step)) { value in
-            AxisGridLine().foregroundStyle(.quaternary)
-            AxisValueLabel {
-                if let seconds = value.as(Double.self) {
-                    Text(verbatim: "\(Int(seconds / 60))′")
-                }
+private func timeAxis(duration: TimeInterval) -> some AxisContent {
+    let step: Double = switch duration {
+    case ..<(20 * 60): 5 * 60
+    case ..<(75 * 60): 10 * 60
+    case ..<(150 * 60): 20 * 60
+    default: 30 * 60
+    }
+    return AxisMarks(values: .stride(by: step)) { value in
+        AxisGridLine().foregroundStyle(.quaternary)
+        AxisValueLabel {
+            if let seconds = value.as(Double.self) {
+                Text(verbatim: "\(Int(seconds / 60))′")
             }
         }
     }
