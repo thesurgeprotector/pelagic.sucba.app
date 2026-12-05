@@ -115,6 +115,20 @@ private struct DiveRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(dive.displayTitle ?? String(localized: "Untitled dive"))
                     .font(.headline)
+                if let place = dive.listLocation {
+                    Label {
+                        Text(place)
+                    } icon: {
+                        if let flag = dive.location.resolvedCountry()?.flag {
+                            Text(verbatim: flag)
+                        } else {
+                            Image(systemName: "mappin.and.ellipse")
+                        }
+                    }
+                    .font(.subheadline)
+                    .labelStyle(.titleAndIcon)
+                    .lineLimit(1)
+                }
                 Text(subtitle)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)

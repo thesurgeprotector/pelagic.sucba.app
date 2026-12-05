@@ -119,6 +119,20 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
         let site = location.siteName.trimmingCharacters(in: .whitespacesAndNewlines)
         return site.isEmpty ? nil : site
     }
+
+    /// One line for lists: the site (unless it is already the title), the
+    /// most specific place, and the country, e.g. "Blue Corner · Koror, Palau".
+    public var listLocation: String? {
+        let site = location.siteName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let showSite = !site.isEmpty && site.caseInsensitiveCompare(displayTitle ?? "") != .orderedSame
+        let place = [location.region, location.city ?? "", location.stateOrRegion ?? ""]
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .first { !$0.isEmpty }
+        let country = location.resolvedCountry()?.name ?? location.country?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let area = [place, country].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
+        let parts = [showSite ? site : "", area].filter { !$0.isEmpty }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
 }
 
 // MARK: - Dive Details

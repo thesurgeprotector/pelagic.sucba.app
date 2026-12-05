@@ -184,3 +184,23 @@ struct AutomaticPinReplacedTests {
         #expect(location.coordinate == Coordinate(latitude: 3, longitude: 4))
     }
 }
+
+struct ListLocationTests {
+    @Test func siteIsLeftOutWhenItIsTheTitle() {
+        var dive = DiveLog(startTime: .now)
+        dive.location = DiveLocation(siteName: "Sample Reef (placeholder)", country: "Cayman Islands", city: "George Town", countryCode: "KY")
+        #expect(dive.listLocation == "George Town, Cayman Islands")
+        dive.title = "Morning dive"
+        #expect(dive.listLocation == "Sample Reef (placeholder) · George Town, Cayman Islands")
+    }
+
+    @Test func mostSpecificPlaceWins() {
+        var dive = DiveLog(startTime: .now, title: "Dive")
+        dive.location = DiveLocation(country: "Sampleland (placeholder)", stateOrRegion: "State", city: "City", region: "Bay")
+        #expect(dive.listLocation == "Bay, Sampleland (placeholder)")
+        dive.location = DiveLocation(stateOrRegion: "State")
+        #expect(dive.listLocation == "State")
+        dive.location = DiveLocation()
+        #expect(dive.listLocation == nil)
+    }
+}
