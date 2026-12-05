@@ -62,7 +62,8 @@ public final class PreferencesStore {
         if let legacy { fallback = UnitPreferences(system: legacy, pressure: fallback.pressure) }
 
         func read<T: RawRepresentable>(_ key: String, _ otherwise: T) -> T where T.RawValue == String {
-            defaults.string(forKey: key).flatMap(T.init(rawValue:)) ?? otherwise
+            guard let raw = defaults.string(forKey: key), let value = T(rawValue: raw) else { return otherwise }
+            return value
         }
         self.units = UnitPreferences(
             depth: read(Key.depth, fallback.depth),
