@@ -31,15 +31,8 @@ struct DiveMapView: View {
     var body: some View {
         NavigationStack(path: $path) {
             content
-                .navigationTitle("Map")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbarBackground(.visible, for: .navigationBar)
+                .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
-                .toolbar {
-                    ToolbarItem(placement: .primaryAction) {
-                        Button(satellite ? "Map" : "Satellite", systemImage: satellite ? "map" : "globe.americas") { satellite.toggle() }
-                    }
-                }
         }
         .task(id: env.dives.revision) { reload() }
     }
@@ -72,11 +65,16 @@ struct DiveMapView: View {
                 MapScaleView()
             }
             .overlay(alignment: .topTrailing) {
-                Button("Show All Dives", systemImage: "scope") { fitPins() }
-                    .labelStyle(.iconOnly)
-                    .padding(10)
-                    .background(.regularMaterial, in: Circle())
-                    .padding()
+                VStack(spacing: 10) {
+                    Button(satellite ? "Map" : "Satellite", systemImage: satellite ? "map" : "globe.americas") { satellite.toggle() }
+                    Button("Show All Dives", systemImage: "scope") { fitPins() }
+                }
+                .labelStyle(.iconOnly)
+                .font(.title3)
+                .buttonStyle(.plain)
+                .padding(12)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .padding()
             }
             .safeAreaInset(edge: .bottom) {
                 if let id = selected, let dive = pinned.first(where: { $0.id == id }) {
@@ -89,18 +87,18 @@ struct DiveMapView: View {
         }
     }
 
-    /// Frames every pin, with room around them (at least ~20 km across).
+    /// Frames every pin with room around them (at least ~0.2° across).
     private func fitPins() {
-        let points = pins.map { MKMapPoint($0.coordinate) }
-        guard let first = points.first else { return }
-        var rect = MKMapRect(origin: first, size: MKMapSize(width: 0, height: 0))
-        for point in points.dropFirst() {
-            rect = rect.union(MKMapRect(origin: point, size: MKMapSize(width: 0, height: 0)))
+        let coordinates = pins.map(\.coordinate)
+        guard let first = coordinates.first else { return }
+        var minLat = first.latitude, maxLat = first.latitude, minLon = first.longitude, maxLon = first.longitude
+        for c in coordinates {
+            minLat = min(minLat, c.latitude); maxLat = max(maxLat, c.latitude)
+            minLon = min(minLon, c.longitude); maxLon = max(maxLon, c.longitude)
         }
-        let minimum = 20_000 * MKMapPointsPerMeterAtLatitude(first.coordinate.latitude)
-        let width = max(rect.width * 1.4, minimum), height = max(rect.height * 1.4, minimum)
-        let framed = MKMapRect(x: rect.midX - width / 2, y: rect.midY - height / 2, width: width, height: height)
-        withAnimation { position = .rect(framed) }
+        let center = CLLocationCoordinate2D(latitude: (minLat + maxLat) / 2, longitude: (minLon + maxLon) / 2)
+        let span = MKCoordinateSpan(latitudeDelta: min(170, max(0.2, (maxLat - minLat) * 1.6)), longitudeDelta: min(360, max(0.2, (maxLon - minLon) * 1.6)))
+        withAnimation { position = .region(MKCoordinateRegion(center: center, span: span)) }
     }
 
     private func reload() {
