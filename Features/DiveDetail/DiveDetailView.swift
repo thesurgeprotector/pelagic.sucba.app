@@ -100,6 +100,7 @@ private struct DivePage: View {
             }
         }
         .scrollDismissesKeyboard(.interactively)
+        .toolbar(.hidden, for: .tabBar)
         .background(Color(.systemGroupedBackground))
         .ignoresSafeArea(edges: .top)
         .onScrollGeometryChange(for: Bool.self) { geometry in

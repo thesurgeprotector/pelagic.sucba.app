@@ -10,6 +10,7 @@ struct DiveMapView: View {
     @State private var selected: UUID?
     @State private var path: [UUID] = []
     @State private var satellite = true
+    @State private var position: MapCameraPosition = .automatic
 
     private var pinned: [DiveLog] { (dives ?? []).filter { $0.location.coordinate != nil } }
 
@@ -32,6 +33,7 @@ struct DiveMapView: View {
             content
                 .navigationTitle("Map")
                 .navigationBarTitleDisplayMode(.inline)
+                .toolbarBackground(.visible, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .toolbar {
                     ToolbarItem(placement: .primaryAction) {
@@ -57,7 +59,7 @@ struct DiveMapView: View {
         } else if pinned.isEmpty {
             ContentUnavailableView("No dives on the map yet", systemImage: "mappin.slash", description: Text("Add a map pin to a dive's location and it shows up here."))
         } else {
-            Map(selection: $selected) {
+            Map(position: $position, selection: $selected) {
                 ForEach(pins) { pin in
                     Marker(pin.title, systemImage: "water.waves", coordinate: pin.coordinate)
                         .tint(.teal)
@@ -68,6 +70,13 @@ struct DiveMapView: View {
             .mapControls {
                 MapCompass()
                 MapScaleView()
+            }
+            .overlay(alignment: .topTrailing) {
+                Button("Show All Dives", systemImage: "scope") { fitPins() }
+                    .labelStyle(.iconOnly)
+                    .padding(10)
+                    .background(.regularMaterial, in: Circle())
+                    .padding()
             }
             .safeAreaInset(edge: .bottom) {
                 if let id = selected, let dive = pinned.first(where: { $0.id == id }) {
@@ -80,9 +89,25 @@ struct DiveMapView: View {
         }
     }
 
+    /// Frames every pin, with room around them (at least ~20 km across).
+    private func fitPins() {
+        let points = pins.map { MKMapPoint($0.coordinate) }
+        guard let first = points.first else { return }
+        var rect = MKMapRect(origin: first, size: MKMapSize(width: 0, height: 0))
+        for point in points.dropFirst() {
+            rect = rect.union(MKMapRect(origin: point, size: MKMapSize(width: 0, height: 0)))
+        }
+        let minimum = 20_000 * MKMapPointsPerMeterAtLatitude(first.coordinate.latitude)
+        let width = max(rect.width * 1.4, minimum), height = max(rect.height * 1.4, minimum)
+        let framed = MKMapRect(x: rect.midX - width / 2, y: rect.midY - height / 2, width: width, height: height)
+        withAnimation { position = .rect(framed) }
+    }
+
     private func reload() {
         do {
+            let firstLoad = dives == nil
             dives = try env.dives.allDives()
+            if firstLoad { fitPins() }
             loadError = nil
         } catch {
             loadError = error.localizedDescription

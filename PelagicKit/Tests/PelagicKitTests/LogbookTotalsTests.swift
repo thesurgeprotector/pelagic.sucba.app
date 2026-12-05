@@ -6,10 +6,10 @@ struct LogbookTotalsTests {
     @Test func totalsForSampleDives() {
         let totals = LogbookTotals(dives: SampleDives.all)
         #expect(totals.diveCount == 3)
-        #expect(totals.totalTimeSeconds == (52 + 58 + 45) * 60)
-        #expect(totals.deepestMeters == 24.3)
-        #expect(totals.longestSeconds == 58 * 60)
-        #expect(totals.coldestCelsius == 25)
+        #expect(abs(totals.totalTimeSeconds - Double((52 + 58 + 45) * 60)) < 0.001)
+        #expect(abs((totals.deepestMeters ?? 0) - 24.3) < 0.0001)
+        #expect(abs((totals.longestSeconds ?? 0) - Double(58 * 60)) < 0.001)
+        #expect(totals.coldestCelsius.map { abs($0 - 25) < 0.0001 } == true)
         #expect(totals.countryCount == 1)
         #expect(totals.siteCount == 2) // Sample Reef twice, Sample Jetty
         #expect(totals.firstDive == SampleDives.morningReef.startTime)

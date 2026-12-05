@@ -15,6 +15,7 @@ struct DiveSpeciesCard: View {
     @State private var newName = ""
     @State private var editing: SpeciesSighting?
     @FocusState private var fieldFocused: Bool
+    @State private var fieldHeight: CGFloat = 44
 
     private var suggestions: [String] {
         DiveMediaMatching.speciesSuggestions(for: dive, from: otherDives, matching: newName, catalog: catalog, limit: 5)
@@ -90,18 +91,21 @@ struct DiveSpeciesCard: View {
             .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             // The suggestions float over the cards below instead of
             // pushing them down (the dive page raises this card).
-            .overlay(alignment: .bottom) {
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { fieldHeight = $0 }
+            .overlay(alignment: .topLeading) {
                 if dropdownOpen {
                     dropdown
-                        .alignmentGuide(.bottom) { $0[.top] - 6 }
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .offset(y: fieldHeight + 6)
+                        .transition(.opacity)
                 }
             }
             .animation(.snappy(duration: 0.2), value: dropdownOpen)
 
-            Text("Begin typing to search for species.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            if !dropdownOpen {
+                Text("Begin typing to search for species.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 

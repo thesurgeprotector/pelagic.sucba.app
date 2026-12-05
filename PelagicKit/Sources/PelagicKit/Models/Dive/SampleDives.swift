@@ -10,6 +10,7 @@ public enum SampleDives {
     public static let morningReef = DiveLog(
         id: UUID(uuidString: "00000000-0000-0000-0000-00000000D001")!,
         startTime: date("2026-03-14T01:30:00Z"),
+        timeZoneIdentifier: zone,
         details: DiveDetails(
             durationSeconds: 52 * 60,
             bottomTimeSeconds: 44 * 60,
@@ -37,6 +38,7 @@ public enum SampleDives {
     public static let afternoonReef = DiveLog(
         id: UUID(uuidString: "00000000-0000-0000-0000-00000000D002")!,
         startTime: date("2026-03-14T05:10:00Z"),
+        timeZoneIdentifier: zone,
         details: DiveDetails(durationSeconds: 58 * 60, maxDepthMeters: 16.1, averageDepthMeters: 10.2, diveTypes: [.boat, .reef], safetyStop: SafetyStop(depthMeters: 5, durationSeconds: 180)),
         gas: DiveGas(tanks: [
             TankUse(tank: TankPreset.preset(id: "al80")!.spec, mix: .nitrox(32), startPressureBar: 200, endPressureBar: 80),
@@ -54,6 +56,7 @@ public enum SampleDives {
         id: UUID(uuidString: "00000000-0000-0000-0000-00000000D003")!,
         startTime: date("2026-03-15T11:00:00Z"),
         title: "First night dive",
+        timeZoneIdentifier: zone,
         details: DiveDetails(durationSeconds: 45 * 60, maxDepthMeters: 12.0, averageDepthMeters: 7.5, diveTypes: [.shore, .night]),
         gas: DiveGas(tanks: [
             TankUse(tank: TankPreset.preset(id: "steel12-232")!.spec, mix: .air, startPressureBar: 210, endPressureBar: 90),
@@ -73,6 +76,7 @@ public enum SampleDives {
             id: UUID(uuidString: "00000000-0000-0000-0000-00000000D004")!,
             startTime: date("2026-03-16T01:00:00Z"),
             title: "Sample Wall (placeholder)",
+            timeZoneIdentifier: zone,
             details: DiveDetails(durationSeconds: 48 * 60, maxDepthMeters: 32, averageDepthMeters: 18.5, diveTypes: [.boat, .wall, .deep], safetyStop: SafetyStop(depthMeters: 5, durationSeconds: 180)),
             gas: DiveGas(tanks: [
                 TankUse(tank: TankPreset.preset(id: "al80")!.spec, mix: .nitrox(28), startPressureBar: 210, endPressureBar: 70),
@@ -91,6 +95,10 @@ public enum SampleDives {
     public static let blank = DiveLog(id: UUID(uuidString: "00000000-0000-0000-0000-00000000D000")!, startTime: date("2026-03-16T02:00:00Z"))
 
     // MARK: Helpers
+
+    /// The samples are pinned in the western Pacific, so they keep local
+    /// times there (a morning dive reads 9:30 AM wherever you view it).
+    private static let zone = "Asia/Manila"
 
     private static func date(_ iso: String) -> Date {
         ISO8601DateFormatter().date(from: iso)!
