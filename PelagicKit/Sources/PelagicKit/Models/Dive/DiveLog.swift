@@ -223,6 +223,17 @@ public struct DiveGas: Codable, Sendable, Equatable {
     public var tanks: [TankUse]
     public init(tanks: [TankUse] = []) { self.tanks = tanks }
 
+    /// Tanks worth showing, with their index in `tanks` (which the profile
+    /// chart's colors and samples use): every tank that has a pressure, a
+    /// size or a gas other than air. Empty slots that a dive computer export
+    /// lists for tanks it never saw are left out. A dive whose only tanks
+    /// are empty keeps its first one, so the card still shows the gas.
+    public var tanksWithData: [(index: Int, tank: TankUse)] {
+        let shown = tanks.enumerated().filter { $0.element.hasData }.map { (index: $0.offset, tank: $0.element) }
+        if shown.isEmpty, let first = tanks.first { return [(0, first)] }
+        return shown
+    }
+
     /// The first tank, which manual entry edits.
     public var primary: TankUse? {
         get { tanks.first }
@@ -247,6 +258,12 @@ public struct TankUse: Codable, Sendable, Equatable, Hashable {
         self.mix = mix
         self.startPressureBar = startPressureBar
         self.endPressureBar = endPressureBar
+    }
+
+    /// False for an empty slot: no pressures, no size and plain air.
+    public var hasData: Bool {
+        (startPressureBar ?? 0) > 0 || (endPressureBar ?? 0) > 0
+            || tank.waterCapacityLiters != nil || tank.presetID != nil || mix != .air
     }
 
     /// The parts of a tank that repeat from dive to dive (for autofill):

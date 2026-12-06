@@ -2,8 +2,10 @@ import SwiftUI
 import Charts
 import PelagicKit
 
-/// The dive profile card: depth over time, with temperature and tank
-/// pressure strips below. Pro gets drag-to-scrub with a live readout,
+/// The dive profile card: depth over time, with the overlays the diver
+/// picked (heart rate, deco, NDL, ppO2, tank pressure, RMV, temperature)
+/// either drawn on the depth chart or as small charts below it. Pro gets
+/// drag-to-scrub with a readout that stays where it was left,
 /// ascent-rate highlights and event markers; everyone else (and estimated
 /// profiles) gets a static depth curve.
 struct DiveProfileCard: View {
@@ -12,7 +14,10 @@ struct DiveProfileCard: View {
     let units: UnitPreferences
     let ascentLimit: Double
     let access: FeatureAccess
+    @Binding var settings: ProfileChartSettings
 
+    /// The scrubbed moment. Stays put after the finger lifts; nil until the
+    /// first drag, when the readout shows the start of the dive.
     @State private var selectedTime: Double?
 
     /// Interactive only with Pro and real samples.
@@ -21,21 +26,56 @@ struct DiveProfileCard: View {
     private var fastAscents: [DiveProfile.FastAscent] {
         interactive ? profile.fastAscents(limitMetersPerMinute: ascentLimit) : []
     }
-    private var selectedPoint: DiveProfile.Point? { selectedTime.flatMap(profile.point(at:)) }
+    /// Chosen overlays this dive has data for.
+    private var overlays: [ProfileOverlay] {
+        interactive ? settings.overlays.filter(profile.has) : []
+    }
+    /// Overlays drawn as lines (deco is drawn as a ceiling on the depth chart).
+    private var lineOverlays: [ProfileOverlay] { overlays.filter { $0 != .deco } }
+    private var readoutTime: Double { selectedTime ?? 0 }
+    private var readoutPoint: DiveProfile.Point? { profile.point(at: readoutTime) }
+
+    /// Charts write the scrubbed time here; lifting the finger (nil) keeps
+    /// the last time.
+    private var scrub: Binding<Double?> {
+        Binding(
+            get: { selectedTime },
+            set: { time in
+                guard let time else { return }
+                selectedTime = min(max(0, time), profile.durationSeconds)
+            }
+        )
+    }
 
     var body: some View {
-        Card(title: "Profile", systemImage: "chart.xyaxis.line") {
-            ProfileReadout(profile: profile, point: selectedPoint, tanks: tanks, units: units, ascentLimit: ascentLimit, showsAscent: interactive)
-            DepthChart(points: points, profile: profile, fastAscents: fastAscents, units: units, selectedPoint: selectedPoint, showsMarkers: interactive, selection: interactive ? $selectedTime : .constant(nil))
-                .frame(height: 210)
+        Card(title: "Profile", systemImage: "chart.xyaxis.line", accessory: interactive ? AnyView(OverlayMenu(settings: $settings, profile: profile, tanks: tanks)) : nil) {
             if interactive {
-                if points.contains(where: { $0.temperatureCelsius != nil }) {
-                    StripChart(kind: .temperature, points: points, units: units, duration: profile.durationSeconds, selectedTime: $selectedTime)
-                        .frame(height: 74)
-                }
-                if !profile.tanksWithPressure.isEmpty {
-                    StripChart(kind: .pressure(profile.tanksWithPressure), points: points, units: units, duration: profile.durationSeconds, selectedTime: $selectedTime)
-                        .frame(height: 74)
+                ProfileReadout(profile: profile, time: readoutTime, units: units)
+            } else {
+                SummaryReadout(profile: profile, units: units)
+            }
+            DepthChart(
+                points: points,
+                profile: profile,
+                fastAscents: fastAscents,
+                overlays: settings.style == .combined ? combinedSeries : [],
+                decoCeiling: overlays.contains(.deco) ? decoRuns : [],
+                units: units,
+                selectedPoint: selectedTime == nil ? nil : readoutPoint,
+                showsMarkers: interactive,
+                selection: interactive ? scrub : .constant(nil)
+            )
+            .frame(height: settings.style == .combined && !lineOverlays.isEmpty ? 240 : 210)
+            if interactive {
+                if settings.style == .combined {
+                    if !overlays.isEmpty {
+                        OverlayLegend(overlays: overlays, profile: profile, point: readoutPoint, units: units)
+                    }
+                } else {
+                    ForEach(lineOverlays) { overlay in
+                        OverlayStrip(overlay: overlay, series: OverlayStyle.series(overlay, points: points, profile: profile, units: units), units: units, duration: profile.durationSeconds, selectedTime: selectedTime, selection: scrub)
+                            .frame(height: 74)
+                    }
                 }
                 if !fastAscents.isEmpty {
                     Label("Orange: ascent faster than \(Formatting.rate(ascentLimit, units))", systemImage: "arrow.up.circle.fill")
@@ -48,6 +88,37 @@ struct DiveProfileCard: View {
         .sensoryFeedback(.selection, trigger: selectedTime.map { Int($0 / 60) })
     }
 
+    /// Each line overlay scaled to fill the depth chart's height.
+    private var combinedSeries: [OverlaySeries] {
+        let height = units.displayLength(max(profile.maxDepthMeters, 1))
+        return lineOverlays.flatMap { overlay -> [OverlaySeries] in
+            let series = OverlayStyle.series(overlay, points: points, profile: profile, units: units)
+            let values = series.flatMap { $0.values.map(\.value) }
+            guard let low = values.min(), let high = values.max() else { return [] }
+            return series.map { line in
+                OverlaySeries(id: line.id, color: line.color, values: line.values.map {
+                    (time: $0.time, value: ProfileChartSettings.chartPosition(of: $0.value, in: low...high, height: height))
+                })
+            }
+        }
+    }
+
+    /// Stretches spent in deco, as (time, stop depth in display units).
+    private var decoRuns: [[(time: Double, depth: Double)]] {
+        var runs: [[(time: Double, depth: Double)]] = []
+        var current: [(time: Double, depth: Double)] = []
+        for point in points {
+            if let stop = point.decoStopDepthMeters, stop > 0 {
+                current.append((time: point.timeSeconds, depth: units.displayLength(stop)))
+            } else if !current.isEmpty {
+                runs.append(current)
+                current = []
+            }
+        }
+        if !current.isEmpty { runs.append(current) }
+        return runs
+    }
+
     @ViewBuilder
     private var footer: some View {
         if profile.isEstimated {
@@ -55,7 +126,7 @@ struct DiveProfileCard: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
         } else if !access.canEdit {
-            ProBadge(text: String(localized: "Scrub the profile and see temperature, tank pressure and ascent rate with \(Brand.proName)."))
+            ProBadge(text: String(localized: "Scrub the profile and see heart rate, deco, NDL, ppO₂, tank pressure, RMV and temperature with \(Brand.proName)."))
         } else if selectedTime == nil {
             Text("Drag across the chart to scrub through the dive.")
                 .font(.caption)
@@ -64,51 +135,51 @@ struct DiveProfileCard: View {
     }
 }
 
-// MARK: - Readout
+// MARK: - Readouts
 
-/// Above the chart: the summary, or the values at the scrubbed moment.
+/// Above the chart while scrubbing: always time, depth, pressure and
+/// temperature, at the scrubbed moment (the start until the first drag).
 private struct ProfileReadout: View {
     let profile: DiveProfile
-    let point: DiveProfile.Point?
-    let tanks: [TankUse]
+    let time: Double
     let units: UnitPreferences
-    let ascentLimit: Double
-    let showsAscent: Bool
+
+    var body: some View {
+        let point = profile.point(at: time)
+        let tank = profile.breathingTank(at: time)
+        HStack(alignment: .top, spacing: 0) {
+            ReadoutItem(value: Formatting.elapsed(time), label: "Time")
+            ReadoutItem(value: point.map { Formatting.measure($0.depthMeters, .length, units) } ?? "–", label: "Depth")
+            ReadoutItem(value: tank.flatMap { point?.tankPressuresBar[$0] }.map { Formatting.measure($0, .pressure, units) } ?? "–", label: "Pressure")
+            ReadoutItem(value: point?.temperatureCelsius.map { Formatting.measure($0, .temperature, units) } ?? "–", label: "Temp")
+        }
+    }
+}
+
+/// Above a static chart (free, or estimated): the dive's summary.
+private struct SummaryReadout: View {
+    let profile: DiveProfile
+    let units: UnitPreferences
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
-            if let point {
-                item(Formatting.elapsed(point.timeSeconds), "Time")
-                item(Formatting.measure(point.depthMeters, .length, units), "Depth")
-                if let temperature = point.temperatureCelsius {
-                    item(Formatting.measure(temperature, .temperature, units), "Temp")
-                }
-                if let reading = point.tankPressuresBar.max(by: { $0.key < $1.key }) {
-                    item(Formatting.measure(reading.value, .pressure, units), tanks.count > 1 ? LocalizedStringKey("Tank \(reading.key + 1)") : LocalizedStringKey("Pressure"))
-                }
-                if point.ascentRateMetersPerMinute > 0.5 {
-                    item(Formatting.rate(point.ascentRateMetersPerMinute, units), "Ascent", highlight: point.ascentRateMetersPerMinute > ascentLimit)
-                }
-            } else {
-                item(Formatting.measure(profile.maxDepthMeters, .length, units), "Max depth")
-                item(Formatting.duration(profile.durationSeconds), "Time")
-                if let range = profile.temperatureRange {
-                    item(Formatting.measure(range.lowerBound, .temperature, units), "Coldest")
-                }
-                if showsAscent {
-                    let fastest = profile.maxAscentRate()
-                    item(Formatting.rate(fastest, units), "Fastest ascent", highlight: fastest > ascentLimit)
-                }
+            ReadoutItem(value: Formatting.measure(profile.maxDepthMeters, .length, units), label: "Max depth")
+            ReadoutItem(value: Formatting.duration(profile.durationSeconds), label: "Time")
+            if let range = profile.temperatureRange {
+                ReadoutItem(value: Formatting.measure(range.lowerBound, .temperature, units), label: "Coldest")
             }
         }
-        .animation(.snappy(duration: 0.15), value: point == nil)
     }
+}
 
-    private func item(_ value: String, _ label: LocalizedStringKey, highlight: Bool = false) -> some View {
+private struct ReadoutItem: View {
+    let value: String
+    let label: LocalizedStringKey
+
+    var body: some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(value)
                 .font(.subheadline.weight(.semibold).monospacedDigit())
-                .foregroundStyle(highlight ? AnyShapeStyle(.orange) : AnyShapeStyle(.primary))
                 .contentTransition(.numericText())
             Text(label).font(.caption2).foregroundStyle(.secondary)
         }
@@ -118,12 +189,210 @@ private struct ProfileReadout: View {
     }
 }
 
+// MARK: - Overlays
+
+/// One line to draw: a tank's pressure, or any other overlay.
+struct OverlaySeries: Identifiable {
+    let id: String
+    let color: Color
+    /// Time in seconds, value in display units.
+    let values: [(time: Double, value: Double)]
+}
+
+/// Names, colors, units and formatting for each overlay. Presentation only;
+/// the values come from PelagicKit.
+enum OverlayStyle {
+    static func title(_ overlay: ProfileOverlay) -> LocalizedStringKey {
+        switch overlay {
+        case .heartRate: "Heart rate"
+        case .deco: "Deco"
+        case .ndl: "NDL"
+        case .ppo2: "PPO₂"
+        case .pressure: "Pressure"
+        case .rmv: "RMV"
+        case .temperature: "Temp"
+        }
+    }
+
+    static func systemImage(_ overlay: ProfileOverlay) -> String {
+        switch overlay {
+        case .heartRate: "heart.fill"
+        case .deco: "arrow.down.to.line"
+        case .ndl: "timer"
+        case .ppo2: "aqi.medium"
+        case .pressure: "gauge.with.dots.needle.50percent"
+        case .rmv: "lungs.fill"
+        case .temperature: "thermometer.medium"
+        }
+    }
+
+    static func color(_ overlay: ProfileOverlay) -> Color {
+        switch overlay {
+        case .heartRate: .pink
+        case .deco: .red
+        case .ndl: .green
+        case .ppo2: .indigo
+        case .pressure: TankColors.color(0)
+        case .rmv: .teal
+        case .temperature: .red
+        }
+    }
+
+    static func unit(_ overlay: ProfileOverlay, _ units: UnitPreferences) -> String {
+        switch overlay {
+        case .heartRate: String(localized: "bpm")
+        case .deco: units.lengthSymbol
+        case .ndl: String(localized: "min")
+        case .ppo2: "bar"
+        case .pressure: units.pressureSymbol
+        case .rmv: units.volumeSymbol + "/min"
+        case .temperature: units.temperatureSymbol
+        }
+    }
+
+    /// A stored metric value in display units.
+    static func display(_ value: Double, _ overlay: ProfileOverlay, _ units: UnitPreferences) -> Double {
+        switch overlay {
+        case .heartRate, .ppo2: value
+        case .deco: units.displayLength(value)
+        case .ndl: value / 60
+        case .pressure: units.displayPressure(value)
+        case .rmv: units.displayVolume(value)
+        case .temperature: units.displayTemperature(value)
+        }
+    }
+
+    static func format(_ value: Double, _ overlay: ProfileOverlay, _ units: UnitPreferences) -> String {
+        let shown = display(value, overlay, units)
+        let digits = switch overlay {
+        case .ppo2: 2
+        case .rmv: units.volume == .liters ? 1 : 2
+        case .temperature: 1
+        default: 0
+        }
+        return shown.formatted(.number.precision(.fractionLength(0...digits))) + " " + unit(overlay, units)
+    }
+
+    /// Lines for an overlay, in display units: one per tank for pressure.
+    static func series(_ overlay: ProfileOverlay, points: [DiveProfile.Point], profile: DiveProfile, units: UnitPreferences) -> [OverlaySeries] {
+        if overlay == .pressure {
+            return profile.tanksWithPressure.map { tank in
+                OverlaySeries(id: "pressure\(tank)", color: TankColors.color(tank), values: points.compactMap { point in
+                    point.tankPressuresBar[tank].map { (time: point.timeSeconds, value: display($0, .pressure, units)) }
+                })
+            }
+        }
+        let values = points.compactMap { point in
+            point.value(of: overlay).map { (time: point.timeSeconds, value: display($0, overlay, units)) }
+        }
+        return values.isEmpty ? [] : [OverlaySeries(id: overlay.rawValue, color: color(overlay), values: values)]
+    }
+}
+
+/// The header menu: which overlays to show, and on one chart or separately.
+private struct OverlayMenu: View {
+    @Binding var settings: ProfileChartSettings
+    let profile: DiveProfile
+    let tanks: [TankUse]
+
+    var body: some View {
+        Menu {
+            Section("Show on the profile") {
+                ForEach(ProfileOverlay.allCases) { overlay in
+                    let available = profile.has(overlay)
+                    Toggle(isOn: Binding(
+                        get: { settings.shows(overlay) && available },
+                        set: { settings.set(overlay, shown: $0) }
+                    )) {
+                        Label(OverlayStyle.title(overlay), systemImage: OverlayStyle.systemImage(overlay))
+                        if !available { Text(reason(overlay)) }
+                    }
+                    .disabled(!available)
+                }
+            }
+            Section {
+                Picker("Layout", selection: $settings.style) {
+                    Label("All on one chart", systemImage: "square.stack.3d.down.forward").tag(ProfileChartSettings.Style.combined)
+                    Label("One chart each", systemImage: "rectangle.split.1x2").tag(ProfileChartSettings.Style.separate)
+                }
+            }
+        } label: {
+            Label("Overlays", systemImage: "slider.horizontal.3")
+                .font(.subheadline.weight(.medium))
+        }
+        .menuActionDismissBehavior(.disabled)
+    }
+
+    private func reason(_ overlay: ProfileOverlay) -> LocalizedStringKey {
+        switch overlay {
+        case .rmv where profile.has(.pressure): "Add the tank size to see RMV"
+        case .rmv: "Needs tank pressure and tank size"
+        case .deco: "No deco stops on this dive"
+        default: "Not recorded on this dive"
+        }
+    }
+}
+
+/// Under the combined chart: each overlay's color and its value at the
+/// scrubbed moment.
+private struct OverlayLegend: View {
+    let overlays: [ProfileOverlay]
+    let profile: DiveProfile
+    let point: DiveProfile.Point?
+    let units: UnitPreferences
+
+    var body: some View {
+        FlowLayout {
+            ForEach(entries, id: \.id) { entry in
+                HStack(spacing: 5) {
+                    Circle().fill(entry.color).frame(width: 8, height: 8)
+                    Text(entry.title).foregroundStyle(.secondary)
+                    Text(entry.value).fontWeight(.semibold).monospacedDigit()
+                }
+                .font(.caption)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(Color(.tertiarySystemFill), in: Capsule())
+            }
+        }
+    }
+
+    private struct Entry { let id: String; let color: Color; let title: Text; let value: String }
+
+    private var entries: [Entry] {
+        overlays.flatMap { overlay -> [Entry] in
+            if overlay == .pressure {
+                let tanks = profile.tanksWithPressure
+                return tanks.map { tank in
+                    Entry(
+                        id: "pressure\(tank)",
+                        color: TankColors.color(tank),
+                        title: tanks.count > 1 ? Text("Tank \(tank + 1)") : Text(OverlayStyle.title(.pressure)),
+                        value: point?.tankPressuresBar[tank].map { OverlayStyle.format($0, .pressure, units) } ?? "–"
+                    )
+                }
+            }
+            let value: String = switch overlay {
+            case .deco:
+                (point?.decoStopDepthMeters).flatMap { $0 > 0 ? OverlayStyle.format($0, .deco, units) : nil } ?? String(localized: "None")
+            default:
+                point?.value(of: overlay).map { OverlayStyle.format($0, overlay, units) } ?? "–"
+            }
+            return [Entry(id: overlay.rawValue, color: OverlayStyle.color(overlay), title: Text(OverlayStyle.title(overlay)), value: value)]
+        }
+    }
+}
+
 // MARK: - Depth chart
 
 private struct DepthChart: View {
     let points: [DiveProfile.Point]
     let profile: DiveProfile
     let fastAscents: [DiveProfile.FastAscent]
+    /// Overlay lines already scaled to the depth axis.
+    let overlays: [OverlaySeries]
+    /// Deco ceiling stretches, in display depth units.
+    let decoCeiling: [[(time: Double, depth: Double)]]
     let units: UnitPreferences
     let selectedPoint: DiveProfile.Point?
     let showsMarkers: Bool
@@ -147,6 +416,23 @@ private struct DepthChart: View {
                     .foregroundStyle(Color.accentColor)
                     .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round, dash: estimated ? [6, 5] : []))
                     .interpolationMethod(.monotone)
+            }
+
+            ForEach(overlays) { line in
+                ForEach(Array(line.values.enumerated()), id: \.offset) { _, entry in
+                    LineMark(x: .value("Time", entry.time), y: .value("Depth", entry.value), series: .value("Line", line.id))
+                        .foregroundStyle(line.color)
+                        .lineStyle(StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
+                        .interpolationMethod(.monotone)
+                }
+            }
+
+            ForEach(Array(decoCeiling.enumerated()), id: \.offset) { index, run in
+                ForEach(Array(run.enumerated()), id: \.offset) { _, entry in
+                    LineMark(x: .value("Time", entry.time), y: .value("Depth", entry.depth), series: .value("Line", "deco\(index)"))
+                        .foregroundStyle(.red)
+                        .lineStyle(StrokeStyle(lineWidth: 2, dash: [4, 3]))
+                }
             }
 
             ForEach(Array(fastAscents.enumerated()), id: \.offset) { index, stretch in
@@ -247,42 +533,25 @@ private func timeAxis(duration: TimeInterval) -> some AxisContent {
     }
 }
 
-// MARK: - Temperature and pressure strips
+// MARK: - One chart per overlay
 
-private struct StripChart: View {
-    enum Kind {
-        case temperature
-        case pressure([Int])
-    }
-
-    let kind: Kind
-    let points: [DiveProfile.Point]
+private struct OverlayStrip: View {
+    let overlay: ProfileOverlay
+    let series: [OverlaySeries]
     let units: UnitPreferences
     let duration: TimeInterval
-    @Binding var selectedTime: Double?
-
+    let selectedTime: Double?
+    @Binding var selection: Double?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.caption.weight(.medium)).foregroundStyle(.secondary)
             Chart {
-                switch kind {
-                case .temperature:
-                    ForEach(Array(points.enumerated()), id: \.offset) { _, point in
-                        if let celsius = point.temperatureCelsius {
-                            LineMark(x: .value("Time", point.timeSeconds), y: .value("Temperature", units.displayTemperature(celsius)))
-                                .foregroundStyle(.red.gradient)
-                                .interpolationMethod(.monotone)
-                        }
-                    }
-                case .pressure(let tanks):
-                    ForEach(tanks, id: \.self) { tank in
-                        ForEach(Array(points.enumerated()), id: \.offset) { _, point in
-                            if let bar = point.tankPressuresBar[tank] {
-                                LineMark(x: .value("Time", point.timeSeconds), y: .value("Pressure", units.displayPressure(bar)), series: .value("Tank", tank))
-                                    .foregroundStyle(TankColors.color(tank))
-                            }
-                        }
+                ForEach(series) { line in
+                    ForEach(Array(line.values.enumerated()), id: \.offset) { _, entry in
+                        LineMark(x: .value("Time", entry.time), y: .value("Value", entry.value), series: .value("Line", line.id))
+                            .foregroundStyle(line.color)
+                            .interpolationMethod(overlay == .ndl ? .stepEnd : .monotone)
                     }
                 }
                 if let selectedTime {
@@ -295,21 +564,26 @@ private struct StripChart: View {
             .chartXScale(domain: 0...max(duration, 60))
             .chartXAxis(.hidden)
             .chartYAxis {
-                AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { value in
+                AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { _ in
                     AxisGridLine().foregroundStyle(.quaternary)
                     AxisValueLabel()
                 }
             }
-            .chartXSelection(value: $selectedTime)
+            .chartXSelection(value: $selection)
         }
     }
 
     private var title: String {
-        switch kind {
-        case .temperature: String(localized: "Temperature (\(units.temperatureSymbol))")
-        case .pressure(let tanks) where tanks.count > 1: String(localized: "Tank pressure (\(units.pressureSymbol)), one line per tank")
-        case .pressure: String(localized: "Tank pressure (\(units.pressureSymbol))")
+        let name = switch overlay {
+        case .heartRate: String(localized: "Heart rate")
+        case .deco: String(localized: "Deco stop")
+        case .ndl: String(localized: "No-deco time")
+        case .ppo2: String(localized: "PPO₂")
+        case .pressure: series.count > 1 ? String(localized: "Tank pressure, one line per tank") : String(localized: "Tank pressure")
+        case .rmv: String(localized: "RMV")
+        case .temperature: String(localized: "Temperature")
         }
+        return "\(name) (\(OverlayStyle.unit(overlay, units)))"
     }
 }
 
@@ -317,15 +591,24 @@ private struct StripChart: View {
 
 #Preview("Computer dive, Pro") {
     ScrollView {
-        DiveProfileCard(profile: DiveProfile.make(for: SampleDives.computerLogged)!, tanks: SampleDives.computerLogged.gas.tanks, units: .metric, ascentLimit: 10, access: .full)
+        DiveProfileCard(profile: DiveProfile.make(for: SampleDives.computerLogged)!, tanks: SampleDives.computerLogged.gas.tanks, units: .metric, ascentLimit: 10, access: .full, settings: .constant(ProfileChartSettings()))
             .padding()
     }
     .background(Color(.systemGroupedBackground))
 }
 
+#Preview("All overlays on one chart, dark") {
+    ScrollView {
+        DiveProfileCard(profile: DiveProfile.make(for: SampleDives.computerLogged)!, tanks: SampleDives.computerLogged.gas.tanks, units: .imperial, ascentLimit: 10, access: .full, settings: .constant(ProfileChartSettings(overlays: ProfileOverlay.allCases, style: .combined)))
+            .padding()
+    }
+    .background(Color(.systemGroupedBackground))
+    .preferredColorScheme(.dark)
+}
+
 #Preview("Free, imperial, dark") {
     ScrollView {
-        DiveProfileCard(profile: DiveProfile.make(for: SampleDives.morningReef)!, tanks: SampleDives.morningReef.gas.tanks, units: .imperial, ascentLimit: 10, access: .readOnly)
+        DiveProfileCard(profile: DiveProfile.make(for: SampleDives.morningReef)!, tanks: SampleDives.morningReef.gas.tanks, units: .imperial, ascentLimit: 10, access: .readOnly, settings: .constant(ProfileChartSettings()))
             .padding()
     }
     .background(Color(.systemGroupedBackground))
@@ -334,7 +617,7 @@ private struct StripChart: View {
 
 #Preview("Estimated") {
     ScrollView {
-        DiveProfileCard(profile: DiveProfile.make(for: SampleDives.nightShore)!, tanks: [], units: .metric, ascentLimit: 10, access: .full)
+        DiveProfileCard(profile: DiveProfile.make(for: SampleDives.nightShore)!, tanks: [], units: .metric, ascentLimit: 10, access: .full, settings: .constant(ProfileChartSettings()))
             .padding()
     }
     .background(Color(.systemGroupedBackground))

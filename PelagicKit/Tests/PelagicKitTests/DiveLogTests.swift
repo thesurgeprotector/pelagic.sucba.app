@@ -155,4 +155,18 @@ struct DiveLogDecodingTests {
         #expect(GasMix.nitrox(36).isRecreational)
         #expect(GasMix(oxygen: 0.21, helium: 0.35).isRecreational == false)
     }
+
+    @Test func emptyTankSlotsAreLeftOutOfTheCard() {
+        var gas = DiveGas(tanks: [
+            TankUse(startPressureBar: 200, endPressureBar: 100),
+            TankUse(startPressureBar: 0, endPressureBar: 0),
+            TankUse(),
+            TankUse(mix: GasMix(oxygen: 0.5, helium: 0)),
+        ])
+        #expect(gas.tanksWithData.map(\.index) == [0, 3])
+        gas.tanks = [TankUse(), TankUse()]
+        #expect(gas.tanksWithData.map(\.index) == [0])
+        gas.tanks = []
+        #expect(gas.tanksWithData.isEmpty)
+    }
 }

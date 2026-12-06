@@ -23,6 +23,7 @@ public final class PreferencesStore {
         static let logging = "logging.defaults"
         static let ascentLimit = "profile.ascentRateLimit"
         static let divePage = "divePage.layout"
+        static let profileChart = "profile.chart"
     }
 
     public var units: UnitPreferences {
@@ -66,6 +67,11 @@ public final class PreferencesStore {
         didSet { defaults.set(try? JSONEncoder().encode(divePage), forKey: Key.divePage) }
     }
 
+    /// Which overlays the profile chart draws, and how.
+    public var profileChart: ProfileChartSettings {
+        didSet { defaults.set(try? JSONEncoder().encode(profileChart), forKey: Key.profileChart) }
+    }
+
     /// Reads saved settings, or picks units from the region on first launch.
     /// A single "metric or imperial" choice from an earlier version is kept.
     public init(defaults: UserDefaults = .standard, locale: Locale = .current) {
@@ -94,6 +100,7 @@ public final class PreferencesStore {
         let savedLimit = defaults.double(forKey: Key.ascentLimit)
         self.ascentRateLimitMetersPerMinute = savedLimit > 0 ? savedLimit : AscentRate.defaultLimitMetersPerMinute
         self.divePage = defaults.data(forKey: Key.divePage).flatMap { try? JSONDecoder().decode(DivePageLayout.self, from: $0) } ?? DivePageLayout()
+        self.profileChart = defaults.data(forKey: Key.profileChart).flatMap { try? JSONDecoder().decode(ProfileChartSettings.self, from: $0) } ?? ProfileChartSettings()
         self.logging = defaults.data(forKey: Key.logging).flatMap { try? JSONDecoder().decode(LoggingDefaults.self, from: $0) } ?? LoggingDefaults()
     }
 }

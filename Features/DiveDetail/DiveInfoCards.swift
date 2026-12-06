@@ -105,10 +105,11 @@ struct GasCard: View {
     let edit: () -> Void
 
     var body: some View {
-        if !dive.gas.tanks.isEmpty {
-            Card(title: dive.gas.tanks.count > 1 ? "Tanks & Gas" : "Tank & Gas", systemImage: "gauge.with.dots.needle.67percent", actionTitle: "Edit", action: edit) {
-                ForEach(Array(dive.gas.tanks.enumerated()), id: \.offset) { index, tank in
-                    TankRow(tank: tank, index: index, label: dive.gas.tanks.count > 1 ? (index == 0 ? String(localized: "Back gas") : String(localized: "Stage \(index)")) : nil, units: units)
+        let shown = dive.gas.tanksWithData
+        if !shown.isEmpty {
+            Card(title: shown.count > 1 ? "Tanks & Gas" : "Tank & Gas", systemImage: "gauge.with.dots.needle.67percent", actionTitle: "Edit", action: edit) {
+                ForEach(Array(shown.enumerated()), id: \.offset) { position, entry in
+                    TankRow(tank: entry.tank, index: entry.index, label: shown.count > 1 ? (position == 0 ? String(localized: "Back gas") : String(localized: "Stage \(position)")) : nil, units: units)
                 }
                 TechRows(dive: dive, units: units)
             }

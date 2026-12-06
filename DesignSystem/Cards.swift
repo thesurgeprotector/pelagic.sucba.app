@@ -7,6 +7,8 @@ struct Card<Content: View>: View {
     let systemImage: String
     var actionTitle: LocalizedStringKey? = nil
     var action: (() -> Void)? = nil
+    /// Extra control in the title row, such as a menu.
+    var accessory: AnyView? = nil
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -16,6 +18,7 @@ struct Card<Content: View>: View {
                     .font(.headline)
                     .labelStyle(CardTitleLabelStyle())
                 Spacer()
+                if let accessory { accessory }
                 if let actionTitle, let action {
                     Button(actionTitle, action: action)
                         .font(.subheadline.weight(.medium))

@@ -204,6 +204,18 @@ enum ImportParsing {
         }
     }
 
+    /// Notes as the diver wrote them: trims each line, drops empty template
+    /// headings such as Shearwater's "Summary:" or "Gear:" with nothing
+    /// after them, and keeps at most one blank line between paragraphs.
+    static func cleanNotes(_ text: String) -> String {
+        let lines = text.components(separatedBy: .newlines)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { $0.range(of: #"^[\p{L} /&-]{1,30}:$"#, options: .regularExpression) == nil }
+        return lines.joined(separator: "\n")
+            .replacingOccurrences(of: #"\n{3,}"#, with: "\n\n", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     /// Accepts fractions (0.32) or percentages (32).
     static func fraction(_ value: Double) -> Double { value > 1 ? value / 100 : value }
 

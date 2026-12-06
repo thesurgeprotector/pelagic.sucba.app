@@ -75,6 +75,47 @@ enum ImportFixtures {
     </uddf>
     """
 
+    /// Shaped like Shearwater Cloud's UDDF export: one slot per tank the
+    /// computer can track (most empty), samples pointing at tanks as "T1",
+    /// "T3"…, about 562 bar for unpaired transmitters, and an empty notes
+    /// template. Values are made up.
+    static let shearwaterUDDF = """
+    <?xml version="1.0" encoding="utf-8"?>
+    <uddf version="3.2.3" xmlns="http://www.streit.cc/uddf/3.2/">
+      <generator><name>Shearwater Cloud Desktop</name></generator>
+      <gasdefinitions>
+        <mix id="OC1:21/00"><name>OC1</name><o2>0.21</o2><he>0</he></mix>
+      </gasdefinitions>
+      <profiledata><repetitiongroup>
+        <dive id="1">
+          <informationbeforedive><divenumber>16</divenumber><datetime>2025-05-25T11:20:00Z</datetime></informationbeforedive>
+          <tankdata><tankpressurebegin>20000000</tankpressurebegin><tankpressureend>10000000</tankpressureend></tankdata>
+          <tankdata><tankpressurebegin>0</tankpressurebegin><tankpressureend>0</tankpressureend></tankdata>
+          <tankdata><tankpressurebegin>0</tankpressurebegin><tankpressureend>0</tankpressureend></tankdata>
+          <tankdata><tankpressurebegin>0</tankpressurebegin><tankpressureend>0</tankpressureend></tankdata>
+          <samples>
+            <waypoint><calculatedpo2>0.29</calculatedpo2><depth>3</depth><divetime>0</divetime><switchmix ref="OC1:21/00" /><tankpressure ref="T3">56247452</tankpressure><tankpressure ref="T4">56247452</tankpressure><temperature>295.15</temperature></waypoint>
+            <waypoint><calculatedpo2>0.4</calculatedpo2><depth>10</depth><divetime>60</divetime><tankpressure ref="T1">19000000</tankpressure><tankpressure ref="T3">56247452</tankpressure><temperature>294.15</temperature><nodecotime>5940</nodecotime><heartrate>92</heartrate></waypoint>
+            <waypoint><calculatedpo2>0.5</calculatedpo2><depth>14</depth><divetime>120</divetime><tankpressure ref="T1">17000000</tankpressure><temperature>293.15</temperature><nodecotime>0</nodecotime><decostop kind="mandatory" decodepth="3" duration="120" /></waypoint>
+            <waypoint><depth>0</depth><divetime>180</divetime><tankpressure ref="T1">10000000</tankpressure><temperature>293.15</temperature></waypoint>
+          </samples>
+          <informationafterdive>
+            <greatestdepth>14</greatestdepth>
+            <notes>
+              <para>Summary:  
+    </para>
+              <para>Environment:  
+    </para>
+              <para>Gear:  
+    </para>
+            </notes>
+            <diveduration>180</diveduration>
+          </informationafterdive>
+        </dive>
+      </repetitiongroup></profiledata>
+    </uddf>
+    """
+
     static let subsurface = """
     <divelog program='subsurface' version='3'>
     <divesites>

@@ -196,4 +196,71 @@ struct DiveProfileTests {
         let profile = try #require(DiveProfile.make(for: SampleDives.morningReef))
         #expect(profile.isEstimated == false)
     }
+
+    // MARK: Overlays and RMV
+
+    @Test func rmvFromPressureDropAndTankSize() throws {
+        // 12 L tank, 10 m in salt water (about 2 atm), 2 bar a minute.
+        var samples: [DiveSample] = []
+        for minute in 0...6 {
+            samples.append(DiveSample(timeSeconds: Double(minute * 60), depthMeters: 10, tankPressuresBar: [0: 200 - Double(minute) * 2]))
+        }
+        var tank = TankSpec()
+        tank.waterCapacityLiters = 12
+        let profile = try #require(DiveProfile.measured(samples, tanks: [TankUse(tank: tank)], water: .salt))
+        let atmospheres = GasConsumption.ambientPressureBar(atDepthMeters: 10, water: .salt) / GasConsumption.surfacePressureBar
+        #expect(profile.points[0].rmvLitersPerMinute == nil) // no window yet
+        #expect(close(profile.points[6].rmvLitersPerMinute, 2 * 12 / atmospheres, tolerance: 1e-9))
+        #expect(profile.has(.rmv))
+    }
+
+    @Test func noRMVWithoutTankSize() throws {
+        let samples = (0...4).map { DiveSample(timeSeconds: Double($0 * 60), depthMeters: 10, tankPressuresBar: [0: 200 - Double($0) * 2]) }
+        let profile = try #require(DiveProfile.measured(samples, tanks: [TankUse()]))
+        #expect(!profile.has(.rmv))
+        #expect(profile.has(.pressure))
+    }
+
+    @Test func breathingTankFollowsGasSwitches() throws {
+        let samples = [
+            DiveSample(timeSeconds: 0, depthMeters: 0, tankPressuresBar: [0: 200, 1: 200]),
+            DiveSample(timeSeconds: 600, depthMeters: 30, tankPressuresBar: [0: 120, 1: 200]),
+            DiveSample(timeSeconds: 900, depthMeters: 21, tankPressuresBar: [0: 110, 1: 200], events: [.gasSwitch(tankIndex: 1)]),
+            DiveSample(timeSeconds: 1200, depthMeters: 6, tankPressuresBar: [0: 110, 1: 150]),
+        ]
+        let profile = try #require(DiveProfile.measured(samples))
+        #expect(profile.breathingTank(at: 0) == 0)
+        #expect(profile.breathingTank(at: 899) == 0)
+        #expect(profile.breathingTank(at: 900) == 1)
+        #expect(profile.breathingTank(at: 1200) == 1)
+    }
+
+    @Test func overlayValuesAndPresence() throws {
+        let samples = [
+            DiveSample(timeSeconds: 0, depthMeters: 0, heartRateBPM: 80, ppo2Bar: 0.21, ndlSeconds: 5940),
+            DiveSample(timeSeconds: 60, depthMeters: 20, heartRateBPM: 100, ppo2Bar: 0.63, ndlSeconds: 1200),
+        ]
+        let profile = try #require(DiveProfile.measured(samples))
+        #expect(profile.has(.heartRate))
+        #expect(profile.has(.ppo2))
+        #expect(profile.has(.ndl))
+        #expect(!profile.has(.deco))
+        #expect(!profile.has(.temperature))
+        #expect(!profile.has(.pressure))
+        // Interpolated halfway.
+        let middle = try #require(profile.point(at: 30))
+        #expect(close(middle.value(of: .heartRate), 90))
+        #expect(close(middle.value(of: .ppo2), 0.42))
+        #expect(close(middle.value(of: .ndl), 3570))
+    }
+
+    @Test func decoOverlayNeedsAStop() throws {
+        let samples = [
+            DiveSample(timeSeconds: 0, depthMeters: 40, decoStopDepthMeters: 0),
+            DiveSample(timeSeconds: 60, depthMeters: 40, decoStopDepthMeters: 6, decoStopSeconds: 60),
+        ]
+        let profile = try #require(DiveProfile.measured(samples))
+        #expect(profile.has(.deco))
+        #expect(profile.points[1].value(of: .deco) == 6)
+    }
 }

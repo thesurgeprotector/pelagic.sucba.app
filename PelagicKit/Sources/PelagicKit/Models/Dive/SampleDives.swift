@@ -120,6 +120,17 @@ public enum SampleDives {
             var pressures: [Int: Double] = [0: 210 - 140 * min(1, minute / 36)]
             if minute >= 36 { pressures = [0: 70, 1: 200 - 50 * (minute - 36) / 12] }
             var sample = DiveSample(timeSeconds: t, depthMeters: depth, temperatureCelsius: temperature, tankPressuresBar: pressures)
+            // Made-up channels so every overlay has something to draw.
+            let oxygen = minute >= 36 ? 0.5 : 0.28
+            sample.ppo2Bar = oxygen * (1.013 + depth / 10)
+            sample.heartRateBPM = 78 + depth * 0.9 + (minute < 3 ? 12 : 0)
+            if (14...19).contains(minute) {
+                sample.ndlSeconds = 0
+                sample.decoStopDepthMeters = 3
+                sample.decoStopSeconds = 60
+            } else {
+                sample.ndlSeconds = max(0, (40 - depth) * 90 - minute * 20) + 60
+            }
             if t == 36 * 60 { sample.events.append(.gasSwitch(tankIndex: 1)) }
             if t == 12 * 60 { sample.events.append(.bookmark) }
             if t == 2070 { sample.events.append(.ascentRateWarning) }

@@ -147,7 +147,14 @@ private struct DivePage: View {
             DiveStatsGrid(dive: dive, stats: env.preferences.divePage.stats, units: units, surfaceInterval: SurfaceInterval.seconds(for: dive, in: allDives))
         case .profile:
             if let profile = DiveProfile.make(for: dive) {
-                DiveProfileCard(profile: profile, tanks: dive.gas.tanks, units: units, ascentLimit: env.preferences.ascentRateLimitMetersPerMinute, access: env.entitlements.access(to: .profileChart))
+                DiveProfileCard(
+                    profile: profile,
+                    tanks: dive.gas.tanks,
+                    units: units,
+                    ascentLimit: env.preferences.ascentRateLimitMetersPerMinute,
+                    access: env.entitlements.access(to: .profileChart),
+                    settings: Binding(get: { env.preferences.profileChart }, set: { env.preferences.profileChart = $0 })
+                )
             } else {
                 AddCard(title: "Add depth and time for a profile", systemImage: "chart.xyaxis.line") { edit(.details) }
             }

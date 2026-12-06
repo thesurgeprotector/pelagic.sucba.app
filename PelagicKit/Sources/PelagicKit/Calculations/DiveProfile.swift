@@ -18,13 +18,37 @@ public struct DiveProfile: Sendable, Equatable {
         /// Vertical speed arriving at this point, meters per minute.
         /// Positive while ascending, negative while descending, 0 at the start.
         public var ascentRateMetersPerMinute: Double
+        public var heartRateBPM: Double?
+        public var ppo2Bar: Double?
+        public var ndlSeconds: TimeInterval?
+        /// Next required stop, meters; nil or 0 when not in deco.
+        public var decoStopDepthMeters: Double?
+        /// Respiratory minute volume at the surface, liters per minute,
+        /// from the drop in tank pressure. Needs the tank's size.
+        public var rmvLitersPerMinute: Double?
 
-        public init(timeSeconds: TimeInterval, depthMeters: Double, temperatureCelsius: Double? = nil, tankPressuresBar: [Int: Double] = [:], ascentRateMetersPerMinute: Double = 0) {
+        public init(
+            timeSeconds: TimeInterval,
+            depthMeters: Double,
+            temperatureCelsius: Double? = nil,
+            tankPressuresBar: [Int: Double] = [:],
+            ascentRateMetersPerMinute: Double = 0,
+            heartRateBPM: Double? = nil,
+            ppo2Bar: Double? = nil,
+            ndlSeconds: TimeInterval? = nil,
+            decoStopDepthMeters: Double? = nil,
+            rmvLitersPerMinute: Double? = nil
+        ) {
             self.timeSeconds = timeSeconds
             self.depthMeters = depthMeters
             self.temperatureCelsius = temperatureCelsius
             self.tankPressuresBar = tankPressuresBar
             self.ascentRateMetersPerMinute = ascentRateMetersPerMinute
+            self.heartRateBPM = heartRateBPM
+            self.ppo2Bar = ppo2Bar
+            self.ndlSeconds = ndlSeconds
+            self.decoStopDepthMeters = decoStopDepthMeters
+            self.rmvLitersPerMinute = rmvLitersPerMinute
         }
     }
 
@@ -66,12 +90,15 @@ public struct DiveProfile: Sendable, Equatable {
     /// The profile for a dive: measured when it has at least two samples,
     /// estimated when it has a max depth and duration, else nil.
     public static func make(for dive: DiveLog) -> DiveProfile? {
-        if dive.samples.count >= 2 { return measured(dive.samples) }
+        if dive.samples.count >= 2 {
+            return measured(dive.samples, tanks: dive.gas.tanks, water: dive.environment.water ?? .salt)
+        }
         return estimated(for: dive)
     }
 
     /// From dive computer samples. Times are shifted so the first sample is 0.
-    public static func measured(_ samples: [DiveSample]) -> DiveProfile? {
+    /// `tanks` (for their sizes) lets the profile work out RMV.
+    public static func measured(_ samples: [DiveSample], tanks: [TankUse] = [], water: WaterType = .salt) -> DiveProfile? {
         let sorted = samples.sorted { $0.timeSeconds < $1.timeSeconds }
         guard sorted.count >= 2, let start = sorted.first?.timeSeconds else { return nil }
         var points: [Point] = []
@@ -85,14 +112,61 @@ public struct DiveProfile: Sendable, Equatable {
                 timeSeconds: time,
                 depthMeters: max(0, sample.depthMeters),
                 temperatureCelsius: sample.temperatureCelsius,
-                tankPressuresBar: sample.tankPressuresBar
+                tankPressuresBar: sample.tankPressuresBar,
+                heartRateBPM: sample.heartRateBPM,
+                ppo2Bar: sample.ppo2Bar,
+                ndlSeconds: sample.ndlSeconds,
+                decoStopDepthMeters: sample.decoStopDepthMeters
             ))
             for event in sample.events {
                 markers.append(Marker(timeSeconds: time, depthMeters: max(0, sample.depthMeters), event: event))
             }
         }
         guard points.count >= 2 else { return nil }
-        return DiveProfile(points: withAscentRates(points), markers: markers)
+        let profile = DiveProfile(points: withAscentRates(points), markers: markers)
+        return DiveProfile(points: withRMV(profile, tanks: tanks, water: water), markers: markers)
+    }
+
+    /// How far back RMV looks, seconds. Long enough to smooth over the
+    /// pressure sensor's steps.
+    static let rmvWindowSeconds: TimeInterval = 90
+
+    /// Fills each point's RMV: the pressure the breathing tank lost over the
+    /// last `rmvWindowSeconds`, times the tank's size, per minute, divided by
+    /// the average ambient pressure in atmospheres. Nil for tanks of unknown
+    /// size, before a full window has passed, and when no tank is losing gas.
+    static func withRMV(_ profile: DiveProfile, tanks: [TankUse], water: WaterType) -> [Point] {
+        var result = profile.points
+        let sized = Set(tanks.indices.filter { (tanks[$0].tank.waterCapacityLiters ?? 0) > 0 })
+        guard !sized.isEmpty else { return result }
+        let withPressure = profile.tanksWithPressure
+        let switches = profile.markers.compactMap { marker -> (TimeInterval, Int)? in
+            guard case .gasSwitch(let tank) = marker.event, withPressure.contains(tank) else { return nil }
+            return (marker.timeSeconds, tank)
+        }
+        var tank = withPressure.first
+        var nextSwitch = 0
+        var j = 0
+        for i in result.indices {
+            while nextSwitch < switches.count, switches[nextSwitch].0 <= result[i].timeSeconds {
+                tank = switches[nextSwitch].1
+                nextSwitch += 1
+            }
+            while j + 1 < i, result[i].timeSeconds - result[j + 1].timeSeconds >= rmvWindowSeconds { j += 1 }
+            let dt = result[i].timeSeconds - result[j].timeSeconds
+            guard dt >= rmvWindowSeconds * 0.5 else { continue }
+            guard let tank, sized.contains(tank),
+                  let before = result[j].tankPressuresBar[tank],
+                  let now = result[i].tankPressuresBar[tank],
+                  let liters = tanks[tank].tank.waterCapacityLiters else { continue }
+            let drop = before - now
+            guard drop >= 0 else { continue }
+            let window = result[j...i]
+            let depth = window.map(\.depthMeters).reduce(0, +) / Double(window.count)
+            let atmospheres = GasConsumption.ambientPressureBar(atDepthMeters: depth, water: water) / GasConsumption.surfacePressureBar
+            result[i].rmvLitersPerMinute = drop * liters / (dt / 60) / atmospheres
+        }
+        return result
     }
 
     /// Average descent speed for estimates, m/min. Gentler than a fast
@@ -221,6 +295,26 @@ public struct DiveProfile: Sendable, Equatable {
         Array(Set(points.flatMap(\.tankPressuresBar.keys))).sorted()
     }
 
+    /// The tank being breathed at a moment: the one named by the latest gas
+    /// switch, else the first tank with pressure readings. Nil when no tank
+    /// has readings.
+    public func breathingTank(at time: TimeInterval) -> Int? {
+        let withPressure = tanksWithPressure
+        let switched = markers.last { marker in
+            guard marker.timeSeconds <= time, case .gasSwitch(let tank) = marker.event else { return false }
+            return withPressure.contains(tank)
+        }
+        if let switched, case .gasSwitch(let tank) = switched.event { return tank }
+        return withPressure.first
+    }
+
+    /// True when at least one point has a value for the overlay.
+    public func has(_ overlay: ProfileOverlay) -> Bool {
+        if overlay == .deco { return points.contains { ($0.decoStopDepthMeters ?? 0) > 0 } }
+        if overlay == .pressure { return !tanksWithPressure.isEmpty }
+        return points.contains { $0.value(of: overlay) != nil }
+    }
+
     /// Fastest ascent, m/min, over windows of at least `windowSeconds` so
     /// that one noisy sample does not count as a rocket ascent.
     public func maxAscentRate(windowSeconds: TimeInterval = 30) -> Double {
@@ -278,18 +372,25 @@ public struct DiveProfile: Sendable, Equatable {
         for (tank, pa) in a.tankPressuresBar {
             pressures[tank] = b.tankPressuresBar[tank].map { mix(pa, $0) } ?? pa
         }
-        let temperature: Double? = switch (a.temperatureCelsius, b.temperatureCelsius) {
-        case let (x?, y?): mix(x, y)
-        case let (x?, nil): x
-        case let (nil, y?): y
-        default: nil
+        func blend(_ x: Double?, _ y: Double?) -> Double? {
+            switch (x, y) {
+            case let (x?, y?): mix(x, y)
+            case let (x?, nil): x
+            case let (nil, y?): y
+            default: nil
+            }
         }
         return Point(
             timeSeconds: time,
             depthMeters: mix(a.depthMeters, b.depthMeters),
-            temperatureCelsius: temperature,
+            temperatureCelsius: blend(a.temperatureCelsius, b.temperatureCelsius),
             tankPressuresBar: pressures,
-            ascentRateMetersPerMinute: b.ascentRateMetersPerMinute
+            ascentRateMetersPerMinute: b.ascentRateMetersPerMinute,
+            heartRateBPM: blend(a.heartRateBPM, b.heartRateBPM),
+            ppo2Bar: blend(a.ppo2Bar, b.ppo2Bar),
+            ndlSeconds: blend(a.ndlSeconds, b.ndlSeconds),
+            decoStopDepthMeters: a.decoStopDepthMeters ?? b.decoStopDepthMeters,
+            rmvLitersPerMinute: blend(a.rmvLitersPerMinute, b.rmvLitersPerMinute)
         )
     }
 
