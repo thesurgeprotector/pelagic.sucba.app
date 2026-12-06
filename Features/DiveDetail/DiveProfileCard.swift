@@ -346,7 +346,7 @@ private struct OverlayLegend: View {
             ForEach(entries, id: \.id) { entry in
                 HStack(spacing: 5) {
                     Circle().fill(entry.color).frame(width: 8, height: 8)
-                    Text(entry.title).foregroundStyle(.secondary)
+                    entry.title.foregroundStyle(.secondary)
                     Text(entry.value).fontWeight(.semibold).monospacedDigit()
                 }
                 .font(.caption)
