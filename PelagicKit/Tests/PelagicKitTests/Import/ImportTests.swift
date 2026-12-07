@@ -110,6 +110,28 @@ struct ShearwaterUDDFImportTests {
     }
 }
 
+struct ImportNumberingTests {
+    @Test func importedDivesAreNumberedByDate() throws {
+        // Two dives already logged, numbered 1 and 2 by date.
+        let base = Date(timeIntervalSince1970: 1_700_000_000)
+        let existing = [
+            DiveLog(startTime: base.addingTimeInterval(86_400)),
+            DiveLog(startTime: base.addingTimeInterval(2 * 86_400)),
+        ]
+        // An older dive from a computer that calls it #16.
+        var imported = DiveLog(startTime: base, manualNumber: 16)
+        imported.source = .file(FileImportInfo(format: .uddf, importedAt: base))
+        let logged = DiveImport.forLogging([imported])
+        #expect(logged[0].manualNumber == nil)
+        #expect(logged[0].source.fileInfo?.sourceDiveNumber == 16)
+
+        let numbers = DiveNumbering.numbers(for: (existing + logged).map(DiveNumbering.Entry.init))
+        #expect(numbers[logged[0].id] == 1)
+        #expect(numbers[existing[0].id] == 2)
+        #expect(numbers[existing[1].id] == 3)
+    }
+}
+
 struct SubsurfaceImportTests {
     @Test func readsSubsurfaceLog() throws {
         let result = try DiveImport.parse(Data(ImportFixtures.subsurface.utf8), fileName: "log.ssrf", importedAt: importedAt)

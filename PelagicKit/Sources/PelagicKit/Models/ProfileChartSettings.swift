@@ -48,7 +48,7 @@ public struct ProfileChartSettings: Codable, Sendable, Equatable {
 
     public static let defaultOverlays: [ProfileOverlay] = [.pressure, .temperature]
 
-    public init(overlays: [ProfileOverlay] = ProfileChartSettings.defaultOverlays, style: Style = .separate) {
+    public init(overlays: [ProfileOverlay] = ProfileChartSettings.defaultOverlays, style: Style = .combined) {
         self.overlays = ProfileOverlay.allCases.filter(overlays.contains)
         self.style = style
     }
@@ -81,7 +81,7 @@ public struct ProfileChartSettings: Codable, Sendable, Equatable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let names = (try? container.decodeIfPresent([String].self, forKey: .overlays)) ?? ProfileChartSettings.defaultOverlays.map(\.rawValue)
-        let style = (try? container.decodeIfPresent(String.self, forKey: .style)).flatMap(Style.init(rawValue:)) ?? .separate
+        let style = (try? container.decodeIfPresent(String.self, forKey: .style)).flatMap(Style.init(rawValue:)) ?? .combined
         self.init(overlays: names.compactMap(ProfileOverlay.init(rawValue:)), style: style)
     }
 }

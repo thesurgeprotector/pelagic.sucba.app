@@ -15,6 +15,12 @@ public enum DiveSource: Codable, Sendable, Equatable {
         case .diveComputer(let info): info
         }
     }
+
+    /// The import record, for dives that came from a file.
+    public var fileInfo: FileImportInfo? {
+        if case .file(let info) = self { return info }
+        return nil
+    }
 }
 
 public struct FileImportInfo: Codable, Sendable, Equatable {
@@ -24,12 +30,16 @@ public struct FileImportInfo: Codable, Sendable, Equatable {
     public var importedAt: Date
     /// The dive computer that recorded the dive, when the file says.
     public var computer: DiveComputerInfo?
+    /// The dive's number in the file (the computer's count). Shown for
+    /// reference; the log numbers dives by date.
+    public var sourceDiveNumber: Int?
 
-    public init(format: ImportFormat, sourceDiveID: String? = nil, importedAt: Date, computer: DiveComputerInfo? = nil) {
+    public init(format: ImportFormat, sourceDiveID: String? = nil, importedAt: Date, computer: DiveComputerInfo? = nil, sourceDiveNumber: Int? = nil) {
         self.format = format
         self.sourceDiveID = sourceDiveID
         self.importedAt = importedAt
         self.computer = computer
+        self.sourceDiveNumber = sourceDiveNumber
     }
 }
 

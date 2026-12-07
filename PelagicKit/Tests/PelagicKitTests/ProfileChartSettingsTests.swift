@@ -3,10 +3,10 @@ import Testing
 @testable import PelagicKit
 
 struct ProfileChartSettingsTests {
-    @Test func defaultsArePressureAndTemperatureSeparate() {
+    @Test func defaultsArePressureAndTemperatureOnOneChart() {
         let settings = ProfileChartSettings()
         #expect(settings.overlays == [.pressure, .temperature])
-        #expect(settings.style == .separate)
+        #expect(settings.style == .combined)
     }
 
     @Test func overlaysStayInCanonicalOrder() {
@@ -29,7 +29,7 @@ struct ProfileChartSettingsTests {
         let future = Data(#"{"overlays":["heartRate","gradientFactor"],"style":"hologram"}"#.utf8)
         let lenient = try JSONDecoder().decode(ProfileChartSettings.self, from: future)
         #expect(lenient.overlays == [.heartRate])
-        #expect(lenient.style == .separate)
+        #expect(lenient.style == .combined)
     }
 
     @Test func chartPositionFillsTheHeightTopDown() {

@@ -11,6 +11,7 @@ struct LogbookView: View {
     @State private var newDive: DiveLog?
     @State private var showingConnect = false
     @State private var showingImport = false
+    @State private var showingSettings = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -18,6 +19,9 @@ struct LogbookView: View {
                 .navigationTitle("Dive Log")
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Settings", systemImage: "gearshape") { showingSettings = true }
+                    }
                     ToolbarItem(placement: .topBarTrailing) { ProfileButton() }
                     ToolbarItem(placement: .primaryAction) {
                         Menu("Add", systemImage: "plus") {
@@ -53,6 +57,7 @@ struct LogbookView: View {
             }
         }
         .sheet(isPresented: $showingImport) { ImportView() }
+        .sheet(isPresented: $showingSettings) { LogbookSettingsView() }
         .task(id: env.dives.revision) { reload() }
     }
 

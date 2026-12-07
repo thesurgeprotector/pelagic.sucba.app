@@ -2,7 +2,8 @@ import SwiftUI
 import PelagicKit
 
 /// Profile: the diver's photo, name and highest certification, lifetime
-/// totals, a wallet of certification cards, and the way into Settings.
+/// totals and a wallet of certification cards. Settings live on the Dive
+/// Log tab.
 struct ProfileView: View {
     /// Shown from `ProfileButton`: adds a Done button.
     var isSheet = false
@@ -10,7 +11,6 @@ struct ProfileView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var totals: LogbookTotals?
     @State private var loadError: String?
-    @State private var showingSettings = false
     @State private var editingProfile = false
     @State private var editingCertification: Certification?
     @State private var addingCertification = false
@@ -39,17 +39,6 @@ struct ProfileView: View {
                     } else if loadError == nil {
                         ProgressView().padding(.top, 60)
                     }
-                    Button { showingSettings = true } label: {
-                        HStack {
-                            Label("Settings", systemImage: "gearshape")
-                            Spacer()
-                            Image(systemName: "chevron.right").foregroundStyle(.tertiary)
-                        }
-                        .padding(16)
-                        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.top, 8)
                     certifications
                 }
                 .padding(16)
@@ -61,7 +50,6 @@ struct ProfileView: View {
                     ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
                 }
             }
-            .sheet(isPresented: $showingSettings) { LogbookSettingsView() }
             .sheet(isPresented: $editingProfile) { EditProfileView() }
             .sheet(isPresented: $addingCertification) { CertificationEditor() }
             .sheet(item: $editingCertification) { CertificationEditor(editing: $0) }
@@ -71,12 +59,24 @@ struct ProfileView: View {
 
     private func header(_ totals: LogbookTotals) -> some View {
         let profile = env.diver.profile
-        return Button { editingProfile = true } label: {
-            HStack(spacing: 14) {
-                DiverAvatar(size: 64)
-                VStack(alignment: .leading, spacing: 3) {
+        return VStack(spacing: 14) {
+            Button { editingProfile = true } label: {
+                DiverAvatar(size: 104)
+                    .overlay(alignment: .bottomTrailing) {
+                        Image(systemName: "pencil.circle.fill")
+                            .font(.title2)
+                            .symbolRenderingMode(.palette)
+                            .foregroundStyle(.white, .tint)
+                            .background(Circle().fill(Color(.systemGroupedBackground)).padding(-2))
+                    }
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Edit your name and photo"))
+
+            Button { editingProfile = true } label: {
+                VStack(alignment: .leading, spacing: 4) {
                     Text(profile.name.isEmpty ? String(localized: "Add your name and photo") : profile.name)
-                        .font(.headline)
+                        .font(.title3.weight(.bold))
                         .foregroundStyle(profile.name.isEmpty ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
                     if let top = profile.highestCertification {
                         Label(top.course.displayName, systemImage: "checkmark.seal.fill")
@@ -92,14 +92,12 @@ struct ProfileView: View {
                         Text(Brand.proName).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                     }
                 }
-                Spacer()
-                Image(systemName: "pencil.circle.fill").font(.title2).foregroundStyle(.tint)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(16)
+                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             }
-            .padding(16)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .buttonStyle(.plain)
         }
-        .buttonStyle(.plain)
-        .accessibilityHint(Text("Edit your name and photo"))
     }
 
     @ViewBuilder

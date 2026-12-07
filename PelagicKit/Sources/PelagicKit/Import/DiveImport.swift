@@ -60,6 +60,23 @@ public enum DiveImport {
         return result
     }
 
+    /// Imported dives as they go into the log: numbered by date like every
+    /// other dive, so a dive older than the rest takes its place in the
+    /// order and later dives shift up by one. The number the dive computer
+    /// gave it is kept on the import record (`FileImportInfo.sourceDiveNumber`)
+    /// rather than pinned as the log number.
+    public static func forLogging(_ dives: [DiveLog]) -> [DiveLog] {
+        dives.map { dive in
+            var dive = dive
+            if case .file(var info) = dive.source {
+                info.sourceDiveNumber = info.sourceDiveNumber ?? dive.manualNumber
+                dive.source = .file(info)
+            }
+            dive.manualNumber = nil
+            return dive
+        }
+    }
+
     /// First bytes as text, for sniffing XML root elements.
     static func head(_ data: Data, bytes: Int = 4096) -> String {
         String(decoding: data.prefix(bytes), as: UTF8.self).lowercased()

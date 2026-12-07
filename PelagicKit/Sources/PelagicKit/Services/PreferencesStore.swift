@@ -23,7 +23,7 @@ public final class PreferencesStore {
         static let logging = "logging.defaults"
         static let ascentLimit = "profile.ascentRateLimit"
         static let divePage = "divePage.layout"
-        static let profileChart = "profile.chart"
+        static let profileChart = "profile.chart.v2"
     }
 
     public var units: UnitPreferences {

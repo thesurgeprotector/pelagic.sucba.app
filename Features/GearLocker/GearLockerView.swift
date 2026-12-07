@@ -10,6 +10,7 @@ struct GearLockerView: View {
     @State private var usage: [UUID: Int] = [:]
     @State private var loadError: String?
     @State private var adding = false
+    @State private var addingKind: GearKind = .computer
 
     private var access: FeatureAccess { env.entitlements.access(to: .gearLocker) }
 
@@ -21,11 +22,11 @@ struct GearLockerView: View {
                     ToolbarItem(placement: .topBarTrailing) { ProfileButton() }
                     if access.canEdit {
                         ToolbarItem(placement: .primaryAction) {
-                            Button("Add Gear", systemImage: "plus") { adding = true }
+                            Button("Add Gear", systemImage: "plus") { add(.computer) }
                         }
                     }
                 }
-                .sheet(isPresented: $adding) { AddGearView { item in save(item) } }
+                .sheet(isPresented: $adding) { AddGearView(kind: addingKind) { item in save(item) } }
         }
         .task(id: env.dives.revision) { reload() }
     }
@@ -46,20 +47,25 @@ struct GearLockerView: View {
                     Label("Your locker is empty", systemImage: "backpack")
                 } description: {
                     Text(access.canEdit
-                         ? "Add your computer, BCD, regulator and more. Each dive you log with them counts toward their use, and service reminders come next."
+                         ? "Add your computer, BCD, regulator, cameras and more. Each dive you log with them counts toward their use, and service reminders come next."
                          : "The Gear Locker is part of \(Brand.proName). It tracks each item's dives and tells you when it needs service.")
                 } actions: {
-                    if access.canEdit { Button("Add Gear") { adding = true }.buttonStyle(.borderedProminent) }
+                    if access.canEdit { Button("Add Gear") { add(.computer) }.buttonStyle(.borderedProminent) }
                 }
             } else {
                 List {
                     ForEach(GearKind.allCases, id: \.self) { kind in
                         let group = items.filter { $0.kind == kind }
-                        if !group.isEmpty {
+                        if !group.isEmpty || access.canEdit {
                             Section(Self.title(kind)) {
                                 ForEach(group) { item in
                                     LabeledContent(item.name) {
                                         Text("\(usage[item.id] ?? 0) dives").monospacedDigit()
+                                    }
+                                }
+                                if access.canEdit {
+                                    Button { add(kind) } label: {
+                                        Label(Self.addTitle(kind), systemImage: "plus.circle.fill")
                                     }
                                 }
                             }
@@ -73,6 +79,21 @@ struct GearLockerView: View {
         } else {
             ProgressView()
         }
+    }
+
+    static func addTitle(_ kind: GearKind) -> LocalizedStringKey {
+        switch kind {
+        case .computer: "Add a computer"
+        case .bcd: "Add a BCD"
+        case .regulator: "Add a regulator"
+        case .camera: "Add a camera"
+        case .other: "Add other gear"
+        }
+    }
+
+    private func add(_ kind: GearKind) {
+        addingKind = kind
+        adding = true
     }
 
     static func title(_ kind: GearKind) -> LocalizedStringKey {
@@ -108,8 +129,13 @@ struct GearLockerView: View {
 private struct AddGearView: View {
     let add: (GearLockerItem) -> Void
     @Environment(\.dismiss) private var dismiss
-    @State private var kind = GearKind.computer
+    @State private var kind: GearKind
     @State private var name = ""
+
+    init(kind: GearKind = .computer, add: @escaping (GearLockerItem) -> Void) {
+        self.add = add
+        _kind = State(initialValue: kind)
+    }
 
     var body: some View {
         NavigationStack {
