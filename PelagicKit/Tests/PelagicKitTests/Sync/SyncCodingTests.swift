@@ -57,7 +57,8 @@ struct SyncCodingTests {
 
     @Test func truncatesToMilliseconds() {
         let date = Date(timeIntervalSince1970: 100.123_9)
-        #expect(SyncCoding.truncated(date).timeIntervalSince1970 == 100.123)
+        // Date counts from 2001, so allow for floating-point error.
+        #expect(abs(SyncCoding.truncated(date).timeIntervalSince1970 - 100.123) < 1e-6)
         #expect(SyncCoding.sameInstant(date, SyncCoding.truncated(date)))
         #expect(!SyncCoding.sameInstant(date, date.addingTimeInterval(0.002)))
     }
