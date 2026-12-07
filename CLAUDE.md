@@ -61,7 +61,7 @@ Never bury logic that Android or the web will also need inside a view or an Appl
 ## Release plan
 
 - **v1:** manual logging, dive detail with profile chart, file import, site registry, gear locker, photos, basic species tags, friends, shared trips, share cards, free tier + Pelagic Pro.
-- **v2:** Bluetooth sync from dive computers.
+- **v2:** Bluetooth sync from dive computers. Which brands and models can be downloaded directly (BLE via libdivecomputer) and which need a file export or partner API is recorded in **`docs/dive-computer-support.md`**. Work from it, and re-check its sources before relying on a row.
 - **v3:** species catalog per region, "who saw what" on each dive.
 - **v4:** weather, tides and dive conditions.
 
@@ -83,6 +83,7 @@ PelagicKit/               Local Swift package: all non-view code
     Import/               File and dive computer parsers
     Sync/                 Supabase config and client, sync engine
   Tests/PelagicKitTests/  Package test target: the cross-platform spec
+docs/                     Research and decision records (dive-computer-support.md)
 ```
 
 The project uses **folder-synced groups**: any file you add under `App/`, `Features/`, `DesignSystem/`, `Resources/` or `PelagicTests/` is picked up by its target automatically. Do not hand-edit `project.pbxproj` to add files. Anything placed in `Resources/` is bundled into the app.
@@ -115,4 +116,5 @@ PelagicKit folders are organisation inside one module. Split into separate modul
 - **Supabase SDK.** `PelagicKit/Sources/PelagicKit/Sync/SupabaseBackend.swift` is a stub holding config and endpoints. The official `supabase-swift` package is the likely client but is a third-party dependency and has not been approved yet.
 - **Bundle ID** `com.example.pelagic` is a placeholder (guess).
 - **App icon and accent color** are empty placeholders.
+- **Dive computer download library.** libdivecomputer (LGPL-2.1) is the likely base for v2 Bluetooth sync, but it is a third-party dependency and has not been approved, and the LGPL plan for the App Store needs a legal check. See `docs/dive-computer-support.md`.
 - **Supported orientations:** portrait only on iPhone for now (guess; revisit for iPad).
