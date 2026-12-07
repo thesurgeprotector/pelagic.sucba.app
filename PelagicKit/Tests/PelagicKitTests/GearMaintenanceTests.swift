@@ -122,8 +122,9 @@ struct GearMaintenanceTests {
     }
 }
 
+#if canImport(SwiftData)
 @MainActor
-struct GearLockerStoreTests {
+struct GearLockerEditingTests {
     @Test func addGivesSuggestedScheduleAndUpdatesAndDeletes() throws {
         let store = DiveStore.inMemory()
         let ids = try store.addToLocker([GearLockerItem(kind: .regulator, name: "Reg")])
@@ -147,3 +148,4 @@ struct GearLockerStoreTests {
         #expect(try store.dive(id: dive.id)?.gear.lockerItemIDs.isEmpty == true)
     }
 }
+#endif
