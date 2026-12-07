@@ -60,7 +60,7 @@ struct GearLockerView: View {
                             Section(Self.title(kind)) {
                                 ForEach(group) { item in
                                     LabeledContent(item.name) {
-                                        Text("\(usage[item.id] ?? 0) dives").monospacedDigit()
+                                        Text("^[\(usage[item.id] ?? 0) dive](inflect: true)").monospacedDigit()
                                     }
                                 }
                                 if access.canEdit {
