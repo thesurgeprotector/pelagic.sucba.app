@@ -60,16 +60,30 @@ public final class GearLockerRecord {
     public var kindRaw: String
     public var name: String
     public var addedAt: Date
+    /// `GearDetails` as JSON: maker, model, serial, dates, warranty and
+    /// service schedule. Optional so stores from before it existed migrate.
+    public var detailsData: Data?
 
     public init(_ item: GearLockerItem) {
         self.id = item.id
         self.kindRaw = item.kind.rawValue
         self.name = item.name
         self.addedAt = item.addedAt
+        self.detailsData = try? JSONEncoder().encode(item.details)
+    }
+
+    public func update(_ item: GearLockerItem) {
+        kindRaw = item.kind.rawValue
+        name = item.name
+        detailsData = try? JSONEncoder().encode(item.details)
     }
 
     public var item: GearLockerItem {
-        GearLockerItem(id: id, kind: GearKind(rawValue: kindRaw) ?? .other, name: name, addedAt: addedAt)
+        var item = GearLockerItem(id: id, kind: GearKind(rawValue: kindRaw) ?? .other, name: name, addedAt: addedAt)
+        if let detailsData, let details = try? JSONDecoder().decode(GearDetails.self, from: detailsData) {
+            item.details = details
+        }
+        return item
     }
 }
 

@@ -120,7 +120,7 @@ private struct DivePin: View {
     let selected: Bool
 
     var body: some View {
-        Image("PinTank")
+        Image("PinMask")
             .resizable()
             .scaledToFit()
             .frame(width: selected ? 22 : 16, height: selected ? 22 : 16)

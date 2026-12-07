@@ -6,6 +6,9 @@ import PelagicKit
 struct MainTabView: View {
     enum TabID: Hashable { case log, map, gear, friends }
     @State private var selection = TabID.log
+    @Environment(AppEnvironment.self) private var env
+    /// Gear due for service or with a warranty ending, for the tab badge.
+    @State private var gearAttention = 0
 
     var body: some View {
         TabView(selection: $selection) {
@@ -18,9 +21,15 @@ struct MainTabView: View {
             Tab("Gear Locker", systemImage: "backpack", value: .gear) {
                 GearLockerView()
             }
+            .badge(gearAttention)
             Tab("Friends", systemImage: "person.2", value: .friends) {
                 FriendsView()
             }
+        }
+        .task(id: env.dives.revision) {
+            let items = (try? env.dives.lockerItems()) ?? []
+            let dives = items.isEmpty ? [] : ((try? env.dives.allDives()) ?? [])
+            gearAttention = GearMaintenance.reminders(items: items, dives: dives).count
         }
     }
 }

@@ -116,6 +116,7 @@ public final class DiveStore {
     }
 
     /// Adds items to the locker, skipping names already there for that kind.
+    /// Items without a service schedule get the suggested one.
     /// Returns the ids to link on the dive (existing ones for duplicates).
     @discardableResult
     public func addToLocker(_ items: [GearLockerItem]) throws -> [UUID] {
@@ -125,12 +126,43 @@ public final class DiveStore {
             if let match = existing.first(where: { $0.kind == item.kind && $0.name.caseInsensitiveCompare(item.name) == .orderedSame }) {
                 ids.append(match.id)
             } else {
+                // New gear starts with the suggested service schedule.
+                var item = item
+                if item.maintenance.isEmpty { item.maintenance = GearMaintenance.suggestedTasks(for: item.kind) }
                 context.insert(GearLockerRecord(item))
                 ids.append(item.id)
             }
         }
         try commit()
         return ids
+    }
+
+    /// Saves changes to a locker item (adds it if it's new).
+    public func updateLockerItem(_ item: GearLockerItem) throws {
+        let id = item.id
+        var descriptor = FetchDescriptor<GearLockerRecord>(predicate: #Predicate { $0.id == id })
+        descriptor.fetchLimit = 1
+        if let record = try context.fetch(descriptor).first {
+            record.update(item)
+        } else {
+            context.insert(GearLockerRecord(item))
+        }
+        try commit()
+    }
+
+    /// Removes an item from the locker and unlinks it from every dive. The
+    /// gear names typed on those dives stay.
+    public func deleteLockerItem(id: UUID) throws {
+        var descriptor = FetchDescriptor<GearLockerRecord>(predicate: #Predicate { $0.id == id })
+        descriptor.fetchLimit = 1
+        if let record = try context.fetch(descriptor).first { context.delete(record) }
+        for record in try context.fetch(FetchDescriptor<DiveRecord>()) {
+            var log = record.log
+            guard log.gear.lockerItemIDs.contains(id) else { continue }
+            log.gear.lockerItemIDs.removeAll { $0 == id }
+            record.update(log)
+        }
+        try commit()
     }
 
     // MARK: Private
