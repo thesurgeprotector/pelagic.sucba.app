@@ -12,13 +12,29 @@ public final class DiverProfileStore {
     /// The last save error, if any. Edits stay in memory either way.
     public private(set) var saveError: String?
 
+    /// Sync bookkeeping, kept next to the profile in `sync.json`.
+    struct SyncMarks: Codable, Equatable {
+        /// Last change to the profile or photo. Nil: never edited here.
+        var modifiedAt: Date?
+        /// The `modifiedAt` the server last confirmed.
+        var syncedAt: Date?
+    }
+
     private let directory: URL
+    private var marks: SyncMarks
 
     public init(directory: URL) {
         self.directory = directory
         let data = try? Data(contentsOf: directory.appending(path: "profile.json"))
         profile = data.flatMap { try? JSONDecoder().decode(DiverProfile.self, from: $0) } ?? DiverProfile()
+        let marksData = try? Data(contentsOf: directory.appending(path: "sync.json"))
+        marks = marksData.flatMap { try? JSONDecoder().decode(SyncMarks.self, from: $0) } ?? SyncMarks()
+        // A profile saved before sync existed counts as edited.
+        if marks.modifiedAt == nil, data != nil { marks.modifiedAt = SyncCoding.truncated(.now) }
     }
+
+    /// Called after every change made on this device.
+    @ObservationIgnored public var onLocalChange: (@MainActor () -> Void)?
 
     /// In Application Support.
     public static func live() -> DiverProfileStore {
@@ -41,7 +57,9 @@ public final class DiverProfileStore {
         change(&copy)
         guard copy != profile else { return }
         profile = copy
+        marks.modifiedAt = SyncCoding.truncated(.now)
         save()
+        onLocalChange?()
     }
 
     /// Saves a new photo, scaled down to at most 800 px.
@@ -51,6 +69,7 @@ public final class DiverProfileStore {
             let scaled = PhotoStore.thumbnail(of: imageData, maxPixels: 800) ?? imageData
             try scaled.write(to: photoURL, options: .atomic)
             photoRevision += 1
+            markEdited()
             update { $0.hasPhoto = true }
         } catch {
             saveError = error.localizedDescription
@@ -60,7 +79,73 @@ public final class DiverProfileStore {
     public func removePhoto() {
         try? FileManager.default.removeItem(at: photoURL)
         photoRevision += 1
+        markEdited()
         update { $0.hasPhoto = false }
+    }
+
+    // MARK: Sync
+
+    /// The profile row to push, when it changed since the last push. The
+    /// row id is the user's id.
+    public func pendingRow(userID: UUID) throws -> SyncRow? {
+        guard let modifiedAt = marks.modifiedAt, marks.syncedAt != modifiedAt else { return nil }
+        return try .encoding(profile, id: userID, modifiedAt: modifiedAt)
+    }
+
+    /// The photo to upload with the profile, if there is one.
+    public func photoData() -> Data? {
+        profile.hasPhoto ? try? Data(contentsOf: photoURL) : nil
+    }
+
+    public func markPushed(_ row: SyncRow) {
+        marks.syncedAt = row.modifiedAt
+        saveMarks()
+    }
+
+    /// Applies the server's profile when it is newer than this device's.
+    /// `photo` is the downloaded avatar, if the profile has one.
+    /// Returns whether anything changed.
+    @discardableResult
+    public func apply(_ row: SyncRow, photo: Data?) -> Bool {
+        let local = marks.modifiedAt.map { LocalSyncState(modifiedAt: $0) }
+        guard SyncMerge.action(local: local, remote: row) == .save,
+              let remote = try? row.decode(DiverProfile.self) else { return false }
+        if remote.hasPhoto, let photo {
+            try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try? photo.write(to: photoURL, options: .atomic)
+            photoRevision += 1
+        } else if !remote.hasPhoto {
+            try? FileManager.default.removeItem(at: photoURL)
+            photoRevision += 1
+        }
+        profile = remote
+        marks.modifiedAt = row.modifiedAt
+        marks.syncedAt = row.modifiedAt
+        save()
+        return true
+    }
+
+    /// Whether a pulled row would replace this device's profile.
+    public func wouldApply(_ row: SyncRow) -> Bool {
+        SyncMerge.action(local: marks.modifiedAt.map { LocalSyncState(modifiedAt: $0) }, remote: row) == .save
+    }
+
+    /// After signing in to a different account: push this profile again.
+    public func markUnsynced() {
+        if marks.modifiedAt == nil { marks.modifiedAt = SyncCoding.truncated(.now) }
+        marks.syncedAt = nil
+        saveMarks()
+    }
+
+    private func markEdited() {
+        marks.modifiedAt = SyncCoding.truncated(.now)
+        saveMarks()
+        onLocalChange?()
+    }
+
+    private func saveMarks() {
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try? JSONEncoder().encode(marks).write(to: directory.appending(path: "sync.json"), options: .atomic)
     }
 
     public func upsert(_ certification: Certification) {
@@ -81,6 +166,7 @@ public final class DiverProfileStore {
         do {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try JSONEncoder().encode(profile).write(to: directory.appending(path: "profile.json"), options: .atomic)
+            saveMarks()
             saveError = nil
         } catch {
             saveError = error.localizedDescription

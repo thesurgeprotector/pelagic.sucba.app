@@ -66,6 +66,14 @@ public struct PhotoStore: Sendable {
         FileManager.default.fileExists(atPath: imageURL(for: id).path)
     }
 
+    /// Saves files downloaded by sync. Either may be nil.
+    public func store(original: Data?, thumbnail: Data?, for id: UUID) throws {
+        guard original != nil || thumbnail != nil else { return }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        if let original { try original.write(to: imageURL(for: id), options: .atomic) }
+        if let thumbnail { try thumbnail.write(to: thumbnailURL(for: id), options: .atomic) }
+    }
+
     /// Removes both files. Missing files are not an error.
     public func delete(id: UUID) throws {
         for url in [imageURL(for: id), thumbnailURL(for: id)] where FileManager.default.fileExists(atPath: url.path) {

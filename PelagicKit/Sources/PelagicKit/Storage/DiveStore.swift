@@ -9,12 +9,16 @@ import SwiftData
 @Observable
 public final class DiveStore {
     public let container: ModelContainer
-    private var context: ModelContext { container.mainContext }
+    var context: ModelContext { container.mainContext }
 
     /// Bumped on every write so views can refresh derived values.
     public private(set) var revision = 0
 
-    public static let schema = Schema([DiveRecord.self, LogbookSettings.self, GearLockerRecord.self])
+    /// Called after every change made on this device (not after changes
+    /// that sync brings in). Sync uses it to push soon after an edit.
+    @ObservationIgnored public var onLocalChange: (@MainActor () -> Void)?
+
+    public static let schema = Schema([DiveRecord.self, LogbookSettings.self, GearLockerRecord.self, SyncTombstone.self])
 
     public init(container: ModelContainer) {
         self.container = container
@@ -70,6 +74,7 @@ public final class DiveStore {
             existing.update(dive)
         } else {
             context.insert(DiveRecord(dive))
+            try removeTombstone(.dives, id: dive.id)
         }
         try commit()
     }
@@ -81,6 +86,7 @@ public final class DiveStore {
                 existing.update(dive)
             } else {
                 context.insert(DiveRecord(dive))
+                try removeTombstone(.dives, id: dive.id)
             }
         }
         try commit()
@@ -89,13 +95,14 @@ public final class DiveStore {
     public func delete(id: UUID) throws {
         guard let existing = try record(id: id) else { return }
         context.delete(existing)
+        try addTombstone(.dives, id: id)
         try commit()
     }
 
     public func setStartingNumber(_ number: Int) throws {
         let row = try settings()
         row.startingNumber = number
-        row.updatedAt = .now
+        row.updatedAt = SyncCoding.truncated(.now)
         try commit()
     }
 
@@ -155,7 +162,10 @@ public final class DiveStore {
     public func deleteLockerItem(id: UUID) throws {
         var descriptor = FetchDescriptor<GearLockerRecord>(predicate: #Predicate { $0.id == id })
         descriptor.fetchLimit = 1
-        if let record = try context.fetch(descriptor).first { context.delete(record) }
+        if let record = try context.fetch(descriptor).first {
+            context.delete(record)
+            try addTombstone(.gearItems, id: id)
+        }
         for record in try context.fetch(FetchDescriptor<DiveRecord>()) {
             var log = record.log
             guard log.gear.lockerItemIDs.contains(id) else { continue }
@@ -167,22 +177,24 @@ public final class DiveStore {
 
     // MARK: Private
 
-    private func record(id: UUID) throws -> DiveRecord? {
+    func record(id: UUID) throws -> DiveRecord? {
         var descriptor = FetchDescriptor<DiveRecord>(predicate: #Predicate { $0.id == id })
         descriptor.fetchLimit = 1
         return try context.fetch(descriptor).first
     }
 
-    private func settings() throws -> LogbookSettings {
+    func settings() throws -> LogbookSettings {
         if let row = try context.fetch(FetchDescriptor<LogbookSettings>()).first { return row }
         let row = LogbookSettings()
         context.insert(row)
         return row
     }
 
-    private func commit() throws {
+    /// Saves. `local` is false for changes sync brings in.
+    func commit(local: Bool = true) throws {
         try context.save()
         revision += 1
+        if local { onLocalChange?() }
     }
 }
 #endif
