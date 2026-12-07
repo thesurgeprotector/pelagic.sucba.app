@@ -121,13 +121,15 @@ public final class LogbookSettings {
 public final class SyncTombstone {
     @Attribute(.unique) public var key: String
     public var tableRaw: String
-    public var objectID: UUID
+    /// The deleted object's id. (Not `objectID`: SwiftData models are Core
+    /// Data objects underneath, and that name is taken.)
+    public var targetID: UUID
     public var deletedAt: Date
 
     public init(table: SyncTable, id: UUID, deletedAt: Date = .now) {
         self.key = Self.key(table, id)
         self.tableRaw = table.rawValue
-        self.objectID = id
+        self.targetID = id
         self.deletedAt = SyncCoding.truncated(deletedAt)
     }
 

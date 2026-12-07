@@ -35,7 +35,7 @@ extension DiveStore {
             return [] // Kept by `DiverProfileStore`.
         }
         for tombstone in try tombstones(table) {
-            rows.append(.tombstone(id: tombstone.objectID, deletedAt: tombstone.deletedAt))
+            rows.append(.tombstone(id: tombstone.targetID, deletedAt: tombstone.deletedAt))
         }
         return rows
     }
