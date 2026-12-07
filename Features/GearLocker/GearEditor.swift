@@ -27,6 +27,7 @@ struct GearEditor: View {
 
     var body: some View {
         Form {
+            GearPhotoHeader(item: $item)
             Section {
                 TextField("Name, e.g. Main regulator", text: $item.name)
                 Picker("Category", selection: kindBinding) {

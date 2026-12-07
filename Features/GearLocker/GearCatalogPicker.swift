@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 import PelagicKit
 
@@ -268,4 +269,85 @@ private let previewCatalog = GearCatalog(items: [
 #Preview("Catalog section, picked") {
     @Previewable @State var item = GearCatalogAutofill.apply(previewCatalog.items[0], to: GearLockerItem(kind: .computer, name: ""), catalog: previewCatalog)
     Form { GearCatalogSection(item: $item, catalog: previewCatalog) }
+}
+
+/// Top of the gear editor: the diver's own photo of the item, or the
+/// catalog icon until they add one. Maker photos are never used.
+struct GearPhotoHeader: View {
+    @Environment(AppEnvironment.self) private var env
+    @Binding var item: GearLockerItem
+    var catalog: GearCatalog = .bundled
+    @State private var pickerItem: PhotosPickerItem?
+    @State private var image: UIImage?
+    @State private var loading = false
+    @State private var failed = false
+
+    var body: some View {
+        Section {
+            VStack(spacing: 10) {
+                ZStack {
+                    if let image {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 120, height: 120)
+                            .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    } else {
+                        GearCatalogArtwork(model: item.catalogItemID.flatMap(catalog.item(id:)), size: 120)
+                    }
+                    if loading { ProgressView() }
+                }
+                HStack(spacing: 16) {
+                    PhotosPicker(selection: $pickerItem, matching: .images, photoLibrary: .shared()) {
+                        Text(item.photoID == nil ? "Add Your Photo" : "Change Photo")
+                    }
+                    if item.photoID != nil {
+                        Button("Remove", role: .destructive) {
+                            item.photoID = nil
+                            image = nil
+                        }
+                    }
+                }
+                .font(.subheadline.weight(.semibold))
+                .buttonStyle(.borderless)
+                if failed {
+                    Text("Couldn't use that photo. Try another.").font(.footnote).foregroundStyle(.red)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .listRowBackground(Color.clear)
+        }
+        .task(id: item.photoID) { await loadImage() }
+        .onChange(of: pickerItem) { _, picked in
+            guard let picked else { return }
+            Task { await add(picked) }
+        }
+    }
+
+    private func loadImage() async {
+        guard let id = item.photoID else { image = nil; return }
+        let url = env.photos.thumbnailURL(for: id)
+        image = await Task.detached { UIImage(contentsOfFile: url.path) }.value
+    }
+
+    private func add(_ picked: PhotosPickerItem) async {
+        loading = true
+        failed = false
+        defer { loading = false; pickerItem = nil }
+        do {
+            guard let data = try await picked.loadTransferable(type: Data.self) else { failed = true; return }
+            let store = env.photos
+            let photo = try await Task.detached { try store.add(imageData: data) }.value
+            item.photoID = photo.id
+        } catch {
+            failed = true
+        }
+    }
+}
+
+#Preview("Gear photo, icon, dark") {
+    @Previewable @State var item = GearLockerItem(kind: .computer, name: "Computer", catalogItemID: previewCatalog.items[2].id)
+    Form { GearPhotoHeader(item: $item, catalog: previewCatalog) }
+        .environment(AppEnvironment.preview())
+        .preferredColorScheme(.dark)
 }

@@ -190,8 +190,15 @@ struct GearCatalogTests {
         let payload = try JSONSerialization.jsonObject(with: JSONEncoder().encode(GearLockerItem(kind: .computer, name: "C", catalogItemID: id))) as? [String: Any]
         #expect(payload?["catalogItemID"] as? String == id.uuidString)
 
+        // The diver's own photo is kept the same way, and autofill never touches it.
+        let photo = UUID()
+        let withPhoto = GearLockerItem(kind: .computer, name: "C", photoID: photo)
+        let stored = try JSONDecoder().decode(GearDetails.self, from: JSONEncoder().encode(withPhoto.details))
+        #expect(stored.photoID == photo)
+        #expect(GearCatalogAutofill.apply(sample.items[0], to: withPhoto, catalog: sample).photoID == photo)
+
         // Older stored details without the field still read.
         let old = try JSONDecoder().decode(GearDetails.self, from: Data(#"{"manufacturer":"M"}"#.utf8))
-        #expect(old.catalogItemID == nil && old.manufacturer == "M")
+        #expect(old.catalogItemID == nil && old.photoID == nil && old.manufacturer == "M")
     }
 }
