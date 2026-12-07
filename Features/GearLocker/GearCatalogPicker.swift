@@ -22,6 +22,9 @@ struct GearCatalogPicker: View {
     var body: some View {
         NavigationStack {
             content
+                // On the stack's root view from the start: a search field
+                // added only once the list loads may never appear.
+                .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search maker or model")
                 .navigationTitle(Self.title(kind))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -81,7 +84,6 @@ struct GearCatalogPicker: View {
                 Text("Warranty is filled in only where the maker publishes it. Check your manual for service intervals.")
             }
         }
-        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Maker or model")
     }
 
     private func row(_ model: GearCatalogItem) -> some View {
