@@ -1,0 +1,333 @@
+import SwiftUI
+import PelagicKit
+
+/// One piece of gear: what it is, warranty, and its service schedule.
+/// Used both to add gear and to view and edit it. Read-only without Pro.
+struct GearEditor: View {
+    @Environment(AppEnvironment.self) private var env
+    @Environment(\.dismiss) private var dismiss
+    /// Dives, for counting uses since the last service.
+    let dives: [DiveLog]
+    let isNew: Bool
+    let onSave: (GearLockerItem) -> Void
+    let onDelete: ((GearLockerItem) -> Void)?
+    @State private var item: GearLockerItem
+    @State private var confirmingDelete = false
+
+    init(item: GearLockerItem, isNew: Bool, dives: [DiveLog], onSave: @escaping (GearLockerItem) -> Void, onDelete: ((GearLockerItem) -> Void)? = nil) {
+        _item = State(initialValue: item)
+        self.isNew = isNew
+        self.dives = dives
+        self.onSave = onSave
+        self.onDelete = onDelete
+    }
+
+    private var canEdit: Bool { env.entitlements.access(to: .gearLocker).canEdit }
+    private var canSave: Bool { !item.name.trimmingCharacters(in: .whitespaces).isEmpty }
+
+    var body: some View {
+        Form {
+            Section {
+                TextField("Name, e.g. Main regulator", text: $item.name)
+                Picker("Category", selection: kindBinding) {
+                    ForEach(GearKind.allCases, id: \.self) { Text(GearLockerView.title($0)).tag($0) }
+                }
+                if !isNew {
+                    LabeledContent("Dives", value: (GearLockerItem.diveCounts(in: dives)[item.id] ?? 0).formatted())
+                }
+            }
+            Section("Details") {
+                TextField("Manufacturer", text: $item.manufacturer)
+                TextField("Model", text: $item.model)
+                TextField("Serial number", text: $item.serialNumber)
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
+                OptionalDateRow(title: "Purchase date", date: $item.purchaseDate)
+            }
+            WarrantySection(item: $item)
+            MaintenanceSection(item: $item, dives: dives)
+            Section("Notes") {
+                TextField("Notes", text: $item.notes, axis: .vertical).lineLimit(2...6)
+            }
+            if !isNew, onDelete != nil {
+                Section {
+                    Button("Delete from Gear Locker", role: .destructive) { confirmingDelete = true }
+                }
+            }
+            if !canEdit {
+                Section { ProBadge(text: String(localized: "Editing gear is part of \(Brand.proName). Your details stay here.")) }
+            }
+        }
+        .disabled(!canEdit)
+        .navigationTitle(isNew ? "Add Gear" : (item.name.isEmpty ? String(localized: "Gear") : item.name))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if isNew {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+            }
+            if canEdit {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(isNew ? "Add" : "Save") {
+                        var saved = item
+                        saved.name = saved.name.trimmingCharacters(in: .whitespacesAndNewlines)
+                        onSave(saved)
+                        dismiss()
+                    }
+                    .disabled(!canSave)
+                }
+            }
+        }
+        .confirmationDialog("Delete \(item.name)?", isPresented: $confirmingDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) {
+                onDelete?(item)
+                dismiss()
+            }
+        } message: {
+            Text("It's removed from the locker. Dives you logged with it keep the gear name.")
+        }
+    }
+
+    /// Changing the category of gear with no schedule yet offers that
+    /// category's suggested schedule.
+    private var kindBinding: Binding<GearKind> {
+        Binding(
+            get: { item.kind },
+            set: { newKind in
+                let wasSuggested = item.maintenance.map(\.title) == GearMaintenance.suggestedTasks(for: item.kind).map(\.title)
+                item.kind = newKind
+                if item.maintenance.isEmpty || wasSuggested {
+                    item.maintenance = GearMaintenance.suggestedTasks(for: newKind)
+                }
+            }
+        )
+    }
+}
+
+/// A date that may be unset: a toggle, then the picker.
+private struct OptionalDateRow: View {
+    let title: LocalizedStringKey
+    @Binding var date: Date?
+
+    var body: some View {
+        Toggle(title, isOn: Binding(
+            get: { date != nil },
+            set: { date = $0 ? (date ?? .now) : nil }
+        ).animation())
+        if let value = date {
+            DatePicker(title, selection: Binding(get: { value }, set: { date = $0 }), in: ...Date.now.addingTimeInterval(86_400 * 365), displayedComponents: .date)
+        }
+    }
+}
+
+private struct WarrantySection: View {
+    @Binding var item: GearLockerItem
+    @State private var customMonths = 18
+
+    private enum Choice: Hashable { case none, months(Int), lifetime, custom }
+
+    private var choice: Binding<Choice> {
+        Binding(
+            get: {
+                switch item.warranty {
+                case .none: .none
+                case .lifetime: .lifetime
+                case .months(let m): Warranty.commonMonths.contains(m) ? .months(m) : .custom
+                }
+            },
+            set: { newValue in
+                switch newValue {
+                case .none: item.warranty = .none
+                case .lifetime: item.warranty = .lifetime
+                case .months(let m): item.warranty = .months(m)
+                case .custom: item.warranty = .months(customMonths)
+                }
+            }
+        )
+    }
+
+    var body: some View {
+        Section {
+            Picker("Warranty", selection: choice) {
+                Text("None").tag(Choice.none)
+                ForEach(Warranty.commonMonths, id: \.self) { months in
+                    (months % 12 == 0 ? Text("^[\(months / 12) year](inflect: true)") : Text("^[\(months) month](inflect: true)")).tag(Choice.months(months))
+                }
+                Text("Lifetime").tag(Choice.lifetime)
+                Text("Other…").tag(Choice.custom)
+            }
+            if case .months(let months) = item.warranty, !Warranty.commonMonths.contains(months) {
+                Stepper("^[\(months) month](inflect: true)", value: Binding(
+                    get: { months },
+                    set: { customMonths = $0; item.warranty = .months($0) }
+                ), in: 1...240)
+            }
+            if let end = GearMaintenance.warrantyEnd(of: item) {
+                LabeledContent("Ends") {
+                    StatusText(state: GearMaintenance.warrantyState(of: item) ?? .ok, text: end.formatted(date: .abbreviated, time: .omitted))
+                }
+            } else if case .months = item.warranty, item.purchaseDate == nil {
+                Text("Add the purchase date to see when it ends.").font(.footnote).foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("Warranty")
+        }
+    }
+}
+
+private struct MaintenanceSection: View {
+    @Binding var item: GearLockerItem
+    let dives: [DiveLog]
+    @State private var addingTask = false
+
+    var body: some View {
+        Section {
+            ForEach($item.maintenance) { $task in
+                MaintenanceRow(task: $task, status: GearMaintenance.status(of: task, on: item, dives: dives))
+            }
+            .onDelete { item.maintenance.remove(atOffsets: $0) }
+            Button("Add a Reminder", systemImage: "plus") { addingTask = true }
+            let suggested = GearMaintenance.suggestedTasks(for: item.kind)
+            if !suggested.isEmpty, item.maintenance.map(\.title) != suggested.map(\.title) {
+                Button("Use the Suggested Schedule", systemImage: "wand.and.stars") {
+                    item.maintenance = suggested
+                }
+            }
+        } header: {
+            Text("Service & Inspections")
+        } footer: {
+            Text("Suggested schedules are a starting point. Check your gear's manual and local rules; tank inspection and hydrostatic test intervals differ by country.")
+        }
+        .sheet(isPresented: $addingTask) {
+            TaskEditor { item.maintenance.append($0) }
+        }
+    }
+}
+
+private struct MaintenanceRow: View {
+    @Binding var task: MaintenanceTask
+    let status: GearMaintenance.TaskStatus
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(task.title).font(.body.weight(.medium))
+                Spacer()
+                StatusText(state: status.state, text: summary)
+            }
+            Text(interval).font(.caption).foregroundStyle(.secondary)
+            HStack {
+                Text(task.lastDone.map { String(localized: "Last done \($0.formatted(date: .abbreviated, time: .omitted))") } ?? String(localized: "Not done yet"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button("Done Today") { task.lastDone = .now }
+                    .font(.caption.weight(.semibold))
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private var interval: String {
+        switch (task.intervalMonths, task.intervalDives) {
+        case let (m?, d?): String(localized: "Every \(Self.months(m)) or \(d) dives, whichever comes first")
+        case let (m?, nil): String(localized: "Every \(Self.months(m))")
+        case let (nil, d?): String(localized: "Every \(d) dives")
+        default: String(localized: "No schedule")
+        }
+    }
+
+    static func months(_ m: Int) -> String {
+        m % 12 == 0
+            ? (m == 12 ? String(localized: "year") : String(localized: "\(m / 12) years"))
+            : String(localized: "\(m) months")
+    }
+
+    private var summary: String {
+        var parts: [String] = []
+        if let due = status.dueDate { parts.append(due.formatted(.dateTime.month(.abbreviated).year())) }
+        if let left = status.divesLeft { parts.append(left > 0 ? String(localized: "\(left) dives left") : String(localized: "dive limit reached")) }
+        return parts.joined(separator: " · ")
+    }
+}
+
+/// Colored status text: green when fine, orange when soon, red when due.
+struct StatusText: View {
+    let state: GearMaintenance.State
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(color)
+    }
+
+    private var color: Color {
+        switch state {
+        case .ok: .green
+        case .dueSoon: .orange
+        case .due: .red
+        }
+    }
+}
+
+/// A new reminder: a name and how often.
+private struct TaskEditor: View {
+    let add: (MaintenanceTask) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var title = ""
+    @State private var byMonths = true
+    @State private var months = 12
+    @State private var byDives = false
+    @State private var diveCount = 50
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                TextField("What, e.g. Service", text: $title)
+                Section("How often") {
+                    Toggle("By time", isOn: $byMonths)
+                    if byMonths { Stepper("^[\(months) month](inflect: true)", value: $months, in: 1...120) }
+                    Toggle("By number of dives", isOn: $byDives)
+                    if byDives { Stepper("\(diveCount) dives", value: $diveCount, in: 5...1000, step: 5) }
+                }
+            }
+            .navigationTitle("Add Reminder")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Add") {
+                        add(MaintenanceTask(title: title.trimmingCharacters(in: .whitespaces), intervalMonths: byMonths ? months : nil, intervalDives: byDives ? diveCount : nil))
+                        dismiss()
+                    }
+                    .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty || (!byMonths && !byDives))
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+}
+
+#Preview("Gear, edit") {
+    NavigationStack {
+        GearEditor(item: GearLockerItem(kind: .regulator, name: "Main regulator", manufacturer: "Maker (placeholder)", model: "Model R", serialNumber: "SN-0001", purchaseDate: .now.addingTimeInterval(-86_400 * 400), warranty: .months(24), maintenance: GearMaintenance.suggestedTasks(for: .regulator)), isNew: false, dives: SampleDives.all, onSave: { _ in }, onDelete: { _ in })
+    }
+    .environment(AppEnvironment.preview())
+}
+
+#Preview("Gear, new, dark") {
+    NavigationStack {
+        GearEditor(item: GearLockerItem(kind: .tank, name: "", maintenance: GearMaintenance.suggestedTasks(for: .tank)), isNew: true, dives: [], onSave: { _ in })
+    }
+    .environment(AppEnvironment.preview())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Gear, free (read-only)") {
+    NavigationStack {
+        GearEditor(item: GearLockerItem(kind: .bcd, name: "BCD", maintenance: GearMaintenance.suggestedTasks(for: .bcd)), isNew: false, dives: [], onSave: { _ in })
+    }
+    .environment(AppEnvironment.preview(tier: .free))
+}

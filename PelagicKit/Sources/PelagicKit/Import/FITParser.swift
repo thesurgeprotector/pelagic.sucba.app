@@ -86,6 +86,14 @@ enum FITParser: DiveFileParser {
             var sample = DiveSample(timeSeconds: Double(t - startSeconds), depthMeters: Double(depth) / 1000)
             sample.temperatureCelsius = record.fields[13].map(Double.init)
             if let latestPressure { sample.tankPressuresBar[0] = latestPressure }
+            // Record fields 3 heart_rate (bpm), 93 next_stop_depth (mm),
+            // 94 next_stop_time (s), 96 ndl_time (s).
+            if let bpm = record.fields[3], bpm > 0, bpm < 255 { sample.heartRateBPM = Double(bpm) }
+            if let ndl = record.fields[96], ndl >= 0, ndl < 100_000 { sample.ndlSeconds = Double(ndl) }
+            if let stop = record.fields[93], stop > 0 {
+                sample.decoStopDepthMeters = Double(stop) / 1000
+                sample.decoStopSeconds = record.fields[94].map(Double.init)
+            }
             return sample
         }
         if dive.location.coordinate == nil, let fix = records.first(where: { $0.fields[0] != nil && $0.fields[1] != nil }) {

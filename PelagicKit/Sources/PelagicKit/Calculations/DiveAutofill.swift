@@ -72,7 +72,8 @@ public enum DiveAutofill {
             operatorName: mostCommon(recent.map { nonEmpty($0.location.operatorName) }),
             computer: mostCommon(recent.map { nonEmpty($0.gear.computer) }),
             buddies: ranked(recent.flatMap { $0.people.buddies.compactMap(nonEmpty) }, limit: 5),
-            diveTypes: ranked(recent.flatMap { $0.details.diveTypes.sorted { $0.rawValue < $1.rawValue } }, limit: 5)
+            diveTypes: ranked(recent.flatMap { $0.details.diveTypes.sorted { $0.rawValue < $1.rawValue } }, limit: 5),
+            tags: ranked(recent.flatMap { $0.notes.tags.compactMap(nonEmpty) }, limit: 8)
         )
     }
 
@@ -117,8 +118,10 @@ public struct DiveSuggestions: Sendable, Equatable {
     public var computer: String?
     public var buddies: [String]
     public var diveTypes: [DiveType]
+    /// Tags used most, most used first.
+    public var tags: [String]
 
-    public init(weightKilograms: Double? = nil, suit: ExposureSuit? = nil, tankSetup: TankSetup? = nil, startPressureBar: Double? = nil, water: WaterType? = nil, siteName: String? = nil, operatorName: String? = nil, computer: String? = nil, buddies: [String] = [], diveTypes: [DiveType] = []) {
+    public init(weightKilograms: Double? = nil, suit: ExposureSuit? = nil, tankSetup: TankSetup? = nil, startPressureBar: Double? = nil, water: WaterType? = nil, siteName: String? = nil, operatorName: String? = nil, computer: String? = nil, buddies: [String] = [], diveTypes: [DiveType] = [], tags: [String] = []) {
         self.weightKilograms = weightKilograms
         self.suit = suit
         self.tankSetup = tankSetup
@@ -129,6 +132,7 @@ public struct DiveSuggestions: Sendable, Equatable {
         self.computer = computer
         self.buddies = buddies
         self.diveTypes = diveTypes
+        self.tags = tags
     }
 
     public static let none = DiveSuggestions()

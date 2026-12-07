@@ -5,3 +5,7 @@ IPHONEOS_DEPLOYMENT_TARGET = 18.0
 SWIFT_VERSION = 6.0
 MARKETING_VERSION = 0.1.0
 CURRENT_PROJECT_VERSION = 1
+
+// Photo library: asked only when the diver taps "Find from this dive" or
+// links a video. Adding photos with the picker needs no permission.
+INFOPLIST_KEY_NSPhotoLibraryUsageDescription = Finds the photos and videos you took during a dive, and plays the videos you link to a dive.

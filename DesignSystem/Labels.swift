@@ -29,7 +29,7 @@ enum Labels {
         switch water {
         case .salt: String(localized: "Salt")
         case .fresh: String(localized: "Fresh")
-        case .brackish: String(localized: "Brackish/Mixed")
+        case .brackish: String(localized: "Brackish")
         }
     }
 

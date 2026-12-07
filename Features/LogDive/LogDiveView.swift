@@ -121,7 +121,7 @@ struct LogDiveView: View {
         case .gear: GearFields(gear: $draft.gear, units: units, suggestions: suggestions, locker: lockerContext)
         case .location: LocationFields(location: $draft.location, suggestions: suggestions, sites: PastDiveSites(dives: others))
         case .people: PeopleFields(people: $draft.people, past: PastPeople(dives: others))
-        case .notes: NotesFields(notes: $draft.notes)
+        case .notes: NotesFields(notes: $draft.notes, suggestedTags: suggestions.tags)
         }
     }
 

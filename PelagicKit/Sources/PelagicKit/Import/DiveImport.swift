@@ -60,6 +60,23 @@ public enum DiveImport {
         return result
     }
 
+    /// Imported dives as they go into the log: numbered by date like every
+    /// other dive, so a dive older than the rest takes its place in the
+    /// order and later dives shift up by one. The number the dive computer
+    /// gave it is kept on the import record (`FileImportInfo.sourceDiveNumber`)
+    /// rather than pinned as the log number.
+    public static func forLogging(_ dives: [DiveLog]) -> [DiveLog] {
+        dives.map { dive in
+            var dive = dive
+            if case .file(var info) = dive.source {
+                info.sourceDiveNumber = info.sourceDiveNumber ?? dive.manualNumber
+                dive.source = .file(info)
+            }
+            dive.manualNumber = nil
+            return dive
+        }
+    }
+
     /// First bytes as text, for sniffing XML root elements.
     static func head(_ data: Data, bytes: Int = 4096) -> String {
         String(decoding: data.prefix(bytes), as: UTF8.self).lowercased()
@@ -173,7 +190,7 @@ enum ImportParsing {
     }
 
     /// Fills summary fields the file left out from the profile samples:
-    /// max and average depth, duration, bottom temperature, and the first
+    /// max and average depth, duration, bottom time, bottom temperature, and the first
     /// tank's start and end pressure.
     static func completeFromSamples(_ dive: inout DiveLog) {
         let samples = dive.samples.sorted { $0.timeSeconds < $1.timeSeconds }
@@ -193,6 +210,9 @@ enum ImportParsing {
             let total = samples.last!.timeSeconds - samples[0].timeSeconds
             if total > 0 { dive.details.averageDepthMeters = area / total }
         }
+        if dive.details.bottomTimeSeconds == nil {
+            dive.details.bottomTimeSeconds = BottomTime.fromSamples(samples)
+        }
         if dive.environment.bottomTemperatureCelsius == nil {
             dive.environment.bottomTemperatureCelsius = samples.compactMap(\.temperatureCelsius).min()
         }
@@ -202,6 +222,18 @@ enum ImportParsing {
             if dive.gas.tanks[0].startPressureBar == nil { dive.gas.tanks[0].startPressureBar = start }
             if dive.gas.tanks[0].endPressureBar == nil { dive.gas.tanks[0].endPressureBar = end }
         }
+    }
+
+    /// Notes as the diver wrote them: trims each line, drops empty template
+    /// headings such as Shearwater's "Summary:" or "Gear:" with nothing
+    /// after them, and keeps at most one blank line between paragraphs.
+    static func cleanNotes(_ text: String) -> String {
+        let lines = text.components(separatedBy: .newlines)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { $0.range(of: #"^[\p{L} /&-]{1,30}:$"#, options: .regularExpression) == nil }
+        return lines.joined(separator: "\n")
+            .replacingOccurrences(of: #"\n{3,}"#, with: "\n\n", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     /// Accepts fractions (0.32) or percentages (32).

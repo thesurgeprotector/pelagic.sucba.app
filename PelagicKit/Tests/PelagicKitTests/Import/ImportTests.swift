@@ -72,6 +72,66 @@ struct UDDFImportTests {
     }
 }
 
+struct ShearwaterUDDFImportTests {
+    @Test func keepsOnlyTanksWithData() throws {
+        let dive = try #require(try DiveImport.parse(Data(ImportFixtures.shearwaterUDDF.utf8), fileName: "dive.uddf").dives.first)
+        #expect(dive.gas.tanks.count == 1)
+        #expect(close(dive.gas.tanks[0].startPressureBar, 200))
+        #expect(close(dive.gas.tanks[0].endPressureBar, 100))
+        // "T1" is the first tank; the 562 bar "no transmitter" readings for
+        // T3 and T4 are dropped.
+        #expect(dive.samples[0].tankPressuresBar.isEmpty)
+        #expect(dive.samples[1].tankPressuresBar == [0: 190])
+        #expect(dive.samples.allSatisfy { $0.tankPressuresBar.keys.allSatisfy { $0 == 0 } })
+        #expect(dive.samples[0].events == [.gasSwitch(tankIndex: 0)])
+    }
+
+    @Test func readsComputerChannels() throws {
+        let dive = try #require(try DiveImport.parse(Data(ImportFixtures.shearwaterUDDF.utf8), fileName: "dive.uddf").dives.first)
+        #expect(close(dive.samples[0].ppo2Bar, 0.29))
+        #expect(dive.samples[1].heartRateBPM == 92)
+        #expect(dive.samples[1].ndlSeconds == 5940)
+        #expect(dive.samples[2].decoStopDepthMeters == 3)
+        #expect(dive.samples[2].decoStopSeconds == 120)
+        #expect(dive.samples[3].ppo2Bar == nil)
+    }
+
+    @Test func dropsEmptyNotesTemplate() throws {
+        let dive = try #require(try DiveImport.parse(Data(ImportFixtures.shearwaterUDDF.utf8), fileName: "dive.uddf").dives.first)
+        #expect(dive.notes.text == "")
+    }
+
+    @Test func cleanNotesKeepsWhatTheDiverWrote() {
+        #expect(ImportParsing.cleanNotes("Summary:  \n\nGear: \nIssues:") == "")
+        #expect(ImportParsing.cleanNotes("Summary: Great vis\n\nGear:  \nIssues:\n") == "Summary: Great vis")
+        #expect(ImportParsing.cleanNotes("  Saw a turtle.\n\n\n\nCold at depth.  ") == "Saw a turtle.\n\nCold at depth.")
+        // A sentence ending in a colon is kept when it doesn't look like a heading.
+        #expect(ImportParsing.cleanNotes("Things to remember for next time, which was many:") == "Things to remember for next time, which was many:")
+    }
+}
+
+struct ImportNumberingTests {
+    @Test func importedDivesAreNumberedByDate() throws {
+        // Two dives already logged, numbered 1 and 2 by date.
+        let base = Date(timeIntervalSince1970: 1_700_000_000)
+        let existing = [
+            DiveLog(startTime: base.addingTimeInterval(86_400)),
+            DiveLog(startTime: base.addingTimeInterval(2 * 86_400)),
+        ]
+        // An older dive from a computer that calls it #16.
+        var imported = DiveLog(startTime: base, manualNumber: 16)
+        imported.source = .file(FileImportInfo(format: .uddf, importedAt: base))
+        let logged = DiveImport.forLogging([imported])
+        #expect(logged[0].manualNumber == nil)
+        #expect(logged[0].source.fileInfo?.sourceDiveNumber == 16)
+
+        let numbers = DiveNumbering.numbers(for: (existing + logged).map(DiveNumbering.Entry.init))
+        #expect(numbers[logged[0].id] == 1)
+        #expect(numbers[existing[0].id] == 2)
+        #expect(numbers[existing[1].id] == 3)
+    }
+}
+
 struct SubsurfaceImportTests {
     @Test func readsSubsurfaceLog() throws {
         let result = try DiveImport.parse(Data(ImportFixtures.subsurface.utf8), fileName: "log.ssrf", importedAt: importedAt)

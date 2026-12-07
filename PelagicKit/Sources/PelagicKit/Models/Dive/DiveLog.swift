@@ -39,6 +39,10 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
     public var source: DiveSource
     /// Depth/temperature/pressure samples over time (empty for most manual dives).
     public var samples: [DiveSample]
+    /// Photos attached to the dive (Pro). Image files live in `PhotoStore`.
+    public var photos: [DivePhoto]
+    /// Species seen (Pro). Free text until the species catalog arrives.
+    public var species: [SpeciesSighting]
 
     public init(
         id: UUID = UUID(),
@@ -55,7 +59,9 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
         notes: DiveNotes = .init(),
         tech: DiveTech = .init(),
         source: DiveSource = .manual,
-        samples: [DiveSample] = []
+        samples: [DiveSample] = [],
+        photos: [DivePhoto] = [],
+        species: [SpeciesSighting] = []
     ) {
         self.id = id
         self.startTime = startTime
@@ -72,10 +78,12 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
         self.tech = tech
         self.source = source
         self.samples = samples
+        self.photos = photos
+        self.species = species
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, startTime, manualNumber, title, timeZoneIdentifier, details, gas, environment, gear, location, people, notes, tech, source, samples
+        case id, startTime, manualNumber, title, timeZoneIdentifier, details, gas, environment, gear, location, people, notes, tech, source, samples, photos, species
     }
 
     /// Decodes leniently: any section missing from older or partial JSON
@@ -97,7 +105,9 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
             notes: try c.decodeIfPresent(DiveNotes.self, forKey: .notes) ?? .init(),
             tech: try c.decodeIfPresent(DiveTech.self, forKey: .tech) ?? .init(),
             source: try c.decodeIfPresent(DiveSource.self, forKey: .source) ?? .manual,
-            samples: try c.decodeIfPresent([DiveSample].self, forKey: .samples) ?? []
+            samples: try c.decodeIfPresent([DiveSample].self, forKey: .samples) ?? [],
+            photos: try c.decodeIfPresent([DivePhoto].self, forKey: .photos) ?? [],
+            species: try c.decodeIfPresent([SpeciesSighting].self, forKey: .species) ?? []
         )
     }
 
@@ -213,6 +223,17 @@ public struct DiveGas: Codable, Sendable, Equatable {
     public var tanks: [TankUse]
     public init(tanks: [TankUse] = []) { self.tanks = tanks }
 
+    /// Tanks worth showing, with their index in `tanks` (which the profile
+    /// chart's colors and samples use): every tank that has a pressure, a
+    /// size or a gas other than air. Empty slots that a dive computer export
+    /// lists for tanks it never saw are left out. A dive whose only tanks
+    /// are empty keeps its first one, so the card still shows the gas.
+    public var tanksWithData: [(index: Int, tank: TankUse)] {
+        let shown = tanks.enumerated().filter { $0.element.hasData }.map { (index: $0.offset, tank: $0.element) }
+        if shown.isEmpty, let first = tanks.first { return [(0, first)] }
+        return shown
+    }
+
     /// The first tank, which manual entry edits.
     public var primary: TankUse? {
         get { tanks.first }
@@ -237,6 +258,12 @@ public struct TankUse: Codable, Sendable, Equatable, Hashable {
         self.mix = mix
         self.startPressureBar = startPressureBar
         self.endPressureBar = endPressureBar
+    }
+
+    /// False for an empty slot: no pressures, no size and plain air.
+    public var hasData: Bool {
+        (startPressureBar ?? 0) > 0 || (endPressureBar ?? 0) > 0
+            || tank.waterCapacityLiters != nil || tank.presetID != nil || mix != .air
     }
 
     /// The parts of a tank that repeat from dive to dive (for autofill):
@@ -398,6 +425,8 @@ public struct DiveGear: Codable, Sendable, Equatable {
     public var regulator: String
     /// Every computer worn on the dive (main first). Many divers wear a backup.
     public var computers: [String]
+    /// Cameras, housings and lights for photo or video.
+    public var cameras: [String]
     public var other: [String]
     /// Gear locker item ids (Pro). Empty for free users.
     public var lockerItemIDs: [UUID]
@@ -409,6 +438,7 @@ public struct DiveGear: Codable, Sendable, Equatable {
         regulator: String = "",
         computer: String = "",
         computers: [String] = [],
+        cameras: [String] = [],
         other: [String] = [],
         lockerItemIDs: [UUID] = []
     ) {
@@ -417,6 +447,7 @@ public struct DiveGear: Codable, Sendable, Equatable {
         self.bcd = bcd
         self.regulator = regulator
         self.computers = computer.isEmpty ? computers : [computer] + computers.filter { $0 != computer }
+        self.cameras = cameras
         self.other = other
         self.lockerItemIDs = lockerItemIDs
     }
@@ -432,7 +463,7 @@ public struct DiveGear: Codable, Sendable, Equatable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case weightKilograms, suit, bcd, regulator, computers, computer, other, lockerItemIDs
+        case weightKilograms, suit, bcd, regulator, computers, computer, cameras, other, lockerItemIDs
     }
 
     /// Lenient: older payloads stored a single `computer`.
@@ -448,6 +479,7 @@ public struct DiveGear: Codable, Sendable, Equatable {
             let single = try c.decodeIfPresent(String.self, forKey: .computer) ?? ""
             computers = single.isEmpty ? [] : [single]
         }
+        cameras = try c.decodeIfPresent([String].self, forKey: .cameras) ?? []
         other = try c.decodeIfPresent([String].self, forKey: .other) ?? []
         lockerItemIDs = try c.decodeIfPresent([UUID].self, forKey: .lockerItemIDs) ?? []
     }
@@ -459,6 +491,7 @@ public struct DiveGear: Codable, Sendable, Equatable {
         try c.encode(bcd, forKey: .bcd)
         try c.encode(regulator, forKey: .regulator)
         try c.encode(computers, forKey: .computers)
+        try c.encode(cameras, forKey: .cameras)
         try c.encode(other, forKey: .other)
         try c.encode(lockerItemIDs, forKey: .lockerItemIDs)
     }

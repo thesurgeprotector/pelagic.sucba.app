@@ -95,14 +95,17 @@ enum UDDFParser: DiveFileParser {
         if let interval = before?.number("surfaceintervalbeforedive/passedtime") { dive.details.surfaceIntervalOverrideSeconds = interval }
         if let lead = before?.number("equipmentused/leadquantity") { dive.gear.weightKilograms = lead }
 
-        // Tanks, in file order; samples refer to them by id.
+        // Tanks, in file order; samples refer to them by id, or (Shearwater)
+        // by "T1", "T2"… in file order. Exporters list empty slots for every
+        // tank the computer could track, so tanks with no data are dropped
+        // once the samples are read.
         let tankElements = element.children("tankdata") + (before?.children("tankdata") ?? [])
         var tankIndexByID: [String: Int] = [:]
-        dive.gas.tanks = tankElements.enumerated().map { index, tank in
+        var tanks: [TankUse] = tankElements.enumerated().map { index, tank in
             if let id = tank.attribute("id") { tankIndexByID[id] = index }
             let mixRef = tank.children("link").compactMap { $0.attribute("ref") }.first { mixes[$0] != nil }
             var spec = TankSpec()
-            if let volume = tank.number("tankvolume") {
+            if let volume = tank.number("tankvolume"), volume > 0 {
                 // Spec says m³; some exporters write liters.
                 spec.waterCapacityLiters = volume < 1 ? volume * 1000 : volume
             }
@@ -110,30 +113,83 @@ enum UDDFParser: DiveFileParser {
             return TankUse(
                 tank: spec,
                 mix: mixRef.flatMap { mixes[$0] } ?? .air,
-                startPressureBar: tank.number("tankpressurebegin").map { $0 / 100_000 },
-                endPressureBar: tank.number("tankpressureend").map { $0 / 100_000 }
+                startPressureBar: tank.number("tankpressurebegin").flatMap(Self.plausibleBar),
+                endPressureBar: tank.number("tankpressureend").flatMap(Self.plausibleBar)
             )
         }
-        if dive.gas.tanks.isEmpty, let mix = mixes.values.first, mixes.count == 1 {
-            dive.gas.tanks = [TankUse(mix: mix)]
+        let linkedMix = Set(tankElements.indices.filter { index in
+            tankElements[index].children("link").contains { $0.attribute("ref").map { mixes[$0] != nil } ?? false }
+        })
+        func tankIndex(_ ref: String?) -> Int {
+            guard let ref else { return 0 }
+            if let index = tankIndexByID[ref] { return index }
+            if ref.hasPrefix("T"), let number = Int(ref.dropFirst()), number >= 1 { return number - 1 }
+            return 0
         }
 
         // Profile.
-        dive.samples = element.descendants("waypoint").compactMap { point in
+        var samples: [DiveSample] = element.descendants("waypoint").compactMap { point in
             guard let time = point.number("divetime"), let depth = point.number("depth") else { return nil }
             var sample = DiveSample(timeSeconds: time, depthMeters: depth)
             sample.temperatureCelsius = point.number("temperature").map { $0 - 273.15 }
             for pressure in point.children("tankpressure") {
-                guard let pascal = pressure.value.flatMap(XElement.parseNumber) else { continue }
-                let index = pressure.attribute("ref").flatMap { tankIndexByID[$0] } ?? 0
-                sample.tankPressuresBar[index] = pascal / 100_000
+                guard let pascal = pressure.value.flatMap(XElement.parseNumber),
+                      let bar = Self.plausibleBar(pascal) else { continue }
+                sample.tankPressuresBar[tankIndex(pressure.attribute("ref"))] = bar
             }
-            if let ref = point.child("switchmix")?.attribute("ref"), let mix = mixes[ref],
-               let index = dive.gas.tanks.firstIndex(where: { $0.mix == mix }) {
-                sample.events.append(.gasSwitch(tankIndex: index))
+            sample.heartRateBPM = point.number("heartrate").flatMap { $0 > 0 ? $0 : nil }
+            // ppO2: bar in practice (Shearwater writes 0.29); Pa per the spec.
+            if let po2 = point.number("measuredpo2") ?? point.number("calculatedpo2"), po2 > 0 {
+                sample.ppo2Bar = po2 > 100 ? po2 / 100_000 : po2
+            }
+            sample.ndlSeconds = point.number("nodecotime")
+            if let stop = point.child("decostop"), stop.attribute("kind") != "safety",
+               let depth = stop.attribute("decodepth").flatMap(XElement.parseNumber), depth > 0 {
+                sample.decoStopDepthMeters = depth
+                sample.decoStopSeconds = stop.attribute("duration").flatMap(XElement.parseNumber)
+            }
+            // Resolved to a tank below, once empty tanks are dropped.
+            if let ref = point.child("switchmix")?.attribute("ref"), mixes[ref] != nil {
+                sample.events.append(.other("switchmix:\(ref)"))
             }
             return sample
         }
+
+        // Keep tanks that have data; renumber what the samples point to.
+        let sampled = Set(samples.flatMap(\.tankPressuresBar.keys))
+        if let highest = sampled.max(), highest >= tanks.count {
+            // Readings for tanks the file never described.
+            let mix = mixes.count == 1 ? mixes.values.first! : .air
+            tanks += Array(repeating: TankUse(mix: mix), count: highest + 1 - tanks.count)
+        }
+        let kept = tanks.indices.filter { index in
+            let tank = tanks[index]
+            return tank.startPressureBar != nil || tank.endPressureBar != nil
+                || tank.tank.waterCapacityLiters != nil || linkedMix.contains(index) || sampled.contains(index)
+        }
+        let newIndex = Dictionary(uniqueKeysWithValues: kept.enumerated().map { ($1, $0) })
+        tanks = kept.map { tanks[$0] }
+        for i in samples.indices {
+            var renumbered: [Int: Double] = [:]
+            for (old, bar) in samples[i].tankPressuresBar {
+                if let new = newIndex[old] { renumbered[new] = bar }
+            }
+            samples[i].tankPressuresBar = renumbered
+        }
+        if tanks.isEmpty, mixes.count == 1, let mix = mixes.values.first {
+            tanks = [TankUse(mix: mix)]
+        }
+        // Gas switches, now that tank numbers are final.
+        for i in samples.indices {
+            samples[i].events = samples[i].events.compactMap { event in
+                guard case .other(let text) = event, text.hasPrefix("switchmix:") else { return event }
+                let ref = String(text.dropFirst("switchmix:".count))
+                guard let mix = mixes[ref], let index = tanks.firstIndex(where: { $0.mix == mix }) else { return nil }
+                return .gasSwitch(tankIndex: index)
+            }
+        }
+        dive.gas.tanks = tanks
+        dive.samples = samples
 
         // Summary.
         if let after {
@@ -143,7 +199,7 @@ enum UDDFParser: DiveFileParser {
             dive.environment.bottomTemperatureCelsius = after.number("lowesttemperature").map { $0 - 273.15 }
             dive.environment.visibilityMeters = after.number("visibility")
             let paragraphs = after.child("notes")?.children("para").compactMap(\.value) ?? []
-            dive.notes.text = paragraphs.isEmpty ? (after.string("notes") ?? "") : paragraphs.joined(separator: "\n")
+            dive.notes.text = ImportParsing.cleanNotes(paragraphs.isEmpty ? (after.string("notes") ?? "") : paragraphs.joined(separator: "\n"))
             // UDDF ratings run 1...10.
             if let rating = after.number("rating/ratingvalue") {
                 dive.notes = DiveNotes(text: dive.notes.text, rating: Int((rating / 2).rounded()), tags: dive.notes.tags)
@@ -155,4 +211,16 @@ enum UDDFParser: DiveFileParser {
         if let computer { dive.gear.computer = [computer.vendor, computer.model].filter { !$0.isEmpty }.joined(separator: " ") }
         return dive
     }
+
+    /// Tank pressure in bar from pascal, or nil for 0 and for impossible
+    /// readings. Shearwater writes about 562 bar for a transmitter that
+    /// isn't paired.
+    static func plausibleBar(_ pascal: Double) -> Double? {
+        let bar = pascal / 100_000
+        return bar > 0 && bar <= maximumTankPressureBar ? bar : nil
+    }
+
+    /// Higher than any scuba cylinder's working pressure (300 bar), with room
+    /// for an overfill.
+    static let maximumTankPressureBar = 400.0
 }

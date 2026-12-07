@@ -107,7 +107,7 @@ struct ImportView: View {
 
     private func save(_ dives: [DiveLog]) {
         do {
-            try env.dives.save(dives)
+            try env.dives.save(DiveImport.forLogging(dives))
             phase = .done(dives.count)
         } catch {
             phase = .failed(error.localizedDescription)

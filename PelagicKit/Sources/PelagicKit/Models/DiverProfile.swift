@@ -1,0 +1,84 @@
+import Foundation
+
+/// The diver's own profile: name, photo and certifications. Stored on the
+/// device now; syncs with the account later.
+public struct DiverProfile: Codable, Sendable, Equatable {
+    public var name: String
+    /// True when a profile photo is saved (see `DiverProfileStore.photoURL`).
+    public var hasPhoto: Bool
+    public var certifications: [Certification]
+
+    public init(name: String = "", hasPhoto: Bool = false, certifications: [Certification] = []) {
+        self.name = name
+        self.hasPhoto = hasPhoto
+        self.certifications = certifications
+    }
+
+    /// The certification to show first: the highest level (see
+    /// `Certification.levelRank`), newest first among equals.
+    public var highestCertification: Certification? {
+        certifications.max { a, b in
+            if a.levelRank != b.levelRank { return a.levelRank < b.levelRank }
+            return (a.issuedOn ?? .distantPast) < (b.issuedOn ?? .distantPast)
+        }
+    }
+
+    /// Certifications for the wallet: highest level first, then newest.
+    public var sortedCertifications: [Certification] {
+        certifications.sorted { a, b in
+            if a.levelRank != b.levelRank { return a.levelRank > b.levelRank }
+            return (a.issuedOn ?? .distantPast) > (b.issuedOn ?? .distantPast)
+        }
+    }
+
+    private enum CodingKeys: String, CodingKey { case name, hasPhoto, certifications }
+
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        name = try c.decodeIfPresent(String.self, forKey: .name) ?? ""
+        hasPhoto = try c.decodeIfPresent(Bool.self, forKey: .hasPhoto) ?? false
+        certifications = try c.decodeIfPresent([Certification].self, forKey: .certifications) ?? []
+    }
+}
+
+/// One certification card.
+public struct Certification: Codable, Sendable, Equatable, Identifiable, Hashable {
+    public var id: UUID
+    public var course: TrainingCourse
+    /// The number printed on the card, as the agency writes it.
+    public var number: String
+    public var issuedOn: Date?
+
+    public init(id: UUID = UUID(), course: TrainingCourse, number: String = "", issuedOn: Date? = nil) {
+        self.id = id
+        self.course = course
+        self.number = number
+        self.issuedOn = issuedOn
+    }
+
+    /// For picking the highest level. Core courses rank by their place in
+    /// the agency's progression (`CourseCatalog`, "Core courses" first
+    /// group), from 100 up; tech courses rank with recreational courses at
+    /// Rescue and above, by their own order; specialties and typed courses
+    /// rank 0, below every core course.
+    public var levelRank: Double {
+        let groups = CourseCatalog.groups(for: course.agency)
+        guard let core = groups.first else { return 0 }
+        if let index = core.courses.firstIndex(of: course.name) { return 100 + Double(index) * 10 }
+        if let tech = groups.first(where: { $0.title == "Tec" }), let index = tech.courses.firstIndex(of: course.name) {
+            let rescue = core.courses.firstIndex { $0.localizedCaseInsensitiveContains("Rescue") } ?? 0
+            return 100 + Double(rescue) * 10 + 1 + Double(index)
+        }
+        return 0
+    }
+
+    private enum CodingKeys: String, CodingKey { case id, course, number, issuedOn }
+
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+        course = try c.decode(TrainingCourse.self, forKey: .course)
+        number = try c.decodeIfPresent(String.self, forKey: .number) ?? ""
+        issuedOn = try c.decodeIfPresent(Date.self, forKey: .issuedOn)
+    }
+}
