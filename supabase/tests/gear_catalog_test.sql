@@ -1,0 +1,120 @@
+-- Checks the gear catalog: read-only for clients, readable without signing
+-- in, seeded, and linked from locker items. Plain SQL, so any Postgres
+-- with the migrations applied can run it:
+--
+--   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/gear_catalog_test.sql
+--
+-- Everything runs in one transaction that is rolled back. A failed check
+-- raises an exception naming the rule.
+
+begin;
+
+insert into auth.users (id, email) values
+  ('00000000-0000-0000-0000-00000000000a', 'diver-a@example.com');
+
+create or replace function pg_temp.check(ok boolean, rule text) returns void language plpgsql as $$
+begin
+  if not coalesce(ok, false) then raise exception 'FAILED: %', rule; end if;
+  raise notice 'ok: %', rule;
+end; $$;
+
+-- Seed (as the migration owner).
+select pg_temp.check(
+  (select count(*) >= 100 from public.gear_catalog_items where kind = 'computer'),
+  'the dive computer seed is loaded');
+
+select pg_temp.check(
+  (select warranty_months = 24 and connection = 'ble' and jsonb_array_length(sources) > 0
+     from public.gear_catalog_items where manufacturer = 'Shearwater' and model = 'Peregrine TX'),
+  'a seeded model carries its sourced warranty');
+
+select pg_temp.check(
+  not exists (select 1 from public.gear_catalog_items
+               where (warranty_months is not null or warranty_lifetime
+                      or service_interval_months is not null or service_interval_dives is not null)
+                 and jsonb_array_length(sources) = 0),
+  'every warranty or service value has a source');
+
+-- A photo needs a credit and licence.
+do $$
+begin
+  insert into public.gear_catalog_items (id, kind, manufacturer, model, photo_path)
+  values (gen_random_uuid(), 'computer', 'Maker (placeholder)', 'Model 1', 'x.jpg');
+  raise exception 'FAILED: a photo without a licence is refused';
+exception when check_violation then
+  raise notice 'ok: a photo without a licence is refused';
+end $$;
+
+-- Kinds match GearKind.
+do $$
+begin
+  insert into public.gear_catalog_items (id, kind, manufacturer, model)
+  values (gen_random_uuid(), 'computers', 'Maker (placeholder)', 'Model 2');
+  raise exception 'FAILED: an unknown kind is refused';
+exception when check_violation then
+  raise notice 'ok: an unknown kind is refused';
+end $$;
+
+-- Signed out: can read, cannot write.
+set local role anon;
+select set_config('request.jwt.claims', '{"role":"anon"}', true);
+
+select pg_temp.check(
+  (select count(*) > 0 from public.gear_catalog_items),
+  'anyone can read the catalog without signing in');
+
+do $$
+begin
+  insert into public.gear_catalog_items (id, kind, manufacturer, model)
+  values (gen_random_uuid(), 'computer', 'Maker (placeholder)', 'Model 3');
+  raise exception 'FAILED: anon cannot add to the catalog';
+exception when insufficient_privilege then
+  raise notice 'ok: anon cannot add to the catalog';
+end $$;
+
+-- Signed in as diver A: read only too.
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
+
+do $$
+begin
+  insert into public.gear_catalog_items (id, kind, manufacturer, model)
+  values (gen_random_uuid(), 'computer', 'Maker (placeholder)', 'Model 4');
+  raise exception 'FAILED: a diver cannot add to the catalog';
+exception when insufficient_privilege then
+  raise notice 'ok: a diver cannot add to the catalog';
+end $$;
+
+update public.gear_catalog_items set warranty_months = 1 where manufacturer = 'Shearwater';
+select pg_temp.check(
+  (select bool_and(warranty_months = 24) from public.gear_catalog_items where manufacturer = 'Shearwater'),
+  'a diver cannot change the catalog');
+
+delete from public.gear_catalog_items where manufacturer = 'Shearwater';
+select pg_temp.check(
+  (select count(*) > 0 from public.gear_catalog_items where manufacturer = 'Shearwater'),
+  'a diver cannot delete from the catalog');
+
+-- Locker items link to the catalog from the payload.
+insert into public.gear_items (id, modified_at, payload)
+select '20000000-0000-0000-0000-000000000001', '2026-03-14T09:00:00.000Z',
+       jsonb_build_object('kind', 'computer', 'name', 'My Peregrine', 'catalogItemID', c.id::text)
+  from public.gear_catalog_items c where c.manufacturer = 'Shearwater' and c.model = 'Peregrine TX';
+select pg_temp.check(
+  (select g.catalog_item_id = c.id
+     from public.gear_items g, public.gear_catalog_items c
+    where g.id = '20000000-0000-0000-0000-000000000001' and c.manufacturer = 'Shearwater' and c.model = 'Peregrine TX'),
+  'a locker item links to its catalog model');
+
+insert into public.gear_items (id, modified_at, payload) values
+  ('20000000-0000-0000-0000-000000000002', '2026-03-14T09:00:00.000Z',
+   '{"kind":"computer","name":"Unknown","catalogItemID":"00000000-0000-0000-0000-0000000000ff"}'),
+  ('20000000-0000-0000-0000-000000000003', '2026-03-14T09:00:00.000Z',
+   '{"kind":"computer","name":"Garbled","catalogItemID":"not a uuid"}');
+select pg_temp.check(
+  (select bool_and(catalog_item_id is null and name is not null) from public.gear_items
+    where id in ('20000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000003')),
+  'an unknown or unreadable catalog id saves the item without a link');
+
+rollback;

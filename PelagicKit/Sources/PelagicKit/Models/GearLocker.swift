@@ -27,6 +27,9 @@ public struct GearLockerItem: Codable, Sendable, Equatable, Identifiable, Hashab
     /// Service and inspection schedule. Starts from `GearMaintenance.suggestedTasks(for:)`.
     public var maintenance: [MaintenanceTask]
     public var notes: String
+    /// The catalog model this item was filled from, if any. The item keeps
+    /// its own copy of every value, so the catalog changing never changes it.
+    public var catalogItemID: UUID?
 
     public init(
         id: UUID = UUID(),
@@ -39,7 +42,8 @@ public struct GearLockerItem: Codable, Sendable, Equatable, Identifiable, Hashab
         purchaseDate: Date? = nil,
         warranty: Warranty = .none,
         maintenance: [MaintenanceTask] = [],
-        notes: String = ""
+        notes: String = "",
+        catalogItemID: UUID? = nil
     ) {
         self.id = id
         self.kind = kind
@@ -52,11 +56,12 @@ public struct GearLockerItem: Codable, Sendable, Equatable, Identifiable, Hashab
         self.warranty = warranty
         self.maintenance = maintenance
         self.notes = notes
+        self.catalogItemID = catalogItemID
     }
 
     /// The fields beyond id, kind, name and date, stored together.
     public var details: GearDetails {
-        get { GearDetails(manufacturer: manufacturer, model: model, serialNumber: serialNumber, purchaseDate: purchaseDate, warranty: warranty, maintenance: maintenance, notes: notes) }
+        get { GearDetails(manufacturer: manufacturer, model: model, serialNumber: serialNumber, purchaseDate: purchaseDate, warranty: warranty, maintenance: maintenance, notes: notes, catalogItemID: catalogItemID) }
         set {
             manufacturer = newValue.manufacturer
             model = newValue.model
@@ -65,6 +70,7 @@ public struct GearLockerItem: Codable, Sendable, Equatable, Identifiable, Hashab
             warranty = newValue.warranty
             maintenance = newValue.maintenance
             notes = newValue.notes
+            catalogItemID = newValue.catalogItemID
         }
     }
 }
@@ -79,8 +85,9 @@ public struct GearDetails: Codable, Sendable, Equatable, Hashable {
     public var warranty: Warranty = .none
     public var maintenance: [MaintenanceTask] = []
     public var notes = ""
+    public var catalogItemID: UUID?
 
-    public init(manufacturer: String = "", model: String = "", serialNumber: String = "", purchaseDate: Date? = nil, warranty: Warranty = .none, maintenance: [MaintenanceTask] = [], notes: String = "") {
+    public init(manufacturer: String = "", model: String = "", serialNumber: String = "", purchaseDate: Date? = nil, warranty: Warranty = .none, maintenance: [MaintenanceTask] = [], notes: String = "", catalogItemID: UUID? = nil) {
         self.manufacturer = manufacturer
         self.model = model
         self.serialNumber = serialNumber
@@ -88,9 +95,10 @@ public struct GearDetails: Codable, Sendable, Equatable, Hashable {
         self.warranty = warranty
         self.maintenance = maintenance
         self.notes = notes
+        self.catalogItemID = catalogItemID
     }
 
-    private enum CodingKeys: String, CodingKey { case manufacturer, model, serialNumber, purchaseDate, warranty, maintenance, notes }
+    private enum CodingKeys: String, CodingKey { case manufacturer, model, serialNumber, purchaseDate, warranty, maintenance, notes, catalogItemID }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -101,6 +109,7 @@ public struct GearDetails: Codable, Sendable, Equatable, Hashable {
         warranty = (try? c.decodeIfPresent(Warranty.self, forKey: .warranty)) ?? .none
         maintenance = (try? c.decodeIfPresent([MaintenanceTask].self, forKey: .maintenance)) ?? []
         notes = (try? c.decodeIfPresent(String.self, forKey: .notes)) ?? ""
+        catalogItemID = try? c.decodeIfPresent(UUID.self, forKey: .catalogItemID)
     }
 }
 

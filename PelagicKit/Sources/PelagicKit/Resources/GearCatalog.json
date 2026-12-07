@@ -1,0 +1,1516 @@
+{
+ "items": [
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "cc769c77-044a-520b-96c5-554d718545b8",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Apeks",
+   "model": "DSX",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "aa749524-efa7-5a61-ab2b-67b9b62a458b",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Aqualung",
+   "model": "i200C",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "7f8f1658-834b-5d46-b0e9-15e37289e3ea",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Aqualung",
+   "model": "i300C",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "a638427a-37a7-5bcb-b9ee-74637423523b",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Aqualung",
+   "model": "i330R",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "formFactor": "console",
+   "id": "ebb6eea3-6c0f-55d3-b96e-3032c51c12cf",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Aqualung",
+   "model": "i330R Console",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "0bbeb7bc-ab09-5305-9b0f-8e84dc9dc92f",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Aqualung",
+   "model": "i470TC",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "e4004451-0997-5959-8b2c-ec24aadf9772",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Aqualung",
+   "model": "i550C",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "65072a85-1d88-519c-9b79-b154ab36eb08",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Aqualung",
+   "model": "i750TC",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "cd619bc3-ede0-5f7e-af47-d850a33291fe",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Aqualung",
+   "model": "i770R",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "544ff9a7-866d-5238-aced-ba9269775d0c",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Cressi",
+   "model": "Cartesio",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "9c08c2c7-1baf-5d73-9540-e77da0d40d72",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Cressi",
+   "model": "Donatello",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "7cb6670c-5e39-54aa-b507-0def27cb3323",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Cressi",
+   "model": "Goa",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "2c91ee5b-3dd8-5dbf-840e-d6c2ec8831d1",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Cressi",
+   "model": "Leonardo 2.0",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "cb63dab5-d893-50e6-8fc7-9847db8267e6",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Cressi",
+   "model": "Michelangelo",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "a9fa708a-d853-579e-b693-61db54aaa526",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Cressi",
+   "model": "Neon",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "36b10174-505c-5bdc-8a37-87e7614362c2",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Cressi",
+   "model": "Nepto",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "f9e41c47-c2c8-56ba-933b-9dcf6fa7cf31",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Cressi",
+   "model": "Raffaello",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "cb0dde86-3752-51da-973b-6e7d52f03827",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Crest",
+   "model": "CR-4",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "e4a9f036-def0-54fd-a69f-b71845aa9509",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Deep Six",
+   "model": "Excursion",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Cosmiq Plus"
+   ],
+   "connection": "ble",
+   "id": "e37bf2f4-a2b3-5e2b-9cc4-5f223a465e30",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Deepblu",
+   "model": "Cosmiq+",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "86ff0fda-6d48-5b2a-9b93-71bae16d6eb9",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Divesoft",
+   "model": "Freedom",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "103ba9a4-a845-5024-b9cd-51bc880ba80f",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Divesoft",
+   "model": "Liberty",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "file",
+   "formFactor": "watch",
+   "id": "a91e3dae-d063-58d6-9628-80b1dbd56de0",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Garmin",
+   "model": "Descent G1",
+   "notes": "Garmin's standard 1-year limited warranty; consumer law in some countries (e.g. the EU) gives longer.",
+   "sources": [
+    "https://static.garmin.com/shared/aus/HTML/_pages/support-warranty.html"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 12
+  },
+  {
+   "aliases": [],
+   "connection": "file",
+   "formFactor": "watch",
+   "id": "bf17fa8e-a1f1-55a0-9ab3-e856f24a7975",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Garmin",
+   "model": "Descent G1 Solar",
+   "notes": "Garmin's standard 1-year limited warranty; consumer law in some countries (e.g. the EU) gives longer.",
+   "sources": [
+    "https://static.garmin.com/shared/aus/HTML/_pages/support-warranty.html"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 12
+  },
+  {
+   "aliases": [],
+   "connection": "file",
+   "formFactor": "watch",
+   "id": "e3da2fb1-6ed9-5db3-bf7c-a0ac773c86c1",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Garmin",
+   "model": "Descent G2",
+   "notes": "Garmin's standard 1-year limited warranty; consumer law in some countries (e.g. the EU) gives longer.",
+   "sources": [
+    "https://static.garmin.com/shared/aus/HTML/_pages/support-warranty.html"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 12
+  },
+  {
+   "aliases": [
+    "Descent MK1"
+   ],
+   "connection": "file",
+   "formFactor": "watch",
+   "id": "a2795268-8c21-59fd-abb6-394aa7a15c90",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Garmin",
+   "model": "Descent Mk1",
+   "notes": "Garmin's standard 1-year limited warranty; consumer law in some countries (e.g. the EU) gives longer.",
+   "sources": [
+    "https://static.garmin.com/shared/aus/HTML/_pages/support-warranty.html"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 12
+  },
+  {
+   "aliases": [
+    "Descent MK2"
+   ],
+   "connection": "file",
+   "formFactor": "watch",
+   "id": "ddc21e87-af08-509e-94a2-21de032dc608",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Garmin",
+   "model": "Descent Mk2",
+   "notes": "Garmin's standard 1-year limited warranty; consumer law in some countries (e.g. the EU) gives longer.",
+   "sources": [
+    "https://static.garmin.com/shared/aus/HTML/_pages/support-warranty.html"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 12
+  },
+  {
+   "aliases": [
+    "Descent MK2i"
+   ],
+   "connection": "file",
+   "formFactor": "watch",
+   "id": "2777f6e6-e2cf-512a-8437-c8c9be6bde5c",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Garmin",
+   "model": "Descent Mk2i",
+   "notes": "Garmin's standard 1-year limited warranty; consumer law in some countries (e.g. the EU) gives longer.",
+   "sources": [
+    "https://static.garmin.com/shared/aus/HTML/_pages/support-warranty.html"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 12
+  },
+  {
+   "aliases": [
+    "Descent MK2S"
+   ],
+   "connection": "file",
+   "formFactor": "watch",
+   "id": "61318b67-7398-5aca-aa36-a1837de46afd",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Garmin",
+   "model": "Descent Mk2S",
+   "notes": "Garmin's standard 1-year limited warranty; consumer law in some countries (e.g. the EU) gives longer.",
+   "sources": [
+    "https://static.garmin.com/shared/aus/HTML/_pages/support-warranty.html"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 12
+  },
+  {
+   "aliases": [
+    "Descent MK3"
+   ],
+   "connection": "file",
+   "formFactor": "watch",
+   "id": "1e784781-e74d-581e-a24f-6006a293edd4",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Garmin",
+   "model": "Descent Mk3",
+   "notes": "Garmin's standard 1-year limited warranty; consumer law in some countries (e.g. the EU) gives longer.",
+   "sources": [
+    "https://static.garmin.com/shared/aus/HTML/_pages/support-warranty.html"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 12
+  },
+  {
+   "aliases": [
+    "Descent MK3i"
+   ],
+   "connection": "file",
+   "formFactor": "watch",
+   "id": "eb6ebf23-f40f-5e92-8bb3-f185b96e1475",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Garmin",
+   "model": "Descent Mk3i",
+   "notes": "Garmin's standard 1-year limited warranty; consumer law in some countries (e.g. the EU) gives longer.",
+   "sources": [
+    "https://static.garmin.com/shared/aus/HTML/_pages/support-warranty.html"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 12
+  },
+  {
+   "aliases": [],
+   "connection": "file",
+   "formFactor": "watch",
+   "id": "e139575a-e247-52e6-873b-7bcc6e77bcb8",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Garmin",
+   "model": "Descent X50i",
+   "notes": "Garmin's standard 1-year limited warranty; consumer law in some countries (e.g. the EU) gives longer.",
+   "sources": [
+    "https://static.garmin.com/shared/aus/HTML/_pages/support-warranty.html"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 12
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "8522f25f-4ab7-59b5-b8d8-9d10886ce18e",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Genesis",
+   "model": "Centauri",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "formFactor": "handset",
+   "id": "8fd12a0e-5b2a-5200-bcc7-33d263ff2e4e",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Halcyon",
+   "model": "Symbios Handset",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "formFactor": "hud",
+   "id": "5f86cf2a-7bd6-5887-b53f-5709231867fc",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Halcyon",
+   "model": "Symbios HUD",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "OSTC2",
+    "HW OSTC 2"
+   ],
+   "connection": "ble",
+   "id": "525ac0a0-bc27-5942-b4de-fd53f3f6836d",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Heinrichs Weikamp",
+   "model": "OSTC 2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "OSTC2 TR"
+   ],
+   "connection": "ble",
+   "id": "e3598a94-cefb-5df0-9fc5-4905fbd47ae5",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Heinrichs Weikamp",
+   "model": "OSTC 2 TR",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "OSTC3"
+   ],
+   "connection": "ble",
+   "id": "b223d6ed-0fe5-57c2-bb53-269e33612b1b",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Heinrichs Weikamp",
+   "model": "OSTC 3",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "OSTC4"
+   ],
+   "connection": "ble",
+   "id": "1e8c69ca-7d60-5cb4-b298-95964c66aed4",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Heinrichs Weikamp",
+   "model": "OSTC 4",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "OSTC5"
+   ],
+   "connection": "ble",
+   "id": "9269fcbb-a56e-58bc-a20d-aed4e66fc838",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Heinrichs Weikamp",
+   "model": "OSTC 5",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "34a82270-9874-5589-bfc2-ed1a3fa26b37",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Heinrichs Weikamp",
+   "model": "OSTC cR",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "e3752b1a-86fc-5ddb-87f5-f9b44e2f73ec",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Heinrichs Weikamp",
+   "model": "OSTC Nano",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "OSTC+"
+   ],
+   "connection": "ble",
+   "id": "ed4da56f-dd58-5d01-baa3-e68cae4e2aea",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Heinrichs Weikamp",
+   "model": "OSTC Plus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "504087f2-c0e7-575c-8875-743727d4656c",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Heinrichs Weikamp",
+   "model": "OSTC Sport",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "da01c8e8-4ba3-5c38-ad85-6d053f31b074",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Genius",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "0427d2df-50f1-566a-8ba9-3220179f7f69",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Puck 4",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "9790afb5-ef98-5b55-a31d-913ab2edabe7",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Puck Air 2",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "d7bc1048-e856-5606-acd5-bee3fdea3d87",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Puck Lite",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "cb671822-a9c9-5475-883d-79a7b72e78de",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Puck Pro",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [
+    "Puck Pro Plus"
+   ],
+   "connection": "ble",
+   "id": "536a0b73-08b1-5921-8323-28e578a99d8b",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Puck Pro +",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "82de7465-72ee-5191-9228-d5b5589243fc",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Puck Pro EZ",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "324e1efc-9465-56bb-8545-ba2e1b2fd6da",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Puck Pro Ultra",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "d8cb609f-27f7-5b49-bee2-2d9f14397270",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Quad",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "46244ac6-787a-52ef-89f3-0c21d4f4d6f6",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Quad 2",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "0261a8ae-88de-5b40-8441-da259167691f",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Quad Air",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "ebec1ab5-c028-5198-b585-d2b158e64176",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Quad Ci",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "235c71c8-767e-5749-b68d-a94280582d8d",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Sirius",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "e6ef1ec5-4e96-51a6-84c6-52bd2057c2ca",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Sirius L",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "83057898-1cc7-5771-917c-ed31a0642926",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Smart",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "a398785b-d108-5bf9-9e12-b183351ef368",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Smart Air",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "f0eacae9-a7a1-56d8-91cb-57f2f5824bcc",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Mares",
+   "model": "Smart Apnea",
+   "notes": "2 years from purchase; report a defect within two months of finding it.",
+   "sources": [
+    "https://www.mares.com/shop/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "0963472d-d03c-5c75-8780-3804f02a74d9",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "McLean",
+   "model": "Extreme",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Geo 4"
+   ],
+   "connection": "ble",
+   "id": "d71981a3-8049-566a-8231-eb8fddcb3402",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Oceanic",
+   "model": "Geo 4.0",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "bec6499c-b30e-52b8-98e8-ff0f19ac186b",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Oceanic",
+   "model": "Geo Air",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "formFactor": "console",
+   "id": "97d0da4c-5d8d-54c8-8e4b-41be03c6f93c",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Oceanic",
+   "model": "Pro Plus 4",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "formFactor": "console",
+   "id": "b58e6181-4e3a-594a-a83d-1e71355eee46",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Oceanic",
+   "model": "Pro Plus X",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Veo 4"
+   ],
+   "connection": "ble",
+   "id": "fc158307-b6e2-56ae-afef-6bba53d8f953",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Oceanic",
+   "model": "Veo 4.0",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "1fb6abc8-69a3-5684-9456-f97f53325e98",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Oceans",
+   "model": "S1",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Atom"
+   ],
+   "connection": "ble",
+   "id": "8cbef425-6829-5042-af3d-b469ae2a1322",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Ratio",
+   "model": "ATOM",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "iDive 2 Free",
+    "iDive 2 Fancy",
+    "iDive 2 Easy",
+    "iDive 2 Pro",
+    "iDive 2 Deep",
+    "iDive 2 Tech",
+    "iDive 2 Reb"
+   ],
+   "connection": "ble",
+   "id": "d817afc1-fa76-5421-b980-75ef9a05c3d2",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Ratio",
+   "model": "iDive 2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "iX3M 2 Gauge",
+    "iX3M 2 Easy",
+    "iX3M 2 Pro",
+    "iX3M 2 Deep",
+    "iX3M 2 Tech+"
+   ],
+   "connection": "ble",
+   "id": "85a889c5-5c02-57b6-b786-faa3c873cb40",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Ratio",
+   "model": "iX3M 2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "iX3M 2 GPS Gauge",
+    "iX3M 2 GPS Easy",
+    "iX3M 2 GPS Pro",
+    "iX3M 2 GPS Deep",
+    "iX3M 2 GPS Tech",
+    "iX3M 2 GPS Reb"
+   ],
+   "connection": "ble",
+   "id": "08343ecf-a787-50e0-9138-ecf3fa6180d3",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Ratio",
+   "model": "iX3M 2 GPS",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "iX3M 2021 GPS Fancy",
+    "iX3M 2021 GPS Easy",
+    "iX3M 2021 GPS Pro",
+    "iX3M 2021 GPS Deep",
+    "iX3M 2021 GPS Tech+",
+    "iX3M 2021 GPS Reb"
+   ],
+   "connection": "ble",
+   "id": "6a2aea58-c3e4-5d7e-b9df-e53a5f165b24",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Ratio",
+   "model": "iX3M 2021 GPS",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "e807e1b0-6fc4-50c0-aea4-c4db58c58492",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Scorpena",
+   "model": "Alpha",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "4d4da0b7-53a5-5ded-990a-fbfe4031589f",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Scubapro",
+   "model": "Aladin A1",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "84419e42-1fec-5f4a-80c2-a2254329736c",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Scubapro",
+   "model": "Aladin A2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "db791440-ae97-5976-9306-87e64ccf17e3",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Scubapro",
+   "model": "Aladin H Matrix",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "abac34dc-8b92-5be2-bd3a-35ab518a17b5",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Scubapro",
+   "model": "Aladin Sport Matrix",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "34767320-cdfd-5f22-98ca-65cad63237db",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Scubapro",
+   "model": "G2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "formFactor": "console",
+   "id": "d18c089d-88ca-5c4b-9215-045859e4d78b",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Scubapro",
+   "model": "G2 Console",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "formFactor": "hud",
+   "id": "adac2be9-ef1b-5cbf-8906-ddacdb96949a",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Scubapro",
+   "model": "G2 HUD",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "G2 Tek"
+   ],
+   "connection": "ble",
+   "id": "5858df99-01eb-562a-aa60-0a53b5984cfa",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Scubapro",
+   "model": "G2 TEK",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "e1275a53-8b70-5dd9-8fea-450ef7b4a14a",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Scubapro",
+   "model": "G3",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Luna 2"
+   ],
+   "connection": "ble",
+   "id": "0fa2af5f-ad0c-512d-9f3e-58e9a8bb84cb",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Scubapro",
+   "model": "Luna 2.0",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Luna 2 AI"
+   ],
+   "connection": "ble",
+   "id": "786a7a29-8f6b-5f7c-8c84-461c5950d640",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Scubapro",
+   "model": "Luna 2.0 AI",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "6d964f87-0d81-54e0-a444-eff8a709c783",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Seac",
+   "model": "Tablet",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "NERD 2"
+   ],
+   "connection": "ble",
+   "id": "0fc8f6d8-e10a-5f5c-b7b9-d0e7e8f95ce1",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Shearwater",
+   "model": "Nerd 2",
+   "notes": "2-year worldwide warranty; it stays with the computer if it is sold.",
+   "sources": [
+    "https://www.shearwater.com/pages/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "b806463b-b31b-5400-9cc9-18d438a1cc76",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Shearwater",
+   "model": "Perdix",
+   "notes": "2-year worldwide warranty; it stays with the computer if it is sold.",
+   "sources": [
+    "https://www.shearwater.com/pages/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "4a1db6d3-c84d-557e-864d-e1e04aed51a3",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Shearwater",
+   "model": "Perdix 2",
+   "notes": "2-year worldwide warranty; it stays with the computer if it is sold.",
+   "sources": [
+    "https://www.shearwater.com/pages/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "d489210c-0699-5612-acbc-685f7ff1c843",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Shearwater",
+   "model": "Perdix 3",
+   "notes": "2-year worldwide warranty; it stays with the computer if it is sold.",
+   "sources": [
+    "https://www.shearwater.com/pages/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "d995bab3-424c-5b61-9da2-c7447c88b2a0",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Shearwater",
+   "model": "Perdix AI",
+   "notes": "2-year worldwide warranty; it stays with the computer if it is sold.",
+   "sources": [
+    "https://www.shearwater.com/pages/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "c41bd248-d7fa-5132-98be-b03bc5e819fa",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Shearwater",
+   "model": "Peregrine",
+   "notes": "2-year worldwide warranty; it stays with the computer if it is sold.",
+   "sources": [
+    "https://www.shearwater.com/pages/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "73e987c6-e522-5be4-bba5-ccdb73c7db08",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Shearwater",
+   "model": "Peregrine TX",
+   "notes": "2-year worldwide warranty; it stays with the computer if it is sold.",
+   "sources": [
+    "https://www.shearwater.com/pages/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "255c6e45-a5ac-51fa-bfc5-e2cdeb619ca3",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Shearwater",
+   "model": "Petrel 2",
+   "notes": "2-year worldwide warranty; it stays with the computer if it is sold.",
+   "sources": [
+    "https://www.shearwater.com/pages/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "18fd4215-9615-5eff-a4be-52ca2fefeef8",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Shearwater",
+   "model": "Petrel 3",
+   "notes": "2-year worldwide warranty; it stays with the computer if it is sold.",
+   "sources": [
+    "https://www.shearwater.com/pages/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "formFactor": "watch",
+   "id": "9e7f168e-ce96-54ef-ba5e-6c1da7e88207",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Shearwater",
+   "model": "Teric",
+   "notes": "2-year worldwide warranty; it stays with the computer if it is sold.",
+   "sources": [
+    "https://www.shearwater.com/pages/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "formFactor": "watch",
+   "id": "66b6590a-6420-5343-a578-dbdeffa8d2fd",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Shearwater",
+   "model": "Tern",
+   "notes": "2-year worldwide warranty; it stays with the computer if it is sold.",
+   "sources": [
+    "https://www.shearwater.com/pages/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "formFactor": "watch",
+   "id": "95eb2ad8-d63d-511e-9165-cc780de81238",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Shearwater",
+   "model": "Tern TX",
+   "notes": "2-year worldwide warranty; it stays with the computer if it is sold.",
+   "sources": [
+    "https://www.shearwater.com/pages/warranty"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "0028299a-5247-5fa9-a11b-138c8e9d6632",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Sherwood",
+   "model": "Beacon",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "dcf61c7a-26f5-56a7-9e0d-ab0f94fd74de",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Sherwood",
+   "model": "Sage",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "formFactor": "console",
+   "id": "21c19b1b-60df-51e9-a990-00979bd31462",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Sherwood",
+   "model": "Wisdom 4",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "431f7a62-b27e-5f8d-bb5a-541268d3759c",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Suunto",
+   "model": "D5",
+   "notes": "2 years for dive computers; Suunto lists 5 years for the depth or pressure sensor.",
+   "sources": [
+    "https://us.suunto.com/pages/sports-watches-dive-computers-precision-instruments-and-field-compasses"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "c0c3f692-8d7a-5c06-86fd-33d30801f07b",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Suunto",
+   "model": "EON Core",
+   "notes": "2 years for dive computers; Suunto lists 5 years for the depth or pressure sensor.",
+   "sources": [
+    "https://us.suunto.com/pages/sports-watches-dive-computers-precision-instruments-and-field-compasses"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "9f39a3a4-e0c1-5095-b10a-728a196b25d3",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Suunto",
+   "model": "EON Steel",
+   "notes": "2 years for dive computers; Suunto lists 5 years for the depth or pressure sensor.",
+   "sources": [
+    "https://us.suunto.com/pages/sports-watches-dive-computers-precision-instruments-and-field-compasses"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "ble",
+   "id": "96e4ebea-ba3d-57c0-b164-1e25753000c9",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Suunto",
+   "model": "EON Steel Black",
+   "notes": "2 years for dive computers; Suunto lists 5 years for the depth or pressure sensor.",
+   "sources": [
+    "https://us.suunto.com/pages/sports-watches-dive-computers-precision-instruments-and-field-compasses"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "file",
+   "id": "2df49bd5-4492-53e1-9bf5-36e0839223d4",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Suunto",
+   "model": "Nautic",
+   "notes": "2 years for dive computers; Suunto lists 5 years for the depth or pressure sensor.",
+   "sources": [
+    "https://us.suunto.com/pages/sports-watches-dive-computers-precision-instruments-and-field-compasses"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "file",
+   "id": "855422fa-26e7-5854-9e73-79bd28b30208",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Suunto",
+   "model": "Nautic S",
+   "notes": "2 years for dive computers; Suunto lists 5 years for the depth or pressure sensor.",
+   "sources": [
+    "https://us.suunto.com/pages/sports-watches-dive-computers-precision-instruments-and-field-compasses"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "connection": "file",
+   "formFactor": "watch",
+   "id": "395847ca-8125-5257-ac88-6a211ee5722c",
+   "isPlaceholder": false,
+   "kind": "computer",
+   "manufacturer": "Suunto",
+   "model": "Ocean",
+   "notes": "2 years for dive computers; Suunto lists 5 years for the depth or pressure sensor.",
+   "sources": [
+    "https://us.suunto.com/pages/sports-watches-dive-computers-precision-instruments-and-field-compasses"
+   ],
+   "verifiedOn": "2026-12-07",
+   "warrantyLifetime": false,
+   "warrantyMonths": 24
+  }
+ ],
+ "version": 1
+}
