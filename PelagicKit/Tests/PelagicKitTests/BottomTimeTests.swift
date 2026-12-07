@@ -7,17 +7,19 @@ struct BottomTimeTests {
         points.map { DiveSample(timeSeconds: $0.0, depthMeters: $0.1) }
     }
 
-    @Test func startsAtDeepestEarlyPointAndEndsLastTimeWithinTenFeet() {
+    @Test func startsAtDeepestEarlyPointAndEndsLastTimeWithinTenFeet() throws {
         // Deepest in the first 5 min: 18 m at 4:00. Within 10 ft (3.048 m)
         // means 14.952 m or deeper; the last such sample is at 30:00.
         let dive = samples([(0, 0), (120, 12), (240, 18), (600, 22), (1200, 16), (1800, 15), (1900, 12), (2400, 5), (2700, 0)])
-        #expect(BottomTime.fromSamples(dive) == 1800 - 240)
+        let bottom = try #require(BottomTime.fromSamples(dive))
+        #expect(abs(bottom - 1560) < 0.001)
     }
 
-    @Test func ignoresDepthsAfterFiveMinutesForTheStart() {
+    @Test func ignoresDepthsAfterFiveMinutesForTheStart() throws {
         // 30 m comes at 10 min; the start is the 12 m point at 5:00.
         let dive = samples([(0, 0), (300, 12), (600, 30), (900, 9.5), (1000, 8.9), (1500, 0)])
-        #expect(BottomTime.fromSamples(dive) == 900 - 300)
+        let bottom = try #require(BottomTime.fromSamples(dive))
+        #expect(abs(bottom - 600) < 0.001)
     }
 
     @Test func nilForShallowOrTooFewSamples() {
