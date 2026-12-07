@@ -1,8 +1,8 @@
 import SwiftUI
 import PelagicKit
 
-/// Profile tab: lifetime totals and the way into Settings. Accounts and
-/// the diver's own profile come with sync.
+/// Profile: the diver's photo, name and highest certification, lifetime
+/// totals, a wallet of certification cards, and the way into Settings.
 struct ProfileView: View {
     /// Shown from `ProfileButton`: adds a Done button.
     var isSheet = false
@@ -11,6 +11,9 @@ struct ProfileView: View {
     @State private var totals: LogbookTotals?
     @State private var loadError: String?
     @State private var showingSettings = false
+    @State private var editingProfile = false
+    @State private var editingCertification: Certification?
+    @State private var addingCertification = false
 
     private var units: UnitPreferences { env.preferences.units }
 
@@ -47,6 +50,7 @@ struct ProfileView: View {
                     }
                     .buttonStyle(.plain)
                     .padding(.top, 8)
+                    certifications
                 }
                 .padding(16)
             }
@@ -58,27 +62,76 @@ struct ProfileView: View {
                 }
             }
             .sheet(isPresented: $showingSettings) { LogbookSettingsView() }
+            .sheet(isPresented: $editingProfile) { EditProfileView() }
+            .sheet(isPresented: $addingCertification) { CertificationEditor() }
+            .sheet(item: $editingCertification) { CertificationEditor(editing: $0) }
         }
         .task(id: env.dives.revision) { reload() }
     }
 
     private func header(_ totals: LogbookTotals) -> some View {
-        HStack(spacing: 14) {
-            Image(systemName: "person.crop.circle.fill")
-                .font(.system(size: 56))
-                .foregroundStyle(.tint)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(env.entitlements.isPro ? Brand.proName : Brand.appName).font(.headline)
-                if let first = totals.firstDive {
-                    Text("Diving since \(first.formatted(.dateTime.year()))").font(.subheadline).foregroundStyle(.secondary)
-                } else {
-                    Text("Log your first dive to start your stats.").font(.subheadline).foregroundStyle(.secondary)
+        let profile = env.diver.profile
+        return Button { editingProfile = true } label: {
+            HStack(spacing: 14) {
+                DiverAvatar(size: 64)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(profile.name.isEmpty ? String(localized: "Add your name and photo") : profile.name)
+                        .font(.headline)
+                        .foregroundStyle(profile.name.isEmpty ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                    if let top = profile.highestCertification {
+                        Label(top.course.displayName, systemImage: "checkmark.seal.fill")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(.tint)
+                    }
+                    if let first = totals.firstDive {
+                        Text("Diving since \(first.formatted(.dateTime.year()))").font(.subheadline).foregroundStyle(.secondary)
+                    } else {
+                        Text("Log your first dive to start your stats.").font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    if env.entitlements.isPro {
+                        Text(Brand.proName).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    }
                 }
+                Spacer()
+                Image(systemName: "pencil.circle.fill").font(.title2).foregroundStyle(.tint)
             }
-            Spacer()
+            .padding(16)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
-        .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .buttonStyle(.plain)
+        .accessibilityHint(Text("Edit your name and photo"))
+    }
+
+    @ViewBuilder
+    private var certifications: some View {
+        let cards = env.diver.profile.sortedCertifications
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Certifications").font(.title3.weight(.bold))
+                Spacer()
+                Button("Add", systemImage: "plus") { addingCertification = true }
+                    .font(.subheadline.weight(.medium))
+            }
+            if cards.isEmpty {
+                Button { addingCertification = true } label: {
+                    VStack(spacing: 8) {
+                        Image(systemName: "creditcard").font(.largeTitle).foregroundStyle(.tint)
+                        Text("Add your certification cards").font(.headline)
+                        Text("Keep your card numbers with you on every trip.").font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(24)
+                    .background(
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .strokeBorder(.tint.opacity(0.4), style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
+                    )
+                }
+                .buttonStyle(.plain)
+            } else {
+                CertificationWallet(certifications: cards) { editingCertification = $0 }
+            }
+        }
+        .padding(.top, 8)
     }
 
     private func reload() {
@@ -96,5 +149,5 @@ struct ProfileView: View {
 }
 
 #Preview("Profile, empty, dark") {
-    ProfileView().environment(AppEnvironment.preview(dives: [])).preferredColorScheme(.dark)
+    ProfileView().environment(AppEnvironment.preview(dives: [], diver: DiverProfile())).preferredColorScheme(.dark)
 }

@@ -2,7 +2,7 @@ import Foundation
 
 /// The kinds of gear the log form picks from.
 public enum GearKind: String, Codable, Sendable, CaseIterable, Hashable {
-    case computer, bcd, regulator, other
+    case computer, bcd, regulator, camera, other
 }
 
 /// One item in the diver's gear locker (Pro). Usage tracking and service
@@ -55,6 +55,7 @@ public enum GearOptions {
         case .computer: gear.computers
         case .bcd: [gear.bcd]
         case .regulator: [gear.regulator]
+        case .camera: gear.cameras
         case .other: gear.other
         }
         return raw.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }

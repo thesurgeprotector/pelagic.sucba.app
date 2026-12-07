@@ -425,6 +425,8 @@ public struct DiveGear: Codable, Sendable, Equatable {
     public var regulator: String
     /// Every computer worn on the dive (main first). Many divers wear a backup.
     public var computers: [String]
+    /// Cameras, housings and lights for photo or video.
+    public var cameras: [String]
     public var other: [String]
     /// Gear locker item ids (Pro). Empty for free users.
     public var lockerItemIDs: [UUID]
@@ -436,6 +438,7 @@ public struct DiveGear: Codable, Sendable, Equatable {
         regulator: String = "",
         computer: String = "",
         computers: [String] = [],
+        cameras: [String] = [],
         other: [String] = [],
         lockerItemIDs: [UUID] = []
     ) {
@@ -444,6 +447,7 @@ public struct DiveGear: Codable, Sendable, Equatable {
         self.bcd = bcd
         self.regulator = regulator
         self.computers = computer.isEmpty ? computers : [computer] + computers.filter { $0 != computer }
+        self.cameras = cameras
         self.other = other
         self.lockerItemIDs = lockerItemIDs
     }
@@ -459,7 +463,7 @@ public struct DiveGear: Codable, Sendable, Equatable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case weightKilograms, suit, bcd, regulator, computers, computer, other, lockerItemIDs
+        case weightKilograms, suit, bcd, regulator, computers, computer, cameras, other, lockerItemIDs
     }
 
     /// Lenient: older payloads stored a single `computer`.
@@ -475,6 +479,7 @@ public struct DiveGear: Codable, Sendable, Equatable {
             let single = try c.decodeIfPresent(String.self, forKey: .computer) ?? ""
             computers = single.isEmpty ? [] : [single]
         }
+        cameras = try c.decodeIfPresent([String].self, forKey: .cameras) ?? []
         other = try c.decodeIfPresent([String].self, forKey: .other) ?? []
         lockerItemIDs = try c.decodeIfPresent([UUID].self, forKey: .lockerItemIDs) ?? []
     }
@@ -486,6 +491,7 @@ public struct DiveGear: Codable, Sendable, Equatable {
         try c.encode(bcd, forKey: .bcd)
         try c.encode(regulator, forKey: .regulator)
         try c.encode(computers, forKey: .computers)
+        try c.encode(cameras, forKey: .cameras)
         try c.encode(other, forKey: .other)
         try c.encode(lockerItemIDs, forKey: .lockerItemIDs)
     }

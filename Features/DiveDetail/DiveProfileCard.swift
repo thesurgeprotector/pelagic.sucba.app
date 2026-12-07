@@ -72,9 +72,14 @@ struct DiveProfileCard: View {
                         OverlayLegend(overlays: overlays, profile: profile, point: readoutPoint, units: units)
                     }
                 } else {
-                    ForEach(lineOverlays) { overlay in
+                    ForEach(Array(lineOverlays.enumerated()), id: \.element) { index, overlay in
                         OverlayStrip(overlay: overlay, series: OverlayStyle.series(overlay, points: points, profile: profile, units: units), units: units, duration: profile.durationSeconds, selectedTime: selectedTime, selection: scrub)
-                            .frame(height: 74)
+                            .frame(height: 92)
+                            .padding(10)
+                            .background(
+                                index.isMultiple(of: 2) ? Color(.tertiarySystemFill) : Color(.quaternarySystemFill),
+                                in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            )
                     }
                 }
                 if !fastAscents.isEmpty {
@@ -341,17 +346,24 @@ private struct OverlayLegend: View {
     let point: DiveProfile.Point?
     let units: UnitPreferences
 
+    /// Two fixed columns; each value is right-aligned in its column (the
+    /// first ends at the middle, the second at the right edge), so nothing
+    /// moves while scrubbing.
     var body: some View {
-        FlowLayout {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 8) {
             ForEach(entries, id: \.id) { entry in
-                HStack(spacing: 5) {
+                HStack(spacing: 6) {
                     Circle().fill(entry.color).frame(width: 8, height: 8)
-                    entry.title.foregroundStyle(.secondary)
-                    Text(entry.value).fontWeight(.semibold).monospacedDigit()
+                    entry.title.foregroundStyle(.secondary).lineLimit(1)
+                    Spacer(minLength: 4)
+                    Text(entry.value)
+                        .fontWeight(.semibold)
+                        .monospacedDigit()
+                        .lineLimit(1)
                 }
                 .font(.caption)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
                 .background(Color(.tertiarySystemFill), in: Capsule())
             }
         }
@@ -545,7 +557,7 @@ private struct OverlayStrip: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(title).font(.caption.weight(.medium)).foregroundStyle(.secondary)
+            Text(title).font(.system(size: 14, weight: .bold)).foregroundStyle(.secondary)
             Chart {
                 ForEach(series) { line in
                     ForEach(Array(line.values.enumerated()), id: \.offset) { _, entry in

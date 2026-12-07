@@ -78,4 +78,16 @@ struct DiveAutofillTests {
         lake.environment.water = .fresh
         #expect(DiveAutofill.newDive(startTime: .now, timeZone: zone, history: [lake]).environment.water == .fresh)
     }
+
+    @Test func suggestsMostUsedTags() {
+        var a = SampleDives.blank
+        a.notes.tags = ["turtle", "drift"]
+        var b = SampleDives.blank
+        b.notes.tags = ["turtle", " "]
+        var c = SampleDives.blank
+        c.notes.tags = ["night"]
+        let tags = DiveAutofill.suggestions(from: [a, b, c]).tags
+        #expect(tags.first == "turtle")
+        #expect(Set(tags) == ["turtle", "drift", "night"])
+    }
 }

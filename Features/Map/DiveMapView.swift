@@ -60,7 +60,7 @@ struct DiveMapView: View {
                     .tag(pin.id)
                 }
             }
-            .mapStyle(satellite ? .hybrid : .standard)
+            .mapStyle(satellite ? .hybrid(elevation: .realistic) : .standard)
             .onAppear { fitPins() }
             .mapControls {
                 MapCompass()
@@ -120,9 +120,12 @@ private struct DivePin: View {
     let selected: Bool
 
     var body: some View {
-        Image(systemName: "water.waves")
-            .font(.system(size: selected ? 16 : 12, weight: .bold))
+        Image("PinMaskSnorkel")
+            .resizable()
+            .scaledToFit()
+            .frame(width: selected ? 22 : 16, height: selected ? 22 : 16)
             .foregroundStyle(.white)
+            .accessibilityLabel(Text("Dive"))
             .frame(width: selected ? 38 : 28, height: selected ? 38 : 28)
             .background(Color.teal, in: Circle())
             .overlay(Circle().stroke(.white, lineWidth: 2))

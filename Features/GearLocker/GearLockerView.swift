@@ -80,6 +80,7 @@ struct GearLockerView: View {
         case .computer: "Computers"
         case .bcd: "BCDs"
         case .regulator: "Regulators"
+        case .camera: "Camera(s)"
         case .other: "Other"
         }
     }

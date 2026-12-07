@@ -114,7 +114,11 @@ private struct GearSelectSheet: View {
     }
 
     private var placeholder: LocalizedStringKey {
-        kind == .other ? "Type an item (torch, SMB, camera…)" : "Type the make and model"
+        switch kind {
+        case .other: "Type an item (torch, SMB, reel…)"
+        case .camera: "Type the camera, housing or light"
+        default: "Type the make and model"
+        }
     }
 
     var body: some View {

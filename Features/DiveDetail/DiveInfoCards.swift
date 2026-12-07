@@ -247,6 +247,7 @@ struct GearCard: View {
         if !gear.bcd.isEmpty { result.append((gear.bcd, Image("GearBCD"))) }
         if !gear.regulator.isEmpty { result.append((gear.regulator, Image(systemName: "wind"))) }
         for computer in gear.computers { result.append((computer, Image(systemName: "applewatch"))) }
+        for camera in gear.cameras { result.append((camera, Image(systemName: "camera.fill"))) }
         for other in gear.other { result.append((other, Image(systemName: Self.symbol(forOther: other)))) }
         return result
     }
@@ -337,7 +338,7 @@ struct NotesCard: View {
             }
             if !notes.tags.isEmpty {
                 FlowLayout {
-                    ForEach(notes.tags, id: \.self) { Chip(text: "#\($0)") }
+                    ForEach(notes.tags, id: \.self) { TagPill(text: $0) }
                 }
             }
         }

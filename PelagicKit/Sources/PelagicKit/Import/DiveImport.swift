@@ -173,7 +173,7 @@ enum ImportParsing {
     }
 
     /// Fills summary fields the file left out from the profile samples:
-    /// max and average depth, duration, bottom temperature, and the first
+    /// max and average depth, duration, bottom time, bottom temperature, and the first
     /// tank's start and end pressure.
     static func completeFromSamples(_ dive: inout DiveLog) {
         let samples = dive.samples.sorted { $0.timeSeconds < $1.timeSeconds }
@@ -192,6 +192,9 @@ enum ImportParsing {
             }
             let total = samples.last!.timeSeconds - samples[0].timeSeconds
             if total > 0 { dive.details.averageDepthMeters = area / total }
+        }
+        if dive.details.bottomTimeSeconds == nil {
+            dive.details.bottomTimeSeconds = BottomTime.fromSamples(samples)
         }
         if dive.environment.bottomTemperatureCelsius == nil {
             dive.environment.bottomTemperatureCelsius = samples.compactMap(\.temperatureCelsius).min()

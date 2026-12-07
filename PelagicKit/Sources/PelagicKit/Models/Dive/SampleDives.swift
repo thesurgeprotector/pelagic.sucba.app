@@ -91,6 +91,16 @@ public enum SampleDives {
         return dive
     }()
 
+    /// A diver profile for previews. Placeholder name and card numbers.
+    public static let diver = DiverProfile(
+        name: "Sam Sample (placeholder)",
+        certifications: [
+            Certification(id: UUID(uuidString: "00000000-0000-0000-0000-0000000CE001")!, course: TrainingCourse(agency: .padi, name: "Open Water Diver"), number: "SAMPLE-0001", issuedOn: date("2019-06-01T00:00:00Z")),
+            Certification(id: UUID(uuidString: "00000000-0000-0000-0000-0000000CE002")!, course: TrainingCourse(agency: .padi, name: "Advanced Open Water Diver"), number: "SAMPLE-0002", issuedOn: date("2020-03-14T00:00:00Z")),
+            Certification(id: UUID(uuidString: "00000000-0000-0000-0000-0000000CE003")!, course: TrainingCourse(agency: .ssi, name: "Enriched Air Nitrox"), number: "SAMPLE-0003", issuedOn: date("2021-08-20T00:00:00Z")),
+        ]
+    )
+
     /// An empty manual dive, as the form starts.
     public static let blank = DiveLog(id: UUID(uuidString: "00000000-0000-0000-0000-00000000D000")!, startTime: date("2026-03-16T02:00:00Z"))
 

@@ -233,6 +233,7 @@ struct GearFields: View {
         GearListPicker(title: "Computers", kind: .computer, items: $gear.computers, locker: locker)
         GearPicker(title: "BCD", kind: .bcd, name: $gear.bcd, locker: locker)
         GearPicker(title: "Regulator", kind: .regulator, name: $gear.regulator, locker: locker)
+        GearListPicker(title: "Camera(s)", kind: .camera, items: $gear.cameras, locker: locker)
         GearListPicker(title: "Other gear", items: $gear.other, locker: locker)
     }
 
@@ -352,12 +353,13 @@ struct LocationFields: View {
 
 struct NotesFields: View {
     @Binding var notes: DiveNotes
+    var suggestedTags: [String] = []
 
     var body: some View {
         RatingPicker(rating: $notes.rating)
         TextField("What did you see? How did it go?", text: $notes.text, axis: .vertical)
             .lineLimit(3...10)
-        ListEditor(title: "Tags", items: $notes.tags, placeholder: "Add tag")
+        TagEditor(tags: $notes.tags, suggestions: suggestedTags)
     }
 }
 

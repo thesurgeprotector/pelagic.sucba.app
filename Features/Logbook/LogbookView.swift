@@ -15,7 +15,7 @@ struct LogbookView: View {
     var body: some View {
         NavigationStack(path: $path) {
             content
-                .navigationTitle(Brand.appName)
+                .navigationTitle("Dive Log")
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) { ProfileButton() }
