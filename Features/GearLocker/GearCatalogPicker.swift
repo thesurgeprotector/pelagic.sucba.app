@@ -22,9 +22,6 @@ struct GearCatalogPicker: View {
     var body: some View {
         NavigationStack {
             content
-                // On the stack's root view from the start: a search field
-                // added only once the list loads may never appear.
-                .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search maker or model")
                 .navigationTitle(Self.title(kind))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -67,6 +64,11 @@ struct GearCatalogPicker: View {
     private func list(_ catalog: GearCatalog) -> some View {
         let results = catalog.search(search, kind: kind)
         return List {
+            // The search field is the list's first section, above the
+            // makers (Serge asked for it there, not in the navigation bar).
+            Section {
+                CatalogSearchField(text: $search)
+            }
             if search.trimmingCharacters(in: .whitespaces).isEmpty {
                 ForEach(catalog.manufacturers(of: kind), id: \.self) { maker in
                     Section(maker) {
@@ -118,6 +120,27 @@ struct GearCatalogPicker: View {
 
     static func title(_ kind: GearKind) -> LocalizedStringKey {
         kind == .computer ? "Choose Your Computer" : "Choose a Model"
+    }
+}
+
+/// A search field that sits in the list as its first row.
+private struct CatalogSearchField: View {
+    @Binding var text: String
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+            TextField("Search maker or model", text: $text)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+            if !text.isEmpty {
+                Button("Clear", systemImage: "xmark.circle.fill") { text = "" }
+                    .labelStyle(.iconOnly)
+                    .foregroundStyle(.secondary)
+                    .buttonStyle(.borderless)
+            }
+        }
     }
 }
 
