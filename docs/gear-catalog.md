@@ -13,7 +13,7 @@ Reference data about gear models that the Gear Locker autofills from. Dive compu
 
 - Models and their connection come from `docs/dive-computer-support.md` (libdivecomputer's Bluetooth list, plus Garmin Descent and Suunto Ocean/Nautic, which only export files).
 - A warranty or service value is only filled when the maker publishes it, with the URL in `sources`. Unknown stays empty and the app says to check the manual. Checked 2026-12-07: Shearwater, Suunto and Mares 2 years, Garmin 1 year (standard limited warranty). No maker in the list publishes a model-specific service interval, so the Gear Locker's default computer schedule applies.
-- Photos: Serge decided (2026-12-07) not to use maker product photos, which are copyrighted. Every model shows the same computer icon (Serge, 2026-12-08) until the diver adds their own photo of their unit (`GearLockerItem.photoID`, kept by `PhotoStore`). The `photo_*` columns stay for a future licensed photo, which needs a credit and licence.
+- Photos: Serge decided (2026-12-07) not to use maker product photos, which are copyrighted. Wrist-worn models show a watch icon and consoles, HUDs and handsets a gauge (Serge, 2026-12-08) until the diver adds their own photo of their unit (`GearLockerItem.photoID`, kept by `PhotoStore`). The `photo_*` columns stay for a future licensed photo, which needs a credit and licence.
 
 ## Autofill
 

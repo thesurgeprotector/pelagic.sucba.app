@@ -144,8 +144,8 @@ private struct CatalogSearchField: View {
     }
 }
 
-/// The model's photo when we have a licensed one, otherwise the same
-/// computer icon for every model.
+/// The model's photo when we have a licensed one, otherwise a watch icon
+/// for wrist-worn models and a gauge for the rest.
 struct GearCatalogArtwork: View {
     let model: GearCatalogItem?
     var size: CGFloat = 56
@@ -157,7 +157,7 @@ struct GearCatalogArtwork: View {
             if let photo = model?.photo, let image = UIImage(named: photo.path) {
                 Image(uiImage: image).resizable().scaledToFit().padding(size * 0.08)
             } else {
-                Image(systemName: Self.symbol)
+                Image(systemName: Self.symbol(model?.formFactor))
                     .font(.system(size: size * 0.45, weight: .medium))
                     .foregroundStyle(.tint)
             }
@@ -166,8 +166,15 @@ struct GearCatalogArtwork: View {
         .accessibilityHidden(true)
     }
 
-    /// One icon for every computer, whatever its form factor (Serge's call).
-    static let symbol = "gauge.with.dots.needle.67percent"
+    /// Worn on the wrist (watch-style, wrist units, and models whose form
+    /// isn't recorded, which are wrist units) get the watch icon; consoles,
+    /// mask HUDs and handsets get the gauge (Serge's call, 2026-12-08).
+    static func symbol(_ form: GearCatalogItem.FormFactor?) -> String {
+        switch form {
+        case .watch, .wrist, nil: "watch.analog"
+        case .console, .hud, .handset: "gauge.with.dots.needle.67percent"
+        }
+    }
 }
 
 struct ConnectionPill: View {
