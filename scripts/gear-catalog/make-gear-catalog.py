@@ -1,10 +1,13 @@
 # Builds the gear catalog from the hand-kept sources in this folder:
 #   dive-computers.csv  one row per model (manufacturer, model, aliases, form_factor, connection)
-#   brands.json         facts that hold for a whole brand (warranty, service), each with a source
+#   bcds.csv            one row per model (manufacturer, model, aliases, category)
+#   brands.json         facts that hold for a whole brand, per kind of gear
+#                       (warranty, service), each with a source
 #
 # Writes:
-#   PelagicKit/Sources/PelagicKit/Resources/GearCatalog.json   bundled in the app (offline autofill)
-#   supabase/migrations/20261208000100_gear_catalog_seed.sql   the same rows for Supabase
+#   PelagicKit/Sources/PelagicKit/Resources/GearCatalog.json       bundled in the app (offline autofill)
+#   supabase/migrations/20261208000100_gear_catalog_seed.sql       dive computers for Supabase
+#   supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql   BCDs, wings, backplates, other
 #
 # Run from the repository root:
 #   python3 -I scripts/gear-catalog/make-gear-catalog.py
@@ -24,6 +27,16 @@ NAMESPACE = uuid.UUID("6f1d3c2e-8b4a-5e9f-a1c7-3d2b0e4f5a61")
 VERIFIED_ON = "2026-12-07"
 FORM_FACTORS = {"wrist", "watch", "console", "hud", "handset"}
 CONNECTIONS = {"ble", "cable", "file", "none"}
+# BCD sub-categories (Serge, 2026-12-08): all-in-one BCDs, wings, backplates
+# (and harnesses), and other (water ballast such as Avelo, sidemount rigs).
+CATEGORIES = {"bcd": {"bcd", "wing", "backplate", "other"}}
+
+# One CSV per kind, and the seed migration its rows go to. A kind's seed
+# only lists the columns that existed when its migration was written.
+SOURCES = [
+    ("computer", "dive-computers.csv", "supabase/migrations/20261208000100_gear_catalog_seed.sql", "dive computers", False),
+    ("bcd", "bcds.csv", "supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql", "BCDs, wings, backplates and other buoyancy systems", True),
+]
 
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(os.path.dirname(here))
@@ -37,40 +50,50 @@ def load():
     brands = json.load(open(os.path.join(here, "brands.json"), encoding="utf-8"))
     brands.pop("_comment", None)
     items = []
-    with open(os.path.join(here, "dive-computers.csv"), encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f):
-            manufacturer, model = row["manufacturer"].strip(), row["model"].strip()
-            form = row["form_factor"].strip() or None
-            connection = row["connection"].strip() or None
-            assert form is None or form in FORM_FACTORS, (model, form)
-            assert connection is None or connection in CONNECTIONS, (model, connection)
-            brand = brands.get(manufacturer, {})
-            item = {
-                "id": item_id("computer", manufacturer, model),
-                "kind": "computer",
-                "manufacturer": manufacturer,
-                "model": model,
-                "aliases": [a.strip() for a in row["aliases"].split("|") if a.strip()],
-                "formFactor": form,
-                "connection": connection,
-                "warrantyMonths": brand.get("warranty_months"),
-                "warrantyLifetime": bool(brand.get("warranty_lifetime", False)),
-                "serviceTitle": brand.get("service_title"),
-                "serviceIntervalMonths": brand.get("service_interval_months"),
-                "serviceIntervalDives": brand.get("service_interval_dives"),
-                "notes": brand.get("notes"),
-                "photo": None,
-                "sources": brand.get("sources", []),
-                "verifiedOn": VERIFIED_ON if brand.get("sources") else None,
-                "isPlaceholder": False,
-            }
-            has_fact = item["warrantyMonths"] or item["warrantyLifetime"] or item["serviceIntervalMonths"] or item["serviceIntervalDives"]
-            assert not has_fact or item["sources"], f"{manufacturer}: a warranty or service value needs a source"
-            items.append({k: v for k, v in item.items() if v is not None})
+    for kind, filename, _, _, _ in SOURCES:
+        with open(os.path.join(here, filename), encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                items.append(make_item(kind, row, brands.get(kind, {})))
     ids = [i["id"] for i in items]
     assert len(ids) == len(set(ids)), "duplicate model"
     items.sort(key=lambda i: (i["kind"], i["manufacturer"].casefold(), i["model"].casefold()))
     return items
+
+
+def make_item(kind, row, brands):
+    manufacturer, model = row["manufacturer"].strip(), row["model"].strip()
+    assert manufacturer and model, row
+    form = (row.get("form_factor") or "").strip() or None
+    connection = (row.get("connection") or "").strip() or None
+    category = (row.get("category") or "").strip() or None
+    assert form is None or form in FORM_FACTORS, (model, form)
+    assert connection is None or connection in CONNECTIONS, (model, connection)
+    assert category is None or category in CATEGORIES.get(kind, set()), (model, category)
+    assert kind not in CATEGORIES or category, f"{manufacturer} {model}: every {kind} needs a category"
+    brand = brands.get(manufacturer, {})
+    item = {
+        "id": item_id(kind, manufacturer, model),
+        "kind": kind,
+        "manufacturer": manufacturer,
+        "model": model,
+        "aliases": [a.strip() for a in (row.get("aliases") or "").split("|") if a.strip()],
+        "category": category,
+        "formFactor": form,
+        "connection": connection,
+        "warrantyMonths": brand.get("warranty_months"),
+        "warrantyLifetime": bool(brand.get("warranty_lifetime", False)),
+        "serviceTitle": brand.get("service_title"),
+        "serviceIntervalMonths": brand.get("service_interval_months"),
+        "serviceIntervalDives": brand.get("service_interval_dives"),
+        "notes": brand.get("notes"),
+        "photo": None,
+        "sources": brand.get("sources", []),
+        "verifiedOn": VERIFIED_ON if brand.get("sources") else None,
+        "isPlaceholder": False,
+    }
+    has_fact = item["warrantyMonths"] or item["warrantyLifetime"] or item["serviceIntervalMonths"] or item["serviceIntervalDives"]
+    assert not has_fact or item["sources"], f"{manufacturer}: a warranty or service value needs a source"
+    return {k: v for k, v in item.items() if v is not None}
 
 
 def sql_text(value):
@@ -83,13 +106,15 @@ def sql_array(values):
     return "array[" + ", ".join(sql_text(v) for v in values) + "]::text[]" if values else "'{}'::text[]"
 
 
-def write_sql(items, path):
+def write_sql(items, path, label, with_category):
     cols = ["id", "kind", "manufacturer", "model", "aliases", "form_factor", "connection",
             "warranty_months", "warranty_lifetime", "service_title", "service_interval_months",
             "service_interval_dives", "notes", "sources", "verified_on", "is_placeholder"]
+    if with_category:
+        cols.insert(5, "category")
     rows = []
     for i in items:
-        rows.append("  (" + ", ".join([
+        values = [
             sql_text(i["id"]), sql_text(i["kind"]), sql_text(i["manufacturer"]), sql_text(i["model"]),
             sql_array(i.get("aliases", [])), sql_text(i.get("formFactor")), sql_text(i.get("connection")),
             str(i["warrantyMonths"]) if "warrantyMonths" in i else "null",
@@ -100,10 +125,13 @@ def write_sql(items, path):
             sql_text(i.get("notes")),
             sql_text(json.dumps(i.get("sources", []))) + "::jsonb",
             sql_text(i.get("verifiedOn")), "false",
-        ]) + ")")
+        ]
+        if with_category:
+            values.insert(5, sql_text(i.get("category")))
+        rows.append("  (" + ", ".join(values) + ")")
     update = ", ".join(f"{c} = excluded.{c}" for c in cols[1:])
     with open(path, "w", encoding="utf-8") as f:
-        f.write("-- Gear catalog seed: dive computers.\n")
+        f.write(f"-- Gear catalog seed: {label}.\n")
         f.write("-- GENERATED by scripts/gear-catalog/make-gear-catalog.py from the CSV and\n")
         f.write("-- brands.json next to it. Do not edit by hand; edit the sources and re-run.\n\n")
         f.write(f"insert into public.gear_catalog_items ({', '.join(cols)}) values\n")
@@ -117,7 +145,8 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"version": 1, "items": items}, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
-    write_sql(items, os.path.join(root, "supabase/migrations/20261208000100_gear_catalog_seed.sql"))
+    for kind, _, path, label, with_category in SOURCES:
+        write_sql([i for i in items if i["kind"] == kind], os.path.join(root, path), label, with_category)
     print(len(items), "items")
 
 

@@ -41,6 +41,14 @@ public enum GearMaintenance {
         }
     }
 
+    /// The schedule for a catalog sub-category. A backplate or harness on
+    /// its own has no bladder or inflator to service, so it starts with
+    /// none; every other sub-category starts with the kind's suggestion.
+    public static func suggestedTasks(for kind: GearKind, category: GearCatalogItem.Category?) -> [MaintenanceTask] {
+        if kind == .bcd, category == .backplate { return [] }
+        return suggestedTasks(for: kind)
+    }
+
     // MARK: Status
 
     public enum State: Int, Sendable, Comparable {

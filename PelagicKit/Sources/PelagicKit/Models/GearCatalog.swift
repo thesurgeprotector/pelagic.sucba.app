@@ -17,6 +17,9 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
     public var model: String
     /// Other spellings, e.g. libdivecomputer's name or a variant.
     public var aliases: [String]
+    /// Sub-category within the kind (BCDs only, for now). Nil when the kind
+    /// has none, or for a value from a newer catalog.
+    public var category: Category?
     public var formFactor: FormFactor?
     public var connection: Connection?
     public var warrantyMonths: Int?
@@ -34,6 +37,25 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
     public var verifiedOn: String?
     /// A made-up row for previews and tests; never shown as real.
     public var isPlaceholder: Bool
+
+    /// Sub-categories the picker groups a kind by (Serge, 2026-12-08).
+    /// Raw values match `gear_catalog_items.category`.
+    public enum Category: String, Codable, Sendable, CaseIterable, Hashable {
+        /// All-in-one BCD: jacket, back-inflate or hybrid.
+        case bcd
+        /// A wing, or a wing sold as a system with its plate and harness.
+        case wing
+        /// A backplate or harness on its own.
+        case backplate
+        /// Anything else that holds a diver up: water ballast (Avelo),
+        /// sidemount rigs.
+        case other
+
+        /// The order the picker shows them in.
+        public static func ordered(for kind: GearKind) -> [Category] {
+            kind == .bcd ? allCases : []
+        }
+    }
 
     public enum FormFactor: String, Codable, Sendable, CaseIterable, Hashable {
         case wrist, watch, console, hud, handset
@@ -72,6 +94,7 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         manufacturer: String,
         model: String,
         aliases: [String] = [],
+        category: Category? = nil,
         formFactor: FormFactor? = nil,
         connection: Connection? = nil,
         warrantyMonths: Int? = nil,
@@ -90,6 +113,7 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         self.manufacturer = manufacturer
         self.model = model
         self.aliases = aliases
+        self.category = category
         self.formFactor = formFactor
         self.connection = connection
         self.warrantyMonths = warrantyMonths
@@ -105,11 +129,11 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, kind, manufacturer, model, aliases, formFactor, connection, warrantyMonths, warrantyLifetime
+        case id, kind, manufacturer, model, aliases, category, formFactor, connection, warrantyMonths, warrantyLifetime
         case serviceTitle, serviceIntervalMonths, serviceIntervalDives, notes, photo, sources, verifiedOn, isPlaceholder
     }
 
-    /// Lenient: unknown form factors or connections from a newer catalog read as nil.
+    /// Lenient: unknown categories, form factors or connections from a newer catalog read as nil.
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decode(UUID.self, forKey: .id)
@@ -117,6 +141,7 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         manufacturer = try c.decode(String.self, forKey: .manufacturer)
         model = try c.decode(String.self, forKey: .model)
         aliases = (try? c.decodeIfPresent([String].self, forKey: .aliases)) ?? []
+        category = (try? c.decodeIfPresent(String.self, forKey: .category)).flatMap(Category.init(rawValue:))
         formFactor = (try? c.decodeIfPresent(String.self, forKey: .formFactor)).flatMap(FormFactor.init(rawValue:))
         connection = (try? c.decodeIfPresent(String.self, forKey: .connection)).flatMap(Connection.init(rawValue:))
         warrantyMonths = try? c.decodeIfPresent(Int.self, forKey: .warrantyMonths)
@@ -232,6 +257,59 @@ public struct GearCatalog: Sendable, Equatable {
             .compactMap { index, item in rank(item).map { (item: item, rank: $0, index: index) } }
             .sorted { ($0.rank, $0.index) < ($1.rank, $1.index) }
             .map(\.item)
+    }
+
+    // MARK: Browsing
+
+    /// One sub-category in the picker, its models grouped by maker.
+    public struct Group: Sendable, Equatable, Identifiable {
+        /// Nil for kinds without sub-categories (one group holds everything),
+        /// and for models whose sub-category this version doesn't know.
+        public var category: GearCatalogItem.Category?
+        public var makers: [Maker]
+
+        public var id: String { category?.rawValue ?? "" }
+        public var count: Int { makers.reduce(0) { $0 + $1.items.count } }
+
+        public init(category: GearCatalogItem.Category?, makers: [Maker]) {
+            self.category = category
+            self.makers = makers
+        }
+    }
+
+    public struct Maker: Sendable, Equatable, Identifiable {
+        public var name: String
+        public var items: [GearCatalogItem]
+        public var id: String { name }
+
+        public init(name: String, items: [GearCatalogItem]) {
+            self.name = name
+            self.items = items
+        }
+    }
+
+    /// What the picker lists for `text`: one group per sub-category of the
+    /// kind, in `Category.ordered(for:)` order, then models without a known
+    /// sub-category last. Kinds without sub-categories give one group.
+    /// Empty text lists every model, makers alphabetical. With text, only
+    /// matching models: the maker with the best match comes first, and
+    /// groups or makers with no match are left out.
+    public func browse(_ text: String, kind: GearKind) -> [Group] {
+        let results = search(text, kind: kind)
+        let order = GearCatalogItem.Category.ordered(for: kind)
+        let known = Set(order)
+        var groups: [(GearCatalogItem.Category?, [GearCatalogItem])] = order.map { category in
+            (category, results.filter { $0.category == category })
+        }
+        groups.append((nil, results.filter { $0.category.map { !known.contains($0) } ?? true }))
+        return groups.compactMap { category, items in
+            guard !items.isEmpty else { return nil }
+            // `search` lists alphabetically when empty, best match first
+            // otherwise, so makers in order of first appearance follow it.
+            var seen = Set<String>()
+            let names = items.map(\.manufacturer).filter { seen.insert($0).inserted }
+            return Group(category: category, makers: names.map { name in Maker(name: name, items: items.filter { $0.manufacturer == name }) })
+        }
     }
 
     /// The model a name from an import or a dive computer refers to, e.g.

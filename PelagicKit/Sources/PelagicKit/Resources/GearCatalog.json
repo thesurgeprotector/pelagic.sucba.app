@@ -2,6 +2,1413 @@
  "items": [
   {
    "aliases": [],
+   "category": "bcd",
+   "id": "70951d8b-7b4a-59b8-ad88-d7e61633213a",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Apeks",
+   "model": "Exotec",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "backplate",
+   "id": "5482077b-7cc5-5c76-b068-9f193f1d0d1f",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Apeks",
+   "model": "Ultralight Travel Plate",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "backplate",
+   "id": "3b925191-19ce-50f3-97ba-5dc0a92c97ac",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Apeks",
+   "model": "WTX Backplate",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "backplate",
+   "id": "552dc597-e9c4-54f0-99dd-3ca6a0209b01",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Apeks",
+   "model": "WTX Harness",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "WTX Single Cylinder Donut Wing 30",
+    "WTX-D30 Complete Kit"
+   ],
+   "category": "wing",
+   "id": "8a45004c-40ab-51a4-9977-0e41598bb282",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Apeks",
+   "model": "WTX-D30",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "WTX Single Cylinder Donut Wing 40"
+   ],
+   "category": "wing",
+   "id": "60b6f3e0-39bc-567f-9087-49d0c748a70a",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Apeks",
+   "model": "WTX-D40",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "37d3fbb8-5be1-5393-b4b4-79d2d6f76fae",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Aqualung",
+   "model": "Axiom",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "3c017cfe-8631-5910-abaf-1b9fe8e410a7",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Aqualung",
+   "model": "Axiom i3",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "083296ef-301c-518d-ac6a-d281715cdccb",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Aqualung",
+   "model": "Dimension",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "e3956e79-f4e8-5c56-8680-9664a6ca5fd1",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Aqualung",
+   "model": "Dimension i3",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "6271bfb1-90d2-5d80-bb6f-39a22c191fc8",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Aqualung",
+   "model": "Lotus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "5f95787f-bd5e-5fb8-9bbd-0cc40273f3dd",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Aqualung",
+   "model": "Lotus i3",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "59d82f14-92e1-58da-becb-80a84817dd90",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Aqualung",
+   "model": "Outlaw",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "3967c010-6457-5ac1-86ea-3d65eb648faf",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Aqualung",
+   "model": "Pro HD",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "148919f9-3866-521d-803b-f3bca0255b1b",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Aqualung",
+   "model": "Pro HD Compact",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "81eb28ba-fa9f-5fa8-8ff7-c8f80815073b",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Aqualung",
+   "model": "Rogue",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "d6ca1d68-2d04-5ff5-adee-2fd4b706aee6",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Aqualung",
+   "model": "Soul i3",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "07289e91-75c8-52f5-bc1a-064cb5e8e86a",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Aqualung",
+   "model": "Wave",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "ad5d30b1-d337-5d40-abaa-e0e9fc5640b5",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Aqualung",
+   "model": "Zuma",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Jetpack",
+    "Avelo Jetpack",
+    "Shearwater Jetpack",
+    "Hydrotank"
+   ],
+   "category": "other",
+   "id": "98462f9c-d8b8-5f7d-bd33-ad688ea1ac22",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Avelo",
+   "model": "Avelo System",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Aquapro Plus",
+    "Aquapro"
+   ],
+   "category": "bcd",
+   "id": "7a5a2a06-ae66-5982-a37a-7c001aeae29a",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Cressi",
+   "model": "Aquapro+",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "b265e2d6-17a0-5b8d-aedc-1755f56149a8",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Cressi",
+   "model": "Aquaride",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "a80910a1-69e0-5bf7-93dc-4efd5dbbd413",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Cressi",
+   "model": "Aquawing",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "ac32cabd-8ce9-568f-997a-ad257d0bc362",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Cressi",
+   "model": "Aquawing Max",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "8fc3ffe4-7fdf-59b0-95a5-dd34ac93dcce",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Cressi",
+   "model": "Aquawing Plus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Commander"
+   ],
+   "category": "bcd",
+   "id": "d1000396-41d5-5206-8b0b-dcd51e966d7a",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Cressi",
+   "model": "Commander EVO",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "7d4ef090-1614-5126-9071-89e3e086e603",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Cressi",
+   "model": "Patrol",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "1fac7de3-3c46-581d-9ecf-83eddf88bd8b",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Cressi",
+   "model": "Solid",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "5100743b-e278-577f-8086-b4c2ee1362b0",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Cressi",
+   "model": "Solid Plus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "c41fa77f-a403-5be0-9e9a-700cea6e4b4c",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Cressi",
+   "model": "Start",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Start Pro"
+   ],
+   "category": "bcd",
+   "id": "c767cc10-4a71-53f6-be2a-cb586824381e",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Cressi",
+   "model": "Start Pro 2.0",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "28e0bdd8-1677-5296-a67c-0ca5874e6c50",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Cressi",
+   "model": "Travelight",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "7d0e4e5e-91cf-5495-8157-f58748245979",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Dive Rite",
+   "model": "Hydro Lite",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "backplate",
+   "id": "e24f2f4f-2026-5f43-b755-eadb87ea8ae8",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Dive Rite",
+   "model": "Short Stainless Steel Backplate",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "backplate",
+   "id": "b2380013-1084-5f07-a6c4-aa9e8f0f0a3b",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Dive Rite",
+   "model": "Stainless Steel Backplate",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "XT-Lite Backplate",
+    "Stainless Steel XT-Lite Back-Plate"
+   ],
+   "category": "backplate",
+   "id": "f72c03b0-0e18-5807-a1ac-8ded5e3d5ad0",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Dive Rite",
+   "model": "Stainless Steel Lite Backplate",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "TransPac"
+   ],
+   "category": "backplate",
+   "id": "9797dd3f-b63b-5b78-b9aa-72cd7ea73a62",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Dive Rite",
+   "model": "TransPac Harness",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "TransPlate",
+    "Trans-Plate"
+   ],
+   "category": "backplate",
+   "id": "8a52a483-977f-5775-96ae-0e211a1a6d79",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Dive Rite",
+   "model": "TransPlate Harness",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wing",
+   "id": "7493c308-dac5-58c0-ab86-514173ac3b71",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Dive Rite",
+   "model": "Travel Wing",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wing",
+   "id": "8b2b98e4-ea84-5be0-92da-bbd50df32a0e",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Dive Rite",
+   "model": "Travel XT Wing",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wing",
+   "id": "7c8b537f-3dfe-5242-8664-c96d32fe09eb",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Dive Rite",
+   "model": "Voyager Wing",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wing",
+   "id": "494ec398-d201-53e2-a6df-5d585601aa83",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Dive Rite",
+   "model": "Voyager XT Wing",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Aluminium Backplate"
+   ],
+   "category": "backplate",
+   "id": "7cacad1d-9107-5438-a35a-83d0fbdd128a",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Halcyon",
+   "model": "Aluminum Backplate",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Eclipse BC System",
+    "Eclipse Wing"
+   ],
+   "category": "wing",
+   "id": "0e1a38f4-74b1-5e81-88e7-588a15c75fbd",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Halcyon",
+   "model": "Eclipse",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Evolve BC System",
+    "Evolve Wing"
+   ],
+   "category": "wing",
+   "id": "450ce1c3-9c52-584d-81d0-b4ed985225cc",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Halcyon",
+   "model": "Evolve",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Infinity System"
+   ],
+   "category": "wing",
+   "id": "236f70b8-9226-5cda-b6ca-cf90e11ebcce",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Halcyon",
+   "model": "Infinity",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "backplate",
+   "id": "634833a1-b765-5896-a2a4-9674192de13a",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Halcyon",
+   "model": "Stainless Steel Backplate",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "backplate",
+   "id": "41f6e10a-2488-598b-8b3a-50b5d979c144",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Hollis",
+   "model": "Aluminum Backplate 2.0",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wing",
+   "id": "59afb67f-306e-570a-97a9-465abd954eab",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Hollis",
+   "model": "DT System",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Elite 2 Harness"
+   ],
+   "category": "backplate",
+   "id": "1daf23b7-08ae-5458-9c3d-cb504f5bd7d6",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Hollis",
+   "model": "Elite 2 Adjustable Harness System",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Katana 2 SMS System"
+   ],
+   "category": "other",
+   "id": "89edad48-1894-55c0-9e04-7032edd01c8e",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Hollis",
+   "model": "Katana 2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "LTS",
+    "L.T.S."
+   ],
+   "category": "bcd",
+   "id": "69a22790-133a-5050-8efa-12e748e1abea",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Hollis",
+   "model": "Light Travel System",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Side-Mount SMS 75"
+   ],
+   "category": "other",
+   "id": "fb325050-8671-5f73-b0a9-dafa14e78e96",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Hollis",
+   "model": "SMS 75",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Solo Harness"
+   ],
+   "category": "backplate",
+   "id": "2923828b-ad79-5d71-954e-8cfc6c3c7ae9",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Hollis",
+   "model": "Solo Harness System",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "ST Elite"
+   ],
+   "category": "wing",
+   "id": "edaffd1c-6d50-5aec-9eb6-aa161f02a225",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Hollis",
+   "model": "ST Elite System",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wing",
+   "id": "5256eb01-79fe-52bc-92af-800589919f3a",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Hollis",
+   "model": "ST Elite Travel System",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wing",
+   "id": "e2961334-e54b-57a2-8883-6cb93a77b368",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Hollis",
+   "model": "ST System",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "backplate",
+   "id": "c7a81c29-048c-5bde-a32e-dd22911b225d",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Hollis",
+   "model": "Stainless Steel Backplate 2.0",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "83bef6c3-5654-55a2-a575-ee83838cb54d",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "Bolt SLS",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "f271f9db-b641-54da-a4bf-7eb9c8fbe1ae",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "Dragon SLS",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Grace"
+   ],
+   "category": "bcd",
+   "id": "8fc40393-c302-5e8c-b28a-9fbf5da796ed",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "Grace Ergotrim",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "XR HV Single Backmount Set"
+   ],
+   "category": "wing",
+   "id": "20a4745e-56a8-5f6b-bed2-fde1405bbbb8",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "HV Single Backmount Set XR Line",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Kaila"
+   ],
+   "category": "bcd",
+   "id": "6f356519-95e6-538b-af0c-0429833a3d80",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "Kaila SLS",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Magellan Travel"
+   ],
+   "category": "bcd",
+   "id": "31679602-c387-56ab-ad1c-5929b087e997",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "Magellan",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "9f12dc3a-5c9a-5467-8d8c-570e6ea2cb3c",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "Magellan HD",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "80df430e-b158-5248-b8b4-6f074d65a1c5",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "Prestige",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "98275c31-129e-500b-bfba-0281fce7d644",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "Quantum",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "4c5e0bba-9c7d-58b1-8133-cd589f8e7432",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "Rock Pro",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "5bcbfb0a-4225-5cae-96de-89a1a9dc8145",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "Scuba Explorer",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "3272c7cb-3b06-5441-af1c-3b75a053f278",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "Ultra",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "XR Aluminium Backplate"
+   ],
+   "category": "backplate",
+   "id": "51ad7f1a-507d-55fd-85d0-fbced2a3cc28",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "XR Aluminum Backplate",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "backplate",
+   "id": "9b387598-cab9-5952-a013-78cd2ea8cb30",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "XR Stainless Steel Backplate",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "XR-Rec Trim"
+   ],
+   "category": "wing",
+   "id": "9d5be206-ba32-5a9b-b8e7-42df1c1fa210",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Mares",
+   "model": "XR-Rec Trim Single Backmount Set",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "5a80404b-1294-54e9-8c43-e43a4e9c7508",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Oceanic",
+   "model": "Atmos",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "BioLite Travel"
+   ],
+   "category": "bcd",
+   "id": "dea10d55-0401-5448-9283-f7d4bbea3a28",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Oceanic",
+   "model": "BioLite",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "eff1ebc5-969e-505c-a0b5-282bbb8b084d",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Oceanic",
+   "model": "Excursion",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "0ee2340e-e82f-5d8c-8fd0-021f3d30b3bd",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Oceanic",
+   "model": "Hera",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "39edd91b-21f9-518f-8788-97e9651f202d",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Oceanic",
+   "model": "Oceanpro",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "0cccd226-5a62-5422-9c2b-a8f3ac0be576",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Oceanic",
+   "model": "Oceansport",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "49fba4e0-3518-5076-942f-d501191898b2",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Oceanic",
+   "model": "Photon Air",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "ed3e0079-7399-5705-b437-a59fcdb3c231",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Oceanic",
+   "model": "Photon Pro",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "af3fdafd-77c2-5bdd-81ef-73d20e6e3d7b",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "Bella",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "120c7640-f4bb-549f-89aa-930d23b8dffc",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "Equalizer",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "4ccd1901-0061-5e45-be3e-aefc439094b3",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "Glide",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "a3bc12be-6399-5502-a41c-828c2b888015",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "Go",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "6d4ebaee-0d59-5bdc-b0e0-a0beb2576de4",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "Hydros Pro",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "c8d18d5a-9550-5c12-b505-2b1a38c9959b",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "Hydros Pro 2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "500c547e-cd47-58bc-9256-a11d913edcf7",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "Hydros X",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "585dfd32-7216-5754-a9a9-ef23725ab2b9",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "Knighthawk",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "66d69457-90bd-55e8-80d0-77c8e46dfebb",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "Ladyhawk",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "f44555e3-4a1b-5572-89a1-24793c2e0374",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "Level",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "ac3a3845-7195-587d-bc9e-e720da4ad3dd",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "Litehawk",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "b9a9d2bb-2c3d-5869-bbcd-e2cf7bfc9120",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "Navigator Lite",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "ca17198e-eaa8-5a2e-ba84-41bf8fb76f16",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "Rebel",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wing",
+   "id": "a82d5aa7-65f9-52d3-b83f-3a7d609deac3",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "S-Tek Donut Wing",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "S-Tek Pro Harness"
+   ],
+   "category": "backplate",
+   "id": "09dcd508-ea3d-56c3-a13e-816958925698",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "S-Tek Pro Harness with Back Plate",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wing",
+   "id": "4740b2a7-bb02-534e-8f2d-1273af3121c6",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "S-Tek Pro System",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "S-Tek Pure Harness"
+   ],
+   "category": "backplate",
+   "id": "e3ac5781-b91c-5af5-8842-51418a8429be",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "S-Tek Pure Harness with Back Plate",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wing",
+   "id": "c008a774-0072-53e6-9a26-24fd9d740a8f",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "S-Tek Pure System",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wing",
+   "id": "b03f3be9-318c-5c7a-bde9-b04d5a5a5b5a",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "X-Tek Donut Wing",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "X-Tek Sidemount Harness",
+    "X-Tek Sidemount Wing"
+   ],
+   "category": "other",
+   "id": "a7d25c53-d0fc-5efa-b55b-e9a238d639b0",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Scubapro",
+   "model": "X-Tek Sidemount",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Avid"
+   ],
+   "category": "bcd",
+   "id": "c47fe07f-ad50-5753-903a-eb07c51ec90e",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Sherwood",
+   "model": "Avid Phantom",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "e4fed478-a9c3-5940-b76d-066ac2577521",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Sherwood",
+   "model": "Luna",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Ghost"
+   ],
+   "category": "wing",
+   "id": "06b3d3be-f414-5fbf-ab06-43d2196dcd02",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "xDeep",
+   "model": "NX Ghost",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Project"
+   ],
+   "category": "wing",
+   "id": "77d5913e-c0f5-597f-8c71-e7b56fa4ded9",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "xDeep",
+   "model": "NX Project",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "NX Backplate"
+   ],
+   "category": "backplate",
+   "id": "8f87c777-fbd1-5e6e-8831-475ae6bc474d",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "xDeep",
+   "model": "NX Series Backplate",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Zen",
+    "NX Zen Standard",
+    "NX Zen Deluxe"
+   ],
+   "category": "wing",
+   "id": "1a059d46-2e76-58c2-b360-a1df5bcece71",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "xDeep",
+   "model": "NX Zen",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Stealth"
+   ],
+   "category": "other",
+   "id": "bfa26cb1-f711-562a-a985-1aa038d5eb05",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "xDeep",
+   "model": "Stealth 2.0",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "8aebd834-dcb1-5114-8f60-520dc384a44d",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Zeagle",
+   "model": "911",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Back-Plate"
+   ],
+   "category": "backplate",
+   "id": "3f528394-3dd4-5808-b6d0-a77a9f717948",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Zeagle",
+   "model": "Backplate",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "991fce8b-6eb8-5b08-bbd1-0e4de0277c75",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Zeagle",
+   "model": "Code 3",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "19cbcbda-8f7c-5d4a-88b8-ea0671eb57d5",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Zeagle",
+   "model": "Covert XT",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Express Tech Deluxe"
+   ],
+   "category": "wing",
+   "id": "c7a42c43-780a-54c7-851f-a4d33fad6121",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Zeagle",
+   "model": "Express Tech",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "edf4fa21-1921-5373-ac2f-36e66f8afc09",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Zeagle",
+   "model": "Fury QLR",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "3ebeda5c-34d0-523e-8ff2-4ef0986a04b7",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Zeagle",
+   "model": "Fury RC",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "36586179-caf1-5ec3-9bbd-b506f85dfa8f",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Zeagle",
+   "model": "Ranger",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "112232b9-0440-5703-85e6-eecd4e63b828",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Zeagle",
+   "model": "Ranger LTD",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "77f24e28-abce-59d7-a165-19d43abe285c",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Zeagle",
+   "model": "Scout",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "b517e60f-c0e5-5cce-8717-1bc21ad46414",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Zeagle",
+   "model": "Stiletto",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "bcd",
+   "id": "6d77ab00-500b-5d44-a0eb-aeb15a35383c",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "Zeagle",
+   "model": "Zena",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
    "connection": "ble",
    "id": "cc769c77-044a-520b-96c5-554d718545b8",
    "isPlaceholder": false,

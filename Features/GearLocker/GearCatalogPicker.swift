@@ -12,6 +12,12 @@ struct GearCatalogPicker: View {
     @Environment(\.dismiss) private var dismiss
     @State private var state: LoadState = .loading
     @State private var search = ""
+    /// Sub-categories the diver opened to browse. All start closed so the
+    /// four headings fit on one screen.
+    @State private var expanded: Set<GearCatalogItem.Category> = []
+    /// Sub-categories the diver closed while searching. Search results
+    /// start open; this resets whenever the search text changes.
+    @State private var closedWhileSearching: Set<GearCatalogItem.Category> = []
 
     enum LoadState {
         case loading
@@ -62,23 +68,42 @@ struct GearCatalogPicker: View {
     }
 
     private func list(_ catalog: GearCatalog) -> some View {
-        let results = catalog.search(search, kind: kind)
+        let groups = catalog.browse(search, kind: kind)
+        let searching = !search.trimmingCharacters(in: .whitespaces).isEmpty
         return List {
             // The search field is the list's first section, above the
             // makers (Serge asked for it there, not in the navigation bar).
             Section {
-                CatalogSearchField(text: $search)
+                CatalogSearchField(text: $search, prompt: Self.searchPrompt(kind))
             }
-            if search.trimmingCharacters(in: .whitespaces).isEmpty {
-                ForEach(catalog.manufacturers(of: kind), id: \.self) { maker in
-                    Section(maker) {
-                        ForEach(results.filter { $0.manufacturer == maker }) { row($0) }
+            if groups.isEmpty {
+                ContentUnavailableView.search(text: search)
+            }
+            ForEach(groups) { group in
+                if let category = group.category {
+                    // BCDs: one section per sub-category that opens and closes.
+                    let open = searching ? !closedWhileSearching.contains(category) : expanded.contains(category)
+                    Section {
+                        if open {
+                            ForEach(group.makers) { maker in
+                                MakerLabel(name: maker.name)
+                                ForEach(maker.items) { row($0, showMaker: false) }
+                            }
+                        }
+                    } header: {
+                        CategoryHeader(category: category, count: group.count, open: open) {
+                            withAnimation(.snappy) { toggle(category, searching: searching) }
+                        }
+                    }
+                } else if searching {
+                    ForEach(group.makers.flatMap(\.items)) { row($0, showMaker: true) }
+                } else {
+                    ForEach(group.makers) { maker in
+                        Section(maker.name) {
+                            ForEach(maker.items) { row($0, showMaker: true) }
+                        }
                     }
                 }
-            } else if results.isEmpty {
-                ContentUnavailableView.search(text: search)
-            } else {
-                ForEach(results) { row($0) }
             }
             Section {
                 Button("Not listed? Enter it myself") { dismiss() }
@@ -86,18 +111,29 @@ struct GearCatalogPicker: View {
                 Text("Warranty is filled in only where the maker publishes it. Check your manual for service intervals.")
             }
         }
+        .onChange(of: search) { closedWhileSearching = [] }
     }
 
-    private func row(_ model: GearCatalogItem) -> some View {
+    private func toggle(_ category: GearCatalogItem.Category, searching: Bool) {
+        if searching {
+            if closedWhileSearching.remove(category) == nil { closedWhileSearching.insert(category) }
+        } else {
+            if expanded.remove(category) == nil { expanded.insert(category) }
+        }
+    }
+
+    private func row(_ model: GearCatalogItem, showMaker: Bool) -> some View {
         Button {
             onPick(model)
             dismiss()
         } label: {
             HStack(spacing: 12) {
-                GearCatalogArtwork(model: model, size: 40)
+                GearCatalogArtwork(model: model, kind: model.kind, size: 40)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(model.model).foregroundStyle(.primary)
-                    Text(model.manufacturer).font(.caption).foregroundStyle(.secondary)
+                    if showMaker {
+                        Text(model.manufacturer).font(.caption).foregroundStyle(.secondary)
+                    }
                 }
                 Spacer()
                 if let connection = model.connection {
@@ -119,18 +155,87 @@ struct GearCatalogPicker: View {
     }
 
     static func title(_ kind: GearKind) -> LocalizedStringKey {
-        kind == .computer ? "Choose Your Computer" : "Choose a Model"
+        switch kind {
+        case .computer: "Choose Your Computer"
+        case .bcd: "Choose Your BCD"
+        default: "Choose a Model"
+        }
+    }
+
+    static func searchPrompt(_ kind: GearKind) -> LocalizedStringKey {
+        kind == .bcd ? "Search BCDs, wings, backplates" : "Search maker or model"
+    }
+}
+
+/// Heading of a sub-category: tap to open or close it.
+private struct CategoryHeader: View {
+    let category: GearCatalogItem.Category
+    let count: Int
+    let open: Bool
+    let toggle: () -> Void
+
+    var body: some View {
+        Button(action: toggle) {
+            HStack(spacing: 8) {
+                Text(Self.title(category))
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                Text("\(count)")
+                    .font(.caption.weight(.semibold))
+                    .monospacedDigit()
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 2)
+                    .background(.secondary.opacity(0.15), in: Capsule())
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tint)
+                    .rotationEffect(.degrees(open ? 90 : 0))
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .textCase(nil)
+        .accessibilityLabel(Text(Self.title(category)))
+        .accessibilityValue(Text(open ? "Open, \(count) models" : "Closed, \(count) models"))
+        .accessibilityHint(Text(open ? "Closes the list" : "Opens the list"))
+    }
+
+    static func title(_ category: GearCatalogItem.Category) -> LocalizedStringKey {
+        switch category {
+        case .bcd: "BCD (all-in-one)"
+        case .wing: "Wing"
+        case .backplate: "Backplate"
+        case .other: "Other"
+        }
+    }
+}
+
+/// A maker's name above its models inside a sub-category.
+private struct MakerLabel: View {
+    let name: String
+
+    var body: some View {
+        Text(name)
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .padding(.top, 4)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
 /// A search field that sits in the list as its first row.
 private struct CatalogSearchField: View {
     @Binding var text: String
+    var prompt: LocalizedStringKey = "Search maker or model"
 
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-            TextField("Search maker or model", text: $text)
+            TextField(prompt, text: $text)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
@@ -144,10 +249,13 @@ private struct CatalogSearchField: View {
     }
 }
 
-/// The model's photo when we have a licensed one, otherwise a watch icon
-/// for wrist-worn models and a gauge for the rest.
+/// The model's photo when we have a licensed one, otherwise an icon for
+/// its kind: for computers a watch for wrist-worn models and a gauge for
+/// the rest, the BCD drawing for BCDs, wings, backplates and other systems.
 struct GearCatalogArtwork: View {
     let model: GearCatalogItem?
+    /// The locker item's kind, used when no model is picked yet.
+    var kind: GearKind = .computer
     var size: CGFloat = 56
 
     var body: some View {
@@ -157,13 +265,27 @@ struct GearCatalogArtwork: View {
             if let photo = model?.photo, let image = UIImage(named: photo.path) {
                 Image(uiImage: image).resizable().scaledToFit().padding(size * 0.08)
             } else {
-                Image(systemName: Self.symbol(model?.formFactor))
+                icon
                     .font(.system(size: size * 0.45, weight: .medium))
                     .foregroundStyle(.tint)
             }
         }
         .frame(width: size, height: size)
         .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private var icon: some View {
+        switch model?.kind ?? kind {
+        case .computer:
+            Image(systemName: Self.symbol(model?.formFactor))
+        case .bcd:
+            Image("GearBCD").resizable().scaledToFit().padding(size * 0.24)
+        case .suit:
+            Image("GearWetsuit").resizable().scaledToFit().padding(size * 0.24)
+        case .regulator, .tank, .camera, .other:
+            Image(systemName: "shippingbox")
+        }
     }
 
     /// Worn on the wrist (watch-style, wrist units, and models whose form
@@ -222,7 +344,7 @@ struct GearCatalogSection: View {
             Section {
                 if let picked {
                     HStack(spacing: 14) {
-                        GearCatalogArtwork(model: picked)
+                        GearCatalogArtwork(model: picked, kind: item.kind)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(picked.model).font(.headline)
                             Text(picked.manufacturer).font(.subheadline).foregroundStyle(.secondary)
@@ -232,6 +354,9 @@ struct GearCatalogSection: View {
                     .padding(.vertical, 4)
                     if let notes = picked.notes {
                         Text(notes).font(.footnote).foregroundStyle(.secondary)
+                    }
+                    if let category = picked.category, picked.kind == .bcd {
+                        LabeledContent("Type", value: Self.categoryName(category))
                     }
                     if let source = picked.sources.first {
                         Link(destination: source) {
@@ -247,7 +372,7 @@ struct GearCatalogSection: View {
                     Button {
                         picking = true
                     } label: {
-                        Label(item.kind == .computer ? "Find Your Computer" : "Find Your Model", systemImage: "magnifyingglass")
+                        Label(Self.findTitle(item.kind), systemImage: "magnifyingglass")
                     }
                 }
             } footer: {
@@ -260,6 +385,23 @@ struct GearCatalogSection: View {
                     withAnimation { item = GearCatalogAutofill.apply(model, to: item, catalog: catalog) }
                 }
             }
+        }
+    }
+
+    static func findTitle(_ kind: GearKind) -> LocalizedStringKey {
+        switch kind {
+        case .computer: "Find Your Computer"
+        case .bcd: "Find Your BCD, Wing or Backplate"
+        default: "Find Your Model"
+        }
+    }
+
+    static func categoryName(_ category: GearCatalogItem.Category) -> String {
+        switch category {
+        case .bcd: String(localized: "BCD (all-in-one)")
+        case .wing: String(localized: "Wing")
+        case .backplate: String(localized: "Backplate")
+        case .other: String(localized: "Other")
         }
     }
 }
@@ -285,6 +427,23 @@ private let previewCatalog = GearCatalog(items: [
 
 #Preview("Catalog picker, error") {
     GearCatalogPicker(kind: .computer, onPick: { _ in }, load: { throw GearCatalog.LoadError.unreadable })
+}
+
+private let previewBCDs = GearCatalog(items: [
+    GearCatalogItem(kind: .bcd, manufacturer: "Maker A (placeholder)", model: "Jacket 1", category: .bcd, isPlaceholder: true),
+    GearCatalogItem(kind: .bcd, manufacturer: "Maker B (placeholder)", model: "Back-inflate 2", category: .bcd, isPlaceholder: true),
+    GearCatalogItem(kind: .bcd, manufacturer: "Maker A (placeholder)", model: "Wing 30", category: .wing, isPlaceholder: true),
+    GearCatalogItem(kind: .bcd, manufacturer: "Maker A (placeholder)", model: "Steel Plate", category: .backplate, isPlaceholder: true),
+    GearCatalogItem(kind: .bcd, manufacturer: "Maker C (placeholder)", model: "Water Ballast", category: .other, isPlaceholder: true),
+])
+
+#Preview("BCD picker") {
+    GearCatalogPicker(kind: .bcd, onPick: { _ in }, load: { previewBCDs })
+}
+
+#Preview("BCD picker, bundled, dark") {
+    GearCatalogPicker(kind: .bcd, onPick: { _ in })
+        .preferredColorScheme(.dark)
 }
 
 #Preview("Catalog picker, empty") {
@@ -318,7 +477,7 @@ struct GearPhotoHeader: View {
                             .frame(width: 120, height: 120)
                             .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
                     } else {
-                        GearCatalogArtwork(model: item.catalogItemID.flatMap(catalog.item(id:)), size: 120)
+                        GearCatalogArtwork(model: item.catalogItemID.flatMap(catalog.item(id:)), kind: item.kind, size: 120)
                     }
                     if loading { ProgressView() }
                 }
