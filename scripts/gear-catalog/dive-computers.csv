@@ -1,109 +1,109 @@
-manufacturer,model,aliases,form_factor,connection
-Apeks,DSX,,,ble
-Aqualung,i200C,,,ble
-Aqualung,i300C,,,ble
-Aqualung,i330R,,,ble
-Aqualung,i330R Console,,console,ble
-Aqualung,i470TC,,,ble
-Aqualung,i550C,,,ble
-Aqualung,i750TC,,,ble
-Aqualung,i770R,,,ble
-Cressi,Cartesio,,,ble
-Cressi,Donatello,,,ble
-Cressi,Goa,,,ble
-Cressi,Leonardo 2.0,,,ble
-Cressi,Michelangelo,,,ble
-Cressi,Neon,,,ble
-Cressi,Nepto,,,ble
-Cressi,Raffaello,,,ble
-Crest,CR-4,,,ble
-Deep Six,Excursion,,,ble
-Deepblu,Cosmiq+,Cosmiq Plus,,ble
-Divesoft,Freedom,,,ble
-Divesoft,Liberty,,,ble
-Garmin,Descent Mk1,Descent MK1,watch,file
-Garmin,Descent Mk2,Descent MK2,watch,file
-Garmin,Descent Mk2i,Descent MK2i,watch,file
-Garmin,Descent Mk2S,Descent MK2S,watch,file
-Garmin,Descent Mk3,Descent MK3,watch,file
-Garmin,Descent Mk3i,Descent MK3i,watch,file
-Garmin,Descent G1,,watch,file
-Garmin,Descent G1 Solar,,watch,file
-Garmin,Descent G2,,watch,file
-Garmin,Descent X50i,,watch,file
-Genesis,Centauri,,,ble
-Halcyon,Symbios HUD,,hud,ble
-Halcyon,Symbios Handset,,handset,ble
-Heinrichs Weikamp,OSTC 2,OSTC2|HW OSTC 2,,ble
-Heinrichs Weikamp,OSTC 2 TR,OSTC2 TR,,ble
-Heinrichs Weikamp,OSTC 3,OSTC3,,ble
-Heinrichs Weikamp,OSTC 4,OSTC4,,ble
-Heinrichs Weikamp,OSTC 5,OSTC5,,ble
-Heinrichs Weikamp,OSTC cR,,,ble
-Heinrichs Weikamp,OSTC Nano,,,ble
-Heinrichs Weikamp,OSTC Plus,OSTC+,,ble
-Heinrichs Weikamp,OSTC Sport,,,ble
-Mares,Genius,,,ble
-Mares,Puck 4,,,ble
-Mares,Puck Air 2,,,ble
-Mares,Puck Lite,,,ble
-Mares,Puck Pro,,,ble
-Mares,Puck Pro +,Puck Pro Plus,,ble
-Mares,Puck Pro EZ,,,ble
-Mares,Puck Pro Ultra,,,ble
-Mares,Quad,,,ble
-Mares,Quad 2,,,ble
-Mares,Quad Air,,,ble
-Mares,Quad Ci,,,ble
-Mares,Sirius,,,ble
-Mares,Sirius L,,,ble
-Mares,Smart,,,ble
-Mares,Smart Air,,,ble
-Mares,Smart Apnea,,,ble
-McLean,Extreme,,,ble
-Oceanic,Geo 4.0,Geo 4,,ble
-Oceanic,Geo Air,,,ble
-Oceanic,Pro Plus 4,,console,ble
-Oceanic,Pro Plus X,,console,ble
-Oceanic,Veo 4.0,Veo 4,,ble
-Oceans,S1,,,ble
-Ratio,ATOM,Atom,,ble
-Ratio,iDive 2,iDive 2 Free|iDive 2 Fancy|iDive 2 Easy|iDive 2 Pro|iDive 2 Deep|iDive 2 Tech|iDive 2 Reb,,ble
-Ratio,iX3M 2,iX3M 2 Gauge|iX3M 2 Easy|iX3M 2 Pro|iX3M 2 Deep|iX3M 2 Tech+,,ble
-Ratio,iX3M 2 GPS,iX3M 2 GPS Gauge|iX3M 2 GPS Easy|iX3M 2 GPS Pro|iX3M 2 GPS Deep|iX3M 2 GPS Tech|iX3M 2 GPS Reb,,ble
-Ratio,iX3M 2021 GPS,iX3M 2021 GPS Fancy|iX3M 2021 GPS Easy|iX3M 2021 GPS Pro|iX3M 2021 GPS Deep|iX3M 2021 GPS Tech+|iX3M 2021 GPS Reb,,ble
-Scorpena,Alpha,,,ble
-Scubapro,Aladin A1,,,ble
-Scubapro,Aladin A2,,,ble
-Scubapro,Aladin H Matrix,,,ble
-Scubapro,Aladin Sport Matrix,,,ble
-Scubapro,G2,,,ble
-Scubapro,G2 Console,,console,ble
-Scubapro,G2 HUD,,hud,ble
-Scubapro,G2 TEK,G2 Tek,,ble
-Scubapro,G3,,,ble
-Scubapro,Luna 2.0,Luna 2,,ble
-Scubapro,Luna 2.0 AI,Luna 2 AI,,ble
-Seac,Tablet,,,ble
-Shearwater,Nerd 2,NERD 2,,ble
-Shearwater,Perdix,,,ble
-Shearwater,Perdix 2,,,ble
-Shearwater,Perdix 3,,,ble
-Shearwater,Perdix AI,,,ble
-Shearwater,Peregrine,,,ble
-Shearwater,Peregrine TX,,,ble
-Shearwater,Petrel 2,,,ble
-Shearwater,Petrel 3,,,ble
-Shearwater,Teric,,watch,ble
-Shearwater,Tern,,watch,ble
-Shearwater,Tern TX,,watch,ble
-Sherwood,Beacon,,,ble
-Sherwood,Sage,,,ble
-Sherwood,Wisdom 4,,console,ble
-Suunto,D5,,,ble
-Suunto,EON Core,,,ble
-Suunto,EON Steel,,,ble
-Suunto,EON Steel Black,,,ble
-Suunto,Ocean,,watch,file
-Suunto,Nautic,,,file
-Suunto,Nautic S,,,file
+manufacturer,model,aliases,form_factor,connection,air_integration,air_integration_source
+Apeks,DSX,,,ble,,
+Aqualung,i200C,,,ble,,
+Aqualung,i300C,,,ble,,
+Aqualung,i330R,,,ble,,
+Aqualung,i330R Console,,console,ble,,
+Aqualung,i470TC,,,ble,,
+Aqualung,i550C,,,ble,,
+Aqualung,i750TC,,,ble,,
+Aqualung,i770R,,,ble,,
+Cressi,Cartesio,,,ble,,
+Cressi,Donatello,,,ble,,
+Cressi,Goa,,,ble,,
+Cressi,Leonardo 2.0,,,ble,,
+Cressi,Michelangelo,,,ble,,
+Cressi,Neon,,,ble,,
+Cressi,Nepto,,,ble,,
+Cressi,Raffaello,,,ble,,
+Crest,CR-4,,,ble,,
+Deep Six,Excursion,,,ble,,
+Deepblu,Cosmiq+,Cosmiq Plus,,ble,,
+Divesoft,Freedom,,,ble,,
+Divesoft,Liberty,,,ble,,
+Garmin,Descent Mk1,Descent MK1,watch,file,,
+Garmin,Descent Mk2,Descent MK2,watch,file,,
+Garmin,Descent Mk2i,Descent MK2i,watch,file,yes,https://www8.garmin.com/manuals-apac/webhelp/descentx50i/EN-SG/GUID-D6398C4D-8ADD-482B-950C-D0B65E058D87-8360.html
+Garmin,Descent Mk2S,Descent MK2S,watch,file,,
+Garmin,Descent Mk3,Descent MK3,watch,file,,
+Garmin,Descent Mk3i,Descent MK3i,watch,file,yes,https://www8.garmin.com/manuals-apac/webhelp/descentx50i/EN-SG/GUID-D6398C4D-8ADD-482B-950C-D0B65E058D87-8360.html
+Garmin,Descent G1,,watch,file,,
+Garmin,Descent G1 Solar,,watch,file,,
+Garmin,Descent G2,,watch,file,,
+Garmin,Descent X50i,,watch,file,yes,https://www8.garmin.com/manuals-apac/webhelp/descentx50i/EN-SG/GUID-D6398C4D-8ADD-482B-950C-D0B65E058D87-8360.html
+Genesis,Centauri,,,ble,,
+Halcyon,Symbios HUD,,hud,ble,,
+Halcyon,Symbios Handset,,handset,ble,,
+Heinrichs Weikamp,OSTC 2,OSTC2|HW OSTC 2,,ble,,
+Heinrichs Weikamp,OSTC 2 TR,OSTC2 TR,,ble,,
+Heinrichs Weikamp,OSTC 3,OSTC3,,ble,,
+Heinrichs Weikamp,OSTC 4,OSTC4,,ble,,
+Heinrichs Weikamp,OSTC 5,OSTC5,,ble,,
+Heinrichs Weikamp,OSTC cR,,,ble,,
+Heinrichs Weikamp,OSTC Nano,,,ble,,
+Heinrichs Weikamp,OSTC Plus,OSTC+,,ble,,
+Heinrichs Weikamp,OSTC Sport,,,ble,,
+Mares,Genius,,,ble,,
+Mares,Puck 4,,,ble,,
+Mares,Puck Air 2,,,ble,,
+Mares,Puck Lite,,,ble,,
+Mares,Puck Pro,,,ble,,
+Mares,Puck Pro +,Puck Pro Plus,,ble,,
+Mares,Puck Pro EZ,,,ble,,
+Mares,Puck Pro Ultra,,,ble,,
+Mares,Quad,,,ble,,
+Mares,Quad 2,,,ble,,
+Mares,Quad Air,,,ble,,
+Mares,Quad Ci,,,ble,,
+Mares,Sirius,,,ble,,
+Mares,Sirius L,,,ble,,
+Mares,Smart,,,ble,,
+Mares,Smart Air,,,ble,,
+Mares,Smart Apnea,,,ble,,
+McLean,Extreme,,,ble,,
+Oceanic,Geo 4.0,Geo 4,,ble,,
+Oceanic,Geo Air,,,ble,,
+Oceanic,Pro Plus 4,,console,ble,,
+Oceanic,Pro Plus X,,console,ble,,
+Oceanic,Veo 4.0,Veo 4,,ble,,
+Oceans,S1,,,ble,,
+Ratio,ATOM,Atom,,ble,,
+Ratio,iDive 2,iDive 2 Free|iDive 2 Fancy|iDive 2 Easy|iDive 2 Pro|iDive 2 Deep|iDive 2 Tech|iDive 2 Reb,,ble,,
+Ratio,iX3M 2,iX3M 2 Gauge|iX3M 2 Easy|iX3M 2 Pro|iX3M 2 Deep|iX3M 2 Tech+,,ble,,
+Ratio,iX3M 2 GPS,iX3M 2 GPS Gauge|iX3M 2 GPS Easy|iX3M 2 GPS Pro|iX3M 2 GPS Deep|iX3M 2 GPS Tech|iX3M 2 GPS Reb,,ble,,
+Ratio,iX3M 2021 GPS,iX3M 2021 GPS Fancy|iX3M 2021 GPS Easy|iX3M 2021 GPS Pro|iX3M 2021 GPS Deep|iX3M 2021 GPS Tech+|iX3M 2021 GPS Reb,,ble,,
+Scorpena,Alpha,,,ble,,
+Scubapro,Aladin A1,,,ble,,
+Scubapro,Aladin A2,,,ble,,
+Scubapro,Aladin H Matrix,,,ble,,
+Scubapro,Aladin Sport Matrix,,,ble,,
+Scubapro,G2,,,ble,,
+Scubapro,G2 Console,,console,ble,,
+Scubapro,G2 HUD,,hud,ble,,
+Scubapro,G2 TEK,G2 Tek,,ble,,
+Scubapro,G3,,,ble,,
+Scubapro,Luna 2.0,Luna 2,,ble,,
+Scubapro,Luna 2.0 AI,Luna 2 AI,,ble,,
+Seac,Tablet,,,ble,,
+Shearwater,Nerd 2,NERD 2,,ble,yes,https://shearwater.com/pages/ai-quickstart-guide
+Shearwater,Perdix,,,ble,,
+Shearwater,Perdix 2,,,ble,yes,https://shearwater.com/pages/ai-quickstart-guide
+Shearwater,Perdix 3,,,ble,yes,https://shearwater.com/pages/ai-quickstart-guide
+Shearwater,Perdix AI,,,ble,,
+Shearwater,Peregrine,,,ble,,
+Shearwater,Peregrine TX,,,ble,yes,https://shearwater.com/pages/ai-quickstart-guide
+Shearwater,Petrel 2,,,ble,,
+Shearwater,Petrel 3,,,ble,yes,https://shearwater.com/pages/ai-quickstart-guide
+Shearwater,Teric,,watch,ble,yes,https://shearwater.com/pages/ai-quickstart-guide
+Shearwater,Tern,,watch,ble,,
+Shearwater,Tern TX,,watch,ble,yes,https://shearwater.com/pages/ai-quickstart-guide
+Sherwood,Beacon,,,ble,,
+Sherwood,Sage,,,ble,,
+Sherwood,Wisdom 4,,console,ble,,
+Suunto,D5,,,ble,yes,https://us.suunto.com/products/suunto-tank-pod
+Suunto,EON Core,,,ble,yes,https://us.suunto.com/products/suunto-tank-pod
+Suunto,EON Steel,,,ble,yes,https://us.suunto.com/products/suunto-tank-pod
+Suunto,EON Steel Black,,,ble,yes,https://us.suunto.com/products/suunto-tank-pod
+Suunto,Ocean,,watch,file,yes,https://us.suunto.com/products/suunto-tank-pod
+Suunto,Nautic,,,file,yes,https://us.suunto.com/products/suunto-tank-pod
+Suunto,Nautic S,,,file,yes,https://us.suunto.com/products/suunto-tank-pod

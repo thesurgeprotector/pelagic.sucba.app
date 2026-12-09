@@ -362,8 +362,8 @@ struct GearCatalogTests {
         for item in all where item.waterCapacityLiters != nil || item.workingPressureBar != nil {
             #expect(!item.sources.isEmpty && item.verifiedOn != nil, "\(item.displayName)")
         }
-        let al80 = try #require(catalog.search("al80", kind: .tank).first)
-        #expect(al80.manufacturer == "Catalina" && al80.model == "S80")
+        let al80 = try #require(catalog.search("al80", kind: .tank).first { $0.manufacturer == "Catalina" })
+        #expect(al80.model == "S80")
         #expect(al80.waterCapacityLiters == 11.1 && al80.workingPressureBar == 207)
         #expect(catalog.items.filter { $0.kind != .tank }.allSatisfy { $0.uses.isEmpty && $0.waterCapacityLiters == nil })
     }

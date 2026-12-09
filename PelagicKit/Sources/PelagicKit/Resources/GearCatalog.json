@@ -1742,6 +1742,8 @@
    "warrantyMonths": 12
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://www8.garmin.com/manuals-apac/webhelp/descentx50i/EN-SG/GUID-D6398C4D-8ADD-482B-950C-D0B65E058D87-8360.html",
    "aliases": [
     "Descent MK2i"
    ],
@@ -1799,6 +1801,8 @@
    "warrantyMonths": 12
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://www8.garmin.com/manuals-apac/webhelp/descentx50i/EN-SG/GUID-D6398C4D-8ADD-482B-950C-D0B65E058D87-8360.html",
    "aliases": [
     "Descent MK3i"
    ],
@@ -1818,6 +1822,8 @@
    "warrantyMonths": 12
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://www8.garmin.com/manuals-apac/webhelp/descentx50i/EN-SG/GUID-D6398C4D-8ADD-482B-950C-D0B65E058D87-8360.html",
    "aliases": [],
    "connection": "file",
    "formFactor": "watch",
@@ -2575,6 +2581,8 @@
    "warrantyLifetime": false
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [
     "NERD 2"
    ],
@@ -2609,6 +2617,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [],
    "connection": "ble",
    "id": "4a1db6d3-c84d-557e-864d-e1e04aed51a3",
@@ -2625,6 +2635,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [],
    "connection": "ble",
    "id": "d489210c-0699-5612-acbc-685f7ff1c843",
@@ -2673,6 +2685,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [],
    "connection": "ble",
    "id": "73e987c6-e522-5be4-bba5-ccdb73c7db08",
@@ -2705,6 +2719,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [],
    "connection": "ble",
    "id": "18fd4215-9615-5eff-a4be-52ca2fefeef8",
@@ -2721,6 +2737,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [],
    "connection": "ble",
    "formFactor": "watch",
@@ -2755,6 +2773,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [],
    "connection": "ble",
    "formFactor": "watch",
@@ -2806,6 +2826,8 @@
    "warrantyLifetime": false
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "ble",
    "id": "431f7a62-b27e-5f8d-bb5a-541268d3759c",
@@ -2822,6 +2844,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "ble",
    "id": "c0c3f692-8d7a-5c06-86fd-33d30801f07b",
@@ -2838,6 +2862,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "ble",
    "id": "9f39a3a4-e0c1-5095-b10a-728a196b25d3",
@@ -2854,6 +2880,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "ble",
    "id": "96e4ebea-ba3d-57c0-b164-1e25753000c9",
@@ -2870,6 +2898,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "file",
    "id": "2df49bd5-4492-53e1-9bf5-36e0839223d4",
@@ -2886,6 +2916,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "file",
    "id": "855422fa-26e7-5854-9e73-79bd28b30208",
@@ -2902,6 +2934,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "file",
    "formFactor": "watch",
@@ -4409,6 +4443,29 @@
   },
   {
    "aliases": [
+    "Edge 80",
+    "EDGE/HOG 80",
+    "AL80"
+   ],
+   "category": "aluminum",
+   "id": "940f0fce-bb06-5177-99e7-9583b63409a1",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Edge",
+   "model": "CYL-TEC 80",
+   "sources": [
+    "https://www.divein.com/review/edge-cyl-tec-80/"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
     "FX100",
     "XS Scuba HP100",
     "HP 100"
@@ -4443,14 +4500,15 @@
    "manufacturer": "Faber",
    "model": "HP117",
    "sources": [
-    "https://www.scuba.com/p-fbrhp117sg/faber-high-pressure-steel-tank-117-cf-15-l-steel-gray"
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0c81dd0bc2d0a46662f/1585688777478/Faber-Steel-Cylinder-Specs.pdf"
    ],
    "uses": [
     "back_gas"
    ],
    "verifiedOn": "2026-12-09",
    "warrantyLifetime": false,
-   "waterCapacityLiters": 15.0
+   "waterCapacityLiters": 15.0,
+   "workingPressureBar": 237.0
   },
   {
    "aliases": [
@@ -4473,6 +4531,29 @@
    "verifiedOn": "2026-12-09",
    "warrantyLifetime": false,
    "waterCapacityLiters": 15.3,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "FX133",
+    "XS Scuba HP133",
+    "HP 133"
+   ],
+   "category": "steel",
+   "id": "abc3bf15-b8fd-5f36-91e7-e69c2c1b7cd4",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "HP133",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0c81dd0bc2d0a46662f/1585688777478/Faber-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 17.0,
    "workingPressureBar": 237.0
   },
   {
@@ -4695,6 +4776,404 @@
    "warrantyLifetime": false,
    "waterCapacityLiters": 10.6,
    "workingPressureBar": 217.0
+  },
+  {
+   "aliases": [
+    "Sherwood 100",
+    "Aluminum 100"
+   ],
+   "category": "aluminum",
+   "id": "3d5111c4-a5e6-5e46-ab1e-6fd5530cac63",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Sherwood",
+   "model": "AL100",
+   "sources": [
+    "https://www.houseofscuba.com/products/tank19"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 13.2,
+   "workingPressureBar": 228.0
+  },
+  {
+   "aliases": [
+    "Sherwood 80",
+    "Aluminum 80"
+   ],
+   "category": "aluminum",
+   "id": "ce38860b-bb4f-5993-be87-4f2cd8790990",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Sherwood",
+   "model": "AL80",
+   "sources": [
+    "https://www.onlinescuba.com/Sherwood-Scuba-Diving-Air-Tank-Aluminum-80-Cubic-Foot-P3185.aspx"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Model 300",
+    "3 cu ft"
+   ],
+   "category": "aluminum",
+   "id": "eaa4926f-0d36-520c-b5a9-dd0cc7be6686",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Submersible Systems",
+   "model": "Spare Air 300",
+   "sources": [
+    "https://spareair.com/models/models-index.html"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Model 300-N",
+    "Nitrox"
+   ],
+   "category": "aluminum",
+   "id": "d9fd86ea-ab6d-5733-a1d5-345ab3f2380d",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Submersible Systems",
+   "model": "Spare Air 300-N",
+   "sources": [
+    "https://spareair.com/models/models-index.html"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Model 600",
+    "6 cu ft"
+   ],
+   "category": "aluminum",
+   "id": "4c88a5a4-0174-579f-8e46-e2c5779a7942",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Submersible Systems",
+   "model": "Spare Air 600",
+   "sources": [
+    "https://spareair.com/models/models-index.html"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Model 600-N",
+    "Nitrox"
+   ],
+   "category": "aluminum",
+   "id": "0c6ebcab-d148-5a95-a24b-d8ab75190594",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Submersible Systems",
+   "model": "Spare Air 600-N",
+   "sources": [
+    "https://spareair.com/models/models-index.html"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 6",
+    "XS Scuba AL06"
+   ],
+   "category": "aluminum",
+   "id": "5ef6ede7-2c71-5424-a92c-1ac9eea9327e",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL06",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 0.8,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 8",
+    "XS Scuba AL08"
+   ],
+   "category": "aluminum",
+   "id": "7fa37439-cd9d-568e-ac27-4c158914c531",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL08",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 1.5,
+   "workingPressureBar": 139.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 100",
+    "XS Scuba AL100"
+   ],
+   "category": "aluminum",
+   "id": "f32997f1-5e7a-518c-a354-f1cb47d7e668",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL100",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.9,
+   "workingPressureBar": 228.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 13",
+    "XS Scuba AL13"
+   ],
+   "category": "aluminum",
+   "id": "793aab5d-d7c4-51dc-88b8-86833ae17bb6",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL13",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 1.8,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 19",
+    "XS Scuba AL19"
+   ],
+   "category": "aluminum",
+   "id": "dfe4918c-0ba7-5d12-9576-4e9082fd46a3",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL19",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 2.6,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 30",
+    "XS Scuba AL30"
+   ],
+   "category": "aluminum",
+   "id": "457c934a-8acd-534f-90a7-ebe0d6bc82b8",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL30",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 4.2,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 40",
+    "XS Scuba AL40"
+   ],
+   "category": "aluminum",
+   "id": "1888e636-cc3f-58e6-ba15-65704c743e27",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL40",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 5.5,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 50",
+    "XS Scuba AL50"
+   ],
+   "category": "aluminum",
+   "id": "60a51193-e9c9-5d73-a60f-ea5ea07488e3",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL50",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.1,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 63",
+    "XS Scuba AL63"
+   ],
+   "category": "aluminum",
+   "id": "7e64568f-ead1-50ff-8256-962271812ddb",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL63",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 8.7,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 72",
+    "XS Scuba AL72"
+   ],
+   "category": "aluminum",
+   "id": "69165133-8932-5010-92a7-6f84718ca5f8",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL72",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.0,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 80",
+    "XS Scuba AL80"
+   ],
+   "category": "aluminum",
+   "id": "f51cd210-fb4e-5a32-bf16-829f531bcc9b",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL80",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 11.1,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls N80",
+    "XS Scuba ALN80",
+    "Neutral 80"
+   ],
+   "category": "aluminum",
+   "id": "d924cf36-1654-587d-bb96-b2e4b921f21c",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "ALN80",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.0,
+   "workingPressureBar": 228.0
   }
  ],
  "version": 1

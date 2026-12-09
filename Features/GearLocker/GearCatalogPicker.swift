@@ -376,17 +376,23 @@ struct GearCatalogArtwork: View {
     /// The locker item's kind, used when no model is picked yet.
     var kind: GearKind = .computer
     var size: CGFloat = 56
+    /// The diver's icon color; nil uses the app tint.
+    var color: GearColor? = nil
+    /// Gauges: picks the gauge or transmitter icon.
+    var gaugeType: GaugeType? = nil
+
+    private var tint: Color { color?.color ?? .accentColor }
 
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: size * 0.22, style: .continuous)
-                .fill(.tint.opacity(0.12))
+                .fill(tint.opacity(0.14))
             if let photo = model?.photo, let image = UIImage(named: photo.path) {
                 Image(uiImage: image).resizable().scaledToFit().padding(size * 0.08)
             } else {
                 icon
                     .font(.system(size: size * 0.45, weight: .medium))
-                    .foregroundStyle(.tint)
+                    .foregroundStyle(tint)
             }
         }
         .frame(width: size, height: size)
@@ -406,7 +412,13 @@ struct GearCatalogArtwork: View {
             Image("GearRegulator").resizable().scaledToFit().padding(size * 0.22)
         case .tank:
             Image("GearTank").resizable().scaledToFit().padding(size * 0.22)
-        case .camera, .other:
+        case .gauge:
+            Image(systemName: gaugeType == .transmitter ? "antenna.radiowaves.left.and.right" : "gauge.with.dots.needle.67percent")
+        case .tech:
+            Image(systemName: "lungs")
+        case .camera:
+            Image(systemName: "camera")
+        case .other:
             Image(systemName: "shippingbox")
         }
     }
@@ -468,7 +480,7 @@ struct GearCatalogSection: View {
             Section {
                 if let picked {
                     HStack(spacing: 14) {
-                        GearCatalogArtwork(model: picked, kind: item.kind)
+                        GearCatalogArtwork(model: picked, kind: item.kind, color: item.specs.iconColor)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(picked.model).font(.headline)
                             Text(picked.manufacturer).font(.subheadline).foregroundStyle(.secondary)
@@ -613,7 +625,7 @@ struct GearPhotoHeader: View {
                             .frame(width: 120, height: 120)
                             .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
                     } else {
-                        GearCatalogArtwork(model: item.catalogItemID.flatMap(catalog.item(id:)), kind: item.kind, size: 120)
+                        GearCatalogArtwork(model: item.catalogItemID.flatMap(catalog.item(id:)), kind: item.kind, size: 120, color: item.specs.iconColor, gaugeType: item.specs.gaugeType)
                     }
                     if loading { ProgressView() }
                 }

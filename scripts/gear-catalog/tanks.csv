@@ -6,9 +6,11 @@ Catalina,S40,AL40|Aluminum 40,aluminum,pony|stage,5.8,207,https://www.catalinacy
 Catalina,S53,AL53,aluminum,pony|stage,7.6,207,https://www.catalinacylinders.com/markets/scuba/
 Catalina,S63,AL63|Aluminum 63,aluminum,back_gas|stage,9.0,207,https://www.catalinacylinders.com/markets/scuba/
 Catalina,S80,AL80|Aluminum 80,aluminum,back_gas|stage,11.1,207,https://www.catalinacylinders.com/markets/scuba/
+Edge,CYL-TEC 80,Edge 80|EDGE/HOG 80|AL80,aluminum,back_gas|stage,,207,https://www.divein.com/review/edge-cyl-tec-80/
 Faber,HP100,FX100|XS Scuba HP100|HP 100,steel,back_gas,12.9,237,https://www.scuba.com/p-XSSHPT
-Faber,HP117,FX117|XS Scuba HP117|HP 117,steel,back_gas,15.0,,https://www.scuba.com/p-fbrhp117sg/faber-high-pressure-steel-tank-117-cf-15-l-steel-gray
+Faber,HP117,FX117|XS Scuba HP117|HP 117,steel,back_gas,15.0,237,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0c81dd0bc2d0a46662f/1585688777478/Faber-Steel-Cylinder-Specs.pdf
 Faber,HP120,FX120|XS Scuba HP120|HP 120,steel,back_gas,15.3,237,https://www.scuba.com/p-XSSHPT
+Faber,HP133,FX133|XS Scuba HP133|HP 133,steel,back_gas,17,237,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0c81dd0bc2d0a46662f/1585688777478/Faber-Steel-Cylinder-Specs.pdf
 Faber,HP149,FX149|HP 149,steel,back_gas,19.0,,https://www.scuba.com/p-fbrhp149sg/faber-high-pressure-steel-tank-149-cf-19-l-steel-gray
 Faber,HP80,FX80|XS Scuba HP80|HP 80,steel,back_gas,10.2,237,https://www.scuba.com/p-XSSHPT
 Faber,LP27,4 L LP,steel,pony,4.0,182,https://divegearexpress.com/faber-lp85-steel-cylinder-gray
@@ -19,3 +21,21 @@ Luxfer,S100 (EU),P3413V|Luxfer 100,aluminum,back_gas,13.2,220,https://www.luxfer
 Luxfer,S106W,L6X Hoop Wrap,composite,back_gas,11.1,300,https://www.luxfercylinders.com/specifications/
 Luxfer,S40 (EU),P3403V|Luxfer 40,aluminum,pony|stage,5.7,207,https://www.luxfercylinders.com/specifications/
 Luxfer,S80 (EU),P3404V|P3405V|Luxfer 80,aluminum,back_gas|stage,10.6,217,https://www.luxfercylinders.com/specifications/
+Sherwood,AL100,Sherwood 100|Aluminum 100,aluminum,back_gas,13.2,228,https://www.houseofscuba.com/products/tank19
+Sherwood,AL80,Sherwood 80|Aluminum 80,aluminum,back_gas|stage,,207,https://www.onlinescuba.com/Sherwood-Scuba-Diving-Air-Tank-Aluminum-80-Cubic-Foot-P3185.aspx
+Submersible Systems,Spare Air 300,Model 300|3 cu ft,aluminum,pony,,207,https://spareair.com/models/models-index.html
+Submersible Systems,Spare Air 300-N,Model 300-N|Nitrox,aluminum,pony,,207,https://spareair.com/models/models-index.html
+Submersible Systems,Spare Air 600,Model 600|6 cu ft,aluminum,pony,,207,https://spareair.com/models/models-index.html
+Submersible Systems,Spare Air 600-N,Model 600-N|Nitrox,aluminum,pony,,207,https://spareair.com/models/models-index.html
+XS Sea Pearls,AL06,Sea Pearls 6|XS Scuba AL06,aluminum,pony,0.8,207,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
+XS Sea Pearls,AL08,Sea Pearls 8|XS Scuba AL08,aluminum,pony,1.5,139,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
+XS Sea Pearls,AL100,Sea Pearls 100|XS Scuba AL100,aluminum,back_gas,12.9,228,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
+XS Sea Pearls,AL13,Sea Pearls 13|XS Scuba AL13,aluminum,pony,1.8,207,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
+XS Sea Pearls,AL19,Sea Pearls 19|XS Scuba AL19,aluminum,pony,2.6,207,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
+XS Sea Pearls,AL30,Sea Pearls 30|XS Scuba AL30,aluminum,pony|stage,4.2,207,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
+XS Sea Pearls,AL40,Sea Pearls 40|XS Scuba AL40,aluminum,pony|stage,5.5,207,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
+XS Sea Pearls,AL50,Sea Pearls 50|XS Scuba AL50,aluminum,pony|stage,7.1,207,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
+XS Sea Pearls,AL63,Sea Pearls 63|XS Scuba AL63,aluminum,back_gas|stage,8.7,207,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
+XS Sea Pearls,AL72,Sea Pearls 72|XS Scuba AL72,aluminum,back_gas,10.0,207,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
+XS Sea Pearls,AL80,Sea Pearls 80|XS Scuba AL80,aluminum,back_gas|stage,11.1,207,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
+XS Sea Pearls,ALN80,Sea Pearls N80|XS Scuba ALN80|Neutral 80,aluminum,back_gas,10.0,228,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf

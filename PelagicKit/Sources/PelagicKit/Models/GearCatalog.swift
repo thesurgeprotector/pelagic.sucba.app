@@ -30,6 +30,11 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
     public var workingPressureBar: Double?
     public var formFactor: FormFactor?
     public var connection: Connection?
+    /// Computers: true when the maker lists the model as working with a
+    /// wireless tank-pressure transmitter (source in `airIntegrationSource`).
+    /// Nil means unknown, never "no".
+    public var airIntegration: Bool?
+    public var airIntegrationSource: URL?
     public var warrantyMonths: Int?
     public var warrantyLifetime: Bool
     public var serviceTitle: String?
@@ -80,7 +85,7 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
             case .bcd: [.bcd, .wing, .backplate, .other]
             case .regulator: [.set, .firstStage, .secondStage, .octopus]
             case .tank: [.aluminum, .steel, .composite]
-            case .computer, .suit, .camera, .other: []
+            case .computer, .suit, .camera, .gauge, .tech, .other: []
             }
         }
     }
@@ -144,6 +149,8 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         workingPressureBar: Double? = nil,
         formFactor: FormFactor? = nil,
         connection: Connection? = nil,
+        airIntegration: Bool? = nil,
+        airIntegrationSource: URL? = nil,
         warrantyMonths: Int? = nil,
         warrantyLifetime: Bool = false,
         serviceTitle: String? = nil,
@@ -166,6 +173,8 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         self.workingPressureBar = workingPressureBar
         self.formFactor = formFactor
         self.connection = connection
+        self.airIntegration = airIntegration
+        self.airIntegrationSource = airIntegrationSource
         self.warrantyMonths = warrantyMonths
         self.warrantyLifetime = warrantyLifetime
         self.serviceTitle = serviceTitle
@@ -179,7 +188,7 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, kind, manufacturer, model, aliases, category, uses, waterCapacityLiters, workingPressureBar, formFactor, connection, warrantyMonths, warrantyLifetime
+        case id, kind, manufacturer, model, aliases, category, uses, waterCapacityLiters, workingPressureBar, formFactor, connection, airIntegration, airIntegrationSource, warrantyMonths, warrantyLifetime
         case serviceTitle, serviceIntervalMonths, serviceIntervalDives, notes, photo, sources, verifiedOn, isPlaceholder
     }
 
@@ -197,6 +206,8 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         workingPressureBar = try? c.decodeIfPresent(Double.self, forKey: .workingPressureBar)
         formFactor = (try? c.decodeIfPresent(String.self, forKey: .formFactor)).flatMap(FormFactor.init(rawValue:))
         connection = (try? c.decodeIfPresent(String.self, forKey: .connection)).flatMap(Connection.init(rawValue:))
+        airIntegration = try? c.decodeIfPresent(Bool.self, forKey: .airIntegration)
+        airIntegrationSource = try? c.decodeIfPresent(URL.self, forKey: .airIntegrationSource)
         warrantyMonths = try? c.decodeIfPresent(Int.self, forKey: .warrantyMonths)
         warrantyLifetime = (try? c.decodeIfPresent(Bool.self, forKey: .warrantyLifetime)) ?? false
         serviceTitle = try? c.decodeIfPresent(String.self, forKey: .serviceTitle)

@@ -2,7 +2,12 @@ import Foundation
 
 /// Gear categories, for the log form and the Gear Locker.
 public enum GearKind: String, Codable, Sendable, CaseIterable, Hashable {
-    case computer, bcd, regulator, tank, suit, camera, other
+    case computer, bcd, regulator, tank, suit, camera
+    /// Depth and pressure gauges and air-integration transmitters (Serge, 2026-12-09).
+    case gauge
+    /// Rebreathers and other tech diving gear, entered by hand (Serge, 2026-12-09).
+    case tech
+    case other
 
     /// Unknown values from newer versions read as "other".
     public init(from decoder: any Decoder) throws {
@@ -34,6 +39,8 @@ public struct GearLockerItem: Codable, Sendable, Equatable, Identifiable, Hashab
     /// id. Without one, the app shows an icon (catalog photos from makers
     /// are not used).
     public var photoID: UUID?
+    /// Icon color and the kind-specific fields (tank, DIN/yoke, air integration, gauge).
+    public var specs: GearSpecs
 
     public init(
         id: UUID = UUID(),
@@ -48,7 +55,8 @@ public struct GearLockerItem: Codable, Sendable, Equatable, Identifiable, Hashab
         maintenance: [MaintenanceTask] = [],
         notes: String = "",
         catalogItemID: UUID? = nil,
-        photoID: UUID? = nil
+        photoID: UUID? = nil,
+        specs: GearSpecs = GearSpecs()
     ) {
         self.id = id
         self.kind = kind
@@ -63,11 +71,34 @@ public struct GearLockerItem: Codable, Sendable, Equatable, Identifiable, Hashab
         self.notes = notes
         self.catalogItemID = catalogItemID
         self.photoID = photoID
+        self.specs = specs
+    }
+
+    private enum CodingKeys: String, CodingKey { case id, kind, name, addedAt, manufacturer, model, serialNumber, purchaseDate, warranty, maintenance, notes, catalogItemID, photoID, specs }
+
+    /// Id, kind, name and date are required; the rest is lenient, so an
+    /// item synced from an older or newer version still reads.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        kind = try c.decode(GearKind.self, forKey: .kind)
+        name = try c.decode(String.self, forKey: .name)
+        addedAt = try c.decode(Date.self, forKey: .addedAt)
+        manufacturer = (try? c.decodeIfPresent(String.self, forKey: .manufacturer)) ?? ""
+        model = (try? c.decodeIfPresent(String.self, forKey: .model)) ?? ""
+        serialNumber = (try? c.decodeIfPresent(String.self, forKey: .serialNumber)) ?? ""
+        purchaseDate = try? c.decodeIfPresent(Date.self, forKey: .purchaseDate)
+        warranty = (try? c.decodeIfPresent(Warranty.self, forKey: .warranty)) ?? .none
+        maintenance = (try? c.decodeIfPresent([MaintenanceTask].self, forKey: .maintenance)) ?? []
+        notes = (try? c.decodeIfPresent(String.self, forKey: .notes)) ?? ""
+        catalogItemID = try? c.decodeIfPresent(UUID.self, forKey: .catalogItemID)
+        photoID = try? c.decodeIfPresent(UUID.self, forKey: .photoID)
+        specs = (try? c.decodeIfPresent(GearSpecs.self, forKey: .specs)) ?? GearSpecs()
     }
 
     /// The fields beyond id, kind, name and date, stored together.
     public var details: GearDetails {
-        get { GearDetails(manufacturer: manufacturer, model: model, serialNumber: serialNumber, purchaseDate: purchaseDate, warranty: warranty, maintenance: maintenance, notes: notes, catalogItemID: catalogItemID, photoID: photoID) }
+        get { GearDetails(manufacturer: manufacturer, model: model, serialNumber: serialNumber, purchaseDate: purchaseDate, warranty: warranty, maintenance: maintenance, notes: notes, catalogItemID: catalogItemID, photoID: photoID, specs: specs) }
         set {
             manufacturer = newValue.manufacturer
             model = newValue.model
@@ -78,6 +109,7 @@ public struct GearLockerItem: Codable, Sendable, Equatable, Identifiable, Hashab
             notes = newValue.notes
             catalogItemID = newValue.catalogItemID
             photoID = newValue.photoID
+            specs = newValue.specs
         }
     }
 }
@@ -94,8 +126,9 @@ public struct GearDetails: Codable, Sendable, Equatable, Hashable {
     public var notes = ""
     public var catalogItemID: UUID?
     public var photoID: UUID?
+    public var specs = GearSpecs()
 
-    public init(manufacturer: String = "", model: String = "", serialNumber: String = "", purchaseDate: Date? = nil, warranty: Warranty = .none, maintenance: [MaintenanceTask] = [], notes: String = "", catalogItemID: UUID? = nil, photoID: UUID? = nil) {
+    public init(manufacturer: String = "", model: String = "", serialNumber: String = "", purchaseDate: Date? = nil, warranty: Warranty = .none, maintenance: [MaintenanceTask] = [], notes: String = "", catalogItemID: UUID? = nil, photoID: UUID? = nil, specs: GearSpecs = GearSpecs()) {
         self.manufacturer = manufacturer
         self.model = model
         self.serialNumber = serialNumber
@@ -105,9 +138,10 @@ public struct GearDetails: Codable, Sendable, Equatable, Hashable {
         self.notes = notes
         self.catalogItemID = catalogItemID
         self.photoID = photoID
+        self.specs = specs
     }
 
-    private enum CodingKeys: String, CodingKey { case manufacturer, model, serialNumber, purchaseDate, warranty, maintenance, notes, catalogItemID, photoID }
+    private enum CodingKeys: String, CodingKey { case manufacturer, model, serialNumber, purchaseDate, warranty, maintenance, notes, catalogItemID, photoID, specs }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -120,7 +154,133 @@ public struct GearDetails: Codable, Sendable, Equatable, Hashable {
         notes = (try? c.decodeIfPresent(String.self, forKey: .notes)) ?? ""
         catalogItemID = try? c.decodeIfPresent(UUID.self, forKey: .catalogItemID)
         photoID = try? c.decodeIfPresent(UUID.self, forKey: .photoID)
+        specs = (try? c.decodeIfPresent(GearSpecs.self, forKey: .specs)) ?? GearSpecs()
     }
+}
+
+/// What a locker item is beyond maker and model: its icon color, and the
+/// fields that only some kinds use (tank valve and gas, DIN or yoke, air
+/// integration, gauge type). Fields a kind doesn't use stay at their
+/// defaults. Lenient decoding, like `GearDetails`.
+public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
+    /// The icon's color. Nil is the app's default (green for a nitrox tank).
+    public var color: GearColor?
+
+    // Tanks and regulators
+    /// DIN or yoke (A-clamp). Nil until set; editors default it by region.
+    public var valveConnection: ValveConnection?
+    /// The diver has, or the gear takes, a DIN/yoke adaptor.
+    public var hasAdaptor = false
+
+    // Tanks
+    /// K, H or Y valve. Nil until set; editors default to K.
+    public var valve: TankValve?
+    /// Working (service) pressure in bar. Filled from the catalog; editable.
+    public var workingPressureBar: Double?
+    /// Water capacity in liters. Filled from the catalog; editable.
+    public var waterCapacityLiters: Double?
+    public var alloyCode = ""
+    public var hydroTestNumber = ""
+    /// The diver's own label for the tank, often a number.
+    public var tankLabel = ""
+    /// Marked as a nitrox tank: the icon turns green and the oxygen
+    /// percentage sets the maximum operating depth.
+    public var nitrox = false
+    /// The tech gas rows (oxygen, nitrogen, helium, argon, hydrogen) are shown.
+    public var techGas = false
+    public var gas = TankGas()
+    /// The ppO2 limit the maximum operating depth is worked out for, in bar.
+    public var maxPPO2Bar = TankGas.defaultMaxPPO2
+    /// Typed maximum operating depth in meters, used when there is no
+    /// oxygen percentage to work it out from.
+    public var manualMaxDepthMeters: Double?
+
+    // Computers and regulators
+    /// Air integration in use: a wireless transmitter on a regulator first
+    /// stage sends tank pressure to a computer.
+    public var airIntegration = false
+    /// On a computer, the regulator its transmitter is on; on a regulator,
+    /// the computer it sends to. Optional.
+    public var airIntegrationPartnerID: UUID?
+
+    // Gauges
+    public var gaugeType: GaugeType?
+    /// AI transmitter: the computer it sends to, and the regulator it's on.
+    public var transmitterComputerID: UUID?
+    public var transmitterRegulatorID: UUID?
+
+    public init() {}
+
+    private enum CodingKeys: String, CodingKey {
+        case color, valveConnection, hasAdaptor, valve, workingPressureBar, waterCapacityLiters, alloyCode, hydroTestNumber, tankLabel
+        case nitrox, techGas, gas, maxPPO2Bar, manualMaxDepthMeters, airIntegration, airIntegrationPartnerID
+        case gaugeType, transmitterComputerID, transmitterRegulatorID
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        color = (try? c.decodeIfPresent(String.self, forKey: .color)).flatMap(GearColor.init(rawValue:))
+        valveConnection = (try? c.decodeIfPresent(String.self, forKey: .valveConnection)).flatMap(ValveConnection.init(rawValue:))
+        hasAdaptor = (try? c.decodeIfPresent(Bool.self, forKey: .hasAdaptor)) ?? false
+        valve = (try? c.decodeIfPresent(String.self, forKey: .valve)).flatMap(TankValve.init(rawValue:))
+        workingPressureBar = try? c.decodeIfPresent(Double.self, forKey: .workingPressureBar)
+        waterCapacityLiters = try? c.decodeIfPresent(Double.self, forKey: .waterCapacityLiters)
+        alloyCode = (try? c.decodeIfPresent(String.self, forKey: .alloyCode)) ?? ""
+        hydroTestNumber = (try? c.decodeIfPresent(String.self, forKey: .hydroTestNumber)) ?? ""
+        tankLabel = (try? c.decodeIfPresent(String.self, forKey: .tankLabel)) ?? ""
+        nitrox = (try? c.decodeIfPresent(Bool.self, forKey: .nitrox)) ?? false
+        techGas = (try? c.decodeIfPresent(Bool.self, forKey: .techGas)) ?? false
+        gas = (try? c.decodeIfPresent(TankGas.self, forKey: .gas)) ?? TankGas()
+        maxPPO2Bar = (try? c.decodeIfPresent(Double.self, forKey: .maxPPO2Bar)) ?? TankGas.defaultMaxPPO2
+        manualMaxDepthMeters = try? c.decodeIfPresent(Double.self, forKey: .manualMaxDepthMeters)
+        airIntegration = (try? c.decodeIfPresent(Bool.self, forKey: .airIntegration)) ?? false
+        airIntegrationPartnerID = try? c.decodeIfPresent(UUID.self, forKey: .airIntegrationPartnerID)
+        gaugeType = (try? c.decodeIfPresent(String.self, forKey: .gaugeType)).flatMap(GaugeType.init(rawValue:))
+        transmitterComputerID = try? c.decodeIfPresent(UUID.self, forKey: .transmitterComputerID)
+        transmitterRegulatorID = try? c.decodeIfPresent(UUID.self, forKey: .transmitterRegulatorID)
+    }
+}
+
+/// A color for a gear icon. Raw values are stored; unknown ones read as nil.
+public enum GearColor: String, Codable, Sendable, CaseIterable, Hashable {
+    case blue, teal, green, yellow, orange, red, pink, purple, gray
+}
+
+/// How a regulator first stage meets the tank valve.
+public enum ValveConnection: String, Codable, Sendable, CaseIterable, Hashable {
+    case yoke, din
+
+    /// Members of the European Union (ISO 3166-1 alpha-2), where DIN is
+    /// the default (Serge, 2026-12-09).
+    public static let dinRegions: Set<String> = [
+        "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
+        "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+    ]
+
+    /// DIN in the EU, yoke everywhere else (and when the region is unknown).
+    public static func regionalDefault(region: String?) -> ValveConnection {
+        guard let region else { return .yoke }
+        return dinRegions.contains(region.uppercased()) ? .din : .yoke
+    }
+}
+
+/// Tank valve type.
+public enum TankValve: String, Codable, Sendable, CaseIterable, Hashable {
+    /// Single outlet, the most common.
+    case k
+    /// Two outlets side by side, each with its own knob.
+    case h
+    /// Two outlets in a Y, each with its own knob.
+    case y
+}
+
+/// Gauge sub-categories (Serge, 2026-12-09).
+public enum GaugeType: String, Codable, Sendable, CaseIterable, Hashable {
+    case depth
+    case pressure
+    case depthAndPressure = "depth_pressure"
+    case transmitter = "ai_transmitter"
+    case other
 }
 
 /// How long the maker's warranty lasts from the purchase date.
@@ -188,7 +348,7 @@ public enum GearOptions {
         case .bcd: [gear.bcd]
         case .regulator: [gear.regulator]
         case .camera: gear.cameras
-        case .tank, .suit: []
+        case .tank, .suit, .gauge, .tech: []
         case .other: gear.other
         }
         return raw.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }

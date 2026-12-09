@@ -7,7 +7,8 @@ import Foundation
 /// the diver's choice alone, and the service schedule is only replaced
 /// while it is empty or still the suggested default for the kind (never
 /// a schedule the diver changed). Serial number, purchase date, notes and
-/// service history are never touched.
+/// service history are never touched. Tanks also get the model's working
+/// pressure and water capacity.
 public enum GearCatalogAutofill {
     /// `catalog` is where the item's earlier pick, if any, is looked up.
     public static func apply(_ model: GearCatalogItem, to item: GearLockerItem, catalog: GearCatalog = .bundled) -> GearLockerItem {
@@ -23,6 +24,12 @@ public enum GearCatalogAutofill {
         result.catalogItemID = model.id
         if result.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || result.name == defaultName(for: item) {
             result.name = model.model
+        }
+        if model.kind == .tank {
+            // Working pressure and size come with the model (Serge,
+            // 2026-12-09); the diver can still change them after.
+            if let bar = model.workingPressureBar { result.specs.workingPressureBar = bar }
+            if let liters = model.waterCapacityLiters { result.specs.waterCapacityLiters = liters }
         }
         if let warranty = model.warranty {
             result.warranty = warranty
