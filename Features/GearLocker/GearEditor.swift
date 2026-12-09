@@ -25,11 +25,24 @@ struct GearEditor: View {
     private var canEdit: Bool { env.entitlements.access(to: .gearLocker).canEdit }
     private var canSave: Bool { !item.name.trimmingCharacters(in: .whitespaces).isEmpty }
 
+    /// Example name shown in the empty Name field, matched to the category.
+    static func namePrompt(_ kind: GearKind) -> String {
+        switch kind {
+        case .computer: "Name, e.g. Wrist computer"
+        case .bcd: "Name, e.g. Travel BCD"
+        case .regulator: "Name, e.g. Main regulator"
+        case .tank: "Name, e.g. AL80 stage"
+        case .suit: "Name, e.g. 5 mm wetsuit"
+        case .camera: "Name, e.g. Housing and strobes"
+        case .other: "Name, e.g. Dive light"
+        }
+    }
+
     var body: some View {
         Form {
             GearPhotoHeader(item: $item)
             Section {
-                TextField("Name, e.g. Main regulator", text: $item.name)
+                TextField(Self.namePrompt(item.kind), text: $item.name)
                 Picker("Category", selection: kindBinding) {
                     ForEach(GearKind.allCases, id: \.self) { Text(GearLockerView.title($0)).tag($0) }
                 }

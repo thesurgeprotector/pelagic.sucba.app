@@ -504,7 +504,7 @@ struct GearCatalogSection: View {
                 }
             } footer: {
                 if picked == nil {
-                    Text("Fills in the maker, model and warranty. You can change anything after.")
+                    Text(item.kind == .tank ? "Fills in the maker, model, material and size. You can change anything after." : "Fills in the maker, model and warranty. You can change anything after.")
                 }
             }
             .sheet(isPresented: $picking) {
