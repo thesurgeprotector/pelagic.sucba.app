@@ -109,11 +109,11 @@ PelagicKit folders are organisation inside one module. Split into separate modul
 - Inject services through `AppEnvironment` and the SwiftUI environment, not singletons.
 - Write new calculations as pure functions or value types in PelagicKit with tests next to them in `PelagicKitTests`.
 - Name Pro checks after the feature (`entitlements.access(to: .gearLocker)`), and handle `.readOnly` by disabling edits, never by hiding data.
-- The Supabase schema will live in the repo as migrations (planned location `supabase/migrations/`, a guess until the Supabase project is set up).
+- The Supabase schema lives in `supabase/migrations/` (one new file per change, never edit an applied one) with SQL checks in `supabase/tests/`. Synced tables share one shape (id, user_id, modified_at, deleted, payload, updated_at) and last write wins; see `docs/supabase-setup.md`. A new synced object needs a table in that shape, a `SyncTable` case and tests in `PelagicKitTests/Sync`.
 
 ## Open decisions
 
-- **Supabase SDK.** `PelagicKit/Sources/PelagicKit/Sync/SupabaseBackend.swift` is a stub holding config and endpoints. The official `supabase-swift` package is the likely client but is a third-party dependency and has not been approved yet.
+- **Supabase SDK.** `supabase-swift` 2.x was approved by Serge (2026-12-06) and is PelagicKit's only dependency. Only `Sync/SupabaseBackend.swift` and `Sync/SupabaseAuthProvider.swift` import it; everything else goes through `SyncRemote` and `AuthProvider` so tests run without a network.
 - **Bundle ID** `com.example.pelagic` is a placeholder (guess).
 - **App icon and accent color** are empty placeholders.
 - **Dive computer download library.** libdivecomputer (LGPL-2.1) is the likely base for v2 Bluetooth sync, but it is a third-party dependency and has not been approved, and the LGPL plan for the App Store needs a legal check. See `docs/dive-computer-support.md`.

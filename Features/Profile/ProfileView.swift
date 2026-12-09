@@ -14,6 +14,7 @@ struct ProfileView: View {
     @State private var editingProfile = false
     @State private var editingCertification: Certification?
     @State private var addingCertification = false
+    @State private var showingAccount = false
 
     private var units: UnitPreferences { env.preferences.units }
 
@@ -40,6 +41,7 @@ struct ProfileView: View {
                         ProgressView().padding(.top, 60)
                     }
                     certifications
+                    accountCard
                 }
                 .padding(16)
             }
@@ -53,6 +55,7 @@ struct ProfileView: View {
             .sheet(isPresented: $editingProfile) { EditProfileView() }
             .sheet(isPresented: $addingCertification) { CertificationEditor() }
             .sheet(item: $editingCertification) { CertificationEditor(editing: $0) }
+            .sheet(isPresented: $showingAccount) { AccountView() }
         }
         .task(id: env.dives.revision) { reload() }
     }
@@ -130,6 +133,22 @@ struct ProfileView: View {
             }
         }
         .padding(.top, 8)
+    }
+
+    /// Account & Sync: sign-in state and sync status; opens `AccountView`.
+    private var accountCard: some View {
+        Button { showingAccount = true } label: {
+            HStack {
+                SyncStatusRow(status: env.sync.status, lastSyncedAt: env.sync.lastSyncedAt)
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 8)
+        .accessibilityHint(Text("Opens Account & Sync"))
     }
 
     private func reload() {
