@@ -35,6 +35,61 @@ select pg_temp.check(
                  and jsonb_array_length(sources) = 0),
   'every warranty or service value has a source');
 
+-- BCD sub-categories (Serge, 2026-12-08).
+select pg_temp.check(
+  (select count(*) >= 100 from public.gear_catalog_items where kind = 'bcd'),
+  'the BCD seed is loaded');
+
+select pg_temp.check(
+  not exists (select 1 from public.gear_catalog_items where kind = 'bcd' and category is null)
+  and (select count(distinct category) = 4 from public.gear_catalog_items where kind = 'bcd'),
+  'every seeded BCD has one of the four sub-categories, and all four are used');
+
+select pg_temp.check(
+  (select category = 'other' from public.gear_catalog_items where manufacturer = 'Avelo' and model = 'Avelo System'),
+  'Avelo (water ballast) is in Other');
+
+select pg_temp.check(
+  not exists (select 1 from public.gear_catalog_items where kind = 'computer' and category is not null),
+  'dive computers have no sub-category');
+
+do $$
+begin
+  insert into public.gear_catalog_items (id, kind, manufacturer, model, category)
+  values (gen_random_uuid(), 'bcd', 'Maker (placeholder)', 'Model 3', 'hovercraft');
+  raise exception 'FAILED: an unknown sub-category is refused';
+exception when check_violation then
+  raise notice 'ok: an unknown sub-category is refused';
+end $$;
+
+do $$
+begin
+  insert into public.gear_catalog_items (id, kind, manufacturer, model, category)
+  values (gen_random_uuid(), 'computer', 'Maker (placeholder)', 'Model 4', 'wing');
+  raise exception 'FAILED: a sub-category on another kind is refused';
+exception when check_violation then
+  raise notice 'ok: a sub-category on another kind is refused';
+end $$;
+
+-- Regulator sub-categories (Serge, 2026-12-09).
+select pg_temp.check(
+  (select count(*) >= 100 from public.gear_catalog_items where kind = 'regulator'),
+  'the regulator seed is loaded');
+
+select pg_temp.check(
+  not exists (select 1 from public.gear_catalog_items where kind = 'regulator' and category is null)
+  and (select count(distinct category) = 4 from public.gear_catalog_items where kind = 'regulator'),
+  'every seeded regulator has one of the four sub-categories, and all four are used');
+
+do $$
+begin
+  insert into public.gear_catalog_items (id, kind, manufacturer, model, category)
+  values (gen_random_uuid(), 'regulator', 'Maker (placeholder)', 'Model 5', 'wing');
+  raise exception 'FAILED: a BCD sub-category on a regulator is refused';
+exception when check_violation then
+  raise notice 'ok: a BCD sub-category on a regulator is refused';
+end $$;
+
 -- A photo needs a credit and licence.
 do $$
 begin

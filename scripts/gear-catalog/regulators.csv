@@ -1,0 +1,115 @@
+manufacturer,model,aliases,category
+Apeks,ATX,ATX40,set
+Apeks,DS4,,first_stage
+Apeks,EVX200,,set
+Apeks,MTX-RC,,set
+Apeks,MTX-RC Octopus,MTX-RC Octo,octopus
+Apeks,Sidemount Regulator Kit,,set
+Apeks,TEK3,TEK3 Regulator Set,set
+Apeks,TEK3 First Stages,Tek3 LH + RH,first_stage
+Apeks,XL4 Ocea,,set
+Apeks,XL4+,XL4 Plus,set
+Apeks,XTX40,XTX40 DS4,set
+Apeks,XTX40 Octopus,XTX40 Octo,octopus
+Apeks,XTX50,,second_stage
+Aqualung,ABS Octopus,,octopus
+Aqualung,Calypso,,set
+Aqualung,Helix Compact Pro,,set
+Aqualung,Helix Compact Pro Octopus,,octopus
+Aqualung,Helix Pro,,set
+Aqualung,Leg3nd,Legend,set
+Aqualung,Leg3nd Elite,Legend Elite,set
+Aqualung,Leg3nd MBS,Legend MBS,set
+Aqualung,Leg3nd Octopus,Legend Octopus,octopus
+Aqualung,Titan,,set
+Atomic Aquatics,B2,,set
+Atomic Aquatics,B2 Sealed,,set
+Atomic Aquatics,B2 Swivel Octopus,B2 Octopus,octopus
+Atomic Aquatics,B2X,,set
+Atomic Aquatics,M1,,set
+Atomic Aquatics,SS1 Safe Second,SS1,octopus
+Atomic Aquatics,T3 Titanium,T3,set
+Atomic Aquatics,TFX Sealed,TFX,set
+Atomic Aquatics,Z3,,set
+Atomic Aquatics,Z3 Octopus,,octopus
+Atomic Aquatics,Z3 Sealed,,set
+Cressi,AC2 Compact,Compact AC2,set
+Cressi,AC2/XS2,,set
+Cressi,AC5/Zen,,set
+Cressi,MC11 Zen,,set
+Cressi,MC11-SC Zen Pro,,set
+Cressi,MC9 Compact,Compact MC9,set
+Cressi,MC9-SC Compact Pro,,set
+Cressi,Octopus Compact Pro,Compact Pro Octopus,octopus
+Cressi,T10-SC Cromo/Galaxy-R,T10-SC Cromo Galaxy,set
+Cressi,XS Compact Octopus,,octopus
+Cressi,XS2 Octopus,XS2 Octo,octopus
+Cressi,Zen Octopus,,octopus
+Dive Rite,FT1,,first_stage
+Dive Rite,FT1/XT2,,set
+Dive Rite,O2 Deco,,second_stage
+Dive Rite,XT1,,first_stage
+Dive Rite,XT1/XT2,,set
+Dive Rite,XT1/XT4,,set
+Dive Rite,XT2,,second_stage
+Dive Rite,XT4,,second_stage
+Genesis,Prana Octo,Prana Octopus,octopus
+Halcyon,Aura,,second_stage
+Halcyon,H-50D,,first_stage
+Halcyon,H-75P,,first_stage
+Halcyon,H-75P/Halo,Halo/H-75P,set
+Halcyon,Halo,,second_stage
+Hollis,150LX DC7,,set
+Hollis,150LX Octopus,,octopus
+Hollis,200LX,,second_stage
+Hollis,200LX DCX,,set
+Hollis,DC7,,first_stage
+Mares,Abyss 22 Navy II,Abyss 22,set
+Mares,Atlas 62X,Atlas ADJ 62X,set
+Mares,Dual 15X,,set
+Mares,Dual 2S,,set
+Mares,Dual ADJ 62X,,set
+Mares,Prestige 15X,,set
+Mares,Rover 2S,,set
+Mares,SXS 62X,,set
+Oceanic,Alpha 8 SP5,,set
+Oceanic,Delta 5,,second_stage
+Oceanic,Delta 5 eDX,,set
+Oceanic,Zeo,Zeo Swivel,set
+OMS,Evoque Octopus,,octopus
+Poseidon,Cyklon,,set
+Poseidon,Jetstream,,set
+Poseidon,Xstream,Xstream Dive|Xstream Deco,set
+Scubapro,A700,,second_stage
+Scubapro,Air2,,octopus
+Scubapro,C370,,second_stage
+Scubapro,G260,,second_stage
+Scubapro,MK11 EVO,,first_stage
+Scubapro,MK11 EVO/C370,,set
+Scubapro,MK11 EVO/R105,,set
+Scubapro,MK11 EVO/S270,,set
+Scubapro,MK17 EVO 2,MK17 EVO2,first_stage
+Scubapro,MK17 EVO 2/C370,MK17 EVO2/C370,set
+Scubapro,MK17 EVO 2/G260,MK17 EVO2/G260,set
+Scubapro,MK17 EVO 2/S620 Ti,MK17 EVO2/S620Ti,set
+Scubapro,MK19 EVO,,first_stage
+Scubapro,MK19 EVO BT/G260 Carbon BT,,set
+Scubapro,MK19 EVO/G260,,set
+Scubapro,MK2 EVO,,first_stage
+Scubapro,MK2 EVO/R105,,set
+Scubapro,MK25 EVO,,first_stage
+Scubapro,MK25 EVO/A700,MK25 EVO/A700 Carbon BT,set
+Scubapro,MK25 EVO/G260,MK25/G260,set
+Scubapro,MK25 EVO/S600,,set
+Scubapro,MK25 EVO/S620 Ti,MK25 EVO/S620Ti,set
+Scubapro,MK25T EVO/S620 Ti,MK25T EVO/S620Ti,set
+Scubapro,R105,,second_stage
+Scubapro,R105 Octopus,,octopus
+Scubapro,S270,,second_stage
+Scubapro,S270 Octopus,S270 Octo,octopus
+Scubapro,S600,,second_stage
+Scubapro,S620 Ti,S620Ti,second_stage
+Seac,PX100 Octopus,,octopus
+TUSA,SS-0001 Safe-Second,Safe-Second,octopus
+Zeagle,Envoy II Octopus,Envoy II,octopus
+Zeagle,F8 Octopus,F8,octopus
