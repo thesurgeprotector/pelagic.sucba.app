@@ -4250,6 +4250,451 @@
    "model": "F8 Octopus",
    "sources": [],
    "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "AL100",
+    "Aluminum 100"
+   ],
+   "category": "aluminum",
+   "id": "87bc38ad-2253-5582-81ff-c651eb046f6b",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "C100",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 13.2,
+   "workingPressureBar": 228.0
+  },
+  {
+   "aliases": [
+    "AL19"
+   ],
+   "category": "aluminum",
+   "id": "fcf3abce-2901-5d11-b1cd-22ea3f29efd0",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "S19",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 2.7,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "AL30"
+   ],
+   "category": "aluminum",
+   "id": "f8abeb75-ca18-59cb-9e81-30e29ea3581f",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "S30",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 4.3,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "AL40",
+    "Aluminum 40"
+   ],
+   "category": "aluminum",
+   "id": "2fbea359-8926-570c-857a-96427982c4b4",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "S40",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 5.8,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "AL53"
+   ],
+   "category": "aluminum",
+   "id": "2b2b0937-f9cb-5c42-89cc-8c51b339ef06",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "S53",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.6,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "AL63",
+    "Aluminum 63"
+   ],
+   "category": "aluminum",
+   "id": "3e213ed0-3030-5264-899b-c5fc648a30e2",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "S63",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 9.0,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "AL80",
+    "Aluminum 80"
+   ],
+   "category": "aluminum",
+   "id": "0c197b9b-6788-5933-9bc1-c2158d4f2167",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "S80",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 11.1,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "FX100",
+    "XS Scuba HP100",
+    "HP 100"
+   ],
+   "category": "steel",
+   "id": "2406e571-54b3-5d56-a391-199c65dce169",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "HP100",
+   "sources": [
+    "https://www.scuba.com/p-XSSHPT"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.9,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "FX117",
+    "XS Scuba HP117",
+    "HP 117"
+   ],
+   "category": "steel",
+   "id": "bbb1e45e-e8b5-5d73-a688-2780135bfb4a",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "HP117",
+   "sources": [
+    "https://www.scuba.com/p-fbrhp117sg/faber-high-pressure-steel-tank-117-cf-15-l-steel-gray"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 15.0
+  },
+  {
+   "aliases": [
+    "FX120",
+    "XS Scuba HP120",
+    "HP 120"
+   ],
+   "category": "steel",
+   "id": "38c045da-080d-5243-802f-b34f8b7c55ed",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "HP120",
+   "sources": [
+    "https://www.scuba.com/p-XSSHPT"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 15.3,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "FX149",
+    "HP 149"
+   ],
+   "category": "steel",
+   "id": "6a29a1e7-abf5-5346-9b4b-2ce0f8c40ca0",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "HP149",
+   "sources": [
+    "https://www.scuba.com/p-fbrhp149sg/faber-high-pressure-steel-tank-149-cf-19-l-steel-gray"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 19.0
+  },
+  {
+   "aliases": [
+    "FX80",
+    "XS Scuba HP80",
+    "HP 80"
+   ],
+   "category": "steel",
+   "id": "48c127b5-1180-5708-8de8-2c6eded962cc",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "HP80",
+   "sources": [
+    "https://www.scuba.com/p-XSSHPT"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.2,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "4 L LP"
+   ],
+   "category": "steel",
+   "id": "c1775908-fa4d-5347-8fbe-b980d7c9eda1",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "LP27",
+   "sources": [
+    "https://divegearexpress.com/faber-lp85-steel-cylinder-gray"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 4.0,
+   "workingPressureBar": 182.0
+  },
+  {
+   "aliases": [
+    "7.8 L LP"
+   ],
+   "category": "steel",
+   "id": "b05ccc67-e32f-509b-97af-e6acfca0684d",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "LP50",
+   "sources": [
+    "https://divegearexpress.com/faber-lp85-steel-cylinder-gray"
+   ],
+   "uses": [
+    "pony",
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.8,
+   "workingPressureBar": 182.0
+  },
+  {
+   "aliases": [
+    "13 L LP",
+    "LP 85"
+   ],
+   "category": "steel",
+   "id": "fbbc7c16-b5c2-5399-8f2a-a0d36d8d229d",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "LP85",
+   "sources": [
+    "https://divegearexpress.com/faber-lp85-steel-cylinder-gray"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 13.0,
+   "workingPressureBar": 182.0
+  },
+  {
+   "aliases": [
+    "P3258V"
+   ],
+   "category": "aluminum",
+   "id": "9b7307a6-4a97-508f-89ae-8d0df6326ab7",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Luxfer",
+   "model": "7 L (EU)",
+   "sources": [
+    "https://www.luxfercylinders.com/specifications/"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.0,
+   "workingPressureBar": 200.0
+  },
+  {
+   "aliases": [
+    "P3413V",
+    "Luxfer 100"
+   ],
+   "category": "aluminum",
+   "id": "a350453a-9e6a-57cb-ac3b-ee0f6175286b",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Luxfer",
+   "model": "S100 (EU)",
+   "sources": [
+    "https://www.luxfercylinders.com/specifications/"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 13.2,
+   "workingPressureBar": 220.0
+  },
+  {
+   "aliases": [
+    "L6X Hoop Wrap"
+   ],
+   "category": "composite",
+   "id": "3b7d3c08-2aac-5c8e-b04e-8aeacc9d89fc",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Luxfer",
+   "model": "S106W",
+   "sources": [
+    "https://www.luxfercylinders.com/specifications/"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 11.1,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "P3403V",
+    "Luxfer 40"
+   ],
+   "category": "aluminum",
+   "id": "7fc50c97-e776-5a0f-8a23-c872c2240830",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Luxfer",
+   "model": "S40 (EU)",
+   "sources": [
+    "https://www.luxfercylinders.com/specifications/"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 5.7,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "P3404V",
+    "P3405V",
+    "Luxfer 80"
+   ],
+   "category": "aluminum",
+   "id": "a676c613-ae0a-528a-bb95-3db25c0c8cf2",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Luxfer",
+   "model": "S80 (EU)",
+   "sources": [
+    "https://www.luxfercylinders.com/specifications/"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.6,
+   "workingPressureBar": 217.0
   }
  ],
  "version": 1

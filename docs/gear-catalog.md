@@ -1,11 +1,11 @@
 # Gear catalog
 
-Reference data about gear models that the Gear Locker autofills from. Dive computers, BCDs and regulators so far; other gear kinds later. Species and dive sites get their own tables.
+Reference data about gear models that the Gear Locker autofills from. Dive computers, BCDs, regulators and tanks so far; other gear kinds later. Species and dive sites get their own tables.
 
 ## Where it lives
 
-- Sources (edit these): `scripts/gear-catalog/dive-computers.csv`, `bcds.csv` and `regulators.csv` (one row per model), and `scripts/gear-catalog/brands.json` (warranty and service terms per kind of gear and brand, each with the maker's URL; a computer warranty says nothing about the same maker's BCDs).
-- Generated (do not edit by hand): `PelagicKit/Sources/PelagicKit/Resources/GearCatalog.json` (bundled, so autofill works offline), `supabase/migrations/20261208000100_gear_catalog_seed.sql` (computers) , `supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql` (BCDs) and `supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql` (regulators). Regenerate with `python3 -I scripts/gear-catalog/make-gear-catalog.py`. A change to the rows after that migration ships goes in a new seed migration (copy the generated insert into a new timestamped file).
+- Sources (edit these): `scripts/gear-catalog/dive-computers.csv`, `bcds.csv`, `regulators.csv` and `tanks.csv` (one row per model), and `scripts/gear-catalog/brands.json` (warranty and service terms per kind of gear and brand, each with the maker's URL; a computer warranty says nothing about the same maker's BCDs).
+- Generated (do not edit by hand): `PelagicKit/Sources/PelagicKit/Resources/GearCatalog.json` (bundled, so autofill works offline), `supabase/migrations/20261208000100_gear_catalog_seed.sql` (computers) , `supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql` (BCDs) , `supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql` (regulators) and `supabase/migrations/20261209000100_gear_catalog_tank_seed.sql` (tanks). Regenerate with `python3 -I scripts/gear-catalog/make-gear-catalog.py`. A change to the rows after that migration ships goes in a new seed migration (copy the generated insert into a new timestamped file).
 - Table: `public.gear_catalog_items` (`supabase/migrations/20261208000000_gear_catalog.sql`), read-only for every client. Locker rows link to it with `gear_items.catalog_item_id` (payload key `catalogItemID`).
 - Ids are UUID v5 of `kind|manufacturer|model` (lowercased) in a fixed namespace, so the app, the database and any future platform agree. Swift: `GearCatalog.id(kind:manufacturer:model:)`.
 
@@ -23,6 +23,10 @@ Model names were checked on maker and dealer listings (scubapro.johnsonoutdoors.
 ## Regulator sub-categories
 
 Serge (2026-12-09): Sets (first + second stage, named "first/second", e.g. MK25 EVO/S620 Ti), First stages, Second stages and Octopus (alternate air sources, including inflator-regulators such as the Scubapro Air2). Allowed values are widened in `20261208000400_gear_catalog_regulator_category.sql`. Model names were checked on scuba.com listings and halcyon.net on 2026-12-09. No regulator warranties yet.
+
+## Tanks
+
+Serge (2026-12-09): material (Aluminum, Steel, Composite, the `category`), then use (Back gas, Stage & deco, Pony & bailout, the `uses` array), then maker, then model. A tank with several uses is listed under each; the uses are our grouping by size and type, not a maker's claim. Each row's water capacity and working pressure come from the URL in its `source` column (maker spec pages for Catalina and Luxfer, dealer spec pages for Faber), checked 2026-12-09; a blank means the source didn't give it. Columns added in `20261209000000_gear_catalog_tanks.sql`, which also refuses a size without a source. Luxfer's spec page lists EU models only, so those rows say "(EU)". `GearCatalogItem.tankSpec` turns a row into a dive's `TankSpec`.
 
 ## Rules
 

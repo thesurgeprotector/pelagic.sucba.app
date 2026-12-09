@@ -10,6 +10,8 @@ struct GearCatalogPicker: View {
     var load: (@Sendable () throws -> GearCatalog)? = nil
 
     @Environment(\.dismiss) private var dismiss
+    /// Optional so previews work without one; metric then.
+    @Environment(AppEnvironment.self) private var env: AppEnvironment?
     @State private var state: LoadState = .loading
     @State private var search = ""
     /// Sub-categories and makers the diver opened to browse (keys from
@@ -86,14 +88,14 @@ struct GearCatalogPicker: View {
                     // its makers inside.
                     let open = isOpen(Self.key(category), searching: searching)
                     Section {
-                        if open { makers(group, searching: searching) }
+                        if open { content(of: group, searching: searching) }
                     } header: {
                         CategoryHeader(category: category, count: group.count, open: open) {
                             toggle(Self.key(category), searching: searching)
                         }
                     }
                 } else {
-                    Section { makers(group, searching: searching) }
+                    Section { content(of: group, searching: searching) }
                 }
             }
             Section {
@@ -105,23 +107,55 @@ struct GearCatalogPicker: View {
         .onChange(of: search) { closedWhileSearching = [] }
     }
 
+    /// Inside a sub-category: its uses (tanks), each opening to makers, or
+    /// the makers directly.
+    @ViewBuilder
+    private func content(of group: GearCatalog.Group, searching: Bool) -> some View {
+        if group.hasUses {
+            ForEach(group.subgroups) { sub in
+                let key = Self.key(group, sub)
+                let open = isOpen(key, searching: searching)
+                UseRow(title: Self.useTitle(sub.use), count: sub.count, open: open) {
+                    toggle(key, searching: searching)
+                }
+                if open {
+                    makers(sub.makers, keyPrefix: key, indent: 12, searching: searching)
+                }
+            }
+        } else {
+            makers(group.makers, keyPrefix: group.id, indent: 0, searching: searching)
+        }
+    }
+
     /// Each maker as a row that opens to show its models.
     @ViewBuilder
-    private func makers(_ group: GearCatalog.Group, searching: Bool) -> some View {
-        ForEach(group.makers) { maker in
-            let key = Self.key(group, maker)
+    private func makers(_ makers: [GearCatalog.Maker], keyPrefix: String, indent: CGFloat, searching: Bool) -> some View {
+        ForEach(makers) { maker in
+            let key = "maker:\(keyPrefix)|\(maker.name)"
             let open = isOpen(key, searching: searching)
             MakerRow(name: maker.name, count: maker.items.count, open: open) {
                 toggle(key, searching: searching)
             }
+            .padding(.leading, indent)
             if open {
-                ForEach(maker.items) { row($0, showMaker: false).padding(.leading, 12) }
+                ForEach(maker.items) { row($0, showMaker: false).padding(.leading, indent + 12) }
             }
         }
     }
 
     static func key(_ category: GearCatalogItem.Category) -> String { "category:\(category.rawValue)" }
-    static func key(_ group: GearCatalog.Group, _ maker: GearCatalog.Maker) -> String { "maker:\(group.id)|\(maker.name)" }
+    static func key(_ group: GearCatalog.Group, _ sub: GearCatalog.Subgroup) -> String { "use:\(group.id)|\(sub.id)" }
+
+    static func useTitle(_ use: GearCatalogItem.Use?) -> String {
+        switch use {
+        case .backGas: String(localized: "Back gas")
+        case .stage: String(localized: "Stage & deco")
+        case .pony: String(localized: "Pony & bailout")
+        case nil: String(localized: "Other")
+        }
+    }
+
+    private var units: UnitPreferences { env?.preferences.units ?? .metric }
 
     private func isOpen(_ key: String, searching: Bool) -> Bool {
         searching ? !closedWhileSearching.contains(key) : opened.contains(key)
@@ -149,6 +183,9 @@ struct GearCatalogPicker: View {
                     if showMaker {
                         Text(model.manufacturer).font(.caption).foregroundStyle(.secondary)
                     }
+                    if let spec = Self.tankSpecText(model, units: units) {
+                        Text(spec).font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                    }
                 }
                 Spacer()
                 if let connection = model.connection {
@@ -156,6 +193,19 @@ struct GearCatalogPicker: View {
                 }
             }
         }
+    }
+
+    /// "11.1 L · 207 bar" (pressure in the diver's unit), or nil when the
+    /// catalog has neither value.
+    static func tankSpecText(_ model: GearCatalogItem, units: UnitPreferences) -> String? {
+        var parts: [String] = []
+        if let liters = model.waterCapacityLiters {
+            parts.append(liters.formatted(.number.precision(.fractionLength(0...1))) + " L")
+        }
+        if let bar = model.workingPressureBar {
+            parts.append(Formatting.measure(bar, .pressure, units))
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
     private func reload() async {
@@ -174,6 +224,7 @@ struct GearCatalogPicker: View {
         case .computer: "Choose Your Computer"
         case .bcd: "Choose Your BCD"
         case .regulator: "Choose Your Regulator"
+        case .tank: "Choose Your Tank"
         default: "Choose a Model"
         }
     }
@@ -182,6 +233,7 @@ struct GearCatalogPicker: View {
         switch kind {
         case .bcd: "Search BCDs, wings, backplates"
         case .regulator: "Search regulators, stages, octopuses"
+        case .tank: "Search tanks, e.g. AL80 or HP100"
         default: "Search maker or model"
         }
     }
@@ -224,6 +276,40 @@ private struct CategoryHeader: View {
 
     static func title(_ category: GearCatalogItem.Category) -> String {
         GearCatalogSection.categoryName(category)
+    }
+}
+
+/// A use inside a tank material (Back gas, Stage & deco, Pony & bailout):
+/// tap to show or hide its makers.
+private struct UseRow: View {
+    let title: String
+    let count: Int
+    let open: Bool
+    let toggle: () -> Void
+
+    var body: some View {
+        Button(action: toggle) {
+            HStack(spacing: 8) {
+                Text(title)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(.secondary)
+                    .textCase(.uppercase)
+                Spacer()
+                Text("\(count)")
+                    .font(.caption.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tint)
+                    .rotationEffect(.degrees(open ? 90 : 0))
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(Text(open ? "Open, \(count) models" : "Closed, \(count) models"))
+        .accessibilityHint(Text(open ? "Hides the makers" : "Shows the makers"))
     }
 }
 
@@ -284,7 +370,7 @@ private struct CatalogSearchField: View {
 /// The model's photo when we have a licensed one, otherwise an icon for
 /// its kind: for computers a watch for wrist-worn models and a gauge for
 /// the rest, the BCD vest for BCDs, wings, backplates and other systems,
-/// and a second stage for regulators.
+/// a regulator for regulators, and a cylinder for tanks.
 struct GearCatalogArtwork: View {
     let model: GearCatalogItem?
     /// The locker item's kind, used when no model is picked yet.
@@ -318,7 +404,9 @@ struct GearCatalogArtwork: View {
             Image("GearWetsuit").resizable().scaledToFit().padding(size * 0.24)
         case .regulator:
             Image("GearRegulator").resizable().scaledToFit().padding(size * 0.22)
-        case .tank, .camera, .other:
+        case .tank:
+            Image("GearTank").resizable().scaledToFit().padding(size * 0.22)
+        case .camera, .other:
             Image(systemName: "shippingbox")
         }
     }
@@ -368,6 +456,7 @@ struct ConnectionPill: View {
 
 /// In the gear editor: pick a model from the catalog, or show the one picked.
 struct GearCatalogSection: View {
+    @Environment(AppEnvironment.self) private var env: AppEnvironment?
     @Binding var item: GearLockerItem
     var catalog: GearCatalog = .bundled
     @State private var picking = false
@@ -391,11 +480,14 @@ struct GearCatalogSection: View {
                         Text(notes).font(.footnote).foregroundStyle(.secondary)
                     }
                     if let category = picked.category {
-                        LabeledContent("Type", value: Self.categoryName(category))
+                        LabeledContent(picked.kind == .tank ? "Material" : "Type", value: Self.categoryName(category))
+                    }
+                    if let spec = GearCatalogPicker.tankSpecText(picked, units: env?.preferences.units ?? .metric) {
+                        LabeledContent("Size", value: spec)
                     }
                     if let source = picked.sources.first {
                         Link(destination: source) {
-                            Label("Maker's warranty terms", systemImage: "arrow.up.right.square")
+                            Label(picked.kind == .tank ? "Where the size comes from" : "Maker's warranty terms", systemImage: "arrow.up.right.square")
                         }
                         .font(.footnote)
                     }
@@ -428,6 +520,7 @@ struct GearCatalogSection: View {
         case .computer: "Find Your Computer"
         case .bcd: "Find Your BCD, Wing or Backplate"
         case .regulator: "Find Your Regulator"
+        case .tank: "Find Your Tank"
         default: "Find Your Model"
         }
     }
@@ -442,6 +535,9 @@ struct GearCatalogSection: View {
         case .firstStage: String(localized: "First stages")
         case .secondStage: String(localized: "Second stages")
         case .octopus: String(localized: "Octopus")
+        case .aluminum: String(localized: "Aluminum")
+        case .steel: String(localized: "Steel")
+        case .composite: String(localized: "Composite")
         }
     }
 }

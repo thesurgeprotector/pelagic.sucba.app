@@ -20,6 +20,14 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
     /// Sub-category within the kind (BCDs and regulators, for now). Nil when the kind
     /// has none, or for a value from a newer catalog.
     public var category: Category?
+    /// Tanks: what the model is used for (back gas, stage, pony). A model
+    /// can have several and the picker lists it under each. Our grouping
+    /// by size and type, not a maker's claim. Empty for other kinds.
+    public var uses: [Use]
+    /// Tanks: water capacity in liters, from the source in `sources`.
+    public var waterCapacityLiters: Double?
+    /// Tanks: working (service) pressure in bar, from the source in `sources`.
+    public var workingPressureBar: Double?
     public var formFactor: FormFactor?
     public var connection: Connection?
     public var warrantyMonths: Int?
@@ -59,6 +67,11 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         case secondStage = "second_stage"
         /// Regulator: an alternate air source (octopus or inflator-regulator).
         case octopus
+        /// Tank material (Serge, 2026-12-09).
+        case aluminum
+        case steel
+        /// Wrapped or carbon cylinders.
+        case composite
 
         /// The sub-categories of a kind, in the order the picker shows them.
         /// Empty for kinds without sub-categories.
@@ -66,8 +79,25 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
             switch kind {
             case .bcd: [.bcd, .wing, .backplate, .other]
             case .regulator: [.set, .firstStage, .secondStage, .octopus]
-            case .computer, .tank, .suit, .camera, .other: []
+            case .tank: [.aluminum, .steel, .composite]
+            case .computer, .suit, .camera, .other: []
             }
+        }
+    }
+
+    /// What a tank is used for: the second level of the tank picker.
+    /// Raw values match `gear_catalog_items.uses`.
+    public enum Use: String, Codable, Sendable, CaseIterable, Hashable {
+        case backGas = "back_gas"
+        /// Stage or deco cylinder.
+        case stage
+        /// Pony or bailout bottle.
+        case pony
+
+        /// The uses of a kind, in the order the picker shows them. Empty for
+        /// kinds the picker doesn't split by use.
+        public static func ordered(for kind: GearKind) -> [Use] {
+            kind == .tank ? allCases : []
         }
     }
 
@@ -109,6 +139,9 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         model: String,
         aliases: [String] = [],
         category: Category? = nil,
+        uses: [Use] = [],
+        waterCapacityLiters: Double? = nil,
+        workingPressureBar: Double? = nil,
         formFactor: FormFactor? = nil,
         connection: Connection? = nil,
         warrantyMonths: Int? = nil,
@@ -128,6 +161,9 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         self.model = model
         self.aliases = aliases
         self.category = category
+        self.uses = uses
+        self.waterCapacityLiters = waterCapacityLiters
+        self.workingPressureBar = workingPressureBar
         self.formFactor = formFactor
         self.connection = connection
         self.warrantyMonths = warrantyMonths
@@ -143,7 +179,7 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, kind, manufacturer, model, aliases, category, formFactor, connection, warrantyMonths, warrantyLifetime
+        case id, kind, manufacturer, model, aliases, category, uses, waterCapacityLiters, workingPressureBar, formFactor, connection, warrantyMonths, warrantyLifetime
         case serviceTitle, serviceIntervalMonths, serviceIntervalDives, notes, photo, sources, verifiedOn, isPlaceholder
     }
 
@@ -156,6 +192,9 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         model = try c.decode(String.self, forKey: .model)
         aliases = (try? c.decodeIfPresent([String].self, forKey: .aliases)) ?? []
         category = (try? c.decodeIfPresent(String.self, forKey: .category)).flatMap(Category.init(rawValue:))
+        uses = ((try? c.decodeIfPresent([String].self, forKey: .uses)) ?? []).compactMap(Use.init(rawValue:))
+        waterCapacityLiters = try? c.decodeIfPresent(Double.self, forKey: .waterCapacityLiters)
+        workingPressureBar = try? c.decodeIfPresent(Double.self, forKey: .workingPressureBar)
         formFactor = (try? c.decodeIfPresent(String.self, forKey: .formFactor)).flatMap(FormFactor.init(rawValue:))
         connection = (try? c.decodeIfPresent(String.self, forKey: .connection)).flatMap(Connection.init(rawValue:))
         warrantyMonths = try? c.decodeIfPresent(Int.self, forKey: .warrantyMonths)
@@ -177,6 +216,20 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
     public var warranty: Warranty? {
         if warrantyLifetime { return .lifetime }
         return warrantyMonths.map { .months($0) }
+    }
+
+    /// A tank model's size, pressure and material as a dive's tank spec,
+    /// or nil for other kinds. `presetID` stays nil: catalog tanks are not
+    /// the form's generic presets.
+    public var tankSpec: TankSpec? {
+        guard kind == .tank else { return nil }
+        let material: TankMaterial? = switch category {
+        case .aluminum: .aluminum
+        case .steel: .steel
+        case .composite: .carbon
+        default: nil
+        }
+        return TankSpec(waterCapacityLiters: waterCapacityLiters, workingPressureBar: workingPressureBar, material: material)
     }
 
     /// The maker's service schedule, or nil when it doesn't publish one.
@@ -275,18 +328,41 @@ public struct GearCatalog: Sendable, Equatable {
 
     // MARK: Browsing
 
-    /// One sub-category in the picker, its models grouped by maker.
+    /// One sub-category in the picker: its uses (tanks), then makers.
     public struct Group: Sendable, Equatable, Identifiable {
         /// Nil for kinds without sub-categories (one group holds everything),
         /// and for models whose sub-category this version doesn't know.
         public var category: GearCatalogItem.Category?
-        public var makers: [Maker]
+        /// One per use for tanks; a single one with a nil use otherwise.
+        public var subgroups: [Subgroup]
 
         public var id: String { category?.rawValue ?? "" }
-        public var count: Int { makers.reduce(0) { $0 + $1.items.count } }
+        /// Every maker in the group, models merged across uses, each once.
+        public var makers: [Maker] { GearCatalog.makers(of: subgroups.flatMap { $0.makers.flatMap(\.items) }) }
+        /// Distinct models in the group (a tank listed under two uses counts once).
+        public var count: Int { Set(subgroups.flatMap { $0.makers.flatMap(\.items) }.map(\.id)).count }
+        /// True when the group is split by use (tanks).
+        public var hasUses: Bool { subgroups.contains { $0.use != nil } }
+
+        public init(category: GearCatalogItem.Category?, subgroups: [Subgroup]) {
+            self.category = category
+            self.subgroups = subgroups
+        }
 
         public init(category: GearCatalogItem.Category?, makers: [Maker]) {
-            self.category = category
+            self.init(category: category, subgroups: [Subgroup(use: nil, makers: makers)])
+        }
+    }
+
+    /// A use within a sub-category (tanks), or all of it for other kinds.
+    public struct Subgroup: Sendable, Equatable, Identifiable {
+        public var use: GearCatalogItem.Use?
+        public var makers: [Maker]
+        public var id: String { use?.rawValue ?? "" }
+        public var count: Int { makers.reduce(0) { $0 + $1.items.count } }
+
+        public init(use: GearCatalogItem.Use?, makers: [Maker]) {
+            self.use = use
             self.makers = makers
         }
     }
@@ -305,6 +381,8 @@ public struct GearCatalog: Sendable, Equatable {
     /// What the picker lists for `text`: one group per sub-category of the
     /// kind, in `Category.ordered(for:)` order, then models without a known
     /// sub-category last. Kinds without sub-categories give one group.
+    /// Tanks split each group by use (`Use.ordered(for:)`), listing a model
+    /// under every use it has.
     /// Empty text lists every model, makers alphabetical. With text, only
     /// matching models: the maker with the best match comes first, and
     /// groups or makers with no match are left out.
@@ -316,14 +394,26 @@ public struct GearCatalog: Sendable, Equatable {
             (category, results.filter { $0.category == category })
         }
         groups.append((nil, results.filter { $0.category.map { !known.contains($0) } ?? true }))
+        let uses = GearCatalogItem.Use.ordered(for: kind)
         return groups.compactMap { category, items in
             guard !items.isEmpty else { return nil }
-            // `search` lists alphabetically when empty, best match first
-            // otherwise, so makers in order of first appearance follow it.
-            var seen = Set<String>()
-            let names = items.map(\.manufacturer).filter { seen.insert($0).inserted }
-            return Group(category: category, makers: names.map { name in Maker(name: name, items: items.filter { $0.manufacturer == name }) })
+            guard !uses.isEmpty else { return Group(category: category, makers: Self.makers(of: items)) }
+            // Tanks: one subgroup per use; a model with no known use goes last.
+            var subgroups = uses.map { use in Subgroup(use: use, makers: Self.makers(of: items.filter { $0.uses.contains(use) })) }
+            subgroups.append(Subgroup(use: nil, makers: Self.makers(of: items.filter { !$0.uses.contains(where: uses.contains) })))
+            return Group(category: category, subgroups: subgroups.filter { !$0.makers.isEmpty })
         }
+    }
+
+    /// Models grouped by maker. `search` lists alphabetically when empty,
+    /// best match first otherwise, so makers in order of first appearance
+    /// follow it. A model is listed once per maker.
+    static func makers(of items: [GearCatalogItem]) -> [Maker] {
+        var seenItems = Set<UUID>()
+        let unique = items.filter { seenItems.insert($0.id).inserted }
+        var seen = Set<String>()
+        let names = unique.map(\.manufacturer).filter { seen.insert($0).inserted }
+        return names.map { name in Maker(name: name, items: unique.filter { $0.manufacturer == name }) }
     }
 
     /// The model a name from an import or a dive computer refers to, e.g.

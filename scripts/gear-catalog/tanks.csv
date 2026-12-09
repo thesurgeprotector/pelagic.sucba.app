@@ -1,0 +1,21 @@
+manufacturer,model,aliases,category,uses,water_capacity_liters,working_pressure_bar,source
+Catalina,C100,AL100|Aluminum 100,aluminum,back_gas,13.2,228,https://www.catalinacylinders.com/markets/scuba/
+Catalina,S19,AL19,aluminum,pony,2.7,207,https://www.catalinacylinders.com/markets/scuba/
+Catalina,S30,AL30,aluminum,pony|stage,4.3,207,https://www.catalinacylinders.com/markets/scuba/
+Catalina,S40,AL40|Aluminum 40,aluminum,pony|stage,5.8,207,https://www.catalinacylinders.com/markets/scuba/
+Catalina,S53,AL53,aluminum,pony|stage,7.6,207,https://www.catalinacylinders.com/markets/scuba/
+Catalina,S63,AL63|Aluminum 63,aluminum,back_gas|stage,9.0,207,https://www.catalinacylinders.com/markets/scuba/
+Catalina,S80,AL80|Aluminum 80,aluminum,back_gas|stage,11.1,207,https://www.catalinacylinders.com/markets/scuba/
+Faber,HP100,FX100|XS Scuba HP100|HP 100,steel,back_gas,12.9,237,https://www.scuba.com/p-XSSHPT
+Faber,HP117,FX117|XS Scuba HP117|HP 117,steel,back_gas,15.0,,https://www.scuba.com/p-fbrhp117sg/faber-high-pressure-steel-tank-117-cf-15-l-steel-gray
+Faber,HP120,FX120|XS Scuba HP120|HP 120,steel,back_gas,15.3,237,https://www.scuba.com/p-XSSHPT
+Faber,HP149,FX149|HP 149,steel,back_gas,19.0,,https://www.scuba.com/p-fbrhp149sg/faber-high-pressure-steel-tank-149-cf-19-l-steel-gray
+Faber,HP80,FX80|XS Scuba HP80|HP 80,steel,back_gas,10.2,237,https://www.scuba.com/p-XSSHPT
+Faber,LP27,4 L LP,steel,pony,4.0,182,https://divegearexpress.com/faber-lp85-steel-cylinder-gray
+Faber,LP50,7.8 L LP,steel,pony|back_gas,7.8,182,https://divegearexpress.com/faber-lp85-steel-cylinder-gray
+Faber,LP85,13 L LP|LP 85,steel,back_gas,13.0,182,https://divegearexpress.com/faber-lp85-steel-cylinder-gray
+Luxfer,7 L (EU),P3258V,aluminum,back_gas|stage,7.0,200,https://www.luxfercylinders.com/specifications/
+Luxfer,S100 (EU),P3413V|Luxfer 100,aluminum,back_gas,13.2,220,https://www.luxfercylinders.com/specifications/
+Luxfer,S106W,L6X Hoop Wrap,composite,back_gas,11.1,300,https://www.luxfercylinders.com/specifications/
+Luxfer,S40 (EU),P3403V|Luxfer 40,aluminum,pony|stage,5.7,207,https://www.luxfercylinders.com/specifications/
+Luxfer,S80 (EU),P3404V|P3405V|Luxfer 80,aluminum,back_gas|stage,10.6,217,https://www.luxfercylinders.com/specifications/
