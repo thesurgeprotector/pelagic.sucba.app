@@ -11,7 +11,7 @@ Reference data about gear models that the Gear Locker autofills from. Dive compu
 
 ## BCD sub-categories
 
-Serge (2026-12-08): BCDs are grouped in the picker by `category` (`GearCatalogItem.Category`, column added in `20261208000200_gear_catalog_category.sql`), each section opening and closing, with one search across them:
+Serge (2026-12-08): BCDs are grouped in the picker by `category` (`GearCatalogItem.Category`, column added in `20261208000200_gear_catalog_category.sql`), each section opening and closing, with one search across them. Inside every kind (computers too), each maker is a row that opens to show its models (Serge, 2026-12-09); search results start open:
 
 - `bcd`: all-in-one BCD (jacket, back-inflate, hybrid).
 - `wing`: a wing, or a wing sold as a system with its plate and harness (Halcyon Eclipse, Hollis ST Elite System, xDeep NX Zen).

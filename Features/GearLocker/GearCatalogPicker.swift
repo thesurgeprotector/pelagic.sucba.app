@@ -12,12 +12,13 @@ struct GearCatalogPicker: View {
     @Environment(\.dismiss) private var dismiss
     @State private var state: LoadState = .loading
     @State private var search = ""
-    /// Sub-categories the diver opened to browse. All start closed so the
-    /// four headings fit on one screen.
-    @State private var expanded: Set<GearCatalogItem.Category> = []
-    /// Sub-categories the diver closed while searching. Search results
-    /// start open; this resets whenever the search text changes.
-    @State private var closedWhileSearching: Set<GearCatalogItem.Category> = []
+    /// Sub-categories and makers the diver opened to browse (keys from
+    /// `key(_:)`). Everything starts closed: the list shows sub-categories,
+    /// then makers, and each maker's models open under it (Serge, 2026-12-09).
+    @State private var opened: Set<String> = []
+    /// What the diver closed while searching. Search results start open;
+    /// this resets whenever the search text changes.
+    @State private var closedWhileSearching: Set<String> = []
 
     enum LoadState {
         case loading
@@ -81,28 +82,18 @@ struct GearCatalogPicker: View {
             }
             ForEach(groups) { group in
                 if let category = group.category {
-                    // BCDs: one section per sub-category that opens and closes.
-                    let open = searching ? !closedWhileSearching.contains(category) : expanded.contains(category)
+                    // BCDs: one section per sub-category that opens and closes,
+                    // its makers inside.
+                    let open = isOpen(Self.key(category), searching: searching)
                     Section {
-                        if open {
-                            ForEach(group.makers) { maker in
-                                MakerLabel(name: maker.name)
-                                ForEach(maker.items) { row($0, showMaker: false) }
-                            }
-                        }
+                        if open { makers(group, searching: searching) }
                     } header: {
                         CategoryHeader(category: category, count: group.count, open: open) {
-                            withAnimation(.snappy) { toggle(category, searching: searching) }
+                            toggle(Self.key(category), searching: searching)
                         }
                     }
-                } else if searching {
-                    ForEach(group.makers.flatMap(\.items)) { row($0, showMaker: true) }
                 } else {
-                    ForEach(group.makers) { maker in
-                        Section(maker.name) {
-                            ForEach(maker.items) { row($0, showMaker: true) }
-                        }
-                    }
+                    Section { makers(group, searching: searching) }
                 }
             }
             Section {
@@ -114,11 +105,35 @@ struct GearCatalogPicker: View {
         .onChange(of: search) { closedWhileSearching = [] }
     }
 
-    private func toggle(_ category: GearCatalogItem.Category, searching: Bool) {
-        if searching {
-            if closedWhileSearching.remove(category) == nil { closedWhileSearching.insert(category) }
-        } else {
-            if expanded.remove(category) == nil { expanded.insert(category) }
+    /// Each maker as a row that opens to show its models.
+    @ViewBuilder
+    private func makers(_ group: GearCatalog.Group, searching: Bool) -> some View {
+        ForEach(group.makers) { maker in
+            let key = Self.key(group, maker)
+            let open = isOpen(key, searching: searching)
+            MakerRow(name: maker.name, count: maker.items.count, open: open) {
+                toggle(key, searching: searching)
+            }
+            if open {
+                ForEach(maker.items) { row($0, showMaker: false).padding(.leading, 12) }
+            }
+        }
+    }
+
+    static func key(_ category: GearCatalogItem.Category) -> String { "category:\(category.rawValue)" }
+    static func key(_ group: GearCatalog.Group, _ maker: GearCatalog.Maker) -> String { "maker:\(group.id)|\(maker.name)" }
+
+    private func isOpen(_ key: String, searching: Bool) -> Bool {
+        searching ? !closedWhileSearching.contains(key) : opened.contains(key)
+    }
+
+    private func toggle(_ key: String, searching: Bool) {
+        withAnimation(.snappy) {
+            if searching {
+                if closedWhileSearching.remove(key) == nil { closedWhileSearching.insert(key) }
+            } else {
+                if opened.remove(key) == nil { opened.insert(key) }
+            }
         }
     }
 
@@ -212,18 +227,35 @@ private struct CategoryHeader: View {
     }
 }
 
-/// A maker's name above its models inside a sub-category.
-private struct MakerLabel: View {
+/// A maker in the picker: tap to show or hide its models.
+private struct MakerRow: View {
     let name: String
+    let count: Int
+    let open: Bool
+    let toggle: () -> Void
 
     var body: some View {
-        Text(name)
-            .font(.footnote.weight(.semibold))
-            .foregroundStyle(.secondary)
-            .listRowBackground(Color.clear)
-            .listRowSeparator(.hidden)
-            .padding(.top, 4)
-            .accessibilityAddTraits(.isHeader)
+        Button(action: toggle) {
+            HStack(spacing: 8) {
+                Text(name)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Spacer()
+                Text("\(count)")
+                    .font(.caption.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tint)
+                    .rotationEffect(.degrees(open ? 90 : 0))
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(name))
+        .accessibilityValue(Text(open ? "Open, \(count) models" : "Closed, \(count) models"))
+        .accessibilityHint(Text(open ? "Hides the models" : "Shows the models"))
     }
 }
 
