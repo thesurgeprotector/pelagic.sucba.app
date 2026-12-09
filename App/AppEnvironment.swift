@@ -21,18 +21,29 @@ final class AppEnvironment {
     let photos: PhotoStore
     /// The diver's own name, photo and certifications.
     let diver: DiverProfileStore
+    /// Optional account (Sign in with Apple or email). Needed only for sync.
+    let auth: AuthService
+    /// Keeps this device in step with Supabase while signed in.
+    let sync: SyncEngine
     /// Set when the on-disk store could not open and dives are kept in
     /// memory for this session. The logbook shows an error state.
     let storageError: (any Error)?
 
-    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), storageError: (any Error)? = nil) {
+    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, storageError: (any Error)? = nil) {
         self.entitlements = entitlements
         self.backend = backend
         self.dives = dives
         self.preferences = preferences
         self.photos = photos
         self.diver = diver
+        self.auth = auth ?? AuthService(provider: nil)
+        self.sync = sync ?? SyncEngine(dives: dives, diver: diver, photos: photos, stateURL: nil, makeRemote: nil)
         self.storageError = storageError
+    }
+
+    /// Restores the saved sign-in. Sync follows `auth.account` (see `PelagicApp`).
+    func start() async {
+        await auth.start()
     }
 
     static func live(bundle: Bundle = .main) -> AppEnvironment {
@@ -44,19 +55,32 @@ final class AppEnvironment {
             dives = DiveStore.inMemory()
             storageError = error
         }
+        let backend = loadBackend(from: bundle)
+        let photos = (try? PhotoStore.live()) ?? .temporary()
+        let diver = DiverProfileStore.live()
+        var auth: AuthService?
+        var sync: SyncEngine?
+        if case .ready(let supabase) = backend {
+            auth = AuthService(provider: supabase.authProvider)
+            sync = SyncEngine(dives: dives, diver: diver, photos: photos, stateURL: SyncEngine.defaultStateURL()) { userID in
+                supabase.syncRemote(userID: userID)
+            }
+        }
         return AppEnvironment(
             entitlements: .defaultForBuild(),
-            backend: loadBackend(from: bundle),
+            backend: backend,
             dives: dives,
             preferences: PreferencesStore(),
-            photos: (try? PhotoStore.live()) ?? .temporary(),
-            diver: .live(),
+            photos: photos,
+            diver: diver,
+            auth: auth,
+            sync: sync,
             storageError: storageError
         )
     }
 
     /// For Xcode Previews and tests: Pro on (unless `tier` says otherwise), no backend, in-memory dives.
-    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver) -> AppEnvironment {
+    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver, auth: AuthService.State = .signedOut, sync: SyncEngine.Status = .signedOut) -> AppEnvironment {
         let preferences = PreferencesStore(defaults: UserDefaults(suiteName: "preview")!)
         preferences.units = units
         return AppEnvironment(
@@ -64,7 +88,9 @@ final class AppEnvironment {
             backend: .unavailable(.fileMissing),
             dives: DiveStore.inMemory(seed: seed),
             preferences: preferences,
-            diver: .temporary(diver)
+            diver: .temporary(diver),
+            auth: AuthService(previewState: auth),
+            sync: .preview(sync, lastSyncedAt: sync == .idle ? .now.addingTimeInterval(-300) : nil)
         )
     }
 

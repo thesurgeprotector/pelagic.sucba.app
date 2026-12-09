@@ -14,9 +14,15 @@ let package = Package(
     products: [
         .library(name: "PelagicKit", targets: ["PelagicKit"]),
     ],
+    dependencies: [
+        // Supabase client: Auth, PostgREST (database) and Storage. Approved
+        // by Serge on 2026-12-06. Stay on 2.x until 3.0 is stable.
+        .package(url: "https://github.com/supabase/supabase-swift.git", from: "2.55.0"),
+    ],
     targets: [
         .target(
             name: "PelagicKit",
+            dependencies: [.product(name: "Supabase", package: "supabase-swift")],
             // Subdivisions.json: state/province lists from Unicode CLDR
             // (Unicode License v3, notice in CLDR-LICENSE.txt).
             resources: [.process("Resources")]

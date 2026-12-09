@@ -13,8 +13,11 @@ public final class DiveRecord {
     public var startTime: Date
     public var manualNumber: Int?
     public var siteName: String
-    /// Last local change, for sync.
+    /// Last change, for sync (millisecond precision, see `SyncCoding`).
     public var updatedAt: Date
+    /// The `updatedAt` the server last confirmed. When it differs from
+    /// `updatedAt` the dive has changes to push. Nil: never synced.
+    public var syncedAt: Date?
     @Attribute(.externalStorage) public var payload: Data
 
     public init(_ log: DiveLog, updatedAt: Date = .now) {
@@ -22,7 +25,7 @@ public final class DiveRecord {
         self.startTime = log.startTime
         self.manualNumber = log.manualNumber
         self.siteName = log.location.siteName
-        self.updatedAt = updatedAt
+        self.updatedAt = SyncCoding.truncated(updatedAt)
         self.payload = (try? DiveRecord.encoder.encode(log)) ?? Data()
     }
 
@@ -38,7 +41,7 @@ public final class DiveRecord {
         startTime = log.startTime
         manualNumber = log.manualNumber
         siteName = log.location.siteName
-        updatedAt = date
+        updatedAt = SyncCoding.truncated(date)
         if let data = try? DiveRecord.encoder.encode(log) { payload = data }
     }
 
@@ -60,23 +63,33 @@ public final class GearLockerRecord {
     public var kindRaw: String
     public var name: String
     public var addedAt: Date
+    /// Last change, for sync. Nil on items from before sync: treated as
+    /// `addedAt`.
+    public var updatedAt: Date?
+    /// The `updatedAt` the server last confirmed (see `DiveRecord.syncedAt`).
+    public var syncedAt: Date?
     /// `GearDetails` as JSON: maker, model, serial, dates, warranty and
     /// service schedule. Optional so stores from before it existed migrate.
     public var detailsData: Data?
 
-    public init(_ item: GearLockerItem) {
+    public init(_ item: GearLockerItem, updatedAt: Date = .now) {
         self.id = item.id
         self.kindRaw = item.kind.rawValue
         self.name = item.name
         self.addedAt = item.addedAt
+        self.updatedAt = SyncCoding.truncated(updatedAt)
         self.detailsData = try? JSONEncoder().encode(item.details)
     }
 
-    public func update(_ item: GearLockerItem) {
+    public func update(_ item: GearLockerItem, at date: Date = .now) {
         kindRaw = item.kind.rawValue
         name = item.name
         detailsData = try? JSONEncoder().encode(item.details)
+        updatedAt = SyncCoding.truncated(date)
     }
+
+    /// When this item last changed.
+    public var modifiedAt: Date { updatedAt ?? addedAt }
 
     public var item: GearLockerItem {
         var item = GearLockerItem(id: id, kind: GearKind(rawValue: kindRaw) ?? .other, name: name, addedAt: addedAt)
@@ -93,10 +106,35 @@ public final class LogbookSettings {
     /// Number given to the first dive. See `DiveNumbering`.
     public var startingNumber: Int
     public var updatedAt: Date
+    /// The `updatedAt` the server last confirmed (see `DiveRecord.syncedAt`).
+    public var syncedAt: Date?
 
     public init(startingNumber: Int = DiveNumbering.defaultStartingNumber, updatedAt: Date = .now) {
         self.startingNumber = startingNumber
-        self.updatedAt = updatedAt
+        self.updatedAt = SyncCoding.truncated(updatedAt)
     }
+}
+
+/// A local delete still to be pushed, so other devices delete it too.
+/// Removed once the server has it.
+@Model
+public final class SyncTombstone {
+    @Attribute(.unique) public var key: String
+    public var tableRaw: String
+    /// The deleted object's id. (Not `objectID`: SwiftData models are Core
+    /// Data objects underneath, and that name is taken.)
+    public var targetID: UUID
+    public var deletedAt: Date
+
+    public init(table: SyncTable, id: UUID, deletedAt: Date = .now) {
+        self.key = Self.key(table, id)
+        self.tableRaw = table.rawValue
+        self.targetID = id
+        self.deletedAt = SyncCoding.truncated(deletedAt)
+    }
+
+    public var table: SyncTable? { SyncTable(rawValue: tableRaw) }
+
+    static func key(_ table: SyncTable, _ id: UUID) -> String { "\(table.rawValue)/\(id.uuidString)" }
 }
 #endif
