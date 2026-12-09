@@ -16,7 +16,7 @@ struct MeasureField: View {
         VStack(alignment: .trailing, spacing: 4) {
             LabeledContent(title) {
                 HStack(spacing: 4) {
-                    TextField("–", value: displayBinding, format: .number.precision(.fractionLength(0...1)))
+                    TextField("–", value: displayBinding, format: .number.precision(.fractionLength(0...(kind == .pressure ? 0 : 1))))
                         .keyboardType(.decimalPad)
                         .multilineTextAlignment(.trailing)
                     Text(units.symbol(for: kind))

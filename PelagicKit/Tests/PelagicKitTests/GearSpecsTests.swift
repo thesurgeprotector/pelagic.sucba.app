@@ -53,6 +53,17 @@ struct GearSpecsTests {
         #expect(specs.gas.oxygen == 36)
     }
 
+    @Test func techGasAfterNitroxKeepsTheMixWhole() {
+        var specs = GearSpecs()
+        specs.setNitrox(true)
+        specs.setTechGas(true)
+        #expect(specs.gas.oxygen == 32 && specs.gas.nitrogen == 68 && specs.gas.addsUp)
+        specs.gas.nitrogen = 50
+        specs.setTechGas(false)
+        specs.setTechGas(true)
+        #expect(specs.gas.nitrogen == 50)
+    }
+
     @Test func gasTotalsAndBalance() {
         let trimix = TankGas(oxygen: 18, nitrogen: 37, helium: 45)
         #expect(trimix.total == 100 && trimix.addsUp)
@@ -196,7 +207,7 @@ struct GearSpecsTests {
         #expect(linked.specs.airIntegration && linked.specs.airIntegrationPartnerID == pc.id)
 
         // Saving again changes nothing, and the regulator's side agrees.
-        let locker = applying(pc, to: [pc, reg])
+        let locker = [pc] + updates
         #expect(AirIntegration.updates(for: pc, in: locker).isEmpty)
         let savedReg = try #require(locker.first { $0.id == reg.id })
         #expect(AirIntegration.updates(for: savedReg, in: locker).isEmpty)

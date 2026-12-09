@@ -77,6 +77,13 @@ extension GearSpecs {
         if on, gas.oxygen == nil { gas.oxygen = TankGas.defaultNitroxOxygen }
     }
 
+    /// Turns the tech gas rows on or off. Turning them on keeps a nitrox
+    /// mix whole: an empty nitrogen row gets the balance.
+    public mutating func setTechGas(_ on: Bool) {
+        techGas = on
+        if on, gas.oxygen != nil, gas.nitrogen == nil { gas.nitrogen = gas.nitrogenBalance }
+    }
+
     /// A short label for the gas, e.g. "EAN32", "Tx 18/45" or "Air"; nil
     /// when nothing is set.
     public var gasLabel: String? {

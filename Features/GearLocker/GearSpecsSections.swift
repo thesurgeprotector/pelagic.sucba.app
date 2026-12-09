@@ -126,7 +126,6 @@ struct ValveConnectionRows: View {
         )) {
             ForEach(ValveConnection.allCases, id: \.self) { Text($0.title).tag($0) }
         }
-        .pickerStyle(.segmented)
         Toggle("DIN/Yoke Adaptor", isOn: $specs.hasAdaptor)
     }
 }
@@ -182,7 +181,7 @@ struct TankGasSection: View {
                 LabeledContent("Nitrogen", value: percent(specs.gas.nitrogenBalance))
             }
             Toggle("Tech Gas", isOn: Binding(get: { specs.techGas }, set: { on in
-                withAnimation { specs.techGas = on }
+                withAnimation { specs.setTechGas(on) }
             }))
             .disabled(!techAccess.canEdit)
             if specs.techGas {
