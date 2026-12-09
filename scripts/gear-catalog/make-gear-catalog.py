@@ -1,0 +1,125 @@
+# Builds the gear catalog from the hand-kept sources in this folder:
+#   dive-computers.csv  one row per model (manufacturer, model, aliases, form_factor, connection)
+#   brands.json         facts that hold for a whole brand (warranty, service), each with a source
+#
+# Writes:
+#   PelagicKit/Sources/PelagicKit/Resources/GearCatalog.json   bundled in the app (offline autofill)
+#   supabase/migrations/20261208000100_gear_catalog_seed.sql   the same rows for Supabase
+#
+# Run from the repository root:
+#   python3 -I scripts/gear-catalog/make-gear-catalog.py
+#
+# Ids are UUID v5 of "kind|manufacturer|model" (lowercased) in NAMESPACE below,
+# so the app bundle and the database always agree and re-running never
+# changes an id. Renaming a model changes its id: add the old name to
+# aliases instead, unless the model was entered wrong.
+#
+# Model names and connections come from docs/dive-computer-support.md
+# (libdivecomputer's BLE list, plus Garmin Descent and Suunto Ocean/Nautic,
+# which have no direct protocol). Never add a warranty or service value
+# without a source from the maker.
+import csv, json, os, sys, uuid
+
+NAMESPACE = uuid.UUID("6f1d3c2e-8b4a-5e9f-a1c7-3d2b0e4f5a61")
+VERIFIED_ON = "2026-12-07"
+FORM_FACTORS = {"wrist", "watch", "console", "hud", "handset"}
+CONNECTIONS = {"ble", "cable", "file", "none"}
+
+here = os.path.dirname(os.path.abspath(__file__))
+root = os.path.dirname(os.path.dirname(here))
+
+
+def item_id(kind, manufacturer, model):
+    return str(uuid.uuid5(NAMESPACE, f"{kind}|{manufacturer}|{model}".lower()))
+
+
+def load():
+    brands = json.load(open(os.path.join(here, "brands.json"), encoding="utf-8"))
+    brands.pop("_comment", None)
+    items = []
+    with open(os.path.join(here, "dive-computers.csv"), encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            manufacturer, model = row["manufacturer"].strip(), row["model"].strip()
+            form = row["form_factor"].strip() or None
+            connection = row["connection"].strip() or None
+            assert form is None or form in FORM_FACTORS, (model, form)
+            assert connection is None or connection in CONNECTIONS, (model, connection)
+            brand = brands.get(manufacturer, {})
+            item = {
+                "id": item_id("computer", manufacturer, model),
+                "kind": "computer",
+                "manufacturer": manufacturer,
+                "model": model,
+                "aliases": [a.strip() for a in row["aliases"].split("|") if a.strip()],
+                "formFactor": form,
+                "connection": connection,
+                "warrantyMonths": brand.get("warranty_months"),
+                "warrantyLifetime": bool(brand.get("warranty_lifetime", False)),
+                "serviceTitle": brand.get("service_title"),
+                "serviceIntervalMonths": brand.get("service_interval_months"),
+                "serviceIntervalDives": brand.get("service_interval_dives"),
+                "notes": brand.get("notes"),
+                "photo": None,
+                "sources": brand.get("sources", []),
+                "verifiedOn": VERIFIED_ON if brand.get("sources") else None,
+                "isPlaceholder": False,
+            }
+            has_fact = item["warrantyMonths"] or item["warrantyLifetime"] or item["serviceIntervalMonths"] or item["serviceIntervalDives"]
+            assert not has_fact or item["sources"], f"{manufacturer}: a warranty or service value needs a source"
+            items.append({k: v for k, v in item.items() if v is not None})
+    ids = [i["id"] for i in items]
+    assert len(ids) == len(set(ids)), "duplicate model"
+    items.sort(key=lambda i: (i["kind"], i["manufacturer"].casefold(), i["model"].casefold()))
+    return items
+
+
+def sql_text(value):
+    if value is None:
+        return "null"
+    return "'" + str(value).replace("'", "''") + "'"
+
+
+def sql_array(values):
+    return "array[" + ", ".join(sql_text(v) for v in values) + "]::text[]" if values else "'{}'::text[]"
+
+
+def write_sql(items, path):
+    cols = ["id", "kind", "manufacturer", "model", "aliases", "form_factor", "connection",
+            "warranty_months", "warranty_lifetime", "service_title", "service_interval_months",
+            "service_interval_dives", "notes", "sources", "verified_on", "is_placeholder"]
+    rows = []
+    for i in items:
+        rows.append("  (" + ", ".join([
+            sql_text(i["id"]), sql_text(i["kind"]), sql_text(i["manufacturer"]), sql_text(i["model"]),
+            sql_array(i.get("aliases", [])), sql_text(i.get("formFactor")), sql_text(i.get("connection")),
+            str(i["warrantyMonths"]) if "warrantyMonths" in i else "null",
+            "true" if i.get("warrantyLifetime") else "false",
+            sql_text(i.get("serviceTitle")),
+            str(i["serviceIntervalMonths"]) if "serviceIntervalMonths" in i else "null",
+            str(i["serviceIntervalDives"]) if "serviceIntervalDives" in i else "null",
+            sql_text(i.get("notes")),
+            sql_text(json.dumps(i.get("sources", []))) + "::jsonb",
+            sql_text(i.get("verifiedOn")), "false",
+        ]) + ")")
+    update = ", ".join(f"{c} = excluded.{c}" for c in cols[1:])
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("-- Gear catalog seed: dive computers.\n")
+        f.write("-- GENERATED by scripts/gear-catalog/make-gear-catalog.py from the CSV and\n")
+        f.write("-- brands.json next to it. Do not edit by hand; edit the sources and re-run.\n\n")
+        f.write(f"insert into public.gear_catalog_items ({', '.join(cols)}) values\n")
+        f.write(",\n".join(rows))
+        f.write(f"\non conflict (id) do update set {update}, updated_at = now();\n")
+
+
+def main():
+    items = load()
+    out = os.path.join(root, "PelagicKit/Sources/PelagicKit/Resources/GearCatalog.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump({"version": 1, "items": items}, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+    write_sql(items, os.path.join(root, "supabase/migrations/20261208000100_gear_catalog_seed.sql"))
+    print(len(items), "items")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

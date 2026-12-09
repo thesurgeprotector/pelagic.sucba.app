@@ -27,6 +27,7 @@ struct GearEditor: View {
 
     var body: some View {
         Form {
+            GearPhotoHeader(item: $item)
             Section {
                 TextField("Name, e.g. Main regulator", text: $item.name)
                 Picker("Category", selection: kindBinding) {
@@ -36,6 +37,7 @@ struct GearEditor: View {
                     LabeledContent("Dives", value: (GearLockerItem.diveCounts(in: dives)[item.id] ?? 0).formatted())
                 }
             }
+            GearCatalogSection(item: $item)
             Section("Details") {
                 TextField("Manufacturer", text: $item.manufacturer)
                 TextField("Model", text: $item.model)
@@ -94,6 +96,7 @@ struct GearEditor: View {
             get: { item.kind },
             set: { newKind in
                 let wasSuggested = item.maintenance.map(\.title) == GearMaintenance.suggestedTasks(for: item.kind).map(\.title)
+                if newKind != item.kind { item.catalogItemID = nil }
                 item.kind = newKind
                 if item.maintenance.isEmpty || wasSuggested {
                     item.maintenance = GearMaintenance.suggestedTasks(for: newKind)
