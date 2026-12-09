@@ -1,23 +1,34 @@
 {
-  "_comment": "Facts that apply to every model of a brand. Only add a value with a source from the maker. Leave it out when unknown: the app then says to check the manual.",
-  "Shearwater": {
-    "warranty_months": 24,
-    "sources": ["https://www.shearwater.com/pages/warranty"],
-    "notes": "2-year worldwide warranty; it stays with the computer if it is sold."
+  "_comment": "Facts that apply to every model of a brand. Only add a value with a source from the maker. Leave it out when unknown: the app then says to check the manual. Facts are per kind of gear: a maker's computer warranty says nothing about its BCDs.",
+  "computer": {
+    "Shearwater": {
+      "warranty_months": 24,
+      "sources": [
+        "https://www.shearwater.com/pages/warranty"
+      ],
+      "notes": "2-year worldwide warranty; it stays with the computer if it is sold."
+    },
+    "Suunto": {
+      "warranty_months": 24,
+      "sources": [
+        "https://us.suunto.com/pages/sports-watches-dive-computers-precision-instruments-and-field-compasses"
+      ],
+      "notes": "2 years for dive computers; Suunto lists 5 years for the depth or pressure sensor."
+    },
+    "Mares": {
+      "warranty_months": 24,
+      "sources": [
+        "https://www.mares.com/shop/warranty"
+      ],
+      "notes": "2 years from purchase; report a defect within two months of finding it."
+    },
+    "Garmin": {
+      "warranty_months": 12,
+      "sources": [
+        "https://static.garmin.com/shared/aus/HTML/_pages/support-warranty.html"
+      ],
+      "notes": "Garmin's standard 1-year limited warranty; consumer law in some countries (e.g. the EU) gives longer."
+    }
   },
-  "Suunto": {
-    "warranty_months": 24,
-    "sources": ["https://us.suunto.com/pages/sports-watches-dive-computers-precision-instruments-and-field-compasses"],
-    "notes": "2 years for dive computers; Suunto lists 5 years for the depth or pressure sensor."
-  },
-  "Mares": {
-    "warranty_months": 24,
-    "sources": ["https://www.mares.com/shop/warranty"],
-    "notes": "2 years from purchase; report a defect within two months of finding it."
-  },
-  "Garmin": {
-    "warranty_months": 12,
-    "sources": ["https://static.garmin.com/shared/aus/HTML/_pages/support-warranty.html"],
-    "notes": "Garmin's standard 1-year limited warranty; consumer law in some countries (e.g. the EU) gives longer."
-  }
+  "bcd": {}
 }

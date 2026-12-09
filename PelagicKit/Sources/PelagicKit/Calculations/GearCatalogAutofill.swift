@@ -34,10 +34,11 @@ public enum GearCatalogAutofill {
     }
 
     /// The schedule a new item of this model starts with: the maker's
-    /// service task if the catalog has one, else the kind's suggestion.
+    /// service task if the catalog has one, else the suggestion for its kind
+    /// and sub-category (none for a bare backplate).
     public static func suggestedSchedule(for model: GearCatalogItem) -> [MaintenanceTask] {
         if let service = model.serviceTask { return [service] }
-        return GearMaintenance.suggestedTasks(for: model.kind)
+        return GearMaintenance.suggestedTasks(for: model.kind, category: model.category)
     }
 
     /// The name an earlier pick filled in, so picking again can replace it.
