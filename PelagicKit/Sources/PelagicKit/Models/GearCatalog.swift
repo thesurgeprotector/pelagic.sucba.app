@@ -17,7 +17,7 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
     public var model: String
     /// Other spellings, e.g. libdivecomputer's name or a variant.
     public var aliases: [String]
-    /// Sub-category within the kind (BCDs only, for now). Nil when the kind
+    /// Sub-category within the kind (BCDs and regulators, for now). Nil when the kind
     /// has none, or for a value from a newer catalog.
     public var category: Category?
     public var formFactor: FormFactor?
@@ -38,7 +38,8 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
     /// A made-up row for previews and tests; never shown as real.
     public var isPlaceholder: Bool
 
-    /// Sub-categories the picker groups a kind by (Serge, 2026-12-08).
+    /// Sub-categories the picker groups a kind by (Serge: BCDs 2026-12-08,
+    /// regulators 2026-12-09).
     /// Raw values match `gear_catalog_items.category`.
     public enum Category: String, Codable, Sendable, CaseIterable, Hashable {
         /// All-in-one BCD: jacket, back-inflate or hybrid.
@@ -50,10 +51,23 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         /// Anything else that holds a diver up: water ballast (Avelo),
         /// sidemount rigs.
         case other
+        /// Regulator: first and second stage sold together.
+        case set
+        /// Regulator: a first stage on its own.
+        case firstStage = "first_stage"
+        /// Regulator: a second stage on its own.
+        case secondStage = "second_stage"
+        /// Regulator: an alternate air source (octopus or inflator-regulator).
+        case octopus
 
-        /// The order the picker shows them in.
+        /// The sub-categories of a kind, in the order the picker shows them.
+        /// Empty for kinds without sub-categories.
         public static func ordered(for kind: GearKind) -> [Category] {
-            kind == .bcd ? allCases : []
+            switch kind {
+            case .bcd: [.bcd, .wing, .backplate, .other]
+            case .regulator: [.set, .firstStage, .secondStage, .octopus]
+            case .computer, .tank, .suit, .camera, .other: []
+            }
         }
     }
 

@@ -263,6 +263,39 @@ struct GearCatalogTests {
         #expect(all.allSatisfy { $0.warranty == nil })
     }
 
+    // MARK: Regulator sub-categories
+
+    @Test func regulatorsGroupBySetThenStagesThenOctopus() {
+        #expect(GearCatalogItem.Category.ordered(for: .regulator) == [.set, .firstStage, .secondStage, .octopus])
+        let regs = GearCatalog(items: [
+            GearCatalogItem(kind: .regulator, manufacturer: "Maker A (placeholder)", model: "Octo 1", category: .octopus, isPlaceholder: true),
+            GearCatalogItem(kind: .regulator, manufacturer: "Maker A (placeholder)", model: "First 1/Second 1", category: .set, isPlaceholder: true),
+            GearCatalogItem(kind: .regulator, manufacturer: "Maker A (placeholder)", model: "First 1", category: .firstStage, isPlaceholder: true),
+            GearCatalogItem(kind: .regulator, manufacturer: "Maker A (placeholder)", model: "Second 1", category: .secondStage, isPlaceholder: true),
+        ])
+        #expect(regs.browse("", kind: .regulator).map(\.category) == [.set, .firstStage, .secondStage, .octopus])
+        // "first 1" finds the first stage and the set that contains it.
+        #expect(regs.browse("first 1", kind: .regulator).map(\.category) == [.set, .firstStage])
+    }
+
+    @Test func regulatorCategoryRawValuesMatchTheDatabase() {
+        #expect(GearCatalogItem.Category.firstStage.rawValue == "first_stage")
+        #expect(GearCatalogItem.Category.secondStage.rawValue == "second_stage")
+        #expect(GearCatalogItem.Category.set.rawValue == "set")
+        #expect(GearCatalogItem.Category.octopus.rawValue == "octopus")
+    }
+
+    @Test func bundledRegulatorsAllHaveASubCategory() throws {
+        let catalog = try GearCatalog.loadBundled()
+        let all = catalog.items(of: .regulator)
+        #expect(all.count >= 100)
+        #expect(all.allSatisfy { $0.category.map(GearCatalogItem.Category.ordered(for: .regulator).contains) ?? false })
+        #expect(catalog.browse("", kind: .regulator).map(\.category) == [.set, .firstStage, .secondStage, .octopus])
+        #expect(catalog.search("mk25 s620", kind: .regulator).first?.model == "MK25 EVO/S620 Ti")
+        #expect(catalog.match("Aqualung Legend", kind: .regulator)?.model == "Leg3nd")
+        #expect(all.allSatisfy { $0.warranty == nil })
+    }
+
     // MARK: Locker link storage
 
     @Test func lockerItemKeepsItsCatalogLink() throws {

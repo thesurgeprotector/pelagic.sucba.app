@@ -245,7 +245,7 @@ struct GearCard: View {
         if let suit = gear.suit, suit.kind != .none { result.append((Labels.suit(suit, units: units), Image("GearWetsuit"))) }
         if let weight = gear.weightKilograms { result.append((Formatting.measure(weight, .weight, units), Image(systemName: "scalemass"))) }
         if !gear.bcd.isEmpty { result.append((gear.bcd, Image("GearBCD"))) }
-        if !gear.regulator.isEmpty { result.append((gear.regulator, Image(systemName: "wind"))) }
+        if !gear.regulator.isEmpty { result.append((gear.regulator, Image("GearRegulator"))) }
         for computer in gear.computers { result.append((computer, Image(systemName: "applewatch"))) }
         for camera in gear.cameras { result.append((camera, Image(systemName: "camera.fill"))) }
         for other in gear.other { result.append((other, Image(systemName: Self.symbol(forOther: other)))) }

@@ -71,6 +71,25 @@ exception when check_violation then
   raise notice 'ok: a sub-category on another kind is refused';
 end $$;
 
+-- Regulator sub-categories (Serge, 2026-12-09).
+select pg_temp.check(
+  (select count(*) >= 100 from public.gear_catalog_items where kind = 'regulator'),
+  'the regulator seed is loaded');
+
+select pg_temp.check(
+  not exists (select 1 from public.gear_catalog_items where kind = 'regulator' and category is null)
+  and (select count(distinct category) = 4 from public.gear_catalog_items where kind = 'regulator'),
+  'every seeded regulator has one of the four sub-categories, and all four are used');
+
+do $$
+begin
+  insert into public.gear_catalog_items (id, kind, manufacturer, model, category)
+  values (gen_random_uuid(), 'regulator', 'Maker (placeholder)', 'Model 5', 'wing');
+  raise exception 'FAILED: a BCD sub-category on a regulator is refused';
+exception when check_violation then
+  raise notice 'ok: a BCD sub-category on a regulator is refused';
+end $$;
+
 -- A photo needs a credit and licence.
 do $$
 begin

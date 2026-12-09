@@ -1,6 +1,7 @@
 # Builds the gear catalog from the hand-kept sources in this folder:
 #   dive-computers.csv  one row per model (manufacturer, model, aliases, form_factor, connection)
 #   bcds.csv            one row per model (manufacturer, model, aliases, category)
+#   regulators.csv      one row per model (manufacturer, model, aliases, category)
 #   brands.json         facts that hold for a whole brand, per kind of gear
 #                       (warranty, service), each with a source
 #
@@ -8,6 +9,7 @@
 #   PelagicKit/Sources/PelagicKit/Resources/GearCatalog.json       bundled in the app (offline autofill)
 #   supabase/migrations/20261208000100_gear_catalog_seed.sql       dive computers for Supabase
 #   supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql   BCDs, wings, backplates, other
+#   supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql   regulators
 #
 # Run from the repository root:
 #   python3 -I scripts/gear-catalog/make-gear-catalog.py
@@ -29,13 +31,19 @@ FORM_FACTORS = {"wrist", "watch", "console", "hud", "handset"}
 CONNECTIONS = {"ble", "cable", "file", "none"}
 # BCD sub-categories (Serge, 2026-12-08): all-in-one BCDs, wings, backplates
 # (and harnesses), and other (water ballast such as Avelo, sidemount rigs).
-CATEGORIES = {"bcd": {"bcd", "wing", "backplate", "other"}}
+# Regulator sub-categories (Serge, 2026-12-09): sets (first + second
+# stage), first stages, second stages, and octopuses (alternate air).
+CATEGORIES = {
+    "bcd": {"bcd", "wing", "backplate", "other"},
+    "regulator": {"set", "first_stage", "second_stage", "octopus"},
+}
 
 # One CSV per kind, and the seed migration its rows go to. A kind's seed
 # only lists the columns that existed when its migration was written.
 SOURCES = [
     ("computer", "dive-computers.csv", "supabase/migrations/20261208000100_gear_catalog_seed.sql", "dive computers", False),
     ("bcd", "bcds.csv", "supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql", "BCDs, wings, backplates and other buoyancy systems", True),
+    ("regulator", "regulators.csv", "supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql", "regulator sets, first stages, second stages and octopuses", True),
 ]
 
 here = os.path.dirname(os.path.abspath(__file__))

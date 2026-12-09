@@ -173,12 +173,17 @@ struct GearCatalogPicker: View {
         switch kind {
         case .computer: "Choose Your Computer"
         case .bcd: "Choose Your BCD"
+        case .regulator: "Choose Your Regulator"
         default: "Choose a Model"
         }
     }
 
     static func searchPrompt(_ kind: GearKind) -> LocalizedStringKey {
-        kind == .bcd ? "Search BCDs, wings, backplates" : "Search maker or model"
+        switch kind {
+        case .bcd: "Search BCDs, wings, backplates"
+        case .regulator: "Search regulators, stages, octopuses"
+        default: "Search maker or model"
+        }
     }
 }
 
@@ -217,13 +222,8 @@ private struct CategoryHeader: View {
         .accessibilityHint(Text(open ? "Closes the list" : "Opens the list"))
     }
 
-    static func title(_ category: GearCatalogItem.Category) -> LocalizedStringKey {
-        switch category {
-        case .bcd: "BCD (all-in-one)"
-        case .wing: "Wing"
-        case .backplate: "Backplate"
-        case .other: "Other"
-        }
+    static func title(_ category: GearCatalogItem.Category) -> String {
+        GearCatalogSection.categoryName(category)
     }
 }
 
@@ -283,7 +283,8 @@ private struct CatalogSearchField: View {
 
 /// The model's photo when we have a licensed one, otherwise an icon for
 /// its kind: for computers a watch for wrist-worn models and a gauge for
-/// the rest, the BCD drawing for BCDs, wings, backplates and other systems.
+/// the rest, the BCD vest for BCDs, wings, backplates and other systems,
+/// and a second stage for regulators.
 struct GearCatalogArtwork: View {
     let model: GearCatalogItem?
     /// The locker item's kind, used when no model is picked yet.
@@ -315,7 +316,9 @@ struct GearCatalogArtwork: View {
             Image("GearBCD").resizable().scaledToFit().padding(size * 0.24)
         case .suit:
             Image("GearWetsuit").resizable().scaledToFit().padding(size * 0.24)
-        case .regulator, .tank, .camera, .other:
+        case .regulator:
+            Image("GearRegulator").resizable().scaledToFit().padding(size * 0.22)
+        case .tank, .camera, .other:
             Image(systemName: "shippingbox")
         }
     }
@@ -387,7 +390,7 @@ struct GearCatalogSection: View {
                     if let notes = picked.notes {
                         Text(notes).font(.footnote).foregroundStyle(.secondary)
                     }
-                    if let category = picked.category, picked.kind == .bcd {
+                    if let category = picked.category {
                         LabeledContent("Type", value: Self.categoryName(category))
                     }
                     if let source = picked.sources.first {
@@ -424,6 +427,7 @@ struct GearCatalogSection: View {
         switch kind {
         case .computer: "Find Your Computer"
         case .bcd: "Find Your BCD, Wing or Backplate"
+        case .regulator: "Find Your Regulator"
         default: "Find Your Model"
         }
     }
@@ -434,6 +438,10 @@ struct GearCatalogSection: View {
         case .wing: String(localized: "Wing")
         case .backplate: String(localized: "Backplate")
         case .other: String(localized: "Other")
+        case .set: String(localized: "Sets (first + second stage)")
+        case .firstStage: String(localized: "First stages")
+        case .secondStage: String(localized: "Second stages")
+        case .octopus: String(localized: "Octopus")
         }
     }
 }

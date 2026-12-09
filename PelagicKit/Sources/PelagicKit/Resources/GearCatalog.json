@@ -2917,6 +2917,1339 @@
    "verifiedOn": "2026-12-07",
    "warrantyLifetime": false,
    "warrantyMonths": 24
+  },
+  {
+   "aliases": [
+    "ATX40"
+   ],
+   "category": "set",
+   "id": "88d72b80-8ba5-563e-8778-814860e5577d",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Apeks",
+   "model": "ATX",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "first_stage",
+   "id": "8c31c851-60cf-517e-957b-0b348f5b361b",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Apeks",
+   "model": "DS4",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "4ed49014-f0f1-5cbd-a8ad-c893cba739d0",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Apeks",
+   "model": "EVX200",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "beba124c-2f9d-5732-80f2-cbcb2d39588e",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Apeks",
+   "model": "MTX-RC",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "MTX-RC Octo"
+   ],
+   "category": "octopus",
+   "id": "7eded746-66fa-5bc4-8e19-70d328c3475a",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Apeks",
+   "model": "MTX-RC Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "452cfc53-4bd7-5379-a86f-df1e27a9abd9",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Apeks",
+   "model": "Sidemount Regulator Kit",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "TEK3 Regulator Set"
+   ],
+   "category": "set",
+   "id": "c93618af-99e3-5f30-b645-545a08bacfa7",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Apeks",
+   "model": "TEK3",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Tek3 LH + RH"
+   ],
+   "category": "first_stage",
+   "id": "5689c67f-0e8f-55bd-b9ef-89b13f45dd86",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Apeks",
+   "model": "TEK3 First Stages",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "c4ff8367-ada9-5242-951f-ffc0446fa6d9",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Apeks",
+   "model": "XL4 Ocea",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "XL4 Plus"
+   ],
+   "category": "set",
+   "id": "44b6b2dc-7924-51af-85c1-20031ef1b1eb",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Apeks",
+   "model": "XL4+",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "XTX40 DS4"
+   ],
+   "category": "set",
+   "id": "0bec08aa-5dd8-5c3a-8f17-c786dec189a9",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Apeks",
+   "model": "XTX40",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "XTX40 Octo"
+   ],
+   "category": "octopus",
+   "id": "322be618-e1d0-5d4c-80c6-17955cd19bd6",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Apeks",
+   "model": "XTX40 Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "139bf522-cac5-5247-afb4-a99eaa4ef326",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Apeks",
+   "model": "XTX50",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "octopus",
+   "id": "b27d3a11-07fe-543b-bbb3-11018f6a1897",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Aqualung",
+   "model": "ABS Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "df55e6d9-4f9e-58a2-b87d-f4479ef2d86c",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Aqualung",
+   "model": "Calypso",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "44e2a67f-32a7-5ea6-a681-9d50ebc61cba",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Aqualung",
+   "model": "Helix Compact Pro",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "octopus",
+   "id": "d8da5b45-874e-53fb-82eb-6bb3c6496138",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Aqualung",
+   "model": "Helix Compact Pro Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "66cef18f-583d-5cdd-bb2e-80b1bea2bc02",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Aqualung",
+   "model": "Helix Pro",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Legend"
+   ],
+   "category": "set",
+   "id": "4321650a-507e-5114-bd76-5473224d020a",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Aqualung",
+   "model": "Leg3nd",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Legend Elite"
+   ],
+   "category": "set",
+   "id": "c499eb14-eec0-5588-853b-e267253f3ca1",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Aqualung",
+   "model": "Leg3nd Elite",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Legend MBS"
+   ],
+   "category": "set",
+   "id": "071b83c7-7f26-5611-8052-12a56d9fc406",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Aqualung",
+   "model": "Leg3nd MBS",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Legend Octopus"
+   ],
+   "category": "octopus",
+   "id": "6bdb8328-2d83-57db-8237-36e660f13a95",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Aqualung",
+   "model": "Leg3nd Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "45e23376-fb64-5377-a3f2-c7ad69ecada4",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Aqualung",
+   "model": "Titan",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "de505e6d-3c0b-5c75-81a4-17ea75dbf343",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Atomic Aquatics",
+   "model": "B2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "b80012f0-af20-51e0-b3ee-3f37be4915dc",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Atomic Aquatics",
+   "model": "B2 Sealed",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "B2 Octopus"
+   ],
+   "category": "octopus",
+   "id": "73073124-5fcf-5c7a-9b2b-36f4ce35d87b",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Atomic Aquatics",
+   "model": "B2 Swivel Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "bdb084e4-9389-5c32-8d16-2ed05e1a4d4c",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Atomic Aquatics",
+   "model": "B2X",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "f6fae3b1-6fb7-506d-93b4-e342100d86d5",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Atomic Aquatics",
+   "model": "M1",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "SS1"
+   ],
+   "category": "octopus",
+   "id": "0b28db4b-d0a3-59a1-94c6-e615c5d2ec4c",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Atomic Aquatics",
+   "model": "SS1 Safe Second",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "T3"
+   ],
+   "category": "set",
+   "id": "dfad119f-2b13-5f88-80fd-8161de2de584",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Atomic Aquatics",
+   "model": "T3 Titanium",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "TFX"
+   ],
+   "category": "set",
+   "id": "449da9b3-61e5-5fae-83b9-6985538bd617",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Atomic Aquatics",
+   "model": "TFX Sealed",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "48a77572-37cb-5321-b0c9-a0468746ec0f",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Atomic Aquatics",
+   "model": "Z3",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "octopus",
+   "id": "c8ed5458-ee68-535d-be9a-779c2283e49a",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Atomic Aquatics",
+   "model": "Z3 Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "468a973e-932f-5f19-b814-d3c2d9db1002",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Atomic Aquatics",
+   "model": "Z3 Sealed",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Compact AC2"
+   ],
+   "category": "set",
+   "id": "4e7d40ca-cdf1-5704-8fa1-7cf6d61f9493",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Cressi",
+   "model": "AC2 Compact",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "6320a3f5-a7dc-5ff8-97a3-5c54e09e4366",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Cressi",
+   "model": "AC2/XS2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "17287b5a-1c26-5e85-a4fa-994ef6ea5e71",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Cressi",
+   "model": "AC5/Zen",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "07766067-1d22-5cfe-b265-3757f4b476ba",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Cressi",
+   "model": "MC11 Zen",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "71c03dd1-bf64-5135-a521-81e50d66a3a2",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Cressi",
+   "model": "MC11-SC Zen Pro",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Compact MC9"
+   ],
+   "category": "set",
+   "id": "375884bf-33ac-5d42-9b3b-ecd968d37607",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Cressi",
+   "model": "MC9 Compact",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "eb4f6449-5b59-5c5f-836a-85633a7db362",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Cressi",
+   "model": "MC9-SC Compact Pro",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Compact Pro Octopus"
+   ],
+   "category": "octopus",
+   "id": "0c7f588b-8864-579a-8750-bc9017554f30",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Cressi",
+   "model": "Octopus Compact Pro",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "T10-SC Cromo Galaxy"
+   ],
+   "category": "set",
+   "id": "7b5a127d-8ffc-5272-9b78-945b44c11252",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Cressi",
+   "model": "T10-SC Cromo/Galaxy-R",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "octopus",
+   "id": "a1e1d226-ecf3-5f32-ba39-ad931a8cfe36",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Cressi",
+   "model": "XS Compact Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "XS2 Octo"
+   ],
+   "category": "octopus",
+   "id": "0914fa31-aef6-5715-b3ea-402cff08e0d0",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Cressi",
+   "model": "XS2 Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "octopus",
+   "id": "a1fb3003-95d4-510a-8583-c2ba1ccf95ac",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Cressi",
+   "model": "Zen Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "first_stage",
+   "id": "2fdfbc20-2194-5c3e-aab9-474c78d8cb2e",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Dive Rite",
+   "model": "FT1",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "82efff55-4b17-56e0-9eab-8303db2ac2ac",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Dive Rite",
+   "model": "FT1/XT2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "395241b0-495e-5aa3-91b7-5cf876c043fb",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Dive Rite",
+   "model": "O2 Deco",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "first_stage",
+   "id": "a96eb837-191c-5b92-bf61-2817d6b0d329",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Dive Rite",
+   "model": "XT1",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "3ed089e9-69af-5e65-8217-fab723cb800a",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Dive Rite",
+   "model": "XT1/XT2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "4973ffe5-b66d-54f5-8911-a11c0f5f630f",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Dive Rite",
+   "model": "XT1/XT4",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "bee15ae0-23ee-5ace-9f68-f7649c56f0a1",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Dive Rite",
+   "model": "XT2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "25e7c1ef-a5f3-582f-8d72-4473257790fd",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Dive Rite",
+   "model": "XT4",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Prana Octopus"
+   ],
+   "category": "octopus",
+   "id": "5c4faa1e-95c1-5cba-8119-208752d54d88",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Genesis",
+   "model": "Prana Octo",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "bfbc66f1-f4d1-56c8-a1bc-4402dba55bac",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Halcyon",
+   "model": "Aura",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "first_stage",
+   "id": "a97ab50b-be3c-55ec-b8b8-144067d55d3a",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Halcyon",
+   "model": "H-50D",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "first_stage",
+   "id": "c06a04b1-068d-5a5e-92d8-b9d538f6b625",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Halcyon",
+   "model": "H-75P",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Halo/H-75P"
+   ],
+   "category": "set",
+   "id": "39582b34-9557-5e85-84ba-6dfecb4b6307",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Halcyon",
+   "model": "H-75P/Halo",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "f68b7535-1f21-587b-8ec5-12ba4e7201a7",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Halcyon",
+   "model": "Halo",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "8aee7b10-d021-589c-9934-bd58b035a92f",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Hollis",
+   "model": "150LX DC7",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "octopus",
+   "id": "889ab5a3-4504-5df9-af8a-a12fe5e14d10",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Hollis",
+   "model": "150LX Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "cd942e77-0f42-5f00-b7a7-18016814b005",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Hollis",
+   "model": "200LX",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "b9c7da71-7d22-5ca1-92ca-7b0f923048ab",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Hollis",
+   "model": "200LX DCX",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "first_stage",
+   "id": "8a385f0c-827c-592b-affe-d799aebd6211",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Hollis",
+   "model": "DC7",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Abyss 22"
+   ],
+   "category": "set",
+   "id": "a26238c8-9755-5e14-9561-d4225089e030",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Mares",
+   "model": "Abyss 22 Navy II",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Atlas ADJ 62X"
+   ],
+   "category": "set",
+   "id": "60b00614-ab9c-50df-bda3-700c00030edf",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Mares",
+   "model": "Atlas 62X",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "c8dca286-c322-57c5-ba80-0fe163cd0255",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Mares",
+   "model": "Dual 15X",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "879b9407-bec1-53ec-a7e8-c03a64225634",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Mares",
+   "model": "Dual 2S",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "28525f55-4e7f-57d5-b48c-93fe458ff16b",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Mares",
+   "model": "Dual ADJ 62X",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "dca8d3de-77b1-54d0-82f5-9e2cf1cdb85f",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Mares",
+   "model": "Prestige 15X",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "25706bc3-fc7f-57ea-afda-91640b01f299",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Mares",
+   "model": "Rover 2S",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "171475b4-83a1-5207-9300-96c26cfd33fe",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Mares",
+   "model": "SXS 62X",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "129b0d8a-65b4-591f-bdfa-a65afb77738f",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Oceanic",
+   "model": "Alpha 8 SP5",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "42d7f1dd-cdd3-5edf-9cb3-389fb0191396",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Oceanic",
+   "model": "Delta 5",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "20815d5a-0ab6-5f14-964c-72dce2ad338e",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Oceanic",
+   "model": "Delta 5 eDX",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Zeo Swivel"
+   ],
+   "category": "set",
+   "id": "e295deb7-88af-5379-b1b3-25385b249e0d",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Oceanic",
+   "model": "Zeo",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "octopus",
+   "id": "059980b1-cbf8-5c02-b732-ced20411a6e6",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "OMS",
+   "model": "Evoque Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "51f99a1c-545c-5983-b24c-fb92d091738e",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Poseidon",
+   "model": "Cyklon",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "fd68fd07-e4ec-583c-bcc3-50012a26809d",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Poseidon",
+   "model": "Jetstream",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Xstream Dive",
+    "Xstream Deco"
+   ],
+   "category": "set",
+   "id": "9f8c1037-a965-5cc1-97b5-eb541feaf421",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Poseidon",
+   "model": "Xstream",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "bc14cf75-da4a-56bc-b3b0-cbbe9a89caae",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "A700",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "octopus",
+   "id": "7aab1ff4-a9d1-5636-a7de-001a4b7caad8",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "Air2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "bb2098d6-f60b-5160-a489-933419b1e283",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "C370",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "7640cd4e-b6ee-5231-a5ef-c9a23ab5286f",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "G260",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "first_stage",
+   "id": "c4149d64-91b6-55fd-8ae5-34c5e746c6ee",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK11 EVO",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "29cc450f-c38a-5c09-8d22-8e7dc7f04f00",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK11 EVO/C370",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "af4c394b-4d4f-5fd2-b7e3-18d25082c7b5",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK11 EVO/R105",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "dac4e3ad-8de2-57d6-ae02-a494546437ce",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK11 EVO/S270",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "MK17 EVO2"
+   ],
+   "category": "first_stage",
+   "id": "5d522254-47d3-5486-8f47-901a30a8a434",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK17 EVO 2",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "MK17 EVO2/C370"
+   ],
+   "category": "set",
+   "id": "bcdde343-9927-5bac-84d8-4a71fe6b40f0",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK17 EVO 2/C370",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "MK17 EVO2/G260"
+   ],
+   "category": "set",
+   "id": "4d6aa119-20c0-5a3c-a6e7-f500f3add3f5",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK17 EVO 2/G260",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "MK17 EVO2/S620Ti"
+   ],
+   "category": "set",
+   "id": "7715f222-19b6-53a6-9c4c-15e26411e835",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK17 EVO 2/S620 Ti",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "first_stage",
+   "id": "938a5453-0a81-53ab-846b-9a2342992aa8",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK19 EVO",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "2e8041fc-e209-5f2c-91c0-4f79bac1d94d",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK19 EVO BT/G260 Carbon BT",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "348c2a9f-1c06-5f2c-b59d-b575e19e24d0",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK19 EVO/G260",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "first_stage",
+   "id": "07c4af4b-a3ca-5bde-8bde-fdd62046dfed",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK2 EVO",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "89971ac1-f2a6-50f9-b42a-0dabbebeadbd",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK2 EVO/R105",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "first_stage",
+   "id": "83de0734-8fc1-5bc9-a99e-7dfadf3f64f6",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK25 EVO",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "MK25 EVO/A700 Carbon BT"
+   ],
+   "category": "set",
+   "id": "b9b7f2df-a3ac-54d9-81c2-b6a5463e8a4b",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK25 EVO/A700",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "MK25/G260"
+   ],
+   "category": "set",
+   "id": "44d19cde-f4a0-5cd7-9f28-7be8874eac23",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK25 EVO/G260",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "set",
+   "id": "89b6c27c-6c6d-590e-a6bc-1448b001803d",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK25 EVO/S600",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "MK25 EVO/S620Ti"
+   ],
+   "category": "set",
+   "id": "39024642-39c8-50d1-98e1-c9d4d23cb27e",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK25 EVO/S620 Ti",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "MK25T EVO/S620Ti"
+   ],
+   "category": "set",
+   "id": "0b828b25-3689-58de-b703-5d30f7b12eca",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "MK25T EVO/S620 Ti",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "97035398-7eb2-5f6d-bb82-74b674268968",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "R105",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "octopus",
+   "id": "e9dc1cc9-2245-58e1-b895-c9253c3bf800",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "R105 Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "52f7eab3-1a4e-575b-93cf-b8ad606f3d12",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "S270",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "S270 Octo"
+   ],
+   "category": "octopus",
+   "id": "6f7e98c9-d158-5a8f-be4d-c2691744e5e7",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "S270 Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "second_stage",
+   "id": "e30409f9-0adb-543d-915f-45a8e5ded02c",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "S600",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "S620Ti"
+   ],
+   "category": "second_stage",
+   "id": "c583dadf-5ce4-52fa-9e15-dba86b683373",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Scubapro",
+   "model": "S620 Ti",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "octopus",
+   "id": "78fd6b42-8196-5624-85f5-d7f72ba82907",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Seac",
+   "model": "PX100 Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Safe-Second"
+   ],
+   "category": "octopus",
+   "id": "476f4b0d-a7e3-59a6-a311-d36db759fb7e",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "TUSA",
+   "model": "SS-0001 Safe-Second",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Envoy II"
+   ],
+   "category": "octopus",
+   "id": "31dc27d2-8c7d-5e95-b028-342f681460aa",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Zeagle",
+   "model": "Envoy II Octopus",
+   "sources": [],
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "F8"
+   ],
+   "category": "octopus",
+   "id": "75b4b16f-f920-5bb0-a84b-ba11ccd9870b",
+   "isPlaceholder": false,
+   "kind": "regulator",
+   "manufacturer": "Zeagle",
+   "model": "F8 Octopus",
+   "sources": [],
+   "warrantyLifetime": false
   }
  ],
  "version": 1
