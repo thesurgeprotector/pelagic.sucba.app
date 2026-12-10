@@ -213,6 +213,14 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
     public var drysuitShell: DrysuitShell?
     public var drysuitSeals: DrysuitSeals?
 
+    // Camera gear
+    /// Action camera, camera, smartphone, housing, lighting or accessory.
+    /// Filled from the catalog's group; the diver can set it by hand.
+    public var cameraType: CameraGearType?
+    /// Housings, lighting and accessories: the camera (a locker item) it's
+    /// used with. Optional (Serge, 2026-12-10).
+    public var cameraID: UUID?
+
     // Gauges
     public var gaugeType: GaugeType?
     /// AI transmitter: the computer it sends to, and the regulator it's on.
@@ -226,6 +234,7 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
         case nitrox, techGas, gas, maxPPO2Bar, manualMaxDepthMeters, airIntegration, airIntegrationPartnerID
         case gaugeType, transmitterComputerID, transmitterRegulatorID
         case suitType, suitThickness, suitSize, drysuitShell, drysuitSeals
+        case cameraType, cameraID
     }
 
     public init(from decoder: any Decoder) throws {
@@ -254,6 +263,8 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
         suitSize = (try? c.decodeIfPresent(String.self, forKey: .suitSize)) ?? ""
         drysuitShell = (try? c.decodeIfPresent(String.self, forKey: .drysuitShell)).flatMap(DrysuitShell.init(rawValue:))
         drysuitSeals = (try? c.decodeIfPresent(String.self, forKey: .drysuitSeals)).flatMap(DrysuitSeals.init(rawValue:))
+        cameraType = (try? c.decodeIfPresent(String.self, forKey: .cameraType)).flatMap(CameraGearType.init(rawValue:))
+        cameraID = try? c.decodeIfPresent(UUID.self, forKey: .cameraID)
     }
 }
 
@@ -302,6 +313,30 @@ public enum SuitType: String, Codable, Sendable, CaseIterable, Hashable {
     public init?(_ category: GearCatalogItem.Category?) {
         guard let category, let type = SuitType(rawValue: category.rawValue) else { return nil }
         self = type
+    }
+}
+
+/// Camera gear groups (Serge, 2026-12-10). Raw values match the catalog's
+/// camera categories.
+public enum CameraGearType: String, Codable, Sendable, CaseIterable, Hashable {
+    case actionCamera = "action_camera"
+    case camera
+    case smartphone
+    case housing
+    /// Strobes and video lights.
+    case lighting
+    /// Trays, arms, wet lenses, ports, filters and the rest.
+    case accessory
+
+    /// The type for a catalog category, nil for other kinds' categories.
+    public init?(_ category: GearCatalogItem.Category?) {
+        guard let category, let type = CameraGearType(rawValue: category.rawValue) else { return nil }
+        self = type
+    }
+
+    /// Something that takes pictures (the others can be linked to one).
+    public var takesPictures: Bool {
+        self == .actionCamera || self == .camera || self == .smartphone
     }
 }
 

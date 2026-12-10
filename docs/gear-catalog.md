@@ -52,3 +52,11 @@ Serge (2026-12-09): material (Aluminum, Steel, Composite, the `category`), then 
 - `suits.csv` lists 120 models from 28 makers (Akona, Apeks, Aqualung, Bare, Cressi, DUI, Dynamic Nord, Fourth Element, Henderson, Hollis, Hyperflex, IST Sports, Mares, Northern Diver, O'Neill, O'Three, Otter, Phantom Aquatics, Pinnacle, Santi, Scubapro, Seac, Seasoft, Seavenger, Sherwood, Ursuit, Waterproof and XS Scuba), each with the maker's, a dealer's or a review page (ScubaLab, DIVER, scuba.com lists) as its source. Expanded 2026-12-10 at Serge's ask to roughly the ten best-known makers per suit type. Undergarments, hoods, gloves, boots and spearfishing two-pieces are left out.
 - Locker suits have type (filled from the model), thickness, size, and for drysuits the shell (trilaminate, neoprene, crushed neoprene, rubber) and seals (latex, silicone, neoprene, mixed). Only drysuits start with a service schedule.
 - Migrations: 20261210000200 (suit categories) and 20261210000300 (seed).
+
+## Camera gear (Serge, 2026-12-10)
+
+- The picker groups camera gear as Action cameras, Cameras, Smartphones, Housings, Lighting (strobes and video lights) and Accessories (trays, arms, wet lenses, ports, filters, other); raw values `action_camera`, `camera`, `smartphone`, `housing`, `lighting`, `accessory`.
+- Action cameras list about ten main models (GoPro, Insta360, DJI, SeaLife), each sourced from a 2025–2026 review roundup. The other groups list **makers only** (`maker_only`): picking one fills the maker and the type, and the diver types the model. Serge asked not to go deep on regular cameras. Maker-only rows store `Any model (<category>)` as their model so the unique key holds; apps never show it.
+- Housing, lighting and accessory makers come from dealer category pages (Backscatter, B&H) and a ScubaLab phone-housing roundup (DiveVolk). Camera and phone makers link to the maker's own site.
+- Locker camera gear has a type, and housings, lights and accessories can be linked to a camera (`GearSpecs.cameraID`, optional). A camera lists what's linked to it. A phone in a dive case is the camera, the case its housing. No service schedule yet.
+- Migrations: 20261210000400 (camera categories, `maker_only` column) and 20261210000500 (seed).

@@ -386,3 +386,64 @@ struct SuitSection: View {
         }
     }
 }
+
+extension CameraGearType {
+    var name: String {
+        switch self {
+        case .actionCamera: String(localized: "Action camera")
+        case .camera: String(localized: "Camera")
+        case .smartphone: String(localized: "Smartphone")
+        case .housing: String(localized: "Housing")
+        case .lighting: String(localized: "Strobe or video light")
+        case .accessory: String(localized: "Accessory")
+        }
+    }
+}
+
+/// Camera gear: its type. A housing, light or accessory can be linked to a
+/// camera (optional); a camera lists what's linked to it, its rig.
+struct CameraSection: View {
+    @Binding var item: GearLockerItem
+    let locker: [GearLockerItem]
+
+    /// Cameras, action cameras and phones in the locker (and untyped camera gear).
+    private var cameras: [GearLockerItem] {
+        locker.filter { $0.kind == .camera && $0.id != item.id && ($0.specs.cameraType?.takesPictures ?? true) }
+    }
+
+    private var rig: [GearLockerItem] {
+        locker.filter { $0.kind == .camera && $0.id != item.id && $0.specs.cameraID == item.id }
+    }
+
+    private var takesPictures: Bool { item.specs.cameraType?.takesPictures ?? false }
+
+    var body: some View {
+        Section {
+            OptionalPicker(title: "Type", selection: $item.specs.cameraType, label: \.name)
+            if let type = item.specs.cameraType, !type.takesPictures {
+                Picker("Used with", selection: $item.specs.cameraID) {
+                    Text("No camera").tag(UUID?.none)
+                    ForEach(cameras) { Text($0.name).tag(Optional($0.id)) }
+                }
+            }
+            if takesPictures, !rig.isEmpty {
+                ForEach(rig) { part in
+                    LabeledContent(part.specs.cameraType?.name ?? String(localized: "Camera gear"), value: part.name)
+                }
+            }
+        } header: {
+            Text("Camera Gear")
+        } footer: {
+            if let type = item.specs.cameraType, !type.takesPictures {
+                Text(cameras.isEmpty
+                     ? "Add a camera to your Gear Locker to link this to it. Linking is optional."
+                     : "Optional. The camera lists everything linked to it.")
+            } else if takesPictures, !rig.isEmpty {
+                Text("Housings, lights and accessories linked to this camera.")
+            }
+        }
+        .onChange(of: item.specs.cameraType) { _, type in
+            if type?.takesPictures ?? true { item.specs.cameraID = nil }
+        }
+    }
+}

@@ -228,6 +228,75 @@ struct GearSpecsTests {
         #expect(newer.suitType == nil && newer.drysuitShell == nil && newer.suitSize == "L")
     }
 
+    // MARK: Camera gear
+
+    @Test func cameraGearHasActionModelsAndMakersForTheRest() throws {
+        let gear = try GearCatalog.loadBundled().items(of: .camera)
+        #expect(GearCatalogItem.Category.ordered(for: .camera).map(\.rawValue) == ["action_camera", "camera", "smartphone", "housing", "lighting", "accessory"])
+        #expect(Set(gear.compactMap(\.category)) == Set(GearCatalogItem.Category.ordered(for: .camera)))
+        #expect(gear.allSatisfy { !$0.sources.isEmpty })
+        let action = gear.filter { $0.category == .actionCamera }
+        #expect(action.count >= 10)
+        #expect(action.allSatisfy { !$0.makerOnly })
+        #expect(gear.filter { $0.category != .actionCamera }.allSatisfy(\.makerOnly))
+        #expect(action.contains { $0.displayName == "GoPro HERO13 Black" })
+    }
+
+    @Test func aMakerOnlyRowShowsAndSearchesAsTheMaker() throws {
+        let catalog = try GearCatalog.loadBundled()
+        let sony = try #require(catalog.items(of: .camera).first { $0.manufacturer == "Sony" && $0.category == .camera })
+        #expect(sony.displayName == "Sony")
+        #expect(catalog.search("sony", kind: .camera).contains(sony))
+        // The stored placeholder model never matches a search.
+        #expect(!catalog.search("any model", kind: .camera).contains { $0.makerOnly })
+        // A maker in several groups is listed in each.
+        let sealife = catalog.items(of: .camera).filter { $0.manufacturer == "SeaLife" }
+        #expect(Set(sealife.compactMap(\.category)).isSuperset(of: [.actionCamera, .camera, .housing, .lighting]))
+    }
+
+    @Test func pickingAMakerOnlyRowLeavesTheModelToType() {
+        let sony = GearCatalogItem(kind: .camera, manufacturer: "Maker (placeholder)", model: "Any model (camera)", category: .camera, isPlaceholder: true, makerOnly: true)
+        let other = GearCatalogItem(kind: .camera, manufacturer: "Other maker (placeholder)", model: "Any model (camera)", category: .camera, isPlaceholder: true, makerOnly: true)
+        let housing = GearCatalogItem(kind: .camera, manufacturer: "Maker (placeholder)", model: "Any model (housing)", category: .housing, isPlaceholder: true, makerOnly: true)
+        let catalog = GearCatalog(items: [sony, other, housing])
+        var item = GearCatalogAutofill.apply(sony, to: GearLockerItem(kind: .camera, name: ""), catalog: catalog)
+        #expect(item.manufacturer == "Maker (placeholder)")
+        #expect(item.model == "")
+        #expect(item.name == "Maker (placeholder)")
+        #expect(item.specs.cameraType == .camera)
+        // The diver types the model; picking the same maker again keeps it.
+        item.model = "A7 IV"
+        #expect(GearCatalogAutofill.apply(sony, to: item, catalog: catalog).model == "A7 IV")
+        // Another maker clears it, and replaces the name the first pick filled.
+        let switched = GearCatalogAutofill.apply(other, to: item, catalog: catalog)
+        #expect(switched.model == "")
+        #expect(switched.name == "Other maker (placeholder)")
+        #expect(GearMaintenance.suggestedTasks(for: .camera).isEmpty)
+        // A camera can't be linked to a camera.
+        var linked = GearLockerItem(kind: .camera, name: "Strobe")
+        linked.specs.cameraID = UUID()
+        #expect(GearCatalogAutofill.apply(sony, to: linked, catalog: catalog).specs.cameraID == nil)
+        #expect(GearCatalogAutofill.apply(housing, to: linked, catalog: catalog).specs.cameraID == linked.specs.cameraID)
+    }
+
+    @Test func cameraFieldsRoundTrip() throws {
+        var specs = GearSpecs()
+        specs.cameraType = .lighting
+        specs.cameraID = UUID()
+        #expect(try JSONDecoder().decode(GearSpecs.self, from: JSONEncoder().encode(specs)) == specs)
+        let newer = try JSONDecoder().decode(GearSpecs.self, from: Data(#"{"cameraType":"drone"}"#.utf8))
+        #expect(newer.cameraType == nil && newer.cameraID == nil)
+        #expect(CameraGearType(GearCatalogItem.Category.housing) == .housing)
+        #expect(CameraGearType(GearCatalogItem.Category.wetsuit) == nil)
+        #expect(CameraGearType.allCases.filter(\.takesPictures) == [.actionCamera, .camera, .smartphone])
+    }
+
+    @Test func makerOnlyDecodesAndDefaultsToFalse() throws {
+        let json = #"{"id":"6f1d3c2e-8b4a-5e9f-a1c7-3d2b0e4f5a61","kind":"camera","manufacturer":"M","model":"X"}"#
+        let item = try JSONDecoder().decode(GearCatalogItem.self, from: Data(json.utf8))
+        #expect(item.makerOnly == false)
+    }
+
     // MARK: Air integration
 
     private func computer(_ name: String = "Peregrine TX") -> GearLockerItem { GearLockerItem(kind: .computer, name: name) }

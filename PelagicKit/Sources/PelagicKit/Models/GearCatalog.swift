@@ -50,6 +50,10 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
     public var verifiedOn: String?
     /// A made-up row for previews and tests; never shown as real.
     public var isPlaceholder: Bool
+    /// A maker without models (cameras, housings, lights): picking it fills
+    /// the maker and leaves the model for the diver to type. `model` then
+    /// holds "Any model (<category>)", which is never shown.
+    public var makerOnly: Bool
 
     /// Sub-categories the picker groups a kind by (Serge: BCDs 2026-12-08,
     /// regulators 2026-12-09).
@@ -83,6 +87,16 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         case drysuit
         /// Shorties and skins.
         case shorty
+        /// Camera gear (Serge, 2026-12-10). Action cameras list models;
+        /// the other groups list makers only (`makerOnly` rows).
+        case actionCamera = "action_camera"
+        case camera
+        case smartphone
+        case housing
+        /// Strobes and video lights.
+        case lighting
+        /// Trays, arms, wet lenses, ports, filters and the rest.
+        case accessory
 
         /// The sub-categories of a kind, in the order the picker shows them.
         /// Empty for kinds without sub-categories.
@@ -92,7 +106,8 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
             case .regulator: [.set, .firstStage, .secondStage, .octopus]
             case .tank: [.aluminum, .steel, .composite]
             case .suit: [.wetsuit, .semiDry, .drysuit, .shorty]
-            case .computer, .camera, .gauge, .tech, .other: []
+            case .camera: [.actionCamera, .camera, .smartphone, .housing, .lighting, .accessory]
+            case .computer, .gauge, .tech, .other: []
             }
         }
     }
@@ -167,7 +182,8 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         photo: Photo? = nil,
         sources: [URL] = [],
         verifiedOn: String? = nil,
-        isPlaceholder: Bool = false
+        isPlaceholder: Bool = false,
+        makerOnly: Bool = false
     ) {
         self.id = id ?? GearCatalog.id(kind: kind, manufacturer: manufacturer, model: model)
         self.kind = kind
@@ -192,11 +208,12 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         self.sources = sources
         self.verifiedOn = verifiedOn
         self.isPlaceholder = isPlaceholder
+        self.makerOnly = makerOnly
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, kind, manufacturer, model, aliases, category, uses, waterCapacityLiters, workingPressureBar, formFactor, connection, airIntegration, airIntegrationSource, warrantyMonths, warrantyLifetime
-        case serviceTitle, serviceIntervalMonths, serviceIntervalDives, notes, photo, sources, verifiedOn, isPlaceholder
+        case serviceTitle, serviceIntervalMonths, serviceIntervalDives, notes, photo, sources, verifiedOn, isPlaceholder, makerOnly
     }
 
     /// Lenient: unknown categories, form factors or connections from a newer catalog read as nil.
@@ -225,10 +242,12 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         sources = (try? c.decodeIfPresent([URL].self, forKey: .sources)) ?? []
         verifiedOn = try? c.decodeIfPresent(String.self, forKey: .verifiedOn)
         isPlaceholder = (try? c.decodeIfPresent(Bool.self, forKey: .isPlaceholder)) ?? false
+        makerOnly = (try? c.decodeIfPresent(Bool.self, forKey: .makerOnly)) ?? false
     }
 
     /// "Shearwater Peregrine TX".
-    public var displayName: String { "\(manufacturer) \(model)" }
+    /// "Sony" for a maker-only row.
+    public var displayName: String { makerOnly ? manufacturer : "\(manufacturer) \(model)" }
 
     /// The maker's warranty, or nil when we don't know it.
     public var warranty: Warranty? {
@@ -330,7 +349,9 @@ public struct GearCatalog: Sendable, Equatable {
         let query = words.joined()
 
         func rank(_ item: GearCatalogItem) -> Int? {
-            let names = [item.model, item.displayName] + item.aliases + item.aliases.map { "\(item.manufacturer) \($0)" }
+            let names = item.makerOnly
+                ? [item.manufacturer] + item.aliases
+                : [item.model, item.displayName] + item.aliases + item.aliases.map { "\(item.manufacturer) \($0)" }
             let folded = names.map(Self.fold)
             guard folded.contains(where: { name in words.allSatisfy { name.contains($0) } }) else { return nil }
             if folded.contains(query) { return 0 }

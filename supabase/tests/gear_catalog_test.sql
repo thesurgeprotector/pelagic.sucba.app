@@ -157,6 +157,24 @@ exception when check_violation then
   raise notice 'ok: a tank material on a suit is refused';
 end $$;
 
+-- Camera gear (Serge, 2026-12-10): about ten action camera models, makers
+-- only for the other groups, all with a type and a source.
+select pg_temp.check(
+  (select count(*) >= 10 from public.gear_catalog_items where kind = 'camera' and category = 'action_camera' and not maker_only)
+  and (select count(distinct category) = 6 from public.gear_catalog_items where kind = 'camera')
+  and not exists (select 1 from public.gear_catalog_items where kind = 'camera' and (category is null or jsonb_array_length(sources) = 0))
+  and not exists (select 1 from public.gear_catalog_items where kind = 'camera' and category <> 'action_camera' and not maker_only),
+  'camera gear has action camera models, makers for the rest, and sources');
+
+do $$
+begin
+  insert into public.gear_catalog_items (id, kind, manufacturer, model, category)
+  values (gen_random_uuid(), 'camera', 'Maker (placeholder)', 'Model 9', 'drysuit');
+  raise exception 'FAILED: a suit type on camera gear is refused';
+exception when check_violation then
+  raise notice 'ok: a suit type on camera gear is refused';
+end $$;
+
 -- Gauges and tech diving gear are kinds too.
 insert into public.gear_catalog_items (id, kind, manufacturer, model) values
   (gen_random_uuid(), 'gauge', 'Maker (placeholder)', 'Gauge 1'),

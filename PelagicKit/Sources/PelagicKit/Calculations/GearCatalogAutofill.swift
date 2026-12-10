@@ -20,11 +20,19 @@ public enum GearCatalogAutofill {
 
         result.kind = model.kind
         result.manufacturer = model.manufacturer
-        result.model = model.model
-        result.catalogItemID = model.id
-        if result.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || result.name == defaultName(for: item) {
-            result.name = model.model
+        // A maker-only pick (cameras, housings, lights) leaves the model
+        // for the diver to type, keeping what they typed for that maker.
+        if model.makerOnly {
+            if item.manufacturer != model.manufacturer { result.model = "" }
+        } else {
+            result.model = model.model
         }
+        let pickedName = model.makerOnly ? model.manufacturer : model.model
+        let typedName = result.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if typedName.isEmpty || result.name == defaultName(for: item, catalog: catalog) {
+            result.name = pickedName
+        }
+        result.catalogItemID = model.id
         if model.kind == .tank {
             // Working pressure and size come with the model (Serge,
             // 2026-12-09); the diver can still change them after.
@@ -33,6 +41,10 @@ public enum GearCatalogAutofill {
         }
         if model.kind == .suit, let type = SuitType(model.category) {
             result.specs.suitType = type
+        }
+        if model.kind == .camera, let type = CameraGearType(model.category) {
+            result.specs.cameraType = type
+            if type.takesPictures { result.specs.cameraID = nil }
         }
         if let warranty = model.warranty {
             result.warranty = warranty
@@ -52,8 +64,9 @@ public enum GearCatalogAutofill {
     }
 
     /// The name an earlier pick filled in, so picking again can replace it.
-    private static func defaultName(for item: GearLockerItem) -> String? {
-        guard item.catalogItemID != nil else { return nil }
+    private static func defaultName(for item: GearLockerItem, catalog: GearCatalog) -> String? {
+        guard let id = item.catalogItemID else { return nil }
+        if let earlier = catalog.item(id: id), earlier.makerOnly { return earlier.manufacturer }
         return item.model
     }
 }

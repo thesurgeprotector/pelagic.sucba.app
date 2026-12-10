@@ -5,6 +5,8 @@
 #   bcds.csv            one row per model (manufacturer, model, aliases, category)
 #   regulators.csv      one row per model (manufacturer, model, aliases, category)
 #   suits.csv           one row per model (manufacturer, model, aliases, category, source)
+#   cameras.csv         one row per model or maker (manufacturer, model, aliases, category,
+#                       maker_only = "yes" for a maker listed without models, source)
 #   tanks.csv           one row per model (..., category = material, uses,
 #                       water capacity, working pressure, source of the sizes)
 #   brands.json         facts that hold for a whole brand, per kind of gear
@@ -18,6 +20,7 @@
 #   supabase/migrations/20261209000100_gear_catalog_tank_seed.sql        tanks
 #   supabase/migrations/20261210000100_gear_catalog_air_integration_seed.sql   computers with air integration
 #   supabase/migrations/20261210000300_gear_catalog_suit_seed.sql        suits
+#   supabase/migrations/20261210000500_gear_catalog_camera_seed.sql      camera gear
 #
 # Run from the repository root:
 #   python3 -I scripts/gear-catalog/make-gear-catalog.py
@@ -51,7 +54,16 @@ CATEGORIES = {
     # Suits (Serge, 2026-12-10): type, then maker, then model. Thickness
     # is a field on the diver's own suit, not a catalog level.
     "suit": {"wetsuit", "semi_dry", "drysuit", "shorty"},
+    # Camera gear (Serge, 2026-12-10): action cameras list their main
+    # models; cameras, phones, housings, lighting and accessories list
+    # makers only and the diver types the model.
+    "camera": {"action_camera", "camera", "smartphone", "housing", "lighting", "accessory"},
 }
+# The stored model of a maker-only row, per category so a maker can be
+# listed in several (SeaLife makes cameras, housings and lights). The app
+# never shows it.
+def any_model(category):
+    return f"Any model ({category})"
 # What a tank is used for. A model can have more than one, and the picker
 # lists it under each. Our grouping by size and type, not a maker's claim.
 USES = {"back_gas", "stage", "pony"}
@@ -63,6 +75,7 @@ SOURCES = [
     ("bcd", "bcds.csv", "supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql", "BCDs, wings, backplates and other buoyancy systems", ["category"]),
     ("regulator", "regulators.csv", "supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql", "regulator sets, first stages, second stages and octopuses", ["category"]),
     ("suit", "suits.csv", "supabase/migrations/20261210000300_gear_catalog_suit_seed.sql", "suits (wetsuits, semi-drys, drysuits, shorties and skins)", ["category"]),
+    ("camera", "cameras.csv", "supabase/migrations/20261210000500_gear_catalog_camera_seed.sql", "camera gear (action cameras; makers of cameras, phones, housings, lighting and accessories)", ["category", "maker_only"]),
     ("tank", "tanks.csv", "supabase/migrations/20261209000100_gear_catalog_tank_seed.sql", "tanks (cylinders)", ["category", "uses", "water_capacity_liters", "working_pressure_bar"]),
 ]
 
@@ -89,8 +102,15 @@ def load():
 
 
 def make_item(kind, row, brands):
-    manufacturer, model = row["manufacturer"].strip(), row["model"].strip()
+    manufacturer, model = row["manufacturer"].strip(), (row.get("model") or "").strip()
+    maker_only = (row.get("maker_only") or "").strip().lower()
+    assert maker_only in ("", "yes"), (manufacturer, maker_only)
+    if maker_only:
+        assert not model, f"{manufacturer}: a maker-only row has no model"
+        assert (row.get("source") or "").strip(), f"{manufacturer}: a maker-only row needs a source"
+        model = any_model((row.get("category") or "").strip())
     assert manufacturer and model, row
+    assert kind != "camera" or (row.get("source") or "").strip(), f"{manufacturer} {model}: camera gear needs a source"
     form = (row.get("form_factor") or "").strip() or None
     connection = (row.get("connection") or "").strip() or None
     category = (row.get("category") or "").strip() or None
@@ -135,6 +155,7 @@ def make_item(kind, row, brands):
         "sources": brand.get("sources", []) + [u for u in (s.strip() for s in row_source.split("|")) if u and u not in brand.get("sources", [])],
         "verifiedOn": (row.get("verified_on") or "").strip() or (VERIFIED_ON_ROWS if row_source else (VERIFIED_ON if brand.get("sources") else None)),
         "isPlaceholder": False,
+        "makerOnly": True if maker_only else None,
     }
     has_fact = item["warrantyMonths"] or item["warrantyLifetime"] or item["serviceIntervalMonths"] or item["serviceIntervalDives"]
     assert not has_fact or item["sources"], f"{manufacturer}: a warranty or service value needs a source"
@@ -180,6 +201,7 @@ def write_sql(items, path, label, extra_cols):
             "uses": sql_array(i.get("uses", [])),
             "water_capacity_liters": sql_number(i.get("waterCapacityLiters")),
             "working_pressure_bar": sql_number(i.get("workingPressureBar")),
+            "maker_only": "true" if i.get("makerOnly") else "false",
         }
         for n, col in enumerate(extra_cols):
             values.insert(5 + n, extra[col])

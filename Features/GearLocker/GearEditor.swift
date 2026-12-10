@@ -112,6 +112,9 @@ struct GearEditor: View {
             if item.kind == .suit {
                 SuitSection(specs: $item.specs)
             }
+            if item.kind == .camera {
+                CameraSection(item: $item, locker: locker)
+            }
             if AirIntegrationSection.applies(to: item, model: catalogModel) {
                 AirIntegrationSection(item: $item, locker: locker, model: catalogModel)
             }
@@ -458,6 +461,31 @@ private struct TaskEditor: View {
     suit.specs.drysuitSeals = .silicone
     return NavigationStack {
         GearEditor(item: suit, isNew: false, dives: [], onSave: { _ in })
+    }
+    .environment(AppEnvironment.preview())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Gear, strobe linked to a camera") {
+    var camera = GearLockerItem(kind: .camera, name: "Mirrorless (placeholder)", manufacturer: "Maker (placeholder)", model: "M1")
+    camera.specs.cameraType = .camera
+    var strobe = GearLockerItem(kind: .camera, name: "Left strobe (placeholder)", manufacturer: "Maker (placeholder)", model: "S1")
+    strobe.specs.cameraType = .lighting
+    strobe.specs.cameraID = camera.id
+    return NavigationStack {
+        GearEditor(item: strobe, isNew: false, dives: [], locker: [camera, strobe], onSave: { _ in })
+    }
+    .environment(AppEnvironment.preview())
+}
+
+#Preview("Gear, camera rig, dark") {
+    var camera = GearLockerItem(kind: .camera, name: "Mirrorless (placeholder)", manufacturer: "Maker (placeholder)", model: "M1")
+    camera.specs.cameraType = .camera
+    var housing = GearLockerItem(kind: .camera, name: "Housing (placeholder)", manufacturer: "Maker (placeholder)", model: "H1")
+    housing.specs.cameraType = .housing
+    housing.specs.cameraID = camera.id
+    return NavigationStack {
+        GearEditor(item: camera, isNew: false, dives: [], locker: [camera, housing], onSave: { _ in })
     }
     .environment(AppEnvironment.preview())
     .preferredColorScheme(.dark)
