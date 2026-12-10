@@ -74,13 +74,18 @@ struct ProfileView: View {
                     }
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(Text("Edit your name and photo"))
+            .accessibilityLabel(Text("Edit your name, tagline and photo"))
 
             Button { editingProfile = true } label: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(profile.name.isEmpty ? String(localized: "Add your name and photo") : profile.name)
                         .font(.title3.weight(.bold))
                         .foregroundStyle(profile.name.isEmpty ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                    if !profile.tagline.isEmpty {
+                        Text(profile.tagline)
+                            .font(.subheadline.italic())
+                            .foregroundStyle(.secondary)
+                    }
                     if let top = profile.highestCertification {
                         Label(top.course.displayName, systemImage: "checkmark.seal.fill")
                             .font(.subheadline.weight(.medium))

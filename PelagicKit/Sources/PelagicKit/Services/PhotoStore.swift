@@ -1,5 +1,6 @@
 #if canImport(ImageIO)
 import Foundation
+import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
 
@@ -129,6 +130,37 @@ public struct PhotoStore: Sendable {
     }
 
     /// A JPEG no larger than `maxPixels` on its longest side, upright.
+    /// Cuts the square `x, y, side` (pixels of the upright image) out of a
+    /// photo and saves it as a JPEG of at most `maxPixels` a side. For the
+    /// profile photo after "Move and Scale".
+    public static func squareCrop(of data: Data, x: Double, y: Double, side: Double, maxPixels: Int) -> Data? {
+        // Upright first, so the crop matches what the diver saw.
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = properties[kCGImagePropertyPixelWidth] as? Int,
+              let height = properties[kCGImagePropertyPixelHeight] as? Int else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: max(width, height),
+        ]
+        guard let upright = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+        let rect = CGRect(x: x, y: y, width: side, height: side).integral
+            .intersection(CGRect(x: 0, y: 0, width: upright.width, height: upright.height))
+        guard !rect.isEmpty, let cropped = upright.cropping(to: rect) else { return nil }
+        let outSide = min(cropped.width, cropped.height, maxPixels)
+        guard let context = CGContext(data: nil, width: outSide, height: outSide, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
+        context.interpolationQuality = .high
+        context.draw(cropped, in: CGRect(x: 0, y: 0, width: outSide, height: outSide))
+        guard let image = context.makeImage() else { return nil }
+        let output = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(output, UTType.jpeg.identifier as CFString, 1, nil) else { return nil }
+        CGImageDestinationAddImage(destination, image, [kCGImageDestinationLossyCompressionQuality: 0.85] as CFDictionary)
+        guard CGImageDestinationFinalize(destination) else { return nil }
+        return output as Data
+    }
+
     public static func thumbnail(of data: Data, maxPixels: Int) -> Data? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
         let options: [CFString: Any] = [

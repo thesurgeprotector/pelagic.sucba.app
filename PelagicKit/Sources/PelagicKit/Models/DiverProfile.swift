@@ -1,15 +1,20 @@
 import Foundation
 
-/// The diver's own profile: name, photo and certifications. Stored on the
+/// The diver's own profile: name, tagline, photo and certifications. Stored on the
 /// device now; syncs with the account later.
 public struct DiverProfile: Codable, Sendable, Equatable {
     public var name: String
+    /// A short line about the diver, at most `taglineLimit` characters.
+    public var tagline: String
     /// True when a profile photo is saved (see `DiverProfileStore.photoURL`).
     public var hasPhoto: Bool
     public var certifications: [Certification]
 
-    public init(name: String = "", hasPhoto: Bool = false, certifications: [Certification] = []) {
+    public static let taglineLimit = 50
+
+    public init(name: String = "", tagline: String = "", hasPhoto: Bool = false, certifications: [Certification] = []) {
         self.name = name
+        self.tagline = Self.cleanTagline(tagline)
         self.hasPhoto = hasPhoto
         self.certifications = certifications
     }
@@ -31,11 +36,19 @@ public struct DiverProfile: Codable, Sendable, Equatable {
         }
     }
 
-    private enum CodingKeys: String, CodingKey { case name, hasPhoto, certifications }
+    /// One line, no outer spaces, at most `taglineLimit` characters.
+    public static func cleanTagline(_ text: String) -> String {
+        let oneLine = text.split(whereSeparator: \.isNewline).joined(separator: " ")
+        return String(oneLine.trimmingCharacters(in: .whitespaces).prefix(taglineLimit))
+            .trimmingCharacters(in: .whitespaces)
+    }
+
+    private enum CodingKeys: String, CodingKey { case name, tagline, hasPhoto, certifications }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         name = try c.decodeIfPresent(String.self, forKey: .name) ?? ""
+        tagline = Self.cleanTagline(try c.decodeIfPresent(String.self, forKey: .tagline) ?? "")
         hasPhoto = try c.decodeIfPresent(Bool.self, forKey: .hasPhoto) ?? false
         certifications = try c.decodeIfPresent([Certification].self, forKey: .certifications) ?? []
     }

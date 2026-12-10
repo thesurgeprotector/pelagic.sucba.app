@@ -96,5 +96,31 @@ struct PhotoStoreTests {
         // Deleting again is fine.
         try store.delete(id: photo.id)
     }
+
+    @Test func profilePhotoCropIsSquareAndCapped() throws {
+        let data = try jpeg(width: 3000, height: 2000)
+        let original = try #require(DiverProfileStore.preparedOriginal(data))
+        let info = try #require(PhotoStore.metadata(of: original, timeZone: .gmt))
+        #expect(max(info.pixelWidth, info.pixelHeight) == DiverProfileStore.originalMaxPixels)
+        let crop = AvatarCrop(imageWidth: Double(info.pixelWidth), imageHeight: Double(info.pixelHeight), viewport: 300)
+        let rect = crop.cropRect
+        let avatar = try #require(PhotoStore.squareCrop(of: original, x: rect.x, y: rect.y, side: rect.side, maxPixels: DiverProfileStore.avatarMaxPixels))
+        let out = try #require(PhotoStore.metadata(of: avatar, timeZone: .gmt))
+        #expect(out.pixelWidth == 800)
+        #expect(out.pixelHeight == 800)
+    }
+
+    @Test @MainActor func profileStoreKeepsTheOriginalForAdjusting() throws {
+        let store = DiverProfileStore.temporary()
+        let original = try #require(DiverProfileStore.preparedOriginal(try jpeg(width: 600, height: 400)))
+        store.setPhoto(original: original, crop: AvatarCrop(imageWidth: 600, imageHeight: 400, viewport: 200, zoom: 2))
+        #expect(store.profile.hasPhoto)
+        #expect(store.originalPhotoData() == original)
+        let avatar = try #require(PhotoStore.metadata(of: try Data(contentsOf: store.photoURL), timeZone: .gmt))
+        #expect(avatar.pixelWidth == 200)
+        #expect(avatar.pixelHeight == 200)
+        store.removePhoto()
+        #expect(store.originalPhotoData() == nil)
+    }
 }
 #endif
