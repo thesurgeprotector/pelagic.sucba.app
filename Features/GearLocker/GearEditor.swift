@@ -15,9 +15,14 @@ struct GearEditor: View {
     let onDelete: ((GearLockerItem) -> Void)?
     @State private var item: GearLockerItem
     @State private var confirmingDelete = false
+    @State private var confirmingDiscard = false
+    /// The item as it opened, to tell whether anything changed.
+    private let original: GearLockerItem
 
     init(item: GearLockerItem, isNew: Bool, dives: [DiveLog], locker: [GearLockerItem] = [], onSave: @escaping (GearLockerItem) -> Void, onDelete: ((GearLockerItem) -> Void)? = nil) {
-        _item = State(initialValue: Self.withDefaults(item))
+        let start = Self.withDefaults(item)
+        _item = State(initialValue: start)
+        original = start
         self.isNew = isNew
         self.dives = dives
         self.locker = locker
@@ -27,6 +32,19 @@ struct GearEditor: View {
 
     private var canEdit: Bool { env.entitlements.access(to: .gearLocker).canEdit }
     private var canSave: Bool { !item.name.trimmingCharacters(in: .whitespaces).isEmpty }
+    /// Unsaved edits: leaving asks first (Serge, 2026-12-10).
+    private var hasChanges: Bool { canEdit && item != original }
+
+    private func save() {
+        var saved = item
+        saved.name = saved.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        onSave(saved)
+        dismiss()
+    }
+
+    private func leave() {
+        if hasChanges { confirmingDiscard = true } else { dismiss() }
+    }
 
     /// Example name shown in the empty Name field, matched to the category.
     static func namePrompt(_ kind: GearKind) -> String {
@@ -111,21 +129,32 @@ struct GearEditor: View {
         .disabled(!canEdit)
         .navigationTitle(isNew ? "Add Gear" : (item.name.isEmpty ? String(localized: "Gear") : item.name))
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(!isNew && hasChanges)
+        .interactiveDismissDisabled(hasChanges)
         .toolbar {
             if isNew {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { leave() } }
+            } else if hasChanges {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Back", systemImage: "chevron.backward") { leave() }
+                        .labelStyle(.titleAndIcon)
+                }
             }
             if canEdit {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(isNew ? "Add" : "Save") {
-                        var saved = item
-                        saved.name = saved.name.trimmingCharacters(in: .whitespacesAndNewlines)
-                        onSave(saved)
-                        dismiss()
-                    }
-                    .disabled(!canSave)
+                    Button(isNew ? "Add" : "Save") { save() }
+                        .disabled(!canSave)
                 }
             }
+        }
+        .confirmationDialog("You have unsaved changes", isPresented: $confirmingDiscard, titleVisibility: .visible) {
+            if canSave {
+                Button(isNew ? "Add to Gear Locker" : "Save Changes") { save() }
+            }
+            Button("Discard Changes", role: .destructive) { dismiss() }
+            Button("Keep Editing", role: .cancel) {}
+        } message: {
+            Text(canSave ? "Save them before you leave?" : "Give the gear a name to save it, or discard your changes.")
         }
         .confirmationDialog("Delete \(item.name)?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {

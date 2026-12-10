@@ -144,7 +144,7 @@ struct TankDetailsSection: View {
                 ForEach(TankValve.allCases, id: \.self) { Text($0.title).tag($0) }
             }
             ValveConnectionRows(specs: $specs)
-            MeasureField(title: "Working pressure", value: $specs.workingPressureBar, kind: .pressure, units: units)
+            MeasureField(title: "Working pressure", value: $specs.workingPressureBar, kind: .pressure, units: units, ratedPressure: true)
             NumberField(title: "Water capacity", value: $specs.waterCapacityLiters, suffix: "L")
             TextField("Alloy code", text: $specs.alloyCode)
                 .textInputAutocapitalization(.characters)

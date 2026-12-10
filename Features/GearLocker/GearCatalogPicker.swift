@@ -203,7 +203,7 @@ struct GearCatalogPicker: View {
             parts.append(liters.formatted(.number.precision(.fractionLength(0...1))) + " L")
         }
         if let bar = model.workingPressureBar {
-            parts.append(Formatting.measure(bar, .pressure, units))
+            parts.append(Formatting.ratedPressure(bar, units))
         }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }

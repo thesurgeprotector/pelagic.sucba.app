@@ -95,6 +95,17 @@ struct GearSpecsTests {
         #expect(ValveConnection.dinRegions.count == 27)
     }
 
+    @Test func ratedTankPressuresRoundToTheNearest100psi() {
+        let psi = UnitPreferences(system: .imperial, pressure: .psi)
+        #expect(psi.displayRatedPressure(207) == 3000)   // 3002 psi
+        #expect(psi.displayRatedPressure(228) == 3300)   // 3307 psi
+        #expect(psi.displayRatedPressure(237) == 3400)   // 3437 psi
+        #expect(psi.displayRatedPressure(182) == 2600)   // 2640 psi
+        let bar = UnitPreferences(system: .metric, pressure: .bar)
+        #expect(bar.displayRatedPressure(207) == 207)
+        #expect(bar.displayRatedPressure(217.4) == 217)
+    }
+
     @Test func nitroxTanksAreGreenUnlessTheDiverPicksAColor() {
         var specs = GearSpecs()
         #expect(specs.iconColor == nil)

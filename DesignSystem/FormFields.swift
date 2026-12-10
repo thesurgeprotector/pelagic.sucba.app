@@ -11,6 +11,9 @@ struct MeasureField: View {
     /// One-tap "most used" value, shown as a chip when the field is empty
     /// or different.
     var suggestion: Double? = nil
+    /// A tank's rated pressure: psi shows to the nearest 100. The stored
+    /// value only changes when the diver types.
+    var ratedPressure = false
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 4) {
@@ -33,7 +36,7 @@ struct MeasureField: View {
 
     private var displayBinding: Binding<Double?> {
         Binding(
-            get: { value.map { units.display($0, as: kind) } },
+            get: { value.map { ratedPressure && kind == .pressure ? units.displayRatedPressure($0) : units.display($0, as: kind) } },
             set: { value = $0.map { units.stored($0, as: kind) } }
         )
     }
