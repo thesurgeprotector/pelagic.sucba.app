@@ -238,7 +238,7 @@ struct GearSpecsTests {
         let action = gear.filter { $0.category == .actionCamera }
         #expect(action.count >= 10)
         #expect(action.allSatisfy { !$0.makerOnly })
-        #expect(gear.filter { $0.category != .actionCamera }.allSatisfy(\.makerOnly))
+        #expect(gear.filter { $0.category != .actionCamera }.allSatisfy { $0.makerOnly })
         #expect(action.contains { $0.displayName == "GoPro HERO13 Black" })
     }
 
@@ -288,7 +288,7 @@ struct GearSpecsTests {
         #expect(newer.cameraType == nil && newer.cameraID == nil)
         #expect(CameraGearType(GearCatalogItem.Category.housing) == .housing)
         #expect(CameraGearType(GearCatalogItem.Category.wetsuit) == nil)
-        #expect(CameraGearType.allCases.filter(\.takesPictures) == [.actionCamera, .camera, .smartphone])
+        #expect(CameraGearType.allCases.filter { $0.takesPictures } == [.actionCamera, .camera, .smartphone])
     }
 
     @Test func makerOnlyDecodesAndDefaultsToFalse() throws {
