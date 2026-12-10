@@ -81,7 +81,9 @@ struct GearLockerView: View {
             }
             ForEach(GearKind.allCases, id: \.self) { kind in
                 let group = items.filter { $0.kind == kind }
-                if !group.isEmpty || access.canEdit {
+                if kind == .other {
+                    otherSections(group)
+                } else if !group.isEmpty || access.canEdit {
                     Section(Self.title(kind)) {
                         ForEach(group) { item in
                             NavigationLink(value: item.id) {
@@ -102,6 +104,36 @@ struct GearLockerView: View {
         }
     }
 
+    /// Other gear, one section per sub-category in use (Protection, Safety,
+    /// Tools, the diver's own, then Other), with the add button last.
+    @ViewBuilder
+    private func otherSections(_ group: [GearLockerItem]) -> some View {
+        let known = OtherGearCategory.all(in: items ?? [])
+        let used = known.filter { key in group.contains { OtherGearCategory.key(for: $0, known: known) == key } }
+        ForEach(used, id: \.self) { key in
+            Section(OtherGearCategory.displayName(key)) {
+                ForEach(group.filter { OtherGearCategory.key(for: $0, known: known) == key }) { item in
+                    NavigationLink(value: item.id) {
+                        GearRow(item: item, dives: usage[item.id] ?? 0)
+                    }
+                }
+            }
+        }
+        if access.canEdit {
+            Section {
+                Button { add(.other) } label: {
+                    Label(Self.addTitle(.other), systemImage: "plus.circle.fill")
+                }
+            } header: {
+                if used.isEmpty { Text(Self.title(.other)) }
+            } footer: {
+                if used.isEmpty {
+                    Text("Protection, safety, tools and anything else. You can add your own categories.")
+                }
+            }
+        }
+    }
+
     static func addTitle(_ kind: GearKind) -> LocalizedStringKey {
         switch kind {
         case .computer: "Add a computer"
@@ -109,6 +141,8 @@ struct GearLockerView: View {
         case .regulator: "Add a regulator"
         case .tank: "Add a tank"
         case .suit: "Add a suit"
+        case .mask: "Add a mask"
+        case .fins: "Add fins"
         case .camera: "Add a camera"
         case .gauge: "Add a gauge"
         case .tech: "Add tech diving gear"
@@ -123,6 +157,8 @@ struct GearLockerView: View {
         case .regulator: "Regulators"
         case .tank: "Tanks"
         case .suit: "Suits"
+        case .mask: "Masks"
+        case .fins: "Fins"
         case .camera: "Camera(s)"
         case .gauge: "Gauges"
         case .tech: "Tech Diving"

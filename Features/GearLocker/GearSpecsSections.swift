@@ -386,3 +386,194 @@ struct SuitSection: View {
         }
     }
 }
+
+extension CameraGearType {
+    var name: String {
+        switch self {
+        case .actionCamera: String(localized: "Action camera")
+        case .camera: String(localized: "Camera")
+        case .smartphone: String(localized: "Smartphone")
+        case .housing: String(localized: "Housing")
+        case .lighting: String(localized: "Strobe or video light")
+        case .accessory: String(localized: "Accessory")
+        }
+    }
+}
+
+/// Camera gear: its type. A housing, light or accessory can be linked to a
+/// camera (optional); a camera lists what's linked to it, its rig.
+struct CameraSection: View {
+    @Binding var item: GearLockerItem
+    let locker: [GearLockerItem]
+
+    /// Cameras, action cameras and phones in the locker (and untyped camera gear).
+    private var cameras: [GearLockerItem] {
+        locker.filter { $0.kind == .camera && $0.id != item.id && ($0.specs.cameraType?.takesPictures ?? true) }
+    }
+
+    private var rig: [GearLockerItem] {
+        locker.filter { $0.kind == .camera && $0.id != item.id && $0.specs.cameraID == item.id }
+    }
+
+    private var takesPictures: Bool { item.specs.cameraType?.takesPictures ?? false }
+
+    var body: some View {
+        Section {
+            OptionalPicker(title: "Type", selection: $item.specs.cameraType, label: \.name)
+            if let type = item.specs.cameraType, !type.takesPictures {
+                // A camera deleted since reads as "No camera".
+                Picker("Used with", selection: Binding(
+                    get: { cameras.contains { $0.id == item.specs.cameraID } ? item.specs.cameraID : nil },
+                    set: { item.specs.cameraID = $0 }
+                )) {
+                    Text("No camera").tag(UUID?.none)
+                    ForEach(cameras) { Text($0.name).tag(Optional($0.id)) }
+                }
+            }
+            if takesPictures, !rig.isEmpty {
+                ForEach(rig) { part in
+                    LabeledContent(part.specs.cameraType?.name ?? String(localized: "Camera gear"), value: part.name)
+                }
+            }
+        } header: {
+            Text("Camera Gear")
+        } footer: {
+            if let type = item.specs.cameraType, !type.takesPictures {
+                Text(cameras.isEmpty
+                     ? "Add a camera to your Gear Locker to link this to it. Linking is optional."
+                     : "Optional. The camera lists everything linked to it.")
+            } else if takesPictures, !rig.isEmpty {
+                Text("Housings, lights and accessories linked to this camera.")
+            }
+        }
+        .onChange(of: item.specs.cameraType) { _, type in
+            if type?.takesPictures ?? true { item.specs.cameraID = nil }
+        }
+    }
+}
+
+/// Mask: an optional snorkel kept with it, typed by hand (Serge, 2026-12-10).
+struct SnorkelSection: View {
+    @Binding var specs: GearSpecs
+
+    var body: some View {
+        Section {
+            Toggle(isOn: Binding(get: { specs.hasSnorkel }, set: { on in withAnimation { specs.hasSnorkel = on } })) {
+                Label("Snorkel", systemImage: "plus.circle")
+            }
+            if specs.hasSnorkel {
+                TextField("Snorkel maker", text: $specs.snorkelMaker)
+                    .textInputAutocapitalization(.words)
+                TextField("Snorkel model", text: $specs.snorkelModel)
+                    .textInputAutocapitalization(.words)
+            }
+        } header: {
+            Text("Snorkel")
+        } footer: {
+            Text("Add the snorkel you keep with this mask.")
+        }
+    }
+}
+
+extension OtherGearCategory {
+    var name: String {
+        switch self {
+        case .protection: String(localized: "Protection")
+        case .lights: String(localized: "Dive Lights")
+        case .safety: String(localized: "Safety")
+        case .tools: String(localized: "Tools")
+        case .scooters: String(localized: "Scooters")
+        case .bags: String(localized: "Bags & Travel")
+        case .other: String(localized: "Other")
+        }
+    }
+
+    var examples: String {
+        switch self {
+        case .protection: String(localized: "Boots, hoods, gloves")
+        case .lights: String(localized: "Primary, backup and canister lights")
+        case .safety: String(localized: "SMBs, reels and spools, compass, first aid")
+        case .tools: String(localized: "Knives, cutters, repair kits")
+        case .scooters: String(localized: "Diver propulsion vehicles (DPVs)")
+        case .bags: String(localized: "Gear bags and travel cases")
+        case .other: String(localized: "Anything else")
+        }
+    }
+
+    /// The name to show for a stored sub-category: built-in ones in the
+    /// diver's language, the diver's own as typed.
+    static func displayName(_ key: String) -> String {
+        OtherGearCategory(rawValue: key)?.name ?? key
+    }
+}
+
+/// Other gear: which sub-category it goes under. The diver can add their own.
+struct OtherCategorySection: View {
+    @Binding var specs: GearSpecs
+    let locker: [GearLockerItem]
+    @State private var adding = false
+    @State private var newName = ""
+    @FocusState private var typing: Bool
+
+    private var choices: [String] {
+        var all = OtherGearCategory.all(in: locker)
+        let current = specs.otherCategory.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !current.isEmpty, !all.contains(where: { $0.lowercased() == current.lowercased() }) {
+            all.insert(current, at: all.count - 1)
+        }
+        return all
+    }
+
+    private var selection: Binding<String> {
+        Binding(
+            get: {
+                let current = specs.otherCategory.trimmingCharacters(in: .whitespacesAndNewlines)
+                return choices.first { $0.lowercased() == current.lowercased() } ?? OtherGearCategory.other.rawValue
+            },
+            set: { specs.otherCategory = $0 == OtherGearCategory.other.rawValue ? "" : $0 }
+        )
+    }
+
+    var body: some View {
+        Section {
+            Picker("Category", selection: selection) {
+                ForEach(choices, id: \.self) { key in
+                    Text(OtherGearCategory.displayName(key)).tag(key)
+                }
+            }
+            if adding {
+                HStack {
+                    TextField("New category, e.g. Spares", text: $newName)
+                        .textInputAutocapitalization(.words)
+                        .focused($typing)
+                        .submitLabel(.done)
+                        .onSubmit(addCategory)
+                    Button("Add", action: addCategory)
+                        .disabled(newName.trimmingCharacters(in: .whitespaces).isEmpty)
+                        .buttonStyle(.borderless)
+                }
+            } else {
+                Button("New Category", systemImage: "plus") {
+                    withAnimation { adding = true }
+                    typing = true
+                }
+            }
+        } header: {
+            Text("Category")
+        } footer: {
+            if let builtIn = OtherGearCategory(rawValue: selection.wrappedValue) {
+                Text(builtIn.examples)
+            }
+        }
+    }
+
+    private func addCategory() {
+        let name = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return }
+        // A name that matches an existing category (any case) picks that one.
+        specs.otherCategory = choices.first { $0.lowercased() == name.lowercased() || OtherGearCategory.displayName($0).lowercased() == name.lowercased() } ?? name
+        if specs.otherCategory == OtherGearCategory.other.rawValue { specs.otherCategory = "" }
+        newName = ""
+        withAnimation { adding = false }
+    }
+}

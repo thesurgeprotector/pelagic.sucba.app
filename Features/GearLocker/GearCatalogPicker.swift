@@ -127,20 +127,51 @@ struct GearCatalogPicker: View {
         }
     }
 
-    /// Each maker as a row that opens to show its models.
+    /// Each maker as a row that opens to show its models. A maker listed
+    /// without models (cameras, housings, lights) is picked straight away.
     @ViewBuilder
     private func makers(_ makers: [GearCatalog.Maker], keyPrefix: String, indent: CGFloat, searching: Bool) -> some View {
         ForEach(makers) { maker in
-            let key = "maker:\(keyPrefix)|\(maker.name)"
-            let open = isOpen(key, searching: searching)
-            MakerRow(name: maker.name, count: maker.items.count, open: open) {
-                toggle(key, searching: searching)
-            }
-            .padding(.leading, indent)
-            if open {
-                ForEach(maker.items) { row($0, showMaker: false).padding(.leading, indent + 12) }
+            if maker.items.count == 1, let only = maker.items.first, only.makerOnly {
+                makerOnlyRow(only).padding(.leading, indent)
+            } else {
+                makerWithModels(maker, keyPrefix: keyPrefix, indent: indent, searching: searching)
             }
         }
+    }
+
+    @ViewBuilder
+    private func makerWithModels(_ maker: GearCatalog.Maker, keyPrefix: String, indent: CGFloat, searching: Bool) -> some View {
+        let key = "maker:\(keyPrefix)|\(maker.name)"
+        let open = isOpen(key, searching: searching)
+        let models = maker.items.filter { !$0.makerOnly }
+        MakerRow(name: maker.name, count: models.count, open: open) {
+            toggle(key, searching: searching)
+        }
+        .padding(.leading, indent)
+        if open {
+            ForEach(models) { row($0, showMaker: false).padding(.leading, indent + 12) }
+        }
+    }
+
+    /// A maker without models, e.g. "Sony": picking it fills the maker only.
+    private func makerOnlyRow(_ maker: GearCatalogItem) -> some View {
+        Button {
+            onPick(maker)
+            dismiss()
+        } label: {
+            HStack(spacing: 8) {
+                Text(maker.manufacturer)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Spacer()
+                Text("You type the model")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .contentShape(Rectangle())
+        }
+        .accessibilityHint(Text("Fills in the maker. You type the model."))
     }
 
     static func key(_ category: GearCatalogItem.Category) -> String { "category:\(category.rawValue)" }
@@ -226,6 +257,9 @@ struct GearCatalogPicker: View {
         case .regulator: "Choose Your Regulator"
         case .tank: "Choose Your Tank"
         case .suit: "Choose Your Suit"
+        case .camera: "Choose Your Camera Gear"
+        case .mask: "Choose Your Mask"
+        case .fins: "Choose Your Fins"
         default: "Choose a Model"
         }
     }
@@ -236,6 +270,9 @@ struct GearCatalogPicker: View {
         case .regulator: "Search regulators, stages, octopuses"
         case .tank: "Search tanks, e.g. AL80 or HP100"
         case .suit: "Search wetsuits, semi-drys, drysuits"
+        case .camera: "Search cameras, housings, lights"
+        case .mask: "Search masks"
+        case .fins: "Search fins"
         default: "Search maker or model"
         }
     }
@@ -417,7 +454,12 @@ struct GearCatalogArtwork: View {
         case .gauge:
             Image(systemName: gaugeType == .transmitter ? "antenna.radiowaves.left.and.right" : "gauge.with.dots.needle.67percent")
         case .tech:
-            Image(systemName: "lungs")
+            // Two tanks side by side (Serge, 2026-12-10).
+            Image("GearDoubles").resizable().scaledToFit().padding(size * 0.2)
+        case .mask:
+            Image("GearMask").resizable().scaledToFit().padding(size * 0.18)
+        case .fins:
+            Image("GearFins").resizable().scaledToFit().padding(size * 0.2)
         case .camera:
             Image(systemName: "camera")
         case .other:
@@ -484,8 +526,14 @@ struct GearCatalogSection: View {
                     HStack(spacing: 14) {
                         GearCatalogArtwork(model: picked, kind: item.kind, color: item.specs.iconColor)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(picked.model).font(.headline)
-                            Text(picked.manufacturer).font(.subheadline).foregroundStyle(.secondary)
+                            if picked.makerOnly {
+                                Text(picked.manufacturer).font(.headline)
+                                Text(item.model.isEmpty ? String(localized: "Type the model below") : item.model)
+                                    .font(.subheadline).foregroundStyle(.secondary)
+                            } else {
+                                Text(picked.model).font(.headline)
+                                Text(picked.manufacturer).font(.subheadline).foregroundStyle(.secondary)
+                            }
                             if let connection = picked.connection { ConnectionPill(connection: connection) }
                         }
                     }
@@ -508,7 +556,7 @@ struct GearCatalogSection: View {
                     if let photo = picked.photo {
                         Text("Photo: \(photo.credit), \(photo.license)").font(.caption2).foregroundStyle(.secondary)
                     }
-                    Button("Choose a Different Model") { picking = true }
+                    Button(picked.makerOnly ? "Choose a Different Maker" : "Choose a Different Model") { picking = true }
                         .sheet(isPresented: $picking) { picker }
                 } else {
                     Button {
@@ -538,7 +586,7 @@ struct GearCatalogSection: View {
     static func sourceTitle(_ model: GearCatalogItem) -> LocalizedStringKey {
         switch model.kind {
         case .tank: "Where the size comes from"
-        case .suit: "Where this model comes from"
+        case .suit, .camera, .mask, .fins: model.makerOnly ? "Where this maker comes from" : "Where this model comes from"
         default: "Maker's warranty terms"
         }
     }
@@ -547,6 +595,7 @@ struct GearCatalogSection: View {
         switch kind {
         case .tank: "Fills in the maker, model, material and size. You can change anything after."
         case .suit: "Fills in the maker, model and type. You can change anything after."
+        case .camera: "Fills in the maker and type, and the model for action cameras. For other cameras, housings, lights and accessories, type the model yourself."
         default: "Fills in the maker, model and warranty. You can change anything after."
         }
     }
@@ -558,6 +607,9 @@ struct GearCatalogSection: View {
         case .regulator: "Find Your Regulator"
         case .tank: "Find Your Tank"
         case .suit: "Find Your Suit"
+        case .camera: "Find Your Camera Gear"
+        case .mask: "Find Your Mask"
+        case .fins: "Find Your Fins"
         default: "Find Your Model"
         }
     }
@@ -579,6 +631,12 @@ struct GearCatalogSection: View {
         case .semiDry: String(localized: "Semi-dry")
         case .drysuit: String(localized: "Drysuits")
         case .shorty: String(localized: "Shorties & skins")
+        case .actionCamera: String(localized: "Action cameras")
+        case .camera: String(localized: "Cameras")
+        case .smartphone: String(localized: "Smartphones")
+        case .housing: String(localized: "Housings")
+        case .lighting: String(localized: "Lighting")
+        case .accessory: String(localized: "Accessories")
         }
     }
 }

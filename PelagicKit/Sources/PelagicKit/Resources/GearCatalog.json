@@ -1409,6 +1409,916 @@
   },
   {
    "aliases": [],
+   "category": "accessory",
+   "id": "7e8c7251-7dc8-5884-b695-ea15798340c2",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "AOI",
+   "model": "Any model (accessory)",
+   "sources": [
+    "https://www.backscatter.com/department/Hardware/product-category/Handles--AND--Trays"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "housing",
+   "id": "18b915ff-4c71-5585-b30b-6f8fc1eb8de7",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "AOI",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "lighting",
+   "id": "fb7c6b3a-8cef-54a8-a5a3-f2153bed6775",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "AOI",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.backscatter.com/department/Lighting/product-category/Strobes"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "iPhone"
+   ],
+   "category": "smartphone",
+   "id": "6ccdb76a-3a29-5623-ade3-b51c4aeef355",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Apple",
+   "model": "Any model (smartphone)",
+   "sources": [
+    "https://www.apple.com/iphone/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "accessory",
+   "id": "4e0c037e-8562-5580-bdc7-fde882516aa0",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Aquatica",
+   "model": "Any model (accessory)",
+   "sources": [
+    "https://www.backscatter.com/brand/Aquatica/product-category/Clamps"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "housing",
+   "id": "eb9435d7-889d-578e-b9f2-83599244ccd4",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Aquatica",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "accessory",
+   "id": "da1c9cb9-c156-57c4-89c0-32c242ced08d",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Backscatter",
+   "model": "Any model (accessory)",
+   "sources": [
+    "https://www.backscatter.com/department/Hardware/product-category/Handles--AND--Trays"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Hybrid Flash"
+   ],
+   "category": "lighting",
+   "id": "c511edd0-6e48-532a-8afd-96a42642a197",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Backscatter",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.backscatter.com/department/Lighting/product-category/Strobes"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "lighting",
+   "id": "e3663a41-93c6-53d3-a1d5-220906f1262f",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Bigblue",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.bhphotovideo.com/c/buy/underwater-lights-dive-lights/ci/16482"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "EOS"
+   ],
+   "category": "camera",
+   "id": "e823f878-6b7f-5bf0-9e91-83171bc95767",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Canon",
+   "model": "Any model (camera)",
+   "sources": [
+    "https://www.canon.com"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "SeaTouch"
+   ],
+   "category": "housing",
+   "id": "55bb0638-a10f-598a-852a-f0fabcce869c",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "DiveVolk",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.scubadiving.com/best-underwater-housings-smartphones"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "action_camera",
+   "id": "941804fc-57d3-5808-8bcd-3c4f7f9e2305",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "manufacturer": "DJI",
+   "model": "Osmo 360",
+   "sources": [
+    "https://engadget.com/cameras/best-action-camera-130017459.html"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Action 4"
+   ],
+   "category": "action_camera",
+   "id": "5f22a087-b3c0-52cd-a814-14bf81ecc2df",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "manufacturer": "DJI",
+   "model": "Osmo Action 4",
+   "sources": [
+    "https://divemagazine.com/underwater-photography/best-action-cameras-for-scuba-divers"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Action 5 Pro"
+   ],
+   "category": "action_camera",
+   "id": "73fb2417-cba2-55bf-9b0b-62109218e965",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "manufacturer": "DJI",
+   "model": "Osmo Action 5 Pro",
+   "sources": [
+    "https://engadget.com/cameras/best-action-camera-130017459.html"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "housing",
+   "id": "c4d7272c-1f09-5464-b0e2-d591f9b8f2b6",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Fantasea",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "lighting",
+   "id": "3791d922-5d9e-5f84-a71b-d65d8cbe481a",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Fisheye",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Video-Lights"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Fuji"
+   ],
+   "category": "camera",
+   "id": "b9f8a7a1-13de-53b0-9616-53e211941da2",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Fujifilm",
+   "model": "Any model (camera)",
+   "sources": [
+    "https://www.fujifilm.com"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Pixel"
+   ],
+   "category": "smartphone",
+   "id": "99a20427-cb28-5959-8b94-ddb5b8cf8717",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Google",
+   "model": "Any model (smartphone)",
+   "sources": [
+    "https://store.google.com"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "housing",
+   "id": "2d1798f6-e728-5aff-aadf-c0c48fc1556c",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "GoPro",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Hero 12",
+    "Hero12"
+   ],
+   "category": "action_camera",
+   "id": "e30b9738-92ee-53bb-b5ba-ce947c272c19",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "manufacturer": "GoPro",
+   "model": "HERO12 Black",
+   "sources": [
+    "https://engadget.com/cameras/best-action-camera-130017459.html"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Hero 13",
+    "Hero13"
+   ],
+   "category": "action_camera",
+   "id": "009e71ec-c657-5650-b242-ba0147205342",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "manufacturer": "GoPro",
+   "model": "HERO13 Black",
+   "sources": [
+    "https://divemagazine.com/underwater-photography/best-action-cameras-for-scuba-divers"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Max 2"
+   ],
+   "category": "action_camera",
+   "id": "245326f1-b660-52df-aac8-037ce605c9cc",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "manufacturer": "GoPro",
+   "model": "MAX2",
+   "sources": [
+    "https://engadget.com/cameras/best-action-camera-130017459.html"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "accessory",
+   "id": "f50cbc9c-419e-59b9-af9e-469f900a73a5",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Ikelite",
+   "model": "Any model (accessory)",
+   "sources": [
+    "https://www.backscatter.com/brand/Ikelite/department/Hardware/product-category/Clamps"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "housing",
+   "id": "677f70d2-47db-54e1-b90b-45f6cb559e6c",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Ikelite",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "lighting",
+   "id": "33fa5ed8-7a9d-5f0c-8fe6-77cbf8b58776",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Ikelite",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.backscatter.com/department/Lighting/product-category/Strobes"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "accessory",
+   "id": "3e6b5670-b669-5868-b354-51f616f71b0f",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Inon",
+   "model": "Any model (accessory)",
+   "sources": [
+    "https://www.backscatter.com/department/Hardware/product-category/Handles--AND--Trays"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "lighting",
+   "id": "b6d15914-7cb7-579e-a6f7-bcf579ab9a5c",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Inon",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.backscatter.com/department/Lighting/product-category/Strobes"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "action_camera",
+   "id": "246659c8-e47a-5135-8a1a-b5e0e7d8c6de",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "manufacturer": "Insta360",
+   "model": "Ace Pro 2",
+   "sources": [
+    "https://engadget.com/cameras/best-action-camera-130017459.html"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "housing",
+   "id": "af72882f-3729-5580-ad14-cd7790588463",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Insta360",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "action_camera",
+   "id": "68a66f73-0bf3-59df-b107-edb794dad097",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "manufacturer": "Insta360",
+   "model": "X5",
+   "sources": [
+    "https://divemagazine.com/underwater-photography/best-action-cameras-for-scuba-divers"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "action_camera",
+   "id": "be5d9b3e-b450-523b-a618-4d3798aa0154",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "manufacturer": "Insta360",
+   "model": "X6",
+   "sources": [
+    "https://androidauthority.com/insta360-x6-camera-launched-3697702"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "accessory",
+   "id": "e8cfd301-04b7-5061-ba79-d9d1a9d9c204",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Isotta",
+   "model": "Any model (accessory)",
+   "sources": [
+    "https://www.backscatter.com/department/Hardware/product-category/Handles--AND--Trays"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "housing",
+   "id": "bfb34fde-0be9-5bc7-8482-d021699810a1",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Isotta",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "lighting",
+   "id": "df9ec247-86fb-52f2-9e5f-7722c4984751",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Isotta",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.backscatter.com/department/Lighting/product-category/Strobes"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "lighting",
+   "id": "ac9d9288-2499-58a9-b1e5-ead1773fb0b3",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Keldan",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Video-Lights"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Kraken Sports"
+   ],
+   "category": "lighting",
+   "id": "5e8e49b2-e9d5-591d-99e6-5794d067d7bc",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Kraken",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.backscatter.com/department/Lighting/product-category/Strobes"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "accessory",
+   "id": "b7d1b077-37ed-5b36-9aaa-028f2ec199a1",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Nauticam",
+   "model": "Any model (accessory)",
+   "sources": [
+    "https://www.backscatter.com/brand/Nauticam/product-category/Trays"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "housing",
+   "id": "ae6f2459-22cc-5960-809b-c45e8cf78ef7",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Nauticam",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "camera",
+   "id": "94f8af80-d6fe-5930-a9ef-e4561e3be1d6",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Nikon",
+   "model": "Any model (camera)",
+   "sources": [
+    "https://www.nikon.com"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Olympus",
+    "TG-7",
+    "Tough"
+   ],
+   "category": "camera",
+   "id": "e68f0abb-b17f-577b-b691-2109e8fc2cc3",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "OM System",
+   "model": "Any model (camera)",
+   "sources": [
+    "https://explore.omsystem.com"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Olympus"
+   ],
+   "category": "housing",
+   "id": "953bbf05-a32a-5228-bac6-4aa7844fe1f8",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "OM System",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Lumix"
+   ],
+   "category": "camera",
+   "id": "ef3445c1-830c-5191-84c9-6f38f59cccda",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Panasonic",
+   "model": "Any model (camera)",
+   "sources": [
+    "https://www.panasonic.com"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "housing",
+   "id": "7b6146ec-20d9-5a33-8d26-583f3d30b48d",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Recsea",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "lighting",
+   "id": "553431f7-c81c-50f0-bbfc-786f17f86d7a",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Retra",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.backscatter.com/department/Lighting/product-category/Strobes"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Galaxy"
+   ],
+   "category": "smartphone",
+   "id": "ee7977c2-b2a4-53f7-84ff-c9df83d654fe",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Samsung",
+   "model": "Any model (smartphone)",
+   "sources": [
+    "https://www.samsung.com"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "lighting",
+   "id": "91de2bff-c1e8-5f71-bde9-b4e9dda09fba",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Scubalamp",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.backscatter.com/department/Lighting/product-category/Strobes"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Sea and Sea"
+   ],
+   "category": "housing",
+   "id": "b3d23941-bf19-5bbf-a939-df0c1b884c57",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Sea & Sea",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Sea and Sea"
+   ],
+   "category": "lighting",
+   "id": "0f22ba17-d905-5b47-9e9c-510613542d5b",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Sea & Sea",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.backscatter.com/department/Lighting/product-category/Strobes"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "housing",
+   "id": "8fea72fb-ab22-5c19-b7f9-cf40e124c04e",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Seacam",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "lighting",
+   "id": "b1a338bc-4982-5bc6-afa0-7cafc47cf4a5",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Seacam",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.backscatter.com/department/Lighting/product-category/Strobes"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "camera",
+   "id": "026c85e1-5f60-52d1-afc9-398f91862bec",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "SeaLife",
+   "model": "Any model (camera)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "housing",
+   "id": "9f7fde35-892b-5770-99cf-dae3586a8ce5",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "SeaLife",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Sea Dragon"
+   ],
+   "category": "lighting",
+   "id": "0a636a2e-9aa1-533a-9a73-6b459bf05602",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "SeaLife",
+   "model": "Any model (lighting)",
+   "sources": [
+    "https://www.bhphotovideo.com/c/buy/underwater-lights-dive-lights/ci/16482"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Micro 3"
+   ],
+   "category": "action_camera",
+   "id": "d45a3516-80c4-5970-8dc7-b18f44493e9a",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "manufacturer": "SeaLife",
+   "model": "Micro 3.0",
+   "sources": [
+    "https://divemagazine.com/underwater-photography/best-action-cameras-for-scuba-divers"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Alpha",
+    "RX100"
+   ],
+   "category": "camera",
+   "id": "52ea31d6-8aba-5920-a15d-ac8a3fa41ab0",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Sony",
+   "model": "Any model (camera)",
+   "sources": [
+    "https://www.sony.com"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "housing",
+   "id": "dab3154e-b457-5861-90db-922782dd3f2a",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Sony",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "housing",
+   "id": "7bfaa2bb-7b8b-56e2-9861-1842a98b4265",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Subal",
+   "model": "Any model (housing)",
+   "sources": [
+    "https://www.backscatter.com/product-category/Housings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Ultralight Control Systems",
+    "ULCS"
+   ],
+   "category": "accessory",
+   "id": "70d81502-ced0-56b5-ac00-7b9c61ef0b21",
+   "isPlaceholder": false,
+   "kind": "camera",
+   "makerOnly": true,
+   "manufacturer": "Ultralight",
+   "model": "Any model (accessory)",
+   "sources": [
+    "https://www.backscatter.com/department/Hardware/product-category/Handles--AND--Trays"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
    "connection": "ble",
    "id": "cc769c77-044a-520b-96c5-554d718545b8",
    "isPlaceholder": false,
@@ -2951,6 +3861,929 @@
    "verifiedOn": "2026-12-07",
    "warrantyLifetime": false,
    "warrantyMonths": 24
+  },
+  {
+   "aliases": [],
+   "id": "fb209cd0-451c-5def-ae96-4a7a71670be9",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Apeks",
+   "model": "RK3",
+   "sources": [
+    "https://www.divein.com/diving/scuba-fins/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Storm"
+   ],
+   "id": "3f40a658-1b20-50eb-b58e-c02da4fb90d7",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Aqualung",
+   "model": "Storm Max",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Split Fin",
+    "Atomic Split"
+   ],
+   "id": "57fa1fe5-0b3e-5d6b-b822-1af055bd9152",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Atomic Aquatics",
+   "model": "SplitFins",
+   "sources": [
+    "https://www.divein.com/diving/scuba-fins/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "40162bee-0609-5cd1-aeea-f210d3df68c0",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Cressi",
+   "model": "Origin",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "XT Fins"
+   ],
+   "id": "41648b3a-2792-529a-b704-0ab8e9382f10",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Dive Rite",
+   "model": "XT",
+   "sources": [
+    "https://www.divein.com/diving/scuba-fins/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Rec"
+   ],
+   "id": "4c951967-edea-5301-8fb3-a63fcdf48f4c",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Fourth Element",
+   "model": "Rec Fin",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Tech"
+   ],
+   "id": "86c7f399-a3ff-5f9e-8e6a-a28af52e3ce1",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Fourth Element",
+   "model": "Tech Fin",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "13bdc365-78c7-577d-8511-4e9c8cd9aae1",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Gull",
+   "model": "Barracuda",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Super Mew"
+   ],
+   "id": "1726639e-21a4-56f5-891d-2b2d0a055e93",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Gull",
+   "model": "Super Mew XX",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "8d6d3288-fe62-5d83-9c0a-9e6c9cd5fbde",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Highland",
+   "model": "Seeker",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Avanti Quattro",
+    "Quattro"
+   ],
+   "id": "bbbb224b-545d-52a1-9249-5cf4f5325867",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Mares",
+   "model": "Avanti Quattro 4X",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Power Plana"
+   ],
+   "id": "cca6f958-5116-5f9f-97ff-b983cfa93770",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Mares",
+   "model": "Power Plana LT",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "e4982623-0e97-5e71-af62-dfb4b27ffd50",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Oceanic",
+   "model": "Accel",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "GO Sport Fin",
+    "Gosport"
+   ],
+   "id": "c59c3b22-f669-5b09-a2ce-b4cc50272040",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Scubapro",
+   "model": "Go Sport",
+   "sources": [
+    "https://scubapro.johnsonoutdoors.com/us/shop/fins/go-sport-fin"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "6c63b35b-2f19-59ea-a49d-b5e6f59b2764",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Scubapro",
+   "model": "Go Sport Gorilla",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Jetfin",
+    "Jet Fins"
+   ],
+   "id": "5ece9e19-8270-5841-8aa1-39571632ec50",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Scubapro",
+   "model": "Jet Fin",
+   "sources": [
+    "https://www.divein.com/diving/scuba-fins/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "STek"
+   ],
+   "id": "f6275e7a-f08c-5449-b7d8-faee2a581eae",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Scubapro",
+   "model": "S-Tek",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Supernova"
+   ],
+   "id": "f2ee1ad8-36f8-57ea-b571-5f03b7bb59cd",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Scubapro",
+   "model": "Seawing Supernova",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Twin Jet"
+   ],
+   "id": "682c1443-0d47-53cf-8b49-cfc5b2278235",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Scubapro",
+   "model": "Twin Jet II",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "U1000"
+   ],
+   "id": "fd44c0bc-b573-541d-897d-7d39b70af411",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Seac",
+   "model": "U-1000",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "1a63444b-aced-586d-b892-a9962377317c",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Sherwood",
+   "model": "Forge",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "d14353e6-f7c2-5a7c-96aa-44febefb8ca4",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Sherwood",
+   "model": "Triton",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Tri-Force",
+    "Triforce"
+   ],
+   "id": "89fdaa10-434d-5731-809f-fe7ae4e8613c",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Tusa",
+   "model": "Hyflex Tri-Force",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Hyflex"
+   ],
+   "id": "c3c7466d-4982-5717-ad1a-92eedec98398",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Tusa",
+   "model": "HyFlex Zoom",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "355e5e4e-db42-5bd1-8af5-1fb850d65ca1",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Tusa",
+   "model": "Liberator",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Sola"
+   ],
+   "id": "11bc81a9-5deb-51f9-878e-da9b83b83907",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Tusa",
+   "model": "Solla",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "a90d5663-f0e9-5dc8-8ab1-0ec4d1ce0e2d",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Zeagle",
+   "model": "Recon",
+   "sources": [
+    "https://www.divein.com/diving/scuba-fins/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "79fdfe8a-86d1-534d-9307-10be4d25f013",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Apeks",
+   "model": "VX1",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "985bb1ca-5a90-5089-b480-66c97b671f9f",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Apeks",
+   "model": "VX2",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Reveal"
+   ],
+   "id": "7d5ec210-0d11-54c6-8b22-dd8bab665618",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Aqualung",
+   "model": "Reveal X1",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "888c6c3a-fd68-574a-83ab-ab4f6c00b504",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Atomic Aquatics",
+   "model": "Venom",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "a9f0b697-9361-5a81-8e01-49b6f052949c",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Cressi",
+   "model": "Liberty",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "d79d110e-ba62-52d0-b4ec-f4d33343890e",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Cressi",
+   "model": "Naxos",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "d6049ae8-8d1e-5dac-9788-76cab151f0f9",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Cressi",
+   "model": "Prisma",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "3b2f805c-6d1d-5080-b7b5-01f765ef1e0b",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Cressi",
+   "model": "Rombo",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Z2S"
+   ],
+   "id": "3c9682ed-7888-5dc2-9f24-bac6f6230cca",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Cressi",
+   "model": "Z2",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "ES150"
+   ],
+   "id": "8b184e35-3d01-56eb-b941-895dece2fb8f",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Dive Rite",
+   "model": "ES 150",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "9713b48b-533c-58fe-b5c4-e2b56a13fbb6",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Fourth Element",
+   "model": "Aquanaut",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "4fcf4620-d416-5c3a-b331-6c000ed1f36d",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Fourth Element",
+   "model": "Scout",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "dcdf5cb2-94ce-5e06-aa32-18fdcf6b827b",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Fourth Element",
+   "model": "Seeker",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "04eb8474-6ecb-5d45-9bb8-a61100880db6",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Genesis",
+   "model": "Realm",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "02a5dd1e-a815-59b1-bd9c-5f6af280ee66",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Genesis",
+   "model": "Sigma",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "43e0ebf3-aca6-5954-a0f7-12f90063651e",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Gull",
+   "model": "Luvos",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "99d27fb9-4e92-5b50-8cf5-55014bfbea96",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Highland",
+   "model": "Dark Water",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "2f0f74ed-2b4a-5ba0-946d-f578fc49d3d2",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Highland",
+   "model": "Outer Limits",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "7b1e9fae-5322-555a-ad29-9dc8edb8e7c4",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Hollis",
+   "model": "M1",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "096457cb-f942-5df8-9ecb-04c5973a397b",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "IST Sports",
+   "model": "Hunter",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "X Vision"
+   ],
+   "id": "73e5f439-a7f5-5a52-9ff9-3c69903b413b",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Mares",
+   "model": "X-Vision",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "511285f8-60a7-5389-a5fd-f50375f5b4cf",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Oceanic",
+   "model": "Discovery",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "a7146f09-2e25-5388-88ea-7f2e2878a6fc",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Oceanic",
+   "model": "Duo",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "5335e15c-f7dc-5b3e-8ea2-f6749a0f5e0e",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Oceanic",
+   "model": "Shadow",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Frameless Dive Mask",
+    "Frameless Classic"
+   ],
+   "id": "75101aa1-76a2-55e5-bf83-91d266d4efa2",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Scubapro",
+   "model": "Frameless",
+   "sources": [
+    "https://scubapro.johnsonoutdoors.com/us/shop/masks/frameless-dive-mask"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "872daa2f-16a2-5108-8319-9972da99acda",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Scubapro",
+   "model": "Ghost",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Gorilla"
+   ],
+   "id": "a757a9ed-b0e2-5881-8876-93f0a3dcc145",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Scubapro",
+   "model": "Gorilla Frameless",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "8b15a829-f25b-50d0-b957-fc8c1f4b47bc",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Seac",
+   "model": "Appeal",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "f8f5168c-94bd-5e6d-af8e-29b1803f4eae",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Seac",
+   "model": "Chiara",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "ec4ab450-de7c-5f33-8d16-776ccd7b8818",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Seac",
+   "model": "Raptor",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "d99ee231-e338-5544-aff4-e206db433090",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Seac",
+   "model": "Symbol",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "14eb37f3-8ec8-5188-a3b1-16624bbf63e6",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Sherwood",
+   "model": "Mimic",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "1d2f2e86-49c0-5932-853b-f14a2f36b309",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tidal",
+   "model": "Aluma Pro",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "04215331-4afb-5726-8e7f-cf4111f1d663",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tidal",
+   "model": "Dual Lens",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "f122fdd6-2e4f-5a76-b404-18f150a0b6b1",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tidal",
+   "model": "Freediving",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "d1327547-6fd7-57dd-a046-ba598eabd5ab",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tidal",
+   "model": "Single Lens",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "52187dcb-a7a2-540a-91ab-eebcb7652d44",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tusa",
+   "model": "Freedom HD",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "feee1598-5233-5ba0-be47-bb885159395f",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tusa",
+   "model": "Ino",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "45c7a6b4-eff3-52b2-8e4f-b4e902c62632",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tusa",
+   "model": "Lapis",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "a0c8f9cb-ea9d-5c98-a8bc-8c625f4ac0a3",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "XS Scuba",
+   "model": "Ethos",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
   },
   {
    "aliases": [
