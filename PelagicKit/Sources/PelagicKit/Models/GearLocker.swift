@@ -409,11 +409,17 @@ public enum RegulatorPart: String, Codable, Sendable, CaseIterable, Hashable {
 
 public extension GearLockerItem {
     /// A regulator that meets the tank valve (first stage, set, or unknown part).
-    var meetsTheValve: Bool { kind == .regulator && RegulatorPart.meetsTheValve(specs.regulatorPart) }
+    var meetsTheValve: Bool { kind == .regulator && RegulatorPart.meetsTheValve(resolvedRegulatorPart) }
+
+    /// The part as set, or else as the catalog model says (regulators saved
+    /// before parts existed, e.g. a first stage picked from the catalog).
+    var resolvedRegulatorPart: RegulatorPart? {
+        specs.regulatorPart ?? RegulatorPart(catalogItemID.flatMap(GearCatalog.bundled.item(id:))?.category)
+    }
 
     /// Locker regulators this one can attach to: first stages and sets.
     static func attachTargets(for item: GearLockerItem, in locker: [GearLockerItem]) -> [GearLockerItem] {
-        locker.filter { $0.id != item.id && $0.kind == .regulator && ($0.specs.regulatorPart == .firstStage || $0.specs.regulatorPart == .set) }
+        locker.filter { $0.id != item.id && $0.kind == .regulator && ($0.resolvedRegulatorPart == .firstStage || $0.resolvedRegulatorPart == .set) }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 

@@ -41,6 +41,16 @@ struct GearLinksAndBackupTests {
         #expect(RegulatorPart.octopus.attaches && RegulatorPart.secondStage.attaches && !RegulatorPart.set.attaches)
     }
 
+    @Test func aCatalogFirstStageWithNoPartSetCanStillBeAttachedTo() throws {
+        let model = try #require(GearCatalog.bundled.items.first { $0.kind == .regulator && $0.category == .firstStage })
+        var first = GearLockerItem(kind: .regulator, name: "Old first stage")
+        first.catalogItemID = model.id
+        #expect(first.specs.regulatorPart == nil)
+        #expect(first.resolvedRegulatorPart == .firstStage)
+        let second = regulator("Second", .secondStage)
+        #expect(GearLockerItem.attachTargets(for: second, in: [first, second]).map(\.name) == ["Old first stage"])
+    }
+
     @Test func attachedGearCountsItsFirstStagesDives() {
         let first = regulator("First", .firstStage)
         let octo = regulator("Octo", .octopus, attachedTo: first.id)

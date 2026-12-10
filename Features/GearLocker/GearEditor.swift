@@ -90,6 +90,10 @@ struct GearEditor: View {
     static func withDefaults(_ item: GearLockerItem) -> GearLockerItem {
         var item = item
         if item.kind == .tank, item.specs.valve == nil { item.specs.valve = .k }
+        // Regulators saved before parts existed take the part from their model.
+        if item.kind == .regulator, item.specs.regulatorPart == nil {
+            item.specs.regulatorPart = item.resolvedRegulatorPart
+        }
         if item.kind == .tank || item.kind == .regulator, item.specs.valveConnection == nil {
             item.specs.valveConnection = .phoneRegionDefault
         }

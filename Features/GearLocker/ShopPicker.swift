@@ -37,21 +37,27 @@ struct PurchasedFromSection: View {
         Section {
             if let shop {
                 ShopSummary(shop: shop)
-                Button("Change Shop") { searching = true }
-                    .buttonStyle(.borderless)
+                searchButton("Change Shop", systemImage: "arrow.triangle.2.circlepath")
                 Button("Remove", role: .destructive) { self.shop = nil }
                     .buttonStyle(.borderless)
             } else {
-                Button("Choose Shop", systemImage: "storefront") { searching = true }
+                searchButton("Choose Shop", systemImage: "storefront")
             }
         } header: {
             Text("Purchased From")
         } footer: {
             Text("Saved to My Shops and Dive Centers in your profile.")
         }
-        .sheet(isPresented: $searching) {
-            ShopSearchSheet(savedShops: savedShops) { shop = $0 }
-        }
+    }
+
+    /// The sheet hangs off the button: on a Form section it closes the Add
+    /// Gear sheet underneath.
+    private func searchButton(_ title: LocalizedStringKey, systemImage: String) -> some View {
+        Button(title, systemImage: systemImage) { searching = true }
+            .buttonStyle(.borderless)
+            .sheet(isPresented: $searching) {
+                ShopSearchSheet(savedShops: savedShops) { shop = $0 }
+            }
     }
 }
 
