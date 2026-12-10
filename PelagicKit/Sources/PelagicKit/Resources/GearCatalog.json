@@ -4286,6 +4286,771 @@
    "warrantyLifetime": false
   },
   {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "f2c91360-3669-59a7-91e6-5e09c8309e77",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Aqualung",
+   "model": "AquaFlex",
+   "sources": [
+    "https://us.aqualung.com/collections/wetsuit"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "92fee372-d34e-585a-bf8b-d15f9be45656",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Aqualung",
+   "model": "DynaFlex",
+   "sources": [
+    "https://us.aqualung.com/collections/wetsuit"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "681be147-8d72-5cab-b6c0-348cc2a2096b",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Aqualung",
+   "model": "HydroFlex",
+   "sources": [
+    "https://us.aqualung.com/collections/wetsuit"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Iceland semi-dry"
+   ],
+   "category": "semi_dry",
+   "id": "e091c24e-47a6-5f67-b5ff-13cb1f9fffdc",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Aqualung",
+   "model": "Iceland",
+   "sources": [
+    "https://us.aqualung.com/collections/wetsuit"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Solaflex",
+    "Sol AFX"
+   ],
+   "category": "semi_dry",
+   "id": "83157830-596c-523b-9d06-f5c1e0186d69",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Aqualung",
+   "model": "SolAFX",
+   "sources": [
+    "https://us.aqualung.com/collections/wetsuit"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "c09ae9ef-b39b-5272-8ce3-80011b3c7a8c",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Aqua Trek 1 Pro",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "4bc0aa57-2230-5072-a66d-ca21877fea98",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Aqua Trek 1 Tech",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "8f1f4cfa-61bc-5ab2-aa11-0375a5a2d834",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "D6 HD Pro Dry",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "eef79cc6-ec0a-5335-a67c-8f69bd67e2ed",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Elate",
+   "sources": [
+    "https://divernet.com/scuba-news/bare-elate-revel-wetsuits/"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "ccea92f9-a223-5778-b4bd-5d5dd212b19f",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Evoke",
+   "sources": [
+    "https://www.scuba.com/l/create-your-own-wetsuit-package/Bare~Wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "d8348c29-b560-5bcd-82a2-32b29185d265",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Expedition HD2 Tech",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "9c82470f-dd1e-5d3a-affc-072858cfb07e",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Guardian Pro",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "5a6fb7e4-d895-50e3-8606-74bf121274d6",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Nex-Gen Pro",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "8ae4b9ba-9a75-57b5-b855-5b3ca364743d",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Nixie Ultra",
+   "sources": [
+    "https://www.scuba.com/l/create-your-own-wetsuit-package/Bare~Wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "9b28acb8-57ee-583e-baa5-baaf971c0da1",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Reactive",
+   "sources": [
+    "https://www.scuba.com/l/create-your-own-wetsuit-package/Bare~Wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "69db09b0-9839-5a91-aa25-a40c73b9abc8",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Revel",
+   "sources": [
+    "https://www.scuba.com/l/create-your-own-wetsuit-package/Bare~Wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "edba398a-a70c-545f-8ff0-b361e5b16026",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Sentry Pro",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "b0d6c78f-2403-5b36-b9f6-4c8ea8c35bc1",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Sentry Tech",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "eec9f1c9-0124-524b-8d94-e2ddcf76efa9",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Trilam Pro",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "a22b2615-4628-5e32-b25f-60abe91e0241",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Trilam Tech",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "08cc7b37-28e1-51b2-8a9f-5d90c0329000",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "X-Mission Evolution",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Desert 4mm"
+   ],
+   "category": "drysuit",
+   "id": "27cd88d2-87dd-587f-9d14-64847459a771",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Cressi",
+   "model": "Desert",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "CD300"
+   ],
+   "category": "drysuit",
+   "id": "00fb13a7-235e-5321-8065-bf98982d923f",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "DUI",
+   "model": "CD300 Sport Diver",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Drysuits-and-Undergarments/DUI~Drysuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "CF200 SE"
+   ],
+   "category": "drysuit",
+   "id": "3b56f0f0-d623-585c-8347-6c3c5e0c1716",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "DUI",
+   "model": "CF200SE",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Drysuits-and-Undergarments/DUI~Drysuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "5193c788-0640-5457-a799-ca1393837d16",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "DUI",
+   "model": "CF200X",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Drysuits-and-Undergarments/DUI~Drysuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "CLX 450",
+    "CLX450"
+   ],
+   "category": "drysuit",
+   "id": "492c3173-f90f-52a0-bb4a-f9879e60eca3",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "DUI",
+   "model": "CLX450 Classic",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Drysuits-and-Undergarments/DUI~Drysuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "CXO100"
+   ],
+   "category": "drysuit",
+   "id": "8431e540-c121-5402-b3fd-ffa9a93e6491",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "DUI",
+   "model": "CXO100 Public Safety",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Drysuits-and-Undergarments/DUI~Drysuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "875ee8b2-eb63-562a-bd74-e4359902942e",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "DUI",
+   "model": "FLX Extreme",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Drysuits-and-Undergarments/DUI~Drysuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "H2O Operations"
+   ],
+   "category": "drysuit",
+   "id": "f57af5ba-0c95-5f72-ba63-8210002da845",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "DUI",
+   "model": "H2O Operations Public Safety",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Drysuits-and-Undergarments/DUI~Drysuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "c7db33d6-6137-51d1-8026-812acc3b7bf6",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "DUI",
+   "model": "TLS Public Safety",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Drysuits-and-Undergarments/DUI~Drysuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "9dee2a99-bada-5a67-a2ea-491a220c9fb0",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "DUI",
+   "model": "TLS350",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Drysuits-and-Undergarments/DUI~Drysuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "TLS SE"
+   ],
+   "category": "drysuit",
+   "id": "1ede24e3-ea45-5b46-a0bc-3f71d9c0cde8",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "DUI",
+   "model": "TLSSE",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Drysuits-and-Undergarments/DUI~Drysuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "9e42f6b2-b653-5b83-8090-9dce55062524",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "DUI",
+   "model": "Yukon II",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Drysuits-and-Undergarments/DUI~Drysuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Argonaut"
+   ],
+   "category": "drysuit",
+   "id": "22bcb77f-4235-583f-9267-d7b4d1be9856",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Fourth Element",
+   "model": "Argonaut 3.0 Flex",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Argonaut"
+   ],
+   "category": "drysuit",
+   "id": "db97b259-8dd7-52e3-8fe8-4aa99182a556",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Fourth Element",
+   "model": "Argonaut 3.0 Stealth",
+   "sources": [
+    "https://www.scuba.com/l/create-your-own-wetsuit-package/Fourth-Element~Wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Argonaut"
+   ],
+   "category": "drysuit",
+   "id": "1dfac0fd-b54c-5f26-80c5-f6661bab6050",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Fourth Element",
+   "model": "Argonaut 3.0 Stealth Hybrid",
+   "sources": [
+    "https://www.scuba.com/l/create-your-own-wetsuit-package/Fourth-Element~Wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Xenos"
+   ],
+   "category": "wetsuit",
+   "id": "52951b58-7e7e-50fe-974a-85e9c8017e55",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Fourth Element",
+   "model": "Xenos Arc",
+   "sources": [
+    "https://www.scuba.com/l/create-your-own-wetsuit-package/Fourth-Element~Wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "MFlex"
+   ],
+   "category": "wetsuit",
+   "id": "ff5bb05f-002c-5b77-9254-c82019b501bd",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Mares",
+   "model": "M-Flex",
+   "sources": [
+    "https://www.scuba.com/l/create-your-own-wetsuit-package/Mares~Wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "ELite Plus",
+    "E-Lite Plus"
+   ],
+   "category": "drysuit",
+   "id": "5a0da1e7-5714-583d-ae44-63cf54a94a86",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Santi",
+   "model": "E.Lite Plus",
+   "sources": [
+    "https://santidiving.com/products/e-lite-plus/"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "EMotion Plus",
+    "E-Motion Plus"
+   ],
+   "category": "drysuit",
+   "id": "0cccc646-f42a-5712-9fd2-cc66aa776998",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Santi",
+   "model": "E.Motion Plus",
+   "sources": [
+    "https://santidiving.com/products/e-motion-plus/"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Everflex",
+    "Everflex Yulex"
+   ],
+   "category": "wetsuit",
+   "id": "aeeb6536-0f68-5cff-9d45-15ba40bd808c",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Scubapro",
+   "model": "Everflex YULEX Steamer",
+   "sources": [
+    "https://scubapro.johnsonoutdoors.com/eu/en-gb/shop/dive-wear/wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Seac Warm Dry"
+   ],
+   "category": "drysuit",
+   "id": "9d5575bd-80b6-5e42-b840-6f11be6b58a7",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Seac",
+   "model": "Warm Dry",
+   "sources": [
+    "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Neo Skin"
+   ],
+   "category": "shorty",
+   "id": "ed124218-fe2e-59ed-ac61-5b23ff8df30f",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Waterproof",
+   "model": "Neoskin",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Waterproof~Scuba-Wetsuits?sf=Price"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Semi-Dry Combat"
+   ],
+   "category": "semi_dry",
+   "id": "e940ae84-da57-578f-a911-fcd9a8bdf277",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Waterproof",
+   "model": "SD Combat",
+   "sources": [
+    "https://www.marine-deals.co.nz/semi-dry-wetsuits/waterproof-semi-dry-combat-mens-wetsuit-7mm"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "SD NeoFlex"
+   ],
+   "category": "semi_dry",
+   "id": "1ed841f4-6abe-57cb-b46e-ffda85c06708",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Waterproof",
+   "model": "SD Neoflex",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Waterproof~Scuba-Wetsuits?sf=Price"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "266bcbf3-9c6e-559e-a35f-edaaa42f6ae3",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Waterproof",
+   "model": "Tropic",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Waterproof~Scuba-Wetsuits?sf=Price"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "W20 shorty"
+   ],
+   "category": "shorty",
+   "id": "83131eb5-79d1-5781-91db-e607a5c486d4",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Waterproof",
+   "model": "W20",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Waterproof~Scuba-Wetsuits?sf=Price"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "W30 shorty"
+   ],
+   "category": "shorty",
+   "id": "436db0d3-f1d0-54f9-a416-d5216ba831dc",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Waterproof",
+   "model": "W30",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Waterproof~Scuba-Wetsuits?sf=Price"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "0c35cf54-a46c-51fd-9c17-672157d3c5db",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Waterproof",
+   "model": "W5",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Waterproof~Scuba-Wetsuits?sf=Price"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "c1a3f969-3f38-5973-8e42-0501fe4f1637",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Waterproof",
+   "model": "W7",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Waterproof~Scuba-Wetsuits?sf=Price"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "dd1f1c3c-384b-5505-b30e-cca938b30589",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Waterproof",
+   "model": "W8",
+   "sources": [
+    "https://www.scuba.com/l/Wetsuits/Waterproof~Scuba-Wetsuits?sf=Price"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
    "aliases": [
     "AL100",
     "Aluminum 100"

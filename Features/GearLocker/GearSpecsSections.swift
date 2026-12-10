@@ -323,3 +323,66 @@ struct GaugeSection: View {
         id.flatMap { id in locker.first { $0.id == id }?.name } ?? String(localized: "Not set")
     }
 }
+
+extension SuitType {
+    var name: String {
+        switch self {
+        case .wetsuit: String(localized: "Wetsuit")
+        case .semiDry: String(localized: "Semi-dry")
+        case .drysuit: String(localized: "Drysuit")
+        case .shorty: String(localized: "Shorty or skin")
+        }
+    }
+}
+
+extension DrysuitShell {
+    var name: String {
+        switch self {
+        case .trilaminate: String(localized: "Trilaminate")
+        case .neoprene: String(localized: "Neoprene")
+        case .crushedNeoprene: String(localized: "Crushed neoprene")
+        case .rubber: String(localized: "Vulcanized rubber")
+        case .other: String(localized: "Other")
+        }
+    }
+}
+
+extension DrysuitSeals {
+    var name: String {
+        switch self {
+        case .latex: String(localized: "Latex")
+        case .silicone: String(localized: "Silicone")
+        case .neoprene: String(localized: "Neoprene")
+        case .mixed: String(localized: "Mixed")
+        }
+    }
+}
+
+/// Suit: type, thickness and size; shell and seals for a drysuit.
+struct SuitSection: View {
+    @Binding var specs: GearSpecs
+
+    var body: some View {
+        Section("Suit") {
+            OptionalPicker(title: "Type", selection: $specs.suitType, label: \.name)
+            if specs.suitType != .drysuit || !specs.suitThickness.isEmpty {
+                LabeledContent("Thickness") {
+                    HStack(spacing: 4) {
+                        TextField("e.g. 7/5", text: $specs.suitThickness)
+                            .keyboardType(.numbersAndPunctuation)
+                            .multilineTextAlignment(.trailing)
+                        Text("mm").foregroundStyle(.secondary)
+                    }
+                }
+            }
+            LabeledContent("Size") {
+                TextField("e.g. MT", text: $specs.suitSize)
+                    .multilineTextAlignment(.trailing)
+            }
+            if specs.suitType == .drysuit {
+                OptionalPicker(title: "Shell", selection: $specs.drysuitShell, label: \.name)
+                OptionalPicker(title: "Seals", selection: $specs.drysuitSeals, label: \.name)
+            }
+        }
+    }
+}

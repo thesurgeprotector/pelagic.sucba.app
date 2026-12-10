@@ -203,6 +203,16 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
     /// the computer it sends to. Optional.
     public var airIntegrationPartnerID: UUID?
 
+    // Suits
+    /// Filled from the catalog model's type; the diver can set it by hand.
+    public var suitType: SuitType?
+    /// Thickness as the maker writes it, e.g. "7/5" or "3", in millimeters.
+    public var suitThickness = ""
+    public var suitSize = ""
+    /// Drysuits: shell material and seal type.
+    public var drysuitShell: DrysuitShell?
+    public var drysuitSeals: DrysuitSeals?
+
     // Gauges
     public var gaugeType: GaugeType?
     /// AI transmitter: the computer it sends to, and the regulator it's on.
@@ -215,6 +225,7 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
         case color, valveConnection, hasAdaptor, valve, workingPressureBar, waterCapacityLiters, alloyCode, hydroTestNumber, tankLabel
         case nitrox, techGas, gas, maxPPO2Bar, manualMaxDepthMeters, airIntegration, airIntegrationPartnerID
         case gaugeType, transmitterComputerID, transmitterRegulatorID
+        case suitType, suitThickness, suitSize, drysuitShell, drysuitSeals
     }
 
     public init(from decoder: any Decoder) throws {
@@ -238,6 +249,11 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
         gaugeType = (try? c.decodeIfPresent(String.self, forKey: .gaugeType)).flatMap(GaugeType.init(rawValue:))
         transmitterComputerID = try? c.decodeIfPresent(UUID.self, forKey: .transmitterComputerID)
         transmitterRegulatorID = try? c.decodeIfPresent(UUID.self, forKey: .transmitterRegulatorID)
+        suitType = (try? c.decodeIfPresent(String.self, forKey: .suitType)).flatMap(SuitType.init(rawValue:))
+        suitThickness = (try? c.decodeIfPresent(String.self, forKey: .suitThickness)) ?? ""
+        suitSize = (try? c.decodeIfPresent(String.self, forKey: .suitSize)) ?? ""
+        drysuitShell = (try? c.decodeIfPresent(String.self, forKey: .drysuitShell)).flatMap(DrysuitShell.init(rawValue:))
+        drysuitSeals = (try? c.decodeIfPresent(String.self, forKey: .drysuitSeals)).flatMap(DrysuitSeals.init(rawValue:))
     }
 }
 
@@ -272,6 +288,35 @@ public enum TankValve: String, Codable, Sendable, CaseIterable, Hashable {
     case h
     /// Two outlets in a Y, each with its own knob.
     case y
+}
+
+/// Suit type. Raw values match the catalog's suit categories.
+public enum SuitType: String, Codable, Sendable, CaseIterable, Hashable {
+    case wetsuit
+    case semiDry = "semi_dry"
+    case drysuit
+    /// Shorty or skin.
+    case shorty
+
+    /// The suit type for a catalog category, nil for other kinds' categories.
+    public init?(_ category: GearCatalogItem.Category?) {
+        guard let category, let type = SuitType(rawValue: category.rawValue) else { return nil }
+        self = type
+    }
+}
+
+/// What a drysuit's shell is made of.
+public enum DrysuitShell: String, Codable, Sendable, CaseIterable, Hashable {
+    case trilaminate
+    case neoprene
+    case crushedNeoprene = "crushed_neoprene"
+    case rubber
+    case other
+}
+
+/// A drysuit's neck and wrist seals.
+public enum DrysuitSeals: String, Codable, Sendable, CaseIterable, Hashable {
+    case latex, silicone, neoprene, mixed
 }
 
 /// Gauge sub-categories (Serge, 2026-12-09).

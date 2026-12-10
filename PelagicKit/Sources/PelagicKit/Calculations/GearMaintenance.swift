@@ -47,6 +47,9 @@ public enum GearMaintenance {
     /// none; every other sub-category starts with the kind's suggestion.
     public static func suggestedTasks(for kind: GearKind, category: GearCatalogItem.Category?) -> [MaintenanceTask] {
         if kind == .bcd, category == .backplate { return [] }
+        // Wet and semi-dry suits, shorties and skins have no service schedule;
+        // only drysuits keep the drysuit service.
+        if kind == .suit, let category, category != .drysuit { return [] }
         return suggestedTasks(for: kind)
     }
 

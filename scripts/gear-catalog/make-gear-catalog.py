@@ -4,6 +4,7 @@
 #                       with a wireless tank transmitter, with the source; blank = unknown)
 #   bcds.csv            one row per model (manufacturer, model, aliases, category)
 #   regulators.csv      one row per model (manufacturer, model, aliases, category)
+#   suits.csv           one row per model (manufacturer, model, aliases, category, source)
 #   tanks.csv           one row per model (..., category = material, uses,
 #                       water capacity, working pressure, source of the sizes)
 #   brands.json         facts that hold for a whole brand, per kind of gear
@@ -16,6 +17,7 @@
 #   supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql   regulators
 #   supabase/migrations/20261209000100_gear_catalog_tank_seed.sql        tanks
 #   supabase/migrations/20261210000100_gear_catalog_air_integration_seed.sql   computers with air integration
+#   supabase/migrations/20261210000300_gear_catalog_suit_seed.sql        suits
 #
 # Run from the repository root:
 #   python3 -I scripts/gear-catalog/make-gear-catalog.py
@@ -46,6 +48,9 @@ CATEGORIES = {
     "regulator": {"set", "first_stage", "second_stage", "octopus"},
     # Tanks (Serge, 2026-12-09): material, then use, then maker, then model.
     "tank": {"aluminum", "steel", "composite"},
+    # Suits (Serge, 2026-12-10): type, then maker, then model. Thickness
+    # is a field on the diver's own suit, not a catalog level.
+    "suit": {"wetsuit", "semi_dry", "drysuit", "shorty"},
 }
 # What a tank is used for. A model can have more than one, and the picker
 # lists it under each. Our grouping by size and type, not a maker's claim.
@@ -57,6 +62,7 @@ SOURCES = [
     ("computer", "dive-computers.csv", "supabase/migrations/20261208000100_gear_catalog_seed.sql", "dive computers", []),
     ("bcd", "bcds.csv", "supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql", "BCDs, wings, backplates and other buoyancy systems", ["category"]),
     ("regulator", "regulators.csv", "supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql", "regulator sets, first stages, second stages and octopuses", ["category"]),
+    ("suit", "suits.csv", "supabase/migrations/20261210000300_gear_catalog_suit_seed.sql", "suits (wetsuits, semi-drys, drysuits, shorties and skins)", ["category"]),
     ("tank", "tanks.csv", "supabase/migrations/20261209000100_gear_catalog_tank_seed.sql", "tanks (cylinders)", ["category", "uses", "water_capacity_liters", "working_pressure_bar"]),
 ]
 

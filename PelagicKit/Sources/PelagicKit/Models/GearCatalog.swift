@@ -77,6 +77,12 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
         case steel
         /// Wrapped or carbon cylinders.
         case composite
+        /// Suit types (Serge, 2026-12-10).
+        case wetsuit
+        case semiDry = "semi_dry"
+        case drysuit
+        /// Shorties and skins.
+        case shorty
 
         /// The sub-categories of a kind, in the order the picker shows them.
         /// Empty for kinds without sub-categories.
@@ -85,7 +91,8 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
             case .bcd: [.bcd, .wing, .backplate, .other]
             case .regulator: [.set, .firstStage, .secondStage, .octopus]
             case .tank: [.aluminum, .steel, .composite]
-            case .computer, .suit, .camera, .gauge, .tech, .other: []
+            case .suit: [.wetsuit, .semiDry, .drysuit, .shorty]
+            case .computer, .camera, .gauge, .tech, .other: []
             }
         }
     }

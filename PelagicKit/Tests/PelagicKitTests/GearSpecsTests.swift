@@ -191,6 +191,43 @@ struct GearSpecsTests {
         #expect(computers.allSatisfy { $0.airIntegration != false })
     }
 
+    // MARK: Suits
+
+    @Test func suitsGroupByTypeAndAllHaveASource() throws {
+        let suits = try GearCatalog.loadBundled().items(of: .suit)
+        #expect(suits.count >= 40)
+        #expect(suits.allSatisfy { $0.category.map(GearCatalogItem.Category.ordered(for: .suit).contains) == true })
+        #expect(suits.allSatisfy { !$0.sources.isEmpty })
+        #expect(Set(suits.compactMap(\.category)) == [.wetsuit, .semiDry, .drysuit, .shorty])
+        #expect(GearCatalogItem.Category.ordered(for: .suit).map(\.rawValue) == ["wetsuit", "semi_dry", "drysuit", "shorty"])
+    }
+
+    @Test func pickingASuitSetsItsTypeAndSchedule() {
+        let wet = GearCatalogItem(kind: .suit, manufacturer: "Maker (placeholder)", model: "Wet 5", category: .wetsuit, isPlaceholder: true)
+        let dry = GearCatalogItem(kind: .suit, manufacturer: "Maker (placeholder)", model: "Dry 1", category: .drysuit, isPlaceholder: true)
+        let catalog = GearCatalog(items: [wet, dry])
+        let new = GearLockerItem(kind: .suit, name: "", maintenance: GearMaintenance.suggestedTasks(for: .suit))
+        let wetItem = GearCatalogAutofill.apply(wet, to: new, catalog: catalog)
+        #expect(wetItem.specs.suitType == .wetsuit)
+        #expect(wetItem.maintenance.isEmpty)
+        let dryItem = GearCatalogAutofill.apply(dry, to: new, catalog: catalog)
+        #expect(dryItem.specs.suitType == .drysuit)
+        #expect(dryItem.maintenance.map(\.title) == GearMaintenance.suggestedTasks(for: .suit).map(\.title))
+        #expect(SuitType(GearCatalogItem.Category.steel) == nil)
+    }
+
+    @Test func suitFieldsRoundTrip() throws {
+        var specs = GearSpecs()
+        specs.suitType = .drysuit
+        specs.suitThickness = "7/5"
+        specs.suitSize = "MT"
+        specs.drysuitShell = .trilaminate
+        specs.drysuitSeals = .silicone
+        #expect(try JSONDecoder().decode(GearSpecs.self, from: JSONEncoder().encode(specs)) == specs)
+        let newer = try JSONDecoder().decode(GearSpecs.self, from: Data(#"{"suitType":"hazmat","drysuitShell":"kevlar","suitSize":"L"}"#.utf8))
+        #expect(newer.suitType == nil && newer.drysuitShell == nil && newer.suitSize == "L")
+    }
+
     // MARK: Air integration
 
     private func computer(_ name: String = "Peregrine TX") -> GearLockerItem { GearLockerItem(kind: .computer, name: name) }

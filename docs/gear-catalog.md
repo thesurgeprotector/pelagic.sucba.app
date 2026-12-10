@@ -45,3 +45,10 @@ Serge (2026-12-09): material (Aluminum, Steel, Composite, the `category`), then 
 - **Max operating depth** = (ppO2 limit ÷ FO2 − 1) × 10 m (10 m of sea water taken as 1 bar), from the oxygen percentage when the tank is nitrox or has tech gas; otherwise typed by the diver. The ppO2 limit defaults to 1.4 bar.
 - **Air integration:** computers the maker lists as working with a wireless tank transmitter have `air_integration = true` with a source (Shearwater, Garmin, Suunto so far); null means unknown, so the toggle still shows for those. Turning it on for a computer or regulator adds an AI transmitter under Gauges and links the computer, the regulator (optional) and the transmitter (`AirIntegration.updates`). Turning it off keeps the transmitter but unlinks it.
 - **New kinds:** `gauge` (sub-types depth, pressure, depth and pressure combo, AI transmitter, other) and `tech` (rebreathers and other tech diving gear, entered by hand). No catalog rows or suggested service schedules for either yet.
+
+## Suits (Serge, 2026-12-10)
+
+- The picker groups suits by type (Wetsuits, Semi-dry, Drysuits, Shorties & skins; raw values `wetsuit`, `semi_dry`, `drysuit`, `shorty`), then maker, then model. Thickness is a field on the diver's own suit, since most models come in several.
+- `suits.csv` lists 51 models from Bare, DUI, Waterproof, Scubapro, Fourth Element, Mares, Aqualung, Santi, Seac and Cressi, each with the maker's or a dealer's page as its source. Undergarments, hoods, gloves, boots and spearfishing two-pieces are left out.
+- Locker suits have type (filled from the model), thickness, size, and for drysuits the shell (trilaminate, neoprene, crushed neoprene, rubber) and seals (latex, silicone, neoprene, mixed). Only drysuits start with a service schedule.
+- Migrations: 20261210000200 (suit categories) and 20261210000300 (seed).
