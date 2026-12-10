@@ -7,6 +7,20 @@ Catalina,S53,AL53,aluminum,pony|stage,7.6,207,https://www.catalinacylinders.com/
 Catalina,S63,AL63|Aluminum 63,aluminum,back_gas|stage,9.0,207,https://www.catalinacylinders.com/markets/scuba/
 Catalina,S80,AL80|Aluminum 80,aluminum,back_gas|stage,11.1,207,https://www.catalinacylinders.com/markets/scuba/
 Edge,CYL-TEC 80,Edge 80|EDGE/HOG 80|AL80,aluminum,back_gas|stage,,207,https://www.divein.com/review/edge-cyl-tec-80/
+Eurocylinder,10 L 300 bar,ECS 10L|Eurocylinder 10L,steel,back_gas,10,300,https://divers-direct.cz/en/diving-cylinders/eurocylinder-steel-tank-10-l-diameter-171-mm-300-bar.html
+Eurocylinder,12 L 230 bar,ECS 12L|Eurocylinder 12L,steel,back_gas,12,230,https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html
+Eurocylinder,15 L 230 bar,ECS 15L|Eurocylinder 15L,steel,back_gas,15,230,https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html
+Eurocylinder,18 L 230 bar,ECS 18L|Eurocylinder 18L,steel,back_gas,18,230,https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html
+Eurocylinder,2 L 230 bar,ECS 2L|Eurocylinder 2L,steel,pony,2,230,https://divers-direct.cz/en/diving-cylinders/eurocylinder-steel-tank-10-l-diameter-171-mm-300-bar.html
+Eurocylinder,7 L 300 bar,ECS 7L|Eurocylinder 7L,steel,back_gas|stage,7,300,https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html
+Faber,10 L 300 bar (EU),10L 300|10 L 300 bar,steel,back_gas,10,300,https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf
+Faber,12.2 L 300 bar tall (EU),12.2L 300|12.2 L 300 bar,steel,back_gas,12.2,300,https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf
+Faber,12.5 L 300 bar dumpy (EU),12.5L 300|12.5 L 300 bar,steel,back_gas,12.5,300,https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf
+Faber,15 L 300 bar (EU),15L 300|15 L 300 bar,steel,back_gas,15,300,https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf
+Faber,3 L 300 bar (EU),3L 300|3 L 300 bar,steel,pony,3,300,https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf
+Faber,7 L 300 bar (EU),7L 300|7 L 300 bar,steel,back_gas|stage,7,300,https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf
+Faber,FX15,2 L|HP15,steel,pony,2,237,https://divegearexpress.com/faber-black-fx-15-cylinder
+Faber,FX23,3 L|HP23,steel,pony,3,237,https://www.divegearexpress.com/faber-white-fx-23-cylinder
 Faber,HP100,FX100|XS Scuba HP100|HP 100,steel,back_gas,12.9,237,https://www.scuba.com/p-XSSHPT
 Faber,HP117,FX117|XS Scuba HP117|HP 117,steel,back_gas,15.0,237,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0c81dd0bc2d0a46662f/1585688777478/Faber-Steel-Cylinder-Specs.pdf
 Faber,HP120,FX120|XS Scuba HP120|HP 120,steel,back_gas,15.3,237,https://www.scuba.com/p-XSSHPT
@@ -21,12 +35,22 @@ Luxfer,S100 (EU),P3413V|Luxfer 100,aluminum,back_gas,13.2,220,https://www.luxfer
 Luxfer,S106W,L6X Hoop Wrap,composite,back_gas,11.1,300,https://www.luxfercylinders.com/specifications/
 Luxfer,S40 (EU),P3403V|Luxfer 40,aluminum,pony|stage,5.7,207,https://www.luxfercylinders.com/specifications/
 Luxfer,S80 (EU),P3404V|P3405V|Luxfer 80,aluminum,back_gas|stage,10.6,217,https://www.luxfercylinders.com/specifications/
+Luxfer,S85W,Luxfer Limited 85,composite,back_gas,,300,https://www.luxfercylinders.com/luxfer/luxfer-introduces-the-luxfer-limited-line-worlds-first-composite-scuba-cylinder-with-the-worlds-highest-pressure-rating/
 Sherwood,AL100,Sherwood 100|Aluminum 100,aluminum,back_gas,13.2,228,https://www.houseofscuba.com/products/tank19
 Sherwood,AL80,Sherwood 80|Aluminum 80,aluminum,back_gas|stage,,207,https://www.onlinescuba.com/Sherwood-Scuba-Diving-Air-Tank-Aluminum-80-Cubic-Foot-P3185.aspx
 Submersible Systems,Spare Air 300,Model 300|3 cu ft,aluminum,pony,,207,https://spareair.com/models/models-index.html
 Submersible Systems,Spare Air 300-N,Model 300-N|Nitrox,aluminum,pony,,207,https://spareair.com/models/models-index.html
 Submersible Systems,Spare Air 600,Model 600|6 cu ft,aluminum,pony,,207,https://spareair.com/models/models-index.html
 Submersible Systems,Spare Air 600-N,Model 600-N|Nitrox,aluminum,pony,,207,https://spareair.com/models/models-index.html
+Vitkovice,12 L 230 bar,Vítkovice 12L|Vitkovice 12L 230,steel,back_gas,12,230,https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm
+Vitkovice,18 L 230 bar,Vítkovice 18L|Vitkovice 18L 230,steel,back_gas,18,230,https://divers-direct.cz/en/diving-cylinders/vitkovice-cylinders-vitkovice-steel-tank-18l-230-bar-204-mm.html
+Vitkovice,2 L 230 bar,Vítkovice 2L|Vitkovice 2L 230,steel,pony,2,230,https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm
+Vitkovice,4 L 230 bar,Vítkovice 4L|Vitkovice 4L 230,steel,pony|stage,4,230,https://divers-direct.cz/en/diving-cylinders/vitkovice-cylinders-vitkovice-steel-tank-18l-230-bar-204-mm.html
+Vitkovice,4 L 300 bar,Vítkovice 4L|Vitkovice 4L 300,steel,pony|stage,4,300,https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm
+Vitkovice,7 L 230 bar,Vítkovice 7L|Vitkovice 7L 230,steel,back_gas|stage,7,230,https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm
+Vitkovice,7 L 300 bar,Vítkovice 7L|Vitkovice 7L 300,steel,back_gas|stage,7,300,https://divers-direct.cz/en/diving-cylinders/vitkovice-cylinders-vitkovice-steel-tank-18l-230-bar-204-mm.html
+Vitkovice,8 L 300 bar,Vítkovice 8L|Vitkovice 8L 300,steel,back_gas|stage,8,300,https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm
+Worthington,Carbon 12 L 300 bar,Worthington carbon 12L,composite,back_gas,12,300,https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html
 XS Sea Pearls,AL06,Sea Pearls 6|XS Scuba AL06,aluminum,pony,0.8,207,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
 XS Sea Pearls,AL08,Sea Pearls 8|XS Scuba AL08,aluminum,pony,1.5,139,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
 XS Sea Pearls,AL100,Sea Pearls 100|XS Scuba AL100,aluminum,back_gas,12.9,228,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf

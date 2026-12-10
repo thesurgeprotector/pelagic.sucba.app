@@ -4466,6 +4466,316 @@
   },
   {
    "aliases": [
+    "ECS 10L",
+    "Eurocylinder 10L"
+   ],
+   "category": "steel",
+   "id": "1f1eb20d-2a7e-529f-89c0-7188a0085ad5",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Eurocylinder",
+   "model": "10 L 300 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/eurocylinder-steel-tank-10-l-diameter-171-mm-300-bar.html"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "ECS 12L",
+    "Eurocylinder 12L"
+   ],
+   "category": "steel",
+   "id": "ea1da6f8-f24b-5bb3-ad63-f040468dd3f8",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Eurocylinder",
+   "model": "12 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "ECS 15L",
+    "Eurocylinder 15L"
+   ],
+   "category": "steel",
+   "id": "23aaba12-59cf-54fb-bf05-8b9e28c205c4",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Eurocylinder",
+   "model": "15 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 15.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "ECS 18L",
+    "Eurocylinder 18L"
+   ],
+   "category": "steel",
+   "id": "b6f4a26f-8a76-51f7-a4e9-f193eded0678",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Eurocylinder",
+   "model": "18 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 18.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "ECS 2L",
+    "Eurocylinder 2L"
+   ],
+   "category": "steel",
+   "id": "a446e8ca-8c36-582e-959c-899f421cb6fc",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Eurocylinder",
+   "model": "2 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/eurocylinder-steel-tank-10-l-diameter-171-mm-300-bar.html"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 2.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "ECS 7L",
+    "Eurocylinder 7L"
+   ],
+   "category": "steel",
+   "id": "434562ea-f919-578c-b99a-fbae44517d1f",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Eurocylinder",
+   "model": "7 L 300 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "10L 300",
+    "10 L 300 bar"
+   ],
+   "category": "steel",
+   "id": "a7c06423-9723-50fa-a747-f27145198650",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "10 L 300 bar (EU)",
+   "sources": [
+    "https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "12.2L 300",
+    "12.2 L 300 bar"
+   ],
+   "category": "steel",
+   "id": "1533fd8a-0a69-5969-b9be-b55470f896b6",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "12.2 L 300 bar tall (EU)",
+   "sources": [
+    "https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.2,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "12.5L 300",
+    "12.5 L 300 bar"
+   ],
+   "category": "steel",
+   "id": "95595be4-2498-502a-9ccc-1bca063cceb1",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "12.5 L 300 bar dumpy (EU)",
+   "sources": [
+    "https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.5,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "15L 300",
+    "15 L 300 bar"
+   ],
+   "category": "steel",
+   "id": "3734a5a8-0a9a-5795-a588-add5545bfc8c",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "15 L 300 bar (EU)",
+   "sources": [
+    "https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 15.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "3L 300",
+    "3 L 300 bar"
+   ],
+   "category": "steel",
+   "id": "10f5b064-78df-5256-9c87-fe14685dc2cb",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "3 L 300 bar (EU)",
+   "sources": [
+    "https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 3.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "7L 300",
+    "7 L 300 bar"
+   ],
+   "category": "steel",
+   "id": "5c6dc7f0-6553-58a3-8a0a-3fac7c4aba56",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "7 L 300 bar (EU)",
+   "sources": [
+    "https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "2 L",
+    "HP15"
+   ],
+   "category": "steel",
+   "id": "9fa920f3-d631-5053-9b99-8631391167c4",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "FX15",
+   "sources": [
+    "https://divegearexpress.com/faber-black-fx-15-cylinder"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 2.0,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "3 L",
+    "HP23"
+   ],
+   "category": "steel",
+   "id": "92efc6ab-1750-5d79-a871-9e8341d158e9",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "FX23",
+   "sources": [
+    "https://www.divegearexpress.com/faber-white-fx-23-cylinder"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 3.0,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
     "FX100",
     "XS Scuba HP100",
     "HP 100"
@@ -4779,6 +5089,26 @@
   },
   {
    "aliases": [
+    "Luxfer Limited 85"
+   ],
+   "category": "composite",
+   "id": "317c2fd3-1c11-565f-a201-747371b51c29",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Luxfer",
+   "model": "S85W",
+   "sources": [
+    "https://www.luxfercylinders.com/luxfer/luxfer-introduces-the-luxfer-limited-line-worlds-first-composite-scuba-cylinder-with-the-worlds-highest-pressure-rating/"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
     "Sherwood 100",
     "Aluminum 100"
    ],
@@ -4904,6 +5234,208 @@
    "verifiedOn": "2026-12-09",
    "warrantyLifetime": false,
    "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 12L",
+    "Vitkovice 12L 230"
+   ],
+   "category": "steel",
+   "id": "1fc46b2c-cd81-55d3-aada-1a8e07d09263",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "12 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 18L",
+    "Vitkovice 18L 230"
+   ],
+   "category": "steel",
+   "id": "369e36cd-1654-585e-a130-114be811ac7c",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "18 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/vitkovice-cylinders-vitkovice-steel-tank-18l-230-bar-204-mm.html"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 18.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 2L",
+    "Vitkovice 2L 230"
+   ],
+   "category": "steel",
+   "id": "06bda603-6798-5774-be96-b459e381fe4a",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "2 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 2.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 4L",
+    "Vitkovice 4L 230"
+   ],
+   "category": "steel",
+   "id": "938aa50e-1031-5080-a32f-5df4aa481f10",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "4 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/vitkovice-cylinders-vitkovice-steel-tank-18l-230-bar-204-mm.html"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 4.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 4L",
+    "Vitkovice 4L 300"
+   ],
+   "category": "steel",
+   "id": "3a69dc67-d6dc-5033-b0c8-96f65d794533",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "4 L 300 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 4.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 7L",
+    "Vitkovice 7L 230"
+   ],
+   "category": "steel",
+   "id": "2dd13fc7-15fa-500e-8c7f-c1ca6037904c",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "7 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 7L",
+    "Vitkovice 7L 300"
+   ],
+   "category": "steel",
+   "id": "b8f8f85d-62d7-5c8d-8b13-5fc9bcef1ea9",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "7 L 300 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/vitkovice-cylinders-vitkovice-steel-tank-18l-230-bar-204-mm.html"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 8L",
+    "Vitkovice 8L 300"
+   ],
+   "category": "steel",
+   "id": "79235e07-89e3-5db3-ae4e-f5c9c9c96f33",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "8 L 300 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 8.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "Worthington carbon 12L"
+   ],
+   "category": "composite",
+   "id": "88062cd4-d622-54f5-846c-e6cd5153bd1e",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "Carbon 12 L 300 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.0,
+   "workingPressureBar": 300.0
   },
   {
    "aliases": [

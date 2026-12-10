@@ -178,6 +178,8 @@ struct GearSpecsTests {
             #expect(makers.contains(maker), "\(maker)")
         }
         #expect(tanks.allSatisfy { $0.workingPressureBar != nil || $0.model == "HP149" })
+        #expect(Set(tanks.filter { $0.category == .steel }.map(\.manufacturer)).isSuperset(of: ["Faber", "Vitkovice", "Eurocylinder"]))
+        #expect(Set(tanks.filter { $0.category == .composite }.map(\.manufacturer)).isSuperset(of: ["Luxfer", "Worthington"]))
     }
 
     @Test func airIntegratedComputersHaveASource() throws {
