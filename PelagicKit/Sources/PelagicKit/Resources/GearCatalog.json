@@ -4878,14 +4878,16 @@
    "manufacturer": "Faber",
    "model": "HP149",
    "sources": [
-    "https://www.scuba.com/p-fbrhp149sg/faber-high-pressure-steel-tank-149-cf-19-l-steel-gray"
+    "https://www.scuba.com/p-fbrhp149sg/faber-high-pressure-steel-tank-149-cf-19-l-steel-gray",
+    "https://www.paragondivestore.com/products/faber-149-cf-hp-steel-tank-with-boot"
    ],
    "uses": [
     "back_gas"
    ],
    "verifiedOn": "2026-12-09",
    "warrantyLifetime": false,
-   "waterCapacityLiters": 19.0
+   "waterCapacityLiters": 19.0,
+   "workingPressureBar": 237.0
   },
   {
    "aliases": [
@@ -5418,14 +5420,15 @@
   },
   {
    "aliases": [
-    "Worthington carbon 12L"
+    "Worthington 12L",
+    "Worthington carbon steel 12L"
    ],
-   "category": "composite",
-   "id": "88062cd4-d622-54f5-846c-e6cd5153bd1e",
+   "category": "steel",
+   "id": "c9b35e1a-3f63-509b-a2d6-13237619cdef",
    "isPlaceholder": false,
    "kind": "tank",
    "manufacturer": "Worthington",
-   "model": "Carbon 12 L 300 bar",
+   "model": "12 L 300 bar (EU)",
    "sources": [
     "https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html"
    ],
@@ -5436,6 +5439,243 @@
    "warrantyLifetime": false,
    "waterCapacityLiters": 12.0,
    "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "Worthington LP 108",
+    "LP108"
+   ],
+   "category": "steel",
+   "id": "a8efba6d-2011-5b3f-a452-118ea2d6aa49",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "LP108",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 17.0,
+   "workingPressureBar": 166.0
+  },
+  {
+   "aliases": [
+    "Worthington LP 121",
+    "LP121"
+   ],
+   "category": "steel",
+   "id": "a87c25a9-417c-589c-8cf9-84bbd6167796",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "LP121",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 19.0,
+   "workingPressureBar": 166.0
+  },
+  {
+   "aliases": [
+    "Worthington LP 77",
+    "LP77"
+   ],
+   "category": "steel",
+   "id": "06713811-607c-58f6-ba42-3584eeb1c1ed",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "LP77",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.0,
+   "workingPressureBar": 166.0
+  },
+  {
+   "aliases": [
+    "Worthington LP 85",
+    "LP85"
+   ],
+   "category": "steel",
+   "id": "d7a080ee-8b89-51dd-95df-871732931f19",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "LP85",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 13.0,
+   "workingPressureBar": 166.0
+  },
+  {
+   "aliases": [
+    "Worthington LP 95",
+    "LP95"
+   ],
+   "category": "steel",
+   "id": "537c0198-8bb6-556e-bc1f-f9c1099ca441",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "LP95",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 15.0,
+   "workingPressureBar": 166.0
+  },
+  {
+   "aliases": [
+    "Worthington X7-100"
+   ],
+   "category": "steel",
+   "id": "9b90f6b6-e07c-5595-9cff-f0c783df8129",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "X7-100",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 11.6,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "Worthington X7-120"
+   ],
+   "category": "steel",
+   "id": "1e2232a5-d429-54bb-8626-03bd10c27655",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "X7-120",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 15.3,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "Worthington X7-65"
+   ],
+   "category": "steel",
+   "id": "a532aa97-be7b-5c2d-ba91-75eeb6ed185f",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "X7-65",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.9,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "Worthington X7-80"
+   ],
+   "category": "steel",
+   "id": "e89f8d90-a805-5c92-ba75-e26b588d2222",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "X7-80",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.1,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "Worthington X8-119"
+   ],
+   "category": "steel",
+   "id": "722cf982-6196-537c-b0c1-9074e858142c",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "X8-119",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 14.8,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "Worthington X8-130"
+   ],
+   "category": "steel",
+   "id": "15569d18-8dca-535c-9ac3-02c9f52e219b",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "X8-130",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 16.0,
+   "workingPressureBar": 237.0
   },
   {
    "aliases": [

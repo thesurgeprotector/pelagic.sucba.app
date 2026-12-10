@@ -177,9 +177,9 @@ struct GearSpecsTests {
         for maker in ["Faber", "Sherwood", "Edge", "XS Sea Pearls", "Submersible Systems"] {
             #expect(makers.contains(maker), "\(maker)")
         }
-        #expect(tanks.allSatisfy { $0.workingPressureBar != nil || $0.model == "HP149" })
-        #expect(Set(tanks.filter { $0.category == .steel }.map(\.manufacturer)).isSuperset(of: ["Faber", "Vitkovice", "Eurocylinder"]))
-        #expect(Set(tanks.filter { $0.category == .composite }.map(\.manufacturer)).isSuperset(of: ["Luxfer", "Worthington"]))
+        #expect(tanks.allSatisfy { $0.workingPressureBar != nil })
+        #expect(Set(tanks.filter { $0.category == .steel }.map(\.manufacturer)).isSuperset(of: ["Faber", "Vitkovice", "Eurocylinder", "Worthington"]))
+        #expect(Set(tanks.filter { $0.category == .composite }.map(\.manufacturer)).contains("Luxfer"))
     }
 
     @Test func airIntegratedComputersHaveASource() throws {

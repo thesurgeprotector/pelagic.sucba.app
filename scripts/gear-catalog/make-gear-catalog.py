@@ -125,7 +125,8 @@ def make_item(kind, row, brands):
         "serviceIntervalDives": brand.get("service_interval_dives"),
         "notes": brand.get("notes"),
         "photo": None,
-        "sources": brand.get("sources", []) + ([row_source] if row_source and row_source not in brand.get("sources", []) else []),
+        # A row's source can list several URLs separated by "|" (e.g. size from one page, pressure from another).
+        "sources": brand.get("sources", []) + [u for u in (s.strip() for s in row_source.split("|")) if u and u not in brand.get("sources", [])],
         "verifiedOn": (row.get("verified_on") or "").strip() or (VERIFIED_ON_ROWS if row_source else (VERIFIED_ON if brand.get("sources") else None)),
         "isPlaceholder": False,
     }

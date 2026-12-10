@@ -25,7 +25,7 @@ Faber,HP100,FX100|XS Scuba HP100|HP 100,steel,back_gas,12.9,237,https://www.scub
 Faber,HP117,FX117|XS Scuba HP117|HP 117,steel,back_gas,15.0,237,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0c81dd0bc2d0a46662f/1585688777478/Faber-Steel-Cylinder-Specs.pdf
 Faber,HP120,FX120|XS Scuba HP120|HP 120,steel,back_gas,15.3,237,https://www.scuba.com/p-XSSHPT
 Faber,HP133,FX133|XS Scuba HP133|HP 133,steel,back_gas,17,237,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0c81dd0bc2d0a46662f/1585688777478/Faber-Steel-Cylinder-Specs.pdf
-Faber,HP149,FX149|HP 149,steel,back_gas,19.0,,https://www.scuba.com/p-fbrhp149sg/faber-high-pressure-steel-tank-149-cf-19-l-steel-gray
+Faber,HP149,FX149|HP 149,steel,back_gas,19.0,237,https://www.scuba.com/p-fbrhp149sg/faber-high-pressure-steel-tank-149-cf-19-l-steel-gray|https://www.paragondivestore.com/products/faber-149-cf-hp-steel-tank-with-boot
 Faber,HP80,FX80|XS Scuba HP80|HP 80,steel,back_gas,10.2,237,https://www.scuba.com/p-XSSHPT
 Faber,LP27,4 L LP,steel,pony,4.0,182,https://divegearexpress.com/faber-lp85-steel-cylinder-gray
 Faber,LP50,7.8 L LP,steel,pony|back_gas,7.8,182,https://divegearexpress.com/faber-lp85-steel-cylinder-gray
@@ -50,7 +50,18 @@ Vitkovice,4 L 300 bar,Vítkovice 4L|Vitkovice 4L 300,steel,pony|stage,4,300,http
 Vitkovice,7 L 230 bar,Vítkovice 7L|Vitkovice 7L 230,steel,back_gas|stage,7,230,https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm
 Vitkovice,7 L 300 bar,Vítkovice 7L|Vitkovice 7L 300,steel,back_gas|stage,7,300,https://divers-direct.cz/en/diving-cylinders/vitkovice-cylinders-vitkovice-steel-tank-18l-230-bar-204-mm.html
 Vitkovice,8 L 300 bar,Vítkovice 8L|Vitkovice 8L 300,steel,back_gas|stage,8,300,https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm
-Worthington,Carbon 12 L 300 bar,Worthington carbon 12L,composite,back_gas,12,300,https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html
+Worthington,12 L 300 bar (EU),Worthington 12L|Worthington carbon steel 12L,steel,back_gas,12,300,https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html
+Worthington,LP108,Worthington LP 108|LP108,steel,back_gas,17,166,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf
+Worthington,LP121,Worthington LP 121|LP121,steel,back_gas,19,166,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf
+Worthington,LP77,Worthington LP 77|LP77,steel,back_gas,12,166,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf
+Worthington,LP85,Worthington LP 85|LP85,steel,back_gas,13,166,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf
+Worthington,LP95,Worthington LP 95|LP95,steel,back_gas,15,166,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf
+Worthington,X7-100,Worthington X7-100,steel,back_gas,11.6,237,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf
+Worthington,X7-120,Worthington X7-120,steel,back_gas,15.3,237,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf
+Worthington,X7-65,Worthington X7-65,steel,back_gas|stage,7.9,237,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf
+Worthington,X7-80,Worthington X7-80,steel,back_gas,10.1,237,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf
+Worthington,X8-119,Worthington X8-119,steel,back_gas,14.8,237,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf
+Worthington,X8-130,Worthington X8-130,steel,back_gas,16,237,https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf
 XS Sea Pearls,AL06,Sea Pearls 6|XS Scuba AL06,aluminum,pony,0.8,207,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
 XS Sea Pearls,AL08,Sea Pearls 8|XS Scuba AL08,aluminum,pony,1.5,139,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
 XS Sea Pearls,AL100,Sea Pearls 100|XS Scuba AL100,aluminum,back_gas,12.9,228,https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf
