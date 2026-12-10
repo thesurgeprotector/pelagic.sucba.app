@@ -42,6 +42,9 @@ struct EditProfileView: View {
                         }
                         Spacer()
                     }
+                    // Several buttons share this row: without this, a tap
+                    // fires all of them (and Remove Photo wins).
+                    .buttonStyle(.borderless)
                     .listRowBackground(Color.clear)
                 }
                 Section("Name") {
