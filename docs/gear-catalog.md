@@ -63,7 +63,7 @@ Serge (2026-12-09): material (Aluminum, Steel, Composite, the `category`), then 
 
 ## Masks, fins and other gear (Serge, 2026-12-10)
 
-- Masks (39 models, 19 makers) and fins (26 models, 15 makers) list makers, each with their main models, no sub-categories. Sources are ScubaLab roundups (single-lens and dual-lens masks, 2024 fins, tec-style fins) and DiveIn's mask and fin guides. A snorkel is an add-on on the diver's own mask (toggle plus typed maker and model), not a catalog row. Icons: a mask; two fins.
+- Masks (40 models, 19 makers) and fins (27 models, 15 makers) list makers, each with their main models, no sub-categories. Sources are ScubaLab roundups (single-lens and dual-lens masks, 2024 fins, tec-style fins) and DiveIn's mask and fin guides, plus Scubapro's own pages for the Go Sport fin and Frameless mask (Serge's own gear). A snorkel is an add-on on the diver's own mask (toggle plus typed maker and model), not a catalog row. Icons: a mask; two fins.
 - Tech Diving stays free entry; its icon is two tanks side by side.
-- Other gear has sub-categories Protection (boots, hoods, gloves), Safety (buoys, first aid, other), Tools (knives, repair kits) and Other, and divers can add their own (`GearSpecs.otherCategory`, the raw value or the typed name). No catalog rows for these.
+- Other gear has sub-categories Protection (boots, hoods, gloves), Dive Lights, Safety (SMBs, reels and spools, compass, first aid), Tools (knives, repair kits), Scooters (DPVs), Bags & Travel and Other, and divers can add their own (`GearSpecs.otherCategory`, the raw value or the typed name). No catalog rows for these.
 - Migrations: 20261210000600 (mask and fins kinds) and 20261210000700 (seed).

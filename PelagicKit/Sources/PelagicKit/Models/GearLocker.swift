@@ -366,17 +366,23 @@ public enum CameraGearType: String, Codable, Sendable, CaseIterable, Hashable {
 public enum OtherGearCategory: String, Codable, Sendable, CaseIterable, Hashable {
     /// Boots, hoods, gloves.
     case protection
-    /// Surface marker buoys, first aid and other safety gear.
+    /// Primary, backup and canister dive lights.
+    case lights
+    /// SMBs, reels and spools, compasses, first aid and other safety gear.
     case safety
     /// Knives, cutters, repair kits.
     case tools
+    /// Diver propulsion vehicles.
+    case scooters
+    /// Gear bags and travel cases.
+    case bags
     case other
 
     /// Sub-categories for the picker and the locker, in order: the built-in
     /// ones, then the diver's own from `locker` (alphabetical, each once,
     /// ignoring case and outer spaces).
     public static func all(in locker: [GearLockerItem]) -> [String] {
-        let builtIn = [protection, safety, tools].map(\.rawValue)
+        let builtIn = allCases.filter { $0 != .other }.map(\.rawValue)
         var seen = Set(allCases.map(\.rawValue))
         let custom = locker
             .filter { $0.kind == .other }

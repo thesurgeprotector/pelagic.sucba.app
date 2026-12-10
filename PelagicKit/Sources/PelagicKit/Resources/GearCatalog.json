@@ -4050,6 +4050,22 @@
    "warrantyLifetime": false
   },
   {
+   "aliases": [
+    "GO Sport Fin",
+    "Gosport"
+   ],
+   "id": "c59c3b22-f669-5b09-a2ce-b4cc50272040",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Scubapro",
+   "model": "Go Sport",
+   "sources": [
+    "https://scubapro.johnsonoutdoors.com/us/shop/fins/go-sport-fin"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
    "aliases": [],
    "id": "6c63b35b-2f19-59ea-a49d-b5e6f59b2764",
    "isPlaceholder": false,
@@ -4552,6 +4568,22 @@
    "model": "Shadow",
    "sources": [
     "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Frameless Dive Mask",
+    "Frameless Classic"
+   ],
+   "id": "75101aa1-76a2-55e5-bf83-91d266d4efa2",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Scubapro",
+   "model": "Frameless",
+   "sources": [
+    "https://scubapro.johnsonoutdoors.com/us/shop/masks/frameless-dive-mask"
    ],
    "verifiedOn": "2026-12-10",
    "warrantyLifetime": false

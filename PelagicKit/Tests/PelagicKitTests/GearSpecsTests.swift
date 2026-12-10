@@ -328,12 +328,14 @@ struct GearSpecsTests {
             item.specs.otherCategory = category
             return item
         }
-        let locker = [item("Lights"), item(" lights "), item("Bags"), item("SAFETY"), item(""), item("Ignored", kind: .mask)]
+        let locker = [item("Spares"), item(" spares "), item("Cave"), item("SAFETY"), item("Lights"), item(""), item("Ignored", kind: .mask)]
         let all = OtherGearCategory.all(in: locker)
-        #expect(all == ["protection", "safety", "tools", "Bags", "Lights", "other"])
+        #expect(all == ["protection", "lights", "safety", "tools", "scooters", "bags", "Cave", "Spares", "other"])
         #expect(OtherGearCategory.key(for: item(""), known: all) == "other")
         #expect(OtherGearCategory.key(for: item("SAFETY"), known: all) == "safety")
-        #expect(OtherGearCategory.key(for: item(" lights "), known: all) == "Lights")
+        // A category typed before it was built in joins the built-in one.
+        #expect(OtherGearCategory.key(for: item("Lights"), known: all) == "lights")
+        #expect(OtherGearCategory.key(for: item(" spares "), known: all) == "Spares")
         #expect(OtherGearCategory.key(for: item("Spares"), known: all) == "Spares")
     }
 

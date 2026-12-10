@@ -479,8 +479,11 @@ extension OtherGearCategory {
     var name: String {
         switch self {
         case .protection: String(localized: "Protection")
+        case .lights: String(localized: "Dive Lights")
         case .safety: String(localized: "Safety")
         case .tools: String(localized: "Tools")
+        case .scooters: String(localized: "Scooters")
+        case .bags: String(localized: "Bags & Travel")
         case .other: String(localized: "Other")
         }
     }
@@ -488,8 +491,11 @@ extension OtherGearCategory {
     var examples: String {
         switch self {
         case .protection: String(localized: "Boots, hoods, gloves")
-        case .safety: String(localized: "Buoys, first aid and more")
-        case .tools: String(localized: "Knives, repair kits and more")
+        case .lights: String(localized: "Primary, backup and canister lights")
+        case .safety: String(localized: "SMBs, reels and spools, compass, first aid")
+        case .tools: String(localized: "Knives, cutters, repair kits")
+        case .scooters: String(localized: "Diver propulsion vehicles (DPVs)")
+        case .bags: String(localized: "Gear bags and travel cases")
         case .other: String(localized: "Anything else")
         }
     }
@@ -537,7 +543,7 @@ struct OtherCategorySection: View {
             }
             if adding {
                 HStack {
-                    TextField("New category, e.g. Lights", text: $newName)
+                    TextField("New category, e.g. Spares", text: $newName)
                         .textInputAutocapitalization(.words)
                         .focused($typing)
                         .submitLabel(.done)
