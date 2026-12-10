@@ -8,6 +8,9 @@ struct DiveSelectionSheet: View {
     let gearName: String
     let dives: [DiveLog]
     @Binding var selection: Set<UUID>
+    /// Dives it follows from its kit (its first stage, camera, BCD...).
+    var followed: Set<UUID> = []
+    var followedName: String?
     @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dateTimePreferences) private var dateTime
@@ -41,7 +44,11 @@ struct DiveSelectionSheet: View {
                             Button { toggle(dive.id) } label: { row(dive) }
                         }
                     } footer: {
-                        Text("\(draft.count) of \(dives.count) dives chosen.")
+                        if let followedName, !followed.isEmpty {
+                            Text("\(draft.count) of \(dives.count) dives chosen. Dives marked with a link come from \(followedName); untick one to leave this gear off just that dive.")
+                        } else {
+                            Text("\(draft.count) of \(dives.count) dives chosen.")
+                        }
                     }
                 }
             }
@@ -87,6 +94,9 @@ struct DiveSelectionSheet: View {
                     Text(dive.displayTitle ?? String(localized: "Untitled dive")).font(.headline).foregroundStyle(.primary)
                 }
                 Text(subtitle(dive)).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                if followed.contains(dive.id), let followedName {
+                    Label("With \(followedName)", systemImage: "link").font(.caption).foregroundStyle(.secondary)
+                }
             }
         }
         .contentShape(Rectangle())
@@ -102,7 +112,7 @@ struct DiveSelectionSheet: View {
 
 #Preview("Choose dives") {
     @Previewable @State var selection: Set<UUID> = [SampleDives.all[0].id]
-    DiveSelectionSheet(gearName: "Travel fins", dives: SampleDives.all, selection: $selection)
+    DiveSelectionSheet(gearName: "Octopus", dives: SampleDives.all, selection: $selection, followed: [SampleDives.all[0].id], followedName: "First stage")
         .environment(AppEnvironment.preview())
 }
 

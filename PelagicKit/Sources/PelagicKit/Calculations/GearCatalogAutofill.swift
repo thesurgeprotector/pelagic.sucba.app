@@ -53,6 +53,10 @@ public enum GearCatalogAutofill {
                 result.specs.airIntegrationPartnerID = nil
             }
         }
+        if model.kind == .bcd, let part = BCDPart(model.category) {
+            result.specs.bcdPart = part
+            if part.kitsWith == nil { result.specs.attachedToID = nil }
+        }
         if model.kind == .camera, let type = CameraGearType(model.category) {
             result.specs.cameraType = type
             if type.takesPictures { result.specs.cameraID = nil }

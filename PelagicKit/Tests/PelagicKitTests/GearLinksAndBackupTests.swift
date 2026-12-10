@@ -66,7 +66,7 @@ struct GearLinksAndBackupTests {
         octoWithService.addedAt = Date(timeIntervalSince1970: 0)
         let task = MaintenanceTask(title: "Service", intervalDives: 3)
         octoWithService.maintenance = [task]
-        #expect(GearMaintenance.status(of: task, on: octoWithService, dives: dives).divesLeft == 0)
+        #expect(GearMaintenance.status(of: task, on: octoWithService, dives: dives, locker: [first]).divesLeft == 0)
     }
 
     @Test func pickingASecondStageClearsTheValveEnd() {

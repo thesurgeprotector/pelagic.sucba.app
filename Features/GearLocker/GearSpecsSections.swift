@@ -262,14 +262,7 @@ struct RegulatorSection: View {
                 ValveConnectionRows(specs: $item.specs)
             }
             if part?.attaches == true {
-                let targets = GearLockerItem.attachTargets(for: item, in: locker)
-                Picker("Attached to", selection: Binding(
-                    get: { targets.contains { $0.id == item.specs.attachedToID } ? item.specs.attachedToID : nil },
-                    set: { item.specs.attachedToID = $0 }
-                )) {
-                    Text("Not attached").tag(UUID?.none)
-                    ForEach(targets) { Text($0.name).tag(Optional($0.id)) }
-                }
+                AttachedToPicker(item: $item, locker: locker)
             }
             if part == .firstStage || part == .set {
                 ForEach(GearLockerItem.attached(to: item, in: locker)) { child in
@@ -295,6 +288,86 @@ struct RegulatorSection: View {
                 item.specs.airIntegration = false
                 item.specs.airIntegrationPartnerID = nil
             }
+        }
+    }
+}
+
+/// BCD: which kind it is, and for a wing or backplate the other half of
+/// its kit (Serge, 2026-12-10). Gear attached to it is listed.
+struct BCDSection: View {
+    @Binding var item: GearLockerItem
+    let locker: [GearLockerItem]
+
+    private var part: BCDPart? { item.specs.bcdPart }
+
+    var body: some View {
+        Section {
+            OptionalPicker(title: "Type", selection: $item.specs.bcdPart, label: \.name)
+            if let partner = part?.kitsWith {
+                AttachedToPicker(item: $item, locker: locker, title: partner == .backplate ? "Kit with backplate" : "Kit with wing")
+            }
+            ForEach(GearLockerItem.attached(to: item, in: locker)) { child in
+                LabeledContent(child.kind == .bcd ? String(localized: "In kit") : String(localized: "Attached"), value: child.name)
+            }
+        } header: {
+            Text("BCD")
+        } footer: {
+            if let partner = part?.kitsWith {
+                Text(GearLockerItem.attachTargets(for: item, in: locker).isEmpty
+                     ? (partner == .backplate ? "Add your backplate to the Gear Locker to make a kit." : "Add your wing to the Gear Locker to make a kit.")
+                     : "A kit dives together: this counts every dive the other half is on.")
+            } else if !GearLockerItem.attached(to: item, in: locker).isEmpty {
+                Text("Gear attached to this counts every dive it's on.")
+            }
+        }
+        .onChange(of: item.specs.bcdPart) { _, new in
+            if new?.kitsWith == nil { item.specs.attachedToID = nil }
+        }
+    }
+}
+
+/// Other gear kept on a BCD (Serge, 2026-12-10): a light, knife or SMB
+/// clipped on dives with it.
+struct OtherAttachSection: View {
+    @Binding var item: GearLockerItem
+    let locker: [GearLockerItem]
+
+    var body: some View {
+        Section {
+            AttachedToPicker(item: $item, locker: locker, title: "Attached to BCD")
+        } footer: {
+            Text(GearLockerItem.attachTargets(for: item, in: locker).isEmpty
+                 ? "Add a BCD, wing or backplate to the Gear Locker to attach this to it."
+                 : "Attached gear counts every dive its BCD is on.")
+        }
+    }
+}
+
+/// "Attached to": the locker items this one can be kept with.
+struct AttachedToPicker: View {
+    @Binding var item: GearLockerItem
+    let locker: [GearLockerItem]
+    var title: LocalizedStringKey = "Attached to"
+
+    var body: some View {
+        let targets = GearLockerItem.attachTargets(for: item, in: locker)
+        Picker(title, selection: Binding(
+            get: { targets.contains { $0.id == item.specs.attachedToID } ? item.specs.attachedToID : nil },
+            set: { item.specs.attachedToID = $0 }
+        )) {
+            Text("Not attached").tag(UUID?.none)
+            ForEach(targets) { Text($0.name).tag(Optional($0.id)) }
+        }
+    }
+}
+
+extension BCDPart {
+    var name: String {
+        switch self {
+        case .bcd: String(localized: "BCD (all-in-one)")
+        case .wing: String(localized: "Wing")
+        case .backplate: String(localized: "Backplate and harness")
+        case .other: String(localized: "Other")
         }
     }
 }

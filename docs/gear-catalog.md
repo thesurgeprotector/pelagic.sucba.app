@@ -82,3 +82,9 @@ Serge (2026-12-09): material (Aluminum, Steel, Composite, the `category`), then 
 
 - `GearSpecs.purchasedFrom` is a `DiveShop` found with Apple Maps search (or typed). Saving gear adds it to the profile's `shops` ("My Shops and Dive Centers"), which also collects every dive's operator name. Shops are never drawn on the main dive map.
 - Backup is one JSON file (`Backup`, version 1): profile, profile photo, dives and gear locker. Restore matches by id, adds new items, replaces existing ones with the backup's copy and deletes nothing. Dive photo and video files are not in it yet.
+
+## Gear that dives together (2026-12-10)
+
+- `GearKits` decides which dives an item was on: its own linked dives plus the dives of what it follows, less dives the diver unticked (`GearSpecs.skippedDiveIDs`). Followed: a second stage or octopus its first stage or set, a wing its backplate (or the reverse), other gear its BCD (all `attachedToID`), camera housings, lights and accessories their camera (`cameraID`), an AI transmitter its regulator (`transmitterRegulatorID`). Chains follow through; loops stop.
+- Usage counts and service reminders use it. "Add Gear to Dives" starts from these dives; unticking a followed dive records a skip, ticking a new one links it.
+- BCD locker items carry `GearSpecs.bcdPart` (from the catalog category, or set by hand). A transmitter with no maker takes its computer's maker.

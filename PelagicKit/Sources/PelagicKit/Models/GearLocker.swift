@@ -236,9 +236,20 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
     /// model's sub-category; the diver can set it. Nil: not known (treated
     /// like a set).
     public var regulatorPart: RegulatorPart?
-    /// A second stage or octopus: the first stage or set it's attached to
-    /// (Serge, 2026-12-10). It's counted on every dive that one is on.
+    /// What this item is kept with (Serge, 2026-12-10): a second stage or
+    /// octopus on its first stage or set, a wing on its backplate (or the
+    /// other way round), other gear on a BCD. It's counted on every dive
+    /// that one is on; see `GearKits`.
     public var attachedToID: UUID?
+    /// Dives the item would follow from what it's attached to (or its
+    /// camera, or its regulator for a transmitter) but wasn't on: the
+    /// diver unticked them.
+    public var skippedDiveIDs: [UUID] = []
+
+    // BCDs
+    /// All-in-one, wing, backplate or other. Filled from the catalog
+    /// model's sub-category; the diver can set it.
+    public var bcdPart: BCDPart?
 
     // Masks
     /// A snorkel kept with the mask; the diver types its maker and model.
@@ -266,7 +277,7 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
         case suitType, suitThickness, suitSize, drysuitShell, drysuitSeals
         case cameraType, cameraID
         case hasSnorkel, snorkelMaker, snorkelModel, otherCategory
-        case regulatorPart, attachedToID, purchasedFrom
+        case regulatorPart, attachedToID, purchasedFrom, skippedDiveIDs, bcdPart
     }
 
     public init(from decoder: any Decoder) throws {
@@ -304,6 +315,8 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
         regulatorPart = (try? c.decodeIfPresent(String.self, forKey: .regulatorPart)).flatMap(RegulatorPart.init(rawValue:))
         attachedToID = try? c.decodeIfPresent(UUID.self, forKey: .attachedToID)
         purchasedFrom = try? c.decodeIfPresent(DiveShop.self, forKey: .purchasedFrom)
+        skippedDiveIDs = (try? c.decodeIfPresent([UUID].self, forKey: .skippedDiveIDs)) ?? []
+        bcdPart = (try? c.decodeIfPresent(String.self, forKey: .bcdPart)).flatMap(BCDPart.init(rawValue:))
     }
 }
 
@@ -407,6 +420,31 @@ public enum RegulatorPart: String, Codable, Sendable, CaseIterable, Hashable {
     public var attaches: Bool { self == .secondStage || self == .octopus }
 }
 
+/// What kind of BCD a locker item is. Raw values match the catalog's BCD
+/// categories.
+public enum BCDPart: String, Codable, Sendable, CaseIterable, Hashable {
+    /// All-in-one: jacket, back-inflate or hybrid.
+    case bcd
+    case wing
+    /// A backplate and harness.
+    case backplate
+    case other
+
+    public init?(_ category: GearCatalogItem.Category?) {
+        guard let category, let part = BCDPart(rawValue: category.rawValue) else { return nil }
+        self = part
+    }
+
+    /// Wings and backplates make a kit with each other (Serge, 2026-12-10).
+    public var kitsWith: BCDPart? {
+        switch self {
+        case .wing: .backplate
+        case .backplate: .wing
+        case .bcd, .other: nil
+        }
+    }
+}
+
 public extension GearLockerItem {
     /// A regulator that meets the tank valve (first stage, set, or unknown part).
     var meetsTheValve: Bool { kind == .regulator && RegulatorPart.meetsTheValve(resolvedRegulatorPart) }
@@ -417,15 +455,37 @@ public extension GearLockerItem {
         specs.regulatorPart ?? RegulatorPart(catalogItemID.flatMap(GearCatalog.bundled.item(id:))?.category)
     }
 
-    /// Locker regulators this one can attach to: first stages and sets.
+    /// The BCD part as set, or else as the catalog model says.
+    var resolvedBCDPart: BCDPart? {
+        specs.bcdPart ?? BCDPart(catalogItemID.flatMap(GearCatalog.bundled.item(id:))?.category)
+    }
+
+    /// Locker items this one can be attached to: a second stage or octopus
+    /// to first stages and sets, a wing to backplates and a backplate to
+    /// wings, other gear to any BCD. Never to itself or to something
+    /// already attached to it.
     static func attachTargets(for item: GearLockerItem, in locker: [GearLockerItem]) -> [GearLockerItem] {
-        locker.filter { $0.id != item.id && $0.kind == .regulator && ($0.resolvedRegulatorPart == .firstStage || $0.resolvedRegulatorPart == .set) }
+        let candidates: [GearLockerItem]
+        switch item.kind {
+        case .regulator:
+            candidates = locker.filter { $0.kind == .regulator && ($0.resolvedRegulatorPart == .firstStage || $0.resolvedRegulatorPart == .set) }
+        case .bcd:
+            guard let partner = item.resolvedBCDPart?.kitsWith else { return [] }
+            candidates = locker.filter { $0.kind == .bcd && $0.resolvedBCDPart == partner }
+        case .other:
+            candidates = locker.filter { $0.kind == .bcd }
+        default:
+            return []
+        }
+        return candidates
+            .filter { $0.id != item.id && !GearKits.chain(from: $0, in: locker).contains(item.id) }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
-    /// Second stages and octopuses attached to this item.
+    /// Items attached to this one (seconds, octopuses, a wing or plate,
+    /// other gear).
     static func attached(to item: GearLockerItem, in locker: [GearLockerItem]) -> [GearLockerItem] {
-        locker.filter { $0.id != item.id && $0.kind == .regulator && $0.specs.attachedToID == item.id }
+        locker.filter { $0.id != item.id && $0.specs.attachedToID == item.id }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 }
