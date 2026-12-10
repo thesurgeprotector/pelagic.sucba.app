@@ -1,0 +1,287 @@
+import Foundation
+import Testing
+@testable import PelagicKit
+
+/// Tank details, gas, DIN/yoke defaults, icon colors and air integration
+/// (Serge, 2026-12-09).
+struct GearSpecsTests {
+    // MARK: Max operating depth
+
+    @Test func maxOperatingDepthFollowsTheNitroxRule() throws {
+        // (1.4 / 0.32 − 1) × 10 = 33.75 m
+        let ean32 = try #require(TankGas.maxOperatingDepthMeters(oxygenPercent: 32))
+        #expect(abs(ean32 - 33.75) < 0.001)
+        // (1.6 / 0.36 − 1) × 10 = 34.44 m
+        let ean36 = try #require(TankGas.maxOperatingDepthMeters(oxygenPercent: 36, maxPPO2: 1.6))
+        #expect(abs(ean36 - 34.444) < 0.001)
+        // Pure oxygen at 1.6: 6 m
+        #expect(abs((TankGas.maxOperatingDepthMeters(oxygenPercent: 100, maxPPO2: 1.6) ?? 0) - 6) < 0.001)
+    }
+
+    @Test func maxOperatingDepthNeedsASaneOxygenPercentage() {
+        #expect(TankGas.maxOperatingDepthMeters(oxygenPercent: 0) == nil)
+        #expect(TankGas.maxOperatingDepthMeters(oxygenPercent: 101) == nil)
+        #expect(TankGas.maxOperatingDepthMeters(oxygenPercent: 32, maxPPO2: 0) == nil)
+        // ppO2 limit below the mix's surface ppO2: never negative.
+        #expect(TankGas.maxOperatingDepthMeters(oxygenPercent: 100, maxPPO2: 0.5) == 0)
+    }
+
+    @Test func tankDepthIsCalculatedOnlyForNitroxOrTechGas() {
+        var specs = GearSpecs()
+        specs.manualMaxDepthMeters = 40
+        specs.gas.oxygen = 32
+        #expect(specs.maxOperatingDepthMeters == 40)
+        #expect(!specs.maxOperatingDepthIsCalculated)
+        specs.nitrox = true
+        #expect(specs.maxOperatingDepthIsCalculated)
+        #expect(abs((specs.maxOperatingDepthMeters ?? 0) - 33.75) < 0.001)
+        specs.nitrox = false
+        specs.techGas = true
+        specs.maxPPO2Bar = 1.6
+        #expect(abs((specs.maxOperatingDepthMeters ?? 0) - 40) < 0.001)
+    }
+
+    // MARK: Gas
+
+    @Test func nitroxStartsAtEAN32AndKeepsATypedMix() {
+        var specs = GearSpecs()
+        specs.setNitrox(true)
+        #expect(specs.gas.oxygen == 32)
+        specs.gas.oxygen = 36
+        specs.setNitrox(false)
+        specs.setNitrox(true)
+        #expect(specs.gas.oxygen == 36)
+    }
+
+    @Test func techGasAfterNitroxKeepsTheMixWhole() {
+        var specs = GearSpecs()
+        specs.setNitrox(true)
+        specs.setTechGas(true)
+        #expect(specs.gas.oxygen == 32 && specs.gas.nitrogen == 68 && specs.gas.addsUp)
+        specs.gas.nitrogen = 50
+        specs.setTechGas(false)
+        specs.setTechGas(true)
+        #expect(specs.gas.nitrogen == 50)
+    }
+
+    @Test func gasTotalsAndBalance() {
+        let trimix = TankGas(oxygen: 18, nitrogen: 37, helium: 45)
+        #expect(trimix.total == 100 && trimix.addsUp)
+        #expect(trimix.nitrogenBalance == 37)
+        let partial = TankGas(oxygen: 21, argon: 1)
+        #expect(!partial.addsUp)
+        #expect(partial.nitrogenBalance == 78)
+        #expect(TankGas(oxygen: 80, helium: 40).nitrogenBalance == 0)
+    }
+
+    @Test func gasLabels() {
+        var specs = GearSpecs()
+        #expect(specs.gasLabel == nil)
+        specs.setNitrox(true)
+        #expect(specs.gasLabel == "EAN32")
+        specs.techGas = true
+        specs.gas = TankGas(oxygen: 18, nitrogen: 37, helium: 45)
+        #expect(specs.gasLabel == "Tx 18/45")
+    }
+
+    // MARK: Defaults and colors
+
+    @Test func dinIsTheDefaultInTheEUOnly() {
+        #expect(ValveConnection.regionalDefault(region: "DE") == .din)
+        #expect(ValveConnection.regionalDefault(region: "fr") == .din)
+        #expect(ValveConnection.regionalDefault(region: "US") == .yoke)
+        #expect(ValveConnection.regionalDefault(region: "GB") == .yoke)
+        #expect(ValveConnection.regionalDefault(region: nil) == .yoke)
+        #expect(ValveConnection.dinRegions.count == 27)
+    }
+
+    @Test func ratedTankPressuresRoundToTheNearest100psi() {
+        let psi = UnitPreferences(system: .imperial, pressure: .psi)
+        #expect(psi.displayRatedPressure(207) == 3000)   // 3002 psi
+        #expect(psi.displayRatedPressure(228) == 3300)   // 3307 psi
+        #expect(psi.displayRatedPressure(237) == 3400)   // 3437 psi
+        #expect(psi.displayRatedPressure(182) == 2600)   // 2640 psi
+        let bar = UnitPreferences(system: .metric, pressure: .bar)
+        #expect(bar.displayRatedPressure(207) == 207)
+        #expect(bar.displayRatedPressure(217.4) == 217)
+    }
+
+    @Test func nitroxTanksAreGreenUnlessTheDiverPicksAColor() {
+        var specs = GearSpecs()
+        #expect(specs.iconColor == nil)
+        specs.nitrox = true
+        #expect(specs.iconColor == .green)
+        specs.color = .orange
+        #expect(specs.iconColor == .orange)
+    }
+
+    @Test func rawValuesStayStable() {
+        // Stored in synced payloads: other platforms read these.
+        #expect(GearKind.gauge.rawValue == "gauge" && GearKind.tech.rawValue == "tech")
+        #expect(GaugeType.allCases.map(\.rawValue) == ["depth", "pressure", "depth_pressure", "ai_transmitter", "other"])
+        #expect(TankValve.allCases.map(\.rawValue) == ["k", "h", "y"])
+        #expect(ValveConnection.allCases.map(\.rawValue) == ["yoke", "din"])
+    }
+
+    // MARK: Storage
+
+    @Test func specsRoundTripAndDecodeLeniently() throws {
+        var item = GearLockerItem(kind: .tank, name: "Stage")
+        item.specs.valve = .h
+        item.specs.valveConnection = .din
+        item.specs.hasAdaptor = true
+        item.specs.workingPressureBar = 232
+        item.specs.alloyCode = "6061"
+        item.specs.hydroTestNumber = "H-123"
+        item.specs.tankLabel = "7"
+        item.specs.setNitrox(true)
+        item.specs.color = .purple
+        let data = try JSONEncoder().encode(item)
+        #expect(try JSONDecoder().decode(GearLockerItem.self, from: data) == item)
+        #expect(try JSONDecoder().decode(GearDetails.self, from: JSONEncoder().encode(item.details)).specs == item.specs)
+
+        let newer = try JSONDecoder().decode(GearSpecs.self, from: Data(#"{"color":"chartreuse","valve":"z","nitrox":true,"gas":{"oxygen":40},"future":1}"#.utf8))
+        #expect(newer.color == nil && newer.valve == nil)
+        #expect(newer.nitrox && newer.gas.oxygen == 40)
+        #expect(newer.maxPPO2Bar == TankGas.defaultMaxPPO2)
+    }
+
+    @Test func itemsFromOlderVersionsStillRead() throws {
+        let old = #"{"id":"11111111-1111-1111-1111-111111111111","kind":"regulator","name":"Main reg","addedAt":0,"manufacturer":"M"}"#
+        let item = try JSONDecoder().decode(GearLockerItem.self, from: Data(old.utf8))
+        #expect(item.name == "Main reg" && item.manufacturer == "M")
+        #expect(item.specs == GearSpecs())
+        let unknownKind = #"{"id":"11111111-1111-1111-1111-111111111111","kind":"scooter","name":"DPV","addedAt":0}"#
+        #expect(try JSONDecoder().decode(GearLockerItem.self, from: Data(unknownKind.utf8)).kind == .other)
+    }
+
+    @Test func gaugesAndTechGearHaveNoSuggestedSchedule() {
+        #expect(GearMaintenance.suggestedTasks(for: .gauge).isEmpty)
+        #expect(GearMaintenance.suggestedTasks(for: .tech).isEmpty)
+    }
+
+    // MARK: Catalog
+
+    @Test func pickingATankFillsPressureAndSize() {
+        let model = GearCatalogItem(kind: .tank, manufacturer: "Maker (placeholder)", model: "T80", category: .aluminum, uses: [.backGas], waterCapacityLiters: 11.1, workingPressureBar: 207, sources: [URL(string: "https://example.com")!], isPlaceholder: true)
+        var item = GearLockerItem(kind: .tank, name: "")
+        item.specs.alloyCode = "6061"
+        let filled = GearCatalogAutofill.apply(model, to: item, catalog: GearCatalog(items: [model]))
+        #expect(filled.specs.workingPressureBar == 207 && filled.specs.waterCapacityLiters == 11.1)
+        #expect(filled.specs.alloyCode == "6061")
+    }
+
+    @Test func bundledTanksIncludeTheNewMakersWithPressures() throws {
+        let tanks = try GearCatalog.loadBundled().items(of: .tank)
+        let makers = Set(tanks.map(\.manufacturer))
+        for maker in ["Faber", "Sherwood", "Edge", "XS Sea Pearls", "Submersible Systems"] {
+            #expect(makers.contains(maker), "\(maker)")
+        }
+        #expect(tanks.allSatisfy { $0.workingPressureBar != nil })
+        #expect(Set(tanks.filter { $0.category == .steel }.map(\.manufacturer)).isSuperset(of: ["Faber", "Vitkovice", "Eurocylinder", "Worthington"]))
+        #expect(Set(tanks.filter { $0.category == .composite }.map(\.manufacturer)).contains("Luxfer"))
+    }
+
+    @Test func airIntegratedComputersHaveASource() throws {
+        let computers = try GearCatalog.loadBundled().items(of: .computer)
+        let ai = computers.filter { $0.airIntegration == true }
+        #expect(ai.count >= 15)
+        #expect(ai.allSatisfy { $0.airIntegrationSource != nil })
+        #expect(ai.contains { $0.manufacturer == "Shearwater" && $0.model == "Peregrine TX" })
+        #expect(computers.allSatisfy { $0.airIntegration != false })
+    }
+
+    // MARK: Air integration
+
+    private func computer(_ name: String = "Peregrine TX") -> GearLockerItem { GearLockerItem(kind: .computer, name: name) }
+    private func regulator(_ name: String = "Main reg") -> GearLockerItem { GearLockerItem(kind: .regulator, name: name) }
+
+    private func applying(_ saved: GearLockerItem, to locker: [GearLockerItem]) -> [GearLockerItem] {
+        var result = locker.filter { $0.id != saved.id } + [saved]
+        for update in AirIntegration.updates(for: saved, in: locker) {
+            result.removeAll { $0.id == update.id }
+            result.append(update)
+        }
+        return result
+    }
+
+    @Test func turningOnAirIntegrationAddsATransmitterAndLinksTheRegulator() throws {
+        var pc = computer()
+        let reg = regulator()
+        pc.specs.airIntegration = true
+        pc.specs.airIntegrationPartnerID = reg.id
+        let updates = AirIntegration.updates(for: pc, in: [pc, reg])
+        #expect(updates.count == 2)
+        let transmitter = try #require(updates.first { $0.kind == .gauge })
+        #expect(transmitter.specs.gaugeType == .transmitter)
+        #expect(transmitter.specs.transmitterComputerID == pc.id)
+        #expect(transmitter.specs.transmitterRegulatorID == reg.id)
+        let linked = try #require(updates.first { $0.id == reg.id })
+        #expect(linked.specs.airIntegration && linked.specs.airIntegrationPartnerID == pc.id)
+
+        // Saving again changes nothing, and the regulator's side agrees.
+        let locker = [pc] + updates
+        #expect(AirIntegration.updates(for: pc, in: locker).isEmpty)
+        let savedReg = try #require(locker.first { $0.id == reg.id })
+        #expect(AirIntegration.updates(for: savedReg, in: locker).isEmpty)
+        #expect(AirIntegration.transmitter(for: savedReg, in: locker)?.id == transmitter.id)
+    }
+
+    @Test func theRegulatorIsOptional() throws {
+        var pc = computer()
+        pc.specs.airIntegration = true
+        let updates = AirIntegration.updates(for: pc, in: [pc])
+        let transmitter = try #require(updates.only)
+        #expect(transmitter.specs.transmitterComputerID == pc.id && transmitter.specs.transmitterRegulatorID == nil)
+    }
+
+    @Test func aRegulatorCanStartTheLink() throws {
+        let pc = computer()
+        var reg = regulator()
+        reg.specs.airIntegration = true
+        reg.specs.airIntegrationPartnerID = pc.id
+        let locker = applying(reg, to: [pc, reg])
+        let transmitters = locker.filter { $0.kind == .gauge }
+        #expect(transmitters.count == 1)
+        #expect(transmitters[0].specs.transmitterRegulatorID == reg.id && transmitters[0].specs.transmitterComputerID == pc.id)
+        #expect(locker.first { $0.id == pc.id }?.specs.airIntegration == true)
+    }
+
+    @Test func movingTheTransmitterToAnotherRegulatorUnlinksTheOldOne() throws {
+        var pc = computer()
+        let reg1 = regulator("Reg 1"), reg2 = regulator("Reg 2")
+        pc.specs.airIntegration = true
+        pc.specs.airIntegrationPartnerID = reg1.id
+        var locker = applying(pc, to: [pc, reg1, reg2])
+        pc.specs.airIntegrationPartnerID = reg2.id
+        locker = applying(pc, to: locker)
+        #expect(locker.filter { $0.kind == .gauge }.count == 1)
+        #expect(locker.first { $0.kind == .gauge }?.specs.transmitterRegulatorID == reg2.id)
+        #expect(locker.first { $0.id == reg1.id }?.specs.airIntegrationPartnerID == nil)
+        #expect(locker.first { $0.id == reg2.id }?.specs.airIntegrationPartnerID == pc.id)
+    }
+
+    @Test func turningItOffKeepsTheTransmitterButUnlinksIt() throws {
+        var pc = computer()
+        let reg = regulator()
+        pc.specs.airIntegration = true
+        pc.specs.airIntegrationPartnerID = reg.id
+        var locker = applying(pc, to: [pc, reg])
+        pc.specs.airIntegration = false
+        locker = applying(pc, to: locker)
+        let transmitter = try #require(locker.first { $0.kind == .gauge })
+        #expect(transmitter.specs.transmitterComputerID == nil)
+        #expect(transmitter.specs.transmitterRegulatorID == reg.id)
+        #expect(locker.first { $0.id == reg.id }?.specs.airIntegrationPartnerID == nil)
+    }
+
+    @Test func otherKindsAreLeftAlone() {
+        var tank = GearLockerItem(kind: .tank, name: "AL80")
+        tank.specs.airIntegration = true
+        #expect(AirIntegration.updates(for: tank, in: [tank]).isEmpty)
+    }
+}
+
+private extension Array {
+    var only: Element? { count == 1 ? first : nil }
+}

@@ -17,6 +17,14 @@ public extension UnitPreferences {
     // MARK: Pressure
 
     var pressureSymbol: String { pressure == .bar ? "bar" : "psi" }
+    /// A tank's rated (working) pressure for display: psi rounded to the
+    /// nearest 100 (3000, 3300, 3400), bar to the nearest whole bar
+    /// (Serge, 2026-12-10). The stored bar value is never rounded.
+    func displayRatedPressure(_ bar: Double) -> Double {
+        let value = displayPressure(bar)
+        return pressure == .psi ? (value / 100).rounded() * 100 : value.rounded()
+    }
+
     func displayPressure(_ bar: Double) -> Double {
         pressure == .bar ? bar : UnitConversion.psi(fromBar: bar)
     }

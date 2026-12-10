@@ -296,6 +296,78 @@ struct GearCatalogTests {
         #expect(all.allSatisfy { $0.warranty == nil })
     }
 
+    // MARK: Tanks: material, then use, then maker
+
+    private let tanks = GearCatalog(items: [
+        GearCatalogItem(kind: .tank, manufacturer: "Maker A (placeholder)", model: "Alu 80", category: .aluminum, uses: [.backGas, .stage], waterCapacityLiters: 11.1, workingPressureBar: 207, sources: [URL(string: "https://example.com/specs")!], isPlaceholder: true),
+        GearCatalogItem(kind: .tank, manufacturer: "Maker B (placeholder)", model: "Alu 40", category: .aluminum, uses: [.pony, .stage], isPlaceholder: true),
+        GearCatalogItem(kind: .tank, manufacturer: "Maker A (placeholder)", model: "Steel 12", category: .steel, uses: [.backGas], isPlaceholder: true),
+        GearCatalogItem(kind: .tank, manufacturer: "Maker C (placeholder)", model: "Wrapped", category: .composite, isPlaceholder: true),
+    ])
+
+    @Test func tanksGroupByMaterialThenUse() {
+        #expect(GearCatalogItem.Category.ordered(for: .tank) == [.aluminum, .steel, .composite])
+        #expect(GearCatalogItem.Use.ordered(for: .tank) == [.backGas, .stage, .pony])
+        #expect(GearCatalogItem.Use.ordered(for: .bcd).isEmpty)
+        let groups = tanks.browse("", kind: .tank)
+        #expect(groups.map(\.category) == [.aluminum, .steel, .composite])
+        let aluminum = groups[0]
+        #expect(aluminum.hasUses)
+        #expect(aluminum.subgroups.map(\.use) == [.backGas, .stage, .pony])
+        // A tank with two uses is listed under both, but counted once.
+        #expect(aluminum.subgroups[1].makers.flatMap(\.items).map(\.model) == ["Alu 80", "Alu 40"])
+        #expect(aluminum.count == 2)
+        #expect(aluminum.makers.flatMap(\.items).count == 2)
+        // A tank with no use goes in a last, unnamed subgroup.
+        #expect(groups[2].subgroups.map(\.use) == [nil])
+    }
+
+    @Test func tankSearchKeepsMatchingUses() {
+        let groups = tanks.browse("alu 40", kind: .tank)
+        #expect(groups.map(\.category) == [.aluminum])
+        #expect(groups[0].subgroups.map(\.use) == [.stage, .pony])
+    }
+
+    @Test func otherKindsHaveNoUses() {
+        #expect(!bcds.browse("", kind: .bcd)[0].hasUses)
+        #expect(!sample.browse("", kind: .computer)[0].hasUses)
+    }
+
+    @Test func tankSpecComesFromTheCatalog() {
+        let spec = tanks.items[0].tankSpec
+        #expect(spec?.waterCapacityLiters == 11.1)
+        #expect(spec?.workingPressureBar == 207)
+        #expect(spec?.material == .aluminum)
+        #expect(tanks.items[3].tankSpec?.material == .carbon)
+        #expect(sample.items[0].tankSpec == nil)
+    }
+
+    @Test func tankFieldsDecodeLeniently() throws {
+        let json = #"""
+        {"version": 1, "items": [
+          {"id": "33333333-3333-3333-3333-333333333333", "kind": "tank", "manufacturer": "M (placeholder)", "model": "T",
+           "category": "steel", "uses": ["back_gas", "snorkel"], "waterCapacityLiters": 12, "workingPressureBar": 232}
+        ]}
+        """#
+        let item = try #require(try GearCatalog.decode(Data(json.utf8)).items.first)
+        #expect(item.uses == [.backGas])
+        #expect(item.waterCapacityLiters == 12 && item.workingPressureBar == 232)
+    }
+
+    @Test func bundledTanksHaveMaterialUseAndSourcedSizes() throws {
+        let catalog = try GearCatalog.loadBundled()
+        let all = catalog.items(of: .tank)
+        #expect(all.count >= 15)
+        #expect(all.allSatisfy { $0.category != nil && !$0.uses.isEmpty })
+        for item in all where item.waterCapacityLiters != nil || item.workingPressureBar != nil {
+            #expect(!item.sources.isEmpty && item.verifiedOn != nil, "\(item.displayName)")
+        }
+        let al80 = try #require(catalog.search("al80", kind: .tank).first { $0.manufacturer == "Catalina" })
+        #expect(al80.model == "S80")
+        #expect(al80.waterCapacityLiters == 11.1 && al80.workingPressureBar == 207)
+        #expect(catalog.items.filter { $0.kind != .tank }.allSatisfy { $0.uses.isEmpty && $0.waterCapacityLiters == nil })
+    }
+
     // MARK: Locker link storage
 
     @Test func lockerItemKeepsItsCatalogLink() throws {

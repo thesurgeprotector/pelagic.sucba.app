@@ -8,28 +8,81 @@ struct GearEditor: View {
     @Environment(\.dismiss) private var dismiss
     /// Dives, for counting uses since the last service.
     let dives: [DiveLog]
+    /// The rest of the locker, for linking a computer, regulator and transmitter.
+    let locker: [GearLockerItem]
     let isNew: Bool
     let onSave: (GearLockerItem) -> Void
     let onDelete: ((GearLockerItem) -> Void)?
     @State private var item: GearLockerItem
     @State private var confirmingDelete = false
+    @State private var confirmingDiscard = false
+    /// The item as it opened, to tell whether anything changed.
+    private let original: GearLockerItem
 
-    init(item: GearLockerItem, isNew: Bool, dives: [DiveLog], onSave: @escaping (GearLockerItem) -> Void, onDelete: ((GearLockerItem) -> Void)? = nil) {
-        _item = State(initialValue: item)
+    init(item: GearLockerItem, isNew: Bool, dives: [DiveLog], locker: [GearLockerItem] = [], onSave: @escaping (GearLockerItem) -> Void, onDelete: ((GearLockerItem) -> Void)? = nil) {
+        let start = Self.withDefaults(item)
+        _item = State(initialValue: start)
+        original = start
         self.isNew = isNew
         self.dives = dives
+        self.locker = locker
         self.onSave = onSave
         self.onDelete = onDelete
     }
 
     private var canEdit: Bool { env.entitlements.access(to: .gearLocker).canEdit }
     private var canSave: Bool { !item.name.trimmingCharacters(in: .whitespaces).isEmpty }
+    /// Unsaved edits: leaving asks first (Serge, 2026-12-10).
+    private var hasChanges: Bool { canEdit && item != original }
+
+    private func save() {
+        var saved = item
+        saved.name = saved.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        onSave(saved)
+        dismiss()
+    }
+
+    private func leave() {
+        if hasChanges { confirmingDiscard = true } else { dismiss() }
+    }
+
+    /// Example name shown in the empty Name field, matched to the category.
+    static func namePrompt(_ kind: GearKind) -> String {
+        switch kind {
+        case .computer: "Name, e.g. Wrist computer"
+        case .bcd: "Name, e.g. Travel BCD"
+        case .regulator: "Name, e.g. Main regulator"
+        case .tank: "Name, e.g. AL80 stage"
+        case .suit: "Name, e.g. 5 mm wetsuit"
+        case .camera: "Name, e.g. Housing and strobes"
+        case .gauge: "Name, e.g. Pressure gauge"
+        case .tech: "Name, e.g. Rebreather"
+        case .other: "Name, e.g. Dive light"
+        }
+    }
+
+    /// Fills the defaults Serge asked for (2026-12-09): tanks start with a
+    /// K valve, and tanks and regulators with DIN in the EU, yoke elsewhere.
+    static func withDefaults(_ item: GearLockerItem) -> GearLockerItem {
+        var item = item
+        if item.kind == .tank, item.specs.valve == nil { item.specs.valve = .k }
+        if item.kind == .tank || item.kind == .regulator, item.specs.valveConnection == nil {
+            item.specs.valveConnection = .phoneRegionDefault
+        }
+        return item
+    }
+
+    private var catalogModel: GearCatalogItem? { item.catalogItemID.flatMap(GearCatalog.bundled.item(id:)) }
+    private var units: UnitPreferences { env.preferences.units }
 
     var body: some View {
         Form {
             GearPhotoHeader(item: $item)
             Section {
-                TextField("Name, e.g. Main regulator", text: $item.name)
+                GearColorRow(color: $item.specs.color, automatic: item.specs.nitrox ? .green : nil)
+            }
+            Section {
+                TextField(Self.namePrompt(item.kind), text: $item.name)
                 Picker("Category", selection: kindBinding) {
                     ForEach(GearKind.allCases, id: \.self) { Text(GearLockerView.title($0)).tag($0) }
                 }
@@ -38,6 +91,9 @@ struct GearEditor: View {
                 }
             }
             GearCatalogSection(item: $item)
+            if item.kind == .gauge {
+                GaugeSection(specs: $item.specs, locker: locker)
+            }
             Section("Details") {
                 TextField("Manufacturer", text: $item.manufacturer)
                 TextField("Model", text: $item.model)
@@ -45,6 +101,16 @@ struct GearEditor: View {
                     .textInputAutocapitalization(.characters)
                     .autocorrectionDisabled()
                 OptionalDateRow(title: "Purchase date", date: $item.purchaseDate)
+            }
+            if item.kind == .tank {
+                TankDetailsSection(specs: $item.specs, units: units)
+                TankGasSection(specs: $item.specs, units: units, techAccess: env.entitlements.access(to: .techDiving))
+            }
+            if item.kind == .regulator {
+                RegulatorConnectionSection(specs: $item.specs)
+            }
+            if AirIntegrationSection.applies(to: item, model: catalogModel) {
+                AirIntegrationSection(item: $item, locker: locker, model: catalogModel)
             }
             WarrantySection(item: $item)
             MaintenanceSection(item: $item, dives: dives)
@@ -63,21 +129,32 @@ struct GearEditor: View {
         .disabled(!canEdit)
         .navigationTitle(isNew ? "Add Gear" : (item.name.isEmpty ? String(localized: "Gear") : item.name))
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(!isNew && hasChanges)
+        .interactiveDismissDisabled(hasChanges)
         .toolbar {
             if isNew {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { leave() } }
+            } else if hasChanges {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Back", systemImage: "chevron.backward") { leave() }
+                        .labelStyle(.titleAndIcon)
+                }
             }
             if canEdit {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(isNew ? "Add" : "Save") {
-                        var saved = item
-                        saved.name = saved.name.trimmingCharacters(in: .whitespacesAndNewlines)
-                        onSave(saved)
-                        dismiss()
-                    }
-                    .disabled(!canSave)
+                    Button(isNew ? "Add" : "Save") { save() }
+                        .disabled(!canSave)
                 }
             }
+        }
+        .confirmationDialog("You have unsaved changes", isPresented: $confirmingDiscard, titleVisibility: .visible) {
+            if canSave {
+                Button(isNew ? "Add to Gear Locker" : "Save Changes") { save() }
+            }
+            Button("Discard Changes", role: .destructive) { dismiss() }
+            Button("Keep Editing", role: .cancel) {}
+        } message: {
+            Text(canSave ? "Save them before you leave?" : "Give the gear a name to save it, or discard your changes.")
         }
         .confirmationDialog("Delete \(item.name)?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
@@ -98,6 +175,7 @@ struct GearEditor: View {
                 let wasSuggested = item.maintenance.map(\.title) == GearMaintenance.suggestedTasks(for: item.kind).map(\.title)
                 if newKind != item.kind { item.catalogItemID = nil }
                 item.kind = newKind
+                item = Self.withDefaults(item)
                 if item.maintenance.isEmpty || wasSuggested {
                     item.maintenance = GearMaintenance.suggestedTasks(for: newKind)
                 }
@@ -333,4 +411,38 @@ private struct TaskEditor: View {
         GearEditor(item: GearLockerItem(kind: .bcd, name: "BCD", maintenance: GearMaintenance.suggestedTasks(for: .bcd)), isNew: false, dives: [], onSave: { _ in })
     }
     .environment(AppEnvironment.preview(tier: .free))
+}
+
+#Preview("Gear, nitrox tank, dark") {
+    var tank = GearLockerItem(kind: .tank, name: "Stage 1 (placeholder)", manufacturer: "Maker (placeholder)", model: "T80")
+    tank.specs.tankLabel = "7"
+    tank.specs.setNitrox(true)
+    tank.specs.workingPressureBar = 207
+    tank.specs.waterCapacityLiters = 11.1
+    return NavigationStack {
+        GearEditor(item: tank, isNew: false, dives: [], onSave: { _ in })
+    }
+    .environment(AppEnvironment.preview())
+    .preferredColorScheme(.dark)
+}
+
+#Preview("Gear, computer with air integration") {
+    let reg = GearLockerItem(kind: .regulator, name: "Main regulator")
+    var computer = GearLockerItem(kind: .computer, name: "Wrist computer", manufacturer: "Maker (placeholder)", model: "Model C")
+    computer.specs.airIntegration = true
+    computer.specs.airIntegrationPartnerID = reg.id
+    computer.specs.color = .orange
+    return NavigationStack {
+        GearEditor(item: computer, isNew: false, dives: [], locker: [reg, computer], onSave: { _ in })
+    }
+    .environment(AppEnvironment.preview())
+}
+
+#Preview("Gear, transmitter gauge") {
+    var gauge = GearLockerItem(kind: .gauge, name: "Wrist computer transmitter")
+    gauge.specs.gaugeType = .transmitter
+    return NavigationStack {
+        GearEditor(item: gauge, isNew: false, dives: [], onSave: { _ in })
+    }
+    .environment(AppEnvironment.preview())
 }

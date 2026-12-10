@@ -1,11 +1,11 @@
 # Gear catalog
 
-Reference data about gear models that the Gear Locker autofills from. Dive computers, BCDs and regulators so far; other gear kinds later. Species and dive sites get their own tables.
+Reference data about gear models that the Gear Locker autofills from. Dive computers, BCDs, regulators and tanks so far; other gear kinds later. Species and dive sites get their own tables.
 
 ## Where it lives
 
-- Sources (edit these): `scripts/gear-catalog/dive-computers.csv`, `bcds.csv` and `regulators.csv` (one row per model), and `scripts/gear-catalog/brands.json` (warranty and service terms per kind of gear and brand, each with the maker's URL; a computer warranty says nothing about the same maker's BCDs).
-- Generated (do not edit by hand): `PelagicKit/Sources/PelagicKit/Resources/GearCatalog.json` (bundled, so autofill works offline), `supabase/migrations/20261208000100_gear_catalog_seed.sql` (computers) , `supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql` (BCDs) and `supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql` (regulators). Regenerate with `python3 -I scripts/gear-catalog/make-gear-catalog.py`. A change to the rows after that migration ships goes in a new seed migration (copy the generated insert into a new timestamped file).
+- Sources (edit these): `scripts/gear-catalog/dive-computers.csv`, `bcds.csv`, `regulators.csv` and `tanks.csv` (one row per model), and `scripts/gear-catalog/brands.json` (warranty and service terms per kind of gear and brand, each with the maker's URL; a computer warranty says nothing about the same maker's BCDs).
+- Generated (do not edit by hand): `PelagicKit/Sources/PelagicKit/Resources/GearCatalog.json` (bundled, so autofill works offline), `supabase/migrations/20261208000100_gear_catalog_seed.sql` (computers) , `supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql` (BCDs) , `supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql` (regulators) and `supabase/migrations/20261209000100_gear_catalog_tank_seed.sql` (tanks). Regenerate with `python3 -I scripts/gear-catalog/make-gear-catalog.py`. A change to the rows after that migration ships goes in a new seed migration (copy the generated insert into a new timestamped file).
 - Table: `public.gear_catalog_items` (`supabase/migrations/20261208000000_gear_catalog.sql`), read-only for every client. Locker rows link to it with `gear_items.catalog_item_id` (payload key `catalogItemID`).
 - Ids are UUID v5 of `kind|manufacturer|model` (lowercased) in a fixed namespace, so the app, the database and any future platform agree. Swift: `GearCatalog.id(kind:manufacturer:model:)`.
 
@@ -24,6 +24,10 @@ Model names were checked on maker and dealer listings (scubapro.johnsonoutdoors.
 
 Serge (2026-12-09): Sets (first + second stage, named "first/second", e.g. MK25 EVO/S620 Ti), First stages, Second stages and Octopus (alternate air sources, including inflator-regulators such as the Scubapro Air2). Allowed values are widened in `20261208000400_gear_catalog_regulator_category.sql`. Model names were checked on scuba.com listings and halcyon.net on 2026-12-09. No regulator warranties yet.
 
+## Tanks
+
+Serge (2026-12-09): material (Aluminum, Steel, Composite, the `category`), then use (Back gas, Stage & deco, Pony & bailout, the `uses` array), then maker, then model. A tank with several uses is listed under each; the uses are our grouping by size and type, not a maker's claim. Each row's water capacity and working pressure come from the URL in its `source` column (maker spec pages for Catalina and Luxfer, dealer spec pages for Faber), checked 2026-12-09; a blank means the source didn't give it. Columns added in `20261209000000_gear_catalog_tanks.sql`, which also refuses a size without a source. Luxfer's spec page lists EU models only, so those rows say "(EU)". `GearCatalogItem.tankSpec` turns a row into a dive's `TankSpec`.
+
 ## Rules
 
 - Models and their connection come from `docs/dive-computer-support.md` (libdivecomputer's Bluetooth list, plus Garmin Descent and Suunto Ocean/Nautic, which only export files).
@@ -33,3 +37,11 @@ Serge (2026-12-09): Sets (first + second stage, named "first/second", e.g. MK25 
 ## Autofill
 
 `GearCatalogAutofill.apply(_:to:)` sets kind, maker, model and the catalog link; fills the name if empty; sets the warranty only when the catalog knows it; replaces the service schedule only while it is empty or still the suggested default. Serial number, purchase date, notes and service history are never touched.
+
+## Tank details, gas, gauges and tech gear (Serge, 2026-12-09)
+
+- **New tank makers:** Sherwood, Edge, XS Sea Pearls and Submersible Systems (Spare Air), plus Faber HP117 and HP133 pressures, each with its source in `tanks.csv`. Sherwood sells Luxfer and Catalina cylinders under its name; XS Sea Pearls sizes come from the Metal Impact spec sheet XS Scuba publishes. Spare Air's published size is gas volume, so its water capacity is left blank. Edge's dealer page gives 3000 psi; we store 207 bar (the same pressure). None of these five sell their own steel or composite cylinders that we could find (XS Scuba's steel tanks are Faber, listed under Faber with XS aliases). Steel also has Faber's FX15/FX23 and EU 300 bar range, Vítkovice and Eurocylinder (from a European dealer's listings), and Worthington's X-series and LP range (out of production but still widely used, from Worthington's spec sheet) plus a Worthington 12 L 300 bar sold in Europe; composite has Luxfer S85W and S106W.
+- **Locker item specs** (`GearSpecs`, stored with the item's details and synced in the payload): icon color for every item; tanks have valve (K default, H, Y), DIN or yoke (DIN default in the EU, yoke elsewhere, from the phone's region), DIN/yoke adaptor, working pressure and water capacity (filled from the catalog, editable), alloy code, hydrostatic test number, a label, nitrox (icon turns green unless the diver picks a color), tech gas rows (oxygen, nitrogen, helium, argon, hydrogen) and max operating depth. Regulators have DIN or yoke and the adaptor switch.
+- **Max operating depth** = (ppO2 limit ÷ FO2 − 1) × 10 m (10 m of sea water taken as 1 bar), from the oxygen percentage when the tank is nitrox or has tech gas; otherwise typed by the diver. The ppO2 limit defaults to 1.4 bar.
+- **Air integration:** computers the maker lists as working with a wireless tank transmitter have `air_integration = true` with a source (Shearwater, Garmin, Suunto so far); null means unknown, so the toggle still shows for those. Turning it on for a computer or regulator adds an AI transmitter under Gauges and links the computer, the regulator (optional) and the transmitter (`AirIntegration.updates`). Turning it off keeps the transmitter but unlinks it.
+- **New kinds:** `gauge` (sub-types depth, pressure, depth and pressure combo, AI transmitter, other) and `tech` (rebreathers and other tech diving gear, entered by hand). No catalog rows or suggested service schedules for either yet.

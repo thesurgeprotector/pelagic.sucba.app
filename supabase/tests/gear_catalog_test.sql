@@ -90,6 +90,66 @@ exception when check_violation then
   raise notice 'ok: a BCD sub-category on a regulator is refused';
 end $$;
 
+-- Tanks (Serge, 2026-12-09).
+select pg_temp.check(
+  (select count(*) >= 15 from public.gear_catalog_items where kind = 'tank')
+  and not exists (select 1 from public.gear_catalog_items where kind = 'tank' and (category is null or cardinality(uses) = 0)),
+  'every seeded tank has a material and at least one use');
+
+select pg_temp.check(
+  (select water_capacity_liters = 11.1 and working_pressure_bar = 207 and category = 'aluminum'
+          and uses @> array['back_gas', 'stage'] and jsonb_array_length(sources) > 0
+     from public.gear_catalog_items where manufacturer = 'Catalina' and model = 'S80'),
+  'a seeded tank carries its sourced size and pressure');
+
+do $$
+begin
+  insert into public.gear_catalog_items (id, kind, manufacturer, model, category, water_capacity_liters)
+  values (gen_random_uuid(), 'tank', 'Maker (placeholder)', 'Model 6', 'steel', 12);
+  raise exception 'FAILED: a tank size without a source is refused';
+exception when check_violation then
+  raise notice 'ok: a tank size without a source is refused';
+end $$;
+
+do $$
+begin
+  insert into public.gear_catalog_items (id, kind, manufacturer, model, category, uses)
+  values (gen_random_uuid(), 'tank', 'Maker (placeholder)', 'Model 7', 'steel', array['snorkel']);
+  raise exception 'FAILED: an unknown use is refused';
+exception when check_violation then
+  raise notice 'ok: an unknown use is refused';
+end $$;
+
+-- New tank makers (Serge, 2026-12-09), each with a sourced working pressure.
+select pg_temp.check(
+  (select count(distinct manufacturer) = 5 from public.gear_catalog_items
+    where kind = 'tank' and manufacturer in ('Faber', 'Sherwood', 'Edge', 'XS Sea Pearls', 'Submersible Systems')
+      and working_pressure_bar is not null),
+  'the new tank makers are seeded with working pressures');
+
+-- Air integration (Serge, 2026-12-09): only with a source.
+select pg_temp.check(
+  (select count(*) >= 15 from public.gear_catalog_items where kind = 'computer' and air_integration)
+  and (select air_integration from public.gear_catalog_items where manufacturer = 'Shearwater' and model = 'Peregrine TX'),
+  'air-integrated computers are marked');
+
+do $$
+begin
+  insert into public.gear_catalog_items (id, kind, manufacturer, model, air_integration)
+  values (gen_random_uuid(), 'computer', 'Maker (placeholder)', 'Model 8', true);
+  raise exception 'FAILED: air integration without a source is refused';
+exception when check_violation then
+  raise notice 'ok: air integration without a source is refused';
+end $$;
+
+-- Gauges and tech diving gear are kinds too.
+insert into public.gear_catalog_items (id, kind, manufacturer, model) values
+  (gen_random_uuid(), 'gauge', 'Maker (placeholder)', 'Gauge 1'),
+  (gen_random_uuid(), 'tech', 'Maker (placeholder)', 'Rebreather 1');
+select pg_temp.check(
+  (select count(*) = 2 from public.gear_catalog_items where kind in ('gauge', 'tech')),
+  'gauge and tech kinds are accepted');
+
 -- A photo needs a credit and licence.
 do $$
 begin

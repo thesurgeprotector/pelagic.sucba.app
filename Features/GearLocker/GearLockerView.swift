@@ -20,7 +20,7 @@ struct GearLockerView: View {
                 .navigationTitle("Gear Locker")
                 .navigationDestination(for: UUID.self) { id in
                     if let item = items?.first(where: { $0.id == id }) {
-                        GearEditor(item: item, isNew: false, dives: dives, onSave: save, onDelete: delete)
+                        GearEditor(item: item, isNew: false, dives: dives, locker: items ?? [], onSave: save, onDelete: delete)
                     }
                 }
                 .toolbar {
@@ -33,7 +33,7 @@ struct GearLockerView: View {
                 }
                 .sheet(item: $adding) { item in
                     NavigationStack {
-                        GearEditor(item: item, isNew: true, dives: dives, onSave: save)
+                        GearEditor(item: item, isNew: true, dives: dives, locker: items ?? [], onSave: save)
                     }
                 }
         }
@@ -110,6 +110,8 @@ struct GearLockerView: View {
         case .tank: "Add a tank"
         case .suit: "Add a suit"
         case .camera: "Add a camera"
+        case .gauge: "Add a gauge"
+        case .tech: "Add tech diving gear"
         case .other: "Add other gear"
         }
     }
@@ -122,6 +124,8 @@ struct GearLockerView: View {
         case .tank: "Tanks"
         case .suit: "Suits"
         case .camera: "Camera(s)"
+        case .gauge: "Gauges"
+        case .tech: "Tech Diving"
         case .other: "Other"
         }
     }
@@ -142,9 +146,13 @@ struct GearLockerView: View {
         }
     }
 
+    /// Saves the item, then anything air integration links to it: the
+    /// transmitter under Gauges and the computer or regulator on its other end.
     private func save(_ item: GearLockerItem) {
         do {
+            let linked = AirIntegration.updates(for: item, in: items ?? [])
             try env.dives.updateLockerItem(item)
+            for other in linked { try env.dives.updateLockerItem(other) }
             reload()
             Task { await GearReminderScheduler.requestPermissionIfNeeded(for: item) }
         } catch {
@@ -167,10 +175,11 @@ private struct GearRow: View {
     let dives: Int
 
     var body: some View {
-        HStack {
+        HStack(spacing: 12) {
+            GearCatalogArtwork(model: item.catalogItemID.flatMap(GearCatalog.bundled.item(id:)), kind: item.kind, size: 36, color: item.specs.iconColor, gaugeType: item.specs.gaugeType)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)
-                let detail = [item.manufacturer, item.model].filter { !$0.isEmpty }.joined(separator: " ")
+                let detail = ([item.manufacturer, item.model] + Self.extras(item)).filter { !$0.isEmpty }.joined(separator: " ")
                 if !detail.isEmpty {
                     Text(detail).font(.caption).foregroundStyle(.secondary)
                 }
@@ -178,6 +187,17 @@ private struct GearRow: View {
             Spacer()
             Text("^[\(dives) dive](inflect: true)").monospacedDigit().foregroundStyle(.secondary)
         }
+    }
+}
+
+extension GearRow {
+    /// Tank label and gas, e.g. "#7 · EAN32", after maker and model.
+    static func extras(_ item: GearLockerItem) -> [String] {
+        guard item.kind == .tank else { return [] }
+        var parts: [String] = []
+        if !item.specs.tankLabel.isEmpty { parts.append("· \(item.specs.tankLabel)") }
+        if let gas = item.specs.gasLabel { parts.append("· \(gas)") }
+        return parts
     }
 }
 

@@ -14,6 +14,11 @@ enum Formatting {
         return value.formatted(.number.precision(.fractionLength(0...digits))) + " " + units.symbol(for: kind)
     }
 
+    /// A tank's rated pressure, e.g. "3,000 psi" or "207 bar".
+    static func ratedPressure(_ bar: Double, _ units: UnitPreferences) -> String {
+        units.displayRatedPressure(bar).formatted(.number.precision(.fractionLength(0))) + " " + units.pressureSymbol
+    }
+
     /// Vertical speed, e.g. "10 m/min" or "30 ft/min".
     static func rate(_ metersPerMinute: Double, _ units: UnitPreferences) -> String {
         units.displayLength(metersPerMinute).formatted(.number.precision(.fractionLength(0))) + " " + units.lengthSymbol + "/min"

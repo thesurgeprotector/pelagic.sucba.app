@@ -17,7 +17,8 @@ public enum GearMaintenance {
     /// - Tank: visual inspection every 12 months; hydrostatic test every
     ///   5 years (the US DOT interval for steel and aluminum scuba
     ///   cylinders; some countries test more often).
-    /// - Camera and other gear: none.
+    /// - Camera, gauges, tech diving gear and other gear: none (no
+    ///   general schedule we can stand behind; the diver adds their own).
     public static func suggestedTasks(for kind: GearKind) -> [MaintenanceTask] {
         switch kind {
         case .regulator:
@@ -36,7 +37,7 @@ public enum GearMaintenance {
                 MaintenanceTask(title: String(localized: "Visual inspection"), intervalMonths: 12),
                 MaintenanceTask(title: String(localized: "Hydrostatic test"), intervalMonths: 60),
             ]
-        case .camera, .other:
+        case .camera, .gauge, .tech, .other:
             []
         }
     }

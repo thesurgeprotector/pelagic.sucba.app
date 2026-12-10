@@ -1742,6 +1742,8 @@
    "warrantyMonths": 12
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://www8.garmin.com/manuals-apac/webhelp/descentx50i/EN-SG/GUID-D6398C4D-8ADD-482B-950C-D0B65E058D87-8360.html",
    "aliases": [
     "Descent MK2i"
    ],
@@ -1799,6 +1801,8 @@
    "warrantyMonths": 12
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://www8.garmin.com/manuals-apac/webhelp/descentx50i/EN-SG/GUID-D6398C4D-8ADD-482B-950C-D0B65E058D87-8360.html",
    "aliases": [
     "Descent MK3i"
    ],
@@ -1818,6 +1822,8 @@
    "warrantyMonths": 12
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://www8.garmin.com/manuals-apac/webhelp/descentx50i/EN-SG/GUID-D6398C4D-8ADD-482B-950C-D0B65E058D87-8360.html",
    "aliases": [],
    "connection": "file",
    "formFactor": "watch",
@@ -2575,6 +2581,8 @@
    "warrantyLifetime": false
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [
     "NERD 2"
    ],
@@ -2609,6 +2617,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [],
    "connection": "ble",
    "id": "4a1db6d3-c84d-557e-864d-e1e04aed51a3",
@@ -2625,6 +2635,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [],
    "connection": "ble",
    "id": "d489210c-0699-5612-acbc-685f7ff1c843",
@@ -2673,6 +2685,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [],
    "connection": "ble",
    "id": "73e987c6-e522-5be4-bba5-ccdb73c7db08",
@@ -2705,6 +2719,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [],
    "connection": "ble",
    "id": "18fd4215-9615-5eff-a4be-52ca2fefeef8",
@@ -2721,6 +2737,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [],
    "connection": "ble",
    "formFactor": "watch",
@@ -2755,6 +2773,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://shearwater.com/pages/ai-quickstart-guide",
    "aliases": [],
    "connection": "ble",
    "formFactor": "watch",
@@ -2806,6 +2826,8 @@
    "warrantyLifetime": false
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "ble",
    "id": "431f7a62-b27e-5f8d-bb5a-541268d3759c",
@@ -2822,6 +2844,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "ble",
    "id": "c0c3f692-8d7a-5c06-86fd-33d30801f07b",
@@ -2838,6 +2862,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "ble",
    "id": "9f39a3a4-e0c1-5095-b10a-728a196b25d3",
@@ -2854,6 +2880,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "ble",
    "id": "96e4ebea-ba3d-57c0-b164-1e25753000c9",
@@ -2870,6 +2898,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "file",
    "id": "2df49bd5-4492-53e1-9bf5-36e0839223d4",
@@ -2886,6 +2916,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "file",
    "id": "855422fa-26e7-5854-9e73-79bd28b30208",
@@ -2902,6 +2934,8 @@
    "warrantyMonths": 24
   },
   {
+   "airIntegration": true,
+   "airIntegrationSource": "https://us.suunto.com/products/suunto-tank-pod",
    "aliases": [],
    "connection": "file",
    "formFactor": "watch",
@@ -4250,6 +4284,1668 @@
    "model": "F8 Octopus",
    "sources": [],
    "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "AL100",
+    "Aluminum 100"
+   ],
+   "category": "aluminum",
+   "id": "87bc38ad-2253-5582-81ff-c651eb046f6b",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "C100",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 13.2,
+   "workingPressureBar": 228.0
+  },
+  {
+   "aliases": [
+    "AL19"
+   ],
+   "category": "aluminum",
+   "id": "fcf3abce-2901-5d11-b1cd-22ea3f29efd0",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "S19",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 2.7,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "AL30"
+   ],
+   "category": "aluminum",
+   "id": "f8abeb75-ca18-59cb-9e81-30e29ea3581f",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "S30",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 4.3,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "AL40",
+    "Aluminum 40"
+   ],
+   "category": "aluminum",
+   "id": "2fbea359-8926-570c-857a-96427982c4b4",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "S40",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 5.8,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "AL53"
+   ],
+   "category": "aluminum",
+   "id": "2b2b0937-f9cb-5c42-89cc-8c51b339ef06",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "S53",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.6,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "AL63",
+    "Aluminum 63"
+   ],
+   "category": "aluminum",
+   "id": "3e213ed0-3030-5264-899b-c5fc648a30e2",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "S63",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 9.0,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "AL80",
+    "Aluminum 80"
+   ],
+   "category": "aluminum",
+   "id": "0c197b9b-6788-5933-9bc1-c2158d4f2167",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Catalina",
+   "model": "S80",
+   "sources": [
+    "https://www.catalinacylinders.com/markets/scuba/"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 11.1,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Edge 80",
+    "EDGE/HOG 80",
+    "AL80"
+   ],
+   "category": "aluminum",
+   "id": "940f0fce-bb06-5177-99e7-9583b63409a1",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Edge",
+   "model": "CYL-TEC 80",
+   "sources": [
+    "https://www.divein.com/review/edge-cyl-tec-80/"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "ECS 10L",
+    "Eurocylinder 10L"
+   ],
+   "category": "steel",
+   "id": "1f1eb20d-2a7e-529f-89c0-7188a0085ad5",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Eurocylinder",
+   "model": "10 L 300 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/eurocylinder-steel-tank-10-l-diameter-171-mm-300-bar.html"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "ECS 12L",
+    "Eurocylinder 12L"
+   ],
+   "category": "steel",
+   "id": "ea1da6f8-f24b-5bb3-ad63-f040468dd3f8",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Eurocylinder",
+   "model": "12 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "ECS 15L",
+    "Eurocylinder 15L"
+   ],
+   "category": "steel",
+   "id": "23aaba12-59cf-54fb-bf05-8b9e28c205c4",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Eurocylinder",
+   "model": "15 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 15.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "ECS 18L",
+    "Eurocylinder 18L"
+   ],
+   "category": "steel",
+   "id": "b6f4a26f-8a76-51f7-a4e9-f193eded0678",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Eurocylinder",
+   "model": "18 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 18.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "ECS 2L",
+    "Eurocylinder 2L"
+   ],
+   "category": "steel",
+   "id": "a446e8ca-8c36-582e-959c-899f421cb6fc",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Eurocylinder",
+   "model": "2 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/eurocylinder-steel-tank-10-l-diameter-171-mm-300-bar.html"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 2.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "ECS 7L",
+    "Eurocylinder 7L"
+   ],
+   "category": "steel",
+   "id": "434562ea-f919-578c-b99a-fbae44517d1f",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Eurocylinder",
+   "model": "7 L 300 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "10L 300",
+    "10 L 300 bar"
+   ],
+   "category": "steel",
+   "id": "a7c06423-9723-50fa-a747-f27145198650",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "10 L 300 bar (EU)",
+   "sources": [
+    "https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "12.2L 300",
+    "12.2 L 300 bar"
+   ],
+   "category": "steel",
+   "id": "1533fd8a-0a69-5969-b9be-b55470f896b6",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "12.2 L 300 bar tall (EU)",
+   "sources": [
+    "https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.2,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "12.5L 300",
+    "12.5 L 300 bar"
+   ],
+   "category": "steel",
+   "id": "95595be4-2498-502a-9ccc-1bca063cceb1",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "12.5 L 300 bar dumpy (EU)",
+   "sources": [
+    "https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.5,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "15L 300",
+    "15 L 300 bar"
+   ],
+   "category": "steel",
+   "id": "3734a5a8-0a9a-5795-a588-add5545bfc8c",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "15 L 300 bar (EU)",
+   "sources": [
+    "https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 15.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "3L 300",
+    "3 L 300 bar"
+   ],
+   "category": "steel",
+   "id": "10f5b064-78df-5256-9c87-fe14685dc2cb",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "3 L 300 bar (EU)",
+   "sources": [
+    "https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 3.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "7L 300",
+    "7 L 300 bar"
+   ],
+   "category": "steel",
+   "id": "5c6dc7f0-6553-58a3-8a0a-3fac7c4aba56",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "7 L 300 bar (EU)",
+   "sources": [
+    "https://ndiver.com/storage/documents/300-BAR-FABER-CYLINDERS-DATASHEET-P.pdf"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "2 L",
+    "HP15"
+   ],
+   "category": "steel",
+   "id": "9fa920f3-d631-5053-9b99-8631391167c4",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "FX15",
+   "sources": [
+    "https://divegearexpress.com/faber-black-fx-15-cylinder"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 2.0,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "3 L",
+    "HP23"
+   ],
+   "category": "steel",
+   "id": "92efc6ab-1750-5d79-a871-9e8341d158e9",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "FX23",
+   "sources": [
+    "https://www.divegearexpress.com/faber-white-fx-23-cylinder"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 3.0,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "FX100",
+    "XS Scuba HP100",
+    "HP 100"
+   ],
+   "category": "steel",
+   "id": "2406e571-54b3-5d56-a391-199c65dce169",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "HP100",
+   "sources": [
+    "https://www.scuba.com/p-XSSHPT"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.9,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "FX117",
+    "XS Scuba HP117",
+    "HP 117"
+   ],
+   "category": "steel",
+   "id": "bbb1e45e-e8b5-5d73-a688-2780135bfb4a",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "HP117",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0c81dd0bc2d0a46662f/1585688777478/Faber-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 15.0,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "FX120",
+    "XS Scuba HP120",
+    "HP 120"
+   ],
+   "category": "steel",
+   "id": "38c045da-080d-5243-802f-b34f8b7c55ed",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "HP120",
+   "sources": [
+    "https://www.scuba.com/p-XSSHPT"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 15.3,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "FX133",
+    "XS Scuba HP133",
+    "HP 133"
+   ],
+   "category": "steel",
+   "id": "abc3bf15-b8fd-5f36-91e7-e69c2c1b7cd4",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "HP133",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0c81dd0bc2d0a46662f/1585688777478/Faber-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 17.0,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "FX149",
+    "HP 149"
+   ],
+   "category": "steel",
+   "id": "6a29a1e7-abf5-5346-9b4b-2ce0f8c40ca0",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "HP149",
+   "sources": [
+    "https://www.scuba.com/p-fbrhp149sg/faber-high-pressure-steel-tank-149-cf-19-l-steel-gray",
+    "https://www.paragondivestore.com/products/faber-149-cf-hp-steel-tank-with-boot"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 19.0,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "FX80",
+    "XS Scuba HP80",
+    "HP 80"
+   ],
+   "category": "steel",
+   "id": "48c127b5-1180-5708-8de8-2c6eded962cc",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "HP80",
+   "sources": [
+    "https://www.scuba.com/p-XSSHPT"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.2,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "4 L LP"
+   ],
+   "category": "steel",
+   "id": "c1775908-fa4d-5347-8fbe-b980d7c9eda1",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "LP27",
+   "sources": [
+    "https://divegearexpress.com/faber-lp85-steel-cylinder-gray"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 4.0,
+   "workingPressureBar": 182.0
+  },
+  {
+   "aliases": [
+    "7.8 L LP"
+   ],
+   "category": "steel",
+   "id": "b05ccc67-e32f-509b-97af-e6acfca0684d",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "LP50",
+   "sources": [
+    "https://divegearexpress.com/faber-lp85-steel-cylinder-gray"
+   ],
+   "uses": [
+    "pony",
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.8,
+   "workingPressureBar": 182.0
+  },
+  {
+   "aliases": [
+    "13 L LP",
+    "LP 85"
+   ],
+   "category": "steel",
+   "id": "fbbc7c16-b5c2-5399-8f2a-a0d36d8d229d",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Faber",
+   "model": "LP85",
+   "sources": [
+    "https://divegearexpress.com/faber-lp85-steel-cylinder-gray"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 13.0,
+   "workingPressureBar": 182.0
+  },
+  {
+   "aliases": [
+    "P3258V"
+   ],
+   "category": "aluminum",
+   "id": "9b7307a6-4a97-508f-89ae-8d0df6326ab7",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Luxfer",
+   "model": "7 L (EU)",
+   "sources": [
+    "https://www.luxfercylinders.com/specifications/"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.0,
+   "workingPressureBar": 200.0
+  },
+  {
+   "aliases": [
+    "P3413V",
+    "Luxfer 100"
+   ],
+   "category": "aluminum",
+   "id": "a350453a-9e6a-57cb-ac3b-ee0f6175286b",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Luxfer",
+   "model": "S100 (EU)",
+   "sources": [
+    "https://www.luxfercylinders.com/specifications/"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 13.2,
+   "workingPressureBar": 220.0
+  },
+  {
+   "aliases": [
+    "L6X Hoop Wrap"
+   ],
+   "category": "composite",
+   "id": "3b7d3c08-2aac-5c8e-b04e-8aeacc9d89fc",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Luxfer",
+   "model": "S106W",
+   "sources": [
+    "https://www.luxfercylinders.com/specifications/"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 11.1,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "P3403V",
+    "Luxfer 40"
+   ],
+   "category": "aluminum",
+   "id": "7fc50c97-e776-5a0f-8a23-c872c2240830",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Luxfer",
+   "model": "S40 (EU)",
+   "sources": [
+    "https://www.luxfercylinders.com/specifications/"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 5.7,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "P3404V",
+    "P3405V",
+    "Luxfer 80"
+   ],
+   "category": "aluminum",
+   "id": "a676c613-ae0a-528a-bb95-3db25c0c8cf2",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Luxfer",
+   "model": "S80 (EU)",
+   "sources": [
+    "https://www.luxfercylinders.com/specifications/"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.6,
+   "workingPressureBar": 217.0
+  },
+  {
+   "aliases": [
+    "Luxfer Limited 85"
+   ],
+   "category": "composite",
+   "id": "317c2fd3-1c11-565f-a201-747371b51c29",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Luxfer",
+   "model": "S85W",
+   "sources": [
+    "https://www.luxfercylinders.com/luxfer/luxfer-introduces-the-luxfer-limited-line-worlds-first-composite-scuba-cylinder-with-the-worlds-highest-pressure-rating/"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "Sherwood 100",
+    "Aluminum 100"
+   ],
+   "category": "aluminum",
+   "id": "3d5111c4-a5e6-5e46-ab1e-6fd5530cac63",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Sherwood",
+   "model": "AL100",
+   "sources": [
+    "https://www.houseofscuba.com/products/tank19"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 13.2,
+   "workingPressureBar": 228.0
+  },
+  {
+   "aliases": [
+    "Sherwood 80",
+    "Aluminum 80"
+   ],
+   "category": "aluminum",
+   "id": "ce38860b-bb4f-5993-be87-4f2cd8790990",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Sherwood",
+   "model": "AL80",
+   "sources": [
+    "https://www.onlinescuba.com/Sherwood-Scuba-Diving-Air-Tank-Aluminum-80-Cubic-Foot-P3185.aspx"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Model 300",
+    "3 cu ft"
+   ],
+   "category": "aluminum",
+   "id": "eaa4926f-0d36-520c-b5a9-dd0cc7be6686",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Submersible Systems",
+   "model": "Spare Air 300",
+   "sources": [
+    "https://spareair.com/models/models-index.html"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Model 300-N",
+    "Nitrox"
+   ],
+   "category": "aluminum",
+   "id": "d9fd86ea-ab6d-5733-a1d5-345ab3f2380d",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Submersible Systems",
+   "model": "Spare Air 300-N",
+   "sources": [
+    "https://spareair.com/models/models-index.html"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Model 600",
+    "6 cu ft"
+   ],
+   "category": "aluminum",
+   "id": "4c88a5a4-0174-579f-8e46-e2c5779a7942",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Submersible Systems",
+   "model": "Spare Air 600",
+   "sources": [
+    "https://spareair.com/models/models-index.html"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Model 600-N",
+    "Nitrox"
+   ],
+   "category": "aluminum",
+   "id": "0c6ebcab-d148-5a95-a24b-d8ab75190594",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Submersible Systems",
+   "model": "Spare Air 600-N",
+   "sources": [
+    "https://spareair.com/models/models-index.html"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 12L",
+    "Vitkovice 12L 230"
+   ],
+   "category": "steel",
+   "id": "1fc46b2c-cd81-55d3-aada-1a8e07d09263",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "12 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 18L",
+    "Vitkovice 18L 230"
+   ],
+   "category": "steel",
+   "id": "369e36cd-1654-585e-a130-114be811ac7c",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "18 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/vitkovice-cylinders-vitkovice-steel-tank-18l-230-bar-204-mm.html"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 18.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 2L",
+    "Vitkovice 2L 230"
+   ],
+   "category": "steel",
+   "id": "06bda603-6798-5774-be96-b459e381fe4a",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "2 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 2.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 4L",
+    "Vitkovice 4L 230"
+   ],
+   "category": "steel",
+   "id": "938aa50e-1031-5080-a32f-5df4aa481f10",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "4 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/vitkovice-cylinders-vitkovice-steel-tank-18l-230-bar-204-mm.html"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 4.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 4L",
+    "Vitkovice 4L 300"
+   ],
+   "category": "steel",
+   "id": "3a69dc67-d6dc-5033-b0c8-96f65d794533",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "4 L 300 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 4.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 7L",
+    "Vitkovice 7L 230"
+   ],
+   "category": "steel",
+   "id": "2dd13fc7-15fa-500e-8c7f-c1ca6037904c",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "7 L 230 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.0,
+   "workingPressureBar": 230.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 7L",
+    "Vitkovice 7L 300"
+   ],
+   "category": "steel",
+   "id": "b8f8f85d-62d7-5c8d-8b13-5fc9bcef1ea9",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "7 L 300 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/vitkovice-cylinders-vitkovice-steel-tank-18l-230-bar-204-mm.html"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "Vítkovice 8L",
+    "Vitkovice 8L 300"
+   ],
+   "category": "steel",
+   "id": "79235e07-89e3-5db3-ae4e-f5c9c9c96f33",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Vitkovice",
+   "model": "8 L 300 bar",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/lahev-ocelova-vitkovice-8l-300-bar-140-mm"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 8.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "Worthington 12L",
+    "Worthington carbon steel 12L"
+   ],
+   "category": "steel",
+   "id": "c9b35e1a-3f63-509b-a2d6-13237619cdef",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "12 L 300 bar (EU)",
+   "sources": [
+    "https://divers-direct.cz/en/diving-cylinders/worthington-carbon-tank-12-l-300-bar-worthington.html"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.0,
+   "workingPressureBar": 300.0
+  },
+  {
+   "aliases": [
+    "Worthington LP 108",
+    "LP108"
+   ],
+   "category": "steel",
+   "id": "a8efba6d-2011-5b3f-a452-118ea2d6aa49",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "LP108",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 17.0,
+   "workingPressureBar": 166.0
+  },
+  {
+   "aliases": [
+    "Worthington LP 121",
+    "LP121"
+   ],
+   "category": "steel",
+   "id": "a87c25a9-417c-589c-8cf9-84bbd6167796",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "LP121",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 19.0,
+   "workingPressureBar": 166.0
+  },
+  {
+   "aliases": [
+    "Worthington LP 77",
+    "LP77"
+   ],
+   "category": "steel",
+   "id": "06713811-607c-58f6-ba42-3584eeb1c1ed",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "LP77",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.0,
+   "workingPressureBar": 166.0
+  },
+  {
+   "aliases": [
+    "Worthington LP 85",
+    "LP85"
+   ],
+   "category": "steel",
+   "id": "d7a080ee-8b89-51dd-95df-871732931f19",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "LP85",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 13.0,
+   "workingPressureBar": 166.0
+  },
+  {
+   "aliases": [
+    "Worthington LP 95",
+    "LP95"
+   ],
+   "category": "steel",
+   "id": "537c0198-8bb6-556e-bc1f-f9c1099ca441",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "LP95",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 15.0,
+   "workingPressureBar": 166.0
+  },
+  {
+   "aliases": [
+    "Worthington X7-100"
+   ],
+   "category": "steel",
+   "id": "9b90f6b6-e07c-5595-9cff-f0c783df8129",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "X7-100",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 11.6,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "Worthington X7-120"
+   ],
+   "category": "steel",
+   "id": "1e2232a5-d429-54bb-8626-03bd10c27655",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "X7-120",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 15.3,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "Worthington X7-65"
+   ],
+   "category": "steel",
+   "id": "a532aa97-be7b-5c2d-ba91-75eeb6ed185f",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "X7-65",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.9,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "Worthington X7-80"
+   ],
+   "category": "steel",
+   "id": "e89f8d90-a805-5c92-ba75-e26b588d2222",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "X7-80",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.1,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "Worthington X8-119"
+   ],
+   "category": "steel",
+   "id": "722cf982-6196-537c-b0c1-9074e858142c",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "X8-119",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 14.8,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "Worthington X8-130"
+   ],
+   "category": "steel",
+   "id": "15569d18-8dca-535c-9ac3-02c9f52e219b",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "Worthington",
+   "model": "X8-130",
+   "sources": [
+    "https://static1.squarespace.com/static/55031996e4b0562b390e52e4/t/5e83b0faf144a524ad87f001/1585688828531/Worthington-Steel-Cylinder-Specs.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 16.0,
+   "workingPressureBar": 237.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 6",
+    "XS Scuba AL06"
+   ],
+   "category": "aluminum",
+   "id": "5ef6ede7-2c71-5424-a92c-1ac9eea9327e",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL06",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 0.8,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 8",
+    "XS Scuba AL08"
+   ],
+   "category": "aluminum",
+   "id": "7fa37439-cd9d-568e-ac27-4c158914c531",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL08",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 1.5,
+   "workingPressureBar": 139.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 100",
+    "XS Scuba AL100"
+   ],
+   "category": "aluminum",
+   "id": "f32997f1-5e7a-518c-a354-f1cb47d7e668",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL100",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 12.9,
+   "workingPressureBar": 228.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 13",
+    "XS Scuba AL13"
+   ],
+   "category": "aluminum",
+   "id": "793aab5d-d7c4-51dc-88b8-86833ae17bb6",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL13",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 1.8,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 19",
+    "XS Scuba AL19"
+   ],
+   "category": "aluminum",
+   "id": "dfe4918c-0ba7-5d12-9576-4e9082fd46a3",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL19",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 2.6,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 30",
+    "XS Scuba AL30"
+   ],
+   "category": "aluminum",
+   "id": "457c934a-8acd-534f-90a7-ebe0d6bc82b8",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL30",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 4.2,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 40",
+    "XS Scuba AL40"
+   ],
+   "category": "aluminum",
+   "id": "1888e636-cc3f-58e6-ba15-65704c743e27",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL40",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 5.5,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 50",
+    "XS Scuba AL50"
+   ],
+   "category": "aluminum",
+   "id": "60a51193-e9c9-5d73-a60f-ea5ea07488e3",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL50",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "pony",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 7.1,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 63",
+    "XS Scuba AL63"
+   ],
+   "category": "aluminum",
+   "id": "7e64568f-ead1-50ff-8256-962271812ddb",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL63",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 8.7,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 72",
+    "XS Scuba AL72"
+   ],
+   "category": "aluminum",
+   "id": "69165133-8932-5010-92a7-6f84718ca5f8",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL72",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.0,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls 80",
+    "XS Scuba AL80"
+   ],
+   "category": "aluminum",
+   "id": "f51cd210-fb4e-5a32-bf16-829f531bcc9b",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "AL80",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "back_gas",
+    "stage"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 11.1,
+   "workingPressureBar": 207.0
+  },
+  {
+   "aliases": [
+    "Sea Pearls N80",
+    "XS Scuba ALN80",
+    "Neutral 80"
+   ],
+   "category": "aluminum",
+   "id": "d924cf36-1654-587d-bb96-b2e4b921f21c",
+   "isPlaceholder": false,
+   "kind": "tank",
+   "manufacturer": "XS Sea Pearls",
+   "model": "ALN80",
+   "sources": [
+    "https://static1.squarespace.com/static/58f928f21b10e37fd77cfffe/t/5dd59f247682192c9d771441/1574280998962/Metal-Impact-Cylinder-Spec-Sheet.pdf"
+   ],
+   "uses": [
+    "back_gas"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false,
+   "waterCapacityLiters": 10.0,
+   "workingPressureBar": 228.0
   }
  ],
  "version": 1

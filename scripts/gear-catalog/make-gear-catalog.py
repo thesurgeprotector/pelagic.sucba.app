@@ -1,7 +1,11 @@
 # Builds the gear catalog from the hand-kept sources in this folder:
-#   dive-computers.csv  one row per model (manufacturer, model, aliases, form_factor, connection)
+#   dive-computers.csv  one row per model (manufacturer, model, aliases, form_factor, connection,
+#                       air_integration = "yes" when the maker lists it as working
+#                       with a wireless tank transmitter, with the source; blank = unknown)
 #   bcds.csv            one row per model (manufacturer, model, aliases, category)
 #   regulators.csv      one row per model (manufacturer, model, aliases, category)
+#   tanks.csv           one row per model (..., category = material, uses,
+#                       water capacity, working pressure, source of the sizes)
 #   brands.json         facts that hold for a whole brand, per kind of gear
 #                       (warranty, service), each with a source
 #
@@ -10,6 +14,8 @@
 #   supabase/migrations/20261208000100_gear_catalog_seed.sql       dive computers for Supabase
 #   supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql   BCDs, wings, backplates, other
 #   supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql   regulators
+#   supabase/migrations/20261209000100_gear_catalog_tank_seed.sql        tanks
+#   supabase/migrations/20261210000100_gear_catalog_air_integration_seed.sql   computers with air integration
 #
 # Run from the repository root:
 #   python3 -I scripts/gear-catalog/make-gear-catalog.py
@@ -27,6 +33,8 @@ import csv, json, os, sys, uuid
 
 NAMESPACE = uuid.UUID("6f1d3c2e-8b4a-5e9f-a1c7-3d2b0e4f5a61")
 VERIFIED_ON = "2026-12-07"
+# When per-row sources (tank sizes and pressures) were checked.
+VERIFIED_ON_ROWS = "2026-12-09"
 FORM_FACTORS = {"wrist", "watch", "console", "hud", "handset"}
 CONNECTIONS = {"ble", "cable", "file", "none"}
 # BCD sub-categories (Serge, 2026-12-08): all-in-one BCDs, wings, backplates
@@ -36,14 +44,20 @@ CONNECTIONS = {"ble", "cable", "file", "none"}
 CATEGORIES = {
     "bcd": {"bcd", "wing", "backplate", "other"},
     "regulator": {"set", "first_stage", "second_stage", "octopus"},
+    # Tanks (Serge, 2026-12-09): material, then use, then maker, then model.
+    "tank": {"aluminum", "steel", "composite"},
 }
+# What a tank is used for. A model can have more than one, and the picker
+# lists it under each. Our grouping by size and type, not a maker's claim.
+USES = {"back_gas", "stage", "pony"}
 
 # One CSV per kind, and the seed migration its rows go to. A kind's seed
 # only lists the columns that existed when its migration was written.
 SOURCES = [
-    ("computer", "dive-computers.csv", "supabase/migrations/20261208000100_gear_catalog_seed.sql", "dive computers", False),
-    ("bcd", "bcds.csv", "supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql", "BCDs, wings, backplates and other buoyancy systems", True),
-    ("regulator", "regulators.csv", "supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql", "regulator sets, first stages, second stages and octopuses", True),
+    ("computer", "dive-computers.csv", "supabase/migrations/20261208000100_gear_catalog_seed.sql", "dive computers", []),
+    ("bcd", "bcds.csv", "supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql", "BCDs, wings, backplates and other buoyancy systems", ["category"]),
+    ("regulator", "regulators.csv", "supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql", "regulator sets, first stages, second stages and octopuses", ["category"]),
+    ("tank", "tanks.csv", "supabase/migrations/20261209000100_gear_catalog_tank_seed.sql", "tanks (cylinders)", ["category", "uses", "water_capacity_liters", "working_pressure_bar"]),
 ]
 
 here = os.path.dirname(os.path.abspath(__file__))
@@ -78,6 +92,17 @@ def make_item(kind, row, brands):
     assert connection is None or connection in CONNECTIONS, (model, connection)
     assert category is None or category in CATEGORIES.get(kind, set()), (model, category)
     assert kind not in CATEGORIES or category, f"{manufacturer} {model}: every {kind} needs a category"
+    uses = [u.strip() for u in (row.get("uses") or "").split("|") if u.strip()]
+    assert all(u in USES for u in uses), (model, uses)
+    assert kind != "tank" or uses, f"{manufacturer} {model}: every tank needs a use"
+    capacity = float(row["water_capacity_liters"]) if (row.get("water_capacity_liters") or "").strip() else None
+    pressure = float(row["working_pressure_bar"]) if (row.get("working_pressure_bar") or "").strip() else None
+    air = (row.get("air_integration") or "").strip().lower()
+    assert air in ("", "yes"), (model, air)
+    air_source = (row.get("air_integration_source") or "").strip() or None
+    assert not air or air_source, f"{manufacturer} {model}: air integration needs a source"
+    row_source = (row.get("source") or "").strip()
+    assert not (capacity or pressure) or row_source, f"{manufacturer} {model}: a size or pressure needs a source"
     brand = brands.get(manufacturer, {})
     item = {
         "id": item_id(kind, manufacturer, model),
@@ -86,7 +111,12 @@ def make_item(kind, row, brands):
         "model": model,
         "aliases": [a.strip() for a in (row.get("aliases") or "").split("|") if a.strip()],
         "category": category,
+        "uses": uses or None,
+        "waterCapacityLiters": capacity,
+        "workingPressureBar": pressure,
         "formFactor": form,
+        "airIntegration": True if air else None,
+        "airIntegrationSource": air_source if air else None,
         "connection": connection,
         "warrantyMonths": brand.get("warranty_months"),
         "warrantyLifetime": bool(brand.get("warranty_lifetime", False)),
@@ -95,8 +125,9 @@ def make_item(kind, row, brands):
         "serviceIntervalDives": brand.get("service_interval_dives"),
         "notes": brand.get("notes"),
         "photo": None,
-        "sources": brand.get("sources", []),
-        "verifiedOn": VERIFIED_ON if brand.get("sources") else None,
+        # A row's source can list several URLs separated by "|" (e.g. size from one page, pressure from another).
+        "sources": brand.get("sources", []) + [u for u in (s.strip() for s in row_source.split("|")) if u and u not in brand.get("sources", [])],
+        "verifiedOn": (row.get("verified_on") or "").strip() or (VERIFIED_ON_ROWS if row_source else (VERIFIED_ON if brand.get("sources") else None)),
         "isPlaceholder": False,
     }
     has_fact = item["warrantyMonths"] or item["warrantyLifetime"] or item["serviceIntervalMonths"] or item["serviceIntervalDives"]
@@ -114,12 +145,16 @@ def sql_array(values):
     return "array[" + ", ".join(sql_text(v) for v in values) + "]::text[]" if values else "'{}'::text[]"
 
 
-def write_sql(items, path, label, with_category):
+def sql_number(value):
+    return "null" if value is None else repr(float(value))
+
+
+def write_sql(items, path, label, extra_cols):
     cols = ["id", "kind", "manufacturer", "model", "aliases", "form_factor", "connection",
             "warranty_months", "warranty_lifetime", "service_title", "service_interval_months",
             "service_interval_dives", "notes", "sources", "verified_on", "is_placeholder"]
-    if with_category:
-        cols.insert(5, "category")
+    for n, col in enumerate(extra_cols):
+        cols.insert(5 + n, col)
     rows = []
     for i in items:
         values = [
@@ -134,8 +169,14 @@ def write_sql(items, path, label, with_category):
             sql_text(json.dumps(i.get("sources", []))) + "::jsonb",
             sql_text(i.get("verifiedOn")), "false",
         ]
-        if with_category:
-            values.insert(5, sql_text(i.get("category")))
+        extra = {
+            "category": sql_text(i.get("category")),
+            "uses": sql_array(i.get("uses", [])),
+            "water_capacity_liters": sql_number(i.get("waterCapacityLiters")),
+            "working_pressure_bar": sql_number(i.get("workingPressureBar")),
+        }
+        for n, col in enumerate(extra_cols):
+            values.insert(5 + n, extra[col])
         rows.append("  (" + ", ".join(values) + ")")
     update = ", ".join(f"{c} = excluded.{c}" for c in cols[1:])
     with open(path, "w", encoding="utf-8") as f:
@@ -147,14 +188,26 @@ def write_sql(items, path, label, with_category):
         f.write(f"\non conflict (id) do update set {update}, updated_at = now();\n")
 
 
+def write_air_integration(items, path):
+    rows = [i for i in items if i.get("airIntegration")]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("-- Gear catalog: dive computers the maker lists as working with a wireless\n")
+        f.write("-- tank-pressure transmitter (air integration), each with its source.\n")
+        f.write("-- GENERATED by scripts/gear-catalog/make-gear-catalog.py from dive-computers.csv.\n")
+        f.write("-- Do not edit by hand; edit the CSV and re-run.\n\n")
+        for i in rows:
+            f.write(f"update public.gear_catalog_items set air_integration = true, air_integration_source = {sql_text(i['airIntegrationSource'])}, updated_at = now() where id = {sql_text(i['id'])};\n")
+
+
 def main():
     items = load()
     out = os.path.join(root, "PelagicKit/Sources/PelagicKit/Resources/GearCatalog.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"version": 1, "items": items}, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
-    for kind, _, path, label, with_category in SOURCES:
-        write_sql([i for i in items if i["kind"] == kind], os.path.join(root, path), label, with_category)
+    for kind, _, path, label, extra_cols in SOURCES:
+        write_sql([i for i in items if i["kind"] == kind], os.path.join(root, path), label, extra_cols)
+    write_air_integration(items, os.path.join(root, "supabase/migrations/20261210000100_gear_catalog_air_integration_seed.sql"))
     print(len(items), "items")
 
 
