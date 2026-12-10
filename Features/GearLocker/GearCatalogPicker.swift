@@ -509,23 +509,29 @@ struct GearCatalogSection: View {
                         Text("Photo: \(photo.credit), \(photo.license)").font(.caption2).foregroundStyle(.secondary)
                     }
                     Button("Choose a Different Model") { picking = true }
+                        .sheet(isPresented: $picking) { picker }
                 } else {
                     Button {
                         picking = true
                     } label: {
                         Label(Self.findTitle(item.kind), systemImage: "magnifyingglass")
                     }
+                    .sheet(isPresented: $picking) { picker }
                 }
             } footer: {
                 if picked == nil {
                     Text(Self.footer(item.kind))
                 }
             }
-            .sheet(isPresented: $picking) {
-                GearCatalogPicker(kind: item.kind) { model in
-                    withAnimation { item = GearCatalogAutofill.apply(model, to: item, catalog: catalog) }
-                }
-            }
+        }
+    }
+
+    // The sheet hangs off the one button that opens it. On a Section it was
+    // copied onto every row, so with a model picked (several rows) the
+    // copies fought and closed the whole editor sheet.
+    private var picker: some View {
+        GearCatalogPicker(kind: item.kind) { model in
+            withAnimation { item = GearCatalogAutofill.apply(model, to: item, catalog: catalog) }
         }
     }
 
