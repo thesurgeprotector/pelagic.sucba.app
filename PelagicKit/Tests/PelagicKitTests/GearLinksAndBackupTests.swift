@@ -138,7 +138,9 @@ struct GearLinksAndBackupTests {
         var profile = DiverProfile(name: "Diver (placeholder)", tagline: "Placeholder")
         profile.shops = [DiveShop(name: "Shop (placeholder)")]
         let a = dive(1, operatorName: "Op (placeholder)"), b = dive(2)
-        let gear = [GearLockerItem(kind: .fins, name: "Fins")]
+        // Whole-second dates: the file keeps times as seconds since 1970, which
+        // can drift by a fraction of a microsecond on a default "now".
+        let gear = [GearLockerItem(kind: .fins, name: "Fins", addedAt: Date(timeIntervalSince1970: 2_000_000))]
         let backup = Backup(exportedAt: Date(timeIntervalSince1970: 1_000_000), profile: profile, profilePhoto: Data([1, 2, 3]), dives: [a, b], gear: gear)
         let read = try Backup.decode(try backup.encoded())
         #expect(read == backup)
