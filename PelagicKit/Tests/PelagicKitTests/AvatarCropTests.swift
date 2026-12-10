@@ -14,11 +14,12 @@ struct AvatarCropTests {
     }
 
     @Test func zoomingInCropsASmallerSquare() {
+        // Zoom 2 on a square photo shows its middle half.
         let crop = AvatarCrop(imageWidth: 300, imageHeight: 300, viewport: 150, zoom: 2)
         let rect = crop.cropRect
-        #expect(rect.side == 75)
-        #expect(rect.x == 112.5)
-        #expect(rect.y == 112.5)
+        #expect(rect.side == 150)
+        #expect(rect.x == 75)
+        #expect(rect.y == 75)
     }
 
     @Test func draggingRightShowsTheLeftOfThePhoto() {
