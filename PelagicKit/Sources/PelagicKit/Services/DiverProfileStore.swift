@@ -2,7 +2,9 @@ import Foundation
 import Observation
 
 /// Keeps the diver's profile and photo on the device, in one folder:
-/// `profile.json` and `photo.jpg`. Every change is written straight away.
+/// `profile.json`, `photo.jpg` (the round avatar as cropped) and
+/// `photo-original.jpg` (the whole photo, kept on this device only so the
+/// diver can move and scale it again). Every change is written straight away.
 @MainActor
 @Observable
 public final class DiverProfileStore {
@@ -51,6 +53,47 @@ public final class DiverProfileStore {
     }
 
     public var photoURL: URL { directory.appending(path: "photo.jpg") }
+    var originalPhotoURL: URL { directory.appending(path: "photo-original.jpg") }
+
+    /// Longest side kept of the whole photo, for moving and scaling again.
+    nonisolated public static let originalMaxPixels = 2000
+    /// Side of the saved round avatar.
+    nonisolated public static let avatarMaxPixels = 800
+
+    #if canImport(ImageIO)
+    /// A picked photo, upright and scaled to `originalMaxPixels`: what the
+    /// "Move and Scale" screen shows and crops.
+    nonisolated public static func preparedOriginal(_ imageData: Data) -> Data? {
+        PhotoStore.thumbnail(of: imageData, maxPixels: originalMaxPixels)
+    }
+
+    /// The whole photo to move and scale again: the kept original, or the
+    /// avatar itself when there is none (a photo from another device).
+    public func originalPhotoData() -> Data? {
+        guard profile.hasPhoto else { return nil }
+        return (try? Data(contentsOf: originalPhotoURL)) ?? (try? Data(contentsOf: photoURL))
+    }
+
+    /// Saves the avatar cut from `original` (from `preparedOriginal`) by the
+    /// diver's crop, and keeps the original for later adjusting.
+    public func setPhoto(original: Data, crop: AvatarCrop) {
+        let rect = crop.cropRect
+        guard let avatar = PhotoStore.squareCrop(of: original, x: rect.x, y: rect.y, side: rect.side, maxPixels: Self.avatarMaxPixels) else {
+            saveError = String(localized: "That photo couldn't be saved.")
+            return
+        }
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try original.write(to: originalPhotoURL, options: .atomic)
+            try avatar.write(to: photoURL, options: .atomic)
+            photoRevision += 1
+            markEdited()
+            update { $0.hasPhoto = true }
+        } catch {
+            saveError = error.localizedDescription
+        }
+    }
+    #endif
 
     public func update(_ change: (inout DiverProfile) -> Void) {
         var copy = profile
@@ -78,6 +121,7 @@ public final class DiverProfileStore {
 
     public func removePhoto() {
         try? FileManager.default.removeItem(at: photoURL)
+        try? FileManager.default.removeItem(at: originalPhotoURL)
         photoRevision += 1
         markEdited()
         update { $0.hasPhoto = false }
@@ -113,9 +157,11 @@ public final class DiverProfileStore {
         if remote.hasPhoto, let photo {
             try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try? photo.write(to: photoURL, options: .atomic)
+            try? FileManager.default.removeItem(at: originalPhotoURL)
             photoRevision += 1
         } else if !remote.hasPhoto {
             try? FileManager.default.removeItem(at: photoURL)
+            try? FileManager.default.removeItem(at: originalPhotoURL)
             photoRevision += 1
         }
         profile = remote

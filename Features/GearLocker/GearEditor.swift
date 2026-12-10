@@ -109,6 +109,9 @@ struct GearEditor: View {
             if item.kind == .regulator {
                 RegulatorConnectionSection(specs: $item.specs)
             }
+            if item.kind == .suit {
+                SuitSection(specs: $item.specs)
+            }
             if AirIntegrationSection.applies(to: item, model: catalogModel) {
                 AirIntegrationSection(item: $item, locker: locker, model: catalogModel)
             }
@@ -445,4 +448,17 @@ private struct TaskEditor: View {
         GearEditor(item: gauge, isNew: false, dives: [], onSave: { _ in })
     }
     .environment(AppEnvironment.preview())
+}
+
+#Preview("Gear, drysuit, dark") {
+    var suit = GearLockerItem(kind: .suit, name: "Drysuit (placeholder)", manufacturer: "Maker (placeholder)", model: "Dry 1")
+    suit.specs.suitType = .drysuit
+    suit.specs.suitSize = "MT"
+    suit.specs.drysuitShell = .trilaminate
+    suit.specs.drysuitSeals = .silicone
+    return NavigationStack {
+        GearEditor(item: suit, isNew: false, dives: [], onSave: { _ in })
+    }
+    .environment(AppEnvironment.preview())
+    .preferredColorScheme(.dark)
 }

@@ -225,6 +225,7 @@ struct GearCatalogPicker: View {
         case .bcd: "Choose Your BCD"
         case .regulator: "Choose Your Regulator"
         case .tank: "Choose Your Tank"
+        case .suit: "Choose Your Suit"
         default: "Choose a Model"
         }
     }
@@ -234,6 +235,7 @@ struct GearCatalogPicker: View {
         case .bcd: "Search BCDs, wings, backplates"
         case .regulator: "Search regulators, stages, octopuses"
         case .tank: "Search tanks, e.g. AL80 or HP100"
+        case .suit: "Search wetsuits, semi-drys, drysuits"
         default: "Search maker or model"
         }
     }
@@ -499,7 +501,7 @@ struct GearCatalogSection: View {
                     }
                     if let source = picked.sources.first {
                         Link(destination: source) {
-                            Label(picked.kind == .tank ? "Where the size comes from" : "Maker's warranty terms", systemImage: "arrow.up.right.square")
+                            Label(Self.sourceTitle(picked), systemImage: "arrow.up.right.square")
                         }
                         .font(.footnote)
                     }
@@ -507,23 +509,45 @@ struct GearCatalogSection: View {
                         Text("Photo: \(photo.credit), \(photo.license)").font(.caption2).foregroundStyle(.secondary)
                     }
                     Button("Choose a Different Model") { picking = true }
+                        .sheet(isPresented: $picking) { picker }
                 } else {
                     Button {
                         picking = true
                     } label: {
                         Label(Self.findTitle(item.kind), systemImage: "magnifyingglass")
                     }
+                    .sheet(isPresented: $picking) { picker }
                 }
             } footer: {
                 if picked == nil {
-                    Text(item.kind == .tank ? "Fills in the maker, model, material and size. You can change anything after." : "Fills in the maker, model and warranty. You can change anything after.")
+                    Text(Self.footer(item.kind))
                 }
             }
-            .sheet(isPresented: $picking) {
-                GearCatalogPicker(kind: item.kind) { model in
-                    withAnimation { item = GearCatalogAutofill.apply(model, to: item, catalog: catalog) }
-                }
-            }
+        }
+    }
+
+    // The sheet hangs off the one button that opens it. On a Section it was
+    // copied onto every row, so with a model picked (several rows) the
+    // copies fought and closed the whole editor sheet.
+    private var picker: some View {
+        GearCatalogPicker(kind: item.kind) { model in
+            withAnimation { item = GearCatalogAutofill.apply(model, to: item, catalog: catalog) }
+        }
+    }
+
+    static func sourceTitle(_ model: GearCatalogItem) -> LocalizedStringKey {
+        switch model.kind {
+        case .tank: "Where the size comes from"
+        case .suit: "Where this model comes from"
+        default: "Maker's warranty terms"
+        }
+    }
+
+    static func footer(_ kind: GearKind) -> LocalizedStringKey {
+        switch kind {
+        case .tank: "Fills in the maker, model, material and size. You can change anything after."
+        case .suit: "Fills in the maker, model and type. You can change anything after."
+        default: "Fills in the maker, model and warranty. You can change anything after."
         }
     }
 
@@ -533,6 +557,7 @@ struct GearCatalogSection: View {
         case .bcd: "Find Your BCD, Wing or Backplate"
         case .regulator: "Find Your Regulator"
         case .tank: "Find Your Tank"
+        case .suit: "Find Your Suit"
         default: "Find Your Model"
         }
     }
@@ -550,6 +575,10 @@ struct GearCatalogSection: View {
         case .aluminum: String(localized: "Aluminum")
         case .steel: String(localized: "Steel")
         case .composite: String(localized: "Composite")
+        case .wetsuit: String(localized: "Wetsuits")
+        case .semiDry: String(localized: "Semi-dry")
+        case .drysuit: String(localized: "Drysuits")
+        case .shorty: String(localized: "Shorties & skins")
         }
     }
 }

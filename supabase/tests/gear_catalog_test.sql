@@ -142,6 +142,21 @@ exception when check_violation then
   raise notice 'ok: air integration without a source is refused';
 end $$;
 
+-- Suits (Serge, 2026-12-10): every one has a type and a source.
+select pg_temp.check(
+  (select count(*) >= 100 from public.gear_catalog_items where kind = 'suit')
+  and not exists (select 1 from public.gear_catalog_items where kind = 'suit' and (category is null or jsonb_array_length(sources) = 0)),
+  'every seeded suit has a type and a source');
+
+do $$
+begin
+  insert into public.gear_catalog_items (id, kind, manufacturer, model, category)
+  values (gen_random_uuid(), 'suit', 'Maker (placeholder)', 'Model 9', 'steel');
+  raise exception 'FAILED: a tank material on a suit is refused';
+exception when check_violation then
+  raise notice 'ok: a tank material on a suit is refused';
+end $$;
+
 -- Gauges and tech diving gear are kinds too.
 insert into public.gear_catalog_items (id, kind, manufacturer, model) values
   (gen_random_uuid(), 'gauge', 'Maker (placeholder)', 'Gauge 1'),

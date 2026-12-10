@@ -94,6 +94,7 @@ public enum SampleDives {
     /// A diver profile for previews. Placeholder name and card numbers.
     public static let diver = DiverProfile(
         name: "Sam Sample (placeholder)",
+        tagline: "Placeholder tagline",
         certifications: [
             Certification(id: UUID(uuidString: "00000000-0000-0000-0000-0000000CE001")!, course: TrainingCourse(agency: .padi, name: "Open Water Diver"), number: "SAMPLE-0001", issuedOn: date("2019-06-01T00:00:00Z")),
             Certification(id: UUID(uuidString: "00000000-0000-0000-0000-0000000CE002")!, course: TrainingCourse(agency: .padi, name: "Advanced Open Water Diver"), number: "SAMPLE-0002", issuedOn: date("2020-03-14T00:00:00Z")),

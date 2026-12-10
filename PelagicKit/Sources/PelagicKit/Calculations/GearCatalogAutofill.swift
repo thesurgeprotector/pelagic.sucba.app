@@ -31,6 +31,9 @@ public enum GearCatalogAutofill {
             if let bar = model.workingPressureBar { result.specs.workingPressureBar = bar }
             if let liters = model.waterCapacityLiters { result.specs.waterCapacityLiters = liters }
         }
+        if model.kind == .suit, let type = SuitType(model.category) {
+            result.specs.suitType = type
+        }
         if let warranty = model.warranty {
             result.warranty = warranty
         }
