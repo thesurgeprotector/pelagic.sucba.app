@@ -226,6 +226,20 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
     /// used with. Optional (Serge, 2026-12-10).
     public var cameraID: UUID?
 
+    // Every kind
+    /// Where the diver bought it (Serge, 2026-12-10). Also kept in the
+    /// profile's shops.
+    public var purchasedFrom: DiveShop?
+
+    // Regulators
+    /// Set, first stage, second stage or octopus. Filled from the catalog
+    /// model's sub-category; the diver can set it. Nil: not known (treated
+    /// like a set).
+    public var regulatorPart: RegulatorPart?
+    /// A second stage or octopus: the first stage or set it's attached to
+    /// (Serge, 2026-12-10). It's counted on every dive that one is on.
+    public var attachedToID: UUID?
+
     // Masks
     /// A snorkel kept with the mask; the diver types its maker and model.
     public var hasSnorkel = false
@@ -252,6 +266,7 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
         case suitType, suitThickness, suitSize, drysuitShell, drysuitSeals
         case cameraType, cameraID
         case hasSnorkel, snorkelMaker, snorkelModel, otherCategory
+        case regulatorPart, attachedToID, purchasedFrom
     }
 
     public init(from decoder: any Decoder) throws {
@@ -286,12 +301,17 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
         snorkelMaker = (try? c.decodeIfPresent(String.self, forKey: .snorkelMaker)) ?? ""
         snorkelModel = (try? c.decodeIfPresent(String.self, forKey: .snorkelModel)) ?? ""
         otherCategory = (try? c.decodeIfPresent(String.self, forKey: .otherCategory)) ?? ""
+        regulatorPart = (try? c.decodeIfPresent(String.self, forKey: .regulatorPart)).flatMap(RegulatorPart.init(rawValue:))
+        attachedToID = try? c.decodeIfPresent(UUID.self, forKey: .attachedToID)
+        purchasedFrom = try? c.decodeIfPresent(DiveShop.self, forKey: .purchasedFrom)
     }
 }
 
 /// A color for a gear icon. Raw values are stored; unknown ones read as nil.
 public enum GearColor: String, Codable, Sendable, CaseIterable, Hashable {
     case blue, teal, green, yellow, orange, red, pink, purple, gray
+    /// Pure black (Serge, 2026-12-10).
+    case black
 }
 
 /// How a regulator first stage meets the tank valve.
@@ -358,6 +378,49 @@ public enum CameraGearType: String, Codable, Sendable, CaseIterable, Hashable {
     /// Something that takes pictures (the others can be linked to one).
     public var takesPictures: Bool {
         self == .actionCamera || self == .camera || self == .smartphone
+    }
+}
+
+/// What part of a regulator a locker item is. Raw values match the
+/// catalog's regulator categories.
+public enum RegulatorPart: String, Codable, Sendable, CaseIterable, Hashable {
+    /// First and second stage together.
+    case set
+    case firstStage = "first_stage"
+    case secondStage = "second_stage"
+    /// Alternate air source.
+    case octopus
+
+    /// The part for a catalog category, nil for other kinds' categories.
+    public init?(_ category: GearCatalogItem.Category?) {
+        guard let category, let part = RegulatorPart(rawValue: category.rawValue) else { return nil }
+        self = part
+    }
+
+    /// Meets the tank valve: DIN or yoke, an adaptor and an air-integration
+    /// transmitter only apply here (Serge, 2026-12-10). Nil (unknown) counts.
+    public static func meetsTheValve(_ part: RegulatorPart?) -> Bool {
+        part != .secondStage && part != .octopus
+    }
+
+    /// Second stages and octopuses attach to a first stage or set.
+    public var attaches: Bool { self == .secondStage || self == .octopus }
+}
+
+public extension GearLockerItem {
+    /// A regulator that meets the tank valve (first stage, set, or unknown part).
+    var meetsTheValve: Bool { kind == .regulator && RegulatorPart.meetsTheValve(specs.regulatorPart) }
+
+    /// Locker regulators this one can attach to: first stages and sets.
+    static func attachTargets(for item: GearLockerItem, in locker: [GearLockerItem]) -> [GearLockerItem] {
+        locker.filter { $0.id != item.id && $0.kind == .regulator && ($0.specs.regulatorPart == .firstStage || $0.specs.regulatorPart == .set) }
+            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+    }
+
+    /// Second stages and octopuses attached to this item.
+    static func attached(to item: GearLockerItem, in locker: [GearLockerItem]) -> [GearLockerItem] {
+        locker.filter { $0.id != item.id && $0.kind == .regulator && $0.specs.attachedToID == item.id }
+            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 }
 

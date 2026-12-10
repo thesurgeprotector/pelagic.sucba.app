@@ -12,7 +12,7 @@ struct GearLockerView: View {
     @State private var adding: GearLockerItem?
 
     private var access: FeatureAccess { env.entitlements.access(to: .gearLocker) }
-    private var usage: [UUID: Int] { GearLockerItem.diveCounts(in: dives) }
+    private var usage: [UUID: Int] { GearLockerItem.diveCounts(in: dives, locker: items ?? []) }
 
     var body: some View {
         NavigationStack {

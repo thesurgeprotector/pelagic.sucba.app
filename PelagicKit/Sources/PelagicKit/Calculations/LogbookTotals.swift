@@ -42,4 +42,17 @@ public extension GearLockerItem {
         }
         return counts
     }
+
+    /// Dive counts where a second stage or octopus attached to a first stage
+    /// or set also counts every dive that one is on (once per dive).
+    static func diveCounts(in dives: [DiveLog], locker: [GearLockerItem]) -> [UUID: Int] {
+        let parents = Dictionary(locker.compactMap { item in item.specs.attachedToID.map { (item.id, $0) } }, uniquingKeysWith: { a, _ in a })
+        var counts: [UUID: Int] = [:]
+        for dive in dives {
+            var ids = Set(dive.gear.lockerItemIDs)
+            for (child, parent) in parents where ids.contains(parent) { ids.insert(child) }
+            for id in ids { counts[id, default: 0] += 1 }
+        }
+        return counts
+    }
 }

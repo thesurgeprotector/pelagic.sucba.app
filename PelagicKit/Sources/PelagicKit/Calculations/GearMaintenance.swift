@@ -86,7 +86,11 @@ public enum GearMaintenance {
     public static func status(of task: MaintenanceTask, on item: GearLockerItem, dives: [DiveLog], now: Date = .now, calendar: Calendar = .current) -> TaskStatus {
         let start = baseline(of: task, on: item)
         let dueDate = task.intervalMonths.flatMap { calendar.date(byAdding: .month, value: $0, to: start) }
-        let divesSince = dives.filter { $0.startTime > start && $0.gear.lockerItemIDs.contains(item.id) }.count
+        // An attached second stage or octopus dives whenever its first stage does.
+        let divesSince = dives.filter { dive in
+            dive.startTime > start
+                && (dive.gear.lockerItemIDs.contains(item.id) || item.specs.attachedToID.map { dive.gear.lockerItemIDs.contains($0) } == true)
+        }.count
         let divesLeft = task.intervalDives.map { $0 - divesSince }
 
         var state = State.ok

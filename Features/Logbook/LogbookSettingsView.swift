@@ -102,6 +102,12 @@ struct LogbookSettingsView: View {
                 }
 
                 Section {
+                    NavigationLink("Backup and Restore") { BackupView() }
+                } footer: {
+                    Text("Save all your dives and gear in one file, or move them to a new device.")
+                }
+
+                Section {
                     Picker("Highlight ascents faster than", selection: $preferences.ascentRateLimitMetersPerMinute) {
                         ForEach(Self.ascentLimits(for: preferences.units, including: preferences.ascentRateLimitMetersPerMinute), id: \.self) { limit in
                             Text(verbatim: Formatting.rate(limit, preferences.units)).tag(limit)

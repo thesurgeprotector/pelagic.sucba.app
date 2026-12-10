@@ -5,7 +5,7 @@ Reference data about gear models that the Gear Locker autofills from. Dive compu
 ## Where it lives
 
 - Sources (edit these): `scripts/gear-catalog/dive-computers.csv`, `bcds.csv`, `regulators.csv` and `tanks.csv` (one row per model), and `scripts/gear-catalog/brands.json` (warranty and service terms per kind of gear and brand, each with the maker's URL; a computer warranty says nothing about the same maker's BCDs).
-- Generated (do not edit by hand): `PelagicKit/Sources/PelagicKit/Resources/GearCatalog.json` (bundled, so autofill works offline), `supabase/migrations/20261208000100_gear_catalog_seed.sql` (computers) , `supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql` (BCDs) , `supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql` (regulators) and `supabase/migrations/20261209000100_gear_catalog_tank_seed.sql` (tanks). Regenerate with `python3 -I scripts/gear-catalog/make-gear-catalog.py`. A change to the rows after that migration ships goes in a new seed migration (copy the generated insert into a new timestamped file).
+- Generated (do not edit by hand): `PelagicKit/Sources/PelagicKit/Resources/GearCatalog.json` (bundled, so autofill works offline), `supabase/migrations/20261208000100_gear_catalog_seed.sql` (computers) , `supabase/migrations/20261208000300_gear_catalog_bcd_seed.sql` (BCDs) , `supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql` (regulators) and `supabase/migrations/20261209000100_gear_catalog_tank_seed.sql` (tanks). Regenerate with `python3 -I scripts/gear-catalog/make-gear-catalog.py`. A change to the rows after that migration ships goes in a new seed migration: give the new rows a `seed` column naming a new migration timestamp, and the generator writes them to `<seed>_gear_catalog_<kind>_additions_seed.sql` instead of the kind's original seed.
 - Table: `public.gear_catalog_items` (`supabase/migrations/20261208000000_gear_catalog.sql`), read-only for every client. Locker rows link to it with `gear_items.catalog_item_id` (payload key `catalogItemID`).
 - Ids are UUID v5 of `kind|manufacturer|model` (lowercased) in a fixed namespace, so the app, the database and any future platform agree. Swift: `GearCatalog.id(kind:manufacturer:model:)`.
 
@@ -67,3 +67,18 @@ Serge (2026-12-09): material (Aluminum, Steel, Composite, the `category`), then 
 - Tech Diving stays free entry; its icon is two tanks side by side.
 - Other gear has sub-categories Protection (boots, hoods, gloves), Dive Lights, Safety (SMBs, reels and spools, compass, first aid), Tools (knives, repair kits), Scooters (DPVs), Bags & Travel and Other, and divers can add their own (`GearSpecs.otherCategory`, the raw value or the typed name). No catalog rows for these.
 - Migrations: 20261210000600 (mask and fins kinds) and 20261210000700 (seed).
+
+## OMS wings and backplates (2026-12-10)
+
+- Serge dives an OMS Performance mono wing and an OMS backplate and harness. 8 OMS rows added to `bcds.csv` (4 wings, 4 backplates and harnesses), each with a retailer source and `verified_on`; `seed` = 20261210000800, so they ship in `20261210000800_gear_catalog_bcd_additions_seed.sql`.
+- No current OMS all-in-one (jacket) BCD was found on the sources checked, so none is listed.
+
+## Regulator parts (2026-12-10)
+
+- `GearSpecs.regulatorPart` (set, first stage, second stage, octopus) comes from the catalog category or the editor. DIN/yoke, the adaptor and air integration apply only to first stages and sets.
+- A second stage or octopus can be attached to a first stage or a set (`GearSpecs.attachedToID`). Attached parts count the dives of what they're attached to for usage and service.
+
+## Purchased from, shops and backup (2026-12-10)
+
+- `GearSpecs.purchasedFrom` is a `DiveShop` found with Apple Maps search (or typed). Saving gear adds it to the profile's `shops` ("My Shops and Dive Centers"), which also collects every dive's operator name. Shops are never drawn on the main dive map.
+- Backup is one JSON file (`Backup`, version 1): profile, profile photo, dives and gear locker. Restore matches by id, adds new items, replaces existing ones with the backup's copy and deletes nothing. Dive photo and video files are not in it yet.

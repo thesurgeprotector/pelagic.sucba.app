@@ -16,6 +16,10 @@ struct GearEditor: View {
     @State private var item: GearLockerItem
     @State private var confirmingDelete = false
     @State private var confirmingDiscard = false
+    @State private var choosingDives = false
+    /// Dives the item is on; saved with the item ("Add Gear to Dives").
+    @State private var diveSelection: Set<UUID>
+    private let originalDives: Set<UUID>
     /// The item as it opened, to tell whether anything changed.
     private let original: GearLockerItem
 
@@ -23,6 +27,9 @@ struct GearEditor: View {
         let start = Self.withDefaults(item)
         _item = State(initialValue: start)
         original = start
+        let linked = DiveGearLinking.dives(with: start, in: dives)
+        _diveSelection = State(initialValue: linked)
+        originalDives = linked
         self.isNew = isNew
         self.dives = dives
         self.locker = locker
@@ -33,11 +40,26 @@ struct GearEditor: View {
     private var canEdit: Bool { env.entitlements.access(to: .gearLocker).canEdit }
     private var canSave: Bool { !item.name.trimmingCharacters(in: .whitespaces).isEmpty }
     /// Unsaved edits: leaving asks first (Serge, 2026-12-10).
-    private var hasChanges: Bool { canEdit && item != original }
+    private var hasChanges: Bool { canEdit && (item != original || diveSelection != originalDives) }
+    @State private var saveError: String?
 
+    /// Saves the item, adds its shop to the profile's My Shops and Dive
+    /// Centers, then links or unlinks the dives chosen for it.
     private func save() {
         var saved = item
         saved.name = saved.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let shop = saved.specs.purchasedFrom {
+            env.diver.update { $0.shops = DiveShops.adding(shop, to: $0.shops) }
+        }
+        let changed = DiveGearLinking.changes(for: saved, from: originalDives, to: diveSelection, in: dives)
+        if !changed.isEmpty {
+            do {
+                try env.dives.save(changed)
+            } catch {
+                saveError = error.localizedDescription
+                return
+            }
+        }
         onSave(saved)
         dismiss()
     }
@@ -89,7 +111,7 @@ struct GearEditor: View {
                     ForEach(GearKind.allCases, id: \.self) { Text(GearLockerView.title($0)).tag($0) }
                 }
                 if !isNew {
-                    LabeledContent("Dives", value: (GearLockerItem.diveCounts(in: dives)[item.id] ?? 0).formatted())
+                    LabeledContent("Dives", value: (GearLockerItem.diveCounts(in: dives, locker: locker)[item.id] ?? 0).formatted())
                 }
             }
             GearCatalogSection(item: $item)
@@ -109,7 +131,7 @@ struct GearEditor: View {
                 TankGasSection(specs: $item.specs, units: units, techAccess: env.entitlements.access(to: .techDiving))
             }
             if item.kind == .regulator {
-                RegulatorConnectionSection(specs: $item.specs)
+                RegulatorSection(item: $item, locker: locker)
             }
             if item.kind == .suit {
                 SuitSection(specs: $item.specs)
@@ -130,6 +152,16 @@ struct GearEditor: View {
             MaintenanceSection(item: $item, dives: dives)
             Section("Notes") {
                 TextField("Notes", text: $item.notes, axis: .vertical).lineLimit(2...6)
+            }
+            PurchasedFromSection(shop: $item.specs.purchasedFrom, savedShops: env.diver.profile.shops)
+            Section {
+                Button("Add Gear to Dives", systemImage: "plus.circle") { choosingDives = true }
+                    .disabled(dives.isEmpty)
+                if let saveError {
+                    Label(saveError, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
+                }
+            } footer: {
+                Text(divesFooter)
             }
             if !isNew, onDelete != nil {
                 Section {
@@ -161,6 +193,9 @@ struct GearEditor: View {
                 }
             }
         }
+        .sheet(isPresented: $choosingDives) {
+            DiveSelectionSheet(gearName: item.name, dives: dives, selection: $diveSelection)
+        }
         .confirmationDialog("You have unsaved changes", isPresented: $confirmingDiscard, titleVisibility: .visible) {
             if canSave {
                 Button(isNew ? "Add to Gear Locker" : "Save Changes") { save() }
@@ -178,6 +213,16 @@ struct GearEditor: View {
         } message: {
             Text("It's removed from the locker. Dives you logged with it keep the gear name.")
         }
+    }
+
+    private var divesFooter: String {
+        if dives.isEmpty { return String(localized: "Log a dive first, then add this gear to it.") }
+        let added = diveSelection.subtracting(originalDives).count
+        let removed = originalDives.subtracting(diveSelection).count
+        var parts = [String(localized: "On \(diveSelection.count) dives.")]
+        if added > 0 { parts.append(String(localized: "\(added) to add when you save.")) }
+        if removed > 0 { parts.append(String(localized: "\(removed) to remove when you save.")) }
+        return parts.joined(separator: " ")
     }
 
     /// Changing the category of gear with no schedule yet offers that

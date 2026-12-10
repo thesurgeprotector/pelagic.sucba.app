@@ -8,18 +8,27 @@ import PelagicKit
 // `TankGas`, `AirIntegration`); these views only show and edit it.
 
 extension GearColor {
+    /// Slightly muted next to the system colors, so icons show their color
+    /// without shouting (Serge, 2026-12-10). Black is pure black.
     var color: Color {
         switch self {
-        case .blue: .blue
-        case .teal: .teal
-        case .green: .green
-        case .yellow: .yellow
-        case .orange: .orange
-        case .red: .red
-        case .pink: .pink
-        case .purple: .purple
-        case .gray: .gray
+        case .blue: Color(red: 0.22, green: 0.46, blue: 0.82)
+        case .teal: Color(red: 0.24, green: 0.60, blue: 0.64)
+        case .green: Color(red: 0.30, green: 0.62, blue: 0.38)
+        case .yellow: Color(red: 0.86, green: 0.71, blue: 0.24)
+        case .orange: Color(red: 0.88, green: 0.54, blue: 0.24)
+        case .red: Color(red: 0.80, green: 0.33, blue: 0.30)
+        case .pink: Color(red: 0.84, green: 0.42, blue: 0.56)
+        case .purple: Color(red: 0.56, green: 0.41, blue: 0.76)
+        case .gray: Color(red: 0.55, green: 0.57, blue: 0.60)
+        case .black: .black
         }
+    }
+
+    /// The tile behind an icon: a light wash of the color. Black gets a light
+    /// gray tile so a black icon still shows in dark mode.
+    var tile: Color {
+        self == .black ? Color(white: 0.86) : color.opacity(0.14)
     }
 
     var title: LocalizedStringKey {
@@ -33,6 +42,7 @@ extension GearColor {
         case .pink: "Pink"
         case .purple: "Purple"
         case .gray: "Gray"
+        case .black: "Black"
         }
     }
 }
@@ -64,6 +74,7 @@ struct GearColorRow: View {
         } label: {
             ZStack {
                 Circle().fill(fill).frame(width: 30, height: 30)
+                    .overlay { if option == .black { Circle().strokeBorder(.white.opacity(0.35), lineWidth: 1) } }
                 if option == nil {
                     Image(systemName: "wand.and.stars").font(.caption.weight(.bold)).foregroundStyle(.white)
                 }
@@ -236,12 +247,65 @@ struct TankGasSection: View {
 }
 
 /// Regulator: DIN or yoke, and adaptor.
-struct RegulatorConnectionSection: View {
-    @Binding var specs: GearSpecs
+/// Regulator: which part it is; DIN or yoke for a first stage or set; and
+/// for a second stage or octopus, the first stage or set it's attached to.
+struct RegulatorSection: View {
+    @Binding var item: GearLockerItem
+    let locker: [GearLockerItem]
+
+    private var part: RegulatorPart? { item.specs.regulatorPart }
 
     var body: some View {
-        Section("Connection") {
-            ValveConnectionRows(specs: $specs)
+        Section {
+            OptionalPicker(title: "Part", selection: $item.specs.regulatorPart, label: \.name)
+            if item.meetsTheValve {
+                ValveConnectionRows(specs: $item.specs)
+            }
+            if part?.attaches == true {
+                let targets = GearLockerItem.attachTargets(for: item, in: locker)
+                Picker("Attached to", selection: Binding(
+                    get: { targets.contains { $0.id == item.specs.attachedToID } ? item.specs.attachedToID : nil },
+                    set: { item.specs.attachedToID = $0 }
+                )) {
+                    Text("Not attached").tag(UUID?.none)
+                    ForEach(targets) { Text($0.name).tag(Optional($0.id)) }
+                }
+            }
+            if part == .firstStage || part == .set {
+                ForEach(GearLockerItem.attached(to: item, in: locker)) { child in
+                    LabeledContent(child.specs.regulatorPart?.name ?? String(localized: "Attached"), value: child.name)
+                }
+            }
+        } header: {
+            Text("Regulator")
+        } footer: {
+            if part?.attaches == true {
+                Text(GearLockerItem.attachTargets(for: item, in: locker).isEmpty
+                     ? "Add a first stage or set to your Gear Locker to attach this to it."
+                     : "Attached gear counts every dive its first stage or set is on.")
+            } else if part == .firstStage || part == .set, !GearLockerItem.attached(to: item, in: locker).isEmpty {
+                Text("Second stages and octopuses attached to this.")
+            }
+        }
+        .onChange(of: item.specs.regulatorPart) { _, new in
+            if !(new?.attaches ?? false) { item.specs.attachedToID = nil }
+            if !RegulatorPart.meetsTheValve(new) {
+                item.specs.valveConnection = nil
+                item.specs.hasAdaptor = false
+                item.specs.airIntegration = false
+                item.specs.airIntegrationPartnerID = nil
+            }
+        }
+    }
+}
+
+extension RegulatorPart {
+    var name: String {
+        switch self {
+        case .set: String(localized: "Set (first + second stage)")
+        case .firstStage: String(localized: "First stage")
+        case .secondStage: String(localized: "Second stage")
+        case .octopus: String(localized: "Octopus")
         }
     }
 }
@@ -256,7 +320,7 @@ struct AirIntegrationSection: View {
 
     private var partnerKind: GearKind { item.kind == .computer ? .regulator : .computer }
     private var partners: [GearLockerItem] {
-        locker.filter { $0.kind == partnerKind && $0.id != item.id }
+        locker.filter { $0.kind == partnerKind && $0.id != item.id && ($0.kind != .regulator || $0.meetsTheValve) }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
@@ -264,7 +328,7 @@ struct AirIntegrationSection: View {
     /// integrated, and for computers we know nothing about.
     static func applies(to item: GearLockerItem, model: GearCatalogItem?) -> Bool {
         switch item.kind {
-        case .regulator: true
+        case .regulator: item.meetsTheValve
         case .computer: model?.airIntegration ?? true || item.specs.airIntegration
         default: false
         }
