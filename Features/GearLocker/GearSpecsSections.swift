@@ -451,3 +451,123 @@ struct CameraSection: View {
         }
     }
 }
+
+/// Mask: an optional snorkel kept with it, typed by hand (Serge, 2026-12-10).
+struct SnorkelSection: View {
+    @Binding var specs: GearSpecs
+
+    var body: some View {
+        Section {
+            Toggle(isOn: Binding(get: { specs.hasSnorkel }, set: { on in withAnimation { specs.hasSnorkel = on } })) {
+                Label("Snorkel", systemImage: "plus.circle")
+            }
+            if specs.hasSnorkel {
+                TextField("Snorkel maker", text: $specs.snorkelMaker)
+                    .textInputAutocapitalization(.words)
+                TextField("Snorkel model", text: $specs.snorkelModel)
+                    .textInputAutocapitalization(.words)
+            }
+        } header: {
+            Text("Snorkel")
+        } footer: {
+            Text("Add the snorkel you keep with this mask.")
+        }
+    }
+}
+
+extension OtherGearCategory {
+    var name: String {
+        switch self {
+        case .protection: String(localized: "Protection")
+        case .safety: String(localized: "Safety")
+        case .tools: String(localized: "Tools")
+        case .other: String(localized: "Other")
+        }
+    }
+
+    var examples: String {
+        switch self {
+        case .protection: String(localized: "Boots, hoods, gloves")
+        case .safety: String(localized: "Buoys, first aid and more")
+        case .tools: String(localized: "Knives, repair kits and more")
+        case .other: String(localized: "Anything else")
+        }
+    }
+
+    /// The name to show for a stored sub-category: built-in ones in the
+    /// diver's language, the diver's own as typed.
+    static func displayName(_ key: String) -> String {
+        OtherGearCategory(rawValue: key)?.name ?? key
+    }
+}
+
+/// Other gear: which sub-category it goes under. The diver can add their own.
+struct OtherCategorySection: View {
+    @Binding var specs: GearSpecs
+    let locker: [GearLockerItem]
+    @State private var adding = false
+    @State private var newName = ""
+    @FocusState private var typing: Bool
+
+    private var choices: [String] {
+        var all = OtherGearCategory.all(in: locker)
+        let current = specs.otherCategory.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !current.isEmpty, !all.contains(where: { $0.lowercased() == current.lowercased() }) {
+            all.insert(current, at: all.count - 1)
+        }
+        return all
+    }
+
+    private var selection: Binding<String> {
+        Binding(
+            get: {
+                let current = specs.otherCategory.trimmingCharacters(in: .whitespacesAndNewlines)
+                return choices.first { $0.lowercased() == current.lowercased() } ?? OtherGearCategory.other.rawValue
+            },
+            set: { specs.otherCategory = $0 == OtherGearCategory.other.rawValue ? "" : $0 }
+        )
+    }
+
+    var body: some View {
+        Section {
+            Picker("Category", selection: selection) {
+                ForEach(choices, id: \.self) { key in
+                    Text(OtherGearCategory.displayName(key)).tag(key)
+                }
+            }
+            if adding {
+                HStack {
+                    TextField("New category, e.g. Lights", text: $newName)
+                        .textInputAutocapitalization(.words)
+                        .focused($typing)
+                        .submitLabel(.done)
+                        .onSubmit(addCategory)
+                    Button("Add", action: addCategory)
+                        .disabled(newName.trimmingCharacters(in: .whitespaces).isEmpty)
+                        .buttonStyle(.borderless)
+                }
+            } else {
+                Button("New Category", systemImage: "plus") {
+                    withAnimation { adding = true }
+                    typing = true
+                }
+            }
+        } header: {
+            Text("Category")
+        } footer: {
+            if let builtIn = OtherGearCategory(rawValue: selection.wrappedValue) {
+                Text(builtIn.examples)
+            }
+        }
+    }
+
+    private func addCategory() {
+        let name = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return }
+        // A name that matches an existing category (any case) picks that one.
+        specs.otherCategory = choices.first { $0.lowercased() == name.lowercased() || OtherGearCategory.displayName($0).lowercased() == name.lowercased() } ?? name
+        if specs.otherCategory == OtherGearCategory.other.rawValue { specs.otherCategory = "" }
+        newName = ""
+        withAnimation { adding = false }
+    }
+}

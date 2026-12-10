@@ -107,7 +107,7 @@ public struct GearCatalogItem: Codable, Sendable, Equatable, Hashable, Identifia
             case .tank: [.aluminum, .steel, .composite]
             case .suit: [.wetsuit, .semiDry, .drysuit, .shorty]
             case .camera: [.actionCamera, .camera, .smartphone, .housing, .lighting, .accessory]
-            case .computer, .gauge, .tech, .other: []
+            case .computer, .mask, .fins, .gauge, .tech, .other: []
             }
         }
     }

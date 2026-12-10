@@ -2,11 +2,16 @@ import Foundation
 
 /// Gear categories, for the log form and the Gear Locker.
 public enum GearKind: String, Codable, Sendable, CaseIterable, Hashable {
-    case computer, bcd, regulator, tank, suit, camera
+    case computer, bcd, regulator, tank, suit
+    /// Masks (a snorkel is an optional add-on) and fins (Serge, 2026-12-10).
+    case mask, fins
+    case camera
     /// Depth and pressure gauges and air-integration transmitters (Serge, 2026-12-09).
     case gauge
     /// Rebreathers and other tech diving gear, entered by hand (Serge, 2026-12-09).
     case tech
+    /// Protection, safety, tools and anything else, in sub-categories the
+    /// diver can add to (`GearSpecs.otherCategory`).
     case other
 
     /// Unknown values from newer versions read as "other".
@@ -221,6 +226,17 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
     /// used with. Optional (Serge, 2026-12-10).
     public var cameraID: UUID?
 
+    // Masks
+    /// A snorkel kept with the mask; the diver types its maker and model.
+    public var hasSnorkel = false
+    public var snorkelMaker = ""
+    public var snorkelModel = ""
+
+    // Other gear
+    /// Sub-category: one of `OtherGearCategory`'s raw values, or a name the
+    /// diver made up. Empty: not sorted yet (shown under Other).
+    public var otherCategory = ""
+
     // Gauges
     public var gaugeType: GaugeType?
     /// AI transmitter: the computer it sends to, and the regulator it's on.
@@ -235,6 +251,7 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
         case gaugeType, transmitterComputerID, transmitterRegulatorID
         case suitType, suitThickness, suitSize, drysuitShell, drysuitSeals
         case cameraType, cameraID
+        case hasSnorkel, snorkelMaker, snorkelModel, otherCategory
     }
 
     public init(from decoder: any Decoder) throws {
@@ -265,6 +282,10 @@ public struct GearSpecs: Codable, Sendable, Equatable, Hashable {
         drysuitSeals = (try? c.decodeIfPresent(String.self, forKey: .drysuitSeals)).flatMap(DrysuitSeals.init(rawValue:))
         cameraType = (try? c.decodeIfPresent(String.self, forKey: .cameraType)).flatMap(CameraGearType.init(rawValue:))
         cameraID = try? c.decodeIfPresent(UUID.self, forKey: .cameraID)
+        hasSnorkel = (try? c.decodeIfPresent(Bool.self, forKey: .hasSnorkel)) ?? false
+        snorkelMaker = (try? c.decodeIfPresent(String.self, forKey: .snorkelMaker)) ?? ""
+        snorkelModel = (try? c.decodeIfPresent(String.self, forKey: .snorkelModel)) ?? ""
+        otherCategory = (try? c.decodeIfPresent(String.self, forKey: .otherCategory)) ?? ""
     }
 }
 
@@ -337,6 +358,41 @@ public enum CameraGearType: String, Codable, Sendable, CaseIterable, Hashable {
     /// Something that takes pictures (the others can be linked to one).
     public var takesPictures: Bool {
         self == .actionCamera || self == .camera || self == .smartphone
+    }
+}
+
+/// The built-in sub-categories of Other gear (Serge, 2026-12-10). Divers
+/// can add their own; those are stored as typed.
+public enum OtherGearCategory: String, Codable, Sendable, CaseIterable, Hashable {
+    /// Boots, hoods, gloves.
+    case protection
+    /// Surface marker buoys, first aid and other safety gear.
+    case safety
+    /// Knives, cutters, repair kits.
+    case tools
+    case other
+
+    /// Sub-categories for the picker and the locker, in order: the built-in
+    /// ones, then the diver's own from `locker` (alphabetical, each once,
+    /// ignoring case and outer spaces).
+    public static func all(in locker: [GearLockerItem]) -> [String] {
+        let builtIn = [protection, safety, tools].map(\.rawValue)
+        var seen = Set(allCases.map(\.rawValue))
+        let custom = locker
+            .filter { $0.kind == .other }
+            .map { $0.specs.otherCategory.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty && seen.insert($0.lowercased()).inserted }
+            .sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
+        return builtIn + custom + [other.rawValue]
+    }
+
+    /// The sub-category an item is listed under: built-in matches ignore
+    /// case, unsorted items go under Other, and a custom name keeps the
+    /// spelling first used in `known`.
+    public static func key(for item: GearLockerItem, known: [String]) -> String {
+        let typed = item.specs.otherCategory.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !typed.isEmpty else { return other.rawValue }
+        return known.first { $0.lowercased() == typed.lowercased() } ?? typed
     }
 }
 
@@ -428,7 +484,7 @@ public enum GearOptions {
         case .bcd: [gear.bcd]
         case .regulator: [gear.regulator]
         case .camera: gear.cameras
-        case .tank, .suit, .gauge, .tech: []
+        case .tank, .suit, .mask, .fins, .gauge, .tech: []
         case .other: gear.other
         }
         return raw.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }

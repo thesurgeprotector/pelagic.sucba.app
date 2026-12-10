@@ -7,6 +7,7 @@
 #   suits.csv           one row per model (manufacturer, model, aliases, category, source)
 #   cameras.csv         one row per model or maker (manufacturer, model, aliases, category,
 #                       maker_only = "yes" for a maker listed without models, source)
+#   masks.csv, fins.csv one row per model (manufacturer, model, aliases, source)
 #   tanks.csv           one row per model (..., category = material, uses,
 #                       water capacity, working pressure, source of the sizes)
 #   brands.json         facts that hold for a whole brand, per kind of gear
@@ -21,6 +22,7 @@
 #   supabase/migrations/20261210000100_gear_catalog_air_integration_seed.sql   computers with air integration
 #   supabase/migrations/20261210000300_gear_catalog_suit_seed.sql        suits
 #   supabase/migrations/20261210000500_gear_catalog_camera_seed.sql      camera gear
+#   supabase/migrations/20261210000700_gear_catalog_mask_fins_seed.sql   masks and fins
 #
 # Run from the repository root:
 #   python3 -I scripts/gear-catalog/make-gear-catalog.py
@@ -76,6 +78,8 @@ SOURCES = [
     ("regulator", "regulators.csv", "supabase/migrations/20261208000500_gear_catalog_regulator_seed.sql", "regulator sets, first stages, second stages and octopuses", ["category"]),
     ("suit", "suits.csv", "supabase/migrations/20261210000300_gear_catalog_suit_seed.sql", "suits (wetsuits, semi-drys, drysuits, shorties and skins)", ["category"]),
     ("camera", "cameras.csv", "supabase/migrations/20261210000500_gear_catalog_camera_seed.sql", "camera gear (action cameras; makers of cameras, phones, housings, lighting and accessories)", ["category", "maker_only"]),
+    ("mask", "masks.csv", "supabase/migrations/20261210000700_gear_catalog_mask_fins_seed.sql", "masks", []),
+    ("fins", "fins.csv", "supabase/migrations/20261210000700_gear_catalog_mask_fins_seed.sql", "fins", []),
     ("tank", "tanks.csv", "supabase/migrations/20261209000100_gear_catalog_tank_seed.sql", "tanks (cylinders)", ["category", "uses", "water_capacity_liters", "working_pressure_bar"]),
 ]
 
@@ -110,7 +114,7 @@ def make_item(kind, row, brands):
         assert (row.get("source") or "").strip(), f"{manufacturer}: a maker-only row needs a source"
         model = any_model((row.get("category") or "").strip())
     assert manufacturer and model, row
-    assert kind != "camera" or (row.get("source") or "").strip(), f"{manufacturer} {model}: camera gear needs a source"
+    assert kind not in ("camera", "mask", "fins") or (row.get("source") or "").strip(), f"{manufacturer} {model}: needs a source"
     form = (row.get("form_factor") or "").strip() or None
     connection = (row.get("connection") or "").strip() or None
     category = (row.get("category") or "").strip() or None
@@ -233,8 +237,15 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"version": 1, "items": items}, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
+    # Kinds can share a seed file (masks and fins); their labels are joined.
+    seeds = {}
     for kind, _, path, label, extra_cols in SOURCES:
-        write_sql([i for i in items if i["kind"] == kind], os.path.join(root, path), label, extra_cols)
+        seed = seeds.setdefault(path, {"kinds": [], "labels": [], "cols": extra_cols})
+        assert seed["cols"] == extra_cols, path
+        seed["kinds"].append(kind)
+        seed["labels"].append(label)
+    for path, seed in seeds.items():
+        write_sql([i for i in items if i["kind"] in seed["kinds"]], os.path.join(root, path), " and ".join(seed["labels"]), seed["cols"])
     write_air_integration(items, os.path.join(root, "supabase/migrations/20261210000100_gear_catalog_air_integration_seed.sql"))
     print(len(items), "items")
 

@@ -175,6 +175,13 @@ exception when check_violation then
   raise notice 'ok: a suit type on camera gear is refused';
 end $$;
 
+-- Masks and fins (Serge, 2026-12-10): at least 25 of each, all sourced.
+select pg_temp.check(
+  (select count(*) >= 25 from public.gear_catalog_items where kind = 'mask')
+  and (select count(*) >= 25 from public.gear_catalog_items where kind = 'fins')
+  and not exists (select 1 from public.gear_catalog_items where kind in ('mask', 'fins') and jsonb_array_length(sources) = 0),
+  'at least 25 masks and 25 fins, each with a source');
+
 -- Gauges and tech diving gear are kinds too.
 insert into public.gear_catalog_items (id, kind, manufacturer, model) values
   (gen_random_uuid(), 'gauge', 'Maker (placeholder)', 'Gauge 1'),

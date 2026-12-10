@@ -297,6 +297,46 @@ struct GearSpecsTests {
         #expect(item.makerOnly == false)
     }
 
+    // MARK: Masks, fins and other gear
+
+    @Test func masksAndFinsHave25ModelsEachWithSources() throws {
+        let catalog = try GearCatalog.loadBundled()
+        let masks = catalog.items(of: .mask), fins = catalog.items(of: .fins)
+        #expect(masks.count >= 25)
+        #expect(fins.count >= 25)
+        #expect((masks + fins).allSatisfy { !$0.sources.isEmpty && !$0.makerOnly })
+        #expect(Set(masks.map { $0.manufacturer }).count >= 10)
+        #expect(Set(fins.map { $0.manufacturer }).count >= 10)
+        #expect(GearMaintenance.suggestedTasks(for: .mask).isEmpty && GearMaintenance.suggestedTasks(for: .fins).isEmpty)
+        #expect(try JSONDecoder().decode(GearKind.self, from: Data(#""fins""#.utf8)) == .fins)
+    }
+
+    @Test func snorkelAndOtherCategoryRoundTrip() throws {
+        var specs = GearSpecs()
+        specs.hasSnorkel = true
+        specs.snorkelMaker = "Maker (placeholder)"
+        specs.snorkelModel = "S1"
+        specs.otherCategory = "Lights"
+        #expect(try JSONDecoder().decode(GearSpecs.self, from: JSONEncoder().encode(specs)) == specs)
+        let older = try JSONDecoder().decode(GearSpecs.self, from: Data("{}".utf8))
+        #expect(!older.hasSnorkel && older.snorkelMaker.isEmpty && older.otherCategory.isEmpty)
+    }
+
+    @Test func otherGearListsBuiltInThenOwnCategories() {
+        func item(_ category: String, kind: GearKind = .other) -> GearLockerItem {
+            var item = GearLockerItem(kind: kind, name: "Item")
+            item.specs.otherCategory = category
+            return item
+        }
+        let locker = [item("Lights"), item(" lights "), item("Bags"), item("SAFETY"), item(""), item("Ignored", kind: .mask)]
+        let all = OtherGearCategory.all(in: locker)
+        #expect(all == ["protection", "safety", "tools", "Bags", "Lights", "other"])
+        #expect(OtherGearCategory.key(for: item(""), known: all) == "other")
+        #expect(OtherGearCategory.key(for: item("SAFETY"), known: all) == "safety")
+        #expect(OtherGearCategory.key(for: item(" lights "), known: all) == "Lights")
+        #expect(OtherGearCategory.key(for: item("Spares"), known: all) == "Spares")
+    }
+
     // MARK: Air integration
 
     private func computer(_ name: String = "Peregrine TX") -> GearLockerItem { GearLockerItem(kind: .computer, name: name) }

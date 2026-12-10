@@ -60,3 +60,10 @@ Serge (2026-12-09): material (Aluminum, Steel, Composite, the `category`), then 
 - Housing, lighting and accessory makers come from dealer category pages (Backscatter, B&H) and a ScubaLab phone-housing roundup (DiveVolk). Camera and phone makers link to the maker's own site.
 - Locker camera gear has a type, and housings, lights and accessories can be linked to a camera (`GearSpecs.cameraID`, optional). A camera lists what's linked to it. A phone in a dive case is the camera, the case its housing. No service schedule yet.
 - Migrations: 20261210000400 (camera categories, `maker_only` column) and 20261210000500 (seed).
+
+## Masks, fins and other gear (Serge, 2026-12-10)
+
+- Masks (39 models, 19 makers) and fins (26 models, 15 makers) list makers, each with their main models, no sub-categories. Sources are ScubaLab roundups (single-lens and dual-lens masks, 2024 fins, tec-style fins) and DiveIn's mask and fin guides. A snorkel is an add-on on the diver's own mask (toggle plus typed maker and model), not a catalog row. Icons: a mask; two fins.
+- Tech Diving stays free entry; its icon is two tanks side by side.
+- Other gear has sub-categories Protection (boots, hoods, gloves), Safety (buoys, first aid, other), Tools (knives, repair kits) and Other, and divers can add their own (`GearSpecs.otherCategory`, the raw value or the typed name). No catalog rows for these.
+- Migrations: 20261210000600 (mask and fins kinds) and 20261210000700 (seed).

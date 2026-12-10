@@ -37,7 +37,7 @@ public enum GearMaintenance {
                 MaintenanceTask(title: String(localized: "Visual inspection"), intervalMonths: 12),
                 MaintenanceTask(title: String(localized: "Hydrostatic test"), intervalMonths: 60),
             ]
-        case .camera, .gauge, .tech, .other:
+        case .mask, .fins, .camera, .gauge, .tech, .other:
             []
         }
     }

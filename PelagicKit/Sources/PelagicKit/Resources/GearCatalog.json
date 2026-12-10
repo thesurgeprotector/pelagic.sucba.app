@@ -3863,6 +3863,897 @@
    "warrantyMonths": 24
   },
   {
+   "aliases": [],
+   "id": "fb209cd0-451c-5def-ae96-4a7a71670be9",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Apeks",
+   "model": "RK3",
+   "sources": [
+    "https://www.divein.com/diving/scuba-fins/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Storm"
+   ],
+   "id": "3f40a658-1b20-50eb-b58e-c02da4fb90d7",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Aqualung",
+   "model": "Storm Max",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Split Fin",
+    "Atomic Split"
+   ],
+   "id": "57fa1fe5-0b3e-5d6b-b822-1af055bd9152",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Atomic Aquatics",
+   "model": "SplitFins",
+   "sources": [
+    "https://www.divein.com/diving/scuba-fins/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "40162bee-0609-5cd1-aeea-f210d3df68c0",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Cressi",
+   "model": "Origin",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "XT Fins"
+   ],
+   "id": "41648b3a-2792-529a-b704-0ab8e9382f10",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Dive Rite",
+   "model": "XT",
+   "sources": [
+    "https://www.divein.com/diving/scuba-fins/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Rec"
+   ],
+   "id": "4c951967-edea-5301-8fb3-a63fcdf48f4c",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Fourth Element",
+   "model": "Rec Fin",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Tech"
+   ],
+   "id": "86c7f399-a3ff-5f9e-8e6a-a28af52e3ce1",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Fourth Element",
+   "model": "Tech Fin",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "13bdc365-78c7-577d-8511-4e9c8cd9aae1",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Gull",
+   "model": "Barracuda",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Super Mew"
+   ],
+   "id": "1726639e-21a4-56f5-891d-2b2d0a055e93",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Gull",
+   "model": "Super Mew XX",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "8d6d3288-fe62-5d83-9c0a-9e6c9cd5fbde",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Highland",
+   "model": "Seeker",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Avanti Quattro",
+    "Quattro"
+   ],
+   "id": "bbbb224b-545d-52a1-9249-5cf4f5325867",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Mares",
+   "model": "Avanti Quattro 4X",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Power Plana"
+   ],
+   "id": "cca6f958-5116-5f9f-97ff-b983cfa93770",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Mares",
+   "model": "Power Plana LT",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "e4982623-0e97-5e71-af62-dfb4b27ffd50",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Oceanic",
+   "model": "Accel",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "6c63b35b-2f19-59ea-a49d-b5e6f59b2764",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Scubapro",
+   "model": "Go Sport Gorilla",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Jetfin",
+    "Jet Fins"
+   ],
+   "id": "5ece9e19-8270-5841-8aa1-39571632ec50",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Scubapro",
+   "model": "Jet Fin",
+   "sources": [
+    "https://www.divein.com/diving/scuba-fins/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "STek"
+   ],
+   "id": "f6275e7a-f08c-5449-b7d8-faee2a581eae",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Scubapro",
+   "model": "S-Tek",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Supernova"
+   ],
+   "id": "f2ee1ad8-36f8-57ea-b571-5f03b7bb59cd",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Scubapro",
+   "model": "Seawing Supernova",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Twin Jet"
+   ],
+   "id": "682c1443-0d47-53cf-8b49-cfc5b2278235",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Scubapro",
+   "model": "Twin Jet II",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "U1000"
+   ],
+   "id": "fd44c0bc-b573-541d-897d-7d39b70af411",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Seac",
+   "model": "U-1000",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "1a63444b-aced-586d-b892-a9962377317c",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Sherwood",
+   "model": "Forge",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "d14353e6-f7c2-5a7c-96aa-44febefb8ca4",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Sherwood",
+   "model": "Triton",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Tri-Force",
+    "Triforce"
+   ],
+   "id": "89fdaa10-434d-5731-809f-fe7ae4e8613c",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Tusa",
+   "model": "Hyflex Tri-Force",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Hyflex"
+   ],
+   "id": "c3c7466d-4982-5717-ad1a-92eedec98398",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Tusa",
+   "model": "HyFlex Zoom",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "355e5e4e-db42-5bd1-8af5-1fb850d65ca1",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Tusa",
+   "model": "Liberator",
+   "sources": [
+    "https://scubadiving.com/10-best-new-tec-style-fins"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Sola"
+   ],
+   "id": "11bc81a9-5deb-51f9-878e-da9b83b83907",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Tusa",
+   "model": "Solla",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-fins-2024"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "a90d5663-f0e9-5dc8-8ab1-0ec4d1ce0e2d",
+   "isPlaceholder": false,
+   "kind": "fins",
+   "manufacturer": "Zeagle",
+   "model": "Recon",
+   "sources": [
+    "https://www.divein.com/diving/scuba-fins/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "79fdfe8a-86d1-534d-9307-10be4d25f013",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Apeks",
+   "model": "VX1",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "985bb1ca-5a90-5089-b480-66c97b671f9f",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Apeks",
+   "model": "VX2",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Reveal"
+   ],
+   "id": "7d5ec210-0d11-54c6-8b22-dd8bab665618",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Aqualung",
+   "model": "Reveal X1",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "888c6c3a-fd68-574a-83ab-ab4f6c00b504",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Atomic Aquatics",
+   "model": "Venom",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "a9f0b697-9361-5a81-8e01-49b6f052949c",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Cressi",
+   "model": "Liberty",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "d79d110e-ba62-52d0-b4ec-f4d33343890e",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Cressi",
+   "model": "Naxos",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "d6049ae8-8d1e-5dac-9788-76cab151f0f9",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Cressi",
+   "model": "Prisma",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "3b2f805c-6d1d-5080-b7b5-01f765ef1e0b",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Cressi",
+   "model": "Rombo",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Z2S"
+   ],
+   "id": "3c9682ed-7888-5dc2-9f24-bac6f6230cca",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Cressi",
+   "model": "Z2",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "ES150"
+   ],
+   "id": "8b184e35-3d01-56eb-b941-895dece2fb8f",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Dive Rite",
+   "model": "ES 150",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "9713b48b-533c-58fe-b5c4-e2b56a13fbb6",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Fourth Element",
+   "model": "Aquanaut",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "4fcf4620-d416-5c3a-b331-6c000ed1f36d",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Fourth Element",
+   "model": "Scout",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "dcdf5cb2-94ce-5e06-aa32-18fdcf6b827b",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Fourth Element",
+   "model": "Seeker",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "04eb8474-6ecb-5d45-9bb8-a61100880db6",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Genesis",
+   "model": "Realm",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "02a5dd1e-a815-59b1-bd9c-5f6af280ee66",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Genesis",
+   "model": "Sigma",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "43e0ebf3-aca6-5954-a0f7-12f90063651e",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Gull",
+   "model": "Luvos",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "99d27fb9-4e92-5b50-8cf5-55014bfbea96",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Highland",
+   "model": "Dark Water",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "2f0f74ed-2b4a-5ba0-946d-f578fc49d3d2",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Highland",
+   "model": "Outer Limits",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "7b1e9fae-5322-555a-ad29-9dc8edb8e7c4",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Hollis",
+   "model": "M1",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "096457cb-f942-5df8-9ecb-04c5973a397b",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "IST Sports",
+   "model": "Hunter",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "X Vision"
+   ],
+   "id": "73e5f439-a7f5-5a52-9ff9-3c69903b413b",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Mares",
+   "model": "X-Vision",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "511285f8-60a7-5389-a5fd-f50375f5b4cf",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Oceanic",
+   "model": "Discovery",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "a7146f09-2e25-5388-88ea-7f2e2878a6fc",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Oceanic",
+   "model": "Duo",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "5335e15c-f7dc-5b3e-8ea2-f6749a0f5e0e",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Oceanic",
+   "model": "Shadow",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "872daa2f-16a2-5108-8319-9972da99acda",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Scubapro",
+   "model": "Ghost",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Gorilla"
+   ],
+   "id": "a757a9ed-b0e2-5881-8876-93f0a3dcc145",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Scubapro",
+   "model": "Gorilla Frameless",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "8b15a829-f25b-50d0-b957-fc8c1f4b47bc",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Seac",
+   "model": "Appeal",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "f8f5168c-94bd-5e6d-af8e-29b1803f4eae",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Seac",
+   "model": "Chiara",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "ec4ab450-de7c-5f33-8d16-776ccd7b8818",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Seac",
+   "model": "Raptor",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "d99ee231-e338-5544-aff4-e206db433090",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Seac",
+   "model": "Symbol",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "14eb37f3-8ec8-5188-a3b1-16624bbf63e6",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Sherwood",
+   "model": "Mimic",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "1d2f2e86-49c0-5932-853b-f14a2f36b309",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tidal",
+   "model": "Aluma Pro",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "04215331-4afb-5726-8e7f-cf4111f1d663",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tidal",
+   "model": "Dual Lens",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "f122fdd6-2e4f-5a76-b404-18f150a0b6b1",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tidal",
+   "model": "Freediving",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "d1327547-6fd7-57dd-a046-ba598eabd5ab",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tidal",
+   "model": "Single Lens",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "52187dcb-a7a2-540a-91ab-eebcb7652d44",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tusa",
+   "model": "Freedom HD",
+   "sources": [
+    "https://www.divein.com/diving/scuba-masks/"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "feee1598-5233-5ba0-be47-bb885159395f",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tusa",
+   "model": "Ino",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-single-lens-masks"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "45c7a6b4-eff3-52b2-8e4f-b4e902c62632",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "Tusa",
+   "model": "Lapis",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "id": "a0c8f9cb-ea9d-5c98-a8bc-8c625f4ac0a3",
+   "isPlaceholder": false,
+   "kind": "mask",
+   "manufacturer": "XS Scuba",
+   "model": "Ethos",
+   "sources": [
+    "https://www.scubadiving.com/best-scuba-masks-dual-lens"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
    "aliases": [
     "ATX40"
    ],

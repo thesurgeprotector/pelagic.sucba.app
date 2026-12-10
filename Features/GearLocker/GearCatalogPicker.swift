@@ -258,6 +258,8 @@ struct GearCatalogPicker: View {
         case .tank: "Choose Your Tank"
         case .suit: "Choose Your Suit"
         case .camera: "Choose Your Camera Gear"
+        case .mask: "Choose Your Mask"
+        case .fins: "Choose Your Fins"
         default: "Choose a Model"
         }
     }
@@ -269,6 +271,8 @@ struct GearCatalogPicker: View {
         case .tank: "Search tanks, e.g. AL80 or HP100"
         case .suit: "Search wetsuits, semi-drys, drysuits"
         case .camera: "Search cameras, housings, lights"
+        case .mask: "Search masks"
+        case .fins: "Search fins"
         default: "Search maker or model"
         }
     }
@@ -450,7 +454,12 @@ struct GearCatalogArtwork: View {
         case .gauge:
             Image(systemName: gaugeType == .transmitter ? "antenna.radiowaves.left.and.right" : "gauge.with.dots.needle.67percent")
         case .tech:
-            Image(systemName: "lungs")
+            // Two tanks side by side (Serge, 2026-12-10).
+            Image("GearDoubles").resizable().scaledToFit().padding(size * 0.2)
+        case .mask:
+            Image("GearMask").resizable().scaledToFit().padding(size * 0.18)
+        case .fins:
+            Image("GearFins").resizable().scaledToFit().padding(size * 0.2)
         case .camera:
             Image(systemName: "camera")
         case .other:
@@ -577,7 +586,7 @@ struct GearCatalogSection: View {
     static func sourceTitle(_ model: GearCatalogItem) -> LocalizedStringKey {
         switch model.kind {
         case .tank: "Where the size comes from"
-        case .suit, .camera: model.makerOnly ? "Where this maker comes from" : "Where this model comes from"
+        case .suit, .camera, .mask, .fins: model.makerOnly ? "Where this maker comes from" : "Where this model comes from"
         default: "Maker's warranty terms"
         }
     }
@@ -599,6 +608,8 @@ struct GearCatalogSection: View {
         case .tank: "Find Your Tank"
         case .suit: "Find Your Suit"
         case .camera: "Find Your Camera Gear"
+        case .mask: "Find Your Mask"
+        case .fins: "Find Your Fins"
         default: "Find Your Model"
         }
     }
