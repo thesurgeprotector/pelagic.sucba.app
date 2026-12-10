@@ -12,7 +12,7 @@ struct GearLockerView: View {
     @State private var adding: GearLockerItem?
 
     private var access: FeatureAccess { env.entitlements.access(to: .gearLocker) }
-    private var usage: [UUID: Int] { GearLockerItem.diveCounts(in: dives) }
+    private var usage: [UUID: Int] { GearLockerItem.diveCounts(in: dives, locker: items ?? []) }
 
     var body: some View {
         NavigationStack {
@@ -172,7 +172,13 @@ struct GearLockerView: View {
 
     private func reload() {
         do {
-            let loaded = try env.dives.lockerItems()
+            var loaded = try env.dives.lockerItems()
+            // Transmitters without a maker take their computer's (Serge, 2026-12-10).
+            let backfilled = AirIntegration.backfillingTransmitterMakers(in: loaded)
+            if !backfilled.isEmpty {
+                for item in backfilled { try env.dives.updateLockerItem(item) }
+                loaded = try env.dives.lockerItems()
+            }
             items = loaded
             dives = try env.dives.allDives()
             loadError = nil

@@ -42,4 +42,11 @@ public extension GearLockerItem {
         }
         return counts
     }
+
+    /// Dive counts where gear kept with other gear (an attached second
+    /// stage, a housing on its camera...) also counts that gear's dives.
+    /// See `GearKits`.
+    static func diveCounts(in dives: [DiveLog], locker: [GearLockerItem]) -> [UUID: Int] {
+        GearKits.diveCounts(in: dives, locker: locker)
+    }
 }

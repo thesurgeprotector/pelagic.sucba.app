@@ -2,7 +2,9 @@
 #   dive-computers.csv  one row per model (manufacturer, model, aliases, form_factor, connection,
 #                       air_integration = "yes" when the maker lists it as working
 #                       with a wireless tank transmitter, with the source; blank = unknown)
-#   bcds.csv            one row per model (manufacturer, model, aliases, category)
+#   bcds.csv            one row per model (manufacturer, model, aliases, category, source)
+#   Any CSV can have a "seed" column: a migration timestamp for rows added
+#   after the kind's seed was applied (written to <seed>_gear_catalog_<kind>_additions_seed.sql).
 #   regulators.csv      one row per model (manufacturer, model, aliases, category)
 #   suits.csv           one row per model (manufacturer, model, aliases, category, source)
 #   cameras.csv         one row per model or maker (manufacturer, model, aliases, category,
@@ -98,7 +100,15 @@ def load():
     for kind, filename, _, _, _ in SOURCES:
         with open(os.path.join(here, filename), encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
-                items.append(make_item(kind, row, brands.get(kind, {})))
+                item = make_item(kind, row, brands.get(kind, {}))
+                # Rows added after a kind's seed migration was applied name
+                # their own migration (column "seed", a timestamp), since
+                # an applied migration is never edited.
+                seed = (row.get("seed") or "").strip()
+                if seed:
+                    assert seed.isdigit() and len(seed) == 14, (item["model"], seed)
+                    item["_seed"] = seed
+                items.append(item)
     ids = [i["id"] for i in items]
     assert len(ids) == len(set(ids)), "duplicate model"
     items.sort(key=lambda i: (i["kind"], i["manufacturer"].casefold(), i["model"].casefold()))
@@ -235,7 +245,8 @@ def main():
     items = load()
     out = os.path.join(root, "PelagicKit/Sources/PelagicKit/Resources/GearCatalog.json")
     with open(out, "w", encoding="utf-8") as f:
-        json.dump({"version": 1, "items": items}, f, ensure_ascii=False, indent=1, sort_keys=True)
+        public = [{k: v for k, v in i.items() if not k.startswith("_")} for i in items]
+        json.dump({"version": 1, "items": public}, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
     # Kinds can share a seed file (masks and fins); their labels are joined.
     seeds = {}
@@ -245,7 +256,11 @@ def main():
         seed["kinds"].append(kind)
         seed["labels"].append(label)
     for path, seed in seeds.items():
-        write_sql([i for i in items if i["kind"] in seed["kinds"]], os.path.join(root, path), " and ".join(seed["labels"]), seed["cols"])
+        write_sql([i for i in items if i["kind"] in seed["kinds"] and "_seed" not in i], os.path.join(root, path), " and ".join(seed["labels"]), seed["cols"])
+    for kind, _, _, label, extra_cols in SOURCES:
+        for stamp in sorted({i["_seed"] for i in items if i["kind"] == kind and "_seed" in i}):
+            rows = [i for i in items if i["kind"] == kind and i.get("_seed") == stamp]
+            write_sql(rows, os.path.join(root, f"supabase/migrations/{stamp}_gear_catalog_{kind}_additions_seed.sql"), f"more {label}", extra_cols)
     write_air_integration(items, os.path.join(root, "supabase/migrations/20261210000100_gear_catalog_air_integration_seed.sql"))
     print(len(items), "items")
 

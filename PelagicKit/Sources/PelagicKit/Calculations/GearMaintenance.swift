@@ -83,10 +83,14 @@ public enum GearMaintenance {
         task.lastDone ?? item.purchaseDate ?? item.addedAt
     }
 
-    public static func status(of task: MaintenanceTask, on item: GearLockerItem, dives: [DiveLog], now: Date = .now, calendar: Calendar = .current) -> TaskStatus {
+    /// `locker` lets kit gear count the dives of what it's kept with
+    /// (`GearKits`); without it only dives the item is linked to count.
+    public static func status(of task: MaintenanceTask, on item: GearLockerItem, dives: [DiveLog], locker: [GearLockerItem] = [], now: Date = .now, calendar: Calendar = .current) -> TaskStatus {
         let start = baseline(of: task, on: item)
         let dueDate = task.intervalMonths.flatMap { calendar.date(byAdding: .month, value: $0, to: start) }
-        let divesSince = dives.filter { $0.startTime > start && $0.gear.lockerItemIDs.contains(item.id) }.count
+        // Kit gear (an attached second stage, a housing...) dives whenever what it's kept with does.
+        let onDives = GearKits.diveIDs(of: item, in: dives, locker: locker.contains { $0.id == item.id } ? locker : locker + [item])
+        let divesSince = dives.filter { $0.startTime > start && onDives.contains($0.id) }.count
         let divesLeft = task.intervalDives.map { $0 - divesSince }
 
         var state = State.ok
@@ -144,7 +148,7 @@ public enum GearMaintenance {
         var result: [Reminder] = []
         for item in items {
             for task in item.maintenance {
-                let status = status(of: task, on: item, dives: dives, now: now, calendar: calendar)
+                let status = status(of: task, on: item, dives: dives, locker: items, now: now, calendar: calendar)
                 if status.state > .ok {
                     result.append(Reminder(item: item, kind: .maintenance(task), state: status.state, dueDate: status.dueDate, divesLeft: status.divesLeft))
                 }

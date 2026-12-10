@@ -41,6 +41,7 @@ struct ProfileView: View {
                         ProgressView().padding(.top, 60)
                     }
                     certifications
+                    shopsCard
                     accountCard
                 }
                 .padding(16)
@@ -138,6 +139,30 @@ struct ProfileView: View {
             }
         }
         .padding(.top, 8)
+    }
+
+    /// My Shops and Dive Centers (Serge, 2026-12-10).
+    private var shopsCard: some View {
+        NavigationLink { MyShopsView() } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "storefront").font(.title3).foregroundStyle(.tint).frame(width: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("My Shops and Dive Centers").font(.headline).foregroundStyle(.primary)
+                    Text(shopsSummary).font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 8)
+    }
+
+    private var shopsSummary: String {
+        let count = env.diver.profile.shops.count
+        return count == 0 ? String(localized: "Where you buy gear and who you dive with") : String(localized: "\(count) saved")
     }
 
     /// Account & Sync: sign-in state and sync status; opens `AccountView`.

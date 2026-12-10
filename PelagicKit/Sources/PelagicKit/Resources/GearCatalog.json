@@ -954,6 +954,137 @@
    "warrantyLifetime": false
   },
   {
+   "aliases": [
+    "Aluminium Backplate",
+    "AL Backplate"
+   ],
+   "category": "backplate",
+   "id": "b695fbd2-0bae-5e58-9f94-7b617dc53826",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "OMS",
+   "model": "Aluminum Backplate",
+   "sources": [
+    "https://divedui.com/collections/sport/products/oms_al_backplate_without_harness"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Deep Ocean"
+   ],
+   "category": "wing",
+   "id": "b7aa72b0-a136-5c0e-9aa6-5eedfd8a7a55",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "OMS",
+   "model": "Deep Ocean 2.0 Wing",
+   "sources": [
+    "https://www.divegearexpress.com/bc-systems-oms"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Double Wing",
+    "Performance Double"
+   ],
+   "category": "wing",
+   "id": "9e9cd6e9-a1d6-563e-8354-dd388a747866",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "OMS",
+   "model": "Performance Double Wing",
+   "sources": [
+    "https://dirdirect.com/products/oms-performance-double-wing-system"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Mono Wing",
+    "Performance Mono"
+   ],
+   "category": "wing",
+   "id": "43865766-83fb-5b55-bb80-c928fa9efc6d",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "OMS",
+   "model": "Performance Mono Wing",
+   "sources": [
+    "https://www.scuba.com/p-omspmw/oms-performance-mono-wings"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "backplate",
+   "id": "fce5d7b6-b73e-5fa9-be6b-6ba57c36096c",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "OMS",
+   "model": "SmartStream Harness",
+   "sources": [
+    "https://www.divegearexpress.com/bc-systems-oms"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "SmartStream Signature System"
+   ],
+   "category": "wing",
+   "id": "0f976bf5-bea1-597e-8434-3d6e1f08d26b",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "OMS",
+   "model": "SmartStream Signature",
+   "sources": [
+    "https://www.dirdirect.com/oms-smartstream-signature-wing-system-grey.html"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "SS Backplate"
+   ],
+   "category": "backplate",
+   "id": "23b4a074-71b5-54a1-a915-fe701694aff0",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "OMS",
+   "model": "Stainless Steel Backplate",
+   "sources": [
+    "https://www.divegearexpress.com/bc-systems-oms"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Backplate and harness",
+    "Comfort Harness System III",
+    "SS Backplate and harness"
+   ],
+   "category": "backplate",
+   "id": "1b869425-3825-50e9-b83a-dfb354599d26",
+   "isPlaceholder": false,
+   "kind": "bcd",
+   "manufacturer": "OMS",
+   "model": "Stainless Steel Backplate with Comfort Harness III",
+   "sources": [
+    "https://www.scuba.com/p-omssbph/oms-stainless-steel-back-plate-w-comfort-harness-system-iii"
+   ],
+   "verifiedOn": "2026-12-10",
+   "warrantyLifetime": false
+  },
+  {
    "aliases": [],
    "category": "bcd",
    "id": "af3fdafd-77c2-5bdd-81ef-73d20e6e3d7b",

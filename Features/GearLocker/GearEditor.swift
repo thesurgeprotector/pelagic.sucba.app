@@ -16,11 +16,15 @@ struct GearEditor: View {
     @State private var item: GearLockerItem
     @State private var confirmingDelete = false
     @State private var confirmingDiscard = false
+    @State private var choosingDives = false
+    /// Dives the diver chose in "Add Gear to Dives"; nil until they do, so
+    /// the item keeps following its kit (Serge, 2026-12-10).
+    @State private var chosenDives: Set<UUID>?
     /// The item as it opened, to tell whether anything changed.
     private let original: GearLockerItem
 
     init(item: GearLockerItem, isNew: Bool, dives: [DiveLog], locker: [GearLockerItem] = [], onSave: @escaping (GearLockerItem) -> Void, onDelete: ((GearLockerItem) -> Void)? = nil) {
-        let start = Self.withDefaults(item)
+        let start = Self.withDefaults(item, locker: locker)
         _item = State(initialValue: start)
         original = start
         self.isNew = isNew
@@ -33,11 +37,38 @@ struct GearEditor: View {
     private var canEdit: Bool { env.entitlements.access(to: .gearLocker).canEdit }
     private var canSave: Bool { !item.name.trimmingCharacters(in: .whitespaces).isEmpty }
     /// Unsaved edits: leaving asks first (Serge, 2026-12-10).
-    private var hasChanges: Bool { canEdit && item != original }
+    /// The dives the item is on now, kit included.
+    private var currentDives: Set<UUID> { GearKits.diveIDs(of: item, in: dives, locker: lockerWithItem) }
+    private var lockerWithItem: [GearLockerItem] { locker.filter { $0.id != item.id } + [item] }
+    private var diveSelection: Binding<Set<UUID>> {
+        Binding(get: { chosenDives ?? currentDives }, set: { chosenDives = $0 })
+    }
+    private var divesChanged: Bool { chosenDives.map { $0 != currentDives } ?? false }
+    private var hasChanges: Bool { canEdit && (item != original || divesChanged) }
+    @State private var saveError: String?
 
+    /// Saves the item, adds its shop to the profile's My Shops and Dive
+    /// Centers, then links or unlinks the dives chosen for it.
     private func save() {
         var saved = item
         saved.name = saved.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let shop = saved.specs.purchasedFrom {
+            env.diver.update { $0.shops = DiveShops.adding(shop, to: $0.shops) }
+        }
+        var changed: [DiveLog] = []
+        if let chosenDives, divesChanged {
+            let result = GearKits.applying(selection: chosenDives, to: saved, dives: dives, locker: lockerWithItem)
+            saved = result.item
+            changed = result.dives
+        }
+        if !changed.isEmpty {
+            do {
+                try env.dives.save(changed)
+            } catch {
+                saveError = error.localizedDescription
+                return
+            }
+        }
         onSave(saved)
         dismiss()
     }
@@ -65,9 +96,20 @@ struct GearEditor: View {
 
     /// Fills the defaults Serge asked for (2026-12-09): tanks start with a
     /// K valve, and tanks and regulators with DIN in the EU, yoke elsewhere.
-    static func withDefaults(_ item: GearLockerItem) -> GearLockerItem {
+    static func withDefaults(_ item: GearLockerItem, locker: [GearLockerItem] = []) -> GearLockerItem {
         var item = item
         if item.kind == .tank, item.specs.valve == nil { item.specs.valve = .k }
+        // Regulators saved before parts existed take the part from their model.
+        if item.kind == .regulator, item.specs.regulatorPart == nil {
+            item.specs.regulatorPart = item.resolvedRegulatorPart
+        }
+        if item.kind == .bcd, item.specs.bcdPart == nil {
+            item.specs.bcdPart = item.resolvedBCDPart
+        }
+        // A transmitter is usually made by its computer's maker (Serge, 2026-12-10).
+        if item.manufacturer.isEmpty, let maker = AirIntegration.suggestedManufacturer(for: item, in: locker) {
+            item.manufacturer = maker
+        }
         if item.kind == .tank || item.kind == .regulator, item.specs.valveConnection == nil {
             item.specs.valveConnection = .phoneRegionDefault
         }
@@ -89,7 +131,7 @@ struct GearEditor: View {
                     ForEach(GearKind.allCases, id: \.self) { Text(GearLockerView.title($0)).tag($0) }
                 }
                 if !isNew {
-                    LabeledContent("Dives", value: (GearLockerItem.diveCounts(in: dives)[item.id] ?? 0).formatted())
+                    LabeledContent("Dives", value: (GearLockerItem.diveCounts(in: dives, locker: locker)[item.id] ?? 0).formatted())
                 }
             }
             GearCatalogSection(item: $item)
@@ -109,7 +151,7 @@ struct GearEditor: View {
                 TankGasSection(specs: $item.specs, units: units, techAccess: env.entitlements.access(to: .techDiving))
             }
             if item.kind == .regulator {
-                RegulatorConnectionSection(specs: $item.specs)
+                RegulatorSection(item: $item, locker: locker)
             }
             if item.kind == .suit {
                 SuitSection(specs: $item.specs)
@@ -122,12 +164,29 @@ struct GearEditor: View {
             }
             if item.kind == .other {
                 OtherCategorySection(specs: $item.specs, locker: locker)
+                OtherAttachSection(item: $item, locker: locker)
+            }
+            if item.kind == .bcd {
+                BCDSection(item: $item, locker: locker)
             }
             if AirIntegrationSection.applies(to: item, model: catalogModel) {
                 AirIntegrationSection(item: $item, locker: locker, model: catalogModel)
             }
+            Section {
+                Button("Add Gear to Dives", systemImage: "plus.circle") { choosingDives = true }
+                    .disabled(dives.isEmpty)
+                    .sheet(isPresented: $choosingDives) {
+                        DiveSelectionSheet(gearName: item.name, dives: dives, selection: diveSelection, followed: GearKits.inheritedDiveIDs(of: item, in: dives, locker: lockerWithItem), followedName: kitParentName)
+                    }
+                if let saveError {
+                    Label(saveError, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
+                }
+            } footer: {
+                Text(divesFooter)
+            }
             WarrantySection(item: $item)
-            MaintenanceSection(item: $item, dives: dives)
+            MaintenanceSection(item: $item, dives: dives, locker: locker)
+            PurchasedFromSection(shop: $item.specs.purchasedFrom, savedShops: env.diver.profile.shops)
             Section("Notes") {
                 TextField("Notes", text: $item.notes, axis: .vertical).lineLimit(2...6)
             }
@@ -178,6 +237,23 @@ struct GearEditor: View {
         } message: {
             Text("It's removed from the locker. Dives you logged with it keep the gear name.")
         }
+    }
+
+    /// What the item follows, for the footer and the dive list.
+    private var kitParentName: String? {
+        GearKits.parentID(of: item).flatMap { id in locker.first { $0.id == id && $0.id != item.id }?.name }
+    }
+
+    private var divesFooter: String {
+        if dives.isEmpty { return String(localized: "Log a dive first, then add this gear to it.") }
+        let selected = diveSelection.wrappedValue
+        let added = selected.subtracting(currentDives).count
+        let removed = currentDives.subtracting(selected).count
+        var parts = [String(localized: "On \(selected.count) dives.")]
+        if let kitParentName { parts.append(String(localized: "Follows \(kitParentName) by default.")) }
+        if added > 0 { parts.append(String(localized: "\(added) to add when you save.")) }
+        if removed > 0 { parts.append(String(localized: "\(removed) to remove when you save.")) }
+        return parts.joined(separator: " ")
     }
 
     /// Changing the category of gear with no schedule yet offers that
@@ -272,12 +348,13 @@ private struct WarrantySection: View {
 private struct MaintenanceSection: View {
     @Binding var item: GearLockerItem
     let dives: [DiveLog]
+    let locker: [GearLockerItem]
     @State private var addingTask = false
 
     var body: some View {
         Section {
             ForEach($item.maintenance) { $task in
-                MaintenanceRow(task: $task, status: GearMaintenance.status(of: task, on: item, dives: dives))
+                MaintenanceRow(task: $task, status: GearMaintenance.status(of: task, on: item, dives: dives, locker: locker))
             }
             .onDelete { item.maintenance.remove(atOffsets: $0) }
             Button("Add a Reminder", systemImage: "plus") { addingTask = true }

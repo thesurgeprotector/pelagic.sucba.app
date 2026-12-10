@@ -425,7 +425,7 @@ struct GearCatalogArtwork: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: size * 0.22, style: .continuous)
-                .fill(tint.opacity(0.14))
+                .fill(color?.tile ?? tint.opacity(0.14))
             if let photo = model?.photo, let image = UIImage(named: photo.path) {
                 Image(uiImage: image).resizable().scaledToFit().padding(size * 0.08)
             } else {

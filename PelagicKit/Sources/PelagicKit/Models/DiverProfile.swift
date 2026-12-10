@@ -9,14 +9,17 @@ public struct DiverProfile: Codable, Sendable, Equatable {
     /// True when a profile photo is saved (see `DiverProfileStore.photoURL`).
     public var hasPhoto: Bool
     public var certifications: [Certification]
+    /// "My Shops and Dive Centers": where gear came from and who ran dives.
+    public var shops: [DiveShop]
 
     public static let taglineLimit = 50
 
-    public init(name: String = "", tagline: String = "", hasPhoto: Bool = false, certifications: [Certification] = []) {
+    public init(name: String = "", tagline: String = "", hasPhoto: Bool = false, certifications: [Certification] = [], shops: [DiveShop] = []) {
         self.name = name
         self.tagline = Self.cleanTagline(tagline)
         self.hasPhoto = hasPhoto
         self.certifications = certifications
+        self.shops = shops
     }
 
     /// The certification to show first: the highest level (see
@@ -43,7 +46,7 @@ public struct DiverProfile: Codable, Sendable, Equatable {
             .trimmingCharacters(in: .whitespaces)
     }
 
-    private enum CodingKeys: String, CodingKey { case name, tagline, hasPhoto, certifications }
+    private enum CodingKeys: String, CodingKey { case name, tagline, hasPhoto, certifications, shops }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -51,6 +54,7 @@ public struct DiverProfile: Codable, Sendable, Equatable {
         tagline = Self.cleanTagline(try c.decodeIfPresent(String.self, forKey: .tagline) ?? "")
         hasPhoto = try c.decodeIfPresent(Bool.self, forKey: .hasPhoto) ?? false
         certifications = try c.decodeIfPresent([Certification].self, forKey: .certifications) ?? []
+        shops = (try? c.decodeIfPresent([DiveShop].self, forKey: .shops)) ?? []
     }
 }
 

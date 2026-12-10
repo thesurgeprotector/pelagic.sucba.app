@@ -1,121 +1,129 @@
-manufacturer,model,aliases,category
-Apeks,Exotec,,bcd
-Apeks,Ultralight Travel Plate,,backplate
-Apeks,WTX Backplate,,backplate
-Apeks,WTX Harness,,backplate
-Apeks,WTX-D30,WTX Single Cylinder Donut Wing 30|WTX-D30 Complete Kit,wing
-Apeks,WTX-D40,WTX Single Cylinder Donut Wing 40,wing
-Aqualung,Axiom,,bcd
-Aqualung,Axiom i3,,bcd
-Aqualung,Dimension,,bcd
-Aqualung,Dimension i3,,bcd
-Aqualung,Lotus,,bcd
-Aqualung,Lotus i3,,bcd
-Aqualung,Outlaw,,bcd
-Aqualung,Pro HD,,bcd
-Aqualung,Pro HD Compact,,bcd
-Aqualung,Rogue,,bcd
-Aqualung,Soul i3,,bcd
-Aqualung,Wave,,bcd
-Aqualung,Zuma,,bcd
-Avelo,Avelo System,Jetpack|Avelo Jetpack|Shearwater Jetpack|Hydrotank,other
-Cressi,Aquapro+,Aquapro Plus|Aquapro,bcd
-Cressi,Aquaride,,bcd
-Cressi,Aquawing,,bcd
-Cressi,Aquawing Max,,bcd
-Cressi,Aquawing Plus,,bcd
-Cressi,Commander EVO,Commander,bcd
-Cressi,Patrol,,bcd
-Cressi,Solid,,bcd
-Cressi,Solid Plus,,bcd
-Cressi,Start,,bcd
-Cressi,Start Pro 2.0,Start Pro,bcd
-Cressi,Travelight,,bcd
-Dive Rite,Hydro Lite,,bcd
-Dive Rite,Short Stainless Steel Backplate,,backplate
-Dive Rite,Stainless Steel Backplate,,backplate
-Dive Rite,Stainless Steel Lite Backplate,XT-Lite Backplate|Stainless Steel XT-Lite Back-Plate,backplate
-Dive Rite,TransPac Harness,TransPac,backplate
-Dive Rite,TransPlate Harness,TransPlate|Trans-Plate,backplate
-Dive Rite,Travel Wing,,wing
-Dive Rite,Travel XT Wing,,wing
-Dive Rite,Voyager Wing,,wing
-Dive Rite,Voyager XT Wing,,wing
-Halcyon,Aluminum Backplate,Aluminium Backplate,backplate
-Halcyon,Eclipse,Eclipse BC System|Eclipse Wing,wing
-Halcyon,Evolve,Evolve BC System|Evolve Wing,wing
-Halcyon,Infinity,Infinity System,wing
-Halcyon,Stainless Steel Backplate,,backplate
-Hollis,Aluminum Backplate 2.0,,backplate
-Hollis,DT System,,wing
-Hollis,Elite 2 Adjustable Harness System,Elite 2 Harness,backplate
-Hollis,Katana 2,Katana 2 SMS System,other
-Hollis,Light Travel System,LTS|L.T.S.,bcd
-Hollis,SMS 75,Side-Mount SMS 75,other
-Hollis,Solo Harness System,Solo Harness,backplate
-Hollis,ST Elite System,ST Elite,wing
-Hollis,ST Elite Travel System,,wing
-Hollis,ST System,,wing
-Hollis,Stainless Steel Backplate 2.0,,backplate
-Mares,Bolt SLS,,bcd
-Mares,Dragon SLS,,bcd
-Mares,Grace Ergotrim,Grace,bcd
-Mares,HV Single Backmount Set XR Line,XR HV Single Backmount Set,wing
-Mares,Kaila SLS,Kaila,bcd
-Mares,Magellan,Magellan Travel,bcd
-Mares,Magellan HD,,bcd
-Mares,Prestige,,bcd
-Mares,Quantum,,bcd
-Mares,Rock Pro,,bcd
-Mares,Scuba Explorer,,bcd
-Mares,Ultra,,bcd
-Mares,XR Aluminum Backplate,XR Aluminium Backplate,backplate
-Mares,XR Stainless Steel Backplate,,backplate
-Mares,XR-Rec Trim Single Backmount Set,XR-Rec Trim,wing
-Oceanic,Atmos,,bcd
-Oceanic,BioLite,BioLite Travel,bcd
-Oceanic,Excursion,,bcd
-Oceanic,Hera,,bcd
-Oceanic,Oceanpro,,bcd
-Oceanic,Oceansport,,bcd
-Oceanic,Photon Air,,bcd
-Oceanic,Photon Pro,,bcd
-Scubapro,Bella,,bcd
-Scubapro,Equalizer,,bcd
-Scubapro,Glide,,bcd
-Scubapro,Go,,bcd
-Scubapro,Hydros Pro,,bcd
-Scubapro,Hydros Pro 2,,bcd
-Scubapro,Hydros X,,bcd
-Scubapro,Knighthawk,,bcd
-Scubapro,Ladyhawk,,bcd
-Scubapro,Level,,bcd
-Scubapro,Litehawk,,bcd
-Scubapro,Navigator Lite,,bcd
-Scubapro,Rebel,,bcd
-Scubapro,S-Tek Donut Wing,,wing
-Scubapro,S-Tek Pro Harness with Back Plate,S-Tek Pro Harness,backplate
-Scubapro,S-Tek Pro System,,wing
-Scubapro,S-Tek Pure Harness with Back Plate,S-Tek Pure Harness,backplate
-Scubapro,S-Tek Pure System,,wing
-Scubapro,X-Tek Donut Wing,,wing
-Scubapro,X-Tek Sidemount,X-Tek Sidemount Harness|X-Tek Sidemount Wing,other
-Sherwood,Avid Phantom,Avid,bcd
-Sherwood,Luna,,bcd
-xDeep,NX Ghost,Ghost,wing
-xDeep,NX Project,Project,wing
-xDeep,NX Series Backplate,NX Backplate,backplate
-xDeep,NX Zen,Zen|NX Zen Standard|NX Zen Deluxe,wing
-xDeep,Stealth 2.0,Stealth,other
-Zeagle,911,,bcd
-Zeagle,Backplate,Back-Plate,backplate
-Zeagle,Code 3,,bcd
-Zeagle,Covert XT,,bcd
-Zeagle,Express Tech,Express Tech Deluxe,wing
-Zeagle,Fury QLR,,bcd
-Zeagle,Fury RC,,bcd
-Zeagle,Ranger,,bcd
-Zeagle,Ranger LTD,,bcd
-Zeagle,Scout,,bcd
-Zeagle,Stiletto,,bcd
-Zeagle,Zena,,bcd
+manufacturer,model,aliases,category,source,verified_on,seed
+Apeks,Exotec,,bcd,,,
+Apeks,Ultralight Travel Plate,,backplate,,,
+Apeks,WTX Backplate,,backplate,,,
+Apeks,WTX Harness,,backplate,,,
+Apeks,WTX-D30,WTX Single Cylinder Donut Wing 30|WTX-D30 Complete Kit,wing,,,
+Apeks,WTX-D40,WTX Single Cylinder Donut Wing 40,wing,,,
+Aqualung,Axiom,,bcd,,,
+Aqualung,Axiom i3,,bcd,,,
+Aqualung,Dimension,,bcd,,,
+Aqualung,Dimension i3,,bcd,,,
+Aqualung,Lotus,,bcd,,,
+Aqualung,Lotus i3,,bcd,,,
+Aqualung,Outlaw,,bcd,,,
+Aqualung,Pro HD,,bcd,,,
+Aqualung,Pro HD Compact,,bcd,,,
+Aqualung,Rogue,,bcd,,,
+Aqualung,Soul i3,,bcd,,,
+Aqualung,Wave,,bcd,,,
+Aqualung,Zuma,,bcd,,,
+Avelo,Avelo System,Jetpack|Avelo Jetpack|Shearwater Jetpack|Hydrotank,other,,,
+Cressi,Aquapro+,Aquapro Plus|Aquapro,bcd,,,
+Cressi,Aquaride,,bcd,,,
+Cressi,Aquawing,,bcd,,,
+Cressi,Aquawing Max,,bcd,,,
+Cressi,Aquawing Plus,,bcd,,,
+Cressi,Commander EVO,Commander,bcd,,,
+Cressi,Patrol,,bcd,,,
+Cressi,Solid,,bcd,,,
+Cressi,Solid Plus,,bcd,,,
+Cressi,Start,,bcd,,,
+Cressi,Start Pro 2.0,Start Pro,bcd,,,
+Cressi,Travelight,,bcd,,,
+Dive Rite,Hydro Lite,,bcd,,,
+Dive Rite,Short Stainless Steel Backplate,,backplate,,,
+Dive Rite,Stainless Steel Backplate,,backplate,,,
+Dive Rite,Stainless Steel Lite Backplate,XT-Lite Backplate|Stainless Steel XT-Lite Back-Plate,backplate,,,
+Dive Rite,TransPac Harness,TransPac,backplate,,,
+Dive Rite,TransPlate Harness,TransPlate|Trans-Plate,backplate,,,
+Dive Rite,Travel Wing,,wing,,,
+Dive Rite,Travel XT Wing,,wing,,,
+Dive Rite,Voyager Wing,,wing,,,
+Dive Rite,Voyager XT Wing,,wing,,,
+Halcyon,Aluminum Backplate,Aluminium Backplate,backplate,,,
+Halcyon,Eclipse,Eclipse BC System|Eclipse Wing,wing,,,
+Halcyon,Evolve,Evolve BC System|Evolve Wing,wing,,,
+Halcyon,Infinity,Infinity System,wing,,,
+Halcyon,Stainless Steel Backplate,,backplate,,,
+Hollis,Aluminum Backplate 2.0,,backplate,,,
+Hollis,DT System,,wing,,,
+Hollis,Elite 2 Adjustable Harness System,Elite 2 Harness,backplate,,,
+Hollis,Katana 2,Katana 2 SMS System,other,,,
+Hollis,Light Travel System,LTS|L.T.S.,bcd,,,
+Hollis,SMS 75,Side-Mount SMS 75,other,,,
+Hollis,Solo Harness System,Solo Harness,backplate,,,
+Hollis,ST Elite System,ST Elite,wing,,,
+Hollis,ST Elite Travel System,,wing,,,
+Hollis,ST System,,wing,,,
+Hollis,Stainless Steel Backplate 2.0,,backplate,,,
+Mares,Bolt SLS,,bcd,,,
+Mares,Dragon SLS,,bcd,,,
+Mares,Grace Ergotrim,Grace,bcd,,,
+Mares,HV Single Backmount Set XR Line,XR HV Single Backmount Set,wing,,,
+Mares,Kaila SLS,Kaila,bcd,,,
+Mares,Magellan,Magellan Travel,bcd,,,
+Mares,Magellan HD,,bcd,,,
+Mares,Prestige,,bcd,,,
+Mares,Quantum,,bcd,,,
+Mares,Rock Pro,,bcd,,,
+Mares,Scuba Explorer,,bcd,,,
+Mares,Ultra,,bcd,,,
+Mares,XR Aluminum Backplate,XR Aluminium Backplate,backplate,,,
+Mares,XR Stainless Steel Backplate,,backplate,,,
+Mares,XR-Rec Trim Single Backmount Set,XR-Rec Trim,wing,,,
+Oceanic,Atmos,,bcd,,,
+Oceanic,BioLite,BioLite Travel,bcd,,,
+Oceanic,Excursion,,bcd,,,
+Oceanic,Hera,,bcd,,,
+Oceanic,Oceanpro,,bcd,,,
+Oceanic,Oceansport,,bcd,,,
+Oceanic,Photon Air,,bcd,,,
+Oceanic,Photon Pro,,bcd,,,
+OMS,Aluminum Backplate,Aluminium Backplate|AL Backplate,backplate,https://divedui.com/collections/sport/products/oms_al_backplate_without_harness,2026-12-10,20261210000800
+OMS,Deep Ocean 2.0 Wing,Deep Ocean,wing,https://www.divegearexpress.com/bc-systems-oms,2026-12-10,20261210000800
+OMS,Performance Double Wing,Double Wing|Performance Double,wing,https://dirdirect.com/products/oms-performance-double-wing-system,2026-12-10,20261210000800
+OMS,Performance Mono Wing,Mono Wing|Performance Mono,wing,https://www.scuba.com/p-omspmw/oms-performance-mono-wings,2026-12-10,20261210000800
+OMS,SmartStream Harness,,backplate,https://www.divegearexpress.com/bc-systems-oms,2026-12-10,20261210000800
+OMS,SmartStream Signature,SmartStream Signature System,wing,https://www.dirdirect.com/oms-smartstream-signature-wing-system-grey.html,2026-12-10,20261210000800
+OMS,Stainless Steel Backplate,SS Backplate,backplate,https://www.divegearexpress.com/bc-systems-oms,2026-12-10,20261210000800
+OMS,Stainless Steel Backplate with Comfort Harness III,Backplate and harness|Comfort Harness System III|SS Backplate and harness,backplate,https://www.scuba.com/p-omssbph/oms-stainless-steel-back-plate-w-comfort-harness-system-iii,2026-12-10,20261210000800
+Scubapro,Bella,,bcd,,,
+Scubapro,Equalizer,,bcd,,,
+Scubapro,Glide,,bcd,,,
+Scubapro,Go,,bcd,,,
+Scubapro,Hydros Pro,,bcd,,,
+Scubapro,Hydros Pro 2,,bcd,,,
+Scubapro,Hydros X,,bcd,,,
+Scubapro,Knighthawk,,bcd,,,
+Scubapro,Ladyhawk,,bcd,,,
+Scubapro,Level,,bcd,,,
+Scubapro,Litehawk,,bcd,,,
+Scubapro,Navigator Lite,,bcd,,,
+Scubapro,Rebel,,bcd,,,
+Scubapro,S-Tek Donut Wing,,wing,,,
+Scubapro,S-Tek Pro Harness with Back Plate,S-Tek Pro Harness,backplate,,,
+Scubapro,S-Tek Pro System,,wing,,,
+Scubapro,S-Tek Pure Harness with Back Plate,S-Tek Pure Harness,backplate,,,
+Scubapro,S-Tek Pure System,,wing,,,
+Scubapro,X-Tek Donut Wing,,wing,,,
+Scubapro,X-Tek Sidemount,X-Tek Sidemount Harness|X-Tek Sidemount Wing,other,,,
+Sherwood,Avid Phantom,Avid,bcd,,,
+Sherwood,Luna,,bcd,,,
+xDeep,NX Ghost,Ghost,wing,,,
+xDeep,NX Project,Project,wing,,,
+xDeep,NX Series Backplate,NX Backplate,backplate,,,
+xDeep,NX Zen,Zen|NX Zen Standard|NX Zen Deluxe,wing,,,
+xDeep,Stealth 2.0,Stealth,other,,,
+Zeagle,911,,bcd,,,
+Zeagle,Backplate,Back-Plate,backplate,,,
+Zeagle,Code 3,,bcd,,,
+Zeagle,Covert XT,,bcd,,,
+Zeagle,Express Tech,Express Tech Deluxe,wing,,,
+Zeagle,Fury QLR,,bcd,,,
+Zeagle,Fury RC,,bcd,,,
+Zeagle,Ranger,,bcd,,,
+Zeagle,Ranger LTD,,bcd,,,
+Zeagle,Scout,,bcd,,,
+Zeagle,Stiletto,,bcd,,,
+Zeagle,Zena,,bcd,,,

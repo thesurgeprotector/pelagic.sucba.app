@@ -59,8 +59,34 @@ public enum AirIntegration {
         transmitter.specs.gaugeType = .transmitter
         side.setLink(of: &transmitter, to: saved.id)
         side.other.setLink(of: &transmitter, to: partner?.id)
+        if transmitter.manufacturer.isEmpty {
+            let computer = side == .computer ? saved : partner
+            transmitter.manufacturer = computer?.manufacturer.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        }
         record(transmitter, from: existing)
         return Array(changed.values).sorted { $0.name < $1.name }
+    }
+
+    /// A transmitter's maker when none is typed: the maker of the computer
+    /// it sends to, since they usually match (Serge, 2026-12-10). The diver
+    /// can change it.
+    public static func suggestedManufacturer(for item: GearLockerItem, in locker: [GearLockerItem]) -> String? {
+        guard item.kind == .gauge, item.specs.gaugeType == .transmitter,
+              let computerID = item.specs.transmitterComputerID,
+              let maker = locker.first(where: { $0.id == computerID })?.manufacturer.trimmingCharacters(in: .whitespacesAndNewlines),
+              !maker.isEmpty else { return nil }
+        return maker
+    }
+
+    /// Transmitters with no maker typed, given their computer's maker.
+    public static func backfillingTransmitterMakers(in locker: [GearLockerItem]) -> [GearLockerItem] {
+        locker.compactMap { item in
+            guard item.manufacturer.trimmingCharacters(in: .whitespaces).isEmpty,
+                  let maker = suggestedManufacturer(for: item, in: locker) else { return nil }
+            var filled = item
+            filled.manufacturer = maker
+            return filled
+        }
     }
 
     /// The transmitter linked to a computer or regulator, if any.

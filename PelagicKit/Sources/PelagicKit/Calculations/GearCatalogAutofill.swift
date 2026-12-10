@@ -42,6 +42,21 @@ public enum GearCatalogAutofill {
         if model.kind == .suit, let type = SuitType(model.category) {
             result.specs.suitType = type
         }
+        if model.kind == .regulator, let part = RegulatorPart(model.category) {
+            result.specs.regulatorPart = part
+            if !part.attaches { result.specs.attachedToID = nil }
+            if !RegulatorPart.meetsTheValve(part) {
+                // A second stage or octopus has no valve end or transmitter.
+                result.specs.valveConnection = nil
+                result.specs.hasAdaptor = false
+                result.specs.airIntegration = false
+                result.specs.airIntegrationPartnerID = nil
+            }
+        }
+        if model.kind == .bcd, let part = BCDPart(model.category) {
+            result.specs.bcdPart = part
+            if part.kitsWith == nil { result.specs.attachedToID = nil }
+        }
         if model.kind == .camera, let type = CameraGearType(model.category) {
             result.specs.cameraType = type
             if type.takesPictures { result.specs.cameraID = nil }
