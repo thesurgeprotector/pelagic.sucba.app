@@ -101,8 +101,10 @@ struct PhotoStoreTests {
         let data = try jpeg(width: 3000, height: 2000)
         let original = try #require(DiverProfileStore.preparedOriginal(data))
         let info = try #require(PhotoStore.metadata(of: original, timeZone: .gmt))
-        #expect(max(info.pixelWidth, info.pixelHeight) == DiverProfileStore.originalMaxPixels)
-        let crop = AvatarCrop(imageWidth: Double(info.pixelWidth), imageHeight: Double(info.pixelHeight), viewport: 300)
+        let width = try #require(info.pixelWidth)
+        let height = try #require(info.pixelHeight)
+        #expect(max(width, height) == DiverProfileStore.originalMaxPixels)
+        let crop = AvatarCrop(imageWidth: Double(width), imageHeight: Double(height), viewport: 300)
         let rect = crop.cropRect
         let avatar = try #require(PhotoStore.squareCrop(of: original, x: rect.x, y: rect.y, side: rect.side, maxPixels: DiverProfileStore.avatarMaxPixels))
         let out = try #require(PhotoStore.metadata(of: avatar, timeZone: .gmt))
