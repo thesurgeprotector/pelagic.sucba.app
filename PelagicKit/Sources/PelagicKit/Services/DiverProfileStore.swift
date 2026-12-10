@@ -56,14 +56,14 @@ public final class DiverProfileStore {
     var originalPhotoURL: URL { directory.appending(path: "photo-original.jpg") }
 
     /// Longest side kept of the whole photo, for moving and scaling again.
-    public static let originalMaxPixels = 2000
+    nonisolated public static let originalMaxPixels = 2000
     /// Side of the saved round avatar.
-    public static let avatarMaxPixels = 800
+    nonisolated public static let avatarMaxPixels = 800
 
     #if canImport(ImageIO)
     /// A picked photo, upright and scaled to `originalMaxPixels`: what the
     /// "Move and Scale" screen shows and crops.
-    public static func preparedOriginal(_ imageData: Data) -> Data? {
+    nonisolated public static func preparedOriginal(_ imageData: Data) -> Data? {
         PhotoStore.thumbnail(of: imageData, maxPixels: originalMaxPixels)
     }
 
