@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1FB5C9"/>
+      <stop offset="0.45" stop-color="#0B6E99"/>
+      <stop offset="1" stop-color="#062A4D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.05" r="0.75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D6EEF5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sea)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <polygon points="300,0 400,0 260,1024 120,1024" fill="url(#ray)"/>
+  <polygon points="560,0 620,0 600,1024 470,1024" fill="url(#ray)"/>
+  <polygon points="780,0 860,0 1000,1024 860,1024" fill="url(#ray)"/>
+  <g transform="translate(520 530) rotate(-12) scale(1.18) translate(-515 -505) translate(0 0)">
+    <path fill="url(#body)" d="
+      M 880 512
+      C 845 450, 760 425, 655 432
+      C 640 400, 612 345, 570 300
+      C 574 360, 562 415, 540 444
+      C 450 458, 335 475, 258 494
+      C 222 450, 186 392, 146 328
+      C 168 418, 186 470, 212 506
+      C 192 540, 178 578, 166 618
+      C 208 580, 238 548, 262 522
+      C 350 560, 430 580, 505 584
+      C 500 625, 478 665, 445 702
+      C 530 672, 585 630, 615 584
+      C 720 580, 815 560, 880 512 Z"/>
+    <circle cx="792" cy="478" r="11" fill="#062A4D"/>
+    <g stroke="#9CCFE0" stroke-width="7" stroke-linecap="round" fill="none">
+      <path d="M 712 480 q -9 28 0 56"/>
+      <path d="M 688 482 q -9 28 0 56"/>
+      <path d="M 664 484 q -9 28 0 56"/>
+    </g>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.55">
+    <circle cx="845" cy="330" r="16"/>
+    <circle cx="880" cy="260" r="10"/>
+    <circle cx="858" cy="205" r="6"/>
+  </g>
+</svg>
