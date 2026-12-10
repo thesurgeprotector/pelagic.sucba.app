@@ -421,7 +421,11 @@ struct CameraSection: View {
         Section {
             OptionalPicker(title: "Type", selection: $item.specs.cameraType, label: \.name)
             if let type = item.specs.cameraType, !type.takesPictures {
-                Picker("Used with", selection: $item.specs.cameraID) {
+                // A camera deleted since reads as "No camera".
+                Picker("Used with", selection: Binding(
+                    get: { cameras.contains { $0.id == item.specs.cameraID } ? item.specs.cameraID : nil },
+                    set: { item.specs.cameraID = $0 }
+                )) {
                     Text("No camera").tag(UUID?.none)
                     ForEach(cameras) { Text($0.name).tag(Optional($0.id)) }
                 }
