@@ -144,7 +144,7 @@ end $$;
 
 -- Suits (Serge, 2026-12-10): every one has a type and a source.
 select pg_temp.check(
-  (select count(*) >= 40 from public.gear_catalog_items where kind = 'suit')
+  (select count(*) >= 100 from public.gear_catalog_items where kind = 'suit')
   and not exists (select 1 from public.gear_catalog_items where kind = 'suit' and (category is null or jsonb_array_length(sources) = 0)),
   'every seeded suit has a type and a source');
 

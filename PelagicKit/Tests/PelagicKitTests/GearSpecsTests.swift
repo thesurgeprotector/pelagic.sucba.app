@@ -195,7 +195,7 @@ struct GearSpecsTests {
 
     @Test func suitsGroupByTypeAndAllHaveASource() throws {
         let suits = try GearCatalog.loadBundled().items(of: .suit)
-        #expect(suits.count >= 40)
+        #expect(suits.count >= 100)
         #expect(suits.allSatisfy { $0.category.map(GearCatalogItem.Category.ordered(for: .suit).contains) == true })
         #expect(suits.allSatisfy { !$0.sources.isEmpty })
         #expect(Set(suits.compactMap(\.category)) == [.wetsuit, .semiDry, .drysuit, .shorty])

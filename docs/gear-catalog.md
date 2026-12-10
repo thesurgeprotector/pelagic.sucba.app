@@ -49,6 +49,6 @@ Serge (2026-12-09): material (Aluminum, Steel, Composite, the `category`), then 
 ## Suits (Serge, 2026-12-10)
 
 - The picker groups suits by type (Wetsuits, Semi-dry, Drysuits, Shorties & skins; raw values `wetsuit`, `semi_dry`, `drysuit`, `shorty`), then maker, then model. Thickness is a field on the diver's own suit, since most models come in several.
-- `suits.csv` lists 51 models from Bare, DUI, Waterproof, Scubapro, Fourth Element, Mares, Aqualung, Santi, Seac and Cressi, each with the maker's or a dealer's page as its source. Undergarments, hoods, gloves, boots and spearfishing two-pieces are left out.
+- `suits.csv` lists 120 models from 28 makers (Akona, Apeks, Aqualung, Bare, Cressi, DUI, Dynamic Nord, Fourth Element, Henderson, Hollis, Hyperflex, IST Sports, Mares, Northern Diver, O'Neill, O'Three, Otter, Phantom Aquatics, Pinnacle, Santi, Scubapro, Seac, Seasoft, Seavenger, Sherwood, Ursuit, Waterproof and XS Scuba), each with the maker's, a dealer's or a review page (ScubaLab, DIVER, scuba.com lists) as its source. Expanded 2026-12-10 at Serge's ask to roughly the ten best-known makers per suit type. Undergarments, hoods, gloves, boots and spearfishing two-pieces are left out.
 - Locker suits have type (filled from the model), thickness, size, and for drysuits the shell (trilaminate, neoprene, crushed neoprene, rubber) and seals (latex, silicone, neoprene, mixed). Only drysuits start with a service schedule.
 - Migrations: 20261210000200 (suit categories) and 20261210000300 (seed).

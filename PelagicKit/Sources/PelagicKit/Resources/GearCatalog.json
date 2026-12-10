@@ -4287,6 +4287,81 @@
   },
   {
    "aliases": [],
+   "category": "shorty",
+   "id": "452493f8-9512-5145-a9e1-616e065be10d",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Akona",
+   "model": "Classic Line",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "8e2be0ef-3cc1-598b-8982-64772a07365e",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Akona",
+   "model": "Explore Line",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "d4f4d419-94d2-5e89-814b-d57c8e95476e",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Akona",
+   "model": "Quantum Stretch",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-reviews-nine-7mm-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "ThermiQ ADV",
+    "Thermiq"
+   ],
+   "category": "semi_dry",
+   "id": "90d555aa-74d9-5bc7-a163-7ef0dd1e6f18",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Apeks",
+   "model": "ThermiQ Advanced Semi-Dry",
+   "sources": [
+    "https://www.scubadiving.com/best-semidry-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "ThermiQ Dry"
+   ],
+   "category": "drysuit",
+   "id": "51277ae8-3ecf-5bb4-b1a0-69cdf9c4cec3",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Apeks",
+   "model": "ThermiQ Dry Advanced",
+   "sources": [
+    "https://divernet.com/scuba-gear/suits-undersuits/best-drysuit-for-new-divers-in-2025/"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
    "category": "wetsuit",
    "id": "f2c91360-3669-59a7-91e6-5e09c8309e77",
    "isPlaceholder": false,
@@ -4295,6 +4370,22 @@
    "model": "AquaFlex",
    "sources": [
     "https://us.aqualung.com/collections/wetsuit"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Blizzard"
+   ],
+   "category": "drysuit",
+   "id": "4f9ce5ae-e247-586d-b117-c1ff195eca49",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Aqualung",
+   "model": "Blizzard Pro",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-best-scuba-drysuits-reviewed"
    ],
    "verifiedOn": "2026-12-09",
    "warrantyLifetime": false
@@ -4309,6 +4400,22 @@
    "model": "DynaFlex",
    "sources": [
     "https://us.aqualung.com/collections/wetsuit"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Fusion"
+   ],
+   "category": "drysuit",
+   "id": "4210b7f3-f8a7-50bd-8484-af511d0c1999",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Aqualung",
+   "model": "Fusion Bullet",
+   "sources": [
+    "https://divernet.com/scuba-gear/top-10-scuba-drysuits-for-2022"
    ],
    "verifiedOn": "2026-12-09",
    "warrantyLifetime": false
@@ -4571,6 +4678,38 @@
    "warrantyLifetime": false
   },
   {
+   "aliases": [
+    "Velocity"
+   ],
+   "category": "wetsuit",
+   "id": "c043835b-c365-5400-8af5-2c0998b32a85",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Velocity Ultra",
+   "sources": [
+    "https://www.scubadiving.com/best-wetsuits-5mm"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Velocity semi dry"
+   ],
+   "category": "semi_dry",
+   "id": "844cf8aa-ea69-5704-a950-cf74b4ef993a",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Bare",
+   "model": "Velocity Ultra Semi-Dry",
+   "sources": [
+    "https://www.scubadiving.com/best-semidry-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
    "aliases": [],
    "category": "drysuit",
    "id": "08cc7b37-28e1-51b2-8a9f-5d90c0329000",
@@ -4580,6 +4719,20 @@
    "model": "X-Mission Evolution",
    "sources": [
     "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "b78e22f6-1c68-5b39-8ac6-37c9ca9423a1",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Cressi",
+   "model": "Baula",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
    ],
    "verifiedOn": "2026-12-09",
    "warrantyLifetime": false
@@ -4596,6 +4749,90 @@
    "model": "Desert",
    "sources": [
     "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "2808b4bc-9bab-5fb2-9653-1f4a65eb82bb",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Cressi",
+   "model": "Fast",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-reviews-nine-7mm-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "1931fd14-739c-5991-b4dc-4fa00629f4ae",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Cressi",
+   "model": "Glacier",
+   "sources": [
+    "https://www.divein.com/drysuits/"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "semi_dry",
+   "id": "e81156b6-847d-5def-b998-ed9ef773ce90",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Cressi",
+   "model": "Ice",
+   "sources": [
+    "https://www.scubadiving.com/best-semidry-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "c2bad093-0d41-583b-b2ae-ca18b4a0d641",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Cressi",
+   "model": "Lido",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "dbf12b20-e6ab-5844-8f13-5ea78de63cc7",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Cressi",
+   "model": "Tahiti",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "e4aeee9e-2f12-52b7-b4a8-71e4b58758d3",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Cressi",
+   "model": "Tokugawa",
+   "sources": [
+    "https://www.scubadiving.com/13-new-3mm-scuba-diving-wetsuits-tested-by-scubalab"
    ],
    "verifiedOn": "2026-12-09",
    "warrantyLifetime": false
@@ -4769,6 +5006,22 @@
   },
   {
    "aliases": [
+    "DG351"
+   ],
+   "category": "drysuit",
+   "id": "8633b9e8-ba83-5e90-b645-9037130d5ae4",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Dynamic Nord",
+   "model": "DG-351 Advanced",
+   "sources": [
+    "https://divernet.com/scuba-gear/suits-undersuits/best-drysuit-for-new-divers-in-2025/"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
     "Argonaut"
    ],
    "category": "drysuit",
@@ -4816,6 +5069,64 @@
    "warrantyLifetime": false
   },
   {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "862f3279-6b93-5e39-8fb2-715a409a9223",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Fourth Element",
+   "model": "Hydra",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-best-scuba-drysuits-reviewed"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Proteus"
+   ],
+   "category": "wetsuit",
+   "id": "f91b6969-d1ac-5606-86cc-01f432a3777f",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Fourth Element",
+   "model": "Proteus II",
+   "sources": [
+    "https://www.scubadiving.com/best-wetsuits-5mm"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "dbabeb33-3d51-5569-8811-1b840372234b",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Fourth Element",
+   "model": "RF1",
+   "sources": [
+    "https://www.scubadiving.com/13-new-3mm-scuba-diving-wetsuits-tested-by-scubalab"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "27ae5432-82c5-5e74-be7f-7be41d951939",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Fourth Element",
+   "model": "Surface",
+   "sources": [
+    "https://www.scubadiving.com/13-new-3mm-scuba-diving-wetsuits-tested-by-scubalab"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
    "aliases": [
     "Xenos"
    ],
@@ -4833,6 +5144,128 @@
   },
   {
    "aliases": [
+    "Thermoprene"
+   ],
+   "category": "shorty",
+   "id": "f488d323-570d-5b61-8d06-73ea33eb07b5",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Henderson",
+   "model": "Thermoprene Shorty",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "DX300X"
+   ],
+   "category": "drysuit",
+   "id": "a77293a2-82b5-5669-a647-9097ccbffb67",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Hollis",
+   "model": "DX-300X",
+   "sources": [
+    "https://www.divein.com/drysuits/"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Access"
+   ],
+   "category": "shorty",
+   "id": "140909d9-373d-535f-a2ac-ebdd3bf60071",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Hyperflex",
+   "model": "Access 2.5mm Spring",
+   "sources": [
+    "https://bestreviews.com/sports-and-fitness/water-sports/best-mens-shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "3c41932e-339e-5410-80bd-74a2756d6956",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "IST Sports",
+   "model": "PG-WS80",
+   "sources": [
+    "https://www.scubadiving.com/13-new-3mm-scuba-diving-wetsuits-tested-by-scubalab"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "3eae15b2-c908-5522-b642-b507bc77e8d9",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "IST Sports",
+   "model": "PG-WS807",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-reviews-nine-7mm-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Flexa"
+   ],
+   "category": "wetsuit",
+   "id": "5bfaedc2-08c0-586a-8ce7-a9138218055b",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Mares",
+   "model": "Flexa 8.6.5",
+   "sources": [
+    "https://www.mares.com/flexa-wetsuit"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "a52751db-7cd1-5f22-a251-cca5e067ac72",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Mares",
+   "model": "Flexa Graphene",
+   "sources": [
+    "https://www.mares.com/en_GB/flexa-graphene-412078"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Graphflex"
+   ],
+   "category": "wetsuit",
+   "id": "36a196bb-f01b-513e-b493-bc245e97a689",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Mares",
+   "model": "Graph-flex",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-reviews-nine-7mm-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
     "MFlex"
    ],
    "category": "wetsuit",
@@ -4843,6 +5276,262 @@
    "model": "M-Flex",
    "sources": [
     "https://www.scuba.com/l/create-your-own-wetsuit-package/Mares~Wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "1da7d095-f4dc-51bf-abd2-137cc9f56228",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Mares",
+   "model": "M-Flex Shorty",
+   "sources": [
+    "https://www.scuba.com/p-mrsf25ms/mares-25mm-m-flex-mens-shorty-wetsuit"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Pro Therm 8/7"
+   ],
+   "category": "semi_dry",
+   "id": "eae510c1-671a-5d0d-bed2-db8695cac340",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Mares",
+   "model": "Pro Therm",
+   "sources": [
+    "https://www.scuba.com/p-mrspt87mmd/mares-8-7mm-pro-therm-mens-semi-dry-suit-medium"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "78aee72a-3f28-5a7c-a980-af82adfc5b49",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Mares",
+   "model": "Reef Shorty",
+   "sources": [
+    "https://www.mares.com/en/reef-shorty-412384"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "ndiver semi dry"
+   ],
+   "category": "semi_dry",
+   "id": "b5cd13f0-43b1-591b-a679-1549e5a0db5a",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Northern Diver",
+   "model": "7mm Rear Entry Semi-Dry",
+   "sources": [
+    "https://ndiver.com/7mm-rear-entry-wetsuit-2"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "55bf0102-94e6-5e74-81d3-7a8b20053efe",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Northern Diver",
+   "model": "HID",
+   "sources": [
+    "https://www.divein.com/drysuits/"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Reactor"
+   ],
+   "category": "shorty",
+   "id": "05096701-f95f-5352-bf2d-81c79e05e420",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "O'Neill",
+   "model": "Reactor 2mm Spring",
+   "sources": [
+    "https://bestreviews.com/sports-and-fitness/water-sports/best-mens-shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "O Three 65",
+    "OThree semi dry"
+   ],
+   "category": "semi_dry",
+   "id": "b4ee33ed-e71e-5f34-b1a6-62d75088f2c9",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "O'Three",
+   "model": "6.5 Semi-Dry",
+   "sources": [
+    "https://www.othree.co.uk/shop/65-semi-dry-diving-wetsuit/"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Port10",
+    "OThree Port 10"
+   ],
+   "category": "drysuit",
+   "id": "30dea10b-2b7a-5e80-971b-1a8e30b88ea6",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "O'Three",
+   "model": "Port 10",
+   "sources": [
+    "https://divernet.com/scuba-gear/top-10-scuba-drysuits-for-2022"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Britannic"
+   ],
+   "category": "drysuit",
+   "id": "3cfdf75b-a8a3-53c5-aa4c-cfd54d4c7c94",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Otter",
+   "model": "Britannic Mk2",
+   "sources": [
+    "https://www.divein.com/drysuits/"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Classic"
+   ],
+   "category": "drysuit",
+   "id": "2e6c5f2f-0b65-5b1a-918d-25b4d1859536",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Otter",
+   "model": "Classic Neoprene 4/5mm",
+   "sources": [
+    "https://divernet.com/scuba-gear/suits-undersuits/best-drysuit-for-new-divers-in-2025/"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "5b9f6392-7beb-52ae-8151-56485e92c483",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Otter",
+   "model": "Ultralite",
+   "sources": [
+    "https://divernet.com/scuba-gear/top-10-scuba-drysuits-for-2022"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "9543c358-4366-54b0-811b-5962f4753fc7",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Phantom Aquatics",
+   "model": "Marine",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "d952f4c5-cd81-56e0-b91c-c96955e0bd4b",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Phantom Aquatics",
+   "model": "Rapido",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Cruiser 7"
+   ],
+   "category": "wetsuit",
+   "id": "720d4c47-d2ef-567c-9211-f7748e24b994",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Pinnacle",
+   "model": "Cruiser",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-reviews-nine-7mm-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "semi_dry",
+   "id": "41dad1c3-2d7f-54bb-9f35-00ca387272b0",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Pinnacle",
+   "model": "Polar MD-4",
+   "sources": [
+    "https://www.scubadiving.com/best-semidry-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "5aed82ac-5af8-5674-bd28-623585bc03ff",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Pinnacle",
+   "model": "Tahoe",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-best-scuba-drysuits-reviewed"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "6ce11229-7ec4-5e1a-a3b9-02f3bb9bb821",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Pinnacle",
+   "model": "Tempo XT",
+   "sources": [
+    "https://www.scubadiving.com/13-new-3mm-scuba-diving-wetsuits-tested-by-scubalab"
    ],
    "verifiedOn": "2026-12-09",
    "warrantyLifetime": false
@@ -4882,6 +5571,50 @@
    "warrantyLifetime": false
   },
   {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "0009aee7-e798-53c8-90f8-73c17e5ad094",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Scubapro",
+   "model": "Definition",
+   "sources": [
+    "https://www.scubadiving.com/13-new-3mm-scuba-diving-wetsuits-tested-by-scubalab"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "c45b8e83-e1a2-5c08-be3a-a1433c7ae814",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Scubapro",
+   "model": "Definition Shorty",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Everdry"
+   ],
+   "category": "drysuit",
+   "id": "3ac71f5b-8adb-5c70-99ed-13926f870add",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Scubapro",
+   "model": "Everdry 4",
+   "sources": [
+    "https://divernet.com/scuba-gear/suits-undersuits/best-drysuit-for-new-divers-in-2025/"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
    "aliases": [
     "Everflex",
     "Everflex Yulex"
@@ -4899,6 +5632,196 @@
    "warrantyLifetime": false
   },
   {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "901a5bf4-9f10-5380-9d99-913a92c65fce",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Scubapro",
+   "model": "Exodry",
+   "sources": [
+    "https://divernet.com/scuba-gear/top-10-scuba-drysuits-for-2022"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Nova Scotia"
+   ],
+   "category": "semi_dry",
+   "id": "b792af23-6b47-5ddc-9fee-dec2131104ad",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Scubapro",
+   "model": "NovaScotia",
+   "sources": [
+    "https://www.scubadiving.com/best-semidry-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Oneflex"
+   ],
+   "category": "shorty",
+   "id": "2013e389-f0e6-5137-ae37-87a1fcb3c8e3",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Scubapro",
+   "model": "Oneflex Shorty",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Sport 3.0"
+   ],
+   "category": "wetsuit",
+   "id": "1f74a506-aefc-58ec-8e97-cacb7650f471",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Scubapro",
+   "model": "Sport",
+   "sources": [
+    "https://www.scubadiving.com/13-new-3mm-scuba-diving-wetsuits-tested-by-scubalab"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "ba23439c-22ea-5430-9813-277ff7d40f4a",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Seac",
+   "model": "Ciao",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "388086cd-6a56-5a44-8a39-2ac283e9e9d9",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Seac",
+   "model": "Feel Ultraflex",
+   "sources": [
+    "https://www.scubadiving.com/13-new-3mm-scuba-diving-wetsuits-tested-by-scubalab"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "572347a8-9502-5b5d-bbae-122f9faa4f65",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Seac",
+   "model": "Komoda",
+   "sources": [
+    "https://www.scubadiving.com/13-new-3mm-scuba-diving-wetsuits-tested-by-scubalab"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "24f0a8c3-b450-5839-93c2-74730c512256",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Seac",
+   "model": "Liberty",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "5e3319b9-d8b8-5b67-93ee-43ea7f823d68",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Seac",
+   "model": "Sense",
+   "sources": [
+    "https://www.scubadiving.com/13-new-3mm-scuba-diving-wetsuits-tested-by-scubalab"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "054cda1e-231a-59a1-acbf-9960b49798b3",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Seac",
+   "model": "Sense Shorty",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "Space 7"
+   ],
+   "category": "wetsuit",
+   "id": "eb9487ac-b8e0-5413-b944-99e0198bdc62",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Seac",
+   "model": "Space",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-reviews-nine-7mm-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "semi_dry",
+   "id": "84749415-a810-56dc-86f6-6166b9bdcb3f",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Seac",
+   "model": "Space Semi-Dry",
+   "sources": [
+    "https://www.scubadiving.com/best-semidry-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "5448cc74-0da7-5a7f-9989-960531f009d3",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Seac",
+   "model": "Trendy",
+   "sources": [
+    "https://www.scuba.com/lists/shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
    "aliases": [
     "Seac Warm Dry"
    ],
@@ -4910,6 +5833,94 @@
    "model": "Warm Dry",
    "sources": [
     "https://www.scuba.com/tek-gear/l/Wetsuits/Drysuits-and-Undergarments/Aqualung~Drysuits?startAt=24"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "d6fad56e-51f6-52a0-ad1a-ae050853c2d2",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Seasoft",
+   "model": "Ti 3000",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-best-scuba-drysuits-reviewed"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "shorty",
+   "id": "1d102e9d-687c-5bb5-bf9b-431875cac9a5",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Seavenger",
+   "model": "Navigator",
+   "sources": [
+    "https://bestreviews.com/sports-and-fitness/water-sports/best-mens-shorty-wetsuits"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "f9057839-1890-53cf-80a2-33f16c2dfd38",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Sherwood",
+   "model": "Marine Conservation",
+   "sources": [
+    "https://www.scubadiving.com/best-wetsuits-5mm"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "drysuit",
+   "id": "160a5334-fe25-5c3a-a632-0df21017b9eb",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Ursuit",
+   "model": "Softdura",
+   "sources": [
+    "https://divernet.com/scuba-gear/top-10-scuba-drysuits-for-2022"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "D10"
+   ],
+   "category": "drysuit",
+   "id": "535cbd7a-6422-53b9-b177-22a4f8668acb",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Waterproof",
+   "model": "D10 Pro ISS",
+   "sources": [
+    "https://www.scubadiving.com/scubalab-best-scuba-drysuits-reviewed"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [
+    "D1"
+   ],
+   "category": "drysuit",
+   "id": "9abdbd24-a715-5f5a-95e9-166a093a8f09",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "Waterproof",
+   "model": "D1X",
+   "sources": [
+    "https://divernet.com/scuba-gear/top-10-scuba-drysuits-for-2022"
    ],
    "verifiedOn": "2026-12-09",
    "warrantyLifetime": false
@@ -5046,6 +6057,20 @@
    "model": "W8",
    "sources": [
     "https://www.scuba.com/l/Wetsuits/Waterproof~Scuba-Wetsuits?sf=Price"
+   ],
+   "verifiedOn": "2026-12-09",
+   "warrantyLifetime": false
+  },
+  {
+   "aliases": [],
+   "category": "wetsuit",
+   "id": "b624923c-9f94-5886-a8ee-0f565ff8c120",
+   "isPlaceholder": false,
+   "kind": "suit",
+   "manufacturer": "XS Scuba",
+   "model": "Kana",
+   "sources": [
+    "https://www.scubadiving.com/best-wetsuits-5mm"
    ],
    "verifiedOn": "2026-12-09",
    "warrantyLifetime": false
