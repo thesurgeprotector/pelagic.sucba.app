@@ -864,6 +864,34 @@
   {
    "area": "Rangiroa",
    "countryCode": "PF",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "bestMonths": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "commonlySeen": [
+     "Dolphins",
+     "Sharks",
+     "Manta rays",
+     "Eagle rays",
+     "Turtles",
+     "Napoleon wrasse",
+     "Schooling barracuda",
+     "Tuna"
+    ],
+    "gettingThere": "About five minutes by boat from the Avatoru side of Rangiroa, where the dive centres are.",
+    "sources": [
+     "https://divessi.com/blog/diving-tiputa-dive-bucket-list-3913.html"
+    ],
+    "summary": "One of French Polynesia's top dives: the pass into Rangiroa's lagoon, constantly visited by sharks, dolphins and big schools of fish."
+   },
    "id": "bddde3fe-53d1-58f1-a52f-e3ee34a1984c",
    "latitude": -14.973,
    "lists": [
@@ -1040,6 +1068,22 @@
   {
    "area": "Little Cayman",
    "countryCode": "KY",
+   "details": {
+    "commonlySeen": [
+     "Sailfin blennies",
+     "Arrow crabs",
+     "Octopus",
+     "Giant barrel sponges",
+     "Nassau grouper",
+     "Barracuda",
+     "Eagle rays"
+    ],
+    "level": "open_water",
+    "sources": [
+     "https://www.visitcaymanislands.com/en-gb/inspiration/the-most-amazing-vertical-drop-off-in-the-caribbean"
+    ],
+    "summary": "A vertical wall off Little Cayman that drops about 2,000 m to the seafloor, with dives for novice and experienced divers alike."
+   },
    "id": "ae3a07bb-bf79-5ddd-adde-d15c456294c6",
    "latitude": 19.6833,
    "lists": [
@@ -1081,6 +1125,29 @@
   {
    "area": "Ulong Island, Rock Islands",
    "countryCode": "PW",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Grey reef and whitetip sharks",
+     "Spawning groupers (April to July)",
+     "Jacks",
+     "Batfish",
+     "Red-toothed triggerfish",
+     "Barracuda",
+     "Lettuce coral"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 13,
+    "sources": [
+     "https://www.dive-the-world.com/posts/palau/scuba-diving-in-palau-top-10-dive-sites-cant-miss.php"
+    ],
+    "summary": "A shallow passage through Palau's western barrier reef where currents funnel fish through; groupers gather to spawn April to July, with a lettuce coral garden at about 7 m.",
+    "waterTempMaxC": 28,
+    "waterTempMinC": 28
+   },
    "id": "aa536ac7-188c-5d0c-bf1a-ced32fbafd15",
    "latitude": 7.1873,
    "lists": [
@@ -1122,6 +1189,44 @@
   {
    "area": "Komodo National Park",
    "countryCode": "ID",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "bestMonths": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "commonlySeen": [
+     "Bottlenose dolphins",
+     "Whitetip, blacktip and grey reef sharks",
+     "Giant trevally",
+     "Groupers",
+     "Midnight snappers",
+     "Fusilier schools"
+    ],
+    "current": "strong",
+    "gettingThere": "Day boats and liveaboards from Labuan Bajo, Flores (about 20 km, around 2 hours).",
+    "hazards": [
+     "Strong, exposed currents"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.dive-the-world.com/diving-sites-indonesia-komodo.php"
+    ],
+    "summary": "A submerged mound in north Komodo, 1 km north of Crystal Bommie, fully exposed to the Komodo currents and a favourite hunting ground for a pod of bottlenose dolphins.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 5,
+    "waterTempMaxC": 28,
+    "waterTempMinC": 25
+   },
    "id": "d41e59e2-987b-5abb-becf-d08c7051a4ec",
    "latitude": -8.5433,
    "lists": [
@@ -1830,6 +1935,45 @@
   {
    "area": "Komodo National Park",
    "countryCode": "ID",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "bestMonths": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "commonlySeen": [
+     "Napoleon wrasse",
+     "Whitetip reef sharks",
+     "Hawksbill turtles",
+     "Giant sweetlips",
+     "Palette surgeonfish",
+     "Huge numbers of reef fish"
+    ],
+    "current": "strong",
+    "entryNotes": "Dive only at slack tide; skip it when north Komodo currents are very strong.",
+    "gettingThere": "Day boats and liveaboards from Labuan Bajo, Flores (about 20 km, around 2 hours).",
+    "hazards": [
+     "Strong currents; dived at slack tide",
+     "The site is small, so there is no drifting off it"
+    ],
+    "sources": [
+     "https://www.dive-the-world.com/diving-sites-indonesia-komodo.php"
+    ],
+    "summary": "One of northern Komodo's signature dives: a small pinnacle rising from 75 m of water, its reef in superb condition because fishermen have left it alone.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 5,
+    "waterTempMaxC": 28,
+    "waterTempMinC": 25
+   },
    "id": "1624b830-5174-5c1f-a815-718e055a1337",
    "latitude": -8.5433,
    "lists": [
@@ -1993,6 +2137,34 @@
   {
    "area": "Rinca, Komodo National Park",
    "countryCode": "ID",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Pygmy seahorses on purple gorgonians",
+     "Magnificent anemones",
+     "Sea apples",
+     "Black-blotched stingrays",
+     "Yellow-ribbon sweetlips",
+     "Green turtles",
+     "Featherstars"
+    ],
+    "gettingThere": "South Komodo, usually reached by liveaboard from Labuan Bajo, Flores.",
+    "hazards": [
+     "Cooler water in south Komodo",
+     "Surface can be rough in July and August"
+    ],
+    "sources": [
+     "https://www.dive-the-world.com/diving-sites-indonesia-komodo.php"
+    ],
+    "summary": "A world-class seamount in the channel south of Rinca, covered in anemones, sea apples and gorgonian fans over 2 m tall.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 5,
+    "waterTempMaxC": 25,
+    "waterTempMinC": 20
+   },
    "id": "5a57c9b9-9876-5e72-ae49-4e9d209c6641",
    "latitude": -8.7,
    "lists": [
