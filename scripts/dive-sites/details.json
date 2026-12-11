@@ -283,6 +283,25 @@
   ],
   "summary": "A cargo ship that sank on 12 September 1984 at the start of Bonaire's southern double reef, now an artificial reef showing how hard corals recover."
  },
+ "BR|Pedras Secas": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Schools of grunts, black margates and squirrelfish",
+   "Big trevally",
+   "Sea turtles",
+   "Sharks around the point"
+  ],
+  "depthMaxMeters": 17,
+  "hazards": [
+   "The dive ends where waves break at the surface"
+  ],
+  "sources": [
+   "https://johann-sandra.com/brazil/fernando-de-noronha/dive-sites.htm"
+  ],
+  "summary": "One of Fernando de Noronha's most sought-after dives: rocky arches, canyons and small caverns, including a tunnel lined with hydrocorals and sponges."
+ },
  "BZ|Great Blue Hole": {
   "access": [
    "boat",
@@ -1656,6 +1675,48 @@
   "visibilityMaxMeters": 30,
   "visibilityMinMeters": 9
  },
+ "MH|Bikini Atoll": {
+  "access": [
+   "liveaboard"
+  ],
+  "bestMonths": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "commonlySeen": [
+   "USS Saratoga",
+   "HIJMS Nagato",
+   "Prinz Eugen",
+   "USS Arkansas",
+   "Grey reef and silvertip sharks at Shark Pass"
+  ],
+  "current": "none",
+  "depthMaxMeters": 55,
+  "depthMinMeters": 30,
+  "entryNotes": "Liveaboards ask for TDI Advanced Nitrox and Decompression Procedures, PADI Tec 50 or equivalent. Dives average about 50 m, two a day.",
+  "gettingThere": "Fly via Honolulu and Majuro to Kwajalein (a US military base; bring your liveaboard's confirmation letter), then 24 to 30 hours by sea. Trips run 10 to 14 days, May to October.",
+  "hazards": [
+   "Technical depths with long decompression",
+   "Touching or handling artifacts is forbidden"
+  ],
+  "level": "tech",
+  "sources": [
+   "https://www.bluewaterdivetravel.com/bikini-atoll-diving"
+  ],
+  "specialties": [
+   "wreck",
+   "deep"
+  ],
+  "summary": "A UNESCO World Heritage atoll, site of over two dozen US nuclear tests, where a fleet of target ships, including the carrier Saratoga and the battleship Nagato, lies in the lagoon.",
+  "visibilityMaxMeters": 50,
+  "visibilityMinMeters": 24,
+  "waterTempMaxC": 29,
+  "waterTempMinC": 27
+ },
  "MH|USS Saratoga": {
   "access": [
    "liveaboard"
@@ -2418,6 +2479,38 @@
    "https://divegizo.com/dive-site/grand-central-station/"
   ],
   "summary": "One of the most vibrant sites in the Solomon Islands, at the northwestern tip of the Gizo islands, where merging currents bring in sharks and big schools; over 270 fish species have been recorded on a single dive."
+ },
+ "SC|Aldabra Atoll": {
+  "access": [
+   "liveaboard"
+  ],
+  "bestMonths": [
+   3,
+   4,
+   11,
+   12
+  ],
+  "commonlySeen": [
+   "Giant morays",
+   "Jacks and barracuda",
+   "Groupers",
+   "Large sea turtles",
+   "Eagle rays",
+   "Reef sharks"
+  ],
+  "current": "strong",
+  "gettingThere": "By liveaboard; about 1,000 km from Mahé.",
+  "hazards": [
+   "Southeast monsoon winds (May to October) make seas rough"
+  ],
+  "parkRules": "Diving needs prior approval from the Seychelles Islands Foundation, and visitors may not stay overnight on the atoll.",
+  "sources": [
+   "https://zubludiving.com/destination/seychelles/outer-islands/aldabra-astove-cosmoledo"
+  ],
+  "specialties": [
+   "drift"
+  ],
+  "summary": "A remote UNESCO World Heritage atoll about 1,000 km from Mahé, a special reserve since 1981, with walls, caves and tidal channels that drift divers into the lagoon."
  },
  "SD|Sha'ab Rumi South": {
   "access": [
