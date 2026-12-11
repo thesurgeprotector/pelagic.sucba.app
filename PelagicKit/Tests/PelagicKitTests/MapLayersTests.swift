@@ -57,7 +57,8 @@ struct MapLayersTests {
         #expect(MapLayers().sites(from: registry) == [top])
         #expect(MapLayers(showAllSites: true).sites(from: registry) == [top, other])
         #expect(MapLayers(showTop100: false).sites(from: registry).isEmpty)
-        #expect(DiveSiteRegistry.bundled.sites.allSatisfy(\.isTop100))
+        let allTop100 = DiveSiteRegistry.bundled.sites.allSatisfy { $0.isTop100 }
+        #expect(allTop100)
     }
 
     @Test func layersRoundTripAndOlderSavesDecode() throws {
@@ -67,6 +68,7 @@ struct MapLayersTests {
         #expect(try JSONDecoder().decode(MapLayers.self, from: Data("{}".utf8)) == MapLayers())
     }
 
+    @MainActor
     @Test func preferencesKeepMapLayers() {
         let defaults = UserDefaults(suiteName: "map-layers-test-\(UUID())")!
         let store = PreferencesStore(defaults: defaults)

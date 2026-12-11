@@ -51,10 +51,16 @@ struct MapSettingsView: View {
                 }
 
                 Section {
-                    ForEach(layers.lists) { $list in
-                        MapListRow(list: $list, count: list.dives(from: dives).count) { editing = list }
+                    // Rows by id, not by index binding: deleting a row with an
+                    // index binding crashed (index out of range).
+                    ForEach(env.preferences.mapLayers.lists) { list in
+                        MapListRow(list: list, count: list.dives(from: dives).count,
+                                   isShown: shownBinding(for: list.id)) { editing = list }
                     }
-                    .onDelete { layers.wrappedValue.lists.remove(atOffsets: $0) }
+                    .onDelete { offsets in
+                        let ids = offsets.map { env.preferences.mapLayers.lists[$0].id }
+                        env.preferences.mapLayers.lists.removeAll { ids.contains($0.id) }
+                    }
                     Button {
                         creating = true
                     } label: {
@@ -80,12 +86,12 @@ struct MapSettingsView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
             .sheet(isPresented: $creating) {
-                MapListEditor(list: MapList(name: "", color: nextColor), isNew: true, dives: dives) { saved in
+                MapListEditor(list: MapList(name: "", color: nextColor), isNew: true) { saved in
                     layers.wrappedValue.lists.append(saved)
                 } delete: {}
             }
             .sheet(item: $editing) { list in
-                MapListEditor(list: list, isNew: false, dives: dives) { saved in
+                MapListEditor(list: list, isNew: false) { saved in
                     if let index = layers.wrappedValue.lists.firstIndex(where: { $0.id == saved.id }) {
                         layers.wrappedValue.lists[index] = saved
                     }
@@ -93,8 +99,21 @@ struct MapSettingsView: View {
                     layers.wrappedValue.lists.removeAll { $0.id == list.id }
                 }
             }
-            .task(id: env.dives.revision) { dives = (try? env.dives.allDives()) ?? [] }
+            .task(id: env.dives.revision) {
+                do { dives = try env.dives.allDives() } catch { dives = [] }
+            }
         }
+    }
+
+    private func shownBinding(for id: UUID) -> Binding<Bool> {
+        Binding(
+            get: { env.preferences.mapLayers.lists.first { $0.id == id }?.isShown ?? false },
+            set: { shown in
+                if let index = env.preferences.mapLayers.lists.firstIndex(where: { $0.id == id }) {
+                    env.preferences.mapLayers.lists[index].isShown = shown
+                }
+            }
+        )
     }
 
     /// The first color no list uses yet.
@@ -105,8 +124,9 @@ struct MapSettingsView: View {
 }
 
 private struct MapListRow: View {
-    @Binding var list: MapList
+    let list: MapList
     let count: Int
+    @Binding var isShown: Bool
     let edit: () -> Void
 
     var body: some View {
@@ -125,7 +145,7 @@ private struct MapListRow: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.borderless)
-            Toggle("Show \(list.name)", isOn: $list.isShown).labelsHidden()
+            Toggle("Show \(list.name)", isOn: $isShown).labelsHidden()
         }
     }
 }

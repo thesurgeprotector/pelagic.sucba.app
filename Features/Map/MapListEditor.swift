@@ -6,11 +6,11 @@ import PelagicKit
 struct MapListEditor: View {
     @State var list: MapList
     let isNew: Bool
-    let dives: [DiveLog]
     let save: (MapList) -> Void
     let delete: () -> Void
     @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
+    @State private var dives: [DiveLog] = []
     @State private var gear: [GearLockerItem]?
     @State private var gearError: String?
     @State private var pickingDives = false
@@ -140,9 +140,10 @@ struct MapListEditor: View {
             }
             .task {
                 do {
+                    dives = try env.dives.allDives()
                     gear = try env.dives.lockerItems()
                 } catch {
-                    gearError = String(localized: "Couldn't load your gear: \(error.localizedDescription)")
+                    gearError = String(localized: "Couldn't load your dives and gear: \(error.localizedDescription)")
                 }
             }
         }
@@ -180,17 +181,17 @@ private struct CheckRow: View {
 }
 
 #Preview("New list") {
-    MapListEditor(list: MapList(name: ""), isNew: true, dives: SampleDives.all) { _ in } delete: {}
+    MapListEditor(list: MapList(name: ""), isNew: true) { _ in } delete: {}
         .environment(AppEnvironment.preview())
 }
 
 #Preview("Edit list, dark") {
-    MapListEditor(list: MapList(name: "Reef dives (sample)", diveIDs: [SampleDives.all[0].id], color: .green), isNew: false, dives: SampleDives.all) { _ in } delete: {}
+    MapListEditor(list: MapList(name: "Reef dives (sample)", diveIDs: [SampleDives.all[0].id], color: .green), isNew: false) { _ in } delete: {}
         .environment(AppEnvironment.preview())
         .preferredColorScheme(.dark)
 }
 
 #Preview("No dives or gear") {
-    MapListEditor(list: MapList(name: ""), isNew: true, dives: []) { _ in } delete: {}
+    MapListEditor(list: MapList(name: ""), isNew: true) { _ in } delete: {}
         .environment(AppEnvironment.preview(dives: []))
 }
