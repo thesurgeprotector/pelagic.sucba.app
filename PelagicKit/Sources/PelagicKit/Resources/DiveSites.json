@@ -1236,6 +1236,32 @@
   {
    "area": "iSimangaliso Wetland Park",
    "countryCode": "ZA",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Whale sharks and manta rays (mostly June to November)",
+     "Humpback whales (June to October)",
+     "Ragged-tooth, whitetip and blacktip reef sharks",
+     "Turtles",
+     "Potato cod",
+     "Moray eels",
+     "Nudibranchs"
+    ],
+    "depthMaxMeters": 35,
+    "depthMinMeters": 8,
+    "entryNotes": "Boats launch through the surf from Jesser Point in small RIBs; reefs are named by their distance from there.",
+    "gettingThere": "About 400 km (around five hours' drive) north of King Shaka International Airport, Durban.",
+    "parkRules": "Inside the iSimangaliso Marine Protected Area, South Africa's first UNESCO World Heritage site. The park is closed on New Year's Day.",
+    "sources": [
+     "https://divernet.com/world-dives/africa/discovering-sodwana-bay/"
+    ],
+    "summary": "Reefs grown on fossilised sand dunes, among the world's most southerly coral reefs, in a marine protected area with 1,200 recorded fish species. Two Mile Reef alone is about 1.8 km long.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 20,
+    "yearRound": true
+   },
    "id": "ffe44162-ee33-588d-acd3-d39e2bbe5c4a",
    "latitude": -27.5333,
    "lists": [
@@ -1529,6 +1555,35 @@
   {
    "area": "Verde Island Passage",
    "countryCode": "PH",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Black coral trees",
+     "Gorgonians and soft corals",
+     "Titan and blue triggerfish",
+     "Trevally",
+     "Lionfish",
+     "Moray eels",
+     "Banded sea snakes",
+     "Nudibranchs"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 30,
+    "depthMinMeters": 10,
+    "gettingThere": "Boat dive northeast of Puerto Galera, Mindoro.",
+    "hazards": [
+     "Strong surface currents: descend the wall quickly"
+    ],
+    "sources": [
+     "https://www.diveplanit.com/dive-site/verde-island-drop-off"
+    ],
+    "specialties": [
+     "drift"
+    ],
+    "summary": "A coral wall at the southern end of Verde Island in the Verde Island Passage, covered in black coral trees, soft corals, gorgonians and barrel sponges."
+   },
    "id": "b63a75fe-7211-54a7-ad89-8552f22336fe",
    "latitude": 13.55,
    "lists": [
@@ -2425,6 +2480,31 @@
   {
    "area": "Zanzibar",
    "countryCode": "TZ",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Dolphins (striped, bottlenose, spinner and common)",
+     "Green and hawksbill turtles",
+     "Whitetip reef sharks",
+     "Eagle and manta rays (sometimes)",
+     "Whale sharks and humpback whales (deeper water)"
+    ],
+    "depthMaxMeters": 40,
+    "depthMinMeters": 12,
+    "entryNotes": "Wattambomi and West Gardens suit novice divers; Kichwani Reef is a drift dive at 20–40 m.",
+    "gettingThere": "Off Unguja's northeast coast, opposite Muyuni Beach.",
+    "level": "open_water",
+    "parkRules": "The reefs are a declared marine conservation area.",
+    "sources": [
+     "https://www.tanzaniatourism.com/destination/mnemba-island-conservation-area"
+    ],
+    "summary": "A small island about 3 km off Zanzibar's northeast coast, ringed by a 7 × 4 km reef that is a marine conservation area.",
+    "visibilityMaxMeters": 40,
+    "visibilityMinMeters": 20,
+    "yearRound": true
+   },
    "id": "5a4a005f-da8c-50ed-974a-24e78001457d",
    "latitude": -5.8206,
    "lists": [
@@ -3703,6 +3783,42 @@
   {
    "area": "Shelly Beach",
    "countryCode": "ZA",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Bull and tiger sharks (November to April)",
+     "Scalloped hammerhead schools (peak January to March)",
+     "Ragged-tooth sharks (June to November)"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 45,
+    "depthMinMeters": 30,
+    "entryNotes": "Advanced Open Water or higher, comfortable below 30 m, with drift experience and dive insurance. SMB, whistle and mirror are mandatory. Bottom times are around 25–30 minutes.",
+    "gettingThere": "Inflatable boat from Shelly Beach, KwaZulu-Natal South Coast.",
+    "hazards": [
+     "Currents can exceed two knots and split groups up",
+     "Depth drops quickly past 60 m",
+     "Nearest recompression chamber is about 90 minutes away in Durban"
+    ],
+    "level": "advanced",
+    "nitroxRecommended": true,
+    "sources": [
+     "https://sites.google.com/view/raggedtooth/aabout-protea-banks"
+    ],
+    "specialties": [
+     "deep",
+     "drift",
+     "nitrox"
+    ],
+    "summary": "South Africa's premier shark-diving reef, 8 km off Shelly Beach in the path of the Agulhas Current, with deep pinnacles and big predators through the year.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 10,
+    "waterTempMaxC": 26,
+    "waterTempMinC": 20,
+    "yearRound": true
+   },
    "id": "817ecd03-d279-5975-ab32-32064b5b29df",
    "latitude": -30.8769,
    "lists": [
@@ -3864,6 +3980,28 @@
   {
    "area": "Sodwana Bay",
    "countryCode": "ZA",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Whale sharks and manta rays (mostly June to November)",
+     "Humpback whales (June to October)",
+     "Reef sharks",
+     "Turtles",
+     "Reef fish and nudibranchs"
+    ],
+    "entryNotes": "Boats launch through the surf from Jesser Point in small RIBs; reefs are named by their distance from there.",
+    "gettingThere": "About 400 km (around five hours' drive) north of King Shaka International Airport, Durban.",
+    "parkRules": "Inside the iSimangaliso Marine Protected Area, South Africa's first UNESCO World Heritage site. The park is closed on New Year's Day.",
+    "sources": [
+     "https://divernet.com/world-dives/africa/discovering-sodwana-bay/"
+    ],
+    "summary": "One of Sodwana Bay's named reefs, seven miles up the coast from the Jesser Point launch, with sites such as Northern Wall and Mushroom Rocks.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 20,
+    "yearRound": true
+   },
    "id": "bb05ff60-e81f-5919-b89e-36deff316882",
    "latitude": -27.5333,
    "lists": [
