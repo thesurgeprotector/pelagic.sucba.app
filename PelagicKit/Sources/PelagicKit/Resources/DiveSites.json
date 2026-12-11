@@ -3546,6 +3546,38 @@
   {
    "area": "Half Moon Caye, Lighthouse Reef",
    "countryCode": "BZ",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Green and hawksbill turtles",
+     "Caribbean reef sharks",
+     "Black and yellowfin groupers",
+     "Barracuda",
+     "Snappers",
+     "Toadfish"
+    ],
+    "current": "mild",
+    "depthMaxMeters": 30,
+    "depthMinMeters": 6,
+    "gettingThere": "Lighthouse Reef is about 80 km southeast of Belize City: by liveaboard or day trip from Turneffe resorts (longer from Ambergris Caye).",
+    "hazards": [
+     "Wind can close some sites",
+     "Strong March–April winds stir up sediment: avoid kicking up sand"
+    ],
+    "parkRules": "Half Moon Caye is a national park (Half Moon Caye Natural Monument).",
+    "sources": [
+     "https://www.dive-the-world.com/diving-sites-belize-lighthouse-reef.php"
+    ],
+    "summary": "One of the best dives in the Caribbean, on Lighthouse Reef by Half Moon Caye Natural Monument, with sand flats, a wall and caves such as Tarpon Caves.",
+    "visibilityMaxMeters": 40,
+    "visibilityMinMeters": 20,
+    "waterTempMaxC": 29,
+    "waterTempMinC": 25,
+    "yearRound": true
+   },
    "id": "ddd3e897-e620-597e-8afe-d7317537740a",
    "latitude": 17.2047,
    "lists": [
@@ -3566,6 +3598,25 @@
   {
    "area": "Christmas Island",
    "countryCode": "CX",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Large gorgonian sea fans",
+     "Schooling fusiliers",
+     "Blue-lined angelfish",
+     "Feather stars and hydrocorals",
+     "Dolphins (sometimes)"
+    ],
+    "depthMaxMeters": 36,
+    "depthMinMeters": 5,
+    "entryNotes": "Starts under an overhang of sea fans and ends on the reef at about 5 m; take it slowly.",
+    "sources": [
+     "https://diveplanit.com/?p=1147"
+    ],
+    "summary": "An almost perfectly vertical wall at Christmas Island's northwest tip, covered in large gorgonians and corals leaning out toward the light."
+   },
    "id": "5c01a8a1-bf98-5c36-8efd-8dcb7fb25a83",
    "latitude": -10.42,
    "lists": [
@@ -3896,6 +3947,31 @@
   {
    "area": "Ribbon Reefs",
    "countryCode": "AU",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Schooling fusiliers, trevally and barracuda",
+     "Whitetip reef sharks",
+     "Anemones with clownfish",
+     "Pipefish and nudibranchs",
+     "Stonefish",
+     "Dwarf minke whales (June and July)"
+    ],
+    "current": "mild",
+    "gettingThere": "Liveaboard only, about 140 km north of Cairns. Best visibility September to November.",
+    "level": "open_water",
+    "parkRules": "Inside the Great Barrier Reef Marine Park.",
+    "sources": [
+     "https://www.dive-the-world.com/diving-sites-australia-great-barrier-reef-ribbon-reefs.php"
+    ],
+    "summary": "A small pinnacle about 15 m across between Ribbon Reefs 9 and 10, dived by spiralling up from the base, packed with schooling fish and macro life.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 10,
+    "waterTempMaxC": 29,
+    "waterTempMinC": 22
+   },
    "id": "3e0069c4-2a98-5efb-8e8e-c5d95e589a57",
    "latitude": -14.6689,
    "lists": [
@@ -4147,6 +4223,22 @@
   {
    "area": "Somosomo Strait, Taveuni",
    "countryCode": "FJ",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Soft corals",
+     "Manta rays (June to August)",
+     "Whales (June to August)"
+    ],
+    "current": "strong",
+    "gettingThere": "Somosomo Strait, between Taveuni and Vanua Levu.",
+    "sources": [
+     "https://www.fiji.travel/places-to-go/taveuni-island/places/rainbow-reef"
+    ],
+    "summary": "The Somosomo Strait reef between Taveuni and Vanua Levu, where strong currents feed vivid soft corals across around 25 dive sites, including the Great White Wall."
+   },
    "id": "f064d26f-718d-5c72-8927-8cc9e238ab79",
    "latitude": -16.777,
    "lists": [
