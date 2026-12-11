@@ -72,7 +72,7 @@ def check_details(key, d):
     for k, v in d.items():
         if k not in DETAIL_KEYS: fail(f"unknown key {k}")
         if not isinstance(v, DETAIL_KEYS[k]) or isinstance(v, bool) != (DETAIL_KEYS[k] is bool): fail(f"{k} has the wrong type")
-    if not d.get("sources") or not all(str(u).startswith("https://") for u in d["sources"]): fail("needs https sources")
+    if not d.get("sources") or not all(str(u).startswith("https://") and not any(c.isspace() for c in str(u)) for u in d["sources"]): fail("needs https sources")
     if not set(d.get("access", [])) <= ACCESS: fail("bad access")
     if d.get("level") and d["level"] not in LEVELS: fail("bad level")
     if not set(d.get("specialties", [])) <= SPECIALTIES: fail("bad specialties")
