@@ -1433,6 +1433,38 @@
   {
    "area": "Tutukaka Coast",
    "countryCode": "NZ",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Schools of blue and pink maomao",
+     "Two-spotted demoiselles",
+     "Snapper and kingfish",
+     "Stingrays and eagle rays",
+     "Moray eels",
+     "Nudibranchs",
+     "Bronze whaler sharks"
+    ],
+    "depthMinMeters": 6,
+    "entryNotes": "Sites range from 6 m to beyond 90 m: The Gardens suits beginners, Landing Bay Pinnacle is a deep dive for advanced divers. Best visibility May to September (14–16 °C); January to April is warmer (20–22 °C).",
+    "gettingThere": "Daily dive charters from the Tutukaka coast, 23 km away.",
+    "hazards": [
+     "Current at Northern Arch",
+     "Some outer sites need perfect sea and weather"
+    ],
+    "level": "open_water",
+    "parkRules": "Marine reserve since 1981, fully protected since 1998. Landing on the islands is illegal.",
+    "sources": [
+     "https://divernet.com/world-dives/the-legendary-poor-knights-islands/"
+    ],
+    "summary": "Volcanic islands off Northland, named by Jacques Cousteau among his top ten dive sites, with arches, walls and Rikoriko, described as the southern hemisphere's largest sea cave by volume.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 20,
+    "waterTempMaxC": 22,
+    "waterTempMinC": 14,
+    "yearRound": true
+   },
    "id": "ef255d1e-ebe3-59e5-983d-5fd1fe9cff65",
    "latitude": -35.5,
    "lists": [
@@ -1698,6 +1730,31 @@
   {
    "area": "Chuuk Lagoon",
    "countryCode": "FM",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Tanks and trucks on deck and in the holds",
+     "Mines and shells"
+    ],
+    "current": "none",
+    "depthMaxMeters": 62,
+    "depthMinMeters": 37,
+    "hazards": [
+     "A deep dive for technical divers"
+    ],
+    "level": "tech",
+    "sources": [
+     "https://shearwater.com/blogs/community/the-top-8-wrecks-of-truk-lagoon"
+    ],
+    "specialties": [
+     "wreck",
+     "deep"
+    ],
+    "summary": "Chuuk Lagoon's \"Million Dollar Wreck\": a deep WWII cargo ship with tanks, trucks, mines and shells still in its holds."
+   },
    "id": "18dc0e5f-9812-5e76-be8b-5f46b4334089",
    "latitude": 7.415,
    "lists": [
@@ -1930,6 +1987,35 @@
   {
    "area": "Ribbon Reefs",
    "countryCode": "AU",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Potato cod",
+     "Humphead (Maori) wrasse",
+     "Solomon's sweetlips",
+     "Coral trout",
+     "Trevally",
+     "Reef sharks",
+     "Dwarf minke whales (July and August)"
+    ],
+    "current": "mild",
+    "depthMaxMeters": 18,
+    "depthMinMeters": 9,
+    "gettingThere": "Liveaboard only, mostly from Cairns; a short cruise from Lizard Island.",
+    "level": "open_water",
+    "parkRules": "Inside the Great Barrier Reef Marine Park, in a no-fishing area.",
+    "sources": [
+     "https://www.liveaboard.com/diving/australia/cod-hole"
+    ],
+    "summary": "A spot on Ribbon Reef No. 10 famous for a family of huge potato cod that are used to divers and happy to pose for photos.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 20,
+    "waterTempMaxC": 29,
+    "waterTempMinC": 22,
+    "yearRound": true
+   },
    "id": "ddd643eb-0ec8-5caa-bad8-a6b11daf9bee",
    "latitude": -14.6642,
    "lists": [
@@ -1950,6 +2036,34 @@
   {
    "area": "Tulum",
    "countryCode": "MX",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "Sunlit cavern formations",
+     "An air-filled dome with hundreds of bats (Bat Cave Line)"
+    ],
+    "depthMaxMeters": 10,
+    "entryNotes": "Barbie Line reaches about 8 m, Bat Cave Line 10 m and needs precise buoyancy. Turn with at least two thirds of your gas left at the halfway point.",
+    "gettingThere": "Park entrance off the Tulum–Playa del Carmen highway, 19 km from Tulum and 10 km from Akumal.",
+    "hazards": [
+     "Low visibility if sediment is stirred up",
+     "Entanglement in guidelines",
+     "Bubbles damage the limestone"
+    ],
+    "parkRules": "Recreational divers stay in the cavern zone where daylight is visible, led by a guide with up to four divers. Two lights, always on; no knives or gloves.",
+    "sources": [
+     "https://dresseldivers.com/blog/cenote-dos-ojos"
+    ],
+    "specialties": [
+     "cavern"
+    ],
+    "summary": "Two cenote entrances into the Sac Actun system, among the longest underwater caves in the world, with two guided cavern routes: the sunlit Barbie Line and the Bat Cave Line to an air dome full of bats.",
+    "waterTempMaxC": 26,
+    "waterTempMinC": 25,
+    "yearRound": true
+   },
    "id": "c44dbcef-c484-56f1-b3e6-0889daff9d13",
    "latitude": 20.3247,
    "lists": [
