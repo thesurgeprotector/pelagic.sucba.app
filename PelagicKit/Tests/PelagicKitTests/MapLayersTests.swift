@@ -136,3 +136,50 @@ struct SiteDetailsTests {
         }
     }
 }
+
+@Suite("Measurements in site text")
+struct SiteTextUnitsTests {
+    private let metric = UnitPreferences.metric
+    private var imperial: UnitPreferences {
+        var units = UnitPreferences.metric
+        units.depth = .imperial
+        units.temperature = .fahrenheit
+        return units
+    }
+
+    @Test func metricTextIsUnchanged() {
+        let text = "Rim at about 10 m, 70 km offshore, 20–22 °C."
+        #expect(metric.localizingMeasurements(in: text) == text)
+    }
+
+    @Test func depthsBecomeFeet() {
+        #expect(imperial.localizingMeasurements(in: "rim at about 10 m") == "rim at about 33 ft")
+        // 30 m and deeper round to the nearest 10 ft.
+        #expect(imperial.localizingMeasurements(in: "down to 122 m") == "down to 400 ft")
+        #expect(imperial.localizingMeasurements(in: "swim-throughs at about 18–24 m") == "swim-throughs at about 59–79 ft")
+    }
+
+    @Test func distancesAndAreasBecomeMiles() {
+        #expect(imperial.localizingMeasurements(in: "70 km offshore") == "43 mi offshore")
+        #expect(imperial.localizingMeasurements(in: "1 km north") == "0.6 mi north")
+        #expect(imperial.localizingMeasurements(in: "about 673 km².") == "about 260 mi².")
+    }
+
+    @Test func temperaturesBecomeFahrenheit() {
+        #expect(imperial.localizingMeasurements(in: "warmer (20–22 °C)") == "warmer (68–72 °F)")
+    }
+
+    @Test func groupedNumbersAndWordsAreHandled() {
+        let drop = imperial.localizingMeasurements(in: "drops about 2,000 m")
+        #expect(drop.hasSuffix(" ft") && drop.contains("560"))
+        // "min", "mm" and plain numbers are not measurements.
+        let text = "a 3 min stop with 5 mm suits and 100 trucks"
+        #expect(imperial.localizingMeasurements(in: text) == text)
+    }
+
+    @Test func eachUnitFollowsItsOwnSetting() {
+        var feetAndCelsius = UnitPreferences.metric
+        feetAndCelsius.depth = .imperial
+        #expect(feetAndCelsius.localizingMeasurements(in: "10 m at 25 °C") == "33 ft at 25 °C")
+    }
+}

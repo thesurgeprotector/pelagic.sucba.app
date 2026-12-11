@@ -28,3 +28,12 @@ Sites with no coordinate source of their own (most named spots on a reef or isla
 - Depths, descriptions, conditions and photos: nothing is filled without a source.
 - Submitting a site or an edit from the app, and reviewing submissions. Editing will be a Pro feature (`ProFeature.siteRegistry`); reading sites and choosing one for a dive stay free.
 - Syncing the registry down from Supabase: the app uses the bundled copy for now.
+
+### Units in written text
+
+Details text (summary, hazards, entry notes, park rules, getting there,
+commonly seen) is always written in metric: `m`, `km`, `km²`, `°C`, with a
+space before the unit and `–` for ranges ("18–24 m"). The app converts those
+measurements to the diver's units when it shows them
+(`UnitPreferences.localizingMeasurements(in:)`), so the text matches the
+Conditions rows. Other platforms should do the same.

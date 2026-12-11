@@ -235,3 +235,80 @@ public extension UnitPreferences {
         }
     }
 }
+
+public extension UnitPreferences {
+    /// Converts the metric measurements written in researched prose
+    /// ("rim at about 10 m", "70 km offshore", "20–22 °C", "34 km²") to
+    /// the user's units, so the text matches the Conditions rows. Site
+    /// text is always written in metric; it is returned as is for a
+    /// metric user. Ranges keep their separator ("30–35 m" -> "98–115 ft").
+    func localizingMeasurements(in text: String) -> String {
+        let regex = Self.measurementPattern
+        let ns = text as NSString
+        var result = ""
+        var cursor = 0
+        for match in regex.matches(in: text, range: NSRange(location: 0, length: ns.length)) {
+            let unit = ns.substring(with: match.range(at: 4))
+            guard let low = Self.number(ns.substring(with: match.range(at: 1))) else { continue }
+            let high = match.range(at: 3).location == NSNotFound ? nil : Self.number(ns.substring(with: match.range(at: 3)))
+            guard let converted = convert(low: low, high: high,
+                                          separator: match.range(at: 2).location == NSNotFound ? nil : ns.substring(with: match.range(at: 2)),
+                                          unit: unit) else { continue }
+            result += ns.substring(with: NSRange(location: cursor, length: match.range.location - cursor))
+            result += converted
+            cursor = match.range.location + match.range.length
+        }
+        result += ns.substring(from: cursor)
+        return result
+    }
+
+    private static let measurementPattern = try! NSRegularExpression(
+        pattern: #"(\d[\d,]*(?:\.\d+)?)(?:\s?(–|-|to)\s?(\d[\d,]*(?:\.\d+)?))?\s?(km²|km|m|°C)(?![\p{L}\d²])"#)
+
+    private static func number(_ text: String) -> Double? {
+        Double(text.replacingOccurrences(of: ",", with: ""))
+    }
+
+    /// nil when the user's unit for this measure is metric (keep the text).
+    private func convert(low: Double, high: Double?, separator: String?, unit: String) -> String? {
+        let value: (Double) -> String
+        let symbol: String
+        switch unit {
+        case "m":
+            guard depth == .imperial else { return nil }
+            value = { Self.format(UnitConversion.feet(fromMeters: $0), roundTo: $0 >= 30 ? 10 : 1) }
+            symbol = "ft"
+        case "km":
+            guard depth == .imperial else { return nil }
+            value = { km in
+                let miles = km / 1.609344
+                return miles < 10 ? Self.format(miles, decimals: 1) : Self.format(miles, roundTo: 1)
+            }
+            symbol = "mi"
+        case "km²":
+            guard depth == .imperial else { return nil }
+            value = { Self.format($0 / 2.589988110336, roundTo: 1) }
+            symbol = "mi²"
+        case "°C":
+            guard temperature == .fahrenheit else { return nil }
+            value = { Self.format(UnitConversion.fahrenheit(fromCelsius: $0), roundTo: 1) }
+            symbol = "°F"
+        default:
+            return nil
+        }
+        if let high, let separator {
+            let spaced = separator == "to" ? " to " : separator
+            return "\(value(low))\(spaced)\(value(high)) \(symbol)"
+        }
+        return "\(value(low)) \(symbol)"
+    }
+
+    private static func format(_ value: Double, roundTo step: Double) -> String {
+        let rounded = (value / step).rounded() * step
+        return rounded.formatted(.number.precision(.fractionLength(0)))
+    }
+
+    private static func format(_ value: Double, decimals: Int) -> String {
+        value.formatted(.number.precision(.fractionLength(0...decimals)))
+    }
+}

@@ -52,8 +52,16 @@ struct DiveSiteDetailView: View {
                 center: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude),
                 latitudinalMeters: site.pin == .area ? 40_000 : 8_000,
                 longitudinalMeters: site.pin == .area ? 40_000 : 8_000))) {
-                Marker(site.name, systemImage: "water.waves", coordinate: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude))
-                    .tint(.orange)
+                Annotation(site.name, coordinate: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude)) {
+                    Image(systemName: "water.waves")
+                        .font(.caption.bold())
+                        .foregroundStyle(.white)
+                        .padding(7)
+                        .background(.orange, in: Circle())
+                        .overlay(Circle().stroke(.white, lineWidth: 2))
+                        .shadow(radius: 2)
+                }
+                .annotationTitles(.hidden)
             }
             .mapStyle(.hybrid(elevation: .realistic))
             .frame(height: 220)
@@ -140,11 +148,11 @@ private struct SiteDetailsCards: View {
             let units = env.preferences.units
             if details.summary != nil || !details.commonlySeen.isEmpty {
                 Card(title: "About", systemImage: "text.alignleft") {
-                    if let summary = details.summary { Text(summary).font(.subheadline) }
+                    if let summary = details.summary { Text(units.localizingMeasurements(in: summary)).font(.subheadline) }
                     if !details.commonlySeen.isEmpty {
                         Text("Commonly seen").font(.subheadline.weight(.semibold)).padding(.top, 4)
                         FlowLayout {
-                            ForEach(details.commonlySeen, id: \.self) { Chip(text: $0) }
+                            ForEach(details.commonlySeen, id: \.self) { Chip(text: units.localizingMeasurements(in: $0)) }
                         }
                     }
                 }
@@ -168,15 +176,15 @@ private struct SiteDetailsCards: View {
             if !details.hazards.isEmpty || details.entryNotes != nil || details.parkRules != nil {
                 Card(title: "Know Before You Go", systemImage: "exclamationmark.shield") {
                     ForEach(details.hazards, id: \.self) { hazard in
-                        Label(hazard, systemImage: "exclamationmark.triangle").font(.subheadline)
+                        Label(units.localizingMeasurements(in: hazard), systemImage: "exclamationmark.triangle").font(.subheadline)
                     }
-                    if let entry = details.entryNotes { Label(entry, systemImage: "arrow.down.to.line").font(.subheadline) }
-                    if let rules = details.parkRules { Label(rules, systemImage: "checkmark.shield").font(.subheadline) }
+                    if let entry = details.entryNotes { Label(units.localizingMeasurements(in: entry), systemImage: "arrow.down.to.line").font(.subheadline) }
+                    if let rules = details.parkRules { Label(units.localizingMeasurements(in: rules), systemImage: "checkmark.shield").font(.subheadline) }
                 }
             }
             if details.gettingThere != nil || !details.diveShops.isEmpty {
                 Card(title: "Getting There", systemImage: "airplane") {
-                    if let there = details.gettingThere { Text(there).font(.subheadline) }
+                    if let there = details.gettingThere { Text(units.localizingMeasurements(in: there)).font(.subheadline) }
                     ForEach(details.diveShops, id: \.self) { shop in
                         if let url = shop.url.flatMap(URL.init(string:)) {
                             Link(destination: url) { Label(shop.name, systemImage: "storefront").font(.subheadline) }
