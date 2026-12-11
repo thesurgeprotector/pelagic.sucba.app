@@ -1268,6 +1268,32 @@
   {
    "area": "Tofo",
    "countryCode": "MZ",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Manta rays at cleaning stations",
+     "Whale sharks",
+     "Ragged-tooth and tiger sharks",
+     "Moray eels (dragon, honeycomb, white-mouth)",
+     "Spanish dancers",
+     "Scorpionfish",
+     "Potato bass",
+     "Barracuda"
+    ],
+    "depthMaxMeters": 32,
+    "depthMinMeters": 18,
+    "gettingThere": "About 14 km off Guinjata Bay, roughly 30 minutes by boat depending on the launch site.",
+    "hazards": [
+     "Venomous scorpionfish line the cracks and ledges of the canyon walls"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.accommodationmozambique.co.za/scuba-diving-mozambique/manta-coast-dive-sites/manta-reef"
+    ],
+    "summary": "One of the best dives on Mozambique's Manta Coast, known for its manta ray cleaning stations."
+   },
    "id": "3cbb3d30-3b5e-57b5-bb69-5a99dfe9098b",
    "latitude": -23.8556,
    "lists": [
@@ -1289,6 +1315,49 @@
   {
    "area": "Port Sudan",
    "countryCode": "SD",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "bestMonths": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "commonlySeen": [
+     "Grey reef sharks (up to 20 at once)",
+     "Hammerheads (in season)",
+     "Silky sharks and silvertips",
+     "Barracuda",
+     "Bigeye trevally",
+     "Bumphead parrotfish",
+     "Remains of Precontinent II"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 30,
+    "depthMinMeters": 20,
+    "gettingThere": "Liveaboards from Port Sudan (7–10 nights) or from Port Ghalib, Egypt (about 13 nights).",
+    "hazards": [
+     "Strong currents on the plateau",
+     "Only experienced wreck divers should enter the Precontinent II structures"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.dive-the-world.com/diving-sites-sudan.php"
+    ],
+    "summary": "The reef where Cousteau placed his Precontinent II undersea station: a 20–30 m plateau where grey reef sharks hunt in the current, with the station's structures still on the shallow sea floor.",
+    "visibilityMaxMeters": 35,
+    "visibilityMinMeters": 20,
+    "waterTempMaxC": 33,
+    "waterTempMinC": 24
+   },
    "id": "85439869-7ece-5292-8c4e-355c4f56629d",
    "latitude": 19.6019,
    "lists": [
@@ -1533,6 +1602,41 @@
   {
    "area": "Palancar Reef",
    "countryCode": "MX",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Splendid toadfish (found only around Cozumel)",
+     "Hawksbill turtles",
+     "Nurse sharks",
+     "Southern stingrays",
+     "Spiny lobsters",
+     "Eagle rays (occasionally)"
+    ],
+    "current": "moderate",
+    "depthMaxMeters": 30,
+    "depthMinMeters": 15,
+    "entryNotes": "Drift dive entered up-current, usually as the first tank of the day.",
+    "gettingThere": "About 45–60 minutes by boat from the marinas near San Miguel, Cozumel.",
+    "hazards": [
+     "Current speeds up in narrow sand channels, pushing divers toward fire coral",
+     "Swim-throughs at about 18–24 m",
+     "Choppy surface during winter cold fronts"
+    ],
+    "level": "open_water",
+    "parkRules": "Inside Arrecifes de Cozumel National Marine Park: touch and collect nothing; park fees are often included in trip prices.",
+    "sources": [
+     "https://www.thetraveler.org/palancar-bricks-deep-profiles-coral-towers-and-currents/"
+    ],
+    "specialties": [
+     "drift"
+    ],
+    "summary": "The southernmost classic Palancar drift, named for coral buttresses stacked like masonry blocks, with towers, sand channels and short swim-throughs.",
+    "visibilityMaxMeters": 35,
+    "visibilityMinMeters": 25,
+    "waterTempMinC": 25
+   },
    "id": "c348ab07-401c-527b-a068-c6e26fa83504",
    "latitude": 20.3439,
    "lists": [
@@ -1907,6 +2011,45 @@
   {
    "area": "Apo Reef Natural Park",
    "countryCode": "PH",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "bestMonths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "commonlySeen": [
+     "Whitetip, blacktip and grey reef sharks",
+     "Thresher and hammerhead sharks",
+     "Manta and eagle rays",
+     "Turtles",
+     "Bumphead parrotfish",
+     "Barracuda",
+     "Trevally"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 40,
+    "depthMinMeters": 5,
+    "gettingThere": "Liveaboard only, about 125 km (around 10 hours) southwest of Puerto Galera; often combined with the Coron wrecks.",
+    "hazards": [
+     "Strong, changing currents; reef hooks may be needed",
+     "Deep sites",
+     "Surge on the shallow reefs at Cayos del Bajo",
+     "Typhoon season July to October"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.dive-the-world.com/diving-sites-philippines-apo-reef.php"
+    ],
+    "summary": "The Philippines' largest contiguous reef system, 34 km² in the Mindoro Strait, with over 385 fish species and sharks from whitetips to threshers and hammerheads.",
+    "visibilityMaxMeters": 40,
+    "visibilityMinMeters": 15,
+    "waterTempMaxC": 30,
+    "waterTempMinC": 26
+   },
    "id": "c8dd5937-d15f-5fb0-b8c9-bf5deb99214b",
    "latitude": 12.7,
    "lists": [
