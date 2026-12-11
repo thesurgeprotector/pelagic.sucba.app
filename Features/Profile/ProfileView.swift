@@ -40,15 +40,22 @@ struct ProfileView: View {
                     } else if loadError == nil {
                         ProgressView().padding(.top, 60)
                     }
+                    accountCard
                     certifications
                     shopsCard
-                    accountCard
                 }
                 .padding(16)
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Profile")
             .toolbar {
+                // Always reachable, however long the page gets.
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { showingAccount = true } label: {
+                        Image(systemName: syncSymbol)
+                    }
+                    .accessibilityLabel(Text("Account & Sync"))
+                }
                 if isSheet {
                     ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
                 }
@@ -163,6 +170,15 @@ struct ProfileView: View {
     private var shopsSummary: String {
         let count = env.diver.profile.shops.count
         return count == 0 ? String(localized: "Where you buy gear and who you dive with") : String(localized: "\(count) saved")
+    }
+
+    private var syncSymbol: String {
+        switch env.sync.status {
+        case .idle, .syncing: "checkmark.icloud"
+        case .offline: "icloud.slash"
+        case .failed: "exclamationmark.icloud"
+        case .signedOut, .off: "person.crop.circle.badge.plus"
+        }
     }
 
     /// Account & Sync: sign-in state and sync status; opens `AccountView`.
