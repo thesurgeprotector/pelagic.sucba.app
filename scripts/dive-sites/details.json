@@ -209,6 +209,46 @@
   "waterTempMaxC": 29,
   "waterTempMinC": 26
  },
+ "CO|Malpelo Island": {
+  "access": [
+   "liveaboard"
+  ],
+  "bestMonths": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "commonlySeen": [
+   "Scalloped hammerheads",
+   "Silky sharks",
+   "Smalltooth sand tiger sharks (January to May)",
+   "Whale sharks (July to September)",
+   "Galápagos and whitetip sharks",
+   "Eagle rays"
+  ],
+  "current": "strong",
+  "entryNotes": "Advanced certification and more than 50 logged dives recommended. Water is cool (15–20 °C) January to May and warm (26–28 °C) June to December.",
+  "gettingThere": "Liveaboard only (usually 9 to 11 nights) from Buenaventura, about 2.5 hours' drive from Cali; the crossing takes 30 to 40 hours.",
+  "hazards": [
+   "Strong, changing currents",
+   "Rough seas at times, including on the crossing"
+  ],
+  "level": "advanced",
+  "parkRules": "Inside the Malpelo Fauna and Flora Sanctuary. Only operators leaving from Colombia may enter, and only one liveaboard at a time.",
+  "sources": [
+   "https://www.padi.com/nz/en/blog/dive-malpelo-island"
+  ],
+  "specialties": [
+   "drift"
+  ],
+  "summary": "A remote island about 500 km off Colombia and a UNESCO World Heritage Site, famous for schools of 200 to 300 hammerheads and hundreds of silky sharks on a single dive.",
+  "visibilityMaxMeters": 40,
+  "visibilityMinMeters": 20,
+  "waterTempMaxC": 28,
+  "waterTempMinC": 15
+ },
  "CR|Alcyone": {
   "access": [
    "liveaboard"
@@ -958,6 +998,31 @@
   ],
   "summary": "A world-class wall on the southern Rainbow Reef, its upper half covered in soft coral, reached through channels and swim-throughs decorated with gorgonians."
  },
+ "FM|Fujikawa Maru": {
+  "access": [
+   "boat",
+   "liveaboard"
+  ],
+  "commonlySeen": [
+   "Zero fighter parts and a complete cockpit in the holds",
+   "Cup corals on the foremast",
+   "Schools of small reef fish"
+  ],
+  "depthMaxMeters": 34,
+  "entryNotes": "The foremast reaches to within about 3 m of the surface.",
+  "hazards": [
+   "Fine silt ruins visibility inside if disturbed",
+   "Hanging cables in the passages can snag divers"
+  ],
+  "parkRules": "Taking anything from the wreck, even a loose porthole, can bring large on-the-spot fines.",
+  "sources": [
+   "https://www.submerged.co.uk/fujikawa"
+  ],
+  "specialties": [
+   "wreck"
+  ],
+  "summary": "A 1938 passenger-cargo liner turned aircraft ferry, sunk in Chuuk Lagoon on 17 February 1944 and sitting upright at about 34 m, with Zero fighter parts still in its holds."
+ },
  "FM|San Francisco Maru": {
   "access": [
    "boat",
@@ -1228,6 +1293,55 @@
    "https://www.visitcaymanislands.com/en-gb/inspiration/the-most-amazing-vertical-drop-off-in-the-caribbean"
   ],
   "summary": "A vertical wall off Little Cayman that drops about 2,000 m to the seafloor, with dives for novice and experienced divers alike."
+ },
+ "KY|Stingray City": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Southern stingrays (about 25 to 50 residents)",
+   "Juvenile reef fish on the coral heads",
+   "Sea fans and sea whips"
+  ],
+  "current": "mild",
+  "depthMaxMeters": 4,
+  "depthMinMeters": 1.5,
+  "gettingThere": "Boat trip across North Sound, on the north side of Grand Cayman.",
+  "hazards": [
+   "Stingray barbs can sting if a ray is stepped on or grabbed",
+   "Current can build at full moon and after storms",
+   "Visibility drops on the outgoing tide"
+  ],
+  "level": "open_water",
+  "sources": [
+   "https://www.scubadiving.com/insider-look-stingray-city"
+  ],
+  "summary": "A shallow sand channel just inside Grand Cayman's North Sound barrier reef where a resident group of tame southern stingrays comes to the boats.",
+  "visibilityMaxMeters": 30,
+  "visibilityMinMeters": 9
+ },
+ "MT|Ċirkewwa": {
+  "access": [
+   "shore"
+  ],
+  "commonlySeen": [
+   "Tugboat Rozi (scuttled 1992, 35 m long)",
+   "Patrol boat P29 (scuttled 2007, 52 m long)",
+   "Ċirkewwa Arch",
+   "Madonna statue"
+  ],
+  "depthMaxMeters": 34,
+  "depthMinMeters": 5,
+  "entryNotes": "Several entry and exit points with stairs and railings. The arch top is at about 12 m; both wrecks lie at about 34 m.",
+  "gettingThere": "Ċirkewwa, at the northern tip of Malta, by the Gozo ferry terminal; parking, cafés and toilets nearby.",
+  "level": "open_water",
+  "sources": [
+   "https://maltadives.com/sites/cirkewwa/en"
+  ],
+  "specialties": [
+   "wreck"
+  ],
+  "summary": "Malta's busiest shore dive: a reef wall with a natural arch, a Madonna statue in a small cave, and two scuttled wrecks, the tug Rozi and the patrol boat P29."
  },
  "MV|Maaya Thila": {
   "access": [
