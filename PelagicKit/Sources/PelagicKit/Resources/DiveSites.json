@@ -2423,6 +2423,40 @@
   {
    "area": "South West Rocks",
    "countryCode": "AU",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Grey nurse sharks",
+     "Wobbegongs",
+     "Large lobsters",
+     "Turtles",
+     "Queensland groupers",
+     "Bull rays"
+    ],
+    "depthMaxMeters": 24,
+    "depthMinMeters": 10,
+    "entryNotes": "At least 20 logged dives recommended. The shallow entrance is at about 10 m and the deep one at 24 m, linked by a vertical chimney. Grey nurse sharks leave for a few weeks around March and April.",
+    "gettingThere": "Boat dive from South West Rocks, NSW; the rock is about 2 km offshore.",
+    "hazards": [
+     "Surge inside the cave, strongest at the shallow entrance",
+     "Narrow sections in the middle",
+     "Thermoclines"
+    ],
+    "sources": [
+     "https://divernet.com/world-dives/australia-oceania/diving-south-west-rocks-fish-rock-guide/"
+    ],
+    "specialties": [
+     "cavern"
+    ],
+    "summary": "A swim-through about 120 m long under Fish Rock island, off South West Rocks, and a major gathering place for grey nurse sharks.",
+    "visibilityMaxMeters": 25,
+    "visibilityMinMeters": 10,
+    "waterTempMaxC": 25,
+    "waterTempMinC": 18,
+    "yearRound": true
+   },
    "id": "a338654a-f45f-52c8-aaa6-9b8267c84a9e",
    "latitude": -30.9318,
    "lists": [
@@ -2443,6 +2477,46 @@
   {
    "area": "San Benedicto Island, Revillagigedo Islands",
    "countryCode": "MX",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "bestMonths": [
+     11,
+     12,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "commonlySeen": [
+     "Giant Pacific manta rays",
+     "Dolphins",
+     "Hammerhead sharks",
+     "Galápagos sharks",
+     "Angelfish cleaning the mantas"
+    ],
+    "current": "variable",
+    "depthMinMeters": 6,
+    "entryNotes": "Most liveaboards require Advanced Open Water and at least 50 logged dives.",
+    "gettingThere": "Liveaboard only, from Cabo San Lucas or San José del Cabo: about a day's crossing. Trips pause in hurricane season, July to October.",
+    "hazards": [
+     "Strong currents and big waves at times",
+     "Blue-water entries next to deep water"
+    ],
+    "level": "advanced",
+    "nitroxRecommended": true,
+    "parkRules": "The islands are a protected biosphere reserve.",
+    "sources": [
+     "https://liveaboard.com/diving/mexico/san-benedicto"
+    ],
+    "summary": "A pinnacle off San Benedicto in the Revillagigedo Islands and a world-famous cleaning station where giant Pacific mantas, up to 7 m across, come close to divers.",
+    "visibilityMaxMeters": 50,
+    "visibilityMinMeters": 15,
+    "waterTempMaxC": 28,
+    "waterTempMinC": 21
+   },
    "id": "43b70e85-cd90-507a-92b3-7962d1107f20",
    "latitude": 19.3044,
    "lists": [
@@ -2464,6 +2538,48 @@
   {
    "area": "Fakarava",
    "countryCode": "PF",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "bestMonths": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "commonlySeen": [
+     "Grey reef sharks",
+     "Blacktip and lemon sharks",
+     "Tiger sharks (occasionally)",
+     "Manta and eagle rays",
+     "Dolphins",
+     "Barracuda",
+     "Tuna and trevally"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 40,
+    "depthMinMeters": 15,
+    "entryNotes": "Needs drift diving experience and good buoyancy control. Currents may be stronger in the December to March rainy season.",
+    "gettingThere": "About an hour's flight from Tahiti on Air Tahiti.",
+    "hazards": [
+     "Strong currents can shorten or stretch your bottom time: watch your gas",
+     "Difficult for novices"
+    ],
+    "level": "advanced",
+    "parkRules": "Part of the Fakarava UNESCO Biosphere Reserve: don't touch coral or marine life.",
+    "sources": [
+     "https://farandawayadventures.com/fakarava-north-pass/"
+    ],
+    "specialties": [
+     "drift"
+    ],
+    "summary": "Fakarava's north pass, inside the Fakarava UNESCO Biosphere Reserve, where strong currents bring grey reef sharks in big numbers along with mantas, eagle rays and dolphins.",
+    "visibilityMaxMeters": 50,
+    "visibilityMinMeters": 30,
+    "waterTempMaxC": 30,
+    "waterTempMinC": 26
+   },
    "id": "22dc0e0d-15dc-5860-94cb-4ac11f2c5b19",
    "latitude": -16.3103,
    "lists": [
@@ -2625,6 +2741,27 @@
   {
    "area": "Similan Islands",
    "countryCode": "TH",
+   "details": {
+    "commonlySeen": [
+     "Ghost pipefish",
+     "Ribbon eels",
+     "Angelfish",
+     "Scorpionfish",
+     "Nudibranchs",
+     "Blacktip and leopard sharks (possible)"
+    ],
+    "depthMaxMeters": 40,
+    "depthMinMeters": 5,
+    "gettingThere": "Popular with Similan Islands liveaboards; also a night dive site.",
+    "level": "open_water",
+    "sources": [
+     "https://www.aussiediversphuket.com/dive-sites/east-of-eden-island-7/"
+    ],
+    "specialties": [
+     "night"
+    ],
+    "summary": "A gentle slope on the east side of Similan Island 7, one of the area's prettiest reefs, with staghorn coral and Gluay-Mai, a big rock topped with soft coral and anemones."
+   },
    "id": "315263b5-2a91-5616-886c-2978474050de",
    "latitude": 8.6525,
    "lists": [
