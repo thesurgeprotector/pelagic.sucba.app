@@ -4435,6 +4435,32 @@
   {
    "area": "Los Roques Archipelago National Park",
    "countryCode": "VE",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "bestMonths": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "commonlySeen": [
+     "Coral reefs",
+     "Seagrass beds",
+     "Nesting sea turtles"
+    ],
+    "gettingThere": "Small flights from Caracas to the airstrip on Gran Roque, then by boat between islands.",
+    "hazards": [
+     "Occasional squalls and rougher seas in the wet season (May to November)"
+    ],
+    "parkRules": "National park: follow its rules on anchoring and touching the reef, and dive with licensed operators. Park fees vary by operator and overnight permit.",
+    "sources": [
+     "https://www.traveldojo.com/archipielago-de-los-roques-national-park"
+    ],
+    "summary": "A protected Caribbean archipelago of fringing coral reefs, sand cays and shallow lagoons, with dives around protected banks and channels."
+   },
    "id": "29c3bdfe-dbef-5b77-93a2-f23cda9168c4",
    "latitude": 11.8575,
    "lists": [
@@ -4781,7 +4807,6 @@
      "Eagle rays",
      "Reef sharks"
     ],
-    "current": "strong",
     "gettingThere": "By liveaboard; about 1,000 km from Mahé.",
     "hazards": [
      "Southeast monsoon winds (May to October) make seas rough"
