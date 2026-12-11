@@ -3144,6 +3144,23 @@
   {
    "area": "Gizo",
    "countryCode": "SB",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Sharks",
+     "Trevally",
+     "Batfish",
+     "Colourful reef fish"
+    ],
+    "gettingThere": "About 20 m off the shore of Njari Island, near Gizo.",
+    "level": "open_water",
+    "sources": [
+     "https://divegizo.com/dive-site/grand-central-station/"
+    ],
+    "summary": "One of the most vibrant sites in the Solomon Islands, at the northwestern tip of the Gizo islands, where merging currents bring in sharks and big schools; over 270 fish species have been recorded on a single dive."
+   },
    "id": "dad7b8e0-c8c3-5b61-8fed-dabbb4e524a8",
    "latitude": -8.1,
    "lists": [
@@ -4045,6 +4062,37 @@
   {
    "area": "Peleliu",
    "countryCode": "PW",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Schools of tuna, barracuda and rainbow runners",
+     "Giant groupers",
+     "Napoleon wrasse",
+     "Turtles",
+     "Rays",
+     "Whale sharks and hammerheads (less often)"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 27,
+    "depthMinMeters": 9,
+    "entryNotes": "Experienced divers only. Enter off the sandy lagoon east of a WWII memorial, follow the wall with it on your right, and finish on the plateau near the Corner.",
+    "gettingThere": "About 75–90 minutes by speedboat from Koror.",
+    "hazards": [
+     "Currents can exceed 4 knots and change without warning",
+     "Possible down currents near Peleliu Corner",
+     "Stay close to the guide and carry a surface marker buoy"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://palaudiveadventures.com/peleliu-express/"
+    ],
+    "specialties": [
+     "drift"
+    ],
+    "summary": "A fast drift along Peleliu's southern reef, where open-ocean currents meet at the tip of Palau and bring in large pelagics; some divers call it the best dive in the world."
+   },
    "id": "608a93e3-64aa-5e55-9a8c-4de05e758c95",
    "latitude": 7.0125,
    "lists": [
@@ -4468,6 +4516,36 @@
   {
    "area": "Coral Sea",
    "countryCode": "AU",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Grey reef, silvertip and whitetip sharks",
+     "Potato cod",
+     "Dogtooth tuna",
+     "Napoleon wrasse",
+     "Turtles",
+     "Hammerheads (occasionally)",
+     "Flashlight fish on night dives"
+    ],
+    "current": "variable",
+    "depthMaxMeters": 38,
+    "depthMinMeters": 5,
+    "gettingThere": "Only on Coral Sea liveaboards that also visit Osprey Reef, from Cairns or Lizard Island, weather permitting.",
+    "hazards": [
+     "Currents are usually gentle but can be strong",
+     "Surface can be choppy; a fair-weather destination"
+    ],
+    "sources": [
+     "https://dive-the-world.com/diving-sites-australia-great-barrier-reef-holmes-reef.php"
+    ],
+    "summary": "A remote Coral Sea reef about 250 km east of Cairns, named after a captain whose ship sank on it, known for sharks by the dozen and walls dropping over 1 km.",
+    "visibilityMaxMeters": 40,
+    "visibilityMinMeters": 20,
+    "waterTempMaxC": 30,
+    "waterTempMinC": 25
+   },
    "id": "8afec936-59e3-5fff-9c6a-23f581562458",
    "latitude": -16.45,
    "lists": [

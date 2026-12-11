@@ -86,6 +86,36 @@
   "waterTempMinC": 18,
   "yearRound": true
  },
+ "AU|Holmes Reef": {
+  "access": [
+   "liveaboard"
+  ],
+  "commonlySeen": [
+   "Grey reef, silvertip and whitetip sharks",
+   "Potato cod",
+   "Dogtooth tuna",
+   "Napoleon wrasse",
+   "Turtles",
+   "Hammerheads (occasionally)",
+   "Flashlight fish on night dives"
+  ],
+  "current": "variable",
+  "depthMaxMeters": 38,
+  "depthMinMeters": 5,
+  "gettingThere": "Only on Coral Sea liveaboards that also visit Osprey Reef, from Cairns or Lizard Island, weather permitting.",
+  "hazards": [
+   "Currents are usually gentle but can be strong",
+   "Surface can be choppy; a fair-weather destination"
+  ],
+  "sources": [
+   "https://dive-the-world.com/diving-sites-australia-great-barrier-reef-holmes-reef.php"
+  ],
+  "summary": "A remote Coral Sea reef about 250 km east of Cairns, named after a captain whose ship sank on it, known for sharks by the dozen and walls dropping over 1 km.",
+  "visibilityMaxMeters": 40,
+  "visibilityMinMeters": 20,
+  "waterTempMaxC": 30,
+  "waterTempMinC": 25
+ },
  "AU|Julian Rocks": {
   "access": [
    "boat"
@@ -2318,6 +2348,37 @@
   "visibilityMaxMeters": 30,
   "visibilityMinMeters": 12
  },
+ "PW|Peleliu Express": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Schools of tuna, barracuda and rainbow runners",
+   "Giant groupers",
+   "Napoleon wrasse",
+   "Turtles",
+   "Rays",
+   "Whale sharks and hammerheads (less often)"
+  ],
+  "current": "strong",
+  "depthMaxMeters": 27,
+  "depthMinMeters": 9,
+  "entryNotes": "Experienced divers only. Enter off the sandy lagoon east of a WWII memorial, follow the wall with it on your right, and finish on the plateau near the Corner.",
+  "gettingThere": "About 75–90 minutes by speedboat from Koror.",
+  "hazards": [
+   "Currents can exceed 4 knots and change without warning",
+   "Possible down currents near Peleliu Corner",
+   "Stay close to the guide and carry a surface marker buoy"
+  ],
+  "level": "advanced",
+  "sources": [
+   "https://palaudiveadventures.com/peleliu-express/"
+  ],
+  "specialties": [
+   "drift"
+  ],
+  "summary": "A fast drift along Peleliu's southern reef, where open-ocean currents meet at the tip of Palau and bring in large pelagics; some divers call it the best dive in the world."
+ },
  "PW|Ulong Channel": {
   "access": [
    "boat",
@@ -2340,6 +2401,23 @@
   "summary": "A shallow passage through Palau's western barrier reef where currents funnel fish through; groupers gather to spawn April to July, with a lettuce coral garden at about 7 m.",
   "waterTempMaxC": 28,
   "waterTempMinC": 28
+ },
+ "SB|Grand Central Station": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Sharks",
+   "Trevally",
+   "Batfish",
+   "Colourful reef fish"
+  ],
+  "gettingThere": "About 20 m off the shore of Njari Island, near Gizo.",
+  "level": "open_water",
+  "sources": [
+   "https://divegizo.com/dive-site/grand-central-station/"
+  ],
+  "summary": "One of the most vibrant sites in the Solomon Islands, at the northwestern tip of the Gizo islands, where merging currents bring in sharks and big schools; over 270 fish species have been recorded on a single dive."
  },
  "SD|Sha'ab Rumi South": {
   "access": [
