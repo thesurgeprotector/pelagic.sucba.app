@@ -27,6 +27,7 @@
 # Ids are UUID v5 of "site|country_code|name" (lowercased) in NAMESPACE, so
 # the app and the database agree. Renaming a site changes its id, and dives
 # already linked to the old id lose the link: only rename before release.
+import re
 import csv, json, os, sys, uuid
 from urllib.parse import quote
 
@@ -73,6 +74,12 @@ def check_details(key, d):
         if k not in DETAIL_KEYS: fail(f"unknown key {k}")
         if not isinstance(v, DETAIL_KEYS[k]) or isinstance(v, bool) != (DETAIL_KEYS[k] is bool): fail(f"{k} has the wrong type")
     if not d.get("sources") or not all(str(u).startswith("https://") and not any(c.isspace() for c in str(u)) for u in d["sources"]): fail("needs https sources")
+    # Measurements in text are converted to feet/miles/°F in the app, so an
+    # article in front of one ("an 80 m wall" -> "an 260 ft wall") can end up wrong.
+    texts = [v for v in d.values() if isinstance(v, str)] + [t for v in d.values() if isinstance(v, list) for t in v if isinstance(t, str)]
+    for t in texts:
+        if re.search(r"\b[Aa]n? \d[\d,.]*(?:\s?[–-]\s?\d[\d,.]*)?\s?(?:km²|km|m|°C)(?![^\W\d_])", t):
+            fail(f"reword 'a/an' before a measurement: {t[:60]}")
     if not set(d.get("access", [])) <= ACCESS: fail("bad access")
     if d.get("level") and d["level"] not in LEVELS: fail("bad level")
     if not set(d.get("specialties", [])) <= SPECIALTIES: fail("bad specialties")

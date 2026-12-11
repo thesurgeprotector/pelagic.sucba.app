@@ -48,22 +48,25 @@ struct DiveSiteDetailView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 10) {
+            // A still header: the camera never moves, so the pin is drawn as
+            // an overlay at the centre. Map annotations in a scrolling page
+            // only appeared after the map was touched (Mac test, round 4).
             Map(initialPosition: .region(MKCoordinateRegion(
                 center: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude),
                 latitudinalMeters: site.pin == .area ? 40_000 : 8_000,
-                longitudinalMeters: site.pin == .area ? 40_000 : 8_000))) {
-                Annotation(site.name, coordinate: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude)) {
-                    Image(systemName: "water.waves")
-                        .font(.caption.bold())
-                        .foregroundStyle(.white)
-                        .padding(7)
-                        .background(.orange, in: Circle())
-                        .overlay(Circle().stroke(.white, lineWidth: 2))
-                        .shadow(radius: 2)
-                }
-                .annotationTitles(.hidden)
-            }
+                longitudinalMeters: site.pin == .area ? 40_000 : 8_000)),
+                interactionModes: [])
             .mapStyle(.hybrid(elevation: .realistic))
+            .overlay {
+                Image(systemName: "water.waves")
+                    .font(.caption.bold())
+                    .foregroundStyle(.white)
+                    .padding(7)
+                    .background(.orange, in: Circle())
+                    .overlay(Circle().stroke(.white, lineWidth: 2))
+                    .shadow(radius: 2)
+                    .accessibilityLabel(site.name)
+            }
             .frame(height: 220)
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             Text(site.name).font(.largeTitle.bold())
