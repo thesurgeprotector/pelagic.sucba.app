@@ -1,0 +1,1753 @@
+{
+ "checkedOn": "2026-12-11",
+ "list": {
+  "title": "SCUBA Travel: the World's Top 100 Dive Sites (reader vote, 2026)",
+  "url": "https://scubatravel.co.uk/topdiveslong.html"
+ },
+ "sites": [
+  {
+   "area": "Sipadan Island",
+   "countryCode": "MY",
+   "id": "6bb99db3-821d-56ca-b390-9c56b254f8d5",
+   "latitude": 4.1147,
+   "longitude": 118.6288,
+   "name": "Barracuda Point",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sipadan",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Sabah",
+   "types": [
+    "wall",
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Rock Islands",
+   "countryCode": "PW",
+   "id": "d4bbbab8-8daf-5642-879f-5abc73f6c461",
+   "latitude": 7.1336,
+   "longitude": 134.2203,
+   "name": "Blue Corner",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Blue_Corner",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "wall",
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Cape Bowling Green",
+   "countryCode": "AU",
+   "id": "2e5147f1-a9a7-50d0-b081-c6dd1a65e641",
+   "latitude": -19.3044,
+   "longitude": 147.6253,
+   "name": "SS Yongala",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/SS_Yongala",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Queensland",
+   "types": [
+    "wreck"
+   ]
+  },
+  {
+   "area": "Gulf of Suez",
+   "countryCode": "EG",
+   "id": "4f97dab6-e5c2-5f92-9e99-e7f011f31eb2",
+   "latitude": 27.8142,
+   "longitude": 33.92,
+   "name": "SS Thistlegorm",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/SS_Thistlegorm",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "South Sinai",
+   "types": [
+    "wreck"
+   ]
+  },
+  {
+   "area": "Ras Mohammed National Park",
+   "countryCode": "EG",
+   "id": "f8c4a7c9-e968-5737-8270-8d50860c6412",
+   "latitude": 27.7694,
+   "longitude": 34.2097,
+   "name": "Shark and Yolanda Reef",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ras_Muhammad_National_Park",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "South Sinai",
+   "types": [
+    "reef",
+    "drift",
+    "wreck"
+   ]
+  },
+  {
+   "area": "Kailua-Kona",
+   "countryCode": "US",
+   "id": "56f3f684-26d8-516b-9604-6b856ec4ee8f",
+   "latitude": 19.65,
+   "longitude": -155.9942,
+   "name": "Manta Ray Night Dive (Kona)",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kailua-Kona,_Hawaii",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Hawaii",
+   "types": [
+    "night",
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Lighthouse Reef",
+   "countryCode": "BZ",
+   "id": "73bc226c-204d-5d94-afb2-d534151e1f35",
+   "latitude": 17.3156,
+   "longitude": -87.5344,
+   "name": "Great Blue Hole",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Great_Blue_Hole",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "blue_hole",
+    "cave"
+   ]
+  },
+  {
+   "area": "Tulamben",
+   "countryCode": "ID",
+   "id": "beeff0a0-4be5-5a47-b88d-988445564a86",
+   "latitude": -8.2744,
+   "longitude": 115.5928,
+   "name": "USAT Liberty",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/USAT_Liberty",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Bali",
+   "types": [
+    "wreck"
+   ]
+  },
+  {
+   "area": "Exmouth",
+   "countryCode": "AU",
+   "id": "c870190f-e2e7-5c6f-94f5-07f047742a99",
+   "latitude": -21.9331,
+   "longitude": 114.1281,
+   "name": "Navy Pier",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Exmouth,_Western_Australia",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Western Australia",
+   "types": [
+    "pier",
+    "night"
+   ]
+  },
+  {
+   "area": "Surin Islands",
+   "countryCode": "TH",
+   "id": "2b4d5ffb-0d4c-55d9-81ec-259449db381d",
+   "latitude": 9.3628,
+   "longitude": 98.0219,
+   "name": "Richelieu Rock",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Richelieu_Rock",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Phang Nga",
+   "types": [
+    "pinnacle"
+   ]
+  },
+  {
+   "area": "Galápagos Islands",
+   "countryCode": "EC",
+   "id": "7fdc2710-3395-5415-98de-261099d488cf",
+   "latitude": 1.6675,
+   "longitude": -91.9986,
+   "name": "Darwin Island",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Darwin_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Galápagos",
+   "types": [
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Marsa Alam",
+   "countryCode": "EG",
+   "id": "597d930f-1d03-5522-8991-2909e2963d8c",
+   "latitude": 25.3092,
+   "longitude": 34.8607,
+   "name": "Elphinstone Reef",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Elphinstone_Reef",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Red Sea",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Sulu Sea",
+   "countryCode": "PH",
+   "id": "44b5e696-6535-5450-b39b-7375f7699d0b",
+   "latitude": 8.9533,
+   "longitude": 119.8675,
+   "name": "Tubbataha Reefs",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tubbataha_Reef",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Palawan",
+   "types": [
+    "reef",
+    "marine_park"
+   ]
+  },
+  {
+   "area": "Luganville, Espiritu Santo",
+   "countryCode": "VU",
+   "id": "6b647e66-3811-56b8-aaf3-5f2eae5ee267",
+   "latitude": -15.5242,
+   "longitude": 167.2352,
+   "name": "SS President Coolidge",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/SS_President_Coolidge",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Sanma",
+   "types": [
+    "wreck"
+   ]
+  },
+  {
+   "area": "Brothers Islands",
+   "countryCode": "EG",
+   "id": "75191fdf-f56f-52f3-b29c-5731a8c4d479",
+   "latitude": 26.2571,
+   "longitude": 34.7985,
+   "name": "Big Brother",
+   "pin": "nearby",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q990780",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Red Sea",
+   "types": [
+    "reef",
+    "wall"
+   ]
+  },
+  {
+   "area": "Rangiroa",
+   "countryCode": "PF",
+   "id": "bddde3fe-53d1-58f1-a52f-e3ee34a1984c",
+   "latitude": -14.973,
+   "longitude": -147.629,
+   "name": "Tiputa Pass",
+   "pin": "site",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q7809051",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Tuamotus",
+   "types": [
+    "pass",
+    "drift"
+   ]
+  },
+  {
+   "area": "Ras Mohammed National Park",
+   "countryCode": "EG",
+   "id": "5e7e1247-e6a5-5120-9846-be090108a3c2",
+   "latitude": 27.7694,
+   "longitude": 34.2097,
+   "name": "Ras Mohammed",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ras_Muhammad_National_Park",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "South Sinai",
+   "types": [
+    "reef",
+    "marine_park"
+   ]
+  },
+  {
+   "area": "Somosomo Strait, Taveuni",
+   "countryCode": "FJ",
+   "id": "114afef5-b315-5c77-a949-6ae4a8777b59",
+   "latitude": -16.777,
+   "longitude": 179.9322,
+   "name": "Great White Wall",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rainbow_Reef_(Fiji)",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Northern",
+   "types": [
+    "wall"
+   ]
+  },
+  {
+   "area": "Plaza Islands",
+   "countryCode": "EC",
+   "id": "63c0bd9d-8ccf-57bc-87d4-436223560139",
+   "latitude": -0.5833,
+   "longitude": -90.1625,
+   "name": "Gordon Rocks",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/South_Plaza_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Galápagos",
+   "types": [
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Coral Sea",
+   "countryCode": "AU",
+   "id": "799057a8-4ad8-509a-8fb4-0a32e094b7a7",
+   "latitude": -13.9081,
+   "longitude": 146.6153,
+   "name": "Osprey Reef",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Osprey_Reef",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "reef",
+    "wall"
+   ]
+  },
+  {
+   "area": "Little Cayman",
+   "countryCode": "KY",
+   "id": "ae3a07bb-bf79-5ddd-adde-d15c456294c6",
+   "latitude": 19.6833,
+   "longitude": -80.05,
+   "name": "Bloody Bay Wall",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Little_Cayman",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "wall"
+   ]
+  },
+  {
+   "area": "Umkomaas",
+   "countryCode": "ZA",
+   "id": "7a6a4c22-89b7-5aec-8dac-b619da6e839a",
+   "latitude": -30.267,
+   "longitude": 30.8873,
+   "name": "Aliwal Shoal",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Aliwal_Shoal",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "KwaZulu-Natal",
+   "types": [
+    "reef",
+    "marine_park"
+   ]
+  },
+  {
+   "area": "Ulong Island, Rock Islands",
+   "countryCode": "PW",
+   "id": "aa536ac7-188c-5d0c-bf1a-ced32fbafd15",
+   "latitude": 7.1873,
+   "longitude": 134.368,
+   "name": "Ulong Channel",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ulong_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "channel",
+    "drift"
+   ]
+  },
+  {
+   "area": "iSimangaliso Wetland Park",
+   "countryCode": "ZA",
+   "id": "ffe44162-ee33-588d-acd3-d39e2bbe5c4a",
+   "latitude": -27.5333,
+   "longitude": 32.6833,
+   "name": "Sodwana Bay",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sodwana_Bay",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "KwaZulu-Natal",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Komodo National Park",
+   "countryCode": "ID",
+   "id": "d41e59e2-987b-5abb-becf-d08c7051a4ec",
+   "latitude": -8.5433,
+   "longitude": 119.4894,
+   "name": "Castle Rock",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Komodo_National_Park",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "East Nusa Tenggara",
+   "types": [
+    "reef",
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Tofo",
+   "countryCode": "MZ",
+   "id": "3cbb3d30-3b5e-57b5-bb69-5a99dfe9098b",
+   "latitude": -23.8556,
+   "longitude": 35.5333,
+   "name": "Manta Reef",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tofo",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Inhambane",
+   "types": [
+    "reef",
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Port Sudan",
+   "countryCode": "SD",
+   "id": "85439869-7ece-5292-8c4e-355c4f56629d",
+   "latitude": 19.6019,
+   "longitude": 37.2075,
+   "name": "Sha'ab Rumi South",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Port_Sudan",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Red Sea",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Ari Atoll",
+   "countryCode": "MV",
+   "id": "f1b739f8-c843-5c06-83f9-d859f0a60318",
+   "latitude": 3.8643,
+   "longitude": 72.8339,
+   "name": "Maaya Thila",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ari_Atoll",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "pinnacle",
+    "marine_park"
+   ]
+  },
+  {
+   "area": "Dahab",
+   "countryCode": "EG",
+   "id": "04eaa647-75c9-5c11-8ebb-b1c2f27a58ef",
+   "latitude": 28.5722,
+   "longitude": 34.5374,
+   "name": "Blue Hole (Dahab)",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Blue_Hole_(Red_Sea)",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "South Sinai",
+   "types": [
+    "blue_hole"
+   ]
+  },
+  {
+   "area": "Verde Island Passage",
+   "countryCode": "PH",
+   "id": "b63a75fe-7211-54a7-ad89-8552f22336fe",
+   "latitude": 13.55,
+   "longitude": 121.0833,
+   "name": "Verde Island Drop Off",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Verde_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Batangas",
+   "types": [
+    "wall"
+   ]
+  },
+  {
+   "area": "Tutukaka Coast",
+   "countryCode": "NZ",
+   "id": "ef255d1e-ebe3-59e5-983d-5fd1fe9cff65",
+   "latitude": -35.5,
+   "longitude": 174.75,
+   "name": "Poor Knights Islands",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Poor_Knights_Islands",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Northland",
+   "types": [
+    "reef",
+    "marine_park"
+   ]
+  },
+  {
+   "area": "Raja Ampat",
+   "countryCode": "ID",
+   "id": "b1f57dc3-d118-5607-a6df-33488af93b86",
+   "latitude": -0.2333,
+   "longitude": 130.5167,
+   "name": "Blue Magic",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Raja_Ampat_Islands",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Southwest Papua",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Bikini Atoll",
+   "countryCode": "MH",
+   "id": "c5659afb-d758-5a12-8e8d-7d3c14172a48",
+   "latitude": 11.6,
+   "longitude": 165.4,
+   "name": "Bikini Atoll",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bikini_Atoll",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "atoll",
+    "wreck"
+   ]
+  },
+  {
+   "area": "Palancar Reef",
+   "countryCode": "MX",
+   "id": "c348ab07-401c-527b-a068-c6e26fa83504",
+   "latitude": 20.3439,
+   "longitude": -87.0261,
+   "name": "Palancar Bricks",
+   "pin": "nearby",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q7126677",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Quintana Roo",
+   "types": [
+    "wall"
+   ]
+  },
+  {
+   "area": "Sipadan Island",
+   "countryCode": "MY",
+   "id": "f161c983-c101-590c-8d11-a3db642d45f9",
+   "latitude": 4.1147,
+   "longitude": 118.6288,
+   "name": "South Point",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sipadan",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Sabah",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Straits of Tiran",
+   "countryCode": "EG",
+   "id": "348e8b27-3205-5696-8470-b33c481862c9",
+   "latitude": 28.0088,
+   "longitude": 34.4733,
+   "name": "Jackson Reef",
+   "pin": "site",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q14212223",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "South Sinai",
+   "types": [
+    "reef",
+    "wall",
+    "wreck"
+   ]
+  },
+  {
+   "area": "Galápagos Islands",
+   "countryCode": "EC",
+   "id": "c460eab4-20d7-5c03-b68d-c275168f2d62",
+   "latitude": 1.3825,
+   "longitude": -91.815,
+   "name": "Wolf Island",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Wolf_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Galápagos",
+   "types": [
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Chuuk Lagoon",
+   "countryCode": "FM",
+   "id": "18dc0e5f-9812-5e76-be8b-5f46b4334089",
+   "latitude": 7.415,
+   "longitude": 151.735,
+   "name": "San Francisco Maru",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chuuk_Lagoon",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Chuuk",
+   "types": [
+    "wreck"
+   ]
+  },
+  {
+   "area": "Raja Ampat",
+   "countryCode": "ID",
+   "id": "846be5a2-a760-5ad5-8893-6f5ebd5c1f74",
+   "latitude": -0.2333,
+   "longitude": 130.5167,
+   "name": "Magic Mountain",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Raja_Ampat_Islands",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Southwest Papua",
+   "types": [
+    "seamount"
+   ]
+  },
+  {
+   "area": "Bunaken National Park",
+   "countryCode": "ID",
+   "id": "14123a1c-9106-51c4-b916-84653a286c95",
+   "latitude": 1.6667,
+   "longitude": 124.65,
+   "name": "Bunaken",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bunaken_National_Park",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "North Sulawesi",
+   "types": [
+    "drift",
+    "marine_park"
+   ]
+  },
+  {
+   "area": "Sipadan Island",
+   "countryCode": "MY",
+   "id": "30e29d72-01c1-5bef-881b-a510cde5a706",
+   "latitude": 4.1147,
+   "longitude": 118.6288,
+   "name": "Sipadan Drop Off",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sipadan",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Sabah",
+   "types": [
+    "wall"
+   ]
+  },
+  {
+   "area": "Apo Reef Natural Park",
+   "countryCode": "PH",
+   "id": "c8dd5937-d15f-5fb0-b8c9-bf5deb99214b",
+   "latitude": 12.7,
+   "longitude": 120.4833,
+   "name": "Apo Reef",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Apo_Reef",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Occidental Mindoro",
+   "types": [
+    "reef",
+    "marine_park"
+   ]
+  },
+  {
+   "area": "Southern Red Sea",
+   "countryCode": "EG",
+   "id": "395af53e-f203-54fd-bb39-a594bb895eeb",
+   "latitude": 24.9347,
+   "longitude": 35.8678,
+   "name": "Daedalus Reef",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Daedalus_Reef",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Red Sea",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Ribbon Reefs",
+   "countryCode": "AU",
+   "id": "ddd643eb-0ec8-5caa-bad8-a6b11daf9bee",
+   "latitude": -14.6642,
+   "longitude": 145.6636,
+   "name": "Cod Hole",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cod_Hole",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Queensland",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Tulum",
+   "countryCode": "MX",
+   "id": "c44dbcef-c484-56f1-b3e6-0889daff9d13",
+   "latitude": 20.3247,
+   "longitude": -87.3919,
+   "name": "Dos Ojos",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dos_Ojos_Cenote",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Quintana Roo",
+   "types": [
+    "cenote",
+    "cave"
+   ]
+  },
+  {
+   "area": "Sharm El Sheikh",
+   "countryCode": "EG",
+   "id": "d126c842-5633-59d5-a593-672943093cf5",
+   "latitude": 28.0039,
+   "longitude": 34.4653,
+   "name": "Straits of Tiran",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Strait_of_Tiran",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "South Sinai",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Komodo National Park",
+   "countryCode": "ID",
+   "id": "1624b830-5174-5c1f-a815-718e055a1337",
+   "latitude": -8.5433,
+   "longitude": 119.4894,
+   "name": "Batu Bolong",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Komodo_National_Park",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "East Nusa Tenggara",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Mindoro",
+   "countryCode": "PH",
+   "id": "5e597cf9-f3a2-5164-a654-eb128ce2f522",
+   "latitude": 13.5,
+   "longitude": 120.9542,
+   "name": "Puerto Galera",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Puerto_Galera",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Oriental Mindoro",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Zanzibar",
+   "countryCode": "TZ",
+   "id": "5a4a005f-da8c-50ed-974a-24e78001457d",
+   "latitude": -5.8206,
+   "longitude": 39.3839,
+   "name": "Mnemba Island",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mnemba_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Cozumel",
+   "countryCode": "MX",
+   "id": "28ded88c-8ebe-5fca-aa4f-60eb13e6d669",
+   "latitude": 20.42,
+   "longitude": -86.92,
+   "name": "Punta Sur (Devil's Throat)",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cozumel",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Quintana Roo",
+   "types": [
+    "wall",
+    "cave"
+   ]
+  },
+  {
+   "area": "Soufrière-Scotts Head Marine Reserve",
+   "countryCode": "DM",
+   "id": "5b56a59c-996b-528f-acea-042acfb4d8a7",
+   "latitude": 15.2125,
+   "longitude": -61.3667,
+   "name": "Scotts Head Pinnacle",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Scotts_Head,_Dominica",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "pinnacle"
+   ]
+  },
+  {
+   "area": "South West Rocks",
+   "countryCode": "AU",
+   "id": "a338654a-f45f-52c8-aaa6-9b8267c84a9e",
+   "latitude": -30.9318,
+   "longitude": 153.1012,
+   "name": "Fish Rock Cave",
+   "pin": "site",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q21942326",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "New South Wales",
+   "types": [
+    "cave"
+   ]
+  },
+  {
+   "area": "San Benedicto Island, Revillagigedo Islands",
+   "countryCode": "MX",
+   "id": "43b70e85-cd90-507a-92b3-7962d1107f20",
+   "latitude": 19.3044,
+   "longitude": -110.8144,
+   "name": "The Boiler",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Isla_San_Benedicto",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Colima",
+   "types": [
+    "pinnacle",
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Fakarava",
+   "countryCode": "PF",
+   "id": "22dc0e0d-15dc-5860-94cb-4ac11f2c5b19",
+   "latitude": -16.3103,
+   "longitude": -145.6246,
+   "name": "Garuae Pass",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fakarava",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Tuamotus",
+   "types": [
+    "pass",
+    "drift"
+   ]
+  },
+  {
+   "area": "Rinca, Komodo National Park",
+   "countryCode": "ID",
+   "id": "5a57c9b9-9876-5e72-ae49-4e9d209c6641",
+   "latitude": -8.7,
+   "longitude": 119.68,
+   "name": "Cannibal Rock",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rinca",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "East Nusa Tenggara",
+   "types": [
+    "seamount"
+   ]
+  },
+  {
+   "area": "Larnaca",
+   "countryCode": "CY",
+   "id": "0f6550d6-5d1f-5359-98e5-02a4a7494f09",
+   "latitude": 34.8894,
+   "longitude": 33.6508,
+   "name": "Zenobia",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/MS_Zenobia",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "wreck"
+   ]
+  },
+  {
+   "area": "Wakatobi National Park",
+   "countryCode": "ID",
+   "id": "aa262a46-ccd0-511c-9ffa-86194510a8a9",
+   "latitude": -5.7,
+   "longitude": 124.0,
+   "name": "Wakatobi",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Wakatobi_National_Park",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Southeast Sulawesi",
+   "types": [
+    "reef",
+    "marine_park"
+   ]
+  },
+  {
+   "area": "Derawan Islands",
+   "countryCode": "ID",
+   "id": "34959674-7984-53fe-b181-b256f5f0ec69",
+   "latitude": 2.0856,
+   "longitude": 118.3997,
+   "name": "Sangalaki Island",
+   "pin": "nearby",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q19731182",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "East Kalimantan",
+   "types": [
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Similan Islands",
+   "countryCode": "TH",
+   "id": "315263b5-2a91-5616-886c-2978474050de",
+   "latitude": 8.6525,
+   "longitude": 97.6408,
+   "name": "East of Eden",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Similan_Islands",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Phang Nga",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Cocos Island",
+   "countryCode": "CR",
+   "id": "c4918043-e773-509e-afc0-601b65dc5651",
+   "latitude": 5.5281,
+   "longitude": -87.0611,
+   "name": "Alcyone",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cocos_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Puntarenas",
+   "types": [
+    "seamount",
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Gizo",
+   "countryCode": "SB",
+   "id": "dad7b8e0-c8c3-5b61-8fed-dabbb4e524a8",
+   "latitude": -8.1,
+   "longitude": 156.85,
+   "name": "Grand Central Station",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gizo,_Solomon_Islands",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Western",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Maui",
+   "countryCode": "US",
+   "id": "83b522a9-001d-5f6f-af07-4feb010e5300",
+   "latitude": 20.6308,
+   "longitude": -156.4953,
+   "name": "Molokini Crater",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Molokini",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Hawaii",
+   "types": [
+    "wall"
+   ]
+  },
+  {
+   "area": "Malpelo Fauna and Flora Sanctuary",
+   "countryCode": "CO",
+   "id": "f6a4baae-9d24-5fcf-a8c9-752e45be3685",
+   "latitude": 4.0028,
+   "longitude": -81.6089,
+   "name": "Malpelo Island",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Malpelo_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Chuuk Lagoon",
+   "countryCode": "FM",
+   "id": "dd2a41a0-11a5-5a94-8acb-b9691939ed92",
+   "latitude": 7.3467,
+   "longitude": 151.89,
+   "name": "Fujikawa Maru",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fujikawa_Maru",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Chuuk",
+   "types": [
+    "wreck"
+   ]
+  },
+  {
+   "area": "Thingvellir National Park",
+   "countryCode": "IS",
+   "id": "cbb79749-f22f-5d7f-a0a5-48588fa7f956",
+   "latitude": 64.2547,
+   "longitude": -21.1189,
+   "name": "Silfra",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Silfra",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "fissure",
+    "fresh_water"
+   ]
+  },
+  {
+   "area": "Scapa Flow, Orkney",
+   "countryCode": "GB",
+   "id": "09127e7e-2f7b-5cb7-a330-b7af39dfb2d6",
+   "latitude": 58.9,
+   "longitude": -3.05,
+   "name": "Tabarka",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Scapa_Flow",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Scotland",
+   "types": [
+    "wreck"
+   ]
+  },
+  {
+   "area": "Cocos Island",
+   "countryCode": "CR",
+   "id": "1a52b3ef-6bdc-501e-a681-2592493118dd",
+   "latitude": 5.5281,
+   "longitude": -87.0611,
+   "name": "Dirty Rock",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cocos_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Puntarenas",
+   "types": [
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Vamizi Island, Quirimbas Archipelago",
+   "countryCode": "MZ",
+   "id": "8f680b4b-163e-54ac-8c75-804d48188e4d",
+   "latitude": -11.0177,
+   "longitude": 40.6977,
+   "name": "Neptune's Arm",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Vamizi_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Cabo Delgado",
+   "types": [
+    "pinnacle"
+   ]
+  },
+  {
+   "area": "Mu Ko Lanta National Park",
+   "countryCode": "TH",
+   "id": "216d965d-cce7-530d-9caa-4a74521eb020",
+   "latitude": 7.484,
+   "longitude": 99.099,
+   "name": "Hin Muang",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mu_Ko_Lanta_National_Park",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Krabi",
+   "types": [
+    "pinnacle",
+    "wall"
+   ]
+  },
+  {
+   "area": "Half Moon Caye, Lighthouse Reef",
+   "countryCode": "BZ",
+   "id": "ddd3e897-e620-597e-8afe-d7317537740a",
+   "latitude": 17.2047,
+   "longitude": -87.5364,
+   "name": "Half Moon Wall",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Half_Moon_Caye",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "wall"
+   ]
+  },
+  {
+   "area": "Christmas Island",
+   "countryCode": "CX",
+   "id": "5c01a8a1-bf98-5c36-8efd-8dcb7fb25a83",
+   "latitude": -10.42,
+   "longitude": 105.68,
+   "name": "Perpendicular Wall",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Christmas_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "wall"
+   ]
+  },
+  {
+   "area": "Bikini Atoll",
+   "countryCode": "MH",
+   "id": "7174d908-e7cd-5b4b-8a88-37194143b1fb",
+   "latitude": 11.5814,
+   "longitude": 165.4986,
+   "name": "USS Saratoga",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/USS_Saratoga_(CV-3)",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "wreck"
+   ]
+  },
+  {
+   "area": "St. John's Reefs",
+   "countryCode": "EG",
+   "id": "c12592da-4335-522b-9889-33f062a95cf8",
+   "latitude": 23.4878,
+   "longitude": 35.8439,
+   "name": "St Johns",
+   "pin": "nearby",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q66556144",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Red Sea",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Ċirkewwa",
+   "countryCode": "MT",
+   "id": "2b813439-61e9-55ce-99ec-fc44b3431412",
+   "latitude": 35.9865,
+   "longitude": 14.3339,
+   "name": "Ċirkewwa",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/%C4%8Airkewwa",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "wreck",
+    "reef"
+   ]
+  },
+  {
+   "area": "Brothers Islands",
+   "countryCode": "EG",
+   "id": "c5ed9626-c151-5855-bdc4-e38695bf24db",
+   "latitude": 26.2571,
+   "longitude": 34.7985,
+   "name": "Little Brother",
+   "pin": "nearby",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q990780",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Red Sea",
+   "types": [
+    "reef",
+    "wall"
+   ]
+  },
+  {
+   "area": "Revillagigedo Islands",
+   "countryCode": "MX",
+   "id": "6eec0f5a-9078-5593-8485-ea62a9a5efa5",
+   "latitude": 18.9972,
+   "longitude": -112.065,
+   "name": "Roca Partida",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Roca_Partida",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Colima",
+   "types": [
+    "pinnacle",
+    "pelagics"
+   ]
+  },
+  {
+   "area": "North Sound",
+   "countryCode": "KY",
+   "id": "bfc54f81-8725-573c-97b3-13de6f2f6415",
+   "latitude": 19.3757,
+   "longitude": -81.3048,
+   "name": "Stingray City",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Stingray_City,_Grand_Cayman",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "sandbar"
+   ]
+  },
+  {
+   "area": "Ribbon Reefs",
+   "countryCode": "AU",
+   "id": "3e0069c4-2a98-5efb-8e8e-c5d95e589a57",
+   "latitude": -14.6689,
+   "longitude": 145.4594,
+   "name": "Pixie Pinnacle",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lizard_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Queensland",
+   "types": [
+    "pinnacle"
+   ]
+  },
+  {
+   "area": "Abu Nuhas, Gulf of Suez",
+   "countryCode": "EG",
+   "id": "ed4b0c91-1f8e-517a-8b9a-9d17155bc307",
+   "latitude": 27.575,
+   "longitude": 33.93,
+   "name": "Ghiannis D",
+   "pin": "nearby",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q335216",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Red Sea",
+   "types": [
+    "wreck"
+   ]
+  },
+  {
+   "area": "Peleliu",
+   "countryCode": "PW",
+   "id": "608a93e3-64aa-5e55-9a8c-4de05e758c95",
+   "latitude": 7.0125,
+   "longitude": 134.2503,
+   "name": "Peleliu Express",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Peleliu",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "wall",
+    "drift"
+   ]
+  },
+  {
+   "area": "Shelly Beach",
+   "countryCode": "ZA",
+   "id": "817ecd03-d279-5975-ab32-32064b5b29df",
+   "latitude": -30.8769,
+   "longitude": 30.4586,
+   "name": "Protea Banks",
+   "pin": "nearby",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q794520",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "KwaZulu-Natal",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Wolf Island",
+   "countryCode": "EC",
+   "id": "e5ca5acc-0f88-52c8-8bd3-8e11db4235da",
+   "latitude": 1.3825,
+   "longitude": -91.815,
+   "name": "Landslide",
+   "pin": "nearby",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Wolf_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Galápagos",
+   "types": [
+    "pelagics"
+   ]
+  },
+  {
+   "area": "Cocos Island",
+   "countryCode": "CR",
+   "id": "60da19b6-564a-5bcc-9fd6-aa0b1303700b",
+   "latitude": 5.5281,
+   "longitude": -87.0611,
+   "name": "Dos Amigos Pequeña",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Cocos_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Puntarenas",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Somosomo Strait, Taveuni",
+   "countryCode": "FJ",
+   "id": "f064d26f-718d-5c72-8927-8cc9e238ab79",
+   "latitude": -16.777,
+   "longitude": 179.9322,
+   "name": "Rainbow Reef",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rainbow_Reef_(Fiji)",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Northern",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Lord Howe Island",
+   "countryCode": "AU",
+   "id": "0022c805-63bb-54f4-bd91-6281218e1c2e",
+   "latitude": -31.7542,
+   "longitude": 159.2517,
+   "name": "Ball's Pyramid",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ball's_Pyramid",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "New South Wales",
+   "types": [
+    "pinnacle"
+   ]
+  },
+  {
+   "area": "Sodwana Bay",
+   "countryCode": "ZA",
+   "id": "bb05ff60-e81f-5919-b89e-36deff316882",
+   "latitude": -27.5333,
+   "longitude": 32.6833,
+   "name": "Seven Mile Reef",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sodwana_Bay",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "KwaZulu-Natal",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Los Roques Archipelago National Park",
+   "countryCode": "VE",
+   "id": "29c3bdfe-dbef-5b77-93a2-f23cda9168c4",
+   "latitude": 11.8575,
+   "longitude": -66.7575,
+   "name": "Los Roques",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Los_Roques_Archipelago",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "reef",
+    "marine_park"
+   ]
+  },
+  {
+   "area": "Straits of Tiran",
+   "countryCode": "EG",
+   "id": "e274cdf0-f176-51c4-97be-177091e5e006",
+   "latitude": 27.9929,
+   "longitude": 34.4602,
+   "name": "The Canyon (Thomas Reef)",
+   "pin": "site",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q14221722",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "South Sinai",
+   "types": [
+    "reef",
+    "wall"
+   ]
+  },
+  {
+   "area": "Byron Bay",
+   "countryCode": "AU",
+   "id": "52ac7de0-11dd-5c79-a12b-8b274709d302",
+   "latitude": -28.6114,
+   "longitude": 153.629,
+   "name": "Julian Rocks",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Julian_Rocks",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "New South Wales",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Coral Sea",
+   "countryCode": "AU",
+   "id": "8afec936-59e3-5fff-9c6a-23f581562458",
+   "latitude": -16.45,
+   "longitude": 148.0,
+   "name": "Holmes Reef",
+   "pin": "nearby",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q21909353",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "reef",
+    "wall",
+    "cave"
+   ]
+  },
+  {
+   "area": "Jardines de la Reina National Park",
+   "countryCode": "CU",
+   "id": "e36461b1-aaff-54cf-a9a2-7bca3cb8da32",
+   "latitude": 20.8167,
+   "longitude": -78.9167,
+   "name": "Jardines de la Reina",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Jardines_de_la_Reina",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "reef",
+    "marine_park"
+   ]
+  },
+  {
+   "area": "Grand Cayman",
+   "countryCode": "KY",
+   "id": "feb881fc-8167-5d1e-825f-1aeb952d53b1",
+   "latitude": 19.33,
+   "longitude": -81.24,
+   "name": "Shark Alley",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Grand_Cayman",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Fernando de Noronha",
+   "countryCode": "BR",
+   "id": "318cd11f-c887-5767-a1d2-eadaef8f161c",
+   "latitude": -3.855,
+   "longitude": -32.425,
+   "name": "Pedras Secas",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fernando_de_Noronha",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Pernambuco",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Kadavu Island",
+   "countryCode": "FJ",
+   "id": "988ee4d2-e346-5584-8597-1ec48a60f66f",
+   "latitude": -19.05,
+   "longitude": 178.25,
+   "name": "Split Rock",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kadavu_Island",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Eastern",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Barra",
+   "countryCode": "MZ",
+   "id": "9867ae9d-4d4e-553b-acf6-6baa644c80b0",
+   "latitude": -23.865,
+   "longitude": 35.3833,
+   "name": "Barra Reef",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Inhambane",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Inhambane",
+   "types": [
+    "reef"
+   ]
+  },
+  {
+   "area": "Aldabra",
+   "countryCode": "SC",
+   "id": "1113a19b-ffdc-5c34-870b-5be0f6d48b3c",
+   "latitude": -9.4167,
+   "longitude": 46.35,
+   "name": "Aldabra Atoll",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Aldabra",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "atoll",
+    "marine_park"
+   ]
+  },
+  {
+   "area": "Milne Bay",
+   "countryCode": "PG",
+   "id": "9e066423-df10-5c1b-a72e-02a36206f12b",
+   "latitude": -10.25,
+   "longitude": 150.0,
+   "name": "Paradise Point",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Milne_Bay_Province",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "Milne Bay",
+   "types": [
+    "wall"
+   ]
+  },
+  {
+   "area": "Hienghène",
+   "countryCode": "NC",
+   "id": "b1f5c13d-9136-5693-a936-3936f2c67b46",
+   "latitude": -20.6833,
+   "longitude": 164.9333,
+   "name": "La Cathédrale",
+   "pin": "area",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hiengh%C3%A8ne",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "North Province",
+   "types": [
+    "wall",
+    "cave"
+   ]
+  },
+  {
+   "area": "Kralendijk",
+   "countryCode": "BQ",
+   "id": "cf082125-158f-5271-a5fb-8a19a929de54",
+   "latitude": 12.1039,
+   "longitude": -68.2895,
+   "name": "Hilma Hooker",
+   "pin": "site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hilma_Hooker",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "wreck"
+   ]
+  },
+  {
+   "area": "Fesdhoo, Ari Atoll",
+   "countryCode": "MV",
+   "id": "5224ad45-6466-5987-8e19-6b99d612af83",
+   "latitude": 4.0071,
+   "longitude": 72.8109,
+   "name": "Manta Night Dive (Fesdhoo)",
+   "pin": "nearby",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q31871165",
+    "https://scubatravel.co.uk/topdiveslong.html"
+   ],
+   "state": "",
+   "types": [
+    "night",
+    "pelagics"
+   ]
+  }
+ ],
+ "version": 1
+}

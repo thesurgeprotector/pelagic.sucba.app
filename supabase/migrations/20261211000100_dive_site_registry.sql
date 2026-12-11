@@ -1,0 +1,27 @@
+-- Dive site registry: columns for the starter list and the site page.
+--
+-- The app bundles the same rows (PelagicKit Resources/DiveSites.json), so
+-- site search and site pages work offline. Both come from
+-- scripts/dive-sites/make-dive-sites.py; ids are UUID v5 of
+-- "site|country_code|name", the same in both places. See docs/dive-sites.md.
+
+alter table public.dive_sites
+  -- State, province or region, e.g. "Queensland". `region` holds the area
+  -- (island, reef system, park), the same as DiveLocation.region.
+  add column state_region  text,
+  -- How close the pin is to the dive: the site itself, the island or reef
+  -- it is on, or only the town, park or region.
+  add column pin_precision text not null default 'site' check (pin_precision in ('site', 'nearby', 'area')),
+  -- SiteType raw values in PelagicKit (reef, wall, wreck, drift, ...).
+  add column site_types    text[] not null default '{}',
+  -- URLs backing the pin and the listing.
+  add column sources       jsonb not null default '[]'::jsonb check (jsonb_typeof(sources) = 'array'),
+  add column verified_on   date;
+
+-- Approved sites are public reference data: readable signed out too, like
+-- the gear catalog. Signed-in divers still see their own pending submissions
+-- through "sites: read approved or own".
+create policy "sites: read approved (signed out)" on public.dive_sites for select to anon
+  using (status = 'approved');
+
+grant select on public.dive_sites to anon;

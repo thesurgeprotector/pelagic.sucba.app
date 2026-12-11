@@ -1,0 +1,266 @@
+import Foundation
+
+/// What kind of dive a site is. Raw values match `site_types` in
+/// `public.dive_sites` and the `types` column of scripts/dive-sites/sites.csv.
+public enum SiteType: String, Codable, Sendable, CaseIterable {
+    case reef, wall, wreck, drift, pinnacle, seamount, cave, cenote
+    case blueHole = "blue_hole"
+    case fissure
+    case freshWater = "fresh_water"
+    case night, pelagics, pier, channel, pass, atoll
+    case marinePark = "marine_park"
+    case sandbar
+
+    public var title: String {
+        switch self {
+        case .reef: String(localized: "Reef")
+        case .wall: String(localized: "Wall")
+        case .wreck: String(localized: "Wreck")
+        case .drift: String(localized: "Drift")
+        case .pinnacle: String(localized: "Pinnacle")
+        case .seamount: String(localized: "Seamount")
+        case .cave: String(localized: "Cave")
+        case .cenote: String(localized: "Cenote")
+        case .blueHole: String(localized: "Blue hole")
+        case .fissure: String(localized: "Fissure")
+        case .freshWater: String(localized: "Fresh water")
+        case .night: String(localized: "Night")
+        case .pelagics: String(localized: "Big animals")
+        case .pier: String(localized: "Pier")
+        case .channel: String(localized: "Channel")
+        case .pass: String(localized: "Pass")
+        case .atoll: String(localized: "Atoll")
+        case .marinePark: String(localized: "Marine park")
+        case .sandbar: String(localized: "Sandbar")
+        }
+    }
+
+    /// SF Symbol for the type's pill.
+    public var symbol: String {
+        switch self {
+        case .reef: "leaf"
+        case .wall: "arrow.down.to.line"
+        case .wreck: "ferry"
+        case .drift: "wind"
+        case .pinnacle, .seamount: "mountain.2"
+        case .cave, .cenote, .fissure: "circle.dotted"
+        case .blueHole: "circle.circle"
+        case .freshWater: "drop"
+        case .night: "moon.stars"
+        case .pelagics: "fish"
+        case .pier: "building.columns"
+        case .channel, .pass: "arrow.left.and.right"
+        case .atoll: "circle.dashed"
+        case .marinePark: "checkmark.shield"
+        case .sandbar: "beach.umbrella"
+        }
+    }
+}
+
+/// How close a registry pin is to where you dive.
+public enum PinPrecision: String, Codable, Sendable {
+    /// The site's own coordinates.
+    case site
+    /// The island or reef the site is on.
+    case nearby
+    /// Only the town, park or region the site is in.
+    case area
+
+    public var note: String? {
+        switch self {
+        case .site: nil
+        case .nearby: String(localized: "The pin marks the island or reef this site is on, not the exact entry point.")
+        case .area: String(localized: "The pin marks the area this site is in. The exact spot isn't known yet.")
+        }
+    }
+}
+
+/// A site in the shared dive site registry.
+public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable {
+    public var id: UUID
+    public var name: String
+    /// Island, reef system, park or town, e.g. "Sipadan Island".
+    public var area: String
+    /// State, province or region, e.g. "Sabah" ("" when not set).
+    public var state: String
+    /// ISO 3166-1 alpha-2, e.g. "MY".
+    public var countryCode: String
+    public var latitude: Double
+    public var longitude: Double
+    public var pin: PinPrecision
+    public var types: [SiteType]
+    /// URLs backing the pin and the listing.
+    public var sources: [String]
+
+    public init(id: UUID, name: String, area: String = "", state: String = "", countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = []) {
+        self.id = id
+        self.name = name
+        self.area = area
+        self.state = state
+        self.countryCode = countryCode
+        self.latitude = latitude
+        self.longitude = longitude
+        self.pin = pin
+        self.types = types
+        self.sources = sources
+    }
+
+    public var coordinate: Coordinate { Coordinate(latitude: latitude, longitude: longitude) }
+
+    public func countryName(locale: Locale = .current) -> String {
+        Countries.name(for: countryCode, locale: locale) ?? countryCode
+    }
+
+    /// "Area, State, Country", skipping blanks and an area that repeats the name.
+    public func placeDescription(locale: Locale = .current) -> String {
+        var parts = [area, state, countryName(locale: locale)].filter { !$0.isEmpty }
+        if parts.first.map({ DiveSites.key($0) == DiveSites.key(name) }) == true { parts.removeFirst() }
+        return parts.joined(separator: ", ")
+    }
+
+    /// The dive location a diver gets by choosing this site: name, link,
+    /// pin, area, state and country.
+    public func location(locale: Locale = .current) -> DiveLocation {
+        DiveLocation(
+            siteName: name,
+            siteID: id,
+            coordinate: coordinate,
+            country: countryName(locale: locale),
+            stateOrRegion: state.isEmpty ? nil : state,
+            region: area == name ? "" : area,
+            countryCode: countryCode
+        )
+    }
+}
+
+/// The shared dive site registry. The app bundles the approved sites
+/// (Resources/DiveSites.json, generated by scripts/dive-sites/make-dive-sites.py)
+/// so search and site pages work with no signal.
+public struct DiveSiteRegistry: DiveSiteSource {
+    public struct ListSource: Codable, Sendable, Equatable {
+        public var title: String
+        public var url: String
+    }
+
+    public let sites: [RegistrySite]
+    /// Where the starter list came from.
+    public let list: ListSource?
+    /// When the pins and sources were last checked (yyyy-MM-dd).
+    public let checkedOn: String?
+    private let byID: [UUID: RegistrySite]
+
+    public init(sites: [RegistrySite], list: ListSource? = nil, checkedOn: String? = nil) {
+        self.sites = sites
+        self.list = list
+        self.checkedOn = checkedOn
+        self.byID = Dictionary(sites.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+    }
+
+    // MARK: Loading
+
+    public enum LoadError: Error { case missing, unreadable }
+
+    private struct File: Codable {
+        var version: Int
+        var checkedOn: String?
+        var list: ListSource?
+        var sites: [RegistrySite]
+    }
+
+    public static func decode(_ data: Data) throws -> DiveSiteRegistry {
+        guard let file = try? JSONDecoder().decode(File.self, from: data) else { throw LoadError.unreadable }
+        return DiveSiteRegistry(sites: file.sites, list: file.list, checkedOn: file.checkedOn)
+    }
+
+    public static func loadBundled() throws -> DiveSiteRegistry {
+        guard let url = Bundle.module.url(forResource: "DiveSites", withExtension: "json") else { throw LoadError.missing }
+        guard let data = try? Data(contentsOf: url) else { throw LoadError.unreadable }
+        return try decode(data)
+    }
+
+    /// The bundled registry, loaded once. Empty if the file can't be read.
+    public static let bundled: DiveSiteRegistry = (try? loadBundled()) ?? DiveSiteRegistry(sites: [])
+
+    // MARK: Ids
+
+    /// Fixed namespace; must match scripts/dive-sites/make-dive-sites.py.
+    static let namespace = UUID(uuidString: "0b7e3f52-6c1d-5a4e-9f80-2d6c4b1a7e93")!
+
+    /// UUID v5 of "site|country code|name" lowercased: the id the script
+    /// gives the row, on every platform.
+    public static func id(countryCode: String, name: String) -> UUID {
+        UUIDv5.make(namespace: namespace, name: "site|\(countryCode)|\(name)".lowercased())
+    }
+
+    // MARK: Lookup
+
+    public func site(id: UUID) -> RegistrySite? { byID[id] }
+
+    /// Sites whose name, area, state or country matches every word typed,
+    /// ignoring case and accents. Name matches come first, then the rest,
+    /// each alphabetical. Empty text lists every site.
+    public func searchSites(_ text: String, locale: Locale = .current) -> [RegistrySite] {
+        let words = Countries.fold(text).split(whereSeparator: { $0.isWhitespace || $0 == "," }).map(String.init)
+        let sorted = sites.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        guard !words.isEmpty else { return sorted }
+        let matches = sorted.filter { site in
+            let haystack = Countries.fold([site.name, site.area, site.state, site.countryName(locale: locale), site.countryCode].joined(separator: " "))
+            return words.allSatisfy { haystack.contains($0) }
+        }
+        let inName = matches.filter { site in words.allSatisfy { Countries.fold(site.name).contains($0) } }
+        return inName + matches.filter { !inName.contains($0) }
+    }
+
+    /// Sites near a point, nearest first.
+    public func nearestSites(to point: Coordinate, limit: Int = 5, radiusMeters: Double = 50_000) -> [(site: RegistrySite, meters: Double)] {
+        sites.map { ($0, DiveSites.distanceMeters(point, $0.coordinate)) }
+            .filter { $0.1 <= radiusMeters }
+            .sorted { $0.1 < $1.1 }
+            .prefix(limit)
+            .map { (site: $0.0, meters: $0.1) }
+    }
+
+    /// Sites grouped by country, countries and sites alphabetical.
+    public func byCountry(_ sites: [RegistrySite]? = nil, locale: Locale = .current) -> [(country: Country, sites: [RegistrySite])] {
+        let groups = Dictionary(grouping: sites ?? self.sites, by: \.countryCode)
+        return groups.map { code, list in
+            (country: Country(code: code, name: Countries.name(for: code, locale: locale) ?? code),
+             sites: list.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending })
+        }
+        .sorted { $0.country.name.localizedStandardCompare($1.country.name) == .orderedAscending }
+    }
+
+    // MARK: DiveSiteSource
+
+    public func search(_ text: String) -> [DiveSiteOption] {
+        searchSites(text).map { DiveSiteOption(location: $0.location(), origin: .registry) }
+    }
+
+    public func nearest(to point: Coordinate, limit: Int, radiusMeters: Double) -> [(site: DiveSiteOption, meters: Double)] {
+        nearestSites(to: point, limit: limit, radiusMeters: radiusMeters)
+            .map { (site: DiveSiteOption(location: $0.site.location(), origin: .registry), meters: $0.meters) }
+    }
+
+    // MARK: Dives at a site
+
+    /// The diver's dives at a site, newest first: dives linked to it, and
+    /// unlinked dives with the same name (ignoring case and spaces).
+    public static func dives(at site: RegistrySite, in dives: [DiveLog]) -> [DiveLog] {
+        let key = DiveSites.key(site.name)
+        return dives.filter { dive in
+            if let linked = dive.location.siteID { return linked == site.id }
+            return DiveSites.key(dive.location.siteName) == key
+        }
+        .sorted { $0.startTime > $1.startTime }
+    }
+
+    /// The registry site a dive points at, by link, else by an exact name
+    /// match when only one site has that name.
+    public func site(for location: DiveLocation) -> RegistrySite? {
+        if let id = location.siteID, let linked = site(id: id) { return linked }
+        let key = DiveSites.key(location.siteName)
+        guard !key.isEmpty else { return nil }
+        let named = sites.filter { DiveSites.key($0.name) == key }
+        return named.count == 1 ? named[0] : nil
+    }
+}

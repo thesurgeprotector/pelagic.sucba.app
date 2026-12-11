@@ -1,0 +1,101 @@
+rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types
+1,Barracuda Point,Sipadan Island,Sabah,MY,4.1147,118.6288,nearby,Sipadan,wall;pelagics
+2,Blue Corner,Rock Islands,,PW,7.1336,134.2203,site,Blue Corner,wall;pelagics
+3,SS Yongala,Cape Bowling Green,Queensland,AU,-19.3044,147.6253,site,SS Yongala,wreck
+4,SS Thistlegorm,Gulf of Suez,South Sinai,EG,27.8142,33.9200,site,SS Thistlegorm,wreck
+5,Shark and Yolanda Reef,Ras Mohammed National Park,South Sinai,EG,27.7694,34.2097,area,Ras Muhammad National Park,reef;drift;wreck
+6,Manta Ray Night Dive (Kona),Kailua-Kona,Hawaii,US,19.6500,-155.9942,area,"Kailua-Kona, Hawaii",night;pelagics
+7,Great Blue Hole,Lighthouse Reef,,BZ,17.3156,-87.5344,site,Great Blue Hole,blue_hole;cave
+8,USAT Liberty,Tulamben,Bali,ID,-8.2744,115.5928,site,USAT Liberty,wreck
+9,Navy Pier,Exmouth,Western Australia,AU,-21.9331,114.1281,area,"Exmouth, Western Australia",pier;night
+10,Richelieu Rock,Surin Islands,Phang Nga,TH,9.3628,98.0219,site,Richelieu Rock,pinnacle
+11,Darwin Island,Galápagos Islands,Galápagos,EC,1.6675,-91.9986,nearby,Darwin Island,pelagics
+12,Elphinstone Reef,Marsa Alam,Red Sea,EG,25.3092,34.8607,site,Elphinstone Reef,reef
+13,Tubbataha Reefs,Sulu Sea,Palawan,PH,8.9533,119.8675,area,Tubbataha Reef,reef;marine_park
+14,SS President Coolidge,"Luganville, Espiritu Santo",Sanma,VU,-15.5242,167.2352,site,SS President Coolidge,wreck
+15,Big Brother,Brothers Islands,Red Sea,EG,26.2571,34.7985,nearby,Q990780,reef;wall
+16,Tiputa Pass,Rangiroa,Tuamotus,PF,-14.9730,-147.6290,site,Q7809051,pass;drift
+17,Ras Mohammed,Ras Mohammed National Park,South Sinai,EG,27.7694,34.2097,area,Ras Muhammad National Park,reef;marine_park
+18,Great White Wall,"Somosomo Strait, Taveuni",Northern,FJ,-16.7770,179.9322,nearby,Rainbow Reef (Fiji),wall
+19,Gordon Rocks,Plaza Islands,Galápagos,EC,-0.5833,-90.1625,nearby,South Plaza Island,pelagics
+20,Osprey Reef,Coral Sea,,AU,-13.9081,146.6153,site,Osprey Reef,reef;wall
+21,Bloody Bay Wall,Little Cayman,,KY,19.6833,-80.0500,nearby,Little Cayman,wall
+22,Aliwal Shoal,Umkomaas,KwaZulu-Natal,ZA,-30.2670,30.8873,site,Aliwal Shoal,reef;marine_park
+23,Ulong Channel,"Ulong Island, Rock Islands",,PW,7.1873,134.3680,nearby,Ulong Island,channel;drift
+24,Sodwana Bay,iSimangaliso Wetland Park,KwaZulu-Natal,ZA,-27.5333,32.6833,area,Sodwana Bay,reef
+25,Castle Rock,Komodo National Park,East Nusa Tenggara,ID,-8.5433,119.4894,area,Komodo National Park,reef;pelagics
+26,Manta Reef,Tofo,Inhambane,MZ,-23.8556,35.5333,area,Tofo,reef;pelagics
+27,Sha'ab Rumi South,Port Sudan,Red Sea,SD,19.6019,37.2075,area,Port Sudan,reef
+28,Maaya Thila,Ari Atoll,,MV,3.8643,72.8339,area,Ari Atoll,pinnacle;marine_park
+29,Blue Hole (Dahab),Dahab,South Sinai,EG,28.5722,34.5374,site,Blue Hole (Red Sea),blue_hole
+30,Verde Island Drop Off,Verde Island Passage,Batangas,PH,13.5500,121.0833,nearby,Verde Island,wall
+31,Poor Knights Islands,Tutukaka Coast,Northland,NZ,-35.5000,174.7500,area,Poor Knights Islands,reef;marine_park
+32,Blue Magic,Raja Ampat,Southwest Papua,ID,-0.2333,130.5167,area,Raja Ampat Islands,reef
+33,Bikini Atoll,Bikini Atoll,,MH,11.6000,165.4000,area,Bikini Atoll,atoll;wreck
+34,Palancar Bricks,Palancar Reef,Quintana Roo,MX,20.3439,-87.0261,nearby,Q7126677,wall
+35,South Point,Sipadan Island,Sabah,MY,4.1147,118.6288,nearby,Sipadan,reef
+36,Jackson Reef,Straits of Tiran,South Sinai,EG,28.0088,34.4733,site,Q14212223,reef;wall;wreck
+37,Wolf Island,Galápagos Islands,Galápagos,EC,1.3825,-91.8150,nearby,Wolf Island,pelagics
+38,San Francisco Maru,Chuuk Lagoon,Chuuk,FM,7.4150,151.7350,area,Chuuk Lagoon,wreck
+39,Magic Mountain,Raja Ampat,Southwest Papua,ID,-0.2333,130.5167,area,Raja Ampat Islands,seamount
+40,Bunaken,Bunaken National Park,North Sulawesi,ID,1.6667,124.6500,area,Bunaken National Park,drift;marine_park
+41,Sipadan Drop Off,Sipadan Island,Sabah,MY,4.1147,118.6288,nearby,Sipadan,wall
+42,Apo Reef,Apo Reef Natural Park,Occidental Mindoro,PH,12.7000,120.4833,area,Apo Reef,reef;marine_park
+43,Daedalus Reef,Southern Red Sea,Red Sea,EG,24.9347,35.8678,site,Daedalus Reef,reef
+44,Cod Hole,Ribbon Reefs,Queensland,AU,-14.6642,145.6636,site,Cod Hole,reef
+45,Dos Ojos,Tulum,Quintana Roo,MX,20.3247,-87.3919,site,Dos Ojos Cenote,cenote;cave
+46,Straits of Tiran,Sharm El Sheikh,South Sinai,EG,28.0039,34.4653,area,Strait of Tiran,reef
+47,Batu Bolong,Komodo National Park,East Nusa Tenggara,ID,-8.5433,119.4894,area,Komodo National Park,reef
+48,Puerto Galera,Mindoro,Oriental Mindoro,PH,13.5000,120.9542,area,Puerto Galera,reef
+49,Mnemba Island,Zanzibar,,TZ,-5.8206,39.3839,nearby,Mnemba Island,reef
+50,Punta Sur (Devil's Throat),Cozumel,Quintana Roo,MX,20.4200,-86.9200,area,Cozumel,wall;cave
+51,Scotts Head Pinnacle,Soufrière-Scotts Head Marine Reserve,,DM,15.2125,-61.3667,nearby,"Scotts Head, Dominica",pinnacle
+52,Fish Rock Cave,South West Rocks,New South Wales,AU,-30.9318,153.1012,site,Q21942326,cave
+53,The Boiler,"San Benedicto Island, Revillagigedo Islands",Colima,MX,19.3044,-110.8144,nearby,Isla San Benedicto,pinnacle;pelagics
+54,Garuae Pass,Fakarava,Tuamotus,PF,-16.3103,-145.6246,area,Fakarava,pass;drift
+55,Cannibal Rock,"Rinca, Komodo National Park",East Nusa Tenggara,ID,-8.7000,119.6800,nearby,Rinca,seamount
+56,Zenobia,Larnaca,,CY,34.8894,33.6508,site,MS Zenobia,wreck
+57,Wakatobi,Wakatobi National Park,Southeast Sulawesi,ID,-5.7000,124.0000,area,Wakatobi National Park,reef;marine_park
+58,Sangalaki Island,Derawan Islands,East Kalimantan,ID,2.0856,118.3997,nearby,Q19731182,pelagics
+59,East of Eden,Similan Islands,Phang Nga,TH,8.6525,97.6408,area,Similan Islands,reef
+60,Alcyone,Cocos Island,Puntarenas,CR,5.5281,-87.0611,area,Cocos Island,seamount;pelagics
+61,Grand Central Station,Gizo,Western,SB,-8.1000,156.8500,area,"Gizo, Solomon Islands",reef
+62,Molokini Crater,Maui,Hawaii,US,20.6308,-156.4953,site,Molokini,wall
+63,Malpelo Island,Malpelo Fauna and Flora Sanctuary,,CO,4.0028,-81.6089,nearby,Malpelo Island,pelagics
+64,Fujikawa Maru,Chuuk Lagoon,Chuuk,FM,7.3467,151.8900,site,Fujikawa Maru,wreck
+65,Silfra,Thingvellir National Park,,IS,64.2547,-21.1189,site,Silfra,fissure;fresh_water
+66,Tabarka,"Scapa Flow, Orkney",Scotland,GB,58.9000,-3.0500,area,Scapa Flow,wreck
+67,Dirty Rock,Cocos Island,Puntarenas,CR,5.5281,-87.0611,area,Cocos Island,pelagics
+68,Neptune's Arm,"Vamizi Island, Quirimbas Archipelago",Cabo Delgado,MZ,-11.0177,40.6977,nearby,Vamizi Island,pinnacle
+69,Hin Muang,Mu Ko Lanta National Park,Krabi,TH,7.4840,99.0990,area,Mu Ko Lanta National Park,pinnacle;wall
+70,Half Moon Wall,"Half Moon Caye, Lighthouse Reef",,BZ,17.2047,-87.5364,nearby,Half Moon Caye,wall
+71,Perpendicular Wall,Christmas Island,,CX,-10.4200,105.6800,area,Christmas Island,wall
+72,USS Saratoga,Bikini Atoll,,MH,11.5814,165.4986,site,USS Saratoga (CV-3),wreck
+73,St Johns,St. John's Reefs,Red Sea,EG,23.4878,35.8439,nearby,Q66556144,reef
+74,Ċirkewwa,Ċirkewwa,,MT,35.9865,14.3339,site,Ċirkewwa,wreck;reef
+75,Little Brother,Brothers Islands,Red Sea,EG,26.2571,34.7985,nearby,Q990780,reef;wall
+76,Roca Partida,Revillagigedo Islands,Colima,MX,18.9972,-112.0650,site,Roca Partida,pinnacle;pelagics
+77,Stingray City,North Sound,,KY,19.3757,-81.3048,site,"Stingray City, Grand Cayman",sandbar
+78,Pixie Pinnacle,Ribbon Reefs,Queensland,AU,-14.6689,145.4594,area,Lizard Island,pinnacle
+79,Ghiannis D,"Abu Nuhas, Gulf of Suez",Red Sea,EG,27.5750,33.9300,nearby,Q335216,wreck
+80,Peleliu Express,Peleliu,,PW,7.0125,134.2503,nearby,Peleliu,wall;drift
+81,Protea Banks,Shelly Beach,KwaZulu-Natal,ZA,-30.8769,30.4586,nearby,Q794520,reef
+82,Landslide,Wolf Island,Galápagos,EC,1.3825,-91.8150,nearby,Wolf Island,pelagics
+83,Dos Amigos Pequeña,Cocos Island,Puntarenas,CR,5.5281,-87.0611,area,Cocos Island,reef
+84,Rainbow Reef,"Somosomo Strait, Taveuni",Northern,FJ,-16.7770,179.9322,site,Rainbow Reef (Fiji),reef
+85,Ball's Pyramid,Lord Howe Island,New South Wales,AU,-31.7542,159.2517,site,Ball's Pyramid,pinnacle
+86,Seven Mile Reef,Sodwana Bay,KwaZulu-Natal,ZA,-27.5333,32.6833,area,Sodwana Bay,reef
+87,Los Roques,Los Roques Archipelago National Park,,VE,11.8575,-66.7575,area,Los Roques Archipelago,reef;marine_park
+88,The Canyon (Thomas Reef),Straits of Tiran,South Sinai,EG,27.9929,34.4602,site,Q14221722,reef;wall
+89,Julian Rocks,Byron Bay,New South Wales,AU,-28.6114,153.6290,site,Julian Rocks,reef
+90,Holmes Reef,Coral Sea,,AU,-16.4500,148.0000,nearby,Q21909353,reef;wall;cave
+91,Jardines de la Reina,Jardines de la Reina National Park,,CU,20.8167,-78.9167,area,Jardines de la Reina,reef;marine_park
+92,Shark Alley,Grand Cayman,,KY,19.3300,-81.2400,area,Grand Cayman,reef
+93,Pedras Secas,Fernando de Noronha,Pernambuco,BR,-3.8550,-32.4250,area,Fernando de Noronha,reef
+94,Split Rock,Kadavu Island,Eastern,FJ,-19.0500,178.2500,area,Kadavu Island,reef
+95,Barra Reef,Barra,Inhambane,MZ,-23.8650,35.3833,area,Inhambane,reef
+96,Aldabra Atoll,Aldabra,,SC,-9.4167,46.3500,area,Aldabra,atoll;marine_park
+97,Paradise Point,Milne Bay,Milne Bay,PG,-10.2500,150.0000,area,Milne Bay Province,wall
+98,La Cathédrale,Hienghène,North Province,NC,-20.6833,164.9333,area,Hienghène,wall;cave
+99,Hilma Hooker,Kralendijk,,BQ,12.1039,-68.2895,site,Hilma Hooker,wreck
+100,Manta Night Dive (Fesdhoo),"Fesdhoo, Ari Atoll",,MV,4.0071,72.8109,nearby,Q31871165,night;pelagics
