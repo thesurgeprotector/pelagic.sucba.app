@@ -397,6 +397,37 @@
   "summary": "A ro-ro ferry, 172 m long, that sank on her maiden voyage in 1980 in Larnaca Bay, lying on her port side with over 100 lorries still in the cargo bay.",
   "visibilityMaxMeters": 25
  },
+ "DM|Scotts Head Pinnacle": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Hawksbill and green turtles",
+   "Frogfish",
+   "Seahorses",
+   "Octopus",
+   "Black coral",
+   "Sea fans and gorgonians",
+   "Eagle rays (occasionally)"
+  ],
+  "current": "variable",
+  "entryNotes": "Some reserve sites need Advanced Open Water below 25 m.",
+  "gettingThere": "About 45–50 minutes by car from Roseau to Scotts Head or Soufrière, then by boat.",
+  "hazards": [
+   "Currents can be strong depending on site and tide",
+   "Visibility drops to 10–15 m for a day or two after heavy rain"
+  ],
+  "parkRules": "Reserve Site Pass required (US$5 a day, $12 a week). No touching or standing on coral, no anchoring (boats use moorings), take nothing, reef-safe sunscreen only.",
+  "sources": [
+   "https://www.nature-island.com/places-to-go/the-soufriere-scotts-head-marine-reserve/"
+  ],
+  "summary": "Part of the Soufrière–Scotts Head Marine Reserve, a partly submerged volcanic caldera at Dominica's southwest tip with drop-offs of 30–60 m close to shore and hydrothermal vents nearby.",
+  "visibilityMaxMeters": 30,
+  "visibilityMinMeters": 25,
+  "waterTempMaxC": 26,
+  "waterTempMinC": 26,
+  "yearRound": true
+ },
  "EC|Darwin Island": {
   "access": [
    "liveaboard"
@@ -1258,6 +1289,34 @@
   ],
   "summary": "A submerged ridge in Misool (also called Shadow Reef or Karang Bayangan) where mantas often show up within minutes, mixing critters with big animals."
  },
+ "ID|Sangalaki Island": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Reef manta rays (year round)",
+   "Green turtles",
+   "Leopard sharks",
+   "Blacktip and grey reef sharks",
+   "Bumphead parrotfish",
+   "Mandarinfish",
+   "Pygmy seahorses"
+  ],
+  "current": "mild",
+  "depthMaxMeters": 25,
+  "depthMinMeters": 5,
+  "entryNotes": "Suits beginners to advanced divers; Manta Run (8–15 m) is gentle. Nearby Kakaban's Jellyfish Lake is snorkel only.",
+  "level": "open_water",
+  "sources": [
+   "https://dive-the-world.com/diving-sites-indonesia-sangalaki-island.php"
+  ],
+  "summary": "A small island in the Derawan archipelago known for reef manta rays at almost every site, manta cleaning stations and nesting green turtles.",
+  "visibilityMaxMeters": 30,
+  "visibilityMinMeters": 10,
+  "waterTempMaxC": 30,
+  "waterTempMinC": 28,
+  "yearRound": true
+ },
  "ID|USAT Liberty": {
   "access": [
    "shore"
@@ -1300,6 +1359,51 @@
   "visibilityMaxMeters": 40,
   "waterTempMaxC": 29,
   "waterTempMinC": 27
+ },
+ "ID|Wakatobi": {
+  "access": [
+   "boat",
+   "liveaboard"
+  ],
+  "bestMonths": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "commonlySeen": [
+   "Pygmy seahorses",
+   "Mandarinfish",
+   "Banded sea snakes",
+   "Schools of trevally and barracuda",
+   "Green turtles",
+   "Eagle rays",
+   "Dugongs (rarely)",
+   "Pilot whales (November to April)"
+  ],
+  "current": "mild",
+  "depthMaxMeters": 40,
+  "depthMinMeters": 5,
+  "entryNotes": "Suits beginners to advanced divers. July and August bring coral spawning and the most fish, but cooler water and more wind.",
+  "gettingThere": "Charter flights from Bali; some liveaboards leave from Alor or Flores.",
+  "hazards": [
+   "Strong currents at some sites, such as Hoga Channel and Ali Reef"
+  ],
+  "parkRules": "Wakatobi National Park: fishing is strictly limited and the reefs are protected.",
+  "sources": [
+   "https://dive-the-world.com/diving-sites-indonesia-wakatobi.php"
+  ],
+  "summary": "A national park with fringing, barrier and atoll reefs on uplifted limestone, under no-take rules since 1996, with healthy corals, dense fish schools and more than 50 dive sites.",
+  "visibilityMaxMeters": 80,
+  "visibilityMinMeters": 15,
+  "waterTempMaxC": 30,
+  "waterTempMinC": 25
  },
  "IS|Silfra": {
   "access": [
@@ -1522,6 +1626,35 @@
   "visibilityMaxMeters": 35,
   "visibilityMinMeters": 25,
   "waterTempMinC": 25
+ },
+ "MX|Punta Sur (Devil's Throat)": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Turtles",
+   "Sharks",
+   "Dolphins",
+   "Deep caverns and swim-throughs"
+  ],
+  "current": "strong",
+  "depthMaxMeters": 43,
+  "depthMinMeters": 27,
+  "entryNotes": "Advanced Open Water and Deep Diver training suggested. The Devil's Throat opens at about 27 m and exits around 43 m. Bring a torch and SMB.",
+  "hazards": [
+   "Typically strong currents",
+   "Deep, narrowing overhead swim-through"
+  ],
+  "level": "advanced",
+  "sources": [
+   "https://www.padi.com/dive-site/mexico/punta-sur/"
+  ],
+  "specialties": [
+   "deep",
+   "drift",
+   "cavern"
+  ],
+  "summary": "Cozumel's southern wall with large deep passages, a chamber called the Cathedral, and the Devil's Throat: a long, winding swim-through that narrows as it descends."
  },
  "MX|Roca Partida": {
   "access": [
@@ -1891,6 +2024,37 @@
   "visibilityMinMeters": 15,
   "waterTempMaxC": 30,
   "waterTempMinC": 26
+ },
+ "PH|Puerto Galera": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Turtles",
+   "Thresher sharks (Kilima Steps)",
+   "Nudibranchs",
+   "Moray eels",
+   "Sweetlips",
+   "Barracuda and trevally",
+   "Reef sharks"
+  ],
+  "current": "variable",
+  "depthMaxMeters": 50,
+  "depthMinMeters": 5,
+  "gettingThere": "Fly to Manila, about 2 hours by road to Batangas Pier, then about 1 hour by ferry. Dive sites are 5–10 minutes by boat.",
+  "hazards": [
+   "Strong currents at sites such as The Canyons",
+   "Typhoons in the wet season (from about June, wettest July to September)"
+  ],
+  "sources": [
+   "https://www.bluewaterdivetravel.com/puerto-galera-philippines-diving"
+  ],
+  "summary": "A dive hub on Mindoro by the Verde Island Passage, one of the richest areas for marine biodiversity, with muck and macro sites, walls and current-swept canyons a few minutes from shore.",
+  "visibilityMaxMeters": 25,
+  "visibilityMinMeters": 15,
+  "waterTempMaxC": 30,
+  "waterTempMinC": 25,
+  "yearRound": true
  },
  "PH|Tubbataha Reefs": {
   "access": [
