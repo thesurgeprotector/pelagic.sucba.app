@@ -1649,6 +1649,16 @@
   ],
   "summary": "A vertical wall off Little Cayman that drops about 2,000 m to the seafloor, with dives for novice and experienced divers alike."
  },
+ "KY|Shark Alley": {
+  "access": [
+   "boat"
+  ],
+  "depthMaxMeters": 30,
+  "sources": [
+   "https://scubatravel.co.uk/americas/cayman-diving.html"
+  ],
+  "summary": "A Grand Cayman wall dive that drops to about 30 m, follows the wall and returns up a sand chute past large coral heads."
+ },
  "KY|Stingray City": {
   "access": [
    "boat"
@@ -2123,6 +2133,31 @@
    "https://www.accommodationmozambique.co.za/scuba-diving-mozambique/manta-coast-dive-sites/manta-reef"
   ],
   "summary": "One of the best dives on Mozambique's Manta Coast, known for its manta ray cleaning stations."
+ },
+ "MZ|Neptune's Arm": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Grey reef sharks",
+   "Large schools of fish",
+   "Groupers",
+   "Extensive hard and soft coral"
+  ],
+  "depthMaxMeters": 40,
+  "depthMinMeters": 10,
+  "entryNotes": "Advanced certification is recommended for Vamizi's deep wall dives. Currents are usually gentler September to November.",
+  "gettingThere": "About an hour by boat from Vamizi Island, in the Quirimbas Archipelago.",
+  "hazards": [
+   "Colder thermoclines at depth"
+  ],
+  "parkRules": "Vamizi has a community sanctuary protecting sharks, turtles and reefs.",
+  "sources": [
+   "https://reefbuilders.com/2016/04/14/scuba-diving-vamizi-island-mozmabique"
+  ],
+  "summary": "One of Vamizi Island's best-known dives: a steep wall starting at 10 m with big schools of fish, extensive coral and grey reef sharks.",
+  "waterTempMaxC": 30,
+  "waterTempMinC": 24
  },
  "NZ|Poor Knights Islands": {
   "access": [

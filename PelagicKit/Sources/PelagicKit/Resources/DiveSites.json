@@ -3521,6 +3521,31 @@
   {
    "area": "Vamizi Island, Quirimbas Archipelago",
    "countryCode": "MZ",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Grey reef sharks",
+     "Large schools of fish",
+     "Groupers",
+     "Extensive hard and soft coral"
+    ],
+    "depthMaxMeters": 40,
+    "depthMinMeters": 10,
+    "entryNotes": "Advanced certification is recommended for Vamizi's deep wall dives. Currents are usually gentler September to November.",
+    "gettingThere": "About an hour by boat from Vamizi Island, in the Quirimbas Archipelago.",
+    "hazards": [
+     "Colder thermoclines at depth"
+    ],
+    "parkRules": "Vamizi has a community sanctuary protecting sharks, turtles and reefs.",
+    "sources": [
+     "https://reefbuilders.com/2016/04/14/scuba-diving-vamizi-island-mozmabique"
+    ],
+    "summary": "One of Vamizi Island's best-known dives: a steep wall starting at 10 m with big schools of fish, extensive coral and grey reef sharks.",
+    "waterTempMaxC": 30,
+    "waterTempMinC": 24
+   },
    "id": "8f680b4b-163e-54ac-8c75-804d48188e4d",
    "latitude": -11.0177,
    "lists": [
@@ -4690,6 +4715,16 @@
   {
    "area": "Grand Cayman",
    "countryCode": "KY",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "depthMaxMeters": 30,
+    "sources": [
+     "https://scubatravel.co.uk/americas/cayman-diving.html"
+    ],
+    "summary": "A Grand Cayman wall dive that drops to about 30 m, follows the wall and returns up a sand chute past large coral heads."
+   },
    "id": "feb881fc-8167-5d1e-825f-1aeb952d53b1",
    "latitude": 19.33,
    "lists": [
