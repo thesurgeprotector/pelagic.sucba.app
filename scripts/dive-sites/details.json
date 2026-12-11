@@ -153,6 +153,30 @@
   "visibilityMaxMeters": 25,
   "visibilityMinMeters": 10
  },
+ "BQ|Hilma Hooker": {
+  "access": [
+   "shore",
+   "boat"
+  ],
+  "commonlySeen": [
+   "Corals growing on the hull",
+   "Reef fish in the shallows"
+  ],
+  "depthMaxMeters": 30,
+  "depthMinMeters": 18,
+  "gettingThere": "Southern Bonaire; dived from shore or by boat.",
+  "hazards": [
+   "Depth limits bottom time on the wreck"
+  ],
+  "parkRules": "Marked site BNMP #43 in the Bonaire National Marine Park.",
+  "sources": [
+   "https://infobonaire.com/the-wreck-of-the-hilma-hooker/"
+  ],
+  "specialties": [
+   "wreck"
+  ],
+  "summary": "A cargo ship that sank on 12 September 1984 at the start of Bonaire's southern double reef, now an artificial reef showing how hard corals recover."
+ },
  "BZ|Great Blue Hole": {
   "access": [
    "boat",
@@ -212,15 +236,68 @@
   "sources": [
    "https://www.dive-the-world.com/diving-sites-cocos.php"
   ],
-  "specialties": [
-   "deep"
-  ],
   "summary": "A seamount about 1.5 km off Cocos Island and the place to see hammerhead sharks, often the high point of a Cocos trip.",
   "visibilityMaxMeters": 30,
   "visibilityMinMeters": 12,
   "waterTempMaxC": 30,
   "waterTempMinC": 24,
   "yearRound": true
+ },
+ "CR|Dirty Rock": {
+  "access": [
+   "liveaboard"
+  ],
+  "commonlySeen": [
+   "Scalloped hammerheads",
+   "Marble rays",
+   "Bigeye jacks and bluefin trevally",
+   "Blacktip sharks",
+   "Green and hawksbill turtles",
+   "Bottlenose dolphins (often at the safety stop)",
+   "Whale sharks (occasionally)"
+  ],
+  "depthMaxMeters": 25,
+  "depthMinMeters": 20,
+  "entryNotes": "A quick descent to 20–25 m; the channel makes it the most sheltered of the big Cocos sites.",
+  "gettingThere": "Liveaboard only, from Puntarenas: about a 36-hour crossing.",
+  "parkRules": "Cocos Island has been a Costa Rican marine national park since 1978.",
+  "sources": [
+   "https://www.dive-the-world.com/diving-sites-cocos.php"
+  ],
+  "summary": "The most popular dive at Cocos for the sheer number of hammerheads and fish, with a sheltered 100 m wide channel between boulders and pinnacles.",
+  "visibilityMaxMeters": 30,
+  "visibilityMinMeters": 12,
+  "waterTempMaxC": 30,
+  "waterTempMinC": 24,
+  "yearRound": true
+ },
+ "CR|Dos Amigos Pequeña": {
+  "access": [
+   "liveaboard"
+  ],
+  "commonlySeen": [
+   "Scalloped hammerheads",
+   "Eagle rays",
+   "Oceanic blacktip sharks",
+   "King angelfish",
+   "Blue-striped snappers",
+   "Wahoo (occasionally)"
+  ],
+  "entryNotes": "Do the safety stop in open water, away from the surge.",
+  "gettingThere": "Liveaboard only, from Puntarenas: about a 36-hour crossing.",
+  "hazards": [
+   "Heavy surge in the shallows on the west side",
+   "Sharp rocks"
+  ],
+  "parkRules": "Cocos Island has been a Costa Rican marine national park since 1978.",
+  "sources": [
+   "https://www.dive-the-world.com/diving-sites-cocos.php"
+  ],
+  "summary": "A Cocos site where hammerheads are unusually curious and may circle a patient diver, with the island's best and most consistent visibility.",
+  "visibilityMaxMeters": 30,
+  "visibilityMinMeters": 12,
+  "waterTempMaxC": 30,
+  "waterTempMinC": 24
  },
  "CY|Zenobia": {
   "access": [
@@ -958,8 +1035,7 @@
   "commonlySeen": [
    "Turtles",
    "Dolphins",
-   "Reef fish in huge variety",
-   "Coral walls"
+   "Reef fish in huge variety"
   ],
   "gettingThere": "Off Manado, North Sulawesi.",
   "parkRules": "All divers pay a park entrance fee. Don't break or overturn live coral, or take giant clams, turtles or their eggs.",
@@ -1106,6 +1182,36 @@
   "visibilityMaxMeters": 40,
   "waterTempMaxC": 29,
   "waterTempMinC": 27
+ },
+ "IS|Silfra": {
+  "access": [
+   "shore"
+  ],
+  "commonlySeen": [
+   "Crystal-clear glacial water",
+   "Lava rock walls of the rift"
+  ],
+  "depthMaxMeters": 18,
+  "entryNotes": "Needs Open Water plus a dry suit certification, or proof of at least 10 dry suit dives in the last two years. Diving is only with a licensed guide; 18 m is the permitted limit.",
+  "gettingThere": "About 60 km (around an hour's drive) from Reykjavík on Route 36. No regular bus, so most divers book a tour with transfer.",
+  "hazards": [
+   "Near-freezing water all year",
+   "Snow and ice on paths in winter",
+   "Walking in full gear and using metal entry steps"
+  ],
+  "level": "open_water",
+  "parkRules": "Inside Þingvellir National Park: stay on the permitted route and don't enter caves or enclosed passages. Parking is paid.",
+  "sources": [
+   "https://guidetoiceland.is/travel-iceland/drive/silfra"
+  ],
+  "specialties": [
+   "dry_suit"
+  ],
+  "summary": "A fissure in the rift valley between the North American and Eurasian plates, filled with glacial meltwater filtered through lava rock for decades, with visibility of about 100 m.",
+  "visibilityMaxMeters": 100,
+  "waterTempMaxC": 4,
+  "waterTempMinC": 2,
+  "yearRound": true
  },
  "KY|Bloody Bay Wall": {
   "commonlySeen": [
@@ -1784,6 +1890,34 @@
   ],
   "summary": "After dark, dive lights draw plankton and wild reef mantas swoop through the beams while divers kneel on the sand. A good operator sees them most nights, but nothing is guaranteed.",
   "yearRound": false
+ },
+ "US|Molokini Crater": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Raccoon and pyramid butterflyfish",
+   "Yellow tang",
+   "Flame angelfish",
+   "Octopus",
+   "Longfin bannerfish (back wall)",
+   "Humpback whales (winter, heard and sometimes seen)"
+  ],
+  "current": "variable",
+  "depthMaxMeters": 30,
+  "entryNotes": "Inner reefs suit Open Water divers within 18 m; Middle Reef (to 30 m) suits advanced divers. Boats leave early to beat the swell that builds around 10 a.m.",
+  "gettingThere": "About 45 minutes by boat from Maalaea Harbor, Maui.",
+  "hazards": [
+   "Currents outside the cove, sometimes stronger inside in the afternoon wind",
+   "Back wall: currents and surface waves, for experienced drift and deep divers"
+  ],
+  "level": "open_water",
+  "parkRules": "A Marine Life Conservation District since 1977: no fishing, taking or feeding marine life, no taking coral or sand, no anchoring where moorings exist, and no landing on the islet (a seabird sanctuary).",
+  "sources": [
+   "https://www.padi.com/nz/en/blog/diving-into-a-volcano-crater-in-molokini-hawaii",
+   "https://dlnr.hawaii.gov/dar/marine-managed-areas/hawaii-marine-life- conservation-districts/maui-molokini-shoal/"
+  ],
+  "summary": "A half-submerged volcanic crater off Maui whose sheltered cove holds up to 250 fish species, some found only in Hawaii, with a back wall dropping far below 60 m."
  },
  "VU|SS President Coolidge": {
   "access": [
