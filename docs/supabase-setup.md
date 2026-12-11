@@ -11,7 +11,7 @@ How to connect the app to a Supabase project. About 15 minutes, once.
 
 Either:
 
-- **SQL editor:** open **SQL Editor**, paste the whole of `supabase/migrations/20261207000000_initial_schema.sql`, and run it. Then run any later files in `supabase/migrations/` in name order.
+- **SQL editor:** open **SQL Editor**, then paste and run every file in `supabase/migrations/` in name order (they can go in one run). Don't skip `20261211000000_api_grants.sql`: new Supabase projects don't let the app's roles use tables until they are granted.
 - **Supabase CLI:** `supabase link --project-ref <ref>` then `supabase db push`.
 
 To check the rules, paste `supabase/tests/sync_rules_test.sql` into the SQL editor and run it. Every line should say `ok:`; it rolls itself back, so it leaves nothing behind.

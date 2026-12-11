@@ -241,12 +241,20 @@ exception when insufficient_privilege then
   raise notice 'ok: a diver cannot add to the catalog';
 end $$;
 
-update public.gear_catalog_items set warranty_months = 1 where manufacturer = 'Shearwater';
+-- Without the privilege the write is refused outright; with it, RLS would
+-- match no rows. Either way nothing changes.
+do $$ begin
+  update public.gear_catalog_items set warranty_months = 1 where manufacturer = 'Shearwater';
+exception when insufficient_privilege then null;
+end $$;
 select pg_temp.check(
   (select bool_and(warranty_months = 24) from public.gear_catalog_items where manufacturer = 'Shearwater'),
   'a diver cannot change the catalog');
 
-delete from public.gear_catalog_items where manufacturer = 'Shearwater';
+do $$ begin
+  delete from public.gear_catalog_items where manufacturer = 'Shearwater';
+exception when insufficient_privilege then null;
+end $$;
 select pg_temp.check(
   (select count(*) > 0 from public.gear_catalog_items where manufacturer = 'Shearwater'),
   'a diver cannot delete from the catalog');
