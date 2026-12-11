@@ -82,6 +82,31 @@
   ],
   "summary": "A working military pier closed to the public for decades, so marine life has packed in underneath. Widely rated one of the world's top shore dives, shallow and easy."
  },
+ "AU|Osprey Reef": {
+  "access": [
+   "liveaboard"
+  ],
+  "commonlySeen": [
+   "Grey reef and whitetip reef sharks (year round)",
+   "Silvertip sharks (North Horn)",
+   "Scalloped hammerheads (cooler months)",
+   "Manta rays",
+   "Giant potato cod",
+   "Green turtles"
+  ],
+  "gettingThere": "More than 300 km from Cairns, on Coral Sea liveaboard expeditions.",
+  "hazards": [
+   "Remote, exposed reef for experienced divers"
+  ],
+  "level": "advanced",
+  "sources": [
+   "https://australianmarineparks.gov.au/parks/coral-sea-marine-park/explore-coral-sea-marine-park/osprey-reef/"
+  ],
+  "summary": "A remote reef on a 2,000 m underwater mountain in the Coral Sea Marine Park, almost 30 km long, with walls that drop to 1,000 m and sharks all year.",
+  "visibilityMaxMeters": 60,
+  "visibilityMinMeters": 30,
+  "yearRound": true
+ },
  "AU|SS Yongala": {
   "access": [
    "boat",
@@ -159,6 +184,43 @@
   "summary": "A 300 m-wide collapsed limestone cave, about 122 m deep, inside a UNESCO-listed reef. Divers drop to around 40 m to see giant stalactites and passing sharks.",
   "waterTempMaxC": 29,
   "waterTempMinC": 26
+ },
+ "CR|Alcyone": {
+  "access": [
+   "liveaboard"
+  ],
+  "commonlySeen": [
+   "Scalloped hammerheads",
+   "Whale sharks (frequent)",
+   "Silky and Galápagos sharks",
+   "Manta, mobula and eagle rays",
+   "Jacks",
+   "Yellowfin tuna (occasionally)"
+  ],
+  "current": "strong",
+  "depthMinMeters": 25,
+  "entryNotes": "Descend to the seamount top at 25 m. A surface marker buoy is mandatory at Cocos. Hammerhead sightings are best in the rainy season (June to December).",
+  "gettingThere": "Liveaboard only, from Puntarenas: about a 36-hour crossing. Book well ahead.",
+  "hazards": [
+   "Strong currents",
+   "Exposed to rough seas",
+   "Hammerheads stay below the thermocline, tempting divers past 30 m",
+   "Thermoclines can drop the water temperature by up to 6 °C"
+  ],
+  "level": "advanced",
+  "parkRules": "Cocos Island has been a Costa Rican marine national park since 1978.",
+  "sources": [
+   "https://www.dive-the-world.com/diving-sites-cocos.php"
+  ],
+  "specialties": [
+   "deep"
+  ],
+  "summary": "A seamount about 1.5 km off Cocos Island and the place to see hammerhead sharks, often the high point of a Cocos trip.",
+  "visibilityMaxMeters": 30,
+  "visibilityMinMeters": 12,
+  "waterTempMaxC": 30,
+  "waterTempMinC": 24,
+  "yearRound": true
  },
  "CY|Zenobia": {
   "access": [
@@ -797,6 +859,28 @@
   "waterTempMaxC": 28,
   "waterTempMinC": 22
  },
+ "FJ|Great White Wall": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Soft corals",
+   "Gorgonians",
+   "Bannerfish",
+   "Longnose butterflyfish",
+   "Eyebar surgeonfish",
+   "Cleaning stations"
+  ],
+  "depthMaxMeters": 40,
+  "depthMinMeters": 8,
+  "entryNotes": "The wall proper starts at about 20 m; Open Water divers still see plenty above 18 m. Worth diving more than once.",
+  "gettingThere": "Boat dive on Rainbow Reef in the Somosomo Strait, from Taveuni.",
+  "level": "open_water",
+  "sources": [
+   "https://www.diveplanit.com/dive-site/great-white-wall/"
+  ],
+  "summary": "A world-class wall on the southern Rainbow Reef, its upper half covered in soft coral, reached through channels and swim-throughs decorated with gorgonians."
+ },
  "FM|San Francisco Maru": {
   "access": [
    "boat",
@@ -866,6 +950,23 @@
    "https://www.lagaligoliveaboard.com/diving/raja-ampat/dive-site/blue-magic/"
   ],
   "summary": "One of Raja Ampat's most famous and top-rated dives: a seamount between Kri and Waigeo in the eastern Dampier Strait, known for pelagic life."
+ },
+ "ID|Bunaken": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Turtles",
+   "Dolphins",
+   "Reef fish in huge variety",
+   "Coral walls"
+  ],
+  "gettingThere": "Off Manado, North Sulawesi.",
+  "parkRules": "All divers pay a park entrance fee. Don't break or overturn live coral, or take giant clams, turtles or their eggs.",
+  "sources": [
+   "https://www.dive-the-world.com/reefs-and-parks-indonesia-bunaken-national-park.php"
+  ],
+  "summary": "One of Indonesia's first marine parks (1991), just off Manado: five islands where the coast drops straight into deep water, home to an estimated 2,000 fish species."
  },
  "ID|Cannibal Rock": {
   "access": [

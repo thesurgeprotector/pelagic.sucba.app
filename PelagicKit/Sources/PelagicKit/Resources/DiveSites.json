@@ -968,6 +968,28 @@
   {
    "area": "Somosomo Strait, Taveuni",
    "countryCode": "FJ",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Soft corals",
+     "Gorgonians",
+     "Bannerfish",
+     "Longnose butterflyfish",
+     "Eyebar surgeonfish",
+     "Cleaning stations"
+    ],
+    "depthMaxMeters": 40,
+    "depthMinMeters": 8,
+    "entryNotes": "The wall proper starts at about 20 m; Open Water divers still see plenty above 18 m. Worth diving more than once.",
+    "gettingThere": "Boat dive on Rainbow Reef in the Somosomo Strait, from Taveuni.",
+    "level": "open_water",
+    "sources": [
+     "https://www.diveplanit.com/dive-site/great-white-wall/"
+    ],
+    "summary": "A world-class wall on the southern Rainbow Reef, its upper half covered in soft coral, reached through channels and swim-throughs decorated with gorgonians."
+   },
    "id": "114afef5-b315-5c77-a949-6ae4a8777b59",
    "latitude": -16.777,
    "lists": [
@@ -1047,6 +1069,31 @@
   {
    "area": "Coral Sea",
    "countryCode": "AU",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Grey reef and whitetip reef sharks (year round)",
+     "Silvertip sharks (North Horn)",
+     "Scalloped hammerheads (cooler months)",
+     "Manta rays",
+     "Giant potato cod",
+     "Green turtles"
+    ],
+    "gettingThere": "More than 300 km from Cairns, on Coral Sea liveaboard expeditions.",
+    "hazards": [
+     "Remote, exposed reef for experienced divers"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://australianmarineparks.gov.au/parks/coral-sea-marine-park/explore-coral-sea-marine-park/osprey-reef/"
+    ],
+    "summary": "A remote reef on a 2,000 m underwater mountain in the Coral Sea Marine Park, almost 30 km long, with walls that drop to 1,000 m and sharks all year.",
+    "visibilityMaxMeters": 60,
+    "visibilityMinMeters": 30,
+    "yearRound": true
+   },
    "id": "799057a8-4ad8-509a-8fb4-0a32e094b7a7",
    "latitude": -13.9081,
    "lists": [
@@ -1929,6 +1976,23 @@
   {
    "area": "Bunaken National Park",
    "countryCode": "ID",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Turtles",
+     "Dolphins",
+     "Reef fish in huge variety",
+     "Coral walls"
+    ],
+    "gettingThere": "Off Manado, North Sulawesi.",
+    "parkRules": "All divers pay a park entrance fee. Don't break or overturn live coral, or take giant clams, turtles or their eggs.",
+    "sources": [
+     "https://www.dive-the-world.com/reefs-and-parks-indonesia-bunaken-national-park.php"
+    ],
+    "summary": "One of Indonesia's first marine parks (1991), just off Manado: five islands where the coast drops straight into deep water, home to an estimated 2,000 fish species."
+   },
    "id": "14123a1c-9106-51c4-b916-84653a286c95",
    "latitude": 1.6667,
    "lists": [
@@ -2782,6 +2846,43 @@
   {
    "area": "Cocos Island",
    "countryCode": "CR",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Scalloped hammerheads",
+     "Whale sharks (frequent)",
+     "Silky and Galápagos sharks",
+     "Manta, mobula and eagle rays",
+     "Jacks",
+     "Yellowfin tuna (occasionally)"
+    ],
+    "current": "strong",
+    "depthMinMeters": 25,
+    "entryNotes": "Descend to the seamount top at 25 m. A surface marker buoy is mandatory at Cocos. Hammerhead sightings are best in the rainy season (June to December).",
+    "gettingThere": "Liveaboard only, from Puntarenas: about a 36-hour crossing. Book well ahead.",
+    "hazards": [
+     "Strong currents",
+     "Exposed to rough seas",
+     "Hammerheads stay below the thermocline, tempting divers past 30 m",
+     "Thermoclines can drop the water temperature by up to 6 °C"
+    ],
+    "level": "advanced",
+    "parkRules": "Cocos Island has been a Costa Rican marine national park since 1978.",
+    "sources": [
+     "https://www.dive-the-world.com/diving-sites-cocos.php"
+    ],
+    "specialties": [
+     "deep"
+    ],
+    "summary": "A seamount about 1.5 km off Cocos Island and the place to see hammerhead sharks, often the high point of a Cocos trip.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 12,
+    "waterTempMaxC": 30,
+    "waterTempMinC": 24,
+    "yearRound": true
+   },
    "id": "c4918043-e773-509e-afc0-601b65dc5651",
    "latitude": 5.5281,
    "lists": [
