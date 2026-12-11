@@ -1104,6 +1104,26 @@
   {
    "area": "Umkomaas",
    "countryCode": "ZA",
+   "details": {
+    "commonlySeen": [
+     "Ragged-tooth sharks (about July to November)",
+     "Tiger sharks and oceanic blacktips (warmer months)",
+     "Mantas, dolphins, turtles and whales (sometimes)",
+     "Nudibranchs",
+     "Frogfish",
+     "Pineapplefish"
+    ],
+    "depthMaxMeters": 40,
+    "depthMinMeters": 12,
+    "hazards": [
+     "The MS Griqualand wreck (about 60 m) is for technical divers only"
+    ],
+    "parkRules": "Inside a marine protected area, expanded in 2019 to about 673 km².",
+    "sources": [
+     "https://www.padi.com/us/en/blog/diving-on-aliwal-shoal-south-africa"
+    ],
+    "summary": "The remains of an ancient sand dune swept by the warm Agulhas Current, full of caves, overhangs and pinnacles, and one of South Africa's best-known shark dives."
+   },
    "id": "7a6a4c22-89b7-5aec-8dac-b619da6e839a",
    "latitude": -30.267,
    "lists": [
@@ -1289,6 +1309,41 @@
   {
    "area": "Ari Atoll",
    "countryCode": "MV",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Whitetip reef sharks",
+     "Giant, honeycomb and white-mouth morays",
+     "Octopus",
+     "Lionfish",
+     "Nudibranchs"
+    ],
+    "current": "moderate",
+    "depthMaxMeters": 30,
+    "depthMinMeters": 6,
+    "entryNotes": "Open Water is the minimum for day dives in calm conditions; night dives usually require Advanced Open Water plus Night Diver. A torch is mandatory at night, with a backup.",
+    "gettingThere": "Speed boat (15 to 45 minutes) from North Ari resorts, or by liveaboard.",
+    "hazards": [
+     "Moderate to strong currents",
+     "Lionfish have venomous spines"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://amaldives.com/blog/maaya-thila-diving"
+    ],
+    "specialties": [
+     "night"
+    ],
+    "summary": "An 80 m wide pinnacle in North Ari Atoll and a whitetip shark cleaning station, often called the best night dive in the Maldives as the sharks hunt.",
+    "visibilityMaxMeters": 40,
+    "visibilityMinMeters": 20,
+    "waterTempMaxC": 30,
+    "waterTempMinC": 27,
+    "yearRound": true
+   },
    "id": "f1b739f8-c843-5c06-83f9-d859f0a60318",
    "latitude": 3.8643,
    "lists": [
@@ -1399,6 +1454,12 @@
   {
    "area": "Raja Ampat",
    "countryCode": "ID",
+   "details": {
+    "sources": [
+     "https://www.lagaligoliveaboard.com/diving/raja-ampat/dive-site/blue-magic/"
+    ],
+    "summary": "One of Raja Ampat's most famous and top-rated dives: a seamount between Kri and Waigeo in the eastern Dampier Strait, known for pelagic life."
+   },
    "id": "b1f57dc3-d118-5607-a6df-33488af93b86",
    "latitude": -0.2333,
    "lists": [
@@ -1657,6 +1718,36 @@
   {
    "area": "Raja Ampat",
    "countryCode": "ID",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Manta rays",
+     "Whitetip and grey reef sharks",
+     "Raja Ampat walking sharks",
+     "Wobbegong sharks",
+     "Barracuda",
+     "Napoleon wrasse",
+     "Large groupers",
+     "Turtles"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 40,
+    "depthMinMeters": 6,
+    "entryNotes": "Liveaboards and the nearby resort coordinate drop-in times by radio.",
+    "gettingThere": "Misool, south Raja Ampat, southeast of Warakaraket island.",
+    "hazards": [
+     "Currents can pick up quickly",
+     "Busy in peak season"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.lagaligoliveaboard.com/diving/raja-ampat/dive-site/magic-mountain/"
+    ],
+    "summary": "A submerged ridge in Misool (also called Shadow Reef or Karang Bayangan) where mantas often show up within minutes, mixing critters with big animals."
+   },
    "id": "846be5a2-a760-5ad5-8893-6f5ebd5c1f74",
    "latitude": -0.2333,
    "lists": [
@@ -2185,6 +2276,37 @@
   {
    "area": "Larnaca",
    "countryCode": "CY",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Lorries and cargo",
+     "Two large propellers",
+     "Barracuda",
+     "Groupers",
+     "Jacks",
+     "Moray eels",
+     "Octopus",
+     "Turtles"
+    ],
+    "depthMaxMeters": 42,
+    "entryNotes": "Advanced Open Water and Boat Diver certification required.",
+    "gettingThere": "Boat dive in Larnaca Bay.",
+    "hazards": [
+     "Large wreck: plan at least two dives"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.visitcyprus.com/index.php/pl/discovercyprus/sun-sea/diving/394-the-zenobia-wreck-diving-site"
+    ],
+    "specialties": [
+     "wreck",
+     "boat"
+    ],
+    "summary": "A 172 m ro-ro ferry that sank on her maiden voyage in 1980 in Larnaca Bay, lying on her port side with over 100 lorries still in the cargo bay.",
+    "visibilityMaxMeters": 25
+   },
    "id": "0f6550d6-5d1f-5359-98e5-02a4a7494f09",
    "latitude": 34.8894,
    "lists": [
