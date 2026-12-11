@@ -10,6 +10,12 @@
 #   pin_source    an English Wikipedia title, or a Wikidata id (Q...),
 #                 whose coordinates the pin uses
 #   types         ";"-separated SiteType raw values (PelagicKit DiveSiteRegistry.swift)
+#   A row with a rank is in the "top100" list.
+#
+# details.json holds each site's details (description, access, season,
+# level, conditions...), keyed "COUNTRY|Name" as in sites.csv. Keys and
+# values follow SiteDetails in PelagicKit (SiteDetails.swift); every site's
+# details need at least one URL in "sources". Metric: meters and °C.
 #
 # Writes:
 #   PelagicKit/Sources/PelagicKit/Resources/DiveSites.json   bundled (works offline)
@@ -34,6 +40,17 @@ TYPES = {"reef", "wall", "wreck", "drift", "pinnacle", "seamount", "cave", "ceno
          "fissure", "fresh_water", "night", "pelagics", "pier", "channel", "pass", "atoll",
          "marine_park", "sandbar"}
 PINS = {"site", "nearby", "area"}
+DETAIL_KEYS = {
+    "summary": str, "commonlySeen": list, "access": list, "bestMonths": list, "yearRound": bool,
+    "level": str, "specialties": list, "depthMinMeters": (int, float), "depthMaxMeters": (int, float),
+    "waterTempMinC": (int, float), "waterTempMaxC": (int, float), "visibilityMinMeters": (int, float),
+    "visibilityMaxMeters": (int, float), "current": str, "nitroxRecommended": bool, "hazards": list,
+    "entryNotes": str, "parkRules": str, "gettingThere": str, "diveShops": list, "sources": list,
+}
+ACCESS = {"shore", "boat", "liveaboard"}
+LEVELS = {"open_water", "advanced", "tech"}
+SPECIALTIES = {"deep", "wreck", "drift", "night", "cavern", "cave", "dry_suit", "nitrox", "boat", "altitude", "sidemount"}
+CURRENTS = {"none", "mild", "moderate", "strong", "variable"}
 
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(os.path.dirname(here))
@@ -49,7 +66,38 @@ def source_url(ref):
     return "https://en.wikipedia.org/wiki/" + quote(ref.replace(" ", "_"), safe="(),'_")
 
 
+def check_details(key, d):
+    def fail(msg):
+        sys.exit(f"details.json {key}: {msg}")
+    for k, v in d.items():
+        if k not in DETAIL_KEYS: fail(f"unknown key {k}")
+        if not isinstance(v, DETAIL_KEYS[k]) or isinstance(v, bool) != (DETAIL_KEYS[k] is bool): fail(f"{k} has the wrong type")
+    if not d.get("sources") or not all(str(u).startswith("https://") for u in d["sources"]): fail("needs https sources")
+    if not set(d.get("access", [])) <= ACCESS: fail("bad access")
+    if d.get("level") and d["level"] not in LEVELS: fail("bad level")
+    if not set(d.get("specialties", [])) <= SPECIALTIES: fail("bad specialties")
+    if d.get("current") and d["current"] not in CURRENTS: fail("bad current")
+    if not all(isinstance(m, int) and 1 <= m <= 12 for m in d.get("bestMonths", [])): fail("bad months")
+    for lo, hi in (("depthMinMeters", "depthMaxMeters"), ("waterTempMinC", "waterTempMaxC"), ("visibilityMinMeters", "visibilityMaxMeters")):
+        if lo in d and hi in d and d[lo] > d[hi]: fail(f"{lo} is above {hi}")
+    for shop in d.get("diveShops", []):
+        if not isinstance(shop, dict) or not shop.get("name") or set(shop) - {"name", "url"}: fail("bad dive shop")
+
+
+def load_details():
+    path = os.path.join(here, "details.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        details = json.load(f)
+    for key, d in details.items():
+        check_details(key, d)
+    return details
+
+
 def load():
+    details = load_details()
+    used = set()
     with open(os.path.join(here, "sites.csv"), encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     sites, seen = [], set()
@@ -80,7 +128,15 @@ def load():
             "types": types,
             "sources": [source_url(row["pin_source"].strip()), LIST["url"]],
             "rank": int(row["rank"]) if row["rank"] else None,
+            "lists": ["top100"] if row["rank"] else [],
         })
+        key = f"{country}|{name}"
+        if key in details:
+            sites[-1]["details"] = details[key]
+            used.add(key)
+    unknown = set(details) - used
+    if unknown:
+        sys.exit(f"details.json has sites that are not in sites.csv: {sorted(unknown)}")
     return sites
 
 
@@ -96,7 +152,7 @@ def write_sql(sites, path):
         f"-- Pins from Wikipedia / Wikidata coordinates, checked {CHECKED_ON}.",
         "",
         "insert into public.dive_sites",
-        "  (id, name, location, country_code, region, state_region, pin_precision, site_types, sources, verified_on, status, submitted_by)",
+        "  (id, name, location, country_code, region, state_region, pin_precision, site_types, lists, details, max_depth_m, sources, verified_on, status, submitted_by)",
         "values",
     ]
     values = []
@@ -106,6 +162,9 @@ def write_sql(sites, path):
             f"'SRID=4326;POINT({s['longitude']} {s['latitude']})'",
             sql_text(s["countryCode"]), sql_text(s["area"]), sql_text(s["state"]),
             sql_text(s["pin"]), "array[" + ", ".join(sql_text(t) for t in s["types"]) + "]::text[]",
+            "array[" + ", ".join(sql_text(t) for t in s["lists"]) + "]::text[]",
+            (sql_text(json.dumps(s["details"], ensure_ascii=False, sort_keys=True)) + "::jsonb") if "details" in s else "null",
+            str(s["details"]["depthMaxMeters"]) if "details" in s and "depthMaxMeters" in s["details"] else "null",
             sql_text(json.dumps(s["sources"])) + "::jsonb", sql_text(CHECKED_ON),
             "'approved'", "null",
         ]) + ")")

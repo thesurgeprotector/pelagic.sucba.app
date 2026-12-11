@@ -11,6 +11,8 @@ struct DiveSelectionSheet: View {
     /// Dives it follows from its kit (its first stage, camera, BCD...).
     var followed: Set<UUID> = []
     var followedName: String?
+    /// Replaces the "Add Gear to Dives" title, e.g. for a map list.
+    var title: String? = nil
     @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dateTimePreferences) private var dateTime
@@ -52,7 +54,7 @@ struct DiveSelectionSheet: View {
                     }
                 }
             }
-            .navigationTitle(gearName.isEmpty ? String(localized: "Add Gear to Dives") : String(localized: "Add \(gearName) to Dives"))
+            .navigationTitle(title ?? (gearName.isEmpty ? String(localized: "Add Gear to Dives") : String(localized: "Add \(gearName) to Dives")))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }

@@ -1,0 +1,136 @@
+import Foundation
+import Testing
+@testable import PelagicKit
+
+struct MapLayersTests {
+    let reef = SampleDives.all[0]
+    let reefAgain = SampleDives.all[1]
+    let jetty = SampleDives.all[2]
+
+    private func withGearAndTags() -> (gear: UUID, dives: [DiveLog]) {
+        let camera = UUID()
+        var a = reef
+        a.gear.lockerItemIDs = [camera]
+        a.notes.tags = ["Night"]
+        var b = reefAgain
+        b.notes.tags = ["  night "]
+        var c = jetty
+        c.notes.tags = ["Macro"]
+        return (camera, [a, b, c])
+    }
+
+    @Test func listContainsPickedGearOrTaggedDives() {
+        let (camera, dives) = withGearAndTags()
+        #expect(MapList(name: "Picked", diveIDs: [jetty.id]).dives(from: dives).map(\.id) == [jetty.id])
+        #expect(MapList(name: "Camera", gearIDs: [camera]).dives(from: dives).map(\.id) == [reef.id])
+        // Tags match ignoring case and spaces.
+        #expect(MapList(name: "Night", tags: ["NIGHT"]).dives(from: dives).map(\.id) == [reef.id, reefAgain.id])
+        // Any rule is enough.
+        #expect(MapList(name: "Mixed", diveIDs: [jetty.id], gearIDs: [camera]).dives(from: dives).count == 2)
+        #expect(MapList(name: "Empty").isEmpty)
+        #expect(MapList(name: "Empty").dives(from: dives).isEmpty)
+    }
+
+    @Test func divePinsTakeTheFirstShownListElseMyDives() {
+        let (_, dives) = withGearAndTags()
+        let night = MapList(name: "Night", tags: ["night"], color: .indigo)
+        let hidden = MapList(name: "Macro", tags: ["macro"], color: .green, isShown: false)
+        var layers = MapLayers(lists: [night, hidden])
+        let pins = layers.divePins(from: dives)
+        #expect(pins.count == 3)
+        #expect(pins.first { $0.dive.id == reef.id }?.list?.id == night.id)
+        // A hidden list's dive falls back to My Dives.
+        #expect(pins.first { $0.dive.id == jetty.id }?.list == nil)
+
+        layers.showMyDives = false
+        #expect(layers.divePins(from: dives).map(\.dive.id) == [reef.id, reefAgain.id])
+
+        var noPin = reef
+        noPin.location.coordinate = nil
+        #expect(MapLayers().divePins(from: [noPin]).isEmpty)
+    }
+
+    @Test func sitesShownByToggle() {
+        let top = RegistrySite(id: UUID(), name: "A", countryCode: "AU", latitude: 0, longitude: 0, lists: [RegistrySite.top100])
+        let other = RegistrySite(id: UUID(), name: "B", countryCode: "AU", latitude: 0, longitude: 0)
+        let registry = DiveSiteRegistry(sites: [top, other])
+        #expect(MapLayers().sites(from: registry) == [top])
+        #expect(MapLayers(showAllSites: true).sites(from: registry) == [top, other])
+        #expect(MapLayers(showTop100: false).sites(from: registry).isEmpty)
+        #expect(DiveSiteRegistry.bundled.sites.allSatisfy(\.isTop100))
+    }
+
+    @Test func layersRoundTripAndOlderSavesDecode() throws {
+        let layers = MapLayers(showMyDives: false, showAllSites: true, lists: [MapList(name: "Trip", tags: ["egypt"], color: .red)])
+        let data = try JSONEncoder().encode(layers)
+        #expect(try JSONDecoder().decode(MapLayers.self, from: data) == layers)
+        #expect(try JSONDecoder().decode(MapLayers.self, from: Data("{}".utf8)) == MapLayers())
+    }
+
+    @Test func preferencesKeepMapLayers() {
+        let defaults = UserDefaults(suiteName: "map-layers-test-\(UUID())")!
+        let store = PreferencesStore(defaults: defaults)
+        #expect(store.mapLayers == MapLayers())
+        store.mapLayers.lists = [MapList(name: "Trip")]
+        #expect(PreferencesStore(defaults: defaults).mapLayers.lists.map(\.name) == ["Trip"])
+    }
+
+    @Test func choicesListTagsOnceAndCountGearDives() {
+        let (camera, dives) = withGearAndTags()
+        #expect(MapListChoices.tags(in: dives) == ["Macro", "Night"])
+        let item = GearLockerItem(kind: .camera, name: "Camera")
+        var withItem = dives
+        withItem[2].gear.lockerItemIDs = [item.id, item.id]
+        let counts = MapListChoices.diveCounts(for: [item], in: withItem)
+        #expect(counts[item.id] == 1)
+        #expect(counts[camera] == nil)
+    }
+}
+
+struct SiteDetailsTests {
+    let english = Locale(identifier: "en_US")
+
+    @Test func seasonText() {
+        #expect(SiteDetails(bestMonths: [4, 5, 6]).seasonText(locale: english) == "Apr–Jun")
+        #expect(SiteDetails(bestMonths: [3, 4, 5, 9, 10, 11]).seasonText(locale: english) == "Mar–May, Sep–Nov")
+        // Runs wrap past December.
+        #expect(SiteDetails(bestMonths: [11, 12, 1, 2]).seasonText(locale: english) == "Nov–Feb")
+        #expect(SiteDetails(bestMonths: [7]).seasonText(locale: english) == "Jul")
+        #expect(SiteDetails(yearRound: true).seasonText(locale: english) == "Year round")
+        #expect(SiteDetails(bestMonths: [4, 5], yearRound: true).seasonText(locale: english) == "Year round, best Apr–May")
+        #expect(SiteDetails(bestMonths: Array(1...12)).seasonText(locale: english) == "Year round")
+        #expect(SiteDetails().seasonText(locale: english) == nil)
+    }
+
+    @Test func rangesInTheDivers_units() {
+        let metric = UnitPreferences.metric
+        let imperial = UnitPreferences.imperial
+        #expect(metric.lengthRangeText(min: 5, max: 30) == "5–30 m")
+        #expect(imperial.lengthRangeText(min: 5, max: 30) == "16–98 ft")
+        #expect(metric.lengthRangeText(min: nil, max: 40) == "up to 40 m")
+        #expect(metric.lengthRangeText(min: 12, max: nil) == "from 12 m")
+        #expect(metric.lengthRangeText(min: 18, max: 18) == "18 m")
+        #expect(metric.lengthRangeText(min: nil, max: nil) == nil)
+        #expect(metric.temperatureRangeText(min: 22, max: 28) == "22–28 °C")
+        #expect(UnitPreferences(system: .imperial, pressure: .psi).temperatureRangeText(min: 22, max: 28) == "72–82 °F")
+    }
+
+    @Test func partialDetailsDecode() throws {
+        let json = #"{"summary":"A wreck.","access":["boat"],"level":"advanced","sources":["https://example.com"]}"#
+        let details = try JSONDecoder().decode(SiteDetails.self, from: Data(json.utf8))
+        #expect(details.access == [.boat])
+        #expect(details.level == .advanced)
+        #expect(details.commonlySeen.isEmpty)
+        #expect(!details.isEmpty)
+        #expect(SiteDetails().isEmpty)
+    }
+
+    @Test func bundledDetailsAreSourced() {
+        for site in DiveSiteRegistry.bundled.sites {
+            guard let details = site.details else { continue }
+            #expect(!details.sources.isEmpty, "\(site.name)")
+            #expect(details.bestMonths.allSatisfy { (1...12).contains($0) }, "\(site.name)")
+            if let low = details.depthMinMeters, let high = details.depthMaxMeters { #expect(low <= high, "\(site.name)") }
+        }
+    }
+}

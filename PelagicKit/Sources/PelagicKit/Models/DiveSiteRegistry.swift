@@ -91,8 +91,16 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     public var types: [SiteType]
     /// URLs backing the pin and the listing.
     public var sources: [String]
+    /// Curated lists the site is in, e.g. "top100".
+    public var lists: [String]
+    /// Description, access, season, level and conditions, when sourced.
+    public var details: SiteDetails?
 
-    public init(id: UUID, name: String, area: String = "", state: String = "", countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = []) {
+    /// The id of the starter list (`lists`).
+    public static let top100 = "top100"
+    public var isTop100: Bool { lists.contains(Self.top100) }
+
+    public init(id: UUID, name: String, area: String = "", state: String = "", countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil) {
         self.id = id
         self.name = name
         self.area = area
@@ -103,6 +111,28 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         self.pin = pin
         self.types = types
         self.sources = sources
+        self.lists = lists
+        self.details = details
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, name, area, state, countryCode, latitude, longitude, pin, types, sources, lists, details
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        name = try c.decode(String.self, forKey: .name)
+        area = try c.decodeIfPresent(String.self, forKey: .area) ?? ""
+        state = try c.decodeIfPresent(String.self, forKey: .state) ?? ""
+        countryCode = try c.decode(String.self, forKey: .countryCode)
+        latitude = try c.decode(Double.self, forKey: .latitude)
+        longitude = try c.decode(Double.self, forKey: .longitude)
+        pin = try c.decodeIfPresent(PinPrecision.self, forKey: .pin) ?? .site
+        types = try c.decodeIfPresent([SiteType].self, forKey: .types) ?? []
+        sources = try c.decodeIfPresent([String].self, forKey: .sources) ?? []
+        lists = try c.decodeIfPresent([String].self, forKey: .lists) ?? []
+        details = try c.decodeIfPresent(SiteDetails.self, forKey: .details)
     }
 
     public var coordinate: Coordinate { Coordinate(latitude: latitude, longitude: longitude) }

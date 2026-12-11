@@ -23,6 +23,7 @@ struct DiveSiteDetailView: View {
                         }
                     }
                 }
+                SiteDetailsCards(details: site.details)
                 Card(title: "Place", systemImage: "mappin.and.ellipse") {
                     CardRow("Area", site.area == site.name ? nil : site.area)
                     CardRow("State / region", site.state)
@@ -98,7 +99,7 @@ struct DiveSiteDetailView: View {
 
     private var sources: some View {
         Card(title: "Sources", systemImage: "link") {
-            ForEach(site.sources, id: \.self) { source in
+            ForEach(site.sources + (site.details?.sources ?? []).filter { !site.sources.contains($0) }, id: \.self) { source in
                 if let url = URL(string: source) {
                     Link(destination: url) {
                         Text(sourceTitle(source)).font(.subheadline).multilineTextAlignment(.leading)
@@ -113,9 +114,9 @@ struct DiveSiteDetailView: View {
 
     private func sourceTitle(_ source: String) -> String {
         if let list = registry.list, list.url == source { return String(localized: "Listed in \(list.title)") }
-        if source.contains("wikidata.org") { return String(localized: "Pin: Wikidata") }
-        if source.contains("wikipedia.org") { return String(localized: "Pin: Wikipedia") }
-        return source
+        if site.sources.contains(source), source.contains("wikidata.org") { return String(localized: "Pin: Wikidata") }
+        if site.sources.contains(source), source.contains("wikipedia.org") { return String(localized: "Pin: Wikipedia") }
+        return URL(string: source)?.host().map { $0.replacingOccurrences(of: "www.", with: "") } ?? source
     }
 
     private func reload() {
@@ -124,6 +125,73 @@ struct DiveSiteDetailView: View {
             loadError = nil
         } catch {
             loadError = String(localized: "Couldn't load your dives: \(error.localizedDescription)")
+        }
+    }
+}
+
+/// The researched part of a site page: about, diving it, conditions,
+/// know before you go and getting there. Each card hides when empty.
+private struct SiteDetailsCards: View {
+    let details: SiteDetails?
+    @Environment(AppEnvironment.self) private var env
+
+    var body: some View {
+        if let details, !details.isEmpty {
+            let units = env.preferences.units
+            if details.summary != nil || !details.commonlySeen.isEmpty {
+                Card(title: "About", systemImage: "text.alignleft") {
+                    if let summary = details.summary { Text(summary).font(.subheadline) }
+                    if !details.commonlySeen.isEmpty {
+                        Text("Commonly seen").font(.subheadline.weight(.semibold)).padding(.top, 4)
+                        FlowLayout {
+                            ForEach(details.commonlySeen, id: \.self) { Chip(text: $0) }
+                        }
+                    }
+                }
+            }
+            Card(title: "Diving It", systemImage: "figure.pool.swim") {
+                CardRow("Access", details.access.isEmpty ? nil : ListFormatter.localizedString(byJoining: details.access.map(\.title)))
+                CardRow("Best time", details.seasonText())
+                CardRow("Level", details.level?.title)
+                CardRow("Specialties", details.specialties.isEmpty ? nil : ListFormatter.localizedString(byJoining: details.specialties.map(\.title)))
+                CardRow("Nitrox", details.nitroxRecommended == true ? String(localized: "Recommended") : nil)
+            }
+            let measured: [Double?] = [details.depthMinMeters, details.depthMaxMeters, details.waterTempMinC, details.waterTempMaxC, details.visibilityMinMeters, details.visibilityMaxMeters]
+            if measured.contains(where: { $0 != nil }) || details.current != nil {
+                Card(title: "Conditions", systemImage: "thermometer.medium") {
+                    CardRow("Depth", units.lengthRangeText(min: details.depthMinMeters, max: details.depthMaxMeters))
+                    CardRow("Water", units.temperatureRangeText(min: details.waterTempMinC, max: details.waterTempMaxC))
+                    CardRow("Visibility", units.lengthRangeText(min: details.visibilityMinMeters, max: details.visibilityMaxMeters))
+                    CardRow("Current", details.current?.title)
+                }
+            }
+            if !details.hazards.isEmpty || details.entryNotes != nil || details.parkRules != nil {
+                Card(title: "Know Before You Go", systemImage: "exclamationmark.shield") {
+                    ForEach(details.hazards, id: \.self) { hazard in
+                        Label(hazard, systemImage: "exclamationmark.triangle").font(.subheadline)
+                    }
+                    if let entry = details.entryNotes { Label(entry, systemImage: "arrow.down.to.line").font(.subheadline) }
+                    if let rules = details.parkRules { Label(rules, systemImage: "checkmark.shield").font(.subheadline) }
+                }
+            }
+            if details.gettingThere != nil || !details.diveShops.isEmpty {
+                Card(title: "Getting There", systemImage: "airplane") {
+                    if let there = details.gettingThere { Text(there).font(.subheadline) }
+                    ForEach(details.diveShops, id: \.self) { shop in
+                        if let url = shop.url.flatMap(URL.init(string:)) {
+                            Link(destination: url) { Label(shop.name, systemImage: "storefront").font(.subheadline) }
+                        } else {
+                            Label(shop.name, systemImage: "storefront").font(.subheadline)
+                        }
+                    }
+                }
+            }
+        } else {
+            Card(title: "About", systemImage: "text.alignleft") {
+                Text("Details for this site (description, season, level and conditions) are still being researched.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 }
@@ -143,7 +211,8 @@ private let previewSite = DiveSiteRegistry.bundled.sites.first { $0.name == "SS 
 }
 
 #Preview("Site with your dives") {
-    let site = RegistrySite(id: UUID(), name: "Sample Reef (placeholder)", area: "Sample Bay (placeholder)", countryCode: "PH", latitude: 10, longitude: 120, pin: .nearby, types: [.reef, .wall])
+    let details = SiteDetails(summary: "Sample description (placeholder).", commonlySeen: ["Sample fish (placeholder)"], access: [.boat], bestMonths: [11, 12, 1, 2], level: .advanced, specialties: [.drift, .deep], depthMinMeters: 5, depthMaxMeters: 30, waterTempMinC: 26, waterTempMaxC: 29, visibilityMinMeters: 15, visibilityMaxMeters: 30, current: .variable, nitroxRecommended: true, hazards: ["Sample hazard (placeholder)"], parkRules: "Sample park fee (placeholder).", gettingThere: "Sample town (placeholder).", diveShops: [SiteShop(name: "Sample Dive Shop (placeholder)")], sources: ["https://example.com"])
+    let site = RegistrySite(id: UUID(), name: "Sample Reef (placeholder)", area: "Sample Bay (placeholder)", countryCode: "PH", latitude: 10, longitude: 120, pin: .nearby, types: [.reef, .wall], details: details)
     NavigationStack { DiveSiteDetailView(site: site, registry: DiveSiteRegistry(sites: [site])) }
         .environment(AppEnvironment.preview())
 }

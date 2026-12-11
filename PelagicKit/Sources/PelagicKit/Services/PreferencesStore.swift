@@ -24,6 +24,7 @@ public final class PreferencesStore {
         static let ascentLimit = "profile.ascentRateLimit"
         static let divePage = "divePage.layout"
         static let profileChart = "profile.chart.v2"
+        static let mapLayers = "map.layers"
     }
 
     public var units: UnitPreferences {
@@ -72,6 +73,11 @@ public final class PreferencesStore {
         didSet { defaults.set(try? JSONEncoder().encode(profileChart), forKey: Key.profileChart) }
     }
 
+    /// What the Map tab shows: your dives, dive sites, your map lists.
+    public var mapLayers: MapLayers {
+        didSet { defaults.set(try? JSONEncoder().encode(mapLayers), forKey: Key.mapLayers) }
+    }
+
     /// Reads saved settings, or picks units from the region on first launch.
     /// A single "metric or imperial" choice from an earlier version is kept.
     public init(defaults: UserDefaults = .standard, locale: Locale = .current) {
@@ -101,6 +107,7 @@ public final class PreferencesStore {
         self.ascentRateLimitMetersPerMinute = savedLimit > 0 ? savedLimit : AscentRate.defaultLimitMetersPerMinute
         self.divePage = defaults.data(forKey: Key.divePage).flatMap { try? JSONDecoder().decode(DivePageLayout.self, from: $0) } ?? DivePageLayout()
         self.profileChart = defaults.data(forKey: Key.profileChart).flatMap { try? JSONDecoder().decode(ProfileChartSettings.self, from: $0) } ?? ProfileChartSettings()
+        self.mapLayers = defaults.data(forKey: Key.mapLayers).flatMap { try? JSONDecoder().decode(MapLayers.self, from: $0) } ?? MapLayers()
         self.logging = defaults.data(forKey: Key.logging).flatMap { try? JSONDecoder().decode(LoggingDefaults.self, from: $0) } ?? LoggingDefaults()
     }
 }

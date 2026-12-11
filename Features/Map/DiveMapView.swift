@@ -1,9 +1,12 @@
 import SwiftUI
 import MapKit
+import CoreLocation
 import PelagicKit
 
-/// Every dive with a map pin, on one map, and the dive site registry's
-/// sites (toggle). Tap a pin to open the dive or the site page.
+/// The Map tab: your dives, your map lists and dive sites, as chosen in Map
+/// Settings (gear at the top left, which also holds the Profile). The only
+/// floating controls are the map type and your current location (Serge,
+/// 2026-12-11). Tap a pin to open the dive or the site page.
 struct DiveMapView: View {
     @Environment(AppEnvironment.self) private var env
     var registry: DiveSiteRegistry = .bundled
@@ -12,24 +15,27 @@ struct DiveMapView: View {
     @State private var selected: UUID?
     @State private var path = NavigationPath()
     @State private var satellite = true
-    @AppStorage("map.showDiveSites") private var showSites = true
     @State private var position: MapCameraPosition = .automatic
+    @State private var showingSettings = false
+    @State private var location = LocationAccess()
 
-    /// Registry sites shown on the map (none when the toggle is off).
-    private var sitePins: [RegistrySite] { showSites ? registry.sites : [] }
+    private var layers: MapLayers { env.preferences.mapLayers }
+    private var sitePins: [RegistrySite] { layers.sites(from: registry) }
+    private var divePins: [MapLayers.DivePin] { layers.divePins(from: dives ?? []) }
 
-    private var pinned: [DiveLog] { (dives ?? []).filter { $0.location.coordinate != nil } }
-
-    private struct Pin: Identifiable {
+    private struct DiveAnnotation: Identifiable {
         let id: UUID
         let title: String
         let coordinate: CLLocationCoordinate2D
+        let color: Color
     }
 
-    private var pins: [Pin] {
-        pinned.compactMap { dive in
-            dive.location.coordinate.map {
-                Pin(id: dive.id, title: dive.displayTitle ?? String(localized: "Dive"), coordinate: CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude))
+    private var diveAnnotations: [DiveAnnotation] {
+        divePins.compactMap { pin in
+            pin.dive.location.coordinate.map {
+                DiveAnnotation(id: pin.dive.id, title: pin.dive.displayTitle ?? String(localized: "Dive"),
+                               coordinate: CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude),
+                               color: pin.list?.color.color ?? .teal)
             }
         }
     }
@@ -40,8 +46,8 @@ struct DiveMapView: View {
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: registry) }
-                .navigationDestination(for: SitesList.self) { _ in DiveSitesView(registry: registry) }
         }
+        .sheet(isPresented: $showingSettings) { MapSettingsView(registry: registry) }
         .task(id: env.dives.revision) { reload() }
     }
 
@@ -57,74 +63,104 @@ struct DiveMapView: View {
             }
         } else if dives == nil {
             ProgressView()
-        } else if pinned.isEmpty && sitePins.isEmpty {
-            ContentUnavailableView {
-                Label("No dives on the map yet", systemImage: "mappin.slash")
-            } description: {
-                Text("Add a map pin to a dive's location and it shows up here.")
-            } actions: {
-                Button("Show Dive Sites") { showSites = true }
-            }
         } else {
-            Map(position: $position, selection: $selected) {
-                ForEach(sitePins) { site in
-                    Annotation(site.name, coordinate: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude), anchor: .center) {
-                        SitePin(selected: selected == site.id)
-                    }
-                    .annotationTitles(.hidden)
-                    .tag(site.id)
-                }
-                ForEach(pins) { pin in
-                    Annotation(pin.title, coordinate: pin.coordinate, anchor: .bottom) {
-                        DivePin(selected: selected == pin.id)
-                    }
-                    .tag(pin.id)
-                }
-            }
-            .mapStyle(satellite ? .hybrid(elevation: .realistic) : .standard)
-            .onAppear { fitPins() }
-            .mapControls {
-                MapCompass()
-                MapScaleView()
-            }
-            .overlay(alignment: .topTrailing) {
-                VStack(spacing: 10) {
-                    ProfileButton()
-                    Divider().frame(width: 24)
-                    Button(satellite ? "Map" : "Satellite", systemImage: satellite ? "map" : "globe.americas") { satellite.toggle() }
-                    Button("Show All Dives", systemImage: "scope") { fitPins() }
-                    Button(showSites ? "Hide Dive Sites" : "Show Dive Sites", systemImage: showSites ? "mappin.slash" : "mappin.and.ellipse") {
-                        showSites.toggle()
-                        if selected.map({ registry.site(id: $0) != nil }) == true { selected = nil }
-                    }
-                    Button("Dive Site List", systemImage: "list.bullet") { path.append(SitesList()) }
-                }
-                .labelStyle(.iconOnly)
-                .font(.title3)
-                .buttonStyle(.plain)
-                .padding(12)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .padding()
-            }
-            .safeAreaInset(edge: .bottom) {
-                if let id = selected, let dive = pinned.first(where: { $0.id == id }) {
-                    SelectedDiveBar(dive: dive) { path.append(dive.id) }
-                        .padding()
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                } else if let id = selected, let site = registry.site(id: id) {
-                    SelectedSiteBar(site: site) { path.append(site) }
-                        .padding()
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                }
-            }
-            .animation(.snappy, value: selected)
+            map
         }
     }
 
-    /// Frames every dive pin with room around them (at least ~0.2° across).
+    private var map: some View {
+        Map(position: $position, selection: $selected) {
+            UserAnnotation()
+            ForEach(sitePins) { site in
+                Annotation(site.name, coordinate: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude), anchor: .center) {
+                    SitePin(selected: selected == site.id)
+                }
+                .annotationTitles(.hidden)
+                .tag(site.id)
+            }
+            ForEach(diveAnnotations) { pin in
+                Annotation(pin.title, coordinate: pin.coordinate, anchor: .bottom) {
+                    DivePin(selected: selected == pin.id, color: pin.color)
+                }
+                .tag(pin.id)
+            }
+        }
+        .mapStyle(satellite ? .hybrid(elevation: .realistic) : .standard)
+        .onAppear { fitDives() }
+        .mapControls {
+            MapCompass()
+            MapScaleView()
+        }
+        .overlay(alignment: .topLeading) {
+            Button { showingSettings = true } label: {
+                Image(systemName: "gearshape")
+                    .font(.title3)
+                    .frame(width: 44, height: 44)
+                    .background(.regularMaterial, in: Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Map Settings"))
+            .padding()
+        }
+        .overlay(alignment: .topTrailing) {
+            VStack(spacing: 14) {
+                Button(satellite ? "Map" : "Satellite", systemImage: satellite ? "map" : "globe.americas") { satellite.toggle() }
+                Divider().frame(width: 24)
+                Button("Current Location", systemImage: location.isDenied ? "location.slash" : "location") { goToCurrentLocation() }
+            }
+            .labelStyle(.iconOnly)
+            .font(.title3)
+            .buttonStyle(.plain)
+            .padding(12)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .padding()
+        }
+        .overlay {
+            if divePins.isEmpty && sitePins.isEmpty {
+                ContentUnavailableView {
+                    Label("Nothing on the map", systemImage: "mappin.slash")
+                } description: {
+                    Text("Turn on My Dives or Dive Sites in Map Settings, or add a map pin to a dive.")
+                } actions: {
+                    Button("Map Settings") { showingSettings = true }
+                }
+                .padding()
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .padding(40)
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if let id = selected, let pin = divePins.first(where: { $0.dive.id == id }) {
+                SelectedDiveBar(dive: pin.dive, list: pin.list) { path.append(pin.dive.id) }
+                    .padding()
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            } else if let id = selected, let site = sitePins.first(where: { $0.id == id }) {
+                SelectedSiteBar(site: site) { path.append(site) }
+                    .padding()
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(.snappy, value: selected)
+        .alert("Location is off", isPresented: $location.showDeniedAlert) {
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("To see where you are on the map, allow location access in Settings.")
+        }
+    }
+
+    private func goToCurrentLocation() {
+        location.request {
+            withAnimation { position = .userLocation(fallback: position) }
+        }
+    }
+
+    /// Frames every dive pin with room around them (at least ~0.4° across).
     /// With no dive pins, shows the whole world.
-    private func fitPins() {
-        let coordinates = pins.map(\.coordinate)
+    private func fitDives() {
+        let coordinates = divePins.compactMap(\.dive.location.coordinate)
         guard let first = coordinates.first else {
             withAnimation { position = .automatic }
             return
@@ -149,9 +185,64 @@ struct DiveMapView: View {
     }
 }
 
-/// A dive pin that always draws, whatever the zoom.
+/// Asks for "while using" location the first time the diver taps the
+/// location button, and remembers a refusal so the button can explain it.
+@MainActor
+@Observable
+final class LocationAccess {
+    private let manager = CLLocationManager()
+    var showDeniedAlert = false
+
+    var isDenied: Bool {
+        let status = manager.authorizationStatus
+        return status == .denied || status == .restricted
+    }
+
+    /// Runs `then` when location can be used (asking first if needed).
+    func request(then: @escaping () -> Void) {
+        switch manager.authorizationStatus {
+        case .notDetermined:
+            manager.requestWhenInUseAuthorization()
+            then() // The map follows once the diver allows it.
+        case .denied, .restricted:
+            showDeniedAlert = true
+        default:
+            then()
+        }
+    }
+}
+
+extension MapListColor {
+    var color: Color {
+        switch self {
+        case .purple: .purple
+        case .pink: .pink
+        case .red: .red
+        case .yellow: .yellow
+        case .green: .green
+        case .blue: .blue
+        case .indigo: .indigo
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .purple: String(localized: "Purple")
+        case .pink: String(localized: "Pink")
+        case .red: String(localized: "Red")
+        case .yellow: String(localized: "Yellow")
+        case .green: String(localized: "Green")
+        case .blue: String(localized: "Blue")
+        case .indigo: String(localized: "Indigo")
+        }
+    }
+}
+
+/// A dive pin that always draws, whatever the zoom. Teal for My Dives,
+/// the list's color for a dive shown by a map list.
 private struct DivePin: View {
     let selected: Bool
+    var color: Color = .teal
 
     var body: some View {
         Image(systemName: "fish.fill")
@@ -161,15 +252,12 @@ private struct DivePin: View {
             .foregroundStyle(.white)
             .accessibilityLabel(Text("Dive"))
             .frame(width: selected ? 38 : 28, height: selected ? 38 : 28)
-            .background(Color.teal, in: Circle())
+            .background(color, in: Circle())
             .overlay(Circle().stroke(.white, lineWidth: 2))
             .shadow(radius: 3)
             .animation(.snappy, value: selected)
     }
 }
-
-/// Value pushed to open the dive site list.
-private struct SitesList: Hashable {}
 
 /// A registry site: smaller than a dive pin, so your own dives stand out.
 private struct SitePin: View {
@@ -210,10 +298,11 @@ private struct SelectedSiteBar: View {
     }
 }
 
-/// The card at the bottom of the map for the tapped pin.
+/// The card at the bottom of the map for the tapped dive.
 private struct SelectedDiveBar: View {
     @Environment(\.dateTimePreferences) private var dateTime
     let dive: DiveLog
+    var list: MapList? = nil
     let open: () -> Void
 
     var body: some View {
@@ -221,7 +310,15 @@ private struct SelectedDiveBar: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(dive.displayTitle ?? String(localized: "Untitled dive")).font(.headline)
-                    Text(dateTime.date(dive.startTime, timeZone: dive.timeZone)).font(.subheadline).foregroundStyle(.secondary)
+                    HStack(spacing: 6) {
+                        Text(dateTime.date(dive.startTime, timeZone: dive.timeZone))
+                        if let list {
+                            Text(verbatim: "·")
+                            Label(list.name, systemImage: "circle.fill").labelStyle(ListTagLabelStyle(color: list.color.color))
+                        }
+                    }
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
                 }
                 Spacer()
                 Image(systemName: "chevron.right").foregroundStyle(.secondary)
@@ -233,6 +330,17 @@ private struct SelectedDiveBar: View {
     }
 }
 
+/// A small colored dot before a list's name.
+struct ListTagLabelStyle: LabelStyle {
+    let color: Color
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 4) {
+            configuration.icon.font(.system(size: 7)).foregroundStyle(color)
+            configuration.title
+        }
+    }
+}
+
 #Preview("Map") {
     DiveMapView().environment(AppEnvironment.preview())
 }
@@ -241,6 +349,6 @@ private struct SelectedDiveBar: View {
     DiveMapView().environment(AppEnvironment.preview(dives: [])).preferredColorScheme(.dark)
 }
 
-#Preview("Map, empty") {
+#Preview("Map, nothing shown") {
     DiveMapView(registry: DiveSiteRegistry(sites: [])).environment(AppEnvironment.preview(dives: []))
 }

@@ -15,6 +15,14 @@ alter table public.dive_sites
   -- SiteType raw values in PelagicKit (reef, wall, wreck, drift, ...).
   add column site_types    text[] not null default '{}',
   -- URLs backing the pin and the listing.
+  -- Curated lists the site is in, e.g. 'top100' (the starter list).
+  add column lists         text[] not null default '{}',
+  -- Description, access, best months, level, specialties, depth, water
+  -- temperature, visibility, current, hazards, park rules, getting there
+  -- and dive shops: the shape of SiteDetails in PelagicKit, each site's
+  -- with its own sources. Null until researched. max_depth_m copies
+  -- depthMaxMeters for queries.
+  add column details       jsonb check (details is null or jsonb_typeof(details) = 'object'),
   add column sources       jsonb not null default '[]'::jsonb check (jsonb_typeof(sources) = 'array'),
   add column verified_on   date;
 
