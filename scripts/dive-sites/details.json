@@ -1,4 +1,28 @@
 {
+ "AU|Ball's Pyramid": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Galápagos sharks",
+   "Ballina angelfish",
+   "Black cod",
+   "Painted rock lobsters",
+   "Trevally",
+   "Turtles"
+  ],
+  "depthMaxMeters": 16,
+  "depthMinMeters": 5,
+  "gettingThere": "About 50 minutes by boat from Lord Howe Island, usually leaving before dawn.",
+  "hazards": [
+   "Strong surge at some entries",
+   "Currents around the pyramid"
+  ],
+  "sources": [
+   "https://www.diveplanit.com/dive-destination/diving-balls-pyramid/"
+  ],
+  "summary": "A volcanic spire over half a kilometre high rising from the sea off Lord Howe Island, where dozens of Galápagos sharks can circle divers."
+ },
  "AU|Cod Hole": {
   "access": [
    "liveaboard"
@@ -365,6 +389,39 @@
   "visibilityMinMeters": 12,
   "waterTempMaxC": 30,
   "waterTempMinC": 24
+ },
+ "CU|Jardines de la Reina": {
+  "access": [
+   "liveaboard"
+  ],
+  "bestMonths": [
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "commonlySeen": [
+   "Caribbean reef sharks",
+   "Silky sharks",
+   "Big groupers",
+   "Barracuda",
+   "Sea fans and sponges",
+   "Crocodiles in the mangroves (snorkel)"
+  ],
+  "gettingThere": "Liveaboard only, from Júcaro: about 4.5–6 hours by road from Havana, then 2.5–5 hours by boat.",
+  "hazards": [
+   "Hurricane risk is highest in October",
+   "Approach mangrove crocodiles only with a guide, quietly and slowly"
+  ],
+  "level": "open_water",
+  "sources": [
+   "https://www.padi.com/nz/en/blog/explore-jardines-de-la-reina-cubas-off-the-beaten-path-diving-destination"
+  ],
+  "summary": "One of the Caribbean's largest protected areas, about 150 km of keys and reefs 80 km off Cuba's south coast, known for Caribbean reef and silky sharks that come close to divers.",
+  "visibilityMinMeters": 30,
+  "waterTempMaxC": 29,
+  "waterTempMinC": 26
  },
  "CY|Zenobia": {
   "access": [
@@ -2255,6 +2312,49 @@
    "night"
   ],
   "summary": "A gentle slope on the east side of Similan Island 7, one of the area's prettiest reefs, with staghorn coral and Gluay-Mai, a big rock topped with soft coral and anemones."
+ },
+ "TH|Hin Muang": {
+  "access": [
+   "liveaboard"
+  ],
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "commonlySeen": [
+   "Purple soft corals",
+   "Large sea fans",
+   "Glassfish schools",
+   "Hunting trevally",
+   "Leopard and grey reef sharks",
+   "Manta rays"
+  ],
+  "current": "strong",
+  "depthMaxMeters": 40,
+  "depthMinMeters": 10,
+  "gettingThere": "By liveaboard: about 100 km (5 hours) southeast of Phuket, or 90 km (2½ hours) south of Phi Phi.",
+  "hazards": [
+   "Strong currents",
+   "Rough surface at times",
+   "Deep water beyond the wall: watch your depth"
+  ],
+  "level": "advanced",
+  "parkRules": "Inside Mu Ko Lanta National Marine Park.",
+  "sources": [
+   "https://www.dive-the-world.com/thailand-scuba-diving-sites-hin-muang.php"
+  ],
+  "specialties": [
+   "deep"
+  ],
+  "summary": "\"Purple Rock\", a fully submerged ridge covered in purple soft corals, with what is called Thailand's highest vertical wall dropping past 60 m on its south side.",
+  "visibilityMaxMeters": 40,
+  "visibilityMinMeters": 15,
+  "waterTempMaxC": 30,
+  "waterTempMinC": 27
  },
  "TH|Richelieu Rock": {
   "access": [
