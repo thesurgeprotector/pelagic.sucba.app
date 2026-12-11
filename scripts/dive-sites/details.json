@@ -62,6 +62,33 @@
   "waterTempMinC": 18,
   "yearRound": true
  },
+ "AU|Julian Rocks": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Leopard sharks (December to May)",
+   "Manta rays (summer)",
+   "Grey nurse sharks (winter)",
+   "Humpback whales (winter)",
+   "Wobbegong sharks",
+   "Loggerhead, green and hawksbill turtles",
+   "White-spotted eagle rays"
+  ],
+  "depthMaxMeters": 30,
+  "depthMinMeters": 5,
+  "gettingThere": "Boat dive off Byron Bay, NSW.",
+  "hazards": [
+   "Strong currents at The Needles",
+   "Visibility can drop to around 7 m"
+  ],
+  "level": "open_water",
+  "parkRules": "Sanctuary Zone in Cape Byron Marine Park: don't touch, feed or chase marine life, and keep your distance.",
+  "sources": [
+   "https://www.abyss.com.au/blog/travel/julian-rocks-your-ultimate-guide"
+  ],
+  "summary": "Rocks off Byron Bay where warm and cool currents meet, inside Cape Byron Marine Park and known to the Arakwal and Bundjalung people as Nguthungulli, with over a thousand species."
+ },
  "AU|Navy Pier": {
   "access": [
    "shore"
@@ -1048,6 +1075,32 @@
   ],
   "summary": "Chuuk Lagoon's \"Million Dollar Wreck\": a deep WWII cargo ship with tanks, trucks, mines and shells still in its holds."
  },
+ "GB|Tabarka": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Dense, colourful anemones",
+   "Ghost (caprellid) shrimps",
+   "The upturned hull, boilers and engine"
+  ],
+  "current": "strong",
+  "depthMaxMeters": 15,
+  "entryNotes": "No shot line: the boat passes over the wreck at the end of the tide and divers jump in quickly and descend at once.",
+  "gettingThere": "Burra Sound, Scapa Flow, Orkney.",
+  "hazards": [
+   "Diveable only at slack water; the tide runs at 4 to 5 knots",
+   "Divers can be swept away at the end of the dive",
+   "Corroded plates and collapsed sections"
+  ],
+  "sources": [
+   "https://scapaflowwrecks.com/wrecks/tabarka/diving.php"
+  ],
+  "specialties": [
+   "wreck"
+  ],
+  "summary": "A 1909 steamship sunk as a blockship in Burra Sound, Scapa Flow, lying completely upside down at 15 m with every surface covered in anemones."
+ },
  "ID|Batu Bolong": {
   "access": [
    "boat",
@@ -1320,6 +1373,35 @@
   "visibilityMaxMeters": 30,
   "visibilityMinMeters": 9
  },
+ "MH|USS Saratoga": {
+  "access": [
+   "liveaboard"
+  ],
+  "commonlySeen": [
+   "Flight deck and island",
+   "Bombs, air-drop torpedoes and rockets",
+   "5-inch, Bofors and Oerlikon guns",
+   "Aircraft remains on the seabed",
+   "Tiger sharks and jacks on the deco stops"
+  ],
+  "depthMaxMeters": 51,
+  "depthMinMeters": 18,
+  "entryNotes": "Listed as technical, closed-circuit rebreather diving only; the main deck is at 27 m and the seabed at 51 m.",
+  "hazards": [
+   "Very fine silt inside",
+   "Collapsing flight deck and hull",
+   "Munitions scattered around the wreck"
+  ],
+  "level": "tech",
+  "sources": [
+   "https://masterliveaboards.com/diving-the-saratoga/"
+  ],
+  "specialties": [
+   "wreck",
+   "deep"
+  ],
+  "summary": "An aircraft carrier, 270 m long, sunk by the Baker atomic test on 25 July 1946, sitting upright in Bikini lagoon with bombs, torpedoes and guns still on board."
+ },
  "MT|Ċirkewwa": {
   "access": [
    "shore"
@@ -1440,6 +1522,45 @@
   "visibilityMaxMeters": 35,
   "visibilityMinMeters": 25,
   "waterTempMinC": 25
+ },
+ "MX|Roca Partida": {
+  "access": [
+   "liveaboard"
+  ],
+  "bestMonths": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "commonlySeen": [
+   "Whitetip sharks resting in small caves",
+   "Scalloped hammerheads",
+   "Galápagos and oceanic whitetip sharks",
+   "Giant Pacific manta rays",
+   "Whale sharks",
+   "Dolphins",
+   "Humpback whales (late January to early April)"
+  ],
+  "current": "variable",
+  "gettingThere": "Liveaboard only: the islands are about 450 km west of Cabo San Lucas, more than 24 hours' crossing.",
+  "hazards": [
+   "Current and surge near the surface where waves break on the rock",
+   "Walls drop past 40 m"
+  ],
+  "level": "advanced",
+  "sources": [
+   "https://www.dive-the-world.com/diving-sites-mexico-socorro-islands.php"
+  ],
+  "summary": "A small, isolated pinnacle in open ocean, for many divers the best spot in the Revillagigedo Islands, with whitetip sharks stacked in its ledges.",
+  "visibilityMaxMeters": 35,
+  "visibilityMinMeters": 15,
+  "waterTempMaxC": 26,
+  "waterTempMinC": 21
  },
  "MX|The Boiler": {
   "access": [
