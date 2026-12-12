@@ -38,7 +38,7 @@ struct SitePhotosTests {
         #expect(throws: CommonsPhotos.ParseError.self) { try CommonsPhotos.parse(Data("<html>".utf8)) }
     }
 
-    @Test func photosFromOrbitAreSkipped() {
+    @Test func photosFromOrbitAreSkipped() throws {
         for title in ["File:ISS006-E-43189 - View of Egypt.jpg", "File:ISS-38 Great Lakes at night.jpg", "File:Great Blue Hole, Belize (ASTER).jpg",
                       "File:STS-41 Earth view.jpg", "File:PIA17942-Sample.jpg", "File:Belize reef from Sentinel-2C ESA501418.jpg",
                       "File:Lake Erie satellite photo.jpg", "File:Sample reef from space (placeholder).jpg"] {

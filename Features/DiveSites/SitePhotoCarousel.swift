@@ -32,9 +32,11 @@ struct SitePhotoCarousel: View {
                 }
             }
             content
-            Text(caption)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+            if case .loaded(let photos) = state, !photos.isEmpty {
+                Text(caption)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
         }
         .task(id: site.id) { await load() }
     }
