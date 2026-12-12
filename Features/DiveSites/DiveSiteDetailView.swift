@@ -58,14 +58,34 @@ struct DiveSiteDetailView: View {
                 interactionModes: [])
             .mapStyle(.hybrid(elevation: .realistic))
             .overlay {
-                Image(systemName: "water.waves")
-                    .font(.caption.bold())
-                    .foregroundStyle(.white)
-                    .padding(7)
-                    .background(.orange, in: Circle())
-                    .overlay(Circle().stroke(.white, lineWidth: 2))
-                    .shadow(radius: 2)
-                    .accessibilityLabel(site.name)
+                if site.pin.isExact {
+                    Image(systemName: "water.waves")
+                        .font(.caption.bold())
+                        .foregroundStyle(.white)
+                        .padding(7)
+                        .background(.orange, in: Circle())
+                        .overlay(Circle().stroke(.white, lineWidth: 2))
+                        .shadow(radius: 2)
+                        .accessibilityLabel(site.name)
+                } else {
+                    // No exact spot published: shade the area, don't drop a
+                    // pin that can land on an island or town (Serge, 2026-12-12).
+                    Circle()
+                        .fill(.orange.opacity(0.22))
+                        .overlay(Circle().stroke(.orange, style: StrokeStyle(lineWidth: 2, dash: [6, 5])))
+                        .frame(width: 110, height: 110)
+                        .accessibilityLabel(Text("\(site.name), exact spot not published"))
+                }
+            }
+            .overlay(alignment: .bottomLeading) {
+                if !site.pin.isExact {
+                    Label("Exact spot not published", systemImage: "scope")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(.regularMaterial, in: Capsule())
+                        .padding(10)
+                }
             }
             .frame(height: 220)
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))

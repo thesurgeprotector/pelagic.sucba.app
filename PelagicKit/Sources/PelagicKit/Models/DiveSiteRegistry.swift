@@ -69,8 +69,22 @@ public enum PinPrecision: String, Codable, Sendable {
     public var note: String? {
         switch self {
         case .site: nil
-        case .nearby: String(localized: "The pin marks the island or reef this site is on, not the exact entry point.")
-        case .area: String(localized: "The pin marks the area this site is in. The exact spot isn't known yet.")
+        case .nearby: String(localized: "The shaded circle marks the island or reef this site is on. The exact spot isn't published yet.")
+        case .area: String(localized: "The shaded circle marks the area this site is in. The exact spot isn't published yet.")
+        }
+    }
+
+    /// Whether the map should show a shaded area instead of an exact pin.
+    /// Inexact pins sit on an island or town, often on land (Serge, 2026-12-12).
+    public var isExact: Bool { self == .site }
+
+    /// Radius of the shaded area drawn for an inexact pin, in meters.
+    /// A display choice, not a measured size.
+    public var areaRadiusMeters: Double? {
+        switch self {
+        case .site: nil
+        case .nearby: 3_000
+        case .area: 12_000
         }
     }
 }

@@ -44,6 +44,8 @@ Every pin comes from the source named in `pin_source`; none are typed from memor
 - `nearby`: the island or reef the site is on (Barracuda Point uses Sipadan).
 - `area`: only the town, park or region. The site page says so.
 
+Only `site` pins are drawn as a pin. `nearby` and `area` sites are drawn as a shaded, dashed circle (3 km and 12 km, a display choice) with a hollow marker, and the site page header says "Exact spot not published", because those coordinates often sit on the island or town (Serge, 2026-12-12). A check of every pin against Natural Earth 10 m land polygons on 2026-12-12 found 57 `nearby`/`area` pins on land; Ningaloo Reef, Raja Ampat and Puerto Rico were region-wide `site` pins and are now `area`.
+
 Not changed in this pass: whole regions (Raja Ampat, Galápagos, Ross Sea, Tubbataha…) and sites OpenStreetMap has no object for, which keep their Wikipedia pin. Rejected matches: a "Purple Rock" for Hin Muang (wrong place), a different spring for Devil's Eye, land points for Punta Sur, park boundaries for Protea Banks and Aliwal Shoal, and a fjord 50 km from Tasiilaq. A better pin needs a source: replace `latitude`, `longitude`, `pin_source` and set `pin` to `site`.
 
 ## Not yet

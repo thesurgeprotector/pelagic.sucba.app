@@ -31,6 +31,21 @@ struct DiveSiteRegistryTests {
 
     /// Pins come from OpenStreetMap, Wikipedia or Wikidata, and the first
     /// source names which. Exact OpenStreetMap spots sit on the dive, not the shore.
+    @Test func onlyExactPinsAreDrawnAsAPin() throws {
+        #expect(PinPrecision.site.isExact && PinPrecision.site.areaRadiusMeters == nil)
+        #expect(!PinPrecision.nearby.isExact && PinPrecision.nearby.areaRadiusMeters == 3_000)
+        #expect(!PinPrecision.area.isExact && PinPrecision.area.areaRadiusMeters == 12_000)
+        // Region-wide coordinates are areas, not sites (they land inland).
+        for name in ["Ningaloo Reef", "Raja Ampat", "Puerto Rico"] {
+            let site = try #require(registry.sites.first { $0.name == name })
+            #expect(site.pin == .area)
+        }
+        // Deacon's Reef: dived from Lauadi village, no published spot.
+        let deacons = try #require(registry.sites.first { $0.name == "Deacon's Reef" })
+        #expect(deacons.pin == .nearby && deacons.pinSource == .openStreetMap)
+        #expect(abs(deacons.latitude - -10.2612) < 0.001 && abs(deacons.longitude - 150.6979) < 0.001)
+    }
+
     @Test func pinsComeFromOpenStreetMapWikipediaOrWikidata() throws {
         #expect(registry.sites.allSatisfy { $0.pinSource != nil })
         #expect(registry.sites.filter { $0.pinSource == .openStreetMap }.count == 50)

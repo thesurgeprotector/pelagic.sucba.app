@@ -74,9 +74,16 @@ struct DiveMapView: View {
     private var map: some View {
         Map(position: $position, selection: $selected) {
             UserAnnotation()
+            // Inexact sites: a shaded area, not a pin that can land on an island.
+            ForEach(sitePins.filter { !$0.pin.isExact }) { site in
+                MapCircle(center: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude),
+                          radius: site.pin.areaRadiusMeters ?? 3_000)
+                    .foregroundStyle(.orange.opacity(0.18))
+                    .stroke(.orange.opacity(0.8), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+            }
             ForEach(sitePins) { site in
                 Annotation(site.name, coordinate: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude), anchor: .center) {
-                    SitePin(selected: selected == site.id)
+                    SitePin(selected: selected == site.id, exact: site.pin.isExact)
                 }
                 .annotationTitles(.hidden)
                 .tag(site.id)
@@ -283,17 +290,19 @@ private struct DivePin: View {
 }
 
 /// A registry site: smaller than a dive pin, so your own dives stand out.
+/// An inexact site is a hollow marker in the middle of its shaded area.
 private struct SitePin: View {
     let selected: Bool
+    var exact = true
 
     var body: some View {
         Image(systemName: "water.waves")
             .font(.system(size: selected ? 13 : 9, weight: .bold))
-            .foregroundStyle(.white)
-            .accessibilityLabel(Text("Dive site"))
+            .foregroundStyle(exact ? Color.white : Color.orange)
+            .accessibilityLabel(exact ? Text("Dive site") : Text("Dive site, exact spot not published"))
             .frame(width: selected ? 30 : 20, height: selected ? 30 : 20)
-            .background(Color.orange, in: Circle())
-            .overlay(Circle().stroke(.white, lineWidth: 1.5))
+            .background(exact ? AnyShapeStyle(Color.orange) : AnyShapeStyle(.regularMaterial), in: Circle())
+            .overlay(Circle().stroke(exact ? Color.white : Color.orange, lineWidth: 1.5))
             .shadow(radius: 2)
             .animation(.snappy, value: selected)
     }
