@@ -23,9 +23,9 @@ select pg_temp.check(
   'the 195 listed sites are seeded and approved');
 
 select pg_temp.check(
-  (select bool_and(jsonb_array_length(sources) = 1 + cardinality(lists) and verified_on is not null and cardinality(lists) > 0)
+  (select bool_and(jsonb_array_length(sources) = 1 + cardinality(lists) + (case when outline_area is null then 0 else 1 end) and verified_on is not null and cardinality(lists) > 0)
      from public.dive_sites where status = 'approved'),
-  'every listed site is on a list, credits its pin and each list, and has a check date');
+  'every listed site is on a list, credits its pin, each list and any park outline, and has a check date');
 
 select pg_temp.check(
   (select bool_and(cardinality(site_types) > 0) from public.dive_sites where 'top100' = any(lists)),
