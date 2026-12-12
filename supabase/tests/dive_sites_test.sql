@@ -59,7 +59,12 @@ reset role;
 -- Diver A submits a site; diver B cannot see it.
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
-insert into public.dive_sites (name, location) values ('Sample Reef (placeholder)', 'SRID=4326;POINT(123.25 9.5)');
+insert into public.dive_sites (name, location, details) values ('Sample Reef (placeholder)', 'SRID=4326;POINT(123.25 9.5)',
+  '{"summary": "Placeholder submission.", "access": ["boat"], "depthMinMeters": 5, "depthMaxMeters": 18}');
+select pg_temp.check(
+  (select details->>'summary' = 'Placeholder submission.' and status = 'pending'
+     from public.dive_sites where name = 'Sample Reef (placeholder)'),
+  'a diver submission carries the same details object as the starter sites');
 select pg_temp.check((select count(*) = 196 from public.dive_sites), 'a submitter sees the starter sites and their own submission');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
 select pg_temp.check((select count(*) = 195 from public.dive_sites), 'another diver does not see a pending submission');

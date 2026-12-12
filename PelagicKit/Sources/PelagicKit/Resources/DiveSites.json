@@ -4998,6 +4998,25 @@
   {
    "area": "Hienghène",
    "countryCode": "NC",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Gorgonians",
+     "Tuna",
+     "King mackerel",
+     "Grey reef sharks"
+    ],
+    "gettingThere": "Hienghène, northeast coast of New Caledonia.",
+    "sources": [
+     "https://www.newcaledonia.travel/en/lagoon/diving"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "Off Hienghène, divers swim through faults and tunnels and come out on a drop-off covered in brightly coloured gorgonians, with tuna, king mackerel and grey sharks often seen offshore."
+   },
    "id": "b1f5c13d-9136-5693-a936-3936f2c67b46",
    "latitude": -20.6833,
    "lists": [
@@ -8729,6 +8748,28 @@
   {
    "area": "Moorea",
    "countryCode": "PF",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Blacktip reef sharks",
+     "Napoleon wrasse",
+     "Giant moray eels",
+     "Triggerfish",
+     "Trumpetfish",
+     "Red lionfish"
+    ],
+    "entryNotes": "Average depth about 20 m.",
+    "gettingThere": "Paopao, Moorea, French Polynesia.",
+    "sources": [
+     "https://tahititourisme.pf/en-pf/activities/points-of-interest/taotoi-moorea-en-en-pf-3359557"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "An outer-reef slope off Paopao, Moorea, with blacktip reef sharks, Napoleon wrasse, giant morays, triggerfish and lionfish, and shrimp in the reef's cracks."
+   },
    "id": "f48ccd57-944d-5742-810b-e8043f857c42",
    "latitude": -17.535,
    "lists": [
@@ -8747,6 +8788,28 @@
   {
    "area": "Milne Bay",
    "countryCode": "PG",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Gorgonians and sea fans",
+     "Whip corals",
+     "Featherstars",
+     "Fusiliers",
+     "Leaf scorpionfish"
+    ],
+    "depthMaxMeters": 30,
+    "depthMinMeters": 8,
+    "gettingThere": "About 10 minutes by boat west of Tawali resort, Milne Bay, Papua New Guinea.",
+    "sources": [
+     "https://www.diveplanit.com/dive-site/deacons-reef-tawali-milne-bay-png"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "A reef wall on Milne Bay's north coast covered in hard and soft corals, gorgonians, sea fans and whip corals, cut by gullies and swim-throughs, with whale sharks, hammerheads and mantas possible in the blue."
+   },
    "id": "c80b90e0-c9da-5f23-ae78-fe423a406098",
    "latitude": -10.25,
    "lists": [

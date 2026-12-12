@@ -48,7 +48,8 @@ Not changed in this pass: whole regions (Raja Ampat, Galápagos, Ross Sea, Tubba
 
 ## Not yet
 
-- Depths, descriptions and conditions: nothing is filled without a source. The 95 new list sites have no details yet.
+- Depths, descriptions and conditions: nothing is filled without a source. 187 of 195 sites have sourced details; these 8 have none yet because no source was found: Split Rock (Fiji), Barra Reef (Mozambique), Paradise Point and Lama Shoals (Papua New Guinea), Manta Night Dive (Fesdhoo) and Kakani (Maldives), Winter Wonderland (Belize), Two Tree Rock (Indonesia).
+- Sites divers add use the same detail fields (`SiteDetails`, stored in `dive_sites.details`) as the starter sites: summary, access, best months, level, specialties, depth, temperature, visibility, current, hazards, entry notes, park rules, getting there, dive shops and sources. The submission form must offer these fields.
 - Submitting a site or an edit from the app, and reviewing submissions. Editing will be a Pro feature (`ProFeature.siteRegistry`); reading sites and choosing one for a dive stay free.
 - Syncing the registry down from Supabase: the app uses the bundled copy for now.
 
