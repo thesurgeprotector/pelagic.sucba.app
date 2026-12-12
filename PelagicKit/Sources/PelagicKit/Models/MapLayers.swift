@@ -126,3 +126,28 @@ public enum MapListChoices {
         return Dictionary(uniqueKeysWithValues: items.map { ($0.id, counts[$0.id] ?? 0) })
     }
 }
+
+/// A saved map camera: where the diver left the Map tab. Plain numbers so
+/// other platforms can store and restore the same view.
+public struct MapViewport: Codable, Hashable, Sendable {
+    public var latitude: Double
+    public var longitude: Double
+    /// Camera distance from the centre, in meters.
+    public var distanceMeters: Double
+    public var heading: Double
+    public var pitch: Double
+
+    public init(latitude: Double, longitude: Double, distanceMeters: Double, heading: Double = 0, pitch: Double = 0) {
+        self.latitude = latitude
+        self.longitude = longitude
+        self.distanceMeters = distanceMeters
+        self.heading = heading
+        self.pitch = pitch
+    }
+
+    /// False for values a map can't show (NaN, out of range, zero distance).
+    public var isValid: Bool {
+        latitude.isFinite && longitude.isFinite && distanceMeters.isFinite && heading.isFinite && pitch.isFinite
+            && (-90...90).contains(latitude) && (-180...180).contains(longitude) && distanceMeters > 0
+    }
+}

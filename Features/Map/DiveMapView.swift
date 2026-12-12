@@ -17,6 +17,9 @@ struct DiveMapView: View {
     @State private var satellite = true
     @State private var position: MapCameraPosition = .automatic
     @State private var showingSettings = false
+    /// The camera is placed once; coming back from a site or dive page,
+    /// or switching tabs, leaves it where the diver left it.
+    @State private var placedCamera = false
     @State private var location = LocationAccess()
 
     private var layers: MapLayers { env.preferences.mapLayers }
@@ -86,7 +89,13 @@ struct DiveMapView: View {
             }
         }
         .mapStyle(satellite ? .hybrid(elevation: .realistic) : .standard)
-        .onAppear { fitDives() }
+        .onAppear { placeCameraOnce() }
+        .onMapCameraChange(frequency: .onEnd) { context in
+            let camera = context.camera
+            let viewport = MapViewport(latitude: camera.centerCoordinate.latitude, longitude: camera.centerCoordinate.longitude,
+                                       distanceMeters: camera.distance, heading: camera.heading, pitch: camera.pitch)
+            if viewport.isValid { env.preferences.mapViewport = viewport }
+        }
         .mapControls {
             MapCompass()
             MapScaleView()
@@ -154,6 +163,20 @@ struct DiveMapView: View {
     private func goToCurrentLocation() {
         location.request {
             withAnimation { position = .userLocation(fallback: position) }
+        }
+    }
+
+    /// First appearance only: reopen where the diver last left the map,
+    /// or frame their dives the very first time.
+    private func placeCameraOnce() {
+        guard !placedCamera else { return }
+        placedCamera = true
+        if let saved = env.preferences.mapViewport, saved.isValid {
+            position = .camera(MapCamera(
+                centerCoordinate: CLLocationCoordinate2D(latitude: saved.latitude, longitude: saved.longitude),
+                distance: saved.distanceMeters, heading: saved.heading, pitch: saved.pitch))
+        } else {
+            fitDives()
         }
     }
 

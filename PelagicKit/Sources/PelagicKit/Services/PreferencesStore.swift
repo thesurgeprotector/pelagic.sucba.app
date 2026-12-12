@@ -25,6 +25,7 @@ public final class PreferencesStore {
         static let divePage = "divePage.layout"
         static let profileChart = "profile.chart.v2"
         static let mapLayers = "map.layers"
+        static let mapViewport = "map.viewport"
     }
 
     public var units: UnitPreferences {
@@ -78,6 +79,12 @@ public final class PreferencesStore {
         didSet { defaults.set(try? JSONEncoder().encode(mapLayers), forKey: Key.mapLayers) }
     }
 
+    /// Where the Map tab's camera was last left, so it reopens there.
+    /// nil until the diver first moves the map.
+    public var mapViewport: MapViewport? {
+        didSet { defaults.set(try? JSONEncoder().encode(mapViewport), forKey: Key.mapViewport) }
+    }
+
     /// Reads saved settings, or picks units from the region on first launch.
     /// A single "metric or imperial" choice from an earlier version is kept.
     public init(defaults: UserDefaults = .standard, locale: Locale = .current) {
@@ -108,6 +115,7 @@ public final class PreferencesStore {
         self.divePage = defaults.data(forKey: Key.divePage).flatMap { try? JSONDecoder().decode(DivePageLayout.self, from: $0) } ?? DivePageLayout()
         self.profileChart = defaults.data(forKey: Key.profileChart).flatMap { try? JSONDecoder().decode(ProfileChartSettings.self, from: $0) } ?? ProfileChartSettings()
         self.mapLayers = defaults.data(forKey: Key.mapLayers).flatMap { try? JSONDecoder().decode(MapLayers.self, from: $0) } ?? MapLayers()
+        self.mapViewport = defaults.data(forKey: Key.mapViewport).flatMap { try? JSONDecoder().decode(MapViewport.self, from: $0) }
         self.logging = defaults.data(forKey: Key.logging).flatMap { try? JSONDecoder().decode(LoggingDefaults.self, from: $0) } ?? LoggingDefaults()
     }
 }

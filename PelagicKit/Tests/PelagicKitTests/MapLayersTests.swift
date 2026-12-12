@@ -183,3 +183,23 @@ struct SiteTextUnitsTests {
         #expect(feetAndCelsius.localizingMeasurements(in: "10 m at 25 °C") == "33 ft at 25 °C")
     }
 }
+
+@Suite("Map viewport")
+struct MapViewportTests {
+    @Test func validViewports() {
+        #expect(MapViewport(latitude: 17.3, longitude: -87.5, distanceMeters: 5_000).isValid)
+        #expect(!MapViewport(latitude: 95, longitude: 0, distanceMeters: 5_000).isValid)
+        #expect(!MapViewport(latitude: 0, longitude: 0, distanceMeters: 0).isValid)
+        #expect(!MapViewport(latitude: .nan, longitude: 0, distanceMeters: 10).isValid)
+    }
+
+    @MainActor @Test func preferencesKeepTheViewport() throws {
+        let defaults = try #require(UserDefaults(suiteName: "MapViewportTests"))
+        defaults.removePersistentDomain(forName: "MapViewportTests")
+        let store = PreferencesStore(defaults: defaults)
+        #expect(store.mapViewport == nil)
+        store.mapViewport = MapViewport(latitude: -16.5, longitude: 145.8, distanceMeters: 120_000, heading: 10, pitch: 30)
+        let reopened = PreferencesStore(defaults: defaults)
+        #expect(reopened.mapViewport == MapViewport(latitude: -16.5, longitude: 145.8, distanceMeters: 120_000, heading: 10, pitch: 30))
+    }
+}
