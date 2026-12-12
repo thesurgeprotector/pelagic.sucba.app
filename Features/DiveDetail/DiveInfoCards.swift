@@ -223,6 +223,20 @@ struct SiteCard: View {
     var body: some View {
         Card(title: "Site", systemImage: "mappin.and.ellipse", actionTitle: "Edit", action: edit) {
             CardRow("Site", location.siteName)
+            if let site = DiveSiteRegistry.bundled.site(for: location) {
+                NavigationLink {
+                    DiveSiteDetailView(site: site)
+                } label: {
+                    HStack {
+                        Label("Site page", systemImage: "water.waves")
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                    }
+                    .font(.subheadline.weight(.medium))
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.tint)
+            }
             CardRow("Area", location.region)
             CardRow("City / town", location.city)
             CardRow("State / region", location.stateOrRegion)

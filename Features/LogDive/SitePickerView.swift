@@ -1,11 +1,12 @@
 import SwiftUI
 import PelagicKit
 
-/// Choose a dive site: your past sites (and the shared site database once
-/// it exists), sites near the dive's map pin, or type a new one.
+/// Choose a dive site: your past sites, sites from the dive site registry,
+/// sites near the dive's map pin, or type a new one.
 struct SitePickerView: View {
     @Binding var location: DiveLocation
     let sites: PastDiveSites
+    var registry: DiveSiteRegistry = .bundled
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
 
@@ -13,7 +14,9 @@ struct SitePickerView: View {
         NavigationStack {
             List {
                 let trimmed = query.trimmingCharacters(in: .whitespaces)
-                if !trimmed.isEmpty, !sites.sites.contains(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }) {
+                let registryMatches = trimmed.isEmpty ? [] : registry.searchSites(trimmed)
+                if !trimmed.isEmpty, !sites.sites.contains(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }),
+                   !registryMatches.contains(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }) {
                     Section {
                         Button {
                             choose(newSite: trimmed)
@@ -31,6 +34,15 @@ struct SitePickerView: View {
                             }
                         }
                     }
+                    let yourIDs = Set(sites.sites.compactMap(\.location.siteID))
+                    let registryNearby = registry.nearestSites(to: pin, limit: 5, radiusMeters: 50_000).filter { !yourIDs.contains($0.site.id) }
+                    if !registryNearby.isEmpty {
+                        Section("Dive sites near your pin") {
+                            ForEach(registryNearby, id: \.site.id) { entry in
+                                Button { choose(entry.site) } label: { RegistrySiteRow(site: entry.site, distanceMeters: entry.meters) }
+                            }
+                        }
+                    }
                 }
                 let matches = sites.search(trimmed)
                 Section {
@@ -43,8 +55,22 @@ struct SitePickerView: View {
                     }
                 } header: {
                     Text("Your sites")
-                } footer: {
-                    Text("A shared dive site database is coming. Until then, sites come from your own dives.")
+                }
+                if !registryMatches.isEmpty {
+                    Section {
+                        ForEach(registryMatches.prefix(30)) { site in
+                            Button { choose(site) } label: { RegistrySiteRow(site: site) }
+                        }
+                    } header: {
+                        Text("Dive sites")
+                    } footer: {
+                        Text("Choosing a site fills in its place and map pin. You can still edit them.")
+                    }
+                } else if trimmed.isEmpty {
+                    Section {
+                    } footer: {
+                        Text("Search \(registry.sites.count) dive sites by name, island or country, or drop a map pin to see sites near it.")
+                    }
                 }
             }
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search or type a new site")
@@ -70,6 +96,13 @@ struct SitePickerView: View {
         location = site.location
         location.operatorName = operatorName
         if location.coordinate == nil { location.coordinate = pin }
+        dismiss()
+    }
+
+    private func choose(_ site: RegistrySite) {
+        let operatorName = location.operatorName
+        location = site.location()
+        location.operatorName = operatorName
         dismiss()
     }
 
