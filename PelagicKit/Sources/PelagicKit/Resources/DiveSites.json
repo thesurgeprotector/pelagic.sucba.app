@@ -8713,15 +8713,15 @@
     "summary": "One of the Kerama Islands west of Okinawa, all within a national park famous for crystal-clear water, more than 200 coral species, nesting turtles and humpback whales in winter."
    },
    "id": "024172e1-8b47-5226-97e4-a17af9705417",
-   "latitude": 25.745,
+   "latitude": 26.1725,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 123.485,
+   "longitude": 127.2381,
    "name": "Kuba Island",
    "pin": "nearby",
    "sources": [
-    "https://en.wikipedia.org/wiki/Kuba-jima",
+    "https://www.openstreetmap.org/relation/4860909",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Okinawa",

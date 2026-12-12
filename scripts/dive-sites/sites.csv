@@ -178,7 +178,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Mary Island,Russell Islands,,SB,-9.02,158.74,nearby,Mborokua,,,scubadiving100:93
 ,Tie-Dye Arch,Poor Knights Islands,,NZ,-35.5,174.75,nearby,Poor Knights Islands,,,scubadiving100:94
 ,Chandelier Cave,Koror,,PW,7.3407,134.4507,site,osm:node/4031041873,cave,,scubadiving100:95
-,Kuba Island,Kerama Islands,Okinawa,JP,25.745,123.485,nearby,Kuba-jima,,,scubadiving100:97
+,Kuba Island,Kerama Islands,Okinawa,JP,26.1725,127.2381,nearby,osm:relation/4860909,,,scubadiving100:97
 ,Two Tree Rock,Raja Ampat,Southwest Papua,ID,-0.2333,130.5079,area,Raja Ampat Islands,,,scubadiving100:98
 ,Tao Toi,Moorea,,PF,-17.535,-149.835,nearby,Moorea,,,scubadiving100:99
 ,Deacon's Reef,Milne Bay,Milne Bay Province,PG,-10.2612,150.6979,nearby,osm:node/13924041953,reef,,scubadiving100:100
