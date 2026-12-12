@@ -8273,6 +8273,42 @@
   {
    "area": "Similan Islands",
    "countryCode": "TH",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "bestMonths": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "commonlySeen": [
+     "Bannerfish shoals",
+     "Powder blue surgeonfish",
+     "Masked unicornfish",
+     "Moorish idols",
+     "Clown triggerfish (sometimes)"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 30,
+    "depthMinMeters": 10,
+    "gettingThere": "Similan Islands, Thailand, by liveaboard.",
+    "hazards": [
+     "Currents can be strong"
+    ],
+    "parkRules": "Mu Ko Similan National Park. The site is closed to dive boats for conservation.",
+    "sources": [
+     "https://www.asiadivesite.com/thailand-dive-sites/similans/fantasy-reef"
+    ],
+    "summary": "Grand boulder formations in the Similan Islands with shoals of bannerfish, powder blue surgeonfish and masked unicornfish. Currently closed to dive boats for conservation; check before planning.",
+    "visibilityMaxMeters": 35,
+    "visibilityMinMeters": 15
+   },
    "id": "077f1fca-6617-5a48-9766-f6f9ad6d1af3",
    "latitude": 8.6525,
    "lists": [
@@ -8293,6 +8329,41 @@
   {
    "area": "Ningaloo Coast",
    "countryCode": "AU",
+   "details": {
+    "access": [
+     "boat",
+     "shore"
+    ],
+    "bestMonths": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "commonlySeen": [
+     "Whale sharks",
+     "Reef manta rays",
+     "Humpback whales",
+     "Turtles",
+     "Tiger, leopard and reef sharks",
+     "Dugongs"
+    ],
+    "entryNotes": "Whale shark numbers, visibility and weather are best in April and May; mantas are easiest to find around the full moon. Some operators are licensed for in-water humpback swims from late June to October.",
+    "gettingThere": "Fly from Perth to Learmonth, about 30 minutes by bus to Exmouth; Coral Bay is about 1½ hours south. Hire a car: there are no taxis or public transport.",
+    "level": "open_water",
+    "parkRules": "A national park pass is needed for the Cape Range beaches and snorkel areas.",
+    "sources": [
+     "https://world.dan.org/alert-diver/article/ningaloo-reef/"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "A fringing reef about 300 km long, in places only 400 m from the beach, where whale sharks gather from March to July, mantas stay all year and humpbacks pass from June to October, among 500 fish and 300 coral species.",
+    "waterTempMaxC": 30,
+    "waterTempMinC": 18,
+    "yearRound": true
+   },
    "id": "86e1f7e1-7609-553f-be2b-5bb9e121f995",
    "latitude": -22.5625,
    "lists": [
@@ -8313,6 +8384,37 @@
   {
    "area": "Komodo National Park",
    "countryCode": "ID",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Frogfish",
+     "Sea apples",
+     "Featherstars",
+     "Nudibranchs",
+     "Glassfish",
+     "Turtles",
+     "Clown triggerfish"
+    ],
+    "depthMaxMeters": 30,
+    "depthMinMeters": 5,
+    "entryNotes": "The shallow top of the wall is the richest part.",
+    "gettingThere": "Horseshoe Bay, Rinca, Komodo National Park, Indonesia; usually from a liveaboard.",
+    "hazards": [
+     "Cool water for the tropics: 25 °C or lower"
+    ],
+    "parkRules": "Komodo National Park.",
+    "sources": [
+     "https://divehappy.com/yellow-wall-komodo"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "A wall in Horseshoe Bay at the south end of Rinca, next to Cannibal Rock, dense with corals, sea apples and featherstars, with frogfish, nudibranchs and glassfish in the cool southern Komodo water.",
+    "waterTempMaxC": 25
+   },
    "id": "f955695b-fdfd-52c7-93a7-039aa2361d5d",
    "latitude": -8.5433,
    "lists": [
@@ -8333,6 +8435,26 @@
   {
    "area": "Raja Ampat",
    "countryCode": "ID",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Barracuda",
+     "Trevally",
+     "Tuna",
+     "Sweetlips",
+     "Manta rays (in season)"
+    ],
+    "depthMaxMeters": 18,
+    "depthMinMeters": 5,
+    "gettingThere": "Arborek Island, Raja Ampat, Indonesia.",
+    "level": "open_water",
+    "sources": [
+     "https://divernet.com/content-marketing/local-guide-to-raja-ampat-dive-sites-arborek-jetty/"
+    ],
+    "summary": "The reef at Arborek Jetty in Raja Ampat, an easy dive for divers and snorkellers with barracuda, trevally, tuna and sweetlips and, in season, manta rays."
+   },
    "id": "7056c8aa-8b2a-59c6-afe9-15ba58a7e5a8",
    "latitude": -0.2333,
    "lists": [
@@ -8353,6 +8475,31 @@
   {
    "area": "Beqa Lagoon",
    "countryCode": "FJ",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Tiger sharks",
+     "Bull sharks",
+     "Grey reef sharks",
+     "Blacktip reef sharks",
+     "Lemon sharks",
+     "Nurse sharks"
+    ],
+    "depthMaxMeters": 20,
+    "depthMinMeters": 15,
+    "entryNotes": "Runs on Mondays, Wednesdays and Fridays. About 40 minutes on nitrox with a safety stop on the reef top; briefing the evening before. Sharks are not hand-fed.",
+    "gettingThere": "Beqa Lagoon, Fiji, with Beqa Lagoon Resort.",
+    "sources": [
+     "https://diveplanit.com/?p=21685"
+    ],
+    "specialties": [
+     "nitrox",
+     "boat"
+    ],
+    "summary": "Beqa Lagoon Resort's tiger shark dive: guides lay out fish by a stone wall at about 20 m and tiger sharks, bull sharks, grey and blacktip reef sharks, lemon and nurse sharks come in close."
+   },
    "id": "f8f3c85e-47ff-5372-add3-d80673c8ff6b",
    "latitude": -18.4,
    "lists": [
@@ -8371,6 +8518,22 @@
   {
    "area": "Dauin",
    "countryCode": "PH",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "current": "mild",
+    "gettingThere": "Dauin, about 12 km south of Dumaguete, Negros Oriental, Philippines.",
+    "level": "open_water",
+    "sources": [
+     "https://www.dive-the-world.com/diving-sites-philippines-dumaguete-dauin.php"
+    ],
+    "summary": "A well-known site on the Dauin coast south of Dumaguete, Negros, protected for years by the local community, in calm water with little current.",
+    "visibilityMaxMeters": 15,
+    "visibilityMinMeters": 10,
+    "waterTempMaxC": 30,
+    "waterTempMinC": 26
+   },
    "id": "1218ef69-f97f-52ab-9b74-82b8cef494fa",
    "latitude": 9.2,
    "lists": [
@@ -8389,6 +8552,21 @@
   {
    "area": "Russell Islands",
    "countryCode": "SB",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Schools of barracuda",
+     "Schools of jacks"
+    ],
+    "gettingThere": "West of the Russell Islands, Solomon Islands.",
+    "sources": [
+     "https://www.divessi.com/uk/blog/the-solomon-islands-special-places-i-688"
+    ],
+    "summary": "A rarely visited extinct volcano west of the Russell Islands rising from deep water, where Barracuda Point and Jackfish Point live up to their names with huge schools of barracuda and jacks."
+   },
    "id": "5a0d1a62-d13b-5462-b895-41120bacc2e6",
    "latitude": -9.02,
    "lists": [
@@ -8407,6 +8585,31 @@
   {
    "area": "Poor Knights Islands",
    "countryCode": "NZ",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Colourful walls",
+     "Stingrays",
+     "Eels",
+     "Scorpionfish"
+    ],
+    "depthMaxMeters": 16,
+    "entryNotes": "Swim against any gentle current first so the way back is easy; you can't surface in the middle, so exit by an entrance.",
+    "gettingThere": "Poor Knights Islands, off Northland, New Zealand, on a day trip by dive boat (for example from Tutukaka).",
+    "hazards": [
+     "Current can run through the arch",
+     "Exposed site: needs calm seas"
+    ],
+    "sources": [
+     "https://globaldive.net/poor-knights-tie-dye-arch"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "An arch at the Poor Knights Islands named for the colourful patchwork of its walls, single at the south entrance and split in two at the north, with boulders on the floor where stingrays, eels and scorpionfish hide."
+   },
    "id": "382d42da-7262-528f-9723-9dfe4d52f6c9",
    "latitude": -35.5,
    "lists": [
@@ -8425,6 +8628,32 @@
   {
    "area": "Koror",
    "countryCode": "PW",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Stalactites and stalagmites",
+     "Mandarinfish at the entrance",
+     "Shrimp and crabs on the sponges",
+     "Wartime depth charges by the entrance"
+    ],
+    "depthMaxMeters": 11,
+    "depthMinMeters": 4,
+    "entryNotes": "Usually the last dive of the day.",
+    "gettingThere": "Palau, a few minutes by boat from the Koror dive shops.",
+    "hazards": [
+     "Overhead environment: bring a torch"
+    ],
+    "level": "open_water",
+    "sources": [
+     "https://palaudiveadventures.com/chandelier-cave/"
+    ],
+    "specialties": [
+     "cavern"
+    ],
+    "summary": "A shallow cave system near the Koror dive shops with five connected chambers, four of them water-filled, where divers can surface inside among glittering stalactites; mandarinfish live by the entrance."
+   },
    "id": "5eb7809b-298f-5c40-9ba1-8b7895bcf945",
    "latitude": 7.3407,
    "lists": [
@@ -8445,6 +8674,25 @@
   {
    "area": "Kerama Islands",
    "countryCode": "JP",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Green and hawksbill turtles",
+     "Hard corals",
+     "Humpback whales (winter)"
+    ],
+    "gettingThere": "Day trips by boat from Naha, Okinawa, or from Tokashiki, Zamami or Aka.",
+    "parkRules": "The whole Kerama area is a national park.",
+    "sources": [
+     "https://visitokinawajapan.com/discover/dive-sites-okinawa/kerama-islands-diving/"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "One of the Kerama Islands west of Okinawa, all within a national park famous for crystal-clear water, more than 200 coral species, nesting turtles and humpback whales in winter."
+   },
    "id": "024172e1-8b47-5226-97e4-a17af9705417",
    "latitude": 25.745,
    "lists": [

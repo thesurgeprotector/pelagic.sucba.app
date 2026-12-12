@@ -189,6 +189,41 @@
   ],
   "summary": "A working military pier closed to the public for decades, so marine life has packed in underneath. Widely rated one of the world's top shore dives, shallow and easy."
  },
+ "AU|Ningaloo Reef": {
+  "access": [
+   "boat",
+   "shore"
+  ],
+  "bestMonths": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "commonlySeen": [
+   "Whale sharks",
+   "Reef manta rays",
+   "Humpback whales",
+   "Turtles",
+   "Tiger, leopard and reef sharks",
+   "Dugongs"
+  ],
+  "entryNotes": "Whale shark numbers, visibility and weather are best in April and May; mantas are easiest to find around the full moon. Some operators are licensed for in-water humpback swims from late June to October.",
+  "gettingThere": "Fly from Perth to Learmonth, about 30 minutes by bus to Exmouth; Coral Bay is about 1½ hours south. Hire a car: there are no taxis or public transport.",
+  "level": "open_water",
+  "parkRules": "A national park pass is needed for the Cape Range beaches and snorkel areas.",
+  "sources": [
+   "https://world.dan.org/alert-diver/article/ningaloo-reef/"
+  ],
+  "specialties": [
+   "boat"
+  ],
+  "summary": "A fringing reef about 300 km long, in places only 400 m from the beach, where whale sharks gather from March to July, mantas stay all year and humpbacks pass from June to October, among 500 fish and 300 coral species.",
+  "waterTempMaxC": 30,
+  "waterTempMinC": 18,
+  "yearRound": true
+ },
  "AU|Osprey Reef": {
   "access": [
    "liveaboard"
@@ -1804,6 +1839,31 @@
   ],
   "summary": "Huge prismatic rock blocks, likened to an underwater Giant's Causeway or a cathedral organ, on a ridge off La Quinta in northern Tenerife that drops 120 m to the sea bed."
  },
+ "FJ|Cathedral": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Tiger sharks",
+   "Bull sharks",
+   "Grey reef sharks",
+   "Blacktip reef sharks",
+   "Lemon sharks",
+   "Nurse sharks"
+  ],
+  "depthMaxMeters": 20,
+  "depthMinMeters": 15,
+  "entryNotes": "Runs on Mondays, Wednesdays and Fridays. About 40 minutes on nitrox with a safety stop on the reef top; briefing the evening before. Sharks are not hand-fed.",
+  "gettingThere": "Beqa Lagoon, Fiji, with Beqa Lagoon Resort.",
+  "sources": [
+   "https://diveplanit.com/?p=21685"
+  ],
+  "specialties": [
+   "nitrox",
+   "boat"
+  ],
+  "summary": "Beqa Lagoon Resort's tiger shark dive: guides lay out fish by a stone wall at about 20 m and tiger sharks, bull sharks, grey and blacktip reef sharks, lemon and nurse sharks come in close."
+ },
  "FJ|Great White Wall": {
   "access": [
    "boat"
@@ -2085,6 +2145,26 @@
    "boat"
   ],
   "summary": "The B-24 Liberator thought to be the Tulsamerican, the last B-24J built in Tulsa, which ran out of fuel and ditched off Vis in December 1944; it lies upside down on the sand with its wings spread."
+ },
+ "ID|Arborek Jetty": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Barracuda",
+   "Trevally",
+   "Tuna",
+   "Sweetlips",
+   "Manta rays (in season)"
+  ],
+  "depthMaxMeters": 18,
+  "depthMinMeters": 5,
+  "gettingThere": "Arborek Island, Raja Ampat, Indonesia.",
+  "level": "open_water",
+  "sources": [
+   "https://divernet.com/content-marketing/local-guide-to-raja-ampat-dive-sites-arborek-jetty/"
+  ],
+  "summary": "The reef at Arborek Jetty in Raja Ampat, an easy dive for divers and snorkellers with barracuda, trevally, tuna and sweetlips and, in season, manta rays."
  },
  "ID|Batu Bolong": {
   "access": [
@@ -2393,6 +2473,37 @@
   "waterTempMaxC": 30,
   "waterTempMinC": 25
  },
+ "ID|Yellow Wall": {
+  "access": [
+   "boat",
+   "liveaboard"
+  ],
+  "commonlySeen": [
+   "Frogfish",
+   "Sea apples",
+   "Featherstars",
+   "Nudibranchs",
+   "Glassfish",
+   "Turtles",
+   "Clown triggerfish"
+  ],
+  "depthMaxMeters": 30,
+  "depthMinMeters": 5,
+  "entryNotes": "The shallow top of the wall is the richest part.",
+  "gettingThere": "Horseshoe Bay, Rinca, Komodo National Park, Indonesia; usually from a liveaboard.",
+  "hazards": [
+   "Cool water for the tropics: 25 °C or lower"
+  ],
+  "parkRules": "Komodo National Park.",
+  "sources": [
+   "https://divehappy.com/yellow-wall-komodo"
+  ],
+  "specialties": [
+   "boat"
+  ],
+  "summary": "A wall in Horseshoe Bay at the south end of Rinca, next to Cannibal Rock, dense with corals, sea apples and featherstars, with frogfish, nudibranchs and glassfish in the cool southern Komodo water.",
+  "waterTempMaxC": 25
+ },
  "IE|SS Laurentic": {
   "access": [
    "boat"
@@ -2483,6 +2594,25 @@
    "boat"
   ],
   "summary": "Under the lighthouse at Punta del Faro, a ridge drops to 70 m past white and red gorgonian fans, gold coral, groupers, amberjacks, octopus and slipper lobsters, with depths for every level from open water to technical."
+ },
+ "JP|Kuba Island": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Green and hawksbill turtles",
+   "Hard corals",
+   "Humpback whales (winter)"
+  ],
+  "gettingThere": "Day trips by boat from Naha, Okinawa, or from Tokashiki, Zamami or Aka.",
+  "parkRules": "The whole Kerama area is a national park.",
+  "sources": [
+   "https://visitokinawajapan.com/discover/dive-sites-okinawa/kerama-islands-diving/"
+  ],
+  "specialties": [
+   "boat"
+  ],
+  "summary": "One of the Kerama Islands west of Okinawa, all within a national park famous for crystal-clear water, more than 200 coral species, nesting turtles and humpback whales in winter."
  },
  "KY|Bloody Bay Wall": {
   "commonlySeen": [
@@ -3327,6 +3457,31 @@
   "waterTempMinC": 14,
   "yearRound": true
  },
+ "NZ|Tie-Dye Arch": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Colourful walls",
+   "Stingrays",
+   "Eels",
+   "Scorpionfish"
+  ],
+  "depthMaxMeters": 16,
+  "entryNotes": "Swim against any gentle current first so the way back is easy; you can't surface in the middle, so exit by an entrance.",
+  "gettingThere": "Poor Knights Islands, off Northland, New Zealand, on a day trip by dive boat (for example from Tutukaka).",
+  "hazards": [
+   "Current can run through the arch",
+   "Exposed site: needs calm seas"
+  ],
+  "sources": [
+   "https://globaldive.net/poor-knights-tie-dye-arch"
+  ],
+  "specialties": [
+   "boat"
+  ],
+  "summary": "An arch at the Poor Knights Islands named for the colourful patchwork of its walls, single at the south entrance and split in two at the north, with boulders on the floor where stingrays, eels and scorpionfish hide."
+ },
  "OM|Al-Hallaniyah Island": {
   "access": [
    "liveaboard"
@@ -3465,6 +3620,22 @@
   "summary": "The Philippines' largest contiguous reef system, 34 km² in the Mindoro Strait, with over 385 fish species and sharks from whitetips to threshers and hammerheads.",
   "visibilityMaxMeters": 40,
   "visibilityMinMeters": 15,
+  "waterTempMaxC": 30,
+  "waterTempMinC": 26
+ },
+ "PH|Dauin North": {
+  "access": [
+   "boat"
+  ],
+  "current": "mild",
+  "gettingThere": "Dauin, about 12 km south of Dumaguete, Negros Oriental, Philippines.",
+  "level": "open_water",
+  "sources": [
+   "https://www.dive-the-world.com/diving-sites-philippines-dumaguete-dauin.php"
+  ],
+  "summary": "A well-known site on the Dauin coast south of Dumaguete, Negros, protected for years by the local community, in calm water with little current.",
+  "visibilityMaxMeters": 15,
+  "visibilityMinMeters": 10,
   "waterTempMaxC": 30,
   "waterTempMinC": 26
  },
@@ -3653,6 +3824,32 @@
   "visibilityMaxMeters": 30,
   "visibilityMinMeters": 12
  },
+ "PW|Chandelier Cave": {
+  "access": [
+   "boat"
+  ],
+  "commonlySeen": [
+   "Stalactites and stalagmites",
+   "Mandarinfish at the entrance",
+   "Shrimp and crabs on the sponges",
+   "Wartime depth charges by the entrance"
+  ],
+  "depthMaxMeters": 11,
+  "depthMinMeters": 4,
+  "entryNotes": "Usually the last dive of the day.",
+  "gettingThere": "Palau, a few minutes by boat from the Koror dive shops.",
+  "hazards": [
+   "Overhead environment: bring a torch"
+  ],
+  "level": "open_water",
+  "sources": [
+   "https://palaudiveadventures.com/chandelier-cave/"
+  ],
+  "specialties": [
+   "cavern"
+  ],
+  "summary": "A shallow cave system near the Koror dive shops with five connected chambers, four of them water-filled, where divers can surface inside among glittering stalactites; mandarinfish live by the entrance."
+ },
  "PW|Peleliu Express": {
   "access": [
    "boat"
@@ -3742,6 +3939,21 @@
    "https://divegizo.com/dive-site/grand-central-station/"
   ],
   "summary": "One of the most vibrant sites in the Solomon Islands, at the northwestern tip of the Gizo islands, where merging currents bring in sharks and big schools; over 270 fish species have been recorded on a single dive."
+ },
+ "SB|Mary Island": {
+  "access": [
+   "boat",
+   "liveaboard"
+  ],
+  "commonlySeen": [
+   "Schools of barracuda",
+   "Schools of jacks"
+  ],
+  "gettingThere": "West of the Russell Islands, Solomon Islands.",
+  "sources": [
+   "https://www.divessi.com/uk/blog/the-solomon-islands-special-places-i-688"
+  ],
+  "summary": "A rarely visited extinct volcano west of the Russell Islands rising from deep water, where Barracuda Point and Jackfish Point live up to their names with huge schools of barracuda and jacks."
  },
  "SB|PBY-5A Catalina": {
   "access": [
@@ -3920,6 +4132,42 @@
    "night"
   ],
   "summary": "A gentle slope on the east side of Similan Island 7, one of the area's prettiest reefs, with staghorn coral and Gluay-Mai, a big rock topped with soft coral and anemones."
+ },
+ "TH|Fantasy Reef": {
+  "access": [
+   "liveaboard"
+  ],
+  "bestMonths": [
+   10,
+   11,
+   12,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "commonlySeen": [
+   "Bannerfish shoals",
+   "Powder blue surgeonfish",
+   "Masked unicornfish",
+   "Moorish idols",
+   "Clown triggerfish (sometimes)"
+  ],
+  "current": "strong",
+  "depthMaxMeters": 30,
+  "depthMinMeters": 10,
+  "gettingThere": "Similan Islands, Thailand, by liveaboard.",
+  "hazards": [
+   "Currents can be strong"
+  ],
+  "parkRules": "Mu Ko Similan National Park. The site is closed to dive boats for conservation.",
+  "sources": [
+   "https://www.asiadivesite.com/thailand-dive-sites/similans/fantasy-reef"
+  ],
+  "summary": "Grand boulder formations in the Similan Islands with shoals of bannerfish, powder blue surgeonfish and masked unicornfish. Currently closed to dive boats for conservation; check before planning.",
+  "visibilityMaxMeters": 35,
+  "visibilityMinMeters": 15
  },
  "TH|Hin Muang": {
   "access": [
