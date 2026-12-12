@@ -86,7 +86,7 @@ struct DiveSiteRegistryTests {
         let location = site.location(locale: english)
         #expect(location.siteName == "SS Yongala")
         #expect(location.siteID == site.id)
-        #expect(location.coordinate == Coordinate(latitude: -19.3044, longitude: 147.6253))
+        #expect(location.coordinate == Coordinate(latitude: -19.3073, longitude: 147.6254))
         #expect(location.country == "Australia")
         #expect(location.countryCode == "AU")
         #expect(location.stateOrRegion == "Queensland")

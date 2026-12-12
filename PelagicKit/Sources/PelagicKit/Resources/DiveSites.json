@@ -5085,6 +5085,31 @@
   {
    "area": "Lake Huron",
    "countryCode": "US",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Forward pilothouse",
+     "Cargo holds",
+     "Stern cabin and engine room",
+     "Yawl boat in the sand"
+    ],
+    "depthMaxMeters": 61,
+    "depthMinMeters": 52,
+    "entryNotes": "The wreck is 90 m long and lies between 52 and 61 m: a popular site for technical divers.",
+    "gettingThere": "Lake Huron, about 17 km east-southeast of Presque Isle, Michigan, by boat.",
+    "level": "tech",
+    "parkRules": "Thunder Bay National Marine Sanctuary: the shipwrecks are protected; look, don't take.",
+    "sources": [
+     "https://thunderbay.noaa.gov/shipwrecks/norman.html"
+    ],
+    "specialties": [
+     "wreck",
+     "deep"
+    ],
+    "summary": "Steel bulk freighter that sank in three minutes after a collision in fog in 1895, now nearly intact in the cold fresh water of Thunder Bay National Marine Sanctuary, with its pilothouse, cargo holds, stern cabin and engine room."
+   },
    "id": "8494aaa8-8b4f-5f36-b3c3-a9a85cd51995",
    "latitude": 45.3117,
    "lists": [
@@ -5106,6 +5131,49 @@
   {
    "area": "San Pedro Bay",
    "countryCode": "US",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "bestMonths": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "commonlySeen": [
+     "California sea lions",
+     "Bait balls",
+     "Mola mola",
+     "Scallops",
+     "Anemones",
+     "Nudibranchs",
+     "Large jellyfish"
+    ],
+    "current": "variable",
+    "entryNotes": "Carry a large surface signalling device for the pickup.",
+    "gettingThere": "By dive boat from the Long Beach area; the platform is about 13 km off the coast.",
+    "hazards": [
+     "Current and surge can make boat pickups difficult",
+     "Open-water dive with no bottom in reach"
+    ],
+    "level": "advanced",
+    "parkRules": "No-take zone.",
+    "sources": [
+     "https://www.scubadiving.com/scuba-diving-californias-eureka-oil-rig"
+    ],
+    "specialties": [
+     "deep",
+     "boat"
+    ],
+    "summary": "An oil platform standing in water 219 m deep about 13 km off Long Beach, its legs covered in mussels, scallops, anemones and nudibranchs, with sea lions, bait balls and the odd mola mola around it.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 9,
+    "waterTempMaxC": 20,
+    "waterTempMinC": 10
+   },
    "id": "77d046ff-4ab9-5567-b159-8393ee979952",
    "latitude": 33.5639,
    "lists": [
@@ -5126,6 +5194,43 @@
   {
    "area": "Whalers Cove, Point Lobos",
    "countryCode": "US",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "Kelp forest",
+     "Harbor seals",
+     "Sea otters",
+     "Lingcod",
+     "Rockfish",
+     "Sea stars",
+     "Strawberry anemones",
+     "Hydrocorals"
+    ],
+    "depthMaxMeters": 30,
+    "depthMinMeters": 6,
+    "entryNotes": "Enter and exit only at the dive ramp in the Whalers Cove parking lot. Diving is allowed only in Whalers and Bluefish Coves.",
+    "gettingThere": "Point Lobos State Natural Reserve, just south of Carmel, California. Gear rentals and fills are in Monterey; the park rents none.",
+    "hazards": [
+     "Cold water: drysuit, or 7 mm wetsuit with hood and gloves",
+     "Pinnacles at the mouth of Bluefish Cove are exposed to open-water conditions"
+    ],
+    "level": "open_water",
+    "parkRules": "Reservation required in advance: ten teams of two per day. Every diver needs a buddy, a certification card (photo ID if the card has none) and a device that keeps them positively buoyant. Everything is protected: no fishing or collecting gear.",
+    "sources": [
+     "https://www.parks.ca.gov/?page_id=28353",
+     "https://www.scubadiving.com/travel/pacific-western/point-lobos-state-reserve"
+    ],
+    "specialties": [
+     "dry_suit"
+    ],
+    "summary": "Whalers Cove in Point Lobos State Natural Reserve: a protected kelp forest reached from a boat ramp, with harbor seals, sea otters, lingcod and rockfish, and pinnacles covered in strawberry anemones and hydrocorals at the mouth of Bluefish Cove.",
+    "visibilityMaxMeters": 24,
+    "visibilityMinMeters": 5,
+    "waterTempMaxC": 18,
+    "waterTempMinC": 10
+   },
    "id": "acfe28fa-7cdb-5205-ac3a-8cb2e8b77738",
    "latitude": 36.5194,
    "lists": [
@@ -5146,6 +5251,37 @@
   {
    "area": "Bell Island",
    "countryCode": "CA",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "White, orange and gold anemones",
+     "Purple sea stars",
+     "Lion's mane jellyfish",
+     "Lumpfish",
+     "Ocean pout"
+    ],
+    "depthMaxMeters": 37,
+    "depthMinMeters": 27,
+    "entryNotes": "Nearby: SS Saganaga (deck about 24 m), PLM-27 (deck about 18 m) and SS Rose Castle (deck from 33.5 m, a dive for technical divers).",
+    "gettingThere": "Off Bell Island in Conception Bay, Newfoundland, by boat.",
+    "hazards": [
+     "Very cold water: drysuit"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://scubadiverlife.com/bell-island-wrecks/"
+    ],
+    "specialties": [
+     "wreck",
+     "deep",
+     "dry_suit"
+    ],
+    "summary": "Ore freighter torpedoed by U-513 in 1942 in the Conception Bay convoy anchorage, one of four Second World War wrecks off Bell Island now covered in anemones.",
+    "waterTempMaxC": 3,
+    "waterTempMinC": 3
+   },
    "id": "a7bdb5e7-064a-563c-a246-58249f1f07b6",
    "latitude": 47.5882,
    "lists": [
@@ -5166,6 +5302,42 @@
   {
    "area": "Cape Lookout",
    "countryCode": "US",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "bestMonths": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "commonlySeen": [
+     "Sand tiger sharks",
+     "Upright bow and stern sections",
+     "Triple expansion engine and two boilers"
+    ],
+    "current": "variable",
+    "depthMaxMeters": 27,
+    "gettingThere": "About 24 km northeast of Cape Lookout, North Carolina, by dive boat.",
+    "hazards": [
+     "Near the western edge of the Gulf Stream: current speed and direction can change"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.monitor.noaa.gov/shipwrecks/caribsea.html",
+     "https://dan.org/alert-diver/article/wreck-diving-with-sand-tigers/"
+    ],
+    "specialties": [
+     "wreck",
+     "boat"
+    ],
+    "summary": "Freighter torpedoed by U-158 in 1942, now a Battle of the Atlantic wreck off Cape Lookout where dozens of sand tiger sharks can school over the bow, stern, engine and boilers.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 18,
+    "waterTempMaxC": 27
+   },
    "id": "c97629c6-7e6d-5c7f-b721-fde9a27a4a22",
    "latitude": 34.6053,
    "lists": [
@@ -5186,6 +5358,31 @@
   {
    "area": "Lake Erie",
    "countryCode": "CA",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "depthMaxMeters": 5,
+    "entryNotes": "About 150 m from shore. In winter divers go in through a hole cut in the ice; dives last 30 to 45 minutes. Visibility under the ice is better than in summer.",
+    "gettingThere": "Off Colchester on the north shore of Lake Erie, Ontario.",
+    "hazards": [
+     "Ice diving under thick ice needs special training and gear",
+     "Near-freezing water"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.toledoblade.com/Culture/2014/03/02/A-cool-34-plunge.print"
+    ],
+    "specialties": [
+     "wreck",
+     "dry_suit"
+    ],
+    "summary": "The remains of what its finder believes is a side-wheel paddle steamer from around the 1850s, still unidentified and named after his wife, lying close to shore off Colchester, Ontario, and dived through the ice in winter.",
+    "visibilityMaxMeters": 18,
+    "visibilityMinMeters": 15,
+    "waterTempMaxC": 1,
+    "waterTempMinC": 1
+   },
    "id": "e6754572-1cee-54f6-b35f-35e891c8d4da",
    "latitude": 42.2,
    "lists": [
@@ -5207,6 +5404,35 @@
   {
    "area": "Lanai",
    "countryCode": "US",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Green sea turtles",
+     "Sharks",
+     "Lobsters",
+     "Bandit angelfish"
+    ],
+    "depthMaxMeters": 18,
+    "depthMinMeters": 8,
+    "entryNotes": "Enter through an archway and tunnel; the archway runs from about 8 m at the top to 15 m at the bottom.",
+    "gettingThere": "Southeast of Hulopoe Bay, Lanai, by dive boat.",
+    "hazards": [
+     "Surge at the back exit (the \"shotgun\")"
+    ],
+    "level": "open_water",
+    "sources": [
+     "https://www.scubadiving.com/lanais-most-popular-site-first-cathedral"
+    ],
+    "specialties": [
+     "cavern",
+     "boat"
+    ],
+    "summary": "A two-storey lava tube off Lanai where sunlight streams through holes in the roof, home to turtles, lobsters and Hawaii's endemic bandit angelfish; divers leave through a small opening at the back timed with the surge.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 24
+   },
    "id": "3af84514-b895-5da9-9fd2-2164587583c8",
    "latitude": 20.825,
    "lists": [
@@ -5227,6 +5453,45 @@
   {
    "area": "Port Hardy",
    "countryCode": "CA",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "bestMonths": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "commonlySeen": [
+     "Plumose and Metridium anemones",
+     "Pink and red soft corals",
+     "Wolf eels",
+     "Giant Pacific octopuses"
+    ],
+    "current": "strong",
+    "entryNotes": "Visibility is best from September to December and drops in the spring and autumn plankton blooms.",
+    "gettingThere": "Fly or drive to Port Hardy on northern Vancouver Island (about four hours by car north of Nanaimo); lodges in the pass pick divers up at the dock for a boat ride of about 90 minutes.",
+    "hazards": [
+     "Strong tidal currents: most sites are dived at slack water",
+     "Cold water: drysuit or thick wetsuit with hood and gloves"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://dan.org/alert-diver/article/diving-wild-in-browning-pass-british-columbia/",
+     "https://advanceddivermagazine.com/hideaway.html"
+    ],
+    "specialties": [
+     "drift",
+     "dry_suit",
+     "boat"
+    ],
+    "summary": "One of the sites in Browning Pass, the narrow channel between Nigei and Balaklava Islands where nutrient-rich currents from Queen Charlotte Strait feed walls of anemones and soft corals, wolf eels and giant Pacific octopuses.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 6,
+    "waterTempMaxC": 18,
+    "waterTempMinC": 4
+   },
    "id": "93301e6c-af72-5406-8f88-95cae0f6a8fb",
    "latitude": 50.7244,
    "lists": [
@@ -5245,6 +5510,36 @@
   {
    "area": "Straits of Mackinac",
    "countryCode": "US",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Cabins and deck equipment",
+     "The gash from the collision"
+    ],
+    "depthMaxMeters": 34,
+    "depthMinMeters": 12,
+    "entryNotes": "Bow, mid-ship and stern mooring buoys are usually in place from late May to mid-September; run your line through the tagline's eye back to the boat.",
+    "gettingThere": "About 5.6 km southeast of the Mackinac Bridge south tower, near Mackinaw City, Michigan, by boat.",
+    "hazards": [
+     "Large, deep and upside down",
+     "Visibility often 11 m or less because of currents",
+     "Penetration needs proper training, experience, planning and equipment"
+    ],
+    "level": "advanced",
+    "parkRules": "Straits of Mackinac Shipwreck Preserve: report any artifact theft.",
+    "sources": [
+     "https://www.straitspreserve.com/shipwrecks/cedarville/"
+    ],
+    "specialties": [
+     "wreck",
+     "deep",
+     "dry_suit"
+    ],
+    "summary": "Self-unloading limestone carrier, 184 m long, that sank in fog in 1965 after a collision, now lying on its starboard side, partly inverted, in the Straits of Mackinac Shipwreck Preserve.",
+    "visibilityMaxMeters": 11
+   },
    "id": "9703da7e-5405-58f6-870b-f9a24cb285e9",
    "latitude": 45.7873,
    "lists": [
@@ -5266,6 +5561,37 @@
   {
    "area": "Bonne Terre",
    "countryCode": "US",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "Ore carts",
+     "Scaffolding",
+     "Mining tools",
+     "Caverns and tunnels"
+    ],
+    "depthMaxMeters": 18,
+    "entryNotes": "Divers must be certified and comfortable in overhead environments. Typical maximum depth 12 to 18 m.",
+    "gettingThere": "Bonne Terre, St. Francois County, Missouri.",
+    "hazards": [
+     "Overhead environment"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.diventures.com/diving-near-me/usa-dive-sites/bonne-terre-mine/",
+     "https://kfmo.com/news/bonne-terre-mine-closed-amid-ongoing-legal-dispute-with-doe-run",
+     "https://en.wikipedia.org/wiki/Bonne_Terre_Mine"
+    ],
+    "specialties": [
+     "cavern"
+    ],
+    "summary": "A flooded 19th-century lead mine under Bonne Terre, Missouri, with guided trails past ore carts, scaffolding, mining tools and pillared caverns in clear fresh water. Closed since early 2025 by a legal dispute; check before planning a trip.",
+    "visibilityMinMeters": 30,
+    "waterTempMaxC": 14,
+    "waterTempMinC": 14,
+    "yearRound": true
+   },
    "id": "001ce136-2d80-546e-b7b2-0b21f643f831",
    "latitude": 37.9229,
    "lists": [
