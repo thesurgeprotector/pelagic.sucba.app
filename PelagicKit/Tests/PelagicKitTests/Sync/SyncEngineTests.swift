@@ -132,6 +132,44 @@ struct SyncEngineTests {
         #expect(try phone.dives.lockerItems().isEmpty)
     }
 
+    @Test func diverSitesAndReviewsSync() async throws {
+        let remote = InMemorySyncRemote()
+        let phone = device(remote)
+        var site = DiverSiteTests.site()
+        site.setSubmitted(true, credit: .anonymous)
+        try phone.dives.saveDiverSite(site)
+        await phone.sync.syncNow()
+        #expect(await remote.tables[.diverSites]?.count == 1)
+        #expect(try phone.dives.pendingRows(.diverSites, userID: account.id).isEmpty)
+
+        let tablet = device(remote)
+        await tablet.sync.syncNow()
+        let onTablet = try #require(try tablet.dives.diverSite(id: site.id))
+        #expect(onTablet.submission?.credit == .anonymous)
+        #expect(onTablet.submission?.status == .pending)
+
+        // The team publishes it: the server writes the review, newer than the phone's copy.
+        var reviewed = try #require(try phone.dives.diverSite(id: site.id))
+        reviewed.submission?.review = SiteReview(status: .approved, publishedSiteID: site.id)
+        try await tick()
+        try await remote.push([.encoding(reviewed, id: site.id, modifiedAt: .now)], to: .diverSites)
+        await phone.sync.syncNow()
+        #expect(try phone.dives.diverSite(id: site.id)?.isPublished == true)
+
+        // A later edit on the phone keeps the review.
+        var edited = try #require(try phone.dives.diverSite(id: site.id))
+        edited.details.summary = "Placeholder summary."
+        try await tick()
+        try phone.dives.saveDiverSite(edited)
+        #expect(try phone.dives.diverSite(id: site.id)?.isPublished == true)
+        try await tick()
+
+        try phone.dives.deleteDiverSite(id: site.id)
+        await phone.sync.syncNow()
+        await tablet.sync.syncNow()
+        #expect(try tablet.dives.diverSites().isEmpty)
+    }
+
     @Test func profileAndPhotoSync() async throws {
         let remote = InMemorySyncRemote()
         let phone = device(remote, profile: SampleDives.diver)

@@ -32,7 +32,7 @@ Copy `Config/SupabaseConfig.example.plist` to `Resources/SupabaseConfig.plist` (
 ## How sync works
 
 - Every write lands in the local SwiftData store first. Sync runs after edits (2 seconds later), when the app opens, and on "Sync now" in Profile > Account & Sync. No signal just means "Offline, changes will sync later".
-- Each synced table (`profiles`, `logbook_settings`, `gear_items`, `dives`) has the same columns: `id`, `user_id`, `modified_at` (device clock), `deleted` (tombstone), `payload` (the object as JSON), `updated_at` (server clock). Clients only write the first four plus payload; triggers copy query columns (start time, PostGIS location, depth, gear kind) out of the payload.
+- Each synced table (`profiles`, `logbook_settings`, `gear_items`, `diver_sites`, `dives`) has the same columns: `id`, `user_id`, `modified_at` (device clock), `deleted` (tombstone), `payload` (the object as JSON), `updated_at` (server clock). Clients only write the first four plus payload; triggers copy query columns (start time, PostGIS location, depth, gear kind) out of the payload.
 - Last write wins on `modified_at`, enforced by the `sync_guard` trigger, so a phone that was offline for a week can't overwrite newer edits. Clients pull rows with `updated_at` after their last cursor (minus 10 seconds of overlap).
 - Photos go to the private `dive-photos` bucket as `<user id>/<photo id>` and `<user id>/<photo id>-thumb.jpg`; the profile photo to `avatars/<user id>/avatar.jpg`. Storage policies only allow a user's own folder.
 - Signing out keeps every dive on the device. Signing in with a different account uploads what's on the device to that account.
@@ -43,4 +43,5 @@ Android and the web follow the same rules: `PelagicKitTests/Sync` and `supabase/
 
 - Photo files removed from a dive stay in storage (no clean-up job yet).
 - Video clips stay in the Photos library; only their poster frame syncs.
-- Friends, shared trips and site submissions from the app come with their own features.
+- Friends and shared trips from the app come with their own features.
+- Reviewing site submissions is done in the SQL editor: see "Divers' sites and public submissions" in `docs/dive-sites.md`.

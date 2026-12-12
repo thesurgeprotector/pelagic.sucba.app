@@ -18,7 +18,7 @@ public final class DiveStore {
     /// that sync brings in). Sync uses it to push soon after an edit.
     @ObservationIgnored public var onLocalChange: (@MainActor () -> Void)?
 
-    public static let schema = Schema([DiveRecord.self, LogbookSettings.self, GearLockerRecord.self, SyncTombstone.self])
+    public static let schema = Schema([DiveRecord.self, LogbookSettings.self, GearLockerRecord.self, DiverSiteRecord.self, SyncTombstone.self])
 
     public init(container: ModelContainer) {
         self.container = container
@@ -173,6 +173,52 @@ public final class DiveStore {
             record.update(log)
         }
         try commit()
+    }
+
+    // MARK: My dive sites
+
+    /// Sites the diver added, by name.
+    public func diverSites() throws -> [DiverSite] {
+        try context.fetch(FetchDescriptor<DiverSiteRecord>(sortBy: [SortDescriptor(\.name)])).map(\.site)
+    }
+
+    public func diverSite(id: UUID) throws -> DiverSite? {
+        _ = revision
+        return try diverSiteRecord(id: id)?.site
+    }
+
+    /// Saves a site (adds it if it's new). A site the team has reviewed
+    /// keeps the server's review, whatever the copy passed in says: only
+    /// the server writes reviews.
+    public func saveDiverSite(_ site: DiverSite) throws {
+        var site = site
+        site.location.siteName = site.name
+        site.location.siteID = site.id
+        if let record = try diverSiteRecord(id: site.id) {
+            let stored = record.site
+            if let review = stored.submission?.review, site.submission?.submittedAt == stored.submission?.submittedAt {
+                site.submission?.review = review
+            }
+            record.update(site)
+        } else {
+            site.submission?.review = nil
+            context.insert(DiverSiteRecord(site))
+        }
+        try commit()
+    }
+
+    /// Deletes the diver's copy. A published site stays public.
+    public func deleteDiverSite(id: UUID) throws {
+        guard let record = try diverSiteRecord(id: id) else { return }
+        context.delete(record)
+        try addTombstone(.diverSites, id: id)
+        try commit()
+    }
+
+    func diverSiteRecord(id: UUID) throws -> DiverSiteRecord? {
+        var descriptor = FetchDescriptor<DiverSiteRecord>(predicate: #Predicate { $0.id == id })
+        descriptor.fetchLimit = 1
+        return try context.fetch(descriptor).first
     }
 
     // MARK: Private

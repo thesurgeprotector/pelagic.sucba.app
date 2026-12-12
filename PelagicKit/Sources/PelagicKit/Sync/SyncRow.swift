@@ -7,9 +7,11 @@ public enum SyncTable: String, CaseIterable, Sendable, Codable {
     case logbookSettings = "logbook_settings"
     case gearItems = "gear_items"
     case dives
+    /// Sites the diver added, and their submissions to the public list.
+    case diverSites = "diver_sites"
 
-    /// Push order: gear before the dives that link to it.
-    public static let pushOrder: [SyncTable] = [.profiles, .logbookSettings, .gearItems, .dives]
+    /// Push order: gear and sites before the dives that link to them.
+    public static let pushOrder: [SyncTable] = [.profiles, .logbookSettings, .gearItems, .diverSites, .dives]
 }
 
 /// One row as it travels to and from Supabase.

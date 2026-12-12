@@ -100,6 +100,37 @@ public final class GearLockerRecord {
     }
 }
 
+/// A dive site the diver added (`DiverSite`), kept as JSON like dives.
+@Model
+public final class DiverSiteRecord {
+    @Attribute(.unique) public var id: UUID
+    public var name: String
+    /// Last change, for sync (see `DiveRecord.updatedAt`).
+    public var updatedAt: Date
+    /// The `updatedAt` the server last confirmed (see `DiveRecord.syncedAt`).
+    public var syncedAt: Date?
+    public var payload: Data
+
+    public init(_ site: DiverSite, updatedAt: Date = .now) {
+        self.id = site.id
+        self.name = site.name
+        self.updatedAt = SyncCoding.truncated(updatedAt)
+        self.payload = (try? SyncCoding.encoder.encode(site)) ?? Data()
+    }
+
+    public func update(_ site: DiverSite, at date: Date = .now) {
+        precondition(site.id == id, "A record keeps its site id")
+        name = site.name
+        updatedAt = SyncCoding.truncated(date)
+        if let data = try? SyncCoding.encoder.encode(site) { payload = data }
+    }
+
+    /// The site; a blank one with this id and name if the payload can't be read.
+    public var site: DiverSite {
+        (try? SyncCoding.decoder.decode(DiverSite.self, from: payload)) ?? DiverSite(id: id, name: name)
+    }
+}
+
 /// Logbook-wide settings. One row.
 @Model
 public final class LogbookSettings {

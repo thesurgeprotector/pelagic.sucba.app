@@ -1,0 +1,148 @@
+import Foundation
+import Testing
+@testable import PelagicKit
+
+/// Divers' own sites and submitting them to the public list. Placeholder
+/// sites only; nothing here is a real dive site.
+struct DiverSiteTests {
+    static let pin = Coordinate(latitude: 9.5, longitude: 123.25)
+
+    static func site(name: String = "Sample Wall (placeholder)", pin: Coordinate? = pin, countryCode: String? = "PH") -> DiverSite {
+        DiverSite(name: name, location: DiveLocation(coordinate: pin, country: countryCode == nil ? nil : "Philippines", countryCode: countryCode))
+    }
+
+    // MARK: Credit
+
+    @Test func creditShowsTheNameOrAnAppUser() {
+        #expect(SiteCredit.name("Serge").byline(appName: "Pelagic") == "Submitted by Serge")
+        #expect(SiteCredit.anonymous.byline(appName: "Pelagic") == "Submitted by a Pelagic user")
+        #expect(SiteCredit.anonymous.byline(appName: "Abyss") == "Submitted by an Abyss user")
+        // A blank name falls back to the anonymous line.
+        #expect(SiteCredit.name("  ").byline(appName: "Pelagic") == "Submitted by a Pelagic user")
+    }
+
+    @Test func creditJSONIsTheSharedShape() throws {
+        let named = try SyncCoding.encoder.encode(SiteCredit.name("Serge"))
+        #expect(String(decoding: named, as: UTF8.self) == #"{"name":"Serge"}"#)
+        let anonymous = try SyncCoding.encoder.encode(SiteCredit.anonymous)
+        #expect(String(decoding: anonymous, as: UTF8.self) == #"{"anonymous":true}"#)
+        #expect(try SyncCoding.decoder.decode(SiteCredit.self, from: Data(#"{"name":""}"#.utf8)) == .anonymous)
+    }
+
+    // MARK: What a submission needs
+
+    @Test func submissionNeedsNamePinAndCountry() {
+        #expect(Self.site().canSubmit)
+        #expect(Self.site(name: " ").submissionProblems == [.missingName])
+        #expect(Self.site(pin: nil).submissionProblems == [.missingPin])
+        #expect(Self.site(countryCode: nil).submissionProblems == [.missingCountry])
+    }
+
+    // MARK: The toggle
+
+    @Test func toggleSendsAndWithdraws() {
+        var site = Self.site()
+        let sent = Date(timeIntervalSince1970: 1_800_000_000)
+        site.setSubmitted(true, credit: .name("Serge"), at: sent)
+        #expect(site.submission == SiteSubmission(credit: .name("Serge"), submittedAt: sent))
+        #expect(site.submission?.status == .pending)
+
+        // Changing the credit while pending keeps the same submission.
+        site.setSubmitted(true, credit: .anonymous, at: sent.addingTimeInterval(60))
+        #expect(site.submission?.credit == .anonymous)
+        #expect(site.submission?.submittedAt == sent)
+
+        site.setSubmitted(false, credit: .anonymous)
+        #expect(site.submission == nil)
+    }
+
+    @Test func publishedSitesCannotBeWithdrawn() {
+        var site = Self.site()
+        site.submission = SiteSubmission(credit: .name("Serge"), review: SiteReview(status: .approved, publishedSiteID: site.id))
+        #expect(site.isPublished)
+        #expect(site.setSubmitted(false, credit: .anonymous) == false)
+        #expect(site.submission?.credit == .name("Serge"))
+    }
+
+    @Test func declinedSitesCanBeResubmitted() {
+        var site = Self.site()
+        let first = Date(timeIntervalSince1970: 1_800_000_000)
+        site.submission = SiteSubmission(credit: .anonymous, submittedAt: first, review: SiteReview(status: .rejected, note: "Move the pin."))
+        site.resubmit(at: first.addingTimeInterval(3600))
+        #expect(site.submission?.status == .pending)
+        #expect(site.submission?.review == nil)
+        #expect(site.submission?.credit == .anonymous)
+        #expect(site.submission?.submittedAt == first.addingTimeInterval(3600))
+    }
+
+    // MARK: Already listed?
+
+    @Test func findsListedSitesNearbyOrWithTheSameName() {
+        let close = RegistrySite(id: UUID(), name: "Other Reef (placeholder)", countryCode: "PH", latitude: 9.501, longitude: 123.251)
+        let sameName = RegistrySite(id: UUID(), name: "sample wall (placeholder)", countryCode: "PH", latitude: 9.6, longitude: 123.25)
+        let far = RegistrySite(id: UUID(), name: "Far Reef (placeholder)", countryCode: "PH", latitude: 10.5, longitude: 123.25)
+        let registry = DiveSiteRegistry(sites: [far, sameName, close])
+        #expect(Self.site().possibleDuplicates(in: registry).map(\.id) == [close.id, sameName.id])
+    }
+
+    // MARK: Using the site for a dive
+
+    @Test func divesLinkToTheSiteByItsID() {
+        let site = Self.site()
+        #expect(site.diveLocation.siteID == site.id)
+        #expect(site.diveLocation.siteName == site.name)
+        let source = DiverSitesSource(sites: [site])
+        #expect(source.search("wall").map(\.location.siteID) == [site.id])
+        #expect(source.search("wall").first?.origin == .diverSite)
+        #expect(source.nearest(to: Self.pin, limit: 5, radiusMeters: 1_000).count == 1)
+    }
+
+    @Test func payloadFromANewerAppStillReads() throws {
+        let json = #"{"id":"20000000-0000-0000-0000-000000000002","name":"Sample Wall (placeholder)","types":["wall","kelp_forest_from_the_future"],"futureField":1}"#
+        let site = try SyncCoding.decoder.decode(DiverSite.self, from: Data(json.utf8))
+        #expect(site.types == [.wall])
+        #expect(site.submission == nil)
+    }
+
+    @Test func registrySitesReadTheCredit() throws {
+        let json = #"{"id":"20000000-0000-0000-0000-000000000002","name":"Sample Wall (placeholder)","countryCode":"PH","latitude":9.5,"longitude":123.25,"credit":{"anonymous":true}}"#
+        let site = try JSONDecoder().decode(RegistrySite.self, from: Data(json.utf8))
+        #expect(site.credit == .anonymous)
+        let curated = RegistrySite(id: UUID(), name: "Listed (placeholder)", countryCode: "PH", latitude: 0, longitude: 0)
+        #expect(curated.credit == nil)
+    }
+}
+
+/// Saving sites keeps the team's review, which only the server writes.
+@MainActor
+struct DiverSiteStoreTests {
+    @Test func savesSitesAndKeepsTheServersReview() throws {
+        let store = DiveStore.inMemory()
+        var site = DiverSiteTests.site()
+        site.setSubmitted(true, credit: .name("Serge"))
+        // The app never sends a review of its own.
+        site.submission?.review = SiteReview(status: .approved)
+        try store.saveDiverSite(site)
+        #expect(try store.diverSite(id: site.id)?.submission?.review == nil)
+        #expect(try store.diverSite(id: site.id)?.location.siteID == site.id)
+    }
+}
+
+struct MyDiveSitesTests {
+    @Test func offersLoggedSitesThatAreNotPublicOrSaved() {
+        let listed = RegistrySite(id: UUID(), name: "Listed Reef (placeholder)", countryCode: "PH", latitude: 9, longitude: 123)
+        let registry = DiveSiteRegistry(sites: [listed])
+        let saved = DiverSiteTests.site(name: "Saved Wall (placeholder)")
+        func dive(_ name: String, siteID: UUID? = nil, daysAgo: Double) -> DiveLog {
+            DiveLog(startTime: Date(timeIntervalSince1970: 1_800_000_000 - daysAgo * 86_400), location: DiveLocation(siteName: name, siteID: siteID))
+        }
+        let dives = [
+            dive("Listed Reef (placeholder)", siteID: listed.id, daysAgo: 1),
+            dive("saved wall (placeholder)", daysAgo: 2),
+            dive("Somewhere New (placeholder)", daysAgo: 3),
+            dive("Another Spot (placeholder)", daysAgo: 0),
+        ]
+        let offered = MyDiveSites.unsavedSites(dives: dives, saved: [saved], registry: registry).map(\.name)
+        #expect(offered == ["Another Spot (placeholder)", "Somewhere New (placeholder)"])
+    }
+}

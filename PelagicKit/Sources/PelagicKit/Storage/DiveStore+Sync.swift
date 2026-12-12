@@ -27,6 +27,10 @@ extension DiveStore {
             for record in try context.fetch(FetchDescriptor<GearLockerRecord>()) where record.syncedAt != record.modifiedAt {
                 rows.append(try .encoding(record.item, id: record.id, modifiedAt: record.modifiedAt))
             }
+        case .diverSites:
+            for record in try context.fetch(FetchDescriptor<DiverSiteRecord>()) where record.syncedAt != record.updatedAt {
+                rows.append(SyncRow(id: record.id, modifiedAt: record.updatedAt, payload: record.payload))
+            }
         case .logbookSettings:
             if let row = try context.fetch(FetchDescriptor<LogbookSettings>()).first, row.syncedAt != row.updatedAt {
                 rows.append(try .encoding(LogbookSettingsPayload(startingNumber: row.startingNumber), id: userID, modifiedAt: row.updatedAt))
@@ -55,6 +59,8 @@ extension DiveStore {
                 if let record = try record(id: row.id) { record.syncedAt = row.modifiedAt }
             case .gearItems:
                 if let record = try gearRecord(id: row.id) { record.syncedAt = row.modifiedAt }
+            case .diverSites:
+                if let record = try diverSiteRecord(id: row.id) { record.syncedAt = row.modifiedAt }
             case .logbookSettings:
                 if let settings = try context.fetch(FetchDescriptor<LogbookSettings>()).first { settings.syncedAt = row.modifiedAt }
             case .profiles:
@@ -94,6 +100,7 @@ extension DiveStore {
     public func markAllUnsynced() throws {
         for record in try context.fetch(FetchDescriptor<DiveRecord>()) { record.syncedAt = nil }
         for record in try context.fetch(FetchDescriptor<GearLockerRecord>()) { record.syncedAt = nil }
+        for record in try context.fetch(FetchDescriptor<DiverSiteRecord>()) { record.syncedAt = nil }
         for row in try context.fetch(FetchDescriptor<LogbookSettings>()) { row.syncedAt = nil }
         for tombstone in try context.fetch(FetchDescriptor<SyncTombstone>()) { context.delete(tombstone) }
         try context.save()
@@ -129,6 +136,8 @@ extension DiveStore {
             if let record = try record(id: id) { return LocalSyncState(modifiedAt: record.updatedAt) }
         case .gearItems:
             if let record = try gearRecord(id: id) { return LocalSyncState(modifiedAt: record.modifiedAt) }
+        case .diverSites:
+            if let record = try diverSiteRecord(id: id) { return LocalSyncState(modifiedAt: record.updatedAt) }
         case .logbookSettings:
             if let row = try context.fetch(FetchDescriptor<LogbookSettings>()).first { return LocalSyncState(modifiedAt: row.updatedAt) }
             return nil
@@ -162,6 +171,17 @@ extension DiveStore {
                 context.insert(record)
             }
             record.syncedAt = record.updatedAt
+        case .diverSites:
+            guard let site = try? row.decode(DiverSite.self), site.id == row.id else { return false }
+            let record: DiverSiteRecord
+            if let existing = try diverSiteRecord(id: row.id) {
+                existing.update(site, at: row.modifiedAt)
+                record = existing
+            } else {
+                record = DiverSiteRecord(site, updatedAt: row.modifiedAt)
+                context.insert(record)
+            }
+            record.syncedAt = record.updatedAt
         case .logbookSettings:
             guard let payload = try? row.decode(LogbookSettingsPayload.self) else { return false }
             let settings = try settings()
@@ -181,6 +201,8 @@ extension DiveStore {
             if let record = try record(id: id) { context.delete(record) }
         case .gearItems:
             if let record = try gearRecord(id: id) { context.delete(record) }
+        case .diverSites:
+            if let record = try diverSiteRecord(id: id) { context.delete(record) }
         case .logbookSettings, .profiles:
             break
         }

@@ -53,12 +53,23 @@ Only `site` pins are drawn as a pin. `nearby` and `area` sites are drawn as a sh
 
 Not changed in this pass: whole regions (Raja Ampat, Galápagos, Ross Sea, Tubbataha…) and sites OpenStreetMap has no object for, which keep their Wikipedia pin. Rejected matches: a "Purple Rock" for Hin Muang (wrong place), a different spring for Devil's Eye, land points for Punta Sur, park boundaries for Protea Banks and Aliwal Shoal, and a fjord 50 km from Tasiilaq. A better pin needs a source: replace `latitude`, `longitude`, `pin_source` and set `pin` to `site`.
 
+## Divers' sites and public submissions (2026-12-12)
+
+Serge's ask: when a diver adds a dive site, a toggle lets them submit it to the public list; the team reviews it before it is published; the page credits them by name or as "a <app> user", their choice.
+
+- In the app: Profile > My Dive Sites (and "Add to My Dive Sites…" in the dive's site picker). A site is private until the diver switches on **Submit to public dive sites** and picks the credit: their profile name, or "a <app> user" (`SiteCredit`, built from `Brand.appName`, "an" before a vowel). Sending needs a name, a pin and a country. The form offers the same detail fields as the listed sites (`SiteDetails`) and warns when a public site is within 500 m or has the same name within 25 km. Submitting is free; it is not a `ProFeature`.
+- Storage: `DiverSite` in PelagicKit, synced through `public.diver_sites` (the shared synced shape, migration `20261212100000_diver_sites.sql`). The submission rides in the payload (`submission.credit`, `submission.submittedAt`); the team's decision comes back as `submission.review` (`pending` until then, `approved` with `publishedSiteID`, or `rejected` with a note). Only the server writes reviews: the `b_review` trigger replaces any review a device sends, keeps a published site submitted, and resets the review when the diver resubmits (new `submittedAt`).
+- Reviewing (SQL editor, as the project owner): `select * from public.site_submission_queue;` lists pending sites oldest first, with the pin, the credit line and any public site within 2 km. Then `select public.review_site_submission('<id>', true);` publishes, or `select public.review_site_submission('<id>', false, 'Why');` declines with a note the diver sees. Fix typos or the pin by editing the diver's row payload first if needed. The app's roles can't read the queue or run the review.
+- Publishing copies the site into `dive_sites` with the **same id** (so the diver's dives link to it), status `approved`, `pin_precision` `site`, source `pelagic:diver/<date>` (`PinSource.diver`, shown "Pin: from the diver who submitted it") and `credit` (`{"name": "…"}` or `{"anonymous": true}`). An anonymous credit leaves `submitted_by` empty, so no account is tied to the public row. The site page shows the credit under the location (`RegistrySite.credit`).
+- A published site can't be withdrawn or re-credited from the app; the diver's own copy still takes edits, which don't change the public page. A declined site can be edited and resubmitted.
+- Checks: `supabase/tests/diver_sites_test.sql`, `DiverSiteTests` and `SyncEngineTests.diverSitesAndReviewsSync`.
+
 ## Not yet
 
 - Depths, descriptions and conditions: nothing is filled without a source. 187 of 195 sites have sourced details; these 8 have none yet because no source was found: Split Rock (Fiji), Barra Reef (Mozambique), Paradise Point and Lama Shoals (Papua New Guinea), Manta Night Dive (Fesdhoo) and Kakani (Maldives), Winter Wonderland (Belize), Two Tree Rock (Indonesia).
 - Sites divers add use the same detail fields (`SiteDetails`, stored in `dive_sites.details`) as the starter sites: summary, access, best months, level, specialties, depth, temperature, visibility, current, hazards, entry notes, park rules, getting there, dive shops and sources. The submission form must offer these fields.
-- Submitting a site or an edit from the app, and reviewing submissions. Editing will be a Pro feature (`ProFeature.siteRegistry`); reading sites and choosing one for a dive stay free.
-- Syncing the registry down from Supabase: the app uses the bundled copy for now.
+- Suggesting an edit to a listed site from the app. Editing will be a Pro feature (`ProFeature.siteRegistry`); reading sites, choosing one for a dive and submitting a new site stay free.
+- Syncing the registry down from Supabase: the app uses the bundled copy for now, so a site published from a submission reaches other divers' apps only once that download exists (or the bundled list is regenerated). The submitter sees "Public" on their own copy straight away.
 
 ### Units in written text
 

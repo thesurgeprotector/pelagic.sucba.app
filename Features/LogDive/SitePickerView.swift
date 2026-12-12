@@ -7,21 +7,44 @@ struct SitePickerView: View {
     @Binding var location: DiveLocation
     let sites: PastDiveSites
     var registry: DiveSiteRegistry = .bundled
+    @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
+    @State private var mySites: [DiverSite] = []
+    /// A new site the diver is describing before using it on this dive.
+    @State private var addingSite: DiverSite?
 
     var body: some View {
         NavigationStack {
             List {
                 let trimmed = query.trimmingCharacters(in: .whitespaces)
                 let registryMatches = trimmed.isEmpty ? [] : registry.searchSites(trimmed)
+                let mine = DiverSitesSource(sites: mySites)
+                let myMatches = mine.search(trimmed)
                 if !trimmed.isEmpty, !sites.sites.contains(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }),
+                   !myMatches.contains(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }),
                    !registryMatches.contains(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }) {
                     Section {
                         Button {
                             choose(newSite: trimmed)
                         } label: {
                             Label("Add \"\(trimmed)\" as a new site", systemImage: "plus.circle")
+                        }
+                        Button {
+                            var site = DiverSite(name: trimmed, location: location)
+                            site.location.operatorName = ""
+                            addingSite = site
+                        } label: {
+                            Label("Add to My Dive Sites…", systemImage: "mappin.and.ellipse")
+                        }
+                    } footer: {
+                        Text("My Dive Sites keeps the pin and details, and can submit the site to the public list.")
+                    }
+                }
+                if !myMatches.isEmpty {
+                    Section("My dive sites") {
+                        ForEach(myMatches) { site in
+                            SiteRow(site: site, distanceMeters: nil) { choose(site) }
                         }
                     }
                 }
@@ -44,7 +67,8 @@ struct SitePickerView: View {
                         }
                     }
                 }
-                let matches = sites.search(trimmed)
+                let myNames = Set(mySites.map { $0.name.lowercased() })
+                let matches = sites.search(trimmed).filter { !myNames.contains($0.name.lowercased()) }
                 Section {
                     if matches.isEmpty {
                         Text(sites.sites.isEmpty ? "Sites you log will show up here." : "No matching sites.")
@@ -74,6 +98,15 @@ struct SitePickerView: View {
                 }
             }
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search or type a new site")
+            .task(id: env.dives.revision) { mySites = (try? env.dives.diverSites()) ?? [] }
+            .sheet(item: $addingSite) { site in
+                DiverSiteEditor(site: site) { saved in
+                    let operatorName = location.operatorName
+                    location = saved.diveLocation
+                    location.operatorName = operatorName
+                    dismiss()
+                }
+            }
             .navigationTitle("Dive Site")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -144,10 +177,12 @@ private struct SiteRow: View {
 #Preview("Sites") {
     @Previewable @State var location = DiveLocation(coordinate: Coordinate(latitude: 10.049, longitude: 120.02))
     SitePickerView(location: $location, sites: PastDiveSites(dives: SampleDives.all))
+        .environment(AppEnvironment.preview().withSampleSites())
 }
 
 #Preview("No sites yet, dark") {
     @Previewable @State var location = DiveLocation()
     SitePickerView(location: $location, sites: PastDiveSites(dives: []))
+        .environment(AppEnvironment.preview(dives: []))
         .preferredColorScheme(.dark)
 }

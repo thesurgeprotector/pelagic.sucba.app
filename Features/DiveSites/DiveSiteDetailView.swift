@@ -109,6 +109,12 @@ struct DiveSiteDetailView: View {
             Text(site.name).font(.largeTitle.bold())
             Text(site.placeDescription()).font(.subheadline).foregroundStyle(.secondary)
             listBadges
+            if let credit = site.credit {
+                // Divers' sites credit them by name or as "a <app> user" (Serge, 2026-12-12).
+                Label(credit.byline(appName: Brand.appName), systemImage: "person.crop.circle.badge.checkmark")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 
@@ -199,7 +205,7 @@ struct DiveSiteDetailView: View {
     private var sources: some View {
         Card(title: "Sources", systemImage: "link") {
             ForEach(site.sources + (site.details?.sources ?? []).filter { !site.sources.contains($0) }, id: \.self) { source in
-                if PinSource(url: source) == .editor {
+                if PinSource(url: source)?.isLink == false {
                     Text(sourceTitle(source)).font(.subheadline)
                 } else if let url = URL(string: source) {
                     Link(destination: url) {
@@ -225,6 +231,7 @@ struct DiveSiteDetailView: View {
             case .wikipedia: return String(localized: "Pin: Wikipedia")
             case .wikidata: return String(localized: "Pin: Wikidata")
             case .editor: return String(localized: "Pin: confirmed by the \(Brand.appName) team")
+            case .diver: return String(localized: "Pin: from the diver who submitted it")
             case .published:
                 let host = URL(string: source)?.host().map { $0.replacingOccurrences(of: "www.", with: "") } ?? source
                 return String(localized: "Pin: \(host)")
