@@ -1185,17 +1185,17 @@
     "summary": "A vertical wall off Little Cayman that drops about 2,000 m to the seafloor, with dives for novice and experienced divers alike."
    },
    "id": "ae3a07bb-bf79-5ddd-adde-d15c456294c6",
-   "latitude": 19.6833,
+   "latitude": 19.6868,
    "lists": [
     "top100",
     "scubadiving100",
     "natgeo21"
    ],
-   "longitude": -80.05,
+   "longitude": -80.082,
    "name": "Bloody Bay Wall",
    "pin": "nearby",
    "sources": [
-    "https://en.wikipedia.org/wiki/Little_Cayman",
+    "https://www.openstreetmap.org/way/1351462913",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
@@ -5512,15 +5512,15 @@
     "waterTempMinC": 4
    },
    "id": "93301e6c-af72-5406-8f88-95cae0f6a8fb",
-   "latitude": 50.7244,
+   "latitude": 50.8423,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -127.4981,
+   "longitude": -127.6439,
    "name": "Hussar Point, Browning Pass",
-   "pin": "area",
+   "pin": "nearby",
    "sources": [
-    "https://en.wikipedia.org/wiki/Port_Hardy",
+    "https://www.openstreetmap.org/node/1630862743",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "British Columbia",

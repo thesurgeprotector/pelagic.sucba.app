@@ -19,7 +19,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 18,Great White Wall,"Somosomo Strait, Taveuni",Northern,FJ,-16.7770,179.9322,nearby,Rainbow Reef (Fiji),wall,,scubadiving100:92
 19,Gordon Rocks,Plaza Islands,Galápagos,EC,-0.5833,-90.1625,nearby,South Plaza Island,pelagics,,
 20,Osprey Reef,Coral Sea,,AU,-13.9094,146.6668,nearby,osm:way/1385189839,reef;wall,,
-21,Bloody Bay Wall,Little Cayman,,KY,19.6833,-80.0500,nearby,Little Cayman,wall,,scubadiving100:25;natgeo21:9
+21,Bloody Bay Wall,Little Cayman,,KY,19.6868,-80.0820,nearby,osm:way/1351462913,wall,,scubadiving100:25;natgeo21:9
 22,Aliwal Shoal,Umkomaas,KwaZulu-Natal,ZA,-30.2670,30.8873,site,Aliwal Shoal,reef;marine_park,,natgeo21:21
 23,Ulong Channel,"Ulong Island, Rock Islands",,PW,7.1873,134.3680,nearby,Ulong Island,channel;drift,,
 24,Sodwana Bay,iSimangaliso Wetland Park,KwaZulu-Natal,ZA,-27.5333,32.6833,area,Sodwana Bay,reef,,
@@ -106,7 +106,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Caribsea,Cape Lookout,North Carolina,US,34.6069,-76.3141,site,https://www.monitor.noaa.gov/shipwrecks/caribsea.html,wreck,,scubadiving100:6
 ,Jana's Wreck,Lake Erie,Ontario,CA,42.2,-81.2,area,Lake Erie,wreck;fresh_water,,scubadiving100:7
 ,First Cathedral,Lanai,Hawaii,US,20.7341,-156.8879,site,https://www.padi.com/ko/dive-site/amerika-habjunggug-usa/first-cathedrals/,cave,,scubadiving100:8
-,"Hussar Point, Browning Pass",Port Hardy,British Columbia,CA,50.7244,-127.4981,area,Port Hardy,,,scubadiving100:9
+,"Hussar Point, Browning Pass",Port Hardy,British Columbia,CA,50.8423,-127.6439,nearby,osm:node/1630862743,,,scubadiving100:9
 ,SS Cedarville,Straits of Mackinac,Michigan,US,45.7873,-84.6708,site,osm:node/663869532,wreck;fresh_water,,scubadiving100:10
 ,Bonne Terre Mine,Bonne Terre,Missouri,US,37.9229,-90.5514,site,osm:node/8110432645,fresh_water,,scubadiving100:11
 ,Spiegel Grove,Key Largo,Florida,US,25.0667,-80.3108,site,osm:node/663869445,wreck,,scubadiving100:12
