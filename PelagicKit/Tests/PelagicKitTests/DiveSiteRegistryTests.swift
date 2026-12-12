@@ -22,9 +22,10 @@ struct DiveSiteRegistryTests {
             #expect(Countries.name(for: site.countryCode, locale: english) != nil, "\(site.name): \(site.countryCode)")
             // Types come from a source; the top 100 list described every site.
             if site.isTop100 { #expect(!site.types.isEmpty, "\(site.name)") }
-            // Every site is on a known list, and credits the pin and each list.
+            // Every site is on a known list, and credits the pin, each list
+            // and, for a park border used as the outline, the park's shape.
             #expect(!site.lists.isEmpty && site.lists.allSatisfy { registry.list(id: $0) != nil }, "\(site.name)")
-            #expect(site.sources.count == 1 + site.lists.count, "\(site.name)")
+            #expect(site.sources.count == 1 + site.lists.count + (site.outlineArea == nil ? 0 : 1), "\(site.name)")
             #expect(site.sources.allSatisfy { $0.hasPrefix("https://") }, "\(site.name)")
         }
     }
