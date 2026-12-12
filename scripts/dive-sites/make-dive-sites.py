@@ -125,9 +125,31 @@ def load_details():
     return details
 
 
+def load_outlines():
+    """outlines.json: "CC|Name" -> {"source": "osm:way/123", "rings": [[[lat, lon], ...], ...]}.
+    Outer rings of the site's OpenStreetMap shape, simplified to about 50 m."""
+    path = os.path.join(here, "outlines.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        outlines = json.load(f)
+    for key, o in outlines.items():
+        def fail(msg):
+            sys.exit(f"outlines.json {key}: {msg}")
+        if set(o) != {"source", "rings"}: fail("needs exactly source and rings")
+        if not o["source"].startswith("osm:"): fail("outlines come from OpenStreetMap")
+        source_url(o["source"])
+        if not o["rings"]: fail("no rings")
+        for ring in o["rings"]:
+            if len(ring) < 4 or ring[0] != ring[-1]: fail("each ring needs 4+ points and must close")
+            if not all(len(p) == 2 and -90 <= p[0] <= 90 and -180 <= p[1] <= 180 for p in ring): fail("bad point")
+    return outlines
+
+
 def load():
     details = load_details()
-    used = set()
+    outlines = load_outlines()
+    used, used_outlines = set(), set()
     with open(os.path.join(here, "sites.csv"), encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     sites, seen = [], set()
@@ -172,9 +194,22 @@ def load():
         if photo_search:
             sites[-1]["photoSearch"] = photo_search
         key = f"{country}|{name}"
+        if key in outlines:
+            o = outlines[key]
+            if row["pin"] == "site": fail("a site pin needs no outline")
+            if source_url(row["pin_source"].strip()) != source_url(o["source"]): fail("pin_source must be the outline's OpenStreetMap object")
+            pts = [p for ring in o["rings"] for p in ring]
+            lats, lons = [p[0] for p in pts], [p[1] for p in pts]
+            # The pin sits at the centre of the outline's bounding box.
+            if abs(lat - (min(lats) + max(lats)) / 2) > 0.0002 or abs(lon - (min(lons) + max(lons)) / 2) > 0.0002:
+                fail("pin must be the centre of the outline")
+            sites[-1]["outline"] = o["rings"]
+            used_outlines.add(key)
         if key in details:
             sites[-1]["details"] = details[key]
             used.add(key)
+    if set(outlines) - used_outlines:
+        sys.exit(f"outlines.json has sites that are not in sites.csv: {sorted(set(outlines) - used_outlines)}")
     unknown = set(details) - used
     if unknown:
         sys.exit(f"details.json has sites that are not in sites.csv: {sorted(unknown)}")
@@ -193,7 +228,7 @@ def write_sql(sites, path):
         f"-- Pins from OpenStreetMap (© OpenStreetMap contributors, ODbL), Wikipedia or Wikidata coordinates, checked {CHECKED_ON}.",
         "",
         "insert into public.dive_sites",
-        "  (id, name, location, country_code, region, state_region, pin_precision, site_types, lists, photo_search, details, max_depth_m, sources, verified_on, status, submitted_by)",
+        "  (id, name, location, outline, country_code, region, state_region, pin_precision, site_types, lists, photo_search, details, max_depth_m, sources, verified_on, status, submitted_by)",
         "values",
     ]
     values = []
@@ -201,6 +236,7 @@ def write_sql(sites, path):
         values.append("  (" + ", ".join([
             sql_text(s["id"]), sql_text(s["name"]),
             f"'SRID=4326;POINT({s['longitude']} {s['latitude']})'",
+            ("'SRID=4326;MULTIPOLYGON(" + ",".join("((" + ",".join(f"{p[1]} {p[0]}" for p in ring) + "))" for ring in s["outline"]) + ")'") if "outline" in s else "null",
             sql_text(s["countryCode"]), sql_text(s["area"]), sql_text(s["state"]),
             sql_text(s["pin"]), "array[" + ", ".join(sql_text(t) for t in s["types"]) + "]::text[]",
             "array[" + ", ".join(sql_text(t) for t in s["lists"]) + "]::text[]",

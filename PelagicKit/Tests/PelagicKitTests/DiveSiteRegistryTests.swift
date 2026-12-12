@@ -63,6 +63,21 @@ struct DiveSiteRegistryTests {
         #expect(thistlegorm.pinSource == .openStreetMap && thistlegorm.pin == .site)
     }
 
+    @Test func outlinesDecodeAsRingsAndFrameTheSite() throws {
+        let json = #"{"id":"00000000-0000-0000-0000-000000000001","name":"Sample Reef (placeholder)","countryCode":"PH","latitude":10.5,"longitude":120.5,"pin":"area","outline":[[[10,120],[10,121],[11,121],[11,120],[10,120]]]}"#
+        let site = try JSONDecoder().decode(RegistrySite.self, from: Data(json.utf8))
+        #expect(site.outline?.count == 1 && site.outline?.first?.count == 5)
+        #expect(site.outline?.first?[1] == Coordinate(latitude: 10, longitude: 121))
+        let bounds = try #require(site.outlineBounds)
+        #expect(bounds.southWest == Coordinate(latitude: 10, longitude: 120) && bounds.northEast == Coordinate(latitude: 11, longitude: 121))
+        // Round trip keeps the outline.
+        let again = try JSONDecoder().decode(RegistrySite.self, from: JSONEncoder().encode(site))
+        #expect(again == site)
+        // No outline: nil, no bounds.
+        let plain = RegistrySite(id: UUID(), name: "Sample Wall (placeholder)", countryCode: "PH", latitude: 10, longitude: 120)
+        #expect(plain.outline == nil && plain.outlineBounds == nil)
+    }
+
     @Test func pinSourceIsReadFromTheURL() {
         #expect(PinSource(url: "https://www.openstreetmap.org/way/129894734") == .openStreetMap)
         #expect(PinSource(url: "https://en.wikipedia.org/wiki/Silfra") == .wikipedia)

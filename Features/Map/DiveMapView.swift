@@ -74,12 +74,19 @@ struct DiveMapView: View {
     private var map: some View {
         Map(position: $position, selection: $selected) {
             UserAnnotation()
-            // Inexact sites: a shaded area, not a pin that can land on an island.
-            ForEach(sitePins.filter { !$0.pin.isExact }) { site in
+            // Inexact sites: the mapped outline of the reef, atoll or island
+            // when there is one (Serge, 2026-12-12), else a shaded circle;
+            // never a pin that can land on an island.
+            ForEach(sitePins.filter { !$0.pin.isExact && $0.outline == nil }) { site in
                 MapCircle(center: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude),
                           radius: site.pin.areaRadiusMeters ?? 3_000)
                     .foregroundStyle(.orange.opacity(0.18))
                     .stroke(.orange.opacity(0.8), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+            }
+            ForEach(SiteOutlineRing.rings(of: sitePins)) { ring in
+                MapPolygon(coordinates: ring.coordinates)
+                    .foregroundStyle(.orange.opacity(0.18))
+                    .stroke(.orange.opacity(0.9), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
             }
             ForEach(sitePins) { site in
                 Annotation(site.name, coordinate: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude), anchor: .center) {
@@ -286,6 +293,21 @@ private struct DivePin: View {
             .overlay(Circle().stroke(.white, lineWidth: 2))
             .shadow(radius: 3)
             .animation(.snappy, value: selected)
+    }
+}
+
+/// One ring of a site's outline, identifiable for `ForEach` in map content.
+struct SiteOutlineRing: Identifiable {
+    let id: String
+    let coordinates: [CLLocationCoordinate2D]
+
+    static func rings(of sites: [RegistrySite]) -> [SiteOutlineRing] {
+        sites.flatMap { site in
+            (site.outline ?? []).enumerated().map { index, ring in
+                SiteOutlineRing(id: "\(site.id)-\(index)",
+                                coordinates: ring.map { CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude) })
+            }
+        }
     }
 }
 

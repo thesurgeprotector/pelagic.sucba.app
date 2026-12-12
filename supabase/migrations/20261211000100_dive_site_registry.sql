@@ -28,6 +28,10 @@ alter table public.dive_sites
   -- with its own sources. Null until researched. max_depth_m copies
   -- depthMaxMeters for queries.
   add column details       jsonb check (details is null or jsonb_typeof(details) = 'object'),
+  -- The mapped shape of a large site (reef, atoll, island, bay) from
+  -- OpenStreetMap, simplified to about 50 m; null draws a circle around
+  -- the pin. Divers' submissions can carry one too.
+  add column outline       geography(MultiPolygon, 4326),
   -- URLs backing the pin and the listing.
   add column sources       jsonb not null default '[]'::jsonb check (jsonb_typeof(sources) = 'array'),
   add column verified_on   date;

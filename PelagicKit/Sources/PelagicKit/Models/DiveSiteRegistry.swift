@@ -112,6 +112,9 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     /// Wikimedia Commons search for the photo slider; nil means photos
     /// geotagged near the pin (`SitePhotoSource`).
     public var photoSearch: String?
+    /// The mapped shape of a large site (a reef, atoll, island or bay), as
+    /// outer rings of coordinates, from OpenStreetMap. Nil draws a circle.
+    public var outline: [[Coordinate]]?
 
     /// The id of the starter list (`lists`).
     public static let top100 = "top100"
@@ -120,7 +123,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     /// Where the pin's coordinates come from: the first source.
     public var pinSource: PinSource? { sources.first.flatMap(PinSource.init(url:)) }
 
-    public init(id: UUID, name: String, area: String = "", state: String = "", countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil, photoSearch: String? = nil) {
+    public init(id: UUID, name: String, area: String = "", state: String = "", countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil, photoSearch: String? = nil, outline: [[Coordinate]]? = nil) {
         self.id = id
         self.name = name
         self.area = area
@@ -134,10 +137,11 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         self.lists = lists
         self.details = details
         self.photoSearch = photoSearch
+        self.outline = outline
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, area, state, countryCode, latitude, longitude, pin, types, sources, lists, details, photoSearch
+        case id, name, area, state, countryCode, latitude, longitude, pin, types, sources, lists, details, photoSearch, outline
     }
 
     public init(from decoder: any Decoder) throws {
@@ -155,6 +159,39 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         lists = try c.decodeIfPresent([String].self, forKey: .lists) ?? []
         details = try c.decodeIfPresent(SiteDetails.self, forKey: .details)
         photoSearch = try c.decodeIfPresent(String.self, forKey: .photoSearch).flatMap { $0.isEmpty ? nil : $0 }
+        // Stored compactly as rings of [latitude, longitude] pairs.
+        outline = try c.decodeIfPresent([[[Double]]].self, forKey: .outline).map { rings in
+            rings.map { ring in ring.compactMap { $0.count == 2 ? Coordinate(latitude: $0[0], longitude: $0[1]) : nil } }
+        }.flatMap { $0.isEmpty ? nil : $0 }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(name, forKey: .name)
+        try c.encode(area, forKey: .area)
+        try c.encode(state, forKey: .state)
+        try c.encode(countryCode, forKey: .countryCode)
+        try c.encode(latitude, forKey: .latitude)
+        try c.encode(longitude, forKey: .longitude)
+        try c.encode(pin, forKey: .pin)
+        try c.encode(types, forKey: .types)
+        try c.encode(sources, forKey: .sources)
+        try c.encode(lists, forKey: .lists)
+        try c.encodeIfPresent(details, forKey: .details)
+        try c.encodeIfPresent(photoSearch, forKey: .photoSearch)
+        try c.encodeIfPresent(outline?.map { $0.map { [$0.latitude, $0.longitude] } }, forKey: .outline)
+    }
+
+    /// The outline's south-west and north-east corners, for framing a map.
+    public var outlineBounds: (southWest: Coordinate, northEast: Coordinate)? {
+        guard let points = outline?.flatMap({ $0 }), let first = points.first else { return nil }
+        var minLat = first.latitude, maxLat = first.latitude, minLon = first.longitude, maxLon = first.longitude
+        for p in points {
+            minLat = min(minLat, p.latitude); maxLat = max(maxLat, p.latitude)
+            minLon = min(minLon, p.longitude); maxLon = max(maxLon, p.longitude)
+        }
+        return (Coordinate(latitude: minLat, longitude: minLon), Coordinate(latitude: maxLat, longitude: maxLon))
     }
 
     public var coordinate: Coordinate { Coordinate(latitude: latitude, longitude: longitude) }

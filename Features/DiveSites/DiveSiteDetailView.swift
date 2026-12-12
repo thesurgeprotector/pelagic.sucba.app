@@ -51,11 +51,15 @@ struct DiveSiteDetailView: View {
             // A still header: the camera never moves, so the pin is drawn as
             // an overlay at the centre. Map annotations in a scrolling page
             // only appeared after the map was touched (Mac test, round 4).
-            Map(initialPosition: .region(MKCoordinateRegion(
-                center: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude),
-                latitudinalMeters: headerSpan,
-                longitudinalMeters: headerSpan)),
-                interactionModes: [])
+            // Polygons are map content and draw without a touch; only
+            // annotations had that problem.
+            Map(initialPosition: .region(headerRegion), interactionModes: []) {
+                ForEach(SiteOutlineRing.rings(of: [site])) { ring in
+                    MapPolygon(coordinates: ring.coordinates)
+                        .foregroundStyle(.orange.opacity(0.22))
+                        .stroke(.orange, style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
+                }
+            }
             .mapStyle(.hybrid(elevation: .realistic))
             .overlay {
                 if site.pin.isExact {
@@ -67,6 +71,16 @@ struct DiveSiteDetailView: View {
                         .overlay(Circle().stroke(.white, lineWidth: 2))
                         .shadow(radius: 2)
                         .accessibilityLabel(site.name)
+                } else if site.outline != nil {
+                    // The outline is drawn on the map; a hollow marker at its centre.
+                    Image(systemName: "water.waves")
+                        .font(.caption.bold())
+                        .foregroundStyle(.orange)
+                        .padding(7)
+                        .background(.regularMaterial, in: Circle())
+                        .overlay(Circle().stroke(.orange, lineWidth: 2))
+                        .shadow(radius: 2)
+                        .accessibilityLabel(Text("\(site.name), outline of the whole site"))
                 } else {
                     // No exact spot published: shade the area, don't drop a
                     // pin that can land on an island or town (Serge, 2026-12-12).
@@ -79,7 +93,7 @@ struct DiveSiteDetailView: View {
             }
             .overlay(alignment: .bottomLeading) {
                 if !site.pin.isExact {
-                    Label("Exact spot not published", systemImage: "scope")
+                    Label(site.outline == nil ? LocalizedStringKey("Exact spot not published") : LocalizedStringKey("Outline of the whole site"), systemImage: site.outline == nil ? "scope" : "circle.dashed")
                         .font(.caption.weight(.semibold))
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
@@ -96,6 +110,19 @@ struct DiveSiteDetailView: View {
             Text(site.placeDescription()).font(.subheadline).foregroundStyle(.secondary)
             listBadges
         }
+    }
+
+    /// The site's outline with a margin, else a square around the pin.
+    private var headerRegion: MKCoordinateRegion {
+        if let bounds = site.outlineBounds {
+            let center = CLLocationCoordinate2D(latitude: (bounds.southWest.latitude + bounds.northEast.latitude) / 2,
+                                                longitude: (bounds.southWest.longitude + bounds.northEast.longitude) / 2)
+            let span = MKCoordinateSpan(latitudeDelta: max((bounds.northEast.latitude - bounds.southWest.latitude) * 1.4, 0.01),
+                                        longitudeDelta: max((bounds.northEast.longitude - bounds.southWest.longitude) * 1.4, 0.01))
+            return MKCoordinateRegion(center: center, span: span)
+        }
+        return MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude),
+                                  latitudinalMeters: headerSpan, longitudinalMeters: headerSpan)
     }
 
     /// Wide enough to show the nearest coast: open-water sites at the
