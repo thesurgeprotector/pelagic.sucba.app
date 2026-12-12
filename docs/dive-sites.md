@@ -35,7 +35,7 @@ The site page's photo slider loads free-licence photos from Wikimedia Commons wh
 
 Every pin comes from the source named in `pin_source`; none are typed from memory. Serge chose OpenStreetMap first, Wikipedia/Wikidata as fallback (2026-12-12), after pins landed on land (Point Lobos) or in port (Eureka Oil Platform).
 
-- `osm:node/…`, `osm:way/…` or `osm:relation/…`: a mapped dive spot, wreck, reef, pass or platform in OpenStreetMap, found by name with Nominatim near the old pin and checked by hand (49 sites, 2026-12-12). OpenStreetMap data is ODbL: the app credits "Pin: OpenStreetMap" and "© OpenStreetMap contributors" on every site page that uses one, and on the site list.
+- `osm:node/…`, `osm:way/…` or `osm:relation/…`: a mapped dive spot, wreck, reef, pass or platform in OpenStreetMap, found by name with Nominatim near the old pin and checked by hand (50 sites, 2026-12-12; Deacon's Reef is pinned "nearby" at Lauadi village, where the reef is dived from). OpenStreetMap data is ODbL: the app credits "Pin: OpenStreetMap" and "© OpenStreetMap contributors" on every site page that uses one, and on the site list.
 - Otherwise an English Wikipedia title or a Wikidata id (checked 2026-12-11).
 
 `pin` says how close it is:

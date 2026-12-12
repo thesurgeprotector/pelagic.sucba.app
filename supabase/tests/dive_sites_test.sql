@@ -41,7 +41,7 @@ select pg_temp.check(
   'list membership and photo searches are seeded');
 
 select pg_temp.check(
-  (select count(*) = 49 from public.dive_sites where sources->>0 like 'https://www.openstreetmap.org/%')
+  (select count(*) = 50 from public.dive_sites where sources->>0 like 'https://www.openstreetmap.org/%')
   and (select pin_precision = 'site' and sources->>0 = 'https://www.openstreetmap.org/node/369170149'
          from public.dive_sites where name = 'Eureka Oil Platform'),
   'exact pins from OpenStreetMap credit the mapped object, and the Eureka pin sits on the platform');

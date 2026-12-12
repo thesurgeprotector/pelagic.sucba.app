@@ -33,7 +33,7 @@ struct DiveSiteRegistryTests {
     /// source names which. Exact OpenStreetMap spots sit on the dive, not the shore.
     @Test func pinsComeFromOpenStreetMapWikipediaOrWikidata() throws {
         #expect(registry.sites.allSatisfy { $0.pinSource != nil })
-        #expect(registry.sites.filter { $0.pinSource == .openStreetMap }.count == 49)
+        #expect(registry.sites.filter { $0.pinSource == .openStreetMap }.count == 50)
         let eureka = try #require(registry.sites.first { $0.name == "Eureka Oil Platform" })
         #expect(eureka.pinSource == .openStreetMap && eureka.pin == .site)
         #expect(eureka.sources.first == "https://www.openstreetmap.org/node/369170149")

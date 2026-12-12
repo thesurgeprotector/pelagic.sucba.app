@@ -170,7 +170,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Rangali Madivaru,Ari Atoll,,MV,3.5955,72.7189,site,osm:node/7156015485,,,scubadiving100:80
 ,Kakani,Baa Atoll,,MV,5.1333,72.95,area,Baa Atoll,,,scubadiving100:81
 ,Fantasy Reef,Similan Islands,Phang Nga,TH,8.6525,97.6408,nearby,Similan Islands,reef,,scubadiving100:83
-,Ningaloo Reef,Ningaloo Coast,Western Australia,AU,-22.5625,113.8103,site,Ningaloo Reef,reef,,scubadiving100:85
+,Ningaloo Reef,Ningaloo Coast,Western Australia,AU,-22.5625,113.8103,area,Ningaloo Reef,reef,,scubadiving100:85
 ,Yellow Wall,Komodo National Park,East Nusa Tenggara,ID,-8.5433,119.4894,area,Komodo National Park,wall,,scubadiving100:87
 ,Arborek Jetty,Raja Ampat,Southwest Papua,ID,-0.2333,130.5079,area,Raja Ampat Islands,pier,,scubadiving100:88
 ,Cathedral,Beqa Lagoon,,FJ,-18.4,178.1333,nearby,Beqa,,,scubadiving100:89
@@ -181,10 +181,10 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Kuba Island,Kerama Islands,Okinawa,JP,25.745,123.485,nearby,Kuba-jima,,,scubadiving100:97
 ,Two Tree Rock,Raja Ampat,Southwest Papua,ID,-0.2333,130.5079,area,Raja Ampat Islands,,,scubadiving100:98
 ,Tao Toi,Moorea,,PF,-17.535,-149.835,nearby,Moorea,,,scubadiving100:99
-,Deacon's Reef,Milne Bay,Milne Bay Province,PG,-10.25,150.0,area,Milne Bay Province,reef,,scubadiving100:100
+,Deacon's Reef,Milne Bay,Milne Bay Province,PG,-10.2612,150.6979,nearby,osm:node/13924041953,reef,,scubadiving100:100
 ,Tuamotu Islands,Tuamotu Archipelago,,PF,-18.75,-141.76,site,Tuamotus,,,natgeo21:1
-,Raja Ampat,Raja Ampat,Southwest Papua,ID,-0.2333,130.5079,site,Raja Ampat Islands,,,natgeo21:3
-,Puerto Rico,Puerto Rico,,PR,18.2167,-66.5,site,Puerto Rico,reef,,natgeo21:5
+,Raja Ampat,Raja Ampat,Southwest Papua,ID,-0.2333,130.5079,area,Raja Ampat Islands,,,natgeo21:3
+,Puerto Rico,Puerto Rico,,PR,18.2167,-66.5,area,Puerto Rico,reef,,natgeo21:5
 ,Gran Cenote,Tulum,Quintana Roo,MX,20.2466,-87.4641,site,osm:node/976101133,cenote,,natgeo21:6
 ,Ross Sea,Ross Sea,,AQ,-75.0,-175.0,site,Ross Sea,,,natgeo21:7
 ,Doubtful Sound,Fiordland National Park,Southland,NZ,-45.3167,166.9833,site,Doubtful Sound,,,natgeo21:12
