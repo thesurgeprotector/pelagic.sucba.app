@@ -153,7 +153,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Orda Cave,Orda,Perm Krai,RU,57.182,56.8881,site,Orda Cave,cave;fresh_water,,scubadiving100:59
 ,Constandis,Limassol,,CY,34.6450,33.0330,site,Constandis (wreck),wreck,,scubadiving100:61
 ,Miller's Point,Simon's Town,Western Cape,ZA,-34.2304,18.4765,nearby,osm:node/262721381,,,scubadiving100:62
-,The Rapadura,Tenerife,Canary Islands,ES,28.2686,-16.6056,area,Tenerife,,,scubadiving100:63
+,The Rapadura,Tenerife,Canary Islands,ES,28.4417,-16.4953,site,https://www.padi.com/ja/dive-site/suhein/la-rapadura/,,,scubadiving100:63
 ,St Michael's Mount,Cornwall,England,GB,50.116,-5.4772,nearby,St Michael's Mount,,,scubadiving100:64
 ,SS Laurentic,Malin Head,Donegal,IE,55.3036,-7.5908,site,SS Laurentic (1908),wreck,,scubadiving100:65
 ,Slovak Opal Mine,Dubník,,SK,47.95,18.42,area,Dubník,fresh_water,,scubadiving100:66
