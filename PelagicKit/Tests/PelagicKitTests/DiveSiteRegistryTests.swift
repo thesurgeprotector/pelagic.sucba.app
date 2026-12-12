@@ -67,7 +67,7 @@ struct DiveSiteRegistryTests {
         #expect(PinSource(url: "https://www.openstreetmap.org/way/129894734") == .openStreetMap)
         #expect(PinSource(url: "https://en.wikipedia.org/wiki/Silfra") == .wikipedia)
         #expect(PinSource(url: "https://www.wikidata.org/wiki/Q49374579") == .wikidata)
-        #expect(PinSource(url: "https://example.com/pin") == nil)
+        #expect(PinSource(url: "https://example.com/pin") == .published)
         #expect(PinSource(url: "not a url") == nil)
     }
 
