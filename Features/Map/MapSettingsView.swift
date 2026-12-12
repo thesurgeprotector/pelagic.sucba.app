@@ -37,17 +37,25 @@ struct MapSettingsView: View {
                     Toggle(isOn: layers.showMyDives) {
                         Label("My Dives", systemImage: "fish.fill")
                     }
-                    Toggle(isOn: layers.showTop100) {
-                        Label("Top 100 Dive Sites", systemImage: "star")
+                    ForEach(registry.lists) { list in
+                        Toggle(isOn: siteListBinding(list.id)) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Label(list.shortTitle, systemImage: "star")
+                                Text("\(registry.sites(inList: list.id).count) sites")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .padding(.leading, 34)
+                            }
+                        }
+                        .disabled(layers.wrappedValue.showAllSites)
                     }
-                    .disabled(layers.wrappedValue.showAllSites)
                     Toggle(isOn: layers.showAllSites) {
                         Label("All Dive Sites", systemImage: "water.waves")
                     }
                 } header: {
                     Text("Show on Map")
                 } footer: {
-                    Text("All Dive Sites includes the top 100. \(registry.sites.count) sites so far; more are added as divers submit them.")
+                    Text("A site on several lists shows once, with every list on its page. All Dive Sites includes every list. \(registry.sites.count) sites so far; more are added as divers submit them.")
                 }
 
                 Section {
@@ -105,7 +113,14 @@ struct MapSettingsView: View {
         }
     }
 
-    private func shownBinding(for id: UUID) -> Binding<Bool> {
+    private func siteListBinding(_ id: String) -> Binding<Bool> {
+        Binding(
+            get: { env.preferences.mapLayers.showsSiteList(id) },
+            set: { env.preferences.mapLayers.setSiteList(id, shown: $0) }
+        )
+    }
+
+        private func shownBinding(for id: UUID) -> Binding<Bool> {
         Binding(
             get: { env.preferences.mapLayers.lists.first { $0.id == id }?.isShown ?? false },
             set: { shown in

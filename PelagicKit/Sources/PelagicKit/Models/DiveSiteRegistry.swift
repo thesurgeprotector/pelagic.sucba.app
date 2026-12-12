@@ -91,16 +91,19 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     public var types: [SiteType]
     /// URLs backing the pin and the listing.
     public var sources: [String]
-    /// Curated lists the site is in, e.g. "top100".
+    /// Curated lists the site is in (`SiteList.id`), e.g. "top100".
     public var lists: [String]
     /// Description, access, season, level and conditions, when sourced.
     public var details: SiteDetails?
+    /// Wikimedia Commons search for the photo slider; nil means photos
+    /// geotagged near the pin (`SitePhotoSource`).
+    public var photoSearch: String?
 
     /// The id of the starter list (`lists`).
     public static let top100 = "top100"
     public var isTop100: Bool { lists.contains(Self.top100) }
 
-    public init(id: UUID, name: String, area: String = "", state: String = "", countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil) {
+    public init(id: UUID, name: String, area: String = "", state: String = "", countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil, photoSearch: String? = nil) {
         self.id = id
         self.name = name
         self.area = area
@@ -113,10 +116,11 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         self.sources = sources
         self.lists = lists
         self.details = details
+        self.photoSearch = photoSearch
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, area, state, countryCode, latitude, longitude, pin, types, sources, lists, details
+        case id, name, area, state, countryCode, latitude, longitude, pin, types, sources, lists, details, photoSearch
     }
 
     public init(from decoder: any Decoder) throws {
@@ -133,6 +137,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         sources = try c.decodeIfPresent([String].self, forKey: .sources) ?? []
         lists = try c.decodeIfPresent([String].self, forKey: .lists) ?? []
         details = try c.decodeIfPresent(SiteDetails.self, forKey: .details)
+        photoSearch = try c.decodeIfPresent(String.self, forKey: .photoSearch).flatMap { $0.isEmpty ? nil : $0 }
     }
 
     public var coordinate: Coordinate { Coordinate(latitude: latitude, longitude: longitude) }
@@ -175,13 +180,16 @@ public struct DiveSiteRegistry: DiveSiteSource {
     public let sites: [RegistrySite]
     /// Where the starter list came from.
     public let list: ListSource?
+    /// The curated lists sites can be in, in display order.
+    public let lists: [SiteList]
     /// When the pins and sources were last checked (yyyy-MM-dd).
     public let checkedOn: String?
     private let byID: [UUID: RegistrySite]
 
-    public init(sites: [RegistrySite], list: ListSource? = nil, checkedOn: String? = nil) {
+    public init(sites: [RegistrySite], list: ListSource? = nil, lists: [SiteList] = [], checkedOn: String? = nil) {
         self.sites = sites
         self.list = list
+        self.lists = lists
         self.checkedOn = checkedOn
         self.byID = Dictionary(sites.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
@@ -194,13 +202,33 @@ public struct DiveSiteRegistry: DiveSiteSource {
         var version: Int
         var checkedOn: String?
         var list: ListSource?
+        var lists: [SiteList]?
         var sites: [RegistrySite]
     }
 
     public static func decode(_ data: Data) throws -> DiveSiteRegistry {
         guard let file = try? JSONDecoder().decode(File.self, from: data) else { throw LoadError.unreadable }
-        return DiveSiteRegistry(sites: file.sites, list: file.list, checkedOn: file.checkedOn)
+        return DiveSiteRegistry(sites: file.sites, list: file.list, lists: file.lists ?? [], checkedOn: file.checkedOn)
     }
+
+    // MARK: Lists
+
+    public func list(id: String) -> SiteList? { lists.first { $0.id == id } }
+
+    /// The lists a site is in, in display order. Ids this registry doesn't
+    /// describe are left out.
+    public func lists(for site: RegistrySite) -> [SiteList] {
+        lists.filter { site.lists.contains($0.id) }
+    }
+
+    /// Sites in a list, alphabetical.
+    public func sites(inList id: String) -> [RegistrySite] {
+        sites.filter { $0.lists.contains(id) }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
+    /// The list a source URL credits, if any.
+    public func list(creditedBy url: String) -> SiteList? { lists.first { $0.url == url } }
 
     public static func loadBundled() throws -> DiveSiteRegistry {
         guard let url = Bundle.module.url(forResource: "DiveSites", withExtension: "json") else { throw LoadError.missing }
@@ -292,5 +320,24 @@ public struct DiveSiteRegistry: DiveSiteSource {
         guard !key.isEmpty else { return nil }
         let named = sites.filter { DiveSites.key($0.name) == key }
         return named.count == 1 ? named[0] : nil
+    }
+}
+
+/// A curated "best dive sites" list a registry site can be in, such as
+/// SCUBA Travel's Top 100. The app shows membership, not the ranking.
+public struct SiteList: Codable, Sendable, Equatable, Hashable, Identifiable {
+    /// Stable id stored in `RegistrySite.lists` and `dive_sites.lists`.
+    public var id: String
+    /// Full title with the publisher and year.
+    public var title: String
+    /// Short name for badges and map toggles.
+    public var shortTitle: String
+    public var url: String
+
+    public init(id: String, title: String, shortTitle: String, url: String) {
+        self.id = id
+        self.title = title
+        self.shortTitle = shortTitle
+        self.url = url
     }
 }

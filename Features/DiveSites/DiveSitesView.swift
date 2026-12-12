@@ -30,10 +30,10 @@ struct DiveSitesView: View {
                         Text("\(group.country.flag) \(group.country.name)")
                     }
                 }
-                if query.isEmpty, let list = registry.list {
+                if query.isEmpty, !registry.lists.isEmpty {
                     Section {
                     } footer: {
-                        Text("Starter list: \(list.title). Pins come from Wikipedia and Wikidata; some mark the island or area rather than the exact spot.")
+                        Text("Sites from \(registry.lists.map(\.title).formatted(.list(type: .and))). Pins come from Wikipedia and Wikidata; some mark the island or area rather than the exact spot.")
                     }
                 }
             }

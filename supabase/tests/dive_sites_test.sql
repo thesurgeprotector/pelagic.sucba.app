@@ -19,13 +19,26 @@ begin
 end; $$;
 
 select pg_temp.check(
-  (select count(*) = 100 from public.dive_sites where status = 'approved'),
-  'the 100 starter sites are seeded and approved');
+  (select count(*) = 195 from public.dive_sites where status = 'approved'),
+  'the 195 listed sites are seeded and approved');
 
 select pg_temp.check(
-  (select bool_and(jsonb_array_length(sources) > 0 and verified_on is not null and cardinality(site_types) > 0)
+  (select bool_and(jsonb_array_length(sources) = 1 + cardinality(lists) and verified_on is not null and cardinality(lists) > 0)
      from public.dive_sites where status = 'approved'),
-  'every starter site has a source, a check date and a type');
+  'every listed site is on a list, credits its pin and each list, and has a check date');
+
+select pg_temp.check(
+  (select bool_and(cardinality(site_types) > 0) from public.dive_sites where 'top100' = any(lists)),
+  'every top 100 site has a type');
+
+select pg_temp.check(
+  (select count(*) = 1 and bool_and(lists = array['top100', 'scubadiving100', 'natgeo21']) from public.dive_sites where name = 'Silfra'),
+  'a site on three lists is one row with three lists');
+
+select pg_temp.check(
+  (select count(*) = 21 from public.dive_sites where 'natgeo21' = any(lists))
+  and (select photo_search = 'Thistlegorm' from public.dive_sites where id = '4f97dab6-e5c2-5f92-9e99-e7f011f31eb2'),
+  'list membership and photo searches are seeded');
 
 select pg_temp.check(
   (select pin_precision = 'site' and country_code = 'EG' and 'wreck' = any(site_types)
@@ -34,16 +47,16 @@ select pg_temp.check(
 
 -- Signed out: approved sites only.
 set local role anon;
-select pg_temp.check((select count(*) = 100 from public.dive_sites), 'signed out, the starter sites are readable');
+select pg_temp.check((select count(*) = 195 from public.dive_sites), 'signed out, the starter sites are readable');
 reset role;
 
 -- Diver A submits a site; diver B cannot see it.
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
 insert into public.dive_sites (name, location) values ('Sample Reef (placeholder)', 'SRID=4326;POINT(123.25 9.5)');
-select pg_temp.check((select count(*) = 101 from public.dive_sites), 'a submitter sees the starter sites and their own submission');
+select pg_temp.check((select count(*) = 196 from public.dive_sites), 'a submitter sees the starter sites and their own submission');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
-select pg_temp.check((select count(*) = 100 from public.dive_sites), 'another diver does not see a pending submission');
+select pg_temp.check((select count(*) = 195 from public.dive_sites), 'another diver does not see a pending submission');
 reset role;
 
 -- A dive linked to a starter site keeps the link.

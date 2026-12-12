@@ -69,8 +69,29 @@ struct DiveSiteDetailView: View {
             }
             .frame(height: 220)
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            SitePhotoCarousel(site: site)
             Text(site.name).font(.largeTitle.bold())
             Text(site.placeDescription()).font(.subheadline).foregroundStyle(.secondary)
+            listBadges
+        }
+    }
+
+    /// The curated lists the site is in, under its location (Serge, 2026-12-12).
+    @ViewBuilder
+    private var listBadges: some View {
+        let lists = registry.lists(for: site)
+        if !lists.isEmpty {
+            FlowLayout {
+                ForEach(lists) { list in
+                    Label(list.shortTitle, systemImage: "star.fill")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.orange)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(.orange.opacity(0.14), in: Capsule())
+                        .accessibilityLabel(Text("On the list: \(list.title)"))
+                }
+            }
         }
     }
 
@@ -124,6 +145,7 @@ struct DiveSiteDetailView: View {
     }
 
     private func sourceTitle(_ source: String) -> String {
+        if let list = registry.list(creditedBy: source) { return String(localized: "Listed in \(list.title)") }
         if let list = registry.list, list.url == source { return String(localized: "Listed in \(list.title)") }
         if site.sources.contains(source), source.contains("wikidata.org") { return String(localized: "Pin: Wikidata") }
         if site.sources.contains(source), source.contains("wikipedia.org") { return String(localized: "Pin: Wikipedia") }
@@ -213,11 +235,13 @@ private let previewSite = DiveSiteRegistry.bundled.sites.first { $0.name == "SS 
 #Preview("Site") {
     NavigationStack { DiveSiteDetailView(site: previewSite) }
         .environment(AppEnvironment.preview())
+        .environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .photos))
 }
 
 #Preview("Site, area pin, dark") {
     NavigationStack { DiveSiteDetailView(site: DiveSiteRegistry.bundled.sites.first { $0.pin == .area } ?? previewSite) }
         .environment(AppEnvironment.preview(dives: []))
+        .environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .failure))
         .preferredColorScheme(.dark)
 }
 
@@ -226,4 +250,5 @@ private let previewSite = DiveSiteRegistry.bundled.sites.first { $0.name == "SS 
     let site = RegistrySite(id: UUID(), name: "Sample Reef (placeholder)", area: "Sample Bay (placeholder)", countryCode: "PH", latitude: 10, longitude: 120, pin: .nearby, types: [.reef, .wall], details: details)
     NavigationStack { DiveSiteDetailView(site: site, registry: DiveSiteRegistry(sites: [site])) }
         .environment(AppEnvironment.preview())
+        .environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .photos))
 }

@@ -1,10 +1,10 @@
 # Dive site registry
 
-The shared list of dive sites (pillar 4). It starts with 100 well-known sites and grows as divers submit sites for review.
+The shared list of dive sites (pillar 4). It starts with the sites on three published "best dive sites" lists (195 sites) and grows as divers submit sites for review.
 
 ## Where it lives
 
-- Source (edit this): `scripts/dive-sites/sites.csv`, one row per site. Columns: `rank` (place in the list the starter set came from; reference only, not shown in the app), `name`, `area` (island, reef system, park or town), `state`, `country_code` (ISO 3166-1 alpha-2), `latitude`, `longitude`, `pin`, `pin_source`, `types`.
+- Source (edit this): `scripts/dive-sites/sites.csv`, one row per site. Columns: `rank` (place on SCUBA Travel's top 100; reference only, not shown in the app), `name`, `area` (island, reef system, park or town), `state`, `country_code` (ISO 3166-1 alpha-2), `latitude`, `longitude`, `pin`, `pin_source`, `types` (may be empty when no source says what kind of dive it is), `photo_search` (see Photos) and `lists` (other lists the site is on, `id:place;id:place`).
 - Generated (do not edit by hand): `PelagicKit/Sources/PelagicKit/Resources/DiveSites.json` (bundled, so search and site pages work with no signal) and `supabase/migrations/20261211000200_dive_site_seed.sql`. Regenerate with `python3 -I scripts/dive-sites/make-dive-sites.py`. Once that seed has been applied to the live database, put changed or new rows in a new seed migration instead of editing it.
 - Table: `public.dive_sites` (`20261207000000_initial_schema.sql`, columns added in `20261211000100_dive_site_registry.sql`). Approved rows are readable by everyone, signed in or not. Divers can submit sites, which stay `pending` and private to them until reviewed with the service role. Dives link with `dives.site_id` (payload `location.siteID`).
 - Ids are UUID v5 of `site|country_code|name` (lowercased) in a fixed namespace (`DiveSiteRegistry.id(countryCode:name:)`), the same in the app, the database and any future platform. Renaming a site changes its id, so dives linked to the old id lose the link: rename only before release, or keep the old row.
@@ -12,6 +12,24 @@ The shared list of dive sites (pillar 4). It starts with 100 well-known sites an
 ## The starter list (2026-12-11)
 
 The 100 sites are SCUBA Travel's "World's Top 100 Dive Sites" (reader vote, published 2026-08-28, https://scubatravel.co.uk/topdiveslong.html). Serge asked for a top 100 to start from and will edit it. Names follow that list, lightly cleaned up. The types (reef, wall, wreck, drift…) come from the list's own descriptions. The ranking order is SCUBA Travel's work, so the app credits the list but does not show the rank.
+
+## Lists (2026-12-12)
+
+Serge asked for three lists. A site on several lists is one site with several entries in `lists`, never a copy:
+
+| id | List | Sites |
+|---|---|---|
+| `top100` | SCUBA Travel, World's Top 100 Dive Sites (reader vote, 2026), https://scubatravel.co.uk/topdiveslong.html | 100 |
+| `scubadiving100` | Scuba Diving magazine, 100 Best Scuba Diving Sites on the Planet (2018), https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet | 101 (its Brothers Islands entry covers Big and Little Brother) |
+| `natgeo21` | National Geographic, The best dive sites around the world (Carrie Miller, 2019), https://www.nationalgeographic.com/travel/article/best-dive-sites | 21 |
+
+Merges where a list names a spot inside a site already listed: Marilyn's Cut into Bloody Bay Wall, P29 Patrol Boat into Ċirkewwa, Wall Street into Tubbataha Reefs, The Zoo into Wakatobi, Manta Heaven and Nat Geo's Kona manta pick into Manta Ray Night Dive (Kona). Picks that name a whole region (Raja Ampat, Galápagos Islands, Ross Sea, Tuamotu Islands, Puerto Rico) are their own sites. Animal encounters (Sea Lions, Sperm Whales, Humpback Whales, The Sardine Run) keep the list's name and an area pin.
+
+The place on each list stays in the CSV for reference; the app shows only which lists a site is on (badges under the location, one Map Settings toggle per list). National Geographic's book "100 Dives of a Lifetime" is next: Serge will type its entries in batches. Add it as a new entry in `LISTS` in the script.
+
+## Photos
+
+The site page's photo slider loads free-licence photos from Wikimedia Commons while the page is open; nothing is stored (`SitePhotos.swift`). `photo_search` is a Commons file search picked by checking its results by hand (2026-12-12); empty means photos geotagged within 5 km of the pin (10 km for area pins). Each photo shows its author and licence and opens its Commons page.
 
 ## Pins
 
@@ -25,7 +43,7 @@ Sites with no coordinate source of their own (most named spots on a reef or isla
 
 ## Not yet
 
-- Depths, descriptions, conditions and photos: nothing is filled without a source.
+- Depths, descriptions and conditions: nothing is filled without a source. The 95 new list sites have no details yet.
 - Submitting a site or an edit from the app, and reviewing submissions. Editing will be a Pro feature (`ProFeature.siteRegistry`); reading sites and choosing one for a dive stay free.
 - Syncing the registry down from Supabase: the app uses the bundled copy for now.
 

@@ -58,24 +58,30 @@ public enum MapListColor: String, Codable, Sendable, CaseIterable {
 public struct MapLayers: Codable, Sendable, Equatable {
     /// Every dive with a map pin.
     public var showMyDives: Bool
-    /// Sites from the registry's starter list (the top 100).
-    public var showTop100: Bool
-    /// Every registry site, the top 100 included.
+    /// Curated site lists (`SiteList.id`) switched off. Stored as the hidden
+    /// ones so a list added later starts shown.
+    public var hiddenSiteLists: Set<String>
+    /// Every registry site, whatever list it is in.
     public var showAllSites: Bool
     public var lists: [MapList]
 
-    public init(showMyDives: Bool = true, showTop100: Bool = true, showAllSites: Bool = false, lists: [MapList] = []) {
+    public init(showMyDives: Bool = true, hiddenSiteLists: Set<String> = [], showAllSites: Bool = false, lists: [MapList] = []) {
         self.showMyDives = showMyDives
-        self.showTop100 = showTop100
+        self.hiddenSiteLists = hiddenSiteLists
         self.showAllSites = showAllSites
         self.lists = lists
     }
 
-    /// Registry sites to draw.
+    public func showsSiteList(_ id: String) -> Bool { !hiddenSiteLists.contains(id) }
+
+    public mutating func setSiteList(_ id: String, shown: Bool) {
+        if shown { hiddenSiteLists.remove(id) } else { hiddenSiteLists.insert(id) }
+    }
+
+    /// Registry sites to draw: every site, or those in at least one shown list.
     public func sites(from registry: DiveSiteRegistry) -> [RegistrySite] {
         if showAllSites { return registry.sites }
-        if showTop100 { return registry.sites.filter(\.isTop100) }
-        return []
+        return registry.sites.filter { site in site.lists.contains(where: showsSiteList) }
     }
 
     /// A dive pin to draw, with the list it is drawn for (nil = My Dives).
@@ -96,12 +102,28 @@ public struct MapLayers: Codable, Sendable, Equatable {
         }
     }
 
-    private enum CodingKeys: String, CodingKey { case showMyDives, showTop100, showAllSites, lists }
+    private enum CodingKeys: String, CodingKey { case showMyDives, hiddenSiteLists, showAllSites, lists }
+    /// Before 2026-12-12 there was one list, switched by `showTop100`.
+    private enum LegacyKeys: String, CodingKey { case showTop100 }
+
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(showMyDives, forKey: .showMyDives)
+        try c.encode(hiddenSiteLists.sorted(), forKey: .hiddenSiteLists)
+        try c.encode(showAllSites, forKey: .showAllSites)
+        try c.encode(lists, forKey: .lists)
+    }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         showMyDives = try c.decodeIfPresent(Bool.self, forKey: .showMyDives) ?? true
-        showTop100 = try c.decodeIfPresent(Bool.self, forKey: .showTop100) ?? true
+        if let hidden = try c.decodeIfPresent([String].self, forKey: .hiddenSiteLists) {
+            hiddenSiteLists = Set(hidden)
+        } else {
+            let legacy = try decoder.container(keyedBy: LegacyKeys.self)
+            let showTop100 = try legacy.decodeIfPresent(Bool.self, forKey: .showTop100) ?? true
+            hiddenSiteLists = showTop100 ? [] : [RegistrySite.top100]
+        }
         showAllSites = try c.decodeIfPresent(Bool.self, forKey: .showAllSites) ?? false
         lists = try c.decodeIfPresent([MapList].self, forKey: .lists) ?? []
     }

@@ -56,9 +56,29 @@ struct MapLayersTests {
         let registry = DiveSiteRegistry(sites: [top, other])
         #expect(MapLayers().sites(from: registry) == [top])
         #expect(MapLayers(showAllSites: true).sites(from: registry) == [top, other])
-        #expect(MapLayers(showTop100: false).sites(from: registry).isEmpty)
-        let allTop100 = DiveSiteRegistry.bundled.sites.allSatisfy { $0.isTop100 }
-        #expect(allTop100)
+        #expect(MapLayers(hiddenSiteLists: [RegistrySite.top100]).sites(from: registry).isEmpty)
+    }
+
+    @Test func eachListHasItsOwnToggle() {
+        let both = RegistrySite(id: UUID(), name: "A", countryCode: "IS", latitude: 0, longitude: 0, lists: ["top100", "natgeo21"])
+        let magazine = RegistrySite(id: UUID(), name: "B", countryCode: "US", latitude: 0, longitude: 0, lists: ["scubadiving100"])
+        let registry = DiveSiteRegistry(sites: [both, magazine])
+        var layers = MapLayers()
+        #expect(layers.sites(from: registry) == [both, magazine]) // A list starts shown.
+        layers.setSiteList("top100", shown: false)
+        #expect(layers.sites(from: registry) == [both, magazine]) // Still on Nat Geo's list.
+        layers.setSiteList("natgeo21", shown: false)
+        #expect(layers.sites(from: registry) == [magazine])
+        #expect(!layers.showsSiteList("natgeo21") && layers.showsSiteList("scubadiving100"))
+        layers.setSiteList("natgeo21", shown: true)
+        #expect(layers.hiddenSiteLists == ["top100"])
+    }
+
+    @Test func savesFromBeforeListsKeepTheTop100Switch() throws {
+        let off = try JSONDecoder().decode(MapLayers.self, from: Data(#"{"showMyDives":true,"showTop100":false,"showAllSites":false,"lists":[]}"#.utf8))
+        #expect(off.hiddenSiteLists == [RegistrySite.top100])
+        let on = try JSONDecoder().decode(MapLayers.self, from: Data(#"{"showTop100":true}"#.utf8))
+        #expect(on.hiddenSiteLists.isEmpty)
     }
 
     @Test func layersRoundTripAndOlderSavesDecode() throws {

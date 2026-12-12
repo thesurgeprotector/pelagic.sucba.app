@@ -8,9 +8,10 @@ struct DiveSiteRegistryTests {
 
     @Test func bundledStarterListLoads() throws {
         let loaded = try DiveSiteRegistry.loadBundled()
-        #expect(loaded.sites.count == 100)
+        #expect(loaded.sites.count == 195)
         #expect(loaded.list?.url == "https://scubatravel.co.uk/topdiveslong.html")
-        #expect(loaded.checkedOn == "2026-12-11")
+        #expect(loaded.lists.map(\.id) == ["top100", "scubadiving100", "natgeo21"])
+        #expect(loaded.checkedOn == "2026-12-12")
     }
 
     @Test func everySiteIsWellFormed() {
@@ -19,9 +20,11 @@ struct DiveSiteRegistryTests {
             #expect(!site.name.isEmpty)
             #expect((-90...90).contains(site.latitude) && (-180...180).contains(site.longitude), "\(site.name)")
             #expect(Countries.name(for: site.countryCode, locale: english) != nil, "\(site.name): \(site.countryCode)")
-            #expect(!site.types.isEmpty, "\(site.name)")
-            // A pin source and the list it came from.
-            #expect(site.sources.count >= 2, "\(site.name)")
+            // Types come from a source; the top 100 list described every site.
+            if site.isTop100 { #expect(!site.types.isEmpty, "\(site.name)") }
+            // Every site is on a known list, and credits the pin and each list.
+            #expect(!site.lists.isEmpty && site.lists.allSatisfy { registry.list(id: $0) != nil }, "\(site.name)")
+            #expect(site.sources.count == 1 + site.lists.count, "\(site.name)")
             #expect(site.sources.allSatisfy { $0.hasPrefix("https://") }, "\(site.name)")
         }
     }
@@ -39,12 +42,12 @@ struct DiveSiteRegistryTests {
         #expect(registry.searchSites("thistlegorm", locale: english).map(\.name) == ["SS Thistlegorm"])
         #expect(registry.searchSites("cirkewwa", locale: english).map(\.name) == ["Ċirkewwa"])
         let galapagos = registry.searchSites("galapagos", locale: english).map(\.name)
-        #expect(Set(galapagos) == ["Darwin Island", "Gordon Rocks", "Landslide", "Wolf Island"])
+        #expect(Set(galapagos) == ["Cabo Douglas", "Darwin Island", "Galápagos Islands", "Gordon Rocks", "Landslide", "Wolf Island"])
         // Every word must match, in any field.
         #expect(registry.searchSites("wall belize", locale: english).map(\.name) == ["Half Moon Wall"])
         // Name matches first.
         #expect(registry.searchSites("sipadan", locale: english).first?.name == "Sipadan Drop Off")
-        #expect(registry.searchSites("", locale: english).count == 100)
+        #expect(registry.searchSites("", locale: english).count == 195)
         #expect(registry.searchSites("nowhere at all", locale: english).isEmpty)
     }
 
@@ -108,8 +111,8 @@ struct DiveSiteRegistryTests {
     @Test func groupsByCountryAlphabetically() {
         let groups = registry.byCountry(locale: english)
         #expect(groups.map(\.country.name) == groups.map(\.country.name).sorted { $0.localizedStandardCompare($1) == .orderedAscending })
-        #expect(groups.reduce(0) { $0 + $1.sites.count } == 100)
-        #expect(groups.first { $0.country.code == "EG" }?.sites.count == 13)
+        #expect(groups.reduce(0) { $0 + $1.sites.count } == 195)
+        #expect(groups.first { $0.country.code == "EG" }?.sites.count == 15)
     }
 
     @Test func registryRowDecodesFromJSON() throws {
@@ -119,5 +122,28 @@ struct DiveSiteRegistryTests {
         #expect(decoded.sites.first?.pin == .site)
         #expect(decoded.list == nil)
         #expect(throws: DiveSiteRegistry.LoadError.self) { try DiveSiteRegistry.decode(Data("{}".utf8)) }
+    }
+
+    /// A site on several lists is one site with each list, not a copy per
+    /// list (Serge, 2026-12-12).
+    @Test func listsMergeOverlapsIntoOneSite() throws {
+        #expect(registry.sites(inList: "top100").count == 100)
+        #expect(registry.sites(inList: "scubadiving100").count == 101) // The Brothers Islands entry covers Big and Little Brother.
+        #expect(registry.sites(inList: "natgeo21").count == 21)
+        #expect(registry.sites.filter { $0.name == "Silfra" }.count == 1)
+        let silfra = try #require(registry.sites.first { $0.name == "Silfra" })
+        #expect(registry.lists(for: silfra).map(\.shortTitle) == ["SCUBA Travel Top 100", "Scuba Diving 100 Best", "Nat Geo Best Dive Sites"])
+        let norman = try #require(registry.sites.first { $0.name == "Norman" })
+        #expect(norman.lists == ["scubadiving100"])
+        #expect(!norman.isTop100)
+        #expect(registry.list(creditedBy: "https://www.nationalgeographic.com/travel/article/best-dive-sites")?.id == "natgeo21")
+    }
+
+    @Test func olderFilesWithoutListsStillLoad() throws {
+        let json = #"{"version":1,"list":{"title":"Sample list (placeholder)","url":"https://example.com"},"sites":[{"id":"4f97dab6-e5c2-5f92-9e99-e7f011f31eb2","name":"SS Thistlegorm","countryCode":"EG","latitude":27.8142,"longitude":33.92,"lists":["top100"]}]}"#
+        let decoded = try DiveSiteRegistry.decode(Data(json.utf8))
+        #expect(decoded.lists.isEmpty)
+        #expect(decoded.sites.first?.photoSearch == nil)
+        #expect(decoded.sites.first.map(decoded.lists(for:))?.isEmpty == true)
     }
 }
