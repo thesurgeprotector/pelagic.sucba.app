@@ -6961,6 +6961,24 @@
   {
    "area": "Dominica",
    "countryCode": "DM",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Sperm whales"
+    ],
+    "gettingThere": "Dominica, by licensed whale-encounter boat.",
+    "parkRules": "Swimming with the whales is tightly licensed: in 2019 the rules allowed 10 licences a year, groups of up to six, and only three swimmers in the water at once. The reserve limits disturbance and manages how many people go in the water, so check the current rules before booking.",
+    "sources": [
+     "https://hauteliving.com/2026/09/the-only-place-you-can-swim-with-sperm-whales-has-written-their-protection-into-law/796478/",
+     "https://deeperblue.com/freediving-with-whales-is-now-regulated-in-dominica"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "Dominica is one of the few places where people can swim with sperm whales. A sperm whale reserve of close to 800 km² is due to take effect in 2026, and in-water encounters continue only on the reserve's terms."
+   },
    "id": "aebd5443-728b-5c3c-ace8-7c64d5be2c77",
    "latitude": 15.4167,
    "lists": [
@@ -6981,6 +6999,31 @@
   {
    "area": "Grand Bahama",
    "countryCode": "BS",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "Halocline",
+     "Fossil brain coral",
+     "Bats at the entrance",
+     "Gray snapper"
+    ],
+    "entryNotes": "Guided cavern dives; a torch is required.",
+    "gettingThere": "Lucayan National Park, Grand Bahama.",
+    "hazards": [
+     "Overhead environment",
+     "Cool water: 5 to 7 mm wetsuit with hood"
+    ],
+    "parkRules": "Lucayan National Park entrance fee.",
+    "sources": [
+     "https://www.scubadiving.com/entering-underworld-cavern-diving-in-grand-bahama"
+    ],
+    "specialties": [
+     "cavern"
+    ],
+    "summary": "A cavern in Lucayan National Park on Grand Bahama, part of a system that runs for kilometres under the island, where fresh groundwater sits on top of salt water in a shimmering halocline, fossil corals line the walls and bats sleep near the entrance."
+   },
    "id": "a6b32868-2414-5573-9894-49486e772bc5",
    "latitude": 26.6054,
    "lists": [
@@ -7001,6 +7044,43 @@
   {
    "area": "Grenada",
    "countryCode": "GD",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Spotted eagle rays",
+     "Nurse sharks",
+     "Barracuda",
+     "Large moray eels",
+     "Atlantic spadefish",
+     "The swimming pool"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 51,
+    "depthMinMeters": 27,
+    "entryNotes": "Usually a drift dive. The wreck starts at about 27 m; the pool is just below 38 m. Operators may ask for a check-out dive first.",
+    "gettingThere": "About 1.6 km off Grenada's southwestern shore, in the anchorage off St. George's, by dive boat.",
+    "hazards": [
+     "Strong, unpredictable current",
+     "Deep: no mooring buoys"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.scubadiving.com/history-grenadas-bianca-c-shipwreck"
+    ],
+    "specialties": [
+     "wreck",
+     "deep",
+     "drift",
+     "boat"
+    ],
+    "summary": "\"The Titanic of the Caribbean\": a cruise liner almost 180 m long that caught fire off St. George's in October 1961 and sank two days later, now upright on the sand with its swimming pool still visible.",
+    "visibilityMaxMeters": 55,
+    "visibilityMinMeters": 18,
+    "waterTempMaxC": 30,
+    "waterTempMinC": 26
+   },
    "id": "128fdd87-9919-5b95-a286-0d92306c2501",
    "latitude": 12.053,
    "lists": [
@@ -7021,6 +7101,28 @@
   {
    "area": "New Providence",
    "countryCode": "BS",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Cabins and gangways",
+     "Open cargo hold"
+    ],
+    "depthMaxMeters": 18,
+    "depthMinMeters": 12,
+    "entryNotes": "Sits upright, bow at about 12 m sloping to the stern at about 18 m, right behind the Bahama Mama wreck.",
+    "gettingThere": "Southwestern New Providence, Bahamas, by dive boat.",
+    "level": "open_water",
+    "sources": [
+     "https://deeperblue.com/the-ray-of-hope-is-the-newest-wreck-dive-in-the-bahamas"
+    ],
+    "specialties": [
+     "wreck",
+     "boat"
+    ],
+    "summary": "A freighter 61 m long, released by the Port Authority of Nassau and sunk intact by Stuart Cove's in 2003 off southwest New Providence, with open cabins, gangways and a beam-crossed cargo hold to explore."
+   },
    "id": "c27188e0-69c1-503a-ac7d-14177755d8f0",
    "latitude": 25.03,
    "lists": [
@@ -7041,6 +7143,32 @@
   {
    "area": "Barbados",
    "countryCode": "BB",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Turtles",
+     "Barracuda",
+     "Amberjacks",
+     "Bait balls around the foremast",
+     "Coral and sponges"
+    ],
+    "depthMaxMeters": 42,
+    "depthMinMeters": 28,
+    "entryNotes": "Deck at about 28 to 30 m; the sand is at 40 to 42 m.",
+    "gettingThere": "About 370 m offshore on the west coast of Barbados, by dive boat.",
+    "level": "advanced",
+    "sources": [
+     "https://divernet.com/scuba-diving/barbados-diving-ss-stavronikita-carlisle-bay-wrecks/"
+    ],
+    "specialties": [
+     "wreck",
+     "deep",
+     "boat"
+    ],
+    "summary": "Greek freighter, 111 m long, gutted by fire in 1976 and sunk as an artificial reef off Barbados's west coast in 1978; it sits upright, covered in coral and sponges, with turtles, barracuda and clouds of jacks around the foremast."
+   },
    "id": "86d745cf-98ae-5697-8fde-d6750060de7d",
    "latitude": 13.18,
    "lists": [
@@ -7061,6 +7189,32 @@
   {
    "area": "Puerto del Carmen, Lanzarote",
    "countryCode": "ES",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "Angel sharks",
+     "Stingrays and butterfly rays",
+     "Cuttlefish",
+     "Octopus",
+     "Seahorses",
+     "Groupers",
+     "Barracuda",
+     "Nudibranchs"
+    ],
+    "depthMaxMeters": 40,
+    "entryNotes": "Several sites, including a small wreck, are reached from the same beach.",
+    "gettingThere": "Playa Chica, Puerto del Carmen, Lanzarote, Canary Islands.",
+    "level": "open_water",
+    "sources": [
+     "https://manta-diving-lanzarote.com/lanzarote-dive-sites/playa-chica-shore-dive-puerto-del-carmen-lanzarote/"
+    ],
+    "specialties": [
+     "nitrox"
+    ],
+    "summary": "Shore dive at Puerto del Carmen, Lanzarote, where divers of every level can meet cuttlefish, octopus, seahorses, rays and angel sharks."
+   },
    "id": "5e62db44-04ca-59b0-82d8-8d6ad73a8a36",
    "latitude": 28.9228,
    "lists": [
@@ -7079,6 +7233,22 @@
   {
    "area": "Santa Maria Island",
    "countryCode": "PT",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Chilean devil rays"
+    ],
+    "gettingThere": "By boat from Santa Maria, Azores.",
+    "sources": [
+     "https://www.scubadiving.com/best-destination-to-dive-with-chilean-devil-rays"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "An offshore bank about 5 km off Santa Maria in the Azores, known for schools of Chilean devil rays."
+   },
    "id": "c970767d-0912-58de-8820-514ea222664b",
    "latitude": 36.9747,
    "lists": [
@@ -7097,6 +7267,30 @@
   {
    "area": "Scapa Flow, Orkney",
    "countryCode": "GB",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "12-inch gun turrets"
+    ],
+    "depthMaxMeters": 38,
+    "depthMinMeters": 12,
+    "entryNotes": "Well within the reach of competent sport divers.",
+    "gettingThere": "Scapa Flow, Orkney, by day boat or liveaboard.",
+    "level": "advanced",
+    "sources": [
+     "https://www.scapaflowwrecks.com/wrecks/kronprinz/"
+    ],
+    "specialties": [
+     "wreck",
+     "deep",
+     "dry_suit",
+     "boat"
+    ],
+    "summary": "A König-class battleship, 146 m long, lying in Scapa Flow with half its 12-inch guns still visible and accessible."
+   },
    "id": "e9521867-a59b-5da9-b1d1-5335b94ade96",
    "latitude": 58.8942,
    "lists": [
@@ -7117,6 +7311,38 @@
   {
    "area": "Hallaniyat Islands",
    "countryCode": "OM",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "bestMonths": [
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "commonlySeen": [
+     "Oman clownfish",
+     "Humpback whales",
+     "Red-tooth triggerfish",
+     "Groupers",
+     "Blue-spotted rays",
+     "Eagle rays",
+     "Nudibranchs",
+     "Soft corals"
+    ],
+    "current": "mild",
+    "gettingThere": "By liveaboard from Salalah, Oman (fly to Muscat, then Salalah); trips run November to April.",
+    "hazards": [
+     "Some surge and current"
+    ],
+    "sources": [
+     "https://divernet.com/world-dives/hallaniyats-an-archipelago-less-travelled/"
+    ],
+    "summary": "One of the remote Hallaniyat Islands off southern Oman, dived from liveaboards in winter: boulders, swim-throughs and soft corals, the endemic Oman clownfish, and a resident population of humpback whales."
+   },
    "id": "413255f1-8cf1-5ff0-8c9d-e22aba90e30c",
    "latitude": 17.5144,
    "lists": [
@@ -7135,6 +7361,32 @@
   {
    "area": "Vis",
    "countryCode": "HR",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Wings and engines",
+     "Front dome with machine guns, 60 to 70 m ahead"
+    ],
+    "depthMaxMeters": 40,
+    "depthMinMeters": 39,
+    "gettingThere": "Open sea near the islet of Parzanj, off Vis, Croatia, with a registered centre such as one in Komiža.",
+    "hazards": [
+     "Deep: for experienced recreational divers"
+    ],
+    "level": "advanced",
+    "parkRules": "Protected wreck: only licensed dive centres may take divers; tell them in advance.",
+    "sources": [
+     "https://www.scubadiving.com/three-recently-discovered-wrecks-you-can-dive-in-adriatic-sea"
+    ],
+    "specialties": [
+     "wreck",
+     "deep",
+     "boat"
+    ],
+    "summary": "The B-24 Liberator thought to be the Tulsamerican, the last B-24J built in Tulsa, which ran out of fuel and ditched off Vis in December 1944; it lies upside down on the sand with its wings spread."
+   },
    "id": "280f136b-6860-5909-978c-6e55059c6e7c",
    "latitude": 43.0425,
    "lists": [
