@@ -7407,6 +7407,37 @@
   {
    "area": "Andenes",
    "countryCode": "NO",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "bestMonths": [
+     12,
+     1
+    ],
+    "commonlySeen": [
+     "Orcas",
+     "Herring"
+    ],
+    "entryNotes": "Snorkel encounters from small RIBs, usually late December to the start of February. Be patient: chasing the orcas drives them away.",
+    "gettingThere": "Fly to Tromsø, then a short flight to Andenes on Andøya, Norway.",
+    "hazards": [
+     "Near-freezing water and bracing wind: drysuit or thick wetsuit with hood, boots and gloves",
+     "Only a few hours of daylight"
+    ],
+    "parkRules": "Tour boats may not put swimmers in the water near herring fishing boats.",
+    "sources": [
+     "https://scubadiverlife.com/snorkel-orcas-norway/",
+     "https://dan.org/alert-diver/article/orcas-in-norway/"
+    ],
+    "specialties": [
+     "dry_suit",
+     "boat"
+    ],
+    "summary": "Snorkelling with orcas off Andenes, 305 km north of the Arctic Circle, when the whales follow the wintering herring into the fjords; peak season is mid-winter, in the short daylight of the polar night.",
+    "waterTempMaxC": 6,
+    "waterTempMinC": 5
+   },
    "id": "5bd7791a-a553-5538-a0cd-86a22c546f29",
    "latitude": 69.3144,
    "lists": [
@@ -7425,6 +7456,25 @@
   {
    "area": "Orda",
    "countryCode": "RU",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "entryNotes": "Its 935 m siphon is the longest in the former Soviet Union.",
+    "gettingThere": "Just outside the village of Orda, near the Kungur River, Perm Krai, Russia.",
+    "hazards": [
+     "Overhead cave environment: cave training required"
+    ],
+    "level": "tech",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Orda_Cave"
+    ],
+    "specialties": [
+     "cave"
+    ],
+    "summary": "A gypsum cave under the western Urals near Orda, Perm Krai, where about 4.8 km of the passages are flooded and visibility exceeds 45 m.",
+    "visibilityMinMeters": 45
+   },
    "id": "d4a02333-6f78-5b84-88e0-4403cf3c549b",
    "latitude": 57.182,
    "lists": [
@@ -7446,6 +7496,26 @@
   {
    "area": "Limassol",
    "countryCode": "CY",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "depthMaxMeters": 24,
+    "gettingThere": "Off Limassol, Cyprus, near the marina by the Crowne Plaza hotel; a boat is needed.",
+    "hazards": [
+     "Boat traffic",
+     "Entrapment and sharp edges inside the wreck"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Constandis_(wreck)"
+    ],
+    "specialties": [
+     "wreck",
+     "boat"
+    ],
+    "summary": "A Soviet-built bottom trawler from 1989 sunk off Limassol in February 2014 as a dive site, at the same time as the passenger ship Lady Thetis nearby."
+   },
    "id": "461af645-9a6c-55b1-b642-3342069b9170",
    "latitude": 34.6747,
    "lists": [
@@ -7466,6 +7536,30 @@
   {
    "area": "Simon's Town",
    "countryCode": "ZA",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "Broadnose sevengill sharks",
+     "Pyjama catsharks",
+     "Leopard catsharks",
+     "Octopus",
+     "Nudibranchs",
+     "Kelp forest"
+    ],
+    "entryNotes": "Enter from the small sandy inlet at the end of the Miller's Point tidal pool. Sharks are seen more in winter.",
+    "gettingThere": "About 3 km south of Simon's Town on the M4, False Bay, South Africa.",
+    "hazards": [
+     "Poor visibility when the summer southeasterly blows",
+     "Great whites, strong currents and boat traffic at nearby Shark Alley"
+    ],
+    "sources": [
+     "https://scubadiverlife.com/dive-site-millers-point-south-africa/"
+    ],
+    "summary": "A kelp-forest shore dive in False Bay near Simon's Town where groups of up to 20 broadnose sevengill sharks, up to 2.7 m long, glide between the kelp, with pyjama and leopard catsharks, octopus and nudibranchs.",
+    "waterTempMaxC": 21
+   },
    "id": "a59dca95-48fb-5ad8-87af-159b5866e0c3",
    "latitude": -34.2304,
    "lists": [
@@ -7484,6 +7578,33 @@
   {
    "area": "Tenerife",
    "countryCode": "ES",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Prismatic rock columns",
+     "Sponges",
+     "Sea fans",
+     "Damselfish"
+    ],
+    "depthMaxMeters": 45,
+    "depthMinMeters": 25,
+    "gettingThere": "About 5.5 km by boat from Puerto de la Cruz, Tenerife.",
+    "hazards": [
+     "Demanding deep dive",
+     "Needs the right tide and current"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.hellocanaryislands.com/diving-sites/tenerife/scuba-diving-la-rapadura/"
+    ],
+    "specialties": [
+     "deep",
+     "boat"
+    ],
+    "summary": "Huge prismatic rock blocks, likened to an underwater Giant's Causeway or a cathedral organ, on a ridge off La Quinta in northern Tenerife that drops 120 m to the sea bed."
+   },
    "id": "305b3eb1-f7d9-5cb6-85b1-4c737e213b1b",
    "latitude": 28.2686,
    "lists": [
@@ -7502,6 +7623,19 @@
   {
    "area": "Cornwall",
    "countryCode": "GB",
+   "details": {
+    "commonlySeen": [
+     "Seagrass beds",
+     "Stalked jellyfish",
+     "Giant gobies"
+    ],
+    "gettingThere": "St Michael's Mount, Mount's Bay, southwest Cornwall, England.",
+    "parkRules": "Mounts Bay Marine Conservation Zone.",
+    "sources": [
+     "https://assets.publishing.service.gov.uk/media/5dc1504ced915d1d0dbf3bb1/Mounts_Bay_MCZ_Factsheet.pdf"
+    ],
+    "summary": "The waters around Cornwall's tidal island lie in the Mounts Bay Marine Conservation Zone, almost 12 km² of sand, rock and seagrass beds protected for species such as stalked jellyfish and the giant goby."
+   },
    "id": "b3415075-859a-5665-a6c8-7555c69645ba",
    "latitude": 50.116,
    "lists": [
@@ -7520,6 +7654,33 @@
   {
    "area": "Malin Head",
    "countryCode": "IE",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Boilers 5 m high",
+     "Detached bow",
+     "Scattered wreckage"
+    ],
+    "depthMaxMeters": 42,
+    "entryNotes": "For experienced divers; the wreckage covers a wide area, making it a good scooter dive.",
+    "gettingThere": "Mouth of Lough Swilly, County Donegal, Ireland, by boat (Portsalon has been the usual launch point).",
+    "level": "advanced",
+    "parkRules": "The wreck is privately owned: permission is required to dive it.",
+    "sources": [
+     "https://irishwrecksonline.net/details/Laurentic550.htm"
+    ],
+    "specialties": [
+     "wreck",
+     "deep",
+     "dry_suit",
+     "boat"
+    ],
+    "summary": "White Star liner serving as an armed merchant cruiser that hit a mine at the mouth of Lough Swilly in January 1917 carrying 3,211 gold ingots; all but about 22 were salvaged over seven years. The wreck is now badly broken up and scattered.",
+    "visibilityMaxMeters": 20,
+    "visibilityMinMeters": 15
+   },
    "id": "df55bd85-dd60-5865-ba1a-4d68eb84d0fd",
    "latitude": 55.3036,
    "lists": [
@@ -7540,6 +7701,34 @@
   {
    "area": "Dubník",
    "countryCode": "SK",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "Iron rails and ladders",
+     "Miners' tools",
+     "Rust stalactites",
+     "Purple, red and orange walls"
+    ],
+    "entryNotes": "All dives are guided cave dives. Full cave certification, a medical statement and dive insurance are required; the entry pool is reached by climbing down more than 36 m inside the mine.",
+    "gettingThere": "Near Prešov, eastern Slovakia (district of Červenica).",
+    "hazards": [
+     "Overhead mine environment with possible collapses and silt-outs",
+     "Very cold water"
+    ],
+    "level": "tech",
+    "sources": [
+     "https://www.scubadiving.com/scuba-diving-through-slovakias-enchanting-opal-mines"
+    ],
+    "specialties": [
+     "cave",
+     "dry_suit"
+    ],
+    "summary": "Flooded tunnels of a historic opal mine near Prešov in eastern Slovakia, whose five lowest levels flooded in 1922: guided cave dives past iron rails, ladders, miners' tools and rust stalactites in near-freezing, crystal-clear water.",
+    "waterTempMaxC": 5,
+    "waterTempMinC": 3
+   },
    "id": "a78cb9c9-ac85-5382-8770-a3ba6231e8df",
    "latitude": 47.95,
    "lists": [
@@ -7560,6 +7749,32 @@
   {
    "area": "Tasiilaq",
    "countryCode": "GL",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "bestMonths": [
+     3,
+     4
+    ],
+    "commonlySeen": [
+     "Icebergs"
+    ],
+    "entryNotes": "Small groups of five to six, reached by snowmobile from the village.",
+    "gettingThere": "Tasiilaq, East Greenland, with a specialist iceberg-diving operator.",
+    "hazards": [
+     "Ice diving: safety lines and cut exits",
+     "Gear can ice up: don't stay at the surface long"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.divessi.com/dk/blog/ice-diving-at-its-best-in-the-east-of-greenland-968"
+    ],
+    "specialties": [
+     "dry_suit"
+    ],
+    "summary": "Iceberg diving in East Greenland: in March and April, divers go in through holes cut in the ice of a sheltered bay near Tasiilaq to dive an iceberg, 90% of it below the surface, in crystal-clear water."
+   },
    "id": "571da745-39f1-502e-bd5e-f5425cd19850",
    "latitude": 65.6136,
    "lists": [
@@ -7578,6 +7793,40 @@
   {
    "area": "Southern Red Sea",
    "countryCode": "EG",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Oceanic whitetip sharks",
+     "Scalloped hammerheads",
+     "Napoleon wrasse",
+     "Barracuda",
+     "Groupers",
+     "Snappers"
+    ],
+    "current": "variable",
+    "depthMaxMeters": 50,
+    "depthMinMeters": 18,
+    "entryNotes": "The south side, with overhangs and swim-throughs, suits less experienced divers; the east is a drift dive along the wall.",
+    "gettingThere": "By liveaboard only, from Marsa Ghalib or Marsa Alam (nearest airport: Marsa Alam).",
+    "hazards": [
+     "Currents can switch direction",
+     "The north side is for experienced divers only"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.liveaboard.com/diving/egypt/rocky"
+    ],
+    "specialties": [
+     "drift",
+     "deep",
+     "boat"
+    ],
+    "summary": "A small island in Foul Bay about 5 km southeast of Zabargad, ringed by sheer walls, overhangs and coral gardens, where oceanic whitetips and scalloped hammerheads can appear in the blue.",
+    "visibilityMaxMeters": 20,
+    "visibilityMinMeters": 20
+   },
    "id": "4dc875e4-296a-526c-bde9-0cb70a19dee0",
    "latitude": 23.5639,
    "lists": [
