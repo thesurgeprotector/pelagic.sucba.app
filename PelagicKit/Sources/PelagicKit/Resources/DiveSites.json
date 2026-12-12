@@ -7845,6 +7845,29 @@
   {
    "area": "Abu Nuhas, Gulf of Suez",
    "countryCode": "EG",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Stern and rudder",
+     "Rows of wooden floor beams"
+    ],
+    "depthMaxMeters": 28,
+    "depthMinMeters": 17,
+    "entryNotes": "For reasonably experienced divers. The gold was salvaged long ago.",
+    "gettingThere": "Abu Nuhas reef, Gulf of Suez: daily boats from Hurghada, sometimes from Sharm El Sheikh, or on a wreck safari.",
+    "level": "advanced",
+    "sources": [
+     "https://ssthistlegorm.com/other-wrecks/carnatic"
+    ],
+    "specialties": [
+     "wreck",
+     "boat"
+    ],
+    "summary": "P&O steamship, 89 m long, that ran onto the reef at Abu Nuhas in September 1869 carrying gold sovereigns, copper and mail, and broke in two two days later; it lies on its port side with rows of wooden beams to swim through."
+   },
    "id": "a2099925-d4f6-5f75-a45f-db48e8deb85e",
    "latitude": 27.5793,
    "lists": [
@@ -7865,6 +7888,41 @@
   {
    "area": "Wild Coast",
    "countryCode": "ZA",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "bestMonths": [
+     6,
+     7
+    ],
+    "commonlySeen": [
+     "Sardine bait balls",
+     "Common dolphins",
+     "Blacktip and copper sharks",
+     "Cape gannets",
+     "Bryde's whales",
+     "Humpback whales passing"
+    ],
+    "entryNotes": "Spotter aircraft find the bait balls and boats race to them; most encounters are on snorkel, with scuba when a bait ball holds still. The run doesn't come inshore every year. Wear a 5 to 7 mm suit.",
+    "gettingThere": "Operators run along the Wild Coast from Port Elizabeth to Mbotyi; many are based in Port St Johns.",
+    "hazards": [
+     "Rough seas, strong wind and swell",
+     "Surf launches in small inflatables"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.scubadiving.com/sardine-run-fever-on-south-africas-wild-coast"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "Each winter huge shoals of sardines move up South Africa's Wild Coast, chased by superpods of common dolphins, blacktip and copper sharks, diving Cape gannets and Bryde's whales that can swallow a bait ball in one gulp.",
+    "visibilityMaxMeters": 15,
+    "visibilityMinMeters": 3,
+    "waterTempMaxC": 22,
+    "waterTempMinC": 15
+   },
    "id": "a63e35ad-2155-5f71-8c51-3a877beef2c4",
    "latitude": -31.6288,
    "lists": [
@@ -7885,6 +7943,40 @@
   {
    "area": "Portofino",
    "countryCode": "IT",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Red gorgonians",
+     "Yellow sea whips",
+     "Gold coral",
+     "Dusky groupers",
+     "Great amberjacks",
+     "Octopus",
+     "Slipper lobsters",
+     "Basket stars"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 70,
+    "depthMinMeters": 12,
+    "entryNotes": "Open water divers stay within 12 to 15 m; the red gorgonians start around 40 m; below 60 m is technical diving.",
+    "gettingThere": "Punta del Faro, Portofino, Liguria, Italy.",
+    "hazards": [
+     "Strong, frequent current running out to sea: descend on the buoy chain",
+     "Waves and undertow in south winds"
+    ],
+    "level": "open_water",
+    "parkRules": "Portofino Marine Protected Area.",
+    "sources": [
+     "https://blog.mares.com/?p=6841"
+    ],
+    "specialties": [
+     "deep",
+     "boat"
+    ],
+    "summary": "Under the lighthouse at Punta del Faro, a ridge drops to 70 m past white and red gorgonian fans, gold coral, groupers, amberjacks, octopus and slipper lobsters, with depths for every level from open water to technical."
+   },
    "id": "fc81ef4a-adcc-5749-8ebb-76e3b68934ff",
    "latitude": 44.2987,
    "lists": [
@@ -7903,6 +7995,40 @@
   {
    "area": "Lembeh Strait",
    "countryCode": "ID",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "bestMonths": [
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "commonlySeen": [
+     "Frogfish",
+     "Wonderpus",
+     "Blue-ringed octopus"
+    ],
+    "depthMaxMeters": 20,
+    "depthMinMeters": 5,
+    "gettingThere": "Fly to Manado (Sam Ratulangi airport), then 30 to 45 minutes to the Lembeh resorts.",
+    "level": "open_water",
+    "sources": [
+     "https://www.dive-the-world.com/posts/sulawesi/lembeh-muck-diving-guide-indonesia.php"
+    ],
+    "specialties": [
+     "night"
+    ],
+    "summary": "A Lembeh Strait muck dive over vast plains of black volcanic sand, reachable from shore and good for beginners and night dives, in the strait known for frogfish and other odd critters.",
+    "visibilityMaxMeters": 20,
+    "visibilityMinMeters": 5,
+    "waterTempMaxC": 30,
+    "waterTempMinC": 28,
+    "yearRound": true
+   },
    "id": "b3b0f448-04eb-5ee1-a09f-06c2d696aa23",
    "latitude": 1.4497,
    "lists": [
@@ -7921,6 +8047,31 @@
   {
    "area": "Vava'u",
    "countryCode": "TO",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "bestMonths": [
+     8,
+     9
+    ],
+    "commonlySeen": [
+     "Humpback whales",
+     "Mothers and calves"
+    ],
+    "entryNotes": "Snorkel encounters; a 3 mm wetsuit is enough.",
+    "gettingThere": "Vava'u, Tonga.",
+    "parkRules": "Only licensed providers may put swimmers in the water: at most four guests and one guide at a time, one operator per pod. Scuba and artificial lights near whales are forbidden.",
+    "sources": [
+     "https://www.oceanicsociety.org/travel-ideas/swimming-with-whales-in-tonga-common-questions/"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "Swimming with humpback whales in Vava'u, Tonga, where the whales gather from late June to October; mothers with calves are among the encounters.",
+    "waterTempMaxC": 24,
+    "waterTempMinC": 24
+   },
    "id": "6ff8ede0-6af7-5112-99fc-c2229061bfa1",
    "latitude": -18.6514,
    "lists": [
@@ -7941,6 +8092,33 @@
   {
    "area": "Tulagi",
    "countryCode": "SB",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Fuselage",
+     "Cockpit",
+     "Fallen port engine",
+     "Wings"
+    ],
+    "depthMaxMeters": 34,
+    "depthMinMeters": 20,
+    "gettingThere": "About 1 km south of Tulagi Island, Solomon Islands, with Tulagi's dive operator.",
+    "hazards": [
+     "Deep: bottom time is short on air"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.diveplanit.com/dive-site/catalina-wreck-tulagi"
+    ],
+    "specialties": [
+     "wreck",
+     "deep",
+     "boat"
+    ],
+    "summary": "A Second World War Catalina flying boat that went down in the bay about 1 km south of Tulagi in 1943, sitting upright and largely intact, with its cockpit snapped off, an engine fallen from the wing and the fuselage door open."
+   },
    "id": "66fea96c-bf89-59cc-a637-619708cd7073",
    "latitude": -9.1014,
    "lists": [
@@ -7961,6 +8139,32 @@
   {
    "area": "Spencer Gulf",
    "countryCode": "AU",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Australian sea lions"
+    ],
+    "depthMaxMeters": 3,
+    "depthMinMeters": 2,
+    "entryNotes": "Snorkel or scuba; usually visited for about an hour from a boat trip.",
+    "gettingThere": "South of Port Lincoln, South Australia, by boat.",
+    "hazards": [
+     "Swell can stir up the sand"
+    ],
+    "level": "open_water",
+    "parkRules": "Visitors may not land on the island.",
+    "sources": [
+     "https://www.diveplanit.com/marine-encounters/swimming-with-australian-sea-lions"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "A shallow sandy cove south of Port Lincoln where playful Australian sea lions swim with snorkellers and divers in only a few metres of water.",
+    "visibilityMaxMeters": 6,
+    "visibilityMinMeters": 3
+   },
    "id": "540a39d1-5f34-52f1-831d-9dd7e7b26f18",
    "latitude": -34.964,
    "lists": [
@@ -7997,6 +8201,42 @@
   {
    "area": "Ari Atoll",
    "countryCode": "MV",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "bestMonths": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "commonlySeen": [
+     "Reef manta rays",
+     "Grey reef sharks",
+     "Silvertip sharks",
+     "Napoleon wrasse",
+     "Leaf scorpionfish",
+     "Moray eels"
+    ],
+    "current": "moderate",
+    "depthMaxMeters": 30,
+    "depthMinMeters": 8,
+    "gettingThere": "South Ari Atoll, Maldives, by boat from nearby resorts or liveaboards.",
+    "hazards": [
+     "Current can be strong"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://resortlife.travel/dive-sites/rangali-madivaru-south-ari"
+    ],
+    "specialties": [
+     "drift",
+     "boat"
+    ],
+    "summary": "A manta cleaning station on the southwest point of a reef plateau near Rangali in South Ari Atoll, where reef mantas queue over cleaner wrasse, with grey reef sharks, silvertips and Napoleon wrasse nearby."
+   },
    "id": "30fdb34b-05bb-500e-9f40-9476f0f2259c",
    "latitude": 3.5955,
    "lists": [
