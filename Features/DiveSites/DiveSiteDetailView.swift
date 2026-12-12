@@ -1,0 +1,298 @@
+import SwiftUI
+import MapKit
+import PelagicKit
+
+/// A dive site's page: map, place, what kind of dive it is, your dives
+/// there, and where the details come from.
+struct DiveSiteDetailView: View {
+    let site: RegistrySite
+    var registry: DiveSiteRegistry = .bundled
+    @Environment(AppEnvironment.self) private var env
+    @Environment(\.dateTimePreferences) private var dateTime
+    @State private var dives: [DiveLog]?
+    @State private var loadError: String?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                header
+                if !site.types.isEmpty {
+                    FlowLayout {
+                        ForEach(site.types, id: \.self) { type in
+                            Chip(text: type.title, systemImage: type.symbol)
+                        }
+                    }
+                }
+                SiteDetailsCards(details: site.details)
+                Card(title: "Place", systemImage: "mappin.and.ellipse") {
+                    CardRow("Area", site.area == site.name ? nil : site.area)
+                    CardRow("State / region", site.state)
+                    CardRow("Country", "\(Countries.flag(for: site.countryCode)) \(site.countryName())")
+                    CardRow("Pin", "\(site.latitude.formatted(.number.precision(.fractionLength(4)))), \(site.longitude.formatted(.number.precision(.fractionLength(4))))")
+                    if let note = site.pin.note {
+                        Label(note, systemImage: "info.circle")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                yourDives
+                sources
+            }
+            .padding()
+        }
+        .background(Color(.systemGroupedBackground))
+        .navigationTitle(site.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: env.dives.revision) { reload() }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            // A still header: the camera never moves, so the pin is drawn as
+            // an overlay at the centre. Map annotations in a scrolling page
+            // only appeared after the map was touched (Mac test, round 4).
+            Map(initialPosition: .region(MKCoordinateRegion(
+                center: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude),
+                latitudinalMeters: headerSpan,
+                longitudinalMeters: headerSpan)),
+                interactionModes: [])
+            .mapStyle(.hybrid(elevation: .realistic))
+            .overlay {
+                if site.pin.isExact {
+                    Image(systemName: "water.waves")
+                        .font(.caption.bold())
+                        .foregroundStyle(.white)
+                        .padding(7)
+                        .background(.orange, in: Circle())
+                        .overlay(Circle().stroke(.white, lineWidth: 2))
+                        .shadow(radius: 2)
+                        .accessibilityLabel(site.name)
+                } else {
+                    // No exact spot published: shade the area, don't drop a
+                    // pin that can land on an island or town (Serge, 2026-12-12).
+                    Circle()
+                        .fill(.orange.opacity(0.22))
+                        .overlay(Circle().stroke(.orange, style: StrokeStyle(lineWidth: 2, dash: [6, 5])))
+                        .frame(width: 110, height: 110)
+                        .accessibilityLabel(Text("\(site.name), exact spot not published"))
+                }
+            }
+            .overlay(alignment: .bottomLeading) {
+                if !site.pin.isExact {
+                    Label("Exact spot not published", systemImage: "scope")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(.regularMaterial, in: Capsule())
+                        .padding(10)
+                }
+            }
+            .frame(height: 220)
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            if let photos = SitePhotoSource(site: site) {
+                SitePhotoCarousel(site: site, source: photos)
+            }
+            Text(site.name).font(.largeTitle.bold())
+            Text(site.placeDescription()).font(.subheadline).foregroundStyle(.secondary)
+            listBadges
+        }
+    }
+
+    /// Wide enough to show the nearest coast: open-water sites at the
+    /// old 8 km showed only water (Mac test, round 6).
+    private var headerSpan: CLLocationDistance {
+        switch site.pin {
+        case .site: 30_000
+        case .nearby: 60_000
+        case .area: 250_000
+        }
+    }
+
+    /// The curated lists the site is in, under its location (Serge, 2026-12-12).
+    @ViewBuilder
+    private var listBadges: some View {
+        let lists = registry.lists(for: site)
+        if !lists.isEmpty {
+            FlowLayout {
+                ForEach(lists) { list in
+                    Label(list.shortTitle, systemImage: "star.fill")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.orange)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(.orange.opacity(0.14), in: Capsule())
+                        .accessibilityLabel(Text("On the list: \(list.title)"))
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var yourDives: some View {
+        Card(title: "Your dives here", systemImage: "book.pages") {
+            if let loadError {
+                Label(loadError, systemImage: "exclamationmark.triangle").font(.subheadline).foregroundStyle(.secondary)
+            } else if let dives {
+                let here = DiveSiteRegistry.dives(at: site, in: dives)
+                if here.isEmpty {
+                    Text("You haven't logged a dive here yet. Choose this site when you log a dive and it shows up here.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(here) { dive in
+                        NavigationLink {
+                            DiveDetailView(diveID: dive.id)
+                        } label: {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(dive.displayTitle ?? String(localized: "Dive")).foregroundStyle(.primary)
+                                    Text(dateTime.date(dive.startTime, timeZone: dive.timeZone)).font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            } else {
+                ProgressView().frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    private var sources: some View {
+        Card(title: "Sources", systemImage: "link") {
+            ForEach(site.sources + (site.details?.sources ?? []).filter { !site.sources.contains($0) }, id: \.self) { source in
+                if let url = URL(string: source) {
+                    Link(destination: url) {
+                        Text(sourceTitle(source)).font(.subheadline).multilineTextAlignment(.leading)
+                    }
+                }
+            }
+            if site.pinSource == .openStreetMap {
+                Text(verbatim: PinSource.openStreetMapAttribution + ", ODbL").font(.caption).foregroundStyle(.secondary)
+            }
+            if let checked = registry.checkedOn {
+                Text("Checked \(checked).").font(.caption).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func sourceTitle(_ source: String) -> String {
+        if let list = registry.list(creditedBy: source) { return String(localized: "Listed in \(list.title)") }
+        if let list = registry.list, list.url == source { return String(localized: "Listed in \(list.title)") }
+        if source == site.sources.first {
+            switch site.pinSource {
+            case .openStreetMap: return String(localized: "Pin: OpenStreetMap")
+            case .wikipedia: return String(localized: "Pin: Wikipedia")
+            case .wikidata: return String(localized: "Pin: Wikidata")
+            case .published:
+                let host = URL(string: source)?.host().map { $0.replacingOccurrences(of: "www.", with: "") } ?? source
+                return String(localized: "Pin: \(host)")
+            case nil: break
+            }
+        }
+        return URL(string: source)?.host().map { $0.replacingOccurrences(of: "www.", with: "") } ?? source
+    }
+
+    private func reload() {
+        do {
+            dives = try env.dives.allDives()
+            loadError = nil
+        } catch {
+            loadError = String(localized: "Couldn't load your dives: \(error.localizedDescription)")
+        }
+    }
+}
+
+/// The researched part of a site page: about, diving it, conditions,
+/// know before you go and getting there. Each card hides when empty.
+private struct SiteDetailsCards: View {
+    let details: SiteDetails?
+    @Environment(AppEnvironment.self) private var env
+
+    var body: some View {
+        if let details, !details.isEmpty {
+            let units = env.preferences.units
+            if details.summary != nil || !details.commonlySeen.isEmpty {
+                Card(title: "About", systemImage: "text.alignleft") {
+                    if let summary = details.summary { Text(units.localizingMeasurements(in: summary)).font(.subheadline) }
+                    if !details.commonlySeen.isEmpty {
+                        Text("Commonly seen").font(.subheadline.weight(.semibold)).padding(.top, 4)
+                        FlowLayout {
+                            ForEach(details.commonlySeen, id: \.self) { Chip(text: units.localizingMeasurements(in: $0)) }
+                        }
+                    }
+                }
+            }
+            Card(title: "Diving It", systemImage: "figure.pool.swim") {
+                CardRow("Access", details.access.isEmpty ? nil : ListFormatter.localizedString(byJoining: details.access.map(\.title)))
+                CardRow("Best time", details.seasonText())
+                CardRow("Level", details.level?.title)
+                CardRow("Specialties", details.specialties.isEmpty ? nil : ListFormatter.localizedString(byJoining: details.specialties.map(\.title)))
+                CardRow("Nitrox", details.nitroxRecommended == true ? String(localized: "Recommended") : nil)
+            }
+            let measured: [Double?] = [details.depthMinMeters, details.depthMaxMeters, details.waterTempMinC, details.waterTempMaxC, details.visibilityMinMeters, details.visibilityMaxMeters]
+            if measured.contains(where: { $0 != nil }) || details.current != nil {
+                Card(title: "Conditions", systemImage: "thermometer.medium") {
+                    CardRow("Depth", units.lengthRangeText(min: details.depthMinMeters, max: details.depthMaxMeters))
+                    CardRow("Water", units.temperatureRangeText(min: details.waterTempMinC, max: details.waterTempMaxC))
+                    CardRow("Visibility", units.lengthRangeText(min: details.visibilityMinMeters, max: details.visibilityMaxMeters))
+                    CardRow("Current", details.current?.title)
+                }
+            }
+            if !details.hazards.isEmpty || details.entryNotes != nil || details.parkRules != nil {
+                Card(title: "Know Before You Go", systemImage: "exclamationmark.shield") {
+                    ForEach(details.hazards, id: \.self) { hazard in
+                        Label(units.localizingMeasurements(in: hazard), systemImage: "exclamationmark.triangle").font(.subheadline)
+                    }
+                    if let entry = details.entryNotes { Label(units.localizingMeasurements(in: entry), systemImage: "arrow.down.to.line").font(.subheadline) }
+                    if let rules = details.parkRules { Label(units.localizingMeasurements(in: rules), systemImage: "checkmark.shield").font(.subheadline) }
+                }
+            }
+            if details.gettingThere != nil || !details.diveShops.isEmpty {
+                Card(title: "Getting There", systemImage: "airplane") {
+                    if let there = details.gettingThere { Text(units.localizingMeasurements(in: there)).font(.subheadline) }
+                    ForEach(details.diveShops, id: \.self) { shop in
+                        if let url = shop.url.flatMap(URL.init(string:)) {
+                            Link(destination: url) { Label(shop.name, systemImage: "storefront").font(.subheadline) }
+                        } else {
+                            Label(shop.name, systemImage: "storefront").font(.subheadline)
+                        }
+                    }
+                }
+            }
+        } else {
+            Card(title: "About", systemImage: "text.alignleft") {
+                Text("Details for this site (description, season, level and conditions) are still being researched.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+private let previewSite = DiveSiteRegistry.bundled.sites.first { $0.name == "SS Yongala" }
+    ?? RegistrySite(id: UUID(), name: "Sample Reef (placeholder)", area: "Sample Bay (placeholder)", countryCode: "AU", latitude: -19.3, longitude: 147.6, pin: .site, types: [.reef])
+
+#Preview("Site") {
+    NavigationStack { DiveSiteDetailView(site: previewSite) }
+        .environment(AppEnvironment.preview())
+        .environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .photos))
+}
+
+#Preview("Site, area pin, dark") {
+    NavigationStack { DiveSiteDetailView(site: DiveSiteRegistry.bundled.sites.first { $0.pin == .area } ?? previewSite) }
+        .environment(AppEnvironment.preview(dives: []))
+        .environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .failure))
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Site with your dives") {
+    let details = SiteDetails(summary: "Sample description (placeholder).", commonlySeen: ["Sample fish (placeholder)"], access: [.boat], bestMonths: [11, 12, 1, 2], level: .advanced, specialties: [.drift, .deep], depthMinMeters: 5, depthMaxMeters: 30, waterTempMinC: 26, waterTempMaxC: 29, visibilityMinMeters: 15, visibilityMaxMeters: 30, current: .variable, nitroxRecommended: true, hazards: ["Sample hazard (placeholder)"], parkRules: "Sample park fee (placeholder).", gettingThere: "Sample town (placeholder).", diveShops: [SiteShop(name: "Sample Dive Shop (placeholder)")], sources: ["https://example.com"])
+    let site = RegistrySite(id: UUID(), name: "Sample Reef (placeholder)", area: "Sample Bay (placeholder)", countryCode: "PH", latitude: 10, longitude: 120, pin: .nearby, types: [.reef, .wall], details: details)
+    NavigationStack { DiveSiteDetailView(site: site, registry: DiveSiteRegistry(sites: [site])) }
+        .environment(AppEnvironment.preview())
+        .environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .photos))
+}

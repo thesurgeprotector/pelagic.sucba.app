@@ -1,0 +1,191 @@
+import Foundation
+import Testing
+@testable import PelagicKit
+
+struct DiveSiteRegistryTests {
+    let registry = DiveSiteRegistry.bundled
+    let english = Locale(identifier: "en_US")
+
+    @Test func bundledStarterListLoads() throws {
+        let loaded = try DiveSiteRegistry.loadBundled()
+        #expect(loaded.sites.count == 195)
+        #expect(loaded.list?.url == "https://scubatravel.co.uk/topdiveslong.html")
+        #expect(loaded.lists.map(\.id) == ["top100", "scubadiving100", "natgeo21"])
+        #expect(loaded.checkedOn == "2026-12-12")
+    }
+
+    @Test func everySiteIsWellFormed() {
+        #expect(Set(registry.sites.map(\.id)).count == registry.sites.count)
+        for site in registry.sites {
+            #expect(!site.name.isEmpty)
+            #expect((-90...90).contains(site.latitude) && (-180...180).contains(site.longitude), "\(site.name)")
+            #expect(Countries.name(for: site.countryCode, locale: english) != nil, "\(site.name): \(site.countryCode)")
+            // Types come from a source; the top 100 list described every site.
+            if site.isTop100 { #expect(!site.types.isEmpty, "\(site.name)") }
+            // Every site is on a known list, and credits the pin and each list.
+            #expect(!site.lists.isEmpty && site.lists.allSatisfy { registry.list(id: $0) != nil }, "\(site.name)")
+            #expect(site.sources.count == 1 + site.lists.count, "\(site.name)")
+            #expect(site.sources.allSatisfy { $0.hasPrefix("https://") }, "\(site.name)")
+        }
+    }
+
+    /// Pins come from OpenStreetMap, Wikipedia or Wikidata, and the first
+    /// source names which. Exact OpenStreetMap spots sit on the dive, not the shore.
+    @Test func onlyExactPinsAreDrawnAsAPin() throws {
+        #expect(PinPrecision.site.isExact && PinPrecision.site.areaRadiusMeters == nil)
+        #expect(!PinPrecision.nearby.isExact && PinPrecision.nearby.areaRadiusMeters == 3_000)
+        #expect(!PinPrecision.area.isExact && PinPrecision.area.areaRadiusMeters == 12_000)
+        // Region-wide coordinates are areas, not sites (they land inland).
+        for name in ["Ningaloo Reef", "Raja Ampat", "Puerto Rico"] {
+            let site = try #require(registry.sites.first { $0.name == name })
+            #expect(site.pin == .area)
+        }
+        // Published coordinates: NOAA's wreck record for the Caribsea.
+        let caribsea = try #require(registry.sites.first { $0.name == "Caribsea" })
+        #expect(caribsea.pin == .site && caribsea.pinSource == .published)
+        #expect(caribsea.sources.first == "https://www.monitor.noaa.gov/shipwrecks/caribsea.html")
+        #expect(PinSource(url: "https://www.padi.com/dive-site/mexico/punta-sur/") == .published)
+        #expect(PinSource(url: "http://example.com/") == nil)
+        // Deacon's Reef: dived from Lauadi village, no published spot.
+        let deacons = try #require(registry.sites.first { $0.name == "Deacon's Reef" })
+        #expect(deacons.pin == .nearby && deacons.pinSource == .openStreetMap)
+        #expect(abs(deacons.latitude - -10.2612) < 0.001 && abs(deacons.longitude - 150.6979) < 0.001)
+    }
+
+    @Test func pinsComeFromOpenStreetMapWikipediaOrWikidata() throws {
+        #expect(registry.sites.allSatisfy { $0.pinSource != nil })
+        #expect(registry.sites.filter { $0.pinSource == .openStreetMap }.count == 51)
+        let eureka = try #require(registry.sites.first { $0.name == "Eureka Oil Platform" })
+        #expect(eureka.pinSource == .openStreetMap && eureka.pin == .site)
+        #expect(eureka.sources.first == "https://www.openstreetmap.org/node/369170149")
+        #expect(abs(eureka.latitude - 33.5639) < 0.001 && abs(eureka.longitude - -118.1184) < 0.001)
+        let thistlegorm = try #require(registry.sites.first { $0.name == "SS Thistlegorm" })
+        #expect(thistlegorm.pinSource == .openStreetMap && thistlegorm.pin == .site)
+    }
+
+    @Test func pinSourceIsReadFromTheURL() {
+        #expect(PinSource(url: "https://www.openstreetmap.org/way/129894734") == .openStreetMap)
+        #expect(PinSource(url: "https://en.wikipedia.org/wiki/Silfra") == .wikipedia)
+        #expect(PinSource(url: "https://www.wikidata.org/wiki/Q49374579") == .wikidata)
+        #expect(PinSource(url: "https://example.com/pin") == .published)
+        #expect(PinSource(url: "not a url") == nil)
+    }
+
+    /// The same formula as the generator script and the Supabase seed, so
+    /// every platform links a dive to the same site.
+    @Test func idsAreUUIDv5OfCountryAndName() {
+        for site in registry.sites {
+            #expect(DiveSiteRegistry.id(countryCode: site.countryCode, name: site.name) == site.id, "\(site.name)")
+        }
+        #expect(DiveSiteRegistry.id(countryCode: "EG", name: "SS Thistlegorm") == UUID(uuidString: "4f97dab6-e5c2-5f92-9e99-e7f011f31eb2"))
+    }
+
+    @Test func searchMatchesNameAreaOrCountryIgnoringAccents() {
+        #expect(registry.searchSites("thistlegorm", locale: english).map(\.name) == ["SS Thistlegorm"])
+        #expect(registry.searchSites("cirkewwa", locale: english).map(\.name) == ["Ċirkewwa"])
+        let galapagos = registry.searchSites("galapagos", locale: english).map(\.name)
+        #expect(Set(galapagos) == ["Cabo Douglas", "Darwin Island", "Galápagos Islands", "Gordon Rocks", "Landslide", "Wolf Island"])
+        // Every word must match, in any field.
+        #expect(registry.searchSites("wall belize", locale: english).map(\.name) == ["Half Moon Wall"])
+        // Name matches first.
+        #expect(registry.searchSites("sipadan", locale: english).first?.name == "Sipadan Drop Off")
+        #expect(registry.searchSites("", locale: english).count == 195)
+        #expect(registry.searchSites("nowhere at all", locale: english).isEmpty)
+    }
+
+    @Test func nearestSitesToAPin() {
+        // Off Sharm El Sheikh: the Straits of Tiran reefs are closest.
+        let near = registry.nearestSites(to: Coordinate(latitude: 28.0, longitude: 34.46), limit: 3, radiusMeters: 50_000)
+        #expect(near.map(\.site.name).contains("The Canyon (Thomas Reef)"))
+        #expect(near.count == 3)
+        #expect(near.map(\.meters) == near.map(\.meters).sorted())
+        #expect(registry.nearestSites(to: Coordinate(latitude: -60, longitude: 0), limit: 5, radiusMeters: 50_000).isEmpty)
+    }
+
+    @Test func choosingASiteFillsTheDiveLocation() throws {
+        let site = try #require(registry.searchSites("yongala", locale: english).first)
+        let location = site.location(locale: english)
+        #expect(location.siteName == "SS Yongala")
+        #expect(location.siteID == site.id)
+        #expect(location.coordinate == Coordinate(latitude: -19.3073, longitude: 147.6254))
+        #expect(location.country == "Australia")
+        #expect(location.countryCode == "AU")
+        #expect(location.stateOrRegion == "Queensland")
+        #expect(location.region == "Cape Bowling Green")
+        #expect(location.operatorName.isEmpty)
+        #expect(registry.site(for: location) == site)
+    }
+
+    @Test func areaThatRepeatsTheNameIsLeftOut() throws {
+        let site = try #require(registry.searchSites("bikini atoll", locale: english).first { $0.name == "Bikini Atoll" })
+        #expect(site.placeDescription(locale: english) == "Marshall Islands")
+        #expect(site.location(locale: english).region.isEmpty)
+    }
+
+    @Test func registryIsADiveSiteSource() {
+        let options = registry.search("blue corner")
+        #expect(options.map(\.name) == ["Blue Corner"])
+        #expect(options.first?.origin == .registry)
+        #expect(options.first?.id == options.first?.location.siteID?.uuidString)
+    }
+
+    @Test func divesAtASiteByLinkOrSameName() throws {
+        let site = RegistrySite(id: DiveSiteRegistry.id(countryCode: "XX", name: "Sample Reef (placeholder)"), name: "Sample Reef (placeholder)", countryCode: "XX", latitude: 10, longitude: 120)
+        var linked = SampleDives.all[0]
+        linked.location.siteName = "Renamed by the diver"
+        linked.location.siteID = site.id
+        var elsewhere = SampleDives.all[1]
+        elsewhere.location.siteID = UUID() // Same name, but linked to another site.
+        let dives = [linked, elsewhere] + SampleDives.all.dropFirst(2)
+        let found = DiveSiteRegistry.dives(at: site, in: dives)
+        #expect(found.contains { $0.id == linked.id })
+        #expect(!found.contains { $0.id == elsewhere.id })
+        #expect(found.allSatisfy { $0.location.siteID == site.id || DiveSites.key($0.location.siteName) == DiveSites.key(site.name) })
+        #expect(found.map(\.startTime) == found.map(\.startTime).sorted(by: >))
+    }
+
+    @Test func siteForAnUnlinkedDiveNeedsAUniqueName() {
+        #expect(registry.site(for: DiveLocation(siteName: "  silfra "))?.name == "Silfra")
+        #expect(registry.site(for: DiveLocation(siteName: "Sample Reef (placeholder)")) == nil)
+        #expect(registry.site(for: DiveLocation()) == nil)
+    }
+
+    @Test func groupsByCountryAlphabetically() {
+        let groups = registry.byCountry(locale: english)
+        #expect(groups.map(\.country.name) == groups.map(\.country.name).sorted { $0.localizedStandardCompare($1) == .orderedAscending })
+        #expect(groups.reduce(0) { $0 + $1.sites.count } == 195)
+        #expect(groups.first { $0.country.code == "EG" }?.sites.count == 15)
+    }
+
+    @Test func registryRowDecodesFromJSON() throws {
+        let json = #"{"version":1,"sites":[{"id":"4f97dab6-e5c2-5f92-9e99-e7f011f31eb2","name":"SS Thistlegorm","area":"Gulf of Suez","state":"South Sinai","countryCode":"EG","latitude":27.8142,"longitude":33.92,"pin":"site","types":["wreck"],"sources":["https://en.wikipedia.org/wiki/SS_Thistlegorm"]}]}"#
+        let decoded = try DiveSiteRegistry.decode(Data(json.utf8))
+        #expect(decoded.sites.first?.types == [.wreck])
+        #expect(decoded.sites.first?.pin == .site)
+        #expect(decoded.list == nil)
+        #expect(throws: DiveSiteRegistry.LoadError.self) { try DiveSiteRegistry.decode(Data("{}".utf8)) }
+    }
+
+    /// A site on several lists is one site with each list, not a copy per
+    /// list (Serge, 2026-12-12).
+    @Test func listsMergeOverlapsIntoOneSite() throws {
+        #expect(registry.sites(inList: "top100").count == 100)
+        #expect(registry.sites(inList: "scubadiving100").count == 101) // The Brothers Islands entry covers Big and Little Brother.
+        #expect(registry.sites(inList: "natgeo21").count == 21)
+        #expect(registry.sites.filter { $0.name == "Silfra" }.count == 1)
+        let silfra = try #require(registry.sites.first { $0.name == "Silfra" })
+        #expect(registry.lists(for: silfra).map(\.shortTitle) == ["SCUBA Travel Top 100", "Scuba Diving 100 Best", "Nat Geo Best Dive Sites"])
+        let norman = try #require(registry.sites.first { $0.name == "Norman" })
+        #expect(norman.lists == ["scubadiving100"])
+        #expect(!norman.isTop100)
+        #expect(registry.list(creditedBy: "https://www.nationalgeographic.com/travel/article/best-dive-sites")?.id == "natgeo21")
+    }
+
+    @Test func olderFilesWithoutListsStillLoad() throws {
+        let json = #"{"version":1,"list":{"title":"Sample list (placeholder)","url":"https://example.com"},"sites":[{"id":"4f97dab6-e5c2-5f92-9e99-e7f011f31eb2","name":"SS Thistlegorm","countryCode":"EG","latitude":27.8142,"longitude":33.92,"lists":["top100"]}]}"#
+        let decoded = try DiveSiteRegistry.decode(Data(json.utf8))
+        #expect(decoded.lists.isEmpty)
+        #expect(decoded.sites.first?.photoSearch == nil)
+        #expect(decoded.sites.first.map(decoded.lists(for:))?.isEmpty == true)
+    }
+}

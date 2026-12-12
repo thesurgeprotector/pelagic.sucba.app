@@ -117,7 +117,7 @@ select pg_temp.check((select count(*) = 0 from public.dives), 'a diver cannot re
 select pg_temp.check((select count(*) = 0 from public.gear_items), 'a diver cannot read another diver''s gear');
 select pg_temp.check((select count(*) = 0 from public.profiles), 'a diver cannot read another diver''s profile');
 select pg_temp.check((select count(*) = 0 from storage.objects), 'a diver cannot see another diver''s files');
-select pg_temp.check((select count(*) = 0 from public.dive_sites), 'pending sites are private to the submitter');
+select pg_temp.check((select count(*) = 0 from public.dive_sites where status <> 'approved'), 'pending sites are private to the submitter');
 
 update public.dives set payload = '{"title":"hijack"}', modified_at = '2030-01-01T00:00:00Z' where id = '10000000-0000-0000-0000-000000000002';
 do $$ begin

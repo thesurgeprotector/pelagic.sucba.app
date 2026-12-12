@@ -1,0 +1,66 @@
+# Dive site registry
+
+The shared list of dive sites (pillar 4). It starts with the sites on three published "best dive sites" lists (195 sites) and grows as divers submit sites for review.
+
+## Where it lives
+
+- Source (edit this): `scripts/dive-sites/sites.csv`, one row per site. Columns: `rank` (place on SCUBA Travel's top 100; reference only, not shown in the app), `name`, `area` (island, reef system, park or town), `state`, `country_code` (ISO 3166-1 alpha-2), `latitude`, `longitude`, `pin`, `pin_source`, `types` (may be empty when no source says what kind of dive it is), `photo_search` (see Photos) and `lists` (other lists the site is on, `id:place;id:place`).
+- Generated (do not edit by hand): `PelagicKit/Sources/PelagicKit/Resources/DiveSites.json` (bundled, so search and site pages work with no signal) and `supabase/migrations/20261211000200_dive_site_seed.sql`. Regenerate with `python3 -I scripts/dive-sites/make-dive-sites.py`. Once that seed has been applied to the live database, put changed or new rows in a new seed migration instead of editing it.
+- Table: `public.dive_sites` (`20261207000000_initial_schema.sql`, columns added in `20261211000100_dive_site_registry.sql`). Approved rows are readable by everyone, signed in or not. Divers can submit sites, which stay `pending` and private to them until reviewed with the service role. Dives link with `dives.site_id` (payload `location.siteID`).
+- Ids are UUID v5 of `site|country_code|name` (lowercased) in a fixed namespace (`DiveSiteRegistry.id(countryCode:name:)`), the same in the app, the database and any future platform. Renaming a site changes its id, so dives linked to the old id lose the link: rename only before release, or keep the old row.
+
+## The starter list (2026-12-11)
+
+The 100 sites are SCUBA Travel's "World's Top 100 Dive Sites" (reader vote, published 2026-08-28, https://scubatravel.co.uk/topdiveslong.html). Serge asked for a top 100 to start from and will edit it. Names follow that list, lightly cleaned up. The types (reef, wall, wreck, drift…) come from the list's own descriptions. The ranking order is SCUBA Travel's work, so the app credits the list but does not show the rank.
+
+## Lists (2026-12-12)
+
+Serge asked for three lists. A site on several lists is one site with several entries in `lists`, never a copy:
+
+| id | List | Sites |
+|---|---|---|
+| `top100` | SCUBA Travel, World's Top 100 Dive Sites (reader vote, 2026), https://scubatravel.co.uk/topdiveslong.html | 100 |
+| `scubadiving100` | Scuba Diving magazine, 100 Best Scuba Diving Sites on the Planet (2018), https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet | 101 (its Brothers Islands entry covers Big and Little Brother) |
+| `natgeo21` | National Geographic, The best dive sites around the world (Carrie Miller, 2019), https://www.nationalgeographic.com/travel/article/best-dive-sites | 21 |
+
+Merges where a list names a spot inside a site already listed: Marilyn's Cut into Bloody Bay Wall, P29 Patrol Boat into Ċirkewwa, Wall Street into Tubbataha Reefs, The Zoo into Wakatobi, Manta Heaven and Nat Geo's Kona manta pick into Manta Ray Night Dive (Kona). Picks that name a whole region (Raja Ampat, Galápagos Islands, Ross Sea, Tuamotu Islands, Puerto Rico) are their own sites. Animal encounters (Sea Lions, Sperm Whales, Humpback Whales, The Sardine Run) keep the list's name and an area pin.
+
+The place on each list stays in the CSV for reference; the app shows only which lists a site is on (badges under the location, one Map Settings toggle per list). National Geographic's book "100 Dives of a Lifetime" is next: Serge will type its entries in batches. Add it as a new entry in `LISTS` in the script.
+
+## Photos
+
+The site page's photo slider loads free-licence photos from Wikimedia Commons while the page is open; nothing is stored (`SitePhotos.swift`). Only photos of the dive itself (Serge, 2026-12-12): `photo_search` is a Commons file search checked by hand to return photos of that site (29 sites so far); empty means no slider. Photos merely taken nearby, maps and photos from orbit are not used. Each photo shows its author and licence and opens its Commons page. Divers' own uploads will join later.
+
+## Pins
+
+Every pin comes from the source named in `pin_source`; none are typed from memory. Serge chose OpenStreetMap first, Wikipedia/Wikidata as fallback (2026-12-12), after pins landed on land (Point Lobos) or in port (Eureka Oil Platform).
+
+- `osm:node/…`, `osm:way/…` or `osm:relation/…`: a mapped dive spot, wreck, reef, pass or platform in OpenStreetMap, found by name with Nominatim near the old pin and checked by hand (51 sites, 2026-12-12; Hussar Point uses the point itself, `nearby`; Deacon's Reef is pinned "nearby" at Lauadi village, where the reef is dived from). OpenStreetMap data is ODbL: the app credits "Pin: OpenStreetMap" and "© OpenStreetMap contributors" on every site page that uses one, and on the site list.
+- An https page that publishes the coordinates (2026-12-12): NOAA's wreck record (Caribsea), Palm Beach County's reef list (M/V Castor), PADI dive site pages (Punta Sur, El Aguila, Margate Bay, Castle Rock, Cannibal Rock, Tiger Beach, First Cathedral, The Rapadura, and the Vis B-24 page for Tulsamerican as `nearby` since PADI doesn't name the plane), Explore Cayman (Captain Keith Tibbetts, `nearby`), Yachtway (Bloody Bay Wall; OpenStreetMap's bay centre fell over the island). Constandis uses its Wikipedia article. The app shows "Pin: <site>". Each was checked to fall in the water against Natural Earth land polygons; published points that fell on land (Scotts Head Point, Kona's Garden Eel Cove) or that sit kilometres from the named place (PADI's Arborek Jetty, rounded Peleliu Wall) were not used.
+- Otherwise an English Wikipedia title or a Wikidata id (checked 2026-12-11). Sha'ab Rumi South uses the Precontinent II article (Continental Shelf Station Two), the habitat on that reef.
+
+`pin` says how close it is:
+
+- `site`: the dive's own coordinates (a wreck, a named reef or pass, a blue hole, the Eureka platform).
+- `nearby`: the island or reef the site is on (Barracuda Point uses Sipadan).
+- `area`: only the town, park or region. The site page says so.
+
+Only `site` pins are drawn as a pin. `nearby` and `area` sites are drawn as a shaded, dashed circle (3 km and 12 km, a display choice) with a hollow marker, and the site page header says "Exact spot not published", because those coordinates often sit on the island or town (Serge, 2026-12-12). A check of every pin against Natural Earth 10 m land polygons on 2026-12-12 found 57 `nearby`/`area` pins on land; Ningaloo Reef, Raja Ampat and Puerto Rico were region-wide `site` pins and are now `area`.
+
+Not changed in this pass: whole regions (Raja Ampat, Galápagos, Ross Sea, Tubbataha…) and sites OpenStreetMap has no object for, which keep their Wikipedia pin. Rejected matches: a "Purple Rock" for Hin Muang (wrong place), a different spring for Devil's Eye, land points for Punta Sur, park boundaries for Protea Banks and Aliwal Shoal, and a fjord 50 km from Tasiilaq. A better pin needs a source: replace `latitude`, `longitude`, `pin_source` and set `pin` to `site`.
+
+## Not yet
+
+- Depths, descriptions and conditions: nothing is filled without a source. 187 of 195 sites have sourced details; these 8 have none yet because no source was found: Split Rock (Fiji), Barra Reef (Mozambique), Paradise Point and Lama Shoals (Papua New Guinea), Manta Night Dive (Fesdhoo) and Kakani (Maldives), Winter Wonderland (Belize), Two Tree Rock (Indonesia).
+- Sites divers add use the same detail fields (`SiteDetails`, stored in `dive_sites.details`) as the starter sites: summary, access, best months, level, specialties, depth, temperature, visibility, current, hazards, entry notes, park rules, getting there, dive shops and sources. The submission form must offer these fields.
+- Submitting a site or an edit from the app, and reviewing submissions. Editing will be a Pro feature (`ProFeature.siteRegistry`); reading sites and choosing one for a dive stay free.
+- Syncing the registry down from Supabase: the app uses the bundled copy for now.
+
+### Units in written text
+
+Details text (summary, hazards, entry notes, park rules, getting there,
+commonly seen) is always written in metric: `m`, `km`, `km²`, `°C`, with a
+space before the unit and `–` for ranges ("18–24 m"). The app converts those
+measurements to the diver's units when it shows them
+(`UnitPreferences.localizingMeasurements(in:)`), so the text matches the
+Conditions rows. Other platforms should do the same.
