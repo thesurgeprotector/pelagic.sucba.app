@@ -38,6 +38,19 @@ struct SitePhotosTests {
         #expect(throws: CommonsPhotos.ParseError.self) { try CommonsPhotos.parse(Data("<html>".utf8)) }
     }
 
+    @Test func photosFromOrbitAreSkipped() {
+        for title in ["File:ISS006-E-43189 - View of Egypt.jpg", "File:ISS-38 Great Lakes at night.jpg", "File:Great Blue Hole, Belize (ASTER).jpg",
+                      "File:STS-41 Earth view.jpg", "File:PIA17942-Sample.jpg", "File:Belize reef from Sentinel-2C ESA501418.jpg",
+                      "File:Lake Erie satellite photo.jpg", "File:Sample reef from space (placeholder).jpg"] {
+            #expect(CommonsPhotos.isSpaceOrSatelliteImage(title), "\(title)")
+        }
+        for title in ["File:Thistlegorm train parts.jpg", "File:Sample wreck stern (placeholder).jpg", "File:Missile on the Thistlegorm.jpg", "File:Asteroid sea star.jpg"] {
+            #expect(!CommonsPhotos.isSpaceOrSatelliteImage(title), "\(title)")
+        }
+        let orbit = #"{"query":{"pages":[{"title":"File:ISS030-E-27 Gulf.jpg","index":1,"imageinfo":[{"thumburl":"https://example.com/a.jpg","descriptionurl":"https://example.com/a","mime":"image/jpeg"}]}]}}"#
+        #expect(try CommonsPhotos.parse(Data(orbit.utf8)).isEmpty)
+    }
+
     @Test func creditHTMLBecomesText() {
         #expect(CommonsPhotos.plainText(#"<a href="x">Jo &amp; Sam</a>"#) == "Jo & Sam")
         #expect(CommonsPhotos.plainText("  Plain   name ") == "Plain name")

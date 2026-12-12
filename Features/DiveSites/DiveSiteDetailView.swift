@@ -53,8 +53,8 @@ struct DiveSiteDetailView: View {
             // only appeared after the map was touched (Mac test, round 4).
             Map(initialPosition: .region(MKCoordinateRegion(
                 center: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude),
-                latitudinalMeters: site.pin == .area ? 40_000 : 8_000,
-                longitudinalMeters: site.pin == .area ? 40_000 : 8_000)),
+                latitudinalMeters: headerSpan,
+                longitudinalMeters: headerSpan)),
                 interactionModes: [])
             .mapStyle(.hybrid(elevation: .realistic))
             .overlay {
@@ -73,6 +73,16 @@ struct DiveSiteDetailView: View {
             Text(site.name).font(.largeTitle.bold())
             Text(site.placeDescription()).font(.subheadline).foregroundStyle(.secondary)
             listBadges
+        }
+    }
+
+    /// Wide enough to show the nearest coast: open-water sites at the
+    /// old 8 km showed only water (Mac test, round 6).
+    private var headerSpan: CLLocationDistance {
+        switch site.pin {
+        case .site: 30_000
+        case .nearby: 60_000
+        case .area: 250_000
         }
     }
 

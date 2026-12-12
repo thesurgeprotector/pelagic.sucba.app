@@ -114,7 +114,8 @@ public enum CommonsPhotos {
             .sorted { ($0.element.index ?? $0.offset) < ($1.element.index ?? $1.offset) }
             .map(\.element)
         return pages.compactMap { page in
-            guard let info = page.imageinfo?.first,
+            guard !isSpaceOrSatelliteImage(page.title),
+                  let info = page.imageinfo?.first,
                   let mime = info.mime, photoTypes.contains(mime),
                   let thumb = info.thumburl.flatMap(URL.init(string:)),
                   let pageURL = info.descriptionurl.flatMap(URL.init(string:)) else { return nil }
@@ -126,6 +127,14 @@ public enum CommonsPhotos {
                 license: plainText(info.extmetadata?["LicenseShortName"]?.value ?? "")
             )
         }
+    }
+
+    /// Photos from orbit (space station, shuttle, satellites) are geotagged
+    /// at the point below them, so they turn up "near" open-water pins.
+    /// They aren't dive photos, so the slider skips them (Mac test, round 6).
+    public static func isSpaceOrSatelliteImage(_ title: String) -> Bool {
+        title.range(of: #"\bISS-?\d|\bSTS-?\d|\bPIA\d|Sentinel-?\d|Landsat|MODIS|ASTER\)|Terra \(|Aqua \(|from space|from orbit|satellite|Space Station|Expedition \d"#,
+                    options: [.regularExpression, .caseInsensitive]) != nil
     }
 
     /// Commons credits are HTML ("<a href=…>Jane Diver</a>"): keep the text.

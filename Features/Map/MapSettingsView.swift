@@ -39,12 +39,11 @@ struct MapSettingsView: View {
                     }
                     ForEach(registry.lists) { list in
                         Toggle(isOn: siteListBinding(list.id)) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Label(list.shortTitle, systemImage: "star")
+                            Label {
+                                Text(list.shortTitle)
                                 Text("\(registry.sites(inList: list.id).count) sites")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                    .padding(.leading, 34)
+                            } icon: {
+                                Image(systemName: "star")
                             }
                         }
                         .disabled(layers.wrappedValue.showAllSites)
