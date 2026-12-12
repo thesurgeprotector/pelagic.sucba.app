@@ -52,8 +52,8 @@ select pg_temp.check(
   'the Thistlegorm row keeps the id the app bundles');
 
 select pg_temp.check(
-  (select outline is not null and outline_area = 'Mu Ko Lanta National Park' and sources->>1 like 'https://www.openstreetmap.org/relation/%'
-     from public.dive_sites where name = 'Hin Muang')
+  (select outline is not null and outline_area = 'Ras Mohammed National Park' and sources->>1 like 'https://www.openstreetmap.org/relation/%'
+     from public.dive_sites where name = 'Ras Mohammed')
   and (select outline is null and pin_precision = 'site' and sources->>0 = 'pelagic:editor/2026-12-12'
      from public.dive_sites where name = 'Yellow Wall')
   and (select count(*) = 0 from public.dive_sites where outline_area is not null and outline is null),

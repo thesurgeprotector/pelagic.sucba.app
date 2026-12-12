@@ -319,16 +319,16 @@
     "waterTempMinC": 20
    },
    "id": "f8c4a7c9-e968-5737-8270-8d50860c6412",
-   "latitude": 27.7694,
+   "latitude": 27.72521,
    "lists": [
     "top100"
    ],
-   "longitude": 34.2097,
+   "longitude": 34.25889,
    "name": "Shark and Yolanda Reef",
    "photoSearch": "Yolanda Reef",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Ras_Muhammad_National_Park",
+    "pelagic:editor/2026-12-12",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "South Sinai",
@@ -1103,15 +1103,15 @@
     "waterTempMinC": 16
    },
    "id": "63c0bd9d-8ccf-57bc-87d4-436223560139",
-   "latitude": -0.5833,
+   "latitude": -0.5548,
    "lists": [
     "top100"
    ],
-   "longitude": -90.1625,
+   "longitude": -90.07141,
    "name": "Gordon Rocks",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/South_Plaza_Island",
+    "pelagic:editor/2026-12-12",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Galápagos",
@@ -3185,15 +3185,15 @@
     "summary": "A gentle slope on the east side of Similan Island 7, one of the area's prettiest reefs, with staghorn coral and Gluay-Mai, a big rock topped with soft coral and anemones."
    },
    "id": "315263b5-2a91-5616-886c-2978474050de",
-   "latitude": 8.6525,
+   "latitude": 8.5946,
    "lists": [
     "top100"
    ],
-   "longitude": 97.6408,
+   "longitude": 97.639961,
    "name": "East of Eden",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Similan_Islands",
+    "pelagic:editor/2026-12-12",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Phang Nga",
@@ -3692,15 +3692,15 @@
     "waterTempMinC": 27
    },
    "id": "216d965d-cce7-530d-9caa-4a74521eb020",
-   "latitude": 7.484,
+   "latitude": 7.15217,
    "lists": [
     "top100"
    ],
-   "longitude": 99.099,
+   "longitude": 98.82077,
    "name": "Hin Muang",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Mu_Ko_Lanta_National_Park",
+    "pelagic:editor/2026-12-12",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Krabi",
@@ -8329,15 +8329,15 @@
     "visibilityMinMeters": 15
    },
    "id": "077f1fca-6617-5a48-9766-f6f9ad6d1af3",
-   "latitude": 8.6525,
+   "latitude": 8.6558,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 97.6408,
+   "longitude": 97.6376,
    "name": "Fantasy Reef",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Similan_Islands",
+    "pelagic:editor/2026-12-12",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Phang Nga",
