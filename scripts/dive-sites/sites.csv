@@ -19,7 +19,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 18,Great White Wall,"Somosomo Strait, Taveuni",Northern,FJ,-16.7770,179.9322,nearby,Rainbow Reef (Fiji),wall,,scubadiving100:92
 19,Gordon Rocks,Plaza Islands,Galápagos,EC,-0.5833,-90.1625,nearby,South Plaza Island,pelagics,,
 20,Osprey Reef,Coral Sea,,AU,-13.9094,146.6668,nearby,osm:way/1385189839,reef;wall,,
-21,Bloody Bay Wall,Little Cayman,,KY,19.6868,-80.0820,nearby,osm:way/1351462913,wall,,scubadiving100:25;natgeo21:9
+21,Bloody Bay Wall,Little Cayman,,KY,19.7019,-80.0800,site,https://yachtway.com/places-to-go/bloody-bay-wall/,wall,,scubadiving100:25;natgeo21:9
 22,Aliwal Shoal,Umkomaas,KwaZulu-Natal,ZA,-30.2670,30.8873,site,Aliwal Shoal,reef;marine_park,,natgeo21:21
 23,Ulong Channel,"Ulong Island, Rock Islands",,PW,7.1873,134.3680,nearby,Ulong Island,channel;drift,,
 24,Sodwana Bay,iSimangaliso Wetland Park,KwaZulu-Natal,ZA,-27.5333,32.6833,area,Sodwana Bay,reef,,

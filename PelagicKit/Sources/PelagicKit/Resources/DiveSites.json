@@ -1185,17 +1185,17 @@
     "summary": "A vertical wall off Little Cayman that drops about 2,000 m to the seafloor, with dives for novice and experienced divers alike."
    },
    "id": "ae3a07bb-bf79-5ddd-adde-d15c456294c6",
-   "latitude": 19.6868,
+   "latitude": 19.7019,
    "lists": [
     "top100",
     "scubadiving100",
     "natgeo21"
    ],
-   "longitude": -80.082,
+   "longitude": -80.08,
    "name": "Bloody Bay Wall",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://www.openstreetmap.org/way/1351462913",
+    "https://yachtway.com/places-to-go/bloody-bay-wall/",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
