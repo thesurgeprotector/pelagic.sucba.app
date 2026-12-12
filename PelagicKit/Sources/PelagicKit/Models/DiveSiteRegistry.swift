@@ -103,6 +103,9 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     public static let top100 = "top100"
     public var isTop100: Bool { lists.contains(Self.top100) }
 
+    /// Where the pin's coordinates come from: the first source.
+    public var pinSource: PinSource? { sources.first.flatMap(PinSource.init(url:)) }
+
     public init(id: UUID, name: String, area: String = "", state: String = "", countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil, photoSearch: String? = nil) {
         self.id = id
         self.name = name
@@ -340,4 +343,20 @@ public struct SiteList: Codable, Sendable, Equatable, Hashable, Identifiable {
         self.shortTitle = shortTitle
         self.url = url
     }
+}
+
+/// Where a registry pin's coordinates come from. OpenStreetMap data is ODbL:
+/// any screen that shows such a pin credits "© OpenStreetMap contributors".
+public enum PinSource: String, Sendable, Equatable {
+    case openStreetMap, wikipedia, wikidata
+
+    public init?(url: String) {
+        guard let host = URL(string: url)?.host()?.lowercased() else { return nil }
+        if host == "www.openstreetmap.org" || host == "openstreetmap.org" { self = .openStreetMap }
+        else if host.hasSuffix("wikipedia.org") { self = .wikipedia }
+        else if host.hasSuffix("wikidata.org") { self = .wikidata }
+        else { return nil }
+    }
+
+    public static let openStreetMapAttribution = "© OpenStreetMap contributors"
 }

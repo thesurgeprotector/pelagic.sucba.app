@@ -150,6 +150,9 @@ struct DiveSiteDetailView: View {
                     }
                 }
             }
+            if site.pinSource == .openStreetMap {
+                Text(verbatim: PinSource.openStreetMapAttribution + ", ODbL").font(.caption).foregroundStyle(.secondary)
+            }
             if let checked = registry.checkedOn {
                 Text("Checked \(checked).").font(.caption).foregroundStyle(.secondary)
             }
@@ -159,8 +162,14 @@ struct DiveSiteDetailView: View {
     private func sourceTitle(_ source: String) -> String {
         if let list = registry.list(creditedBy: source) { return String(localized: "Listed in \(list.title)") }
         if let list = registry.list, list.url == source { return String(localized: "Listed in \(list.title)") }
-        if site.sources.contains(source), source.contains("wikidata.org") { return String(localized: "Pin: Wikidata") }
-        if site.sources.contains(source), source.contains("wikipedia.org") { return String(localized: "Pin: Wikipedia") }
+        if source == site.sources.first {
+            switch site.pinSource {
+            case .openStreetMap: return String(localized: "Pin: OpenStreetMap")
+            case .wikipedia: return String(localized: "Pin: Wikipedia")
+            case .wikidata: return String(localized: "Pin: Wikidata")
+            case nil: break
+            }
+        }
         return URL(string: source)?.host().map { $0.replacingOccurrences(of: "www.", with: "") } ?? source
     }
 

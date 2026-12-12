@@ -206,17 +206,17 @@
     "visibilityMinMeters": 10
    },
    "id": "2e5147f1-a9a7-50d0-b081-c6dd1a65e641",
-   "latitude": -19.3044,
+   "latitude": -19.3073,
    "lists": [
     "top100",
     "scubadiving100"
    ],
-   "longitude": 147.6253,
+   "longitude": 147.6254,
    "name": "SS Yongala",
    "photoSearch": "Yongala wreck",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/SS_Yongala",
+    "https://www.openstreetmap.org/node/579671114",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
@@ -265,7 +265,7 @@
     "waterTempMinC": 22
    },
    "id": "4f97dab6-e5c2-5f92-9e99-e7f011f31eb2",
-   "latitude": 27.8142,
+   "latitude": 27.8141,
    "lists": [
     "top100"
    ],
@@ -274,7 +274,7 @@
    "photoSearch": "Thistlegorm",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/SS_Thistlegorm",
+    "https://www.openstreetmap.org/node/255316037",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "South Sinai",
@@ -425,17 +425,17 @@
     "waterTempMinC": 26
    },
    "id": "73bc226c-204d-5d94-afb2-d534151e1f35",
-   "latitude": 17.3156,
+   "latitude": 17.316,
    "lists": [
     "top100",
     "scubadiving100"
    ],
-   "longitude": -87.5344,
+   "longitude": -87.5347,
    "name": "Great Blue Hole",
    "photoSearch": "\"Great Blue Hole\"",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Great_Blue_Hole",
+    "https://www.openstreetmap.org/way/129894734",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
@@ -492,17 +492,17 @@
     "waterTempMinC": 27
    },
    "id": "beeff0a0-4be5-5a47-b88d-988445564a86",
-   "latitude": -8.2744,
+   "latitude": -8.2739,
    "lists": [
     "top100",
     "scubadiving100"
    ],
-   "longitude": 115.5928,
+   "longitude": 115.5926,
    "name": "USAT Liberty",
    "photoSearch": "\"Liberty\" wreck Tulamben",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/USAT_Liberty",
+    "https://www.openstreetmap.org/node/2480654035",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
@@ -535,16 +535,16 @@
     "summary": "A working military pier closed to the public for decades, so marine life has packed in underneath. Widely rated one of the world's top shore dives, shallow and easy."
    },
    "id": "c870190f-e2e7-5c6f-94f5-07f047742a99",
-   "latitude": -21.9331,
+   "latitude": -21.8169,
    "lists": [
     "top100",
     "natgeo21"
    ],
-   "longitude": 114.1281,
+   "longitude": 114.1916,
    "name": "Navy Pier",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Exmouth,_Western_Australia",
+    "https://www.openstreetmap.org/node/4535326291",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
    ],
@@ -596,16 +596,16 @@
     "waterTempMinC": 26
    },
    "id": "2b4d5ffb-0d4c-55d9-81ec-259449db381d",
-   "latitude": 9.3628,
+   "latitude": 9.3634,
    "lists": [
     "top100"
    ],
-   "longitude": 98.0219,
+   "longitude": 98.0221,
    "name": "Richelieu Rock",
    "photoSearch": "\"Richelieu Rock\"",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Richelieu_Rock",
+    "https://www.openstreetmap.org/node/270804074",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Phang Nga",
@@ -718,16 +718,16 @@
     "waterTempMinC": 23
    },
    "id": "597d930f-1d03-5522-8991-2909e2963d8c",
-   "latitude": 25.3092,
+   "latitude": 25.3093,
    "lists": [
     "top100"
    ],
-   "longitude": 34.8607,
+   "longitude": 34.8606,
    "name": "Elphinstone Reef",
    "photoSearch": "Elphinstone reef Red Sea",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Elphinstone_Reef",
+    "https://www.openstreetmap.org/way/644356549",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Red Sea",
@@ -892,16 +892,16 @@
     "waterTempMinC": 23
    },
    "id": "75191fdf-f56f-52f3-b29c-5731a8c4d479",
-   "latitude": 26.2571,
+   "latitude": 26.313,
    "lists": [
     "top100",
     "scubadiving100"
    ],
-   "longitude": 34.7985,
+   "longitude": 34.8443,
    "name": "Big Brother",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://www.wikidata.org/wiki/Q990780",
+    "https://www.openstreetmap.org/node/5610583022",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
@@ -943,15 +943,15 @@
     "summary": "One of French Polynesia's top dives: the pass into Rangiroa's lagoon, constantly visited by sharks, dolphins and big schools of fish."
    },
    "id": "bddde3fe-53d1-58f1-a52f-e3ee34a1984c",
-   "latitude": -14.973,
+   "latitude": -14.9712,
    "lists": [
     "top100"
    ],
-   "longitude": -147.629,
+   "longitude": -147.6286,
    "name": "Tiputa Pass",
    "pin": "site",
    "sources": [
-    "https://www.wikidata.org/wiki/Q7809051",
+    "https://www.openstreetmap.org/node/4079423519",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Tuamotus",
@@ -1148,15 +1148,15 @@
     "yearRound": true
    },
    "id": "799057a8-4ad8-509a-8fb4-0a32e094b7a7",
-   "latitude": -13.9081,
+   "latitude": -13.9094,
    "lists": [
     "top100"
    ],
-   "longitude": 146.6153,
+   "longitude": 146.6668,
    "name": "Osprey Reef",
-   "pin": "site",
+   "pin": "nearby",
    "sources": [
-    "https://en.wikipedia.org/wiki/Osprey_Reef",
+    "https://www.openstreetmap.org/way/1385189839",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "",
@@ -1548,15 +1548,15 @@
     "yearRound": true
    },
    "id": "f1b739f8-c843-5c06-83f9-d859f0a60318",
-   "latitude": 3.8643,
+   "latitude": 4.0914,
    "lists": [
     "top100"
    ],
-   "longitude": 72.8339,
+   "longitude": 72.862,
    "name": "Maaya Thila",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Ari_Atoll",
+    "https://www.openstreetmap.org/node/8584458555",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "",
@@ -1597,7 +1597,7 @@
     "yearRound": true
    },
    "id": "04eaa647-75c9-5c11-8ebb-b1c2f27a58ef",
-   "latitude": 28.5722,
+   "latitude": 28.5723,
    "lists": [
     "top100"
    ],
@@ -1605,7 +1605,7 @@
    "name": "Blue Hole (Dahab)",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Blue_Hole_(Red_Sea)",
+    "https://www.openstreetmap.org/node/663869869",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "South Sinai",
@@ -1726,15 +1726,15 @@
     "summary": "One of Raja Ampat's most famous and top-rated dives: a seamount between Kri and Waigeo in the eastern Dampier Strait, known for pelagic life."
    },
    "id": "b1f57dc3-d118-5607-a6df-33488af93b86",
-   "latitude": -0.2333,
+   "latitude": -0.5074,
    "lists": [
     "top100"
    ],
-   "longitude": 130.5167,
+   "longitude": 130.7368,
    "name": "Blue Magic",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Raja_Ampat_Islands",
+    "https://www.openstreetmap.org/node/5338514522",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Southwest Papua",
@@ -2552,15 +2552,15 @@
     "waterTempMinC": 25
    },
    "id": "1624b830-5174-5c1f-a815-718e055a1337",
-   "latitude": -8.5433,
+   "latitude": -8.5369,
    "lists": [
     "top100"
    ],
-   "longitude": 119.4894,
+   "longitude": 119.614,
    "name": "Batu Bolong",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Komodo_National_Park",
+    "https://www.openstreetmap.org/way/1337519113",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "East Nusa Tenggara",
@@ -2926,15 +2926,15 @@
     "waterTempMinC": 26
    },
    "id": "22dc0e0d-15dc-5860-94cb-4ac11f2c5b19",
-   "latitude": -16.3103,
+   "latitude": -16.0821,
    "lists": [
     "top100"
    ],
-   "longitude": -145.6246,
+   "longitude": -145.7165,
    "name": "Garuae Pass",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Fakarava",
+    "https://www.openstreetmap.org/node/4079423490",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Tuamotus",
@@ -3027,16 +3027,16 @@
     "visibilityMaxMeters": 25
    },
    "id": "0f6550d6-5d1f-5359-98e5-02a4a7494f09",
-   "latitude": 34.8894,
+   "latitude": 34.8972,
    "lists": [
     "top100"
    ],
-   "longitude": 33.6508,
+   "longitude": 33.6576,
    "name": "Zenobia",
    "photoSearch": "Zenobia wreck",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/MS_Zenobia",
+    "https://www.openstreetmap.org/node/5021578905",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "",
@@ -3484,18 +3484,18 @@
     "yearRound": true
    },
    "id": "cbb79749-f22f-5d7f-a0a5-48588fa7f956",
-   "latitude": 64.2547,
+   "latitude": 64.2552,
    "lists": [
     "top100",
     "scubadiving100",
     "natgeo21"
    ],
-   "longitude": -21.1189,
+   "longitude": -21.1169,
    "name": "Silfra",
    "photoSearch": "Silfra",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Silfra",
+    "https://www.openstreetmap.org/node/1817672135",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
@@ -3584,15 +3584,15 @@
     "yearRound": true
    },
    "id": "1a52b3ef-6bdc-501e-a681-2592493118dd",
-   "latitude": 5.5281,
+   "latitude": 5.5481,
    "lists": [
     "top100"
    ],
-   "longitude": -87.0611,
+   "longitude": -87.0819,
    "name": "Dirty Rock",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Cocos_Island",
+    "https://www.openstreetmap.org/way/1533488419",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Puntarenas",
@@ -3745,15 +3745,15 @@
     "yearRound": true
    },
    "id": "ddd3e897-e620-597e-8afe-d7317537740a",
-   "latitude": 17.2047,
+   "latitude": 17.2083,
    "lists": [
     "top100"
    ],
-   "longitude": -87.5364,
+   "longitude": -87.5358,
    "name": "Half Moon Wall",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Half_Moon_Caye",
+    "https://www.openstreetmap.org/node/5484628122",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "",
@@ -3837,11 +3837,11 @@
    "lists": [
     "top100"
    ],
-   "longitude": 165.4986,
+   "longitude": 165.4983,
    "name": "USS Saratoga",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/USS_Saratoga_(CV-3)",
+    "https://www.openstreetmap.org/node/5057746331",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "",
@@ -3931,16 +3931,16 @@
     "summary": "Malta's busiest shore dive: a reef wall with a natural arch, a Madonna statue in a small cave, and two scuttled wrecks, the tug Rozi and the patrol boat P29."
    },
    "id": "2b813439-61e9-55ce-99ec-fc44b3431412",
-   "latitude": 35.9865,
+   "latitude": 35.9871,
    "lists": [
     "top100",
     "scubadiving100"
    ],
-   "longitude": 14.3339,
+   "longitude": 14.3274,
    "name": "Ċirkewwa",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/%C4%8Airkewwa",
+    "https://www.openstreetmap.org/node/13614926340",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
@@ -3989,16 +3989,16 @@
     "waterTempMinC": 23
    },
    "id": "c5ed9626-c151-5855-bdc4-e38695bf24db",
-   "latitude": 26.2571,
+   "latitude": 26.3008,
    "lists": [
     "top100",
     "scubadiving100"
    ],
-   "longitude": 34.7985,
+   "longitude": 34.8626,
    "name": "Little Brother",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://www.wikidata.org/wiki/Q990780",
+    "https://www.openstreetmap.org/node/5610583021",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
@@ -4051,17 +4051,17 @@
     "waterTempMinC": 21
    },
    "id": "6eec0f5a-9078-5593-8485-ea62a9a5efa5",
-   "latitude": 18.9972,
+   "latitude": 19.0,
    "lists": [
     "top100",
     "scubadiving100",
     "natgeo21"
    ],
-   "longitude": -112.065,
+   "longitude": -112.0722,
    "name": "Roca Partida",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Roca_Partida",
+    "https://www.openstreetmap.org/way/300381089",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
@@ -4148,15 +4148,15 @@
     "waterTempMinC": 22
    },
    "id": "3e0069c4-2a98-5efb-8e8e-c5d95e589a57",
-   "latitude": -14.6689,
+   "latitude": -14.9298,
    "lists": [
     "top100"
    ],
-   "longitude": 145.4594,
+   "longitude": 145.6755,
    "name": "Pixie Pinnacle",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Lizard_Island",
+    "https://www.openstreetmap.org/node/270802347",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Queensland",
@@ -5044,16 +5044,16 @@
     "summary": "A cargo ship that sank on 12 September 1984 at the start of Bonaire's southern double reef, now an artificial reef showing how hard corals recover."
    },
    "id": "cf082125-158f-5271-a5fb-8a19a929de54",
-   "latitude": 12.1039,
+   "latitude": 12.1038,
    "lists": [
     "top100"
    ],
-   "longitude": -68.2895,
+   "longitude": -68.2901,
    "name": "Hilma Hooker",
    "photoSearch": "\"Hilma Hooker\"",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Hilma_Hooker",
+    "https://www.openstreetmap.org/node/635881808",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "",
@@ -5107,15 +5107,15 @@
    "area": "San Pedro Bay",
    "countryCode": "US",
    "id": "77d046ff-4ab9-5567-b159-8393ee979952",
-   "latitude": 33.7333,
+   "latitude": 33.5639,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -118.2008,
+   "longitude": -118.1184,
    "name": "Eureka Oil Platform",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/San_Pedro_Bay_(California)",
+    "https://www.openstreetmap.org/node/369170149",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "California",
@@ -5147,15 +5147,15 @@
    "area": "Bell Island",
    "countryCode": "CA",
    "id": "a7bdb5e7-064a-563c-a246-58249f1f07b6",
-   "latitude": 47.6328,
+   "latitude": 47.5882,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -52.9658,
+   "longitude": -52.9681,
    "name": "SS Lord Strathcona",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Bell_Island_(Newfoundland_and_Labrador)",
+    "https://www.openstreetmap.org/node/9802778110",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Newfoundland and Labrador",
@@ -5246,15 +5246,15 @@
    "area": "Straits of Mackinac",
    "countryCode": "US",
    "id": "9703da7e-5405-58f6-870b-f9a24cb285e9",
-   "latitude": 45.7856,
+   "latitude": 45.7873,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -84.6689,
+   "longitude": -84.6708,
    "name": "SS Cedarville",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/SS_Cedarville",
+    "https://www.openstreetmap.org/node/663869532",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Michigan",
@@ -5267,15 +5267,15 @@
    "area": "Bonne Terre",
    "countryCode": "US",
    "id": "001ce136-2d80-546e-b7b2-0b21f643f831",
-   "latitude": 37.9228,
+   "latitude": 37.9229,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -90.5522,
+   "longitude": -90.5514,
    "name": "Bonne Terre Mine",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Bonne_Terre_Mine",
+    "https://www.openstreetmap.org/node/8110432645",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Missouri",
@@ -5291,11 +5291,11 @@
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -80.3002,
+   "longitude": -80.3108,
    "name": "Spiegel Grove",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/USS_Spiegel_Grove",
+    "https://www.openstreetmap.org/node/663869445",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Florida",
@@ -5307,15 +5307,15 @@
    "area": "Riviera Beach",
    "countryCode": "US",
    "id": "c6e8bcca-a38d-5884-b868-71e8e0604d60",
-   "latitude": 26.78,
+   "latitude": 26.783,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -80.0672,
+   "longitude": -80.0452,
    "name": "Blue Heron Bridge",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Riviera_Beach,_Florida",
+    "https://www.openstreetmap.org/way/253927008",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Florida",
@@ -5386,15 +5386,15 @@
    "area": "Fernandina Island",
    "countryCode": "EC",
    "id": "8658f020-2241-54c5-a40b-7f3b615189f1",
-   "latitude": -0.37,
+   "latitude": -0.3167,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -91.55,
+   "longitude": -91.6667,
    "name": "Cabo Douglas",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Fernandina_Island",
+    "https://www.openstreetmap.org/node/249409779",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Galápagos",
@@ -5576,15 +5576,15 @@
    "area": "Curaçao",
    "countryCode": "CW",
    "id": "356a5808-e00c-5e1e-a666-07c01f1bb885",
-   "latitude": 12.2,
+   "latitude": 12.069,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -69.0,
+   "longitude": -68.8616,
    "name": "Tugboat",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Cura%C3%A7ao",
+    "https://www.openstreetmap.org/way/491897956",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -5712,15 +5712,15 @@
    "area": "Cancún",
    "countryCode": "MX",
    "id": "6fa8dff6-f3f0-508a-9ae5-d7933142a113",
-   "latitude": 21.1606,
+   "latitude": 21.2009,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -86.8475,
+   "longitude": -86.7255,
    "name": "MUSA Underwater Museum",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Canc%C3%BAn",
+    "https://www.openstreetmap.org/way/708312807",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Quintana Roo",
@@ -5768,15 +5768,15 @@
    "area": "Riviera Maya",
    "countryCode": "MX",
    "id": "91267cef-97c3-5b9c-b8c9-078686c8983f",
-   "latitude": 20.5117,
+   "latitude": 20.5132,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -87.2342,
+   "longitude": -87.247,
    "name": "Chac Mool Cenote",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Puerto_Aventuras",
+    "https://www.openstreetmap.org/way/493566400",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Quintana Roo",
@@ -5788,15 +5788,15 @@
    "area": "Grand Cayman",
    "countryCode": "KY",
    "id": "8eabcdd7-cf81-544c-9db7-7ba51a577615",
-   "latitude": 19.362,
+   "latitude": 19.3621,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -81.401,
+   "longitude": -81.4014,
    "name": "USS Kittiwake",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/USS_Kittiwake_(ASR-13)",
+    "https://www.openstreetmap.org/node/8817882426",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -5808,15 +5808,15 @@
    "area": "Bonaire",
    "countryCode": "BQ",
    "id": "d8c9507a-3930-52ca-84ce-29c9e3fdf5c7",
-   "latitude": 12.2,
+   "latitude": 12.083,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -68.25,
+   "longitude": -68.2828,
    "name": "Salt Pier",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Bonaire",
+    "https://www.openstreetmap.org/way/438308251",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -5848,15 +5848,15 @@
    "area": "Salt Island",
    "countryCode": "VG",
    "id": "3a45988a-08f0-551e-933e-7a06dd0bd8e6",
-   "latitude": 18.3687,
+   "latitude": 18.3689,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -64.5356,
+   "longitude": -64.5346,
    "name": "RMS Rhone",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/RMS_Rhone",
+    "https://www.openstreetmap.org/node/302028648",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -5888,15 +5888,15 @@
    "area": "Grand Bahama",
    "countryCode": "BS",
    "id": "a6b32868-2414-5573-9894-49486e772bc5",
-   "latitude": 26.6035,
+   "latitude": 26.6054,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -78.4017,
+   "longitude": -78.4018,
    "name": "Ben's Cave",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Lucayan_National_Park",
+    "https://www.openstreetmap.org/node/658939634",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -5948,15 +5948,15 @@
    "area": "Barbados",
    "countryCode": "BB",
    "id": "86d745cf-98ae-5697-8fde-d6750060de7d",
-   "latitude": 13.17,
+   "latitude": 13.18,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -59.5525,
+   "longitude": -59.642,
    "name": "SS Stavronikita",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Barbados",
+    "https://www.openstreetmap.org/node/13461568301",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -6004,15 +6004,15 @@
    "area": "Scapa Flow, Orkney",
    "countryCode": "GB",
    "id": "e9521867-a59b-5da9-b1d1-5335b94ade96",
-   "latitude": 58.9,
+   "latitude": 58.8942,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -3.05,
+   "longitude": -3.1631,
    "name": "SMS Kronprinz Wilhelm",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Scapa_Flow",
+    "https://www.openstreetmap.org/node/663869632",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Scotland",
@@ -6121,15 +6121,15 @@
    "area": "Simon's Town",
    "countryCode": "ZA",
    "id": "a59dca95-48fb-5ad8-87af-159b5866e0c3",
-   "latitude": -34.1933,
+   "latitude": -34.2304,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 18.4333,
+   "longitude": 18.4765,
    "name": "Miller's Point",
-   "pin": "area",
+   "pin": "nearby",
    "sources": [
-    "https://en.wikipedia.org/wiki/Simon's_Town",
+    "https://www.openstreetmap.org/node/262721381",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Western Cape",
@@ -6251,15 +6251,15 @@
    "area": "Abu Nuhas, Gulf of Suez",
    "countryCode": "EG",
    "id": "a2099925-d4f6-5f75-a45f-db48e8deb85e",
-   "latitude": 27.5814,
+   "latitude": 27.5793,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 33.9256,
+   "longitude": 33.9269,
    "name": "SS Carnatic",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/SS_Carnatic",
+    "https://www.openstreetmap.org/node/663869809",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -6291,15 +6291,15 @@
    "area": "Portofino",
    "countryCode": "IT",
    "id": "fc81ef4a-adcc-5749-8ebb-76e3b68934ff",
-   "latitude": 44.3039,
+   "latitude": 44.2987,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 9.2078,
+   "longitude": 9.2184,
    "name": "Portofino Lighthouse",
-   "pin": "area",
+   "pin": "nearby",
    "sources": [
-    "https://en.wikipedia.org/wiki/Portofino",
+    "https://www.openstreetmap.org/node/282049360",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Liguria",
@@ -6367,15 +6367,15 @@
    "area": "Spencer Gulf",
    "countryCode": "AU",
    "id": "540a39d1-5f34-52f1-831d-9dd7e7b26f18",
-   "latitude": -34.9667,
+   "latitude": -34.964,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 136.0667,
+   "longitude": 136.0618,
    "name": "Hopkins Island",
    "pin": "nearby",
    "sources": [
-    "https://en.wikipedia.org/wiki/Hopkins_Island",
+    "https://www.openstreetmap.org/way/5213781",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "South Australia",
@@ -6403,15 +6403,15 @@
    "area": "Ari Atoll",
    "countryCode": "MV",
    "id": "30fdb34b-05bb-500e-9f40-9476f0f2259c",
-   "latitude": 3.8643,
+   "latitude": 3.5955,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 72.8339,
+   "longitude": 72.7189,
    "name": "Rangali Madivaru",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Ari_Atoll",
+    "https://www.openstreetmap.org/node/7156015485",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -6591,15 +6591,15 @@
    "area": "Koror",
    "countryCode": "PW",
    "id": "5eb7809b-298f-5c40-9ba1-8b7895bcf945",
-   "latitude": 7.3422,
+   "latitude": 7.3407,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 134.4772,
+   "longitude": 134.4507,
    "name": "Chandelier Cave",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Koror_Island",
+    "https://www.openstreetmap.org/node/4031041873",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -6741,15 +6741,15 @@
    "area": "Tulum",
    "countryCode": "MX",
    "id": "d507210a-d0e4-554c-8480-ecd70a9ce975",
-   "latitude": 20.2147,
+   "latitude": 20.2466,
    "lists": [
     "natgeo21"
    ],
-   "longitude": -87.4289,
+   "longitude": -87.4641,
    "name": "Gran Cenote",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Tulum",
+    "https://www.openstreetmap.org/node/976101133",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
    ],
    "state": "Quintana Roo",
@@ -6873,15 +6873,15 @@
    "area": "Ari Atoll",
    "countryCode": "MV",
    "id": "9ce8096e-622c-5305-b762-93c11def0697",
-   "latitude": 3.8643,
+   "latitude": 3.5588,
    "lists": [
     "natgeo21"
    ],
-   "longitude": 72.8339,
+   "longitude": 72.923,
    "name": "Kuda Rah Thila",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Ari_Atoll",
+    "https://www.openstreetmap.org/node/8584302416",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
    ],
    "state": "",

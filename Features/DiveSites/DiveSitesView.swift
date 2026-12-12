@@ -33,7 +33,7 @@ struct DiveSitesView: View {
                 if query.isEmpty, !registry.lists.isEmpty {
                     Section {
                     } footer: {
-                        Text("Sites from \(registry.lists.map(\.title).formatted(.list(type: .and))). Pins come from Wikipedia and Wikidata; some mark the island or area rather than the exact spot.")
+                        Text("Sites from \(registry.lists.map(\.title).formatted(.list(type: .and))). Pins come from OpenStreetMap (© OpenStreetMap contributors), Wikipedia and Wikidata; some mark the island or area rather than the exact spot.")
                     }
                 }
             }

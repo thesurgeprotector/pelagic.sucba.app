@@ -33,13 +33,18 @@ The site page's photo slider loads free-licence photos from Wikimedia Commons wh
 
 ## Pins
 
-Every pin comes from the Wikipedia or Wikidata coordinates named in `pin_source`, checked 2026-12-11; none are typed from memory. `pin` says how close it is:
+Every pin comes from the source named in `pin_source`; none are typed from memory. Serge chose OpenStreetMap first, Wikipedia/Wikidata as fallback (2026-12-12), after pins landed on land (Point Lobos) or in port (Eureka Oil Platform).
 
-- `site`: the site's own coordinates (a wreck, a named reef, a blue hole).
+- `osm:node/…`, `osm:way/…` or `osm:relation/…`: a mapped dive spot, wreck, reef, pass or platform in OpenStreetMap, found by name with Nominatim near the old pin and checked by hand (49 sites, 2026-12-12). OpenStreetMap data is ODbL: the app credits "Pin: OpenStreetMap" and "© OpenStreetMap contributors" on every site page that uses one, and on the site list.
+- Otherwise an English Wikipedia title or a Wikidata id (checked 2026-12-11).
+
+`pin` says how close it is:
+
+- `site`: the dive's own coordinates (a wreck, a named reef or pass, a blue hole, the Eureka platform).
 - `nearby`: the island or reef the site is on (Barracuda Point uses Sipadan).
-- `area`: only the town, park or region (Navy Pier uses Exmouth). The site page says so.
+- `area`: only the town, park or region. The site page says so.
 
-Sites with no coordinate source of their own (most named spots on a reef or island) are `nearby` or `area`. A better pin needs a source: replace `latitude`, `longitude`, `pin_source` and set `pin` to `site`.
+Not changed in this pass: whole regions (Raja Ampat, Galápagos, Ross Sea, Tubbataha…) and sites OpenStreetMap has no object for, which keep their Wikipedia pin. Rejected matches: a "Purple Rock" for Hin Muang (wrong place), a different spring for Devil's Eye, land points for Punta Sur, park boundaries for Protea Banks and Aliwal Shoal, and a fjord 50 km from Tasiilaq. A better pin needs a source: replace `latitude`, `longitude`, `pin_source` and set `pin` to `site`.
 
 ## Not yet
 

@@ -41,6 +41,12 @@ select pg_temp.check(
   'list membership and photo searches are seeded');
 
 select pg_temp.check(
+  (select count(*) = 49 from public.dive_sites where sources->>0 like 'https://www.openstreetmap.org/%')
+  and (select pin_precision = 'site' and sources->>0 = 'https://www.openstreetmap.org/node/369170149'
+         from public.dive_sites where name = 'Eureka Oil Platform'),
+  'exact pins from OpenStreetMap credit the mapped object, and the Eureka pin sits on the platform');
+
+select pg_temp.check(
   (select pin_precision = 'site' and country_code = 'EG' and 'wreck' = any(site_types)
      from public.dive_sites where id = '4f97dab6-e5c2-5f92-9e99-e7f011f31eb2'),
   'the Thistlegorm row keeps the id the app bundles');

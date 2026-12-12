@@ -29,6 +29,27 @@ struct DiveSiteRegistryTests {
         }
     }
 
+    /// Pins come from OpenStreetMap, Wikipedia or Wikidata, and the first
+    /// source names which. Exact OpenStreetMap spots sit on the dive, not the shore.
+    @Test func pinsComeFromOpenStreetMapWikipediaOrWikidata() throws {
+        #expect(registry.sites.allSatisfy { $0.pinSource != nil })
+        #expect(registry.sites.filter { $0.pinSource == .openStreetMap }.count == 49)
+        let eureka = try #require(registry.sites.first { $0.name == "Eureka Oil Platform" })
+        #expect(eureka.pinSource == .openStreetMap && eureka.pin == .site)
+        #expect(eureka.sources.first == "https://www.openstreetmap.org/node/369170149")
+        #expect(abs(eureka.latitude - 33.5639) < 0.001 && abs(eureka.longitude - -118.1184) < 0.001)
+        let thistlegorm = try #require(registry.sites.first { $0.name == "SS Thistlegorm" })
+        #expect(thistlegorm.pinSource == .openStreetMap && thistlegorm.pin == .site)
+    }
+
+    @Test func pinSourceIsReadFromTheURL() {
+        #expect(PinSource(url: "https://www.openstreetmap.org/way/129894734") == .openStreetMap)
+        #expect(PinSource(url: "https://en.wikipedia.org/wiki/Silfra") == .wikipedia)
+        #expect(PinSource(url: "https://www.wikidata.org/wiki/Q49374579") == .wikidata)
+        #expect(PinSource(url: "https://example.com/pin") == nil)
+        #expect(PinSource(url: "not a url") == nil)
+    }
+
     /// The same formula as the generator script and the Supabase seed, so
     /// every platform links a dive to the same site.
     @Test func idsAreUUIDv5OfCountryAndName() {
