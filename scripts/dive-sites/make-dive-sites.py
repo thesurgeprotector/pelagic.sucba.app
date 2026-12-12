@@ -10,7 +10,8 @@
 #   pin_source    whose coordinates the pin uses: an OpenStreetMap object
 #                 ("osm:node/123", "osm:way/123" or "osm:relation/123"; ODbL,
 #                 credited in the app), an English Wikipedia title, or a
-#                 Wikidata id (Q...)
+#                 Wikidata id (Q...), or an https page that publishes the
+#                 coordinates (a wreck record, reef list or dive site guide)
 #   types         ";"-separated SiteType raw values (PelagicKit DiveSiteRegistry.swift);
 #                 may be empty when no source says what kind of dive it is
 #   photo_search  Wikimedia Commons search for the site's photo slider, checked
@@ -81,6 +82,9 @@ def source_url(ref):
         if kind not in ("node", "way", "relation") or not number.isdigit():
             sys.exit(f"bad OpenStreetMap pin source {ref!r}")
         return f"https://www.openstreetmap.org/{kind}/{number}"
+    if ref.startswith("https://"):
+        if any(c.isspace() for c in ref): sys.exit(f"bad pin source URL {ref!r}")
+        return ref
     if ref.startswith("Q") and ref[1:].isdigit():
         return f"https://www.wikidata.org/wiki/{ref}"
     return "https://en.wikipedia.org/wiki/" + quote(ref.replace(" ", "_"), safe="(),'_")

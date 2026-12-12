@@ -40,6 +40,12 @@ struct DiveSiteRegistryTests {
             let site = try #require(registry.sites.first { $0.name == name })
             #expect(site.pin == .area)
         }
+        // Published coordinates: NOAA's wreck record for the Caribsea.
+        let caribsea = try #require(registry.sites.first { $0.name == "Caribsea" })
+        #expect(caribsea.pin == .site && caribsea.pinSource == .published)
+        #expect(caribsea.sources.first == "https://www.monitor.noaa.gov/shipwrecks/caribsea.html")
+        #expect(PinSource(url: "https://www.padi.com/dive-site/mexico/punta-sur/") == .published)
+        #expect(PinSource(url: "http://example.com/") == nil)
         // Deacon's Reef: dived from Lauadi village, no published spot.
         let deacons = try #require(registry.sites.first { $0.name == "Deacon's Reef" })
         #expect(deacons.pin == .nearby && deacons.pinSource == .openStreetMap)

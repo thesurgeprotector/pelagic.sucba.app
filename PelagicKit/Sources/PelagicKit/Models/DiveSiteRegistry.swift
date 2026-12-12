@@ -363,13 +363,16 @@ public struct SiteList: Codable, Sendable, Equatable, Hashable, Identifiable {
 /// any screen that shows such a pin credits "© OpenStreetMap contributors".
 public enum PinSource: String, Sendable, Equatable {
     case openStreetMap, wikipedia, wikidata
+    /// A page that publishes the site's coordinates: a wreck record, a park
+    /// or county reef list, or a dive site guide (2026-12-12).
+    case published
 
     public init?(url: String) {
-        guard let host = URL(string: url)?.host()?.lowercased() else { return nil }
+        guard let parsed = URL(string: url), parsed.scheme == "https", let host = parsed.host()?.lowercased() else { return nil }
         if host == "www.openstreetmap.org" || host == "openstreetmap.org" { self = .openStreetMap }
         else if host.hasSuffix("wikipedia.org") { self = .wikipedia }
         else if host.hasSuffix("wikidata.org") { self = .wikidata }
-        else { return nil }
+        else { self = .published }
     }
 
     public static let openStreetMapAttribution = "© OpenStreetMap contributors"

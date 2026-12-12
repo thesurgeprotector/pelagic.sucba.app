@@ -25,7 +25,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 24,Sodwana Bay,iSimangaliso Wetland Park,KwaZulu-Natal,ZA,-27.5333,32.6833,area,Sodwana Bay,reef,,
 25,Castle Rock,Komodo National Park,East Nusa Tenggara,ID,-8.5433,119.4894,area,Komodo National Park,reef;pelagics,,
 26,Manta Reef,Tofo,Inhambane,MZ,-23.8556,35.5333,area,Tofo,reef;pelagics,,scubadiving100:54
-27,Sha'ab Rumi South,Port Sudan,Red Sea,SD,19.6019,37.2075,area,Port Sudan,reef,,
+27,Sha'ab Rumi South,Port Sudan,Red Sea,SD,19.9288,37.4132,nearby,Continental Shelf Station Two,reef,,
 28,Maaya Thila,Ari Atoll,,MV,4.0914,72.8620,site,osm:node/8584458555,pinnacle;marine_park,,
 29,Blue Hole (Dahab),Dahab,South Sinai,EG,28.5723,34.5374,site,osm:node/663869869,blue_hole,,
 30,Verde Island Drop Off,Verde Island Passage,Batangas,PH,13.5500,121.0833,nearby,Verde Island,wall,,
@@ -48,7 +48,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 47,Batu Bolong,Komodo National Park,East Nusa Tenggara,ID,-8.5369,119.6140,site,osm:way/1337519113,reef,,
 48,Puerto Galera,Mindoro,Oriental Mindoro,PH,13.5000,120.9542,area,Puerto Galera,reef,,
 49,Mnemba Island,Zanzibar,,TZ,-5.8206,39.3839,nearby,Mnemba Island,reef,,
-50,Punta Sur (Devil's Throat),Cozumel,Quintana Roo,MX,20.4200,-86.9200,area,Cozumel,wall;cave,,
+50,Punta Sur (Devil's Throat),Cozumel,Quintana Roo,MX,20.3060,-87.0257,site,https://www.padi.com/dive-site/mexico/punta-sur/,wall;cave,,
 51,Scotts Head Pinnacle,Soufrière-Scotts Head Marine Reserve,,DM,15.2125,-61.3667,nearby,"Scotts Head, Dominica",pinnacle,,
 52,Fish Rock Cave,South West Rocks,New South Wales,AU,-30.9318,153.1012,site,Q21942326,cave,,
 53,The Boiler,"San Benedicto Island, Revillagigedo Islands",Colima,MX,19.3044,-110.8144,nearby,Isla San Benedicto,pinnacle;pelagics,,
@@ -103,7 +103,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Eureka Oil Platform,San Pedro Bay,California,US,33.5639,-118.1184,site,osm:node/369170149,pier,,scubadiving100:2
 ,Point Lobos,"Whalers Cove, Point Lobos",California,US,36.5194,-121.9386,site,Q49374579,marine_park,,scubadiving100:3
 ,SS Lord Strathcona,Bell Island,Newfoundland and Labrador,CA,47.5882,-52.9681,site,osm:node/9802778110,wreck,,scubadiving100:4
-,Caribsea,Cape Lookout,North Carolina,US,34.6053,-76.5361,area,Cape Lookout (North Carolina),wreck,,scubadiving100:6
+,Caribsea,Cape Lookout,North Carolina,US,34.6069,-76.3141,site,https://www.monitor.noaa.gov/shipwrecks/caribsea.html,wreck,,scubadiving100:6
 ,Jana's Wreck,Lake Erie,Ontario,CA,42.2,-81.2,area,Lake Erie,wreck;fresh_water,,scubadiving100:7
 ,First Cathedral,Lanai,Hawaii,US,20.825,-156.92,nearby,Lanai,cave,,scubadiving100:8
 ,"Hussar Point, Browning Pass",Port Hardy,British Columbia,CA,50.7244,-127.4981,area,Port Hardy,,,scubadiving100:9
@@ -112,7 +112,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Spiegel Grove,Key Largo,Florida,US,25.0667,-80.3108,site,osm:node/663869445,wreck,,scubadiving100:12
 ,Blue Heron Bridge,Riviera Beach,Florida,US,26.7830,-80.0452,site,osm:way/253927008,,,scubadiving100:13
 ,Devil's Eye,Ginnie Springs,Florida,US,29.836,-82.7,nearby,Ginnie Springs,cave;fresh_water,,scubadiving100:14
-,M/V Castor,Boynton Beach,Florida,US,26.51,-80.0867,area,"Boynton Beach, Florida",wreck,,scubadiving100:15
+,M/V Castor,Boynton Beach,Florida,US,26.4787,-80.0373,site,https://pbcmaps.pbcgov.org/arcgis/rest/services/OpenData/Environment_Open_Data/MapServer/0,wreck,,scubadiving100:15
 ,YO-257,"Waikīkī, Oahu",Hawaii,US,21.2752,-157.8312,area,Waikīkī,wreck,,scubadiving100:16
 ,Cabo Douglas,Fernandina Island,Galápagos,EC,-0.3167,-91.6667,site,osm:node/249409779,,,scubadiving100:18
 ,Sea Lions,Sea of Cortez,,MX,28.0,-112.0,area,Gulf of California,pelagics,,scubadiving100:19
@@ -127,9 +127,9 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Tugboat,Curaçao,,CW,12.0690,-68.8616,site,osm:way/491897956,wreck,,scubadiving100:30
 ,Split Coral Head,Eleuthera,,BS,25.1,-76.1333,nearby,Eleuthera,pelagics,,scubadiving100:32
 ,Cane Bay Wall,St. Croix,,VI,17.732,-64.748,nearby,Q642481,wall,,scubadiving100:33
-,El Aguila,Roatán,Bay Islands,HN,16.3833,-86.4,nearby,Roatán,wreck,,scubadiving100:34
+,El Aguila,Roatán,Bay Islands,HN,16.3275,-86.5790,site,https://padi.com/dive-site/honduras/el-aguila,wreck,,scubadiving100:34
 ,Blue Bead Hole,St. Eustatius,,BQ,17.495,-62.975,nearby,Sint Eustatius,,,scubadiving100:35
-,Margate Bay,Bonaire,,BQ,12.2,-68.25,nearby,Bonaire,,,scubadiving100:36
+,Margate Bay,Bonaire,,BQ,12.0517,-68.2723,site,https://www.padi.com/dive-site/bonaire/margate-bay-2/,,,scubadiving100:36
 ,Winter Wonderland,Belize,,BZ,17.0667,-88.7,area,Belize,cave,,scubadiving100:37
 ,MUSA Underwater Museum,Cancún,Quintana Roo,MX,21.2009,-86.7255,site,osm:way/708312807,,,scubadiving100:38
 ,Cedar Pass,Cozumel,Quintana Roo,MX,20.42,-86.92,nearby,Cozumel,,,scubadiving100:39
@@ -137,7 +137,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Chac Mool Cenote,Riviera Maya,Quintana Roo,MX,20.5132,-87.2470,site,osm:way/493566400,cenote,,scubadiving100:41
 ,USS Kittiwake,Grand Cayman,,KY,19.3621,-81.4014,site,osm:node/8817882426,wreck,,scubadiving100:42
 ,Salt Pier,Bonaire,,BQ,12.0830,-68.2828,site,osm:way/438308251,pier,,scubadiving100:43
-,MV Captain Keith Tibbetts,Cayman Brac,,KY,19.72,-79.8,nearby,Cayman Brac,wreck,,scubadiving100:44
+,MV Captain Keith Tibbetts,Cayman Brac,,KY,19.6935,-79.8877,nearby,https://www.explorecayman.com/mv-captain-keith-tibbetts,wreck,,scubadiving100:44
 ,RMS Rhone,Salt Island,,VG,18.3689,-64.5346,site,osm:node/302028648,wreck,,scubadiving100:45
 ,Sperm Whales,Dominica,,DM,15.4167,-61.3333,area,Dominica,pelagics,,scubadiving100:46
 ,Ben's Cave,Grand Bahama,,BS,26.6054,-78.4018,site,osm:node/658939634,cave,,scubadiving100:47

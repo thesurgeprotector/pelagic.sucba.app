@@ -187,6 +187,9 @@ struct DiveSiteDetailView: View {
             case .openStreetMap: return String(localized: "Pin: OpenStreetMap")
             case .wikipedia: return String(localized: "Pin: Wikipedia")
             case .wikidata: return String(localized: "Pin: Wikidata")
+            case .published:
+                let host = URL(string: source)?.host().map { $0.replacingOccurrences(of: "www.", with: "") } ?? source
+                return String(localized: "Pin: \(host)")
             case nil: break
             }
         }

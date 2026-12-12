@@ -1493,15 +1493,15 @@
     "waterTempMinC": 24
    },
    "id": "85439869-7ece-5292-8c4e-355c4f56629d",
-   "latitude": 19.6019,
+   "latitude": 19.9288,
    "lists": [
     "top100"
    ],
-   "longitude": 37.2075,
+   "longitude": 37.4132,
    "name": "Sha'ab Rumi South",
-   "pin": "area",
+   "pin": "nearby",
    "sources": [
-    "https://en.wikipedia.org/wiki/Port_Sudan",
+    "https://en.wikipedia.org/wiki/Continental_Shelf_Station_Two",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Red Sea",
@@ -2697,15 +2697,15 @@
     "summary": "Cozumel's southern wall with large deep passages, a chamber called the Cathedral, and the Devil's Throat: a long, winding swim-through that narrows as it descends."
    },
    "id": "28ded88c-8ebe-5fca-aa4f-60eb13e6d669",
-   "latitude": 20.42,
+   "latitude": 20.306,
    "lists": [
     "top100"
    ],
-   "longitude": -86.92,
+   "longitude": -87.0257,
    "name": "Punta Sur (Devil's Throat)",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Cozumel",
+    "https://www.padi.com/dive-site/mexico/punta-sur/",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Quintana Roo",
@@ -5358,15 +5358,15 @@
     "waterTempMaxC": 27
    },
    "id": "c97629c6-7e6d-5c7f-b721-fde9a27a4a22",
-   "latitude": 34.6053,
+   "latitude": 34.6069,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -76.5361,
+   "longitude": -76.3141,
    "name": "Caribsea",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Cape_Lookout_(North_Carolina)",
+    "https://www.monitor.noaa.gov/shipwrecks/caribsea.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "North Carolina",
@@ -5812,15 +5812,15 @@
     "summary": "Dutch freighter seized with a cocaine cargo and sunk as an artificial reef off Boynton Beach in 2001, home year-round to goliath groupers, with over 100 gathering for the spawning aggregation around late September."
    },
    "id": "b9e89ba0-163b-5827-a25f-827993ca2be8",
-   "latitude": 26.51,
+   "latitude": 26.4787,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -80.0867,
+   "longitude": -80.0373,
    "name": "M/V Castor",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Boynton_Beach,_Florida",
+    "https://pbcmaps.pbcgov.org/arcgis/rest/services/OpenData/Environment_Open_Data/MapServer/0",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Florida",
@@ -6498,15 +6498,15 @@
     "summary": "A ship 70 m long sunk off Sandy Bay, Roatán, by Anthony's Key Resort and broken into three pieces by Hurricane Mitch in 1998."
    },
    "id": "840737cf-2f94-5cfb-8891-023eb3ce4916",
-   "latitude": 16.3833,
+   "latitude": 16.3275,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -86.4,
+   "longitude": -86.579,
    "name": "El Aguila",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Roat%C3%A1n",
+    "https://padi.com/dive-site/honduras/el-aguila",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Bay Islands",
@@ -6583,15 +6583,15 @@
     "visibilityMinMeters": 10
    },
    "id": "bd6b6202-08db-53ee-a8e9-86672d153684",
-   "latitude": 12.2,
+   "latitude": 12.0517,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -68.25,
+   "longitude": -68.2723,
    "name": "Margate Bay",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Bonaire",
+    "https://www.padi.com/dive-site/bonaire/margate-bay-2/",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -6919,15 +6919,15 @@
     "summary": "A Russian destroyer about 100 m long, bought from Cuba and sunk off Cayman Brac in 1996, broken by Hurricane Ivan in 2004 and storms in 2017, with barracuda and groupers in the hull."
    },
    "id": "853efc12-5d3f-5cc4-9653-b1bbbcc3374f",
-   "latitude": 19.72,
+   "latitude": 19.6935,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -79.8,
+   "longitude": -79.8877,
    "name": "MV Captain Keith Tibbetts",
    "pin": "nearby",
    "sources": [
-    "https://en.wikipedia.org/wiki/Cayman_Brac",
+    "https://www.explorecayman.com/mv-captain-keith-tibbetts",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
