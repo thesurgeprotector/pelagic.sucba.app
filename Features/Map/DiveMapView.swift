@@ -81,12 +81,12 @@ struct DiveMapView: View {
                 MapCircle(center: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude),
                           radius: site.pin.areaRadiusMeters ?? 3_000)
                     .foregroundStyle(.orange.opacity(0.18))
-                    .stroke(.orange.opacity(0.8), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                    .stroke(.orange.opacity(0.8), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round, dash: [5, 4]))
             }
             ForEach(SiteOutlineRing.rings(of: sitePins)) { ring in
                 MapPolygon(coordinates: ring.coordinates)
                     .foregroundStyle(.orange.opacity(0.18))
-                    .stroke(.orange.opacity(0.9), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                    .stroke(.orange.opacity(0.9), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round, dash: [5, 4]))
             }
             ForEach(sitePins) { site in
                 Annotation(site.name, coordinate: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude), anchor: .center) {

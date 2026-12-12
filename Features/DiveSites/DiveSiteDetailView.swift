@@ -57,7 +57,7 @@ struct DiveSiteDetailView: View {
                 ForEach(SiteOutlineRing.rings(of: [site])) { ring in
                     MapPolygon(coordinates: ring.coordinates)
                         .foregroundStyle(.orange.opacity(0.22))
-                        .stroke(.orange, style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
+                        .stroke(.orange, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round, dash: [6, 5]))
                 }
             }
             .mapStyle(.hybrid(elevation: .realistic))
@@ -86,7 +86,7 @@ struct DiveSiteDetailView: View {
                     // pin that can land on an island or town (Serge, 2026-12-12).
                     Circle()
                         .fill(.orange.opacity(0.22))
-                        .overlay(Circle().stroke(.orange, style: StrokeStyle(lineWidth: 2, dash: [6, 5])))
+                        .overlay(Circle().stroke(.orange, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round, dash: [6, 5])))
                         .frame(width: 110, height: 110)
                         .accessibilityLabel(Text("\(site.name), exact spot not published"))
                 }
@@ -117,8 +117,8 @@ struct DiveSiteDetailView: View {
         if let bounds = site.outlineBounds {
             let center = CLLocationCoordinate2D(latitude: (bounds.southWest.latitude + bounds.northEast.latitude) / 2,
                                                 longitude: (bounds.southWest.longitude + bounds.northEast.longitude) / 2)
-            let span = MKCoordinateSpan(latitudeDelta: max((bounds.northEast.latitude - bounds.southWest.latitude) * 1.4, 0.01),
-                                        longitudeDelta: max((bounds.northEast.longitude - bounds.southWest.longitude) * 1.4, 0.01))
+            let span = MKCoordinateSpan(latitudeDelta: max((bounds.northEast.latitude - bounds.southWest.latitude) * 1.8, 0.01),
+                                        longitudeDelta: max((bounds.northEast.longitude - bounds.southWest.longitude) * 1.8, 0.01))
             return MKCoordinateRegion(center: center, span: span)
         }
         return MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude),
