@@ -115,6 +115,10 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     /// The mapped shape of a large site (a reef, atoll, island or bay), as
     /// outer rings of coordinates, from OpenStreetMap. Nil draws a circle.
     public var outline: [[Coordinate]]?
+    /// When no shape of the site itself is mapped, the outline is the border
+    /// of the park or marine protected area it lies in, named here. Nil when
+    /// the outline is the site's own shape.
+    public var outlineArea: String?
 
     /// The id of the starter list (`lists`).
     public static let top100 = "top100"
@@ -123,7 +127,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     /// Where the pin's coordinates come from: the first source.
     public var pinSource: PinSource? { sources.first.flatMap(PinSource.init(url:)) }
 
-    public init(id: UUID, name: String, area: String = "", state: String = "", countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil, photoSearch: String? = nil, outline: [[Coordinate]]? = nil) {
+    public init(id: UUID, name: String, area: String = "", state: String = "", countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil, photoSearch: String? = nil, outline: [[Coordinate]]? = nil, outlineArea: String? = nil) {
         self.id = id
         self.name = name
         self.area = area
@@ -138,10 +142,11 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         self.details = details
         self.photoSearch = photoSearch
         self.outline = outline
+        self.outlineArea = outlineArea
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, area, state, countryCode, latitude, longitude, pin, types, sources, lists, details, photoSearch, outline
+        case id, name, area, state, countryCode, latitude, longitude, pin, types, sources, lists, details, photoSearch, outline, outlineArea
     }
 
     public init(from decoder: any Decoder) throws {
@@ -163,6 +168,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         outline = try c.decodeIfPresent([[[Double]]].self, forKey: .outline).map { rings in
             rings.map { ring in ring.compactMap { $0.count == 2 ? Coordinate(latitude: $0[0], longitude: $0[1]) : nil } }
         }.flatMap { $0.isEmpty ? nil : $0 }
+        outlineArea = outline == nil ? nil : try c.decodeIfPresent(String.self, forKey: .outlineArea).flatMap { $0.isEmpty ? nil : $0 }
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -181,6 +187,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         try c.encodeIfPresent(details, forKey: .details)
         try c.encodeIfPresent(photoSearch, forKey: .photoSearch)
         try c.encodeIfPresent(outline?.map { $0.map { [$0.latitude, $0.longitude] } }, forKey: .outline)
+        try c.encodeIfPresent(outlineArea, forKey: .outlineArea)
     }
 
     /// The outline's south-west and north-east corners, for framing a map.

@@ -32,6 +32,9 @@ alter table public.dive_sites
   -- OpenStreetMap, simplified to about 50 m; null draws a circle around
   -- the pin. Divers' submissions can carry one too.
   add column outline       geography(MultiPolygon, 4326),
+  -- When no reef shape is mapped, the outline is the border of the park or
+  -- marine protected area the site lies in; this names it. Null otherwise.
+  add column outline_area  text check (outline_area is null or outline is not null),
   -- URLs backing the pin and the listing.
   add column sources       jsonb not null default '[]'::jsonb check (jsonb_typeof(sources) = 'array'),
   add column verified_on   date;

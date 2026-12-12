@@ -93,7 +93,7 @@ struct DiveSiteDetailView: View {
             }
             .overlay(alignment: .bottomLeading) {
                 if !site.pin.isExact {
-                    Label(site.outline == nil ? LocalizedStringKey("Exact spot not published") : LocalizedStringKey("Outline of the whole site"), systemImage: site.outline == nil ? "scope" : "circle.dashed")
+                    Label(outlineChip, systemImage: site.outline == nil ? "scope" : "circle.dashed")
                         .font(.caption.weight(.semibold))
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
@@ -113,6 +113,14 @@ struct DiveSiteDetailView: View {
     }
 
     /// The site's outline with a margin, else a square around the pin.
+    /// What the shading shows: the site's own shape, the park it lies in
+    /// (a fallback, so say which), or only a rough area.
+    private var outlineChip: LocalizedStringKey {
+        if site.outline == nil { return "Exact spot not published" }
+        if let park = site.outlineArea { return "Outline of \(park)" }
+        return "Outline of the whole site"
+    }
+
     private var headerRegion: MKCoordinateRegion {
         if let bounds = site.outlineBounds {
             let center = CLLocationCoordinate2D(latitude: (bounds.southWest.latitude + bounds.northEast.latitude) / 2,

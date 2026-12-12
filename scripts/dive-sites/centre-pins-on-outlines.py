@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Move each outlined site's pin to the centre of its outline's bounding box
 and point pin_source at the outline's OpenStreetMap object (sites.csv).
+Park borders (outlines with "park") are skipped: those sites keep their pin.
 Run after fetch-outlines.py, then make-dive-sites.py."""
 import csv
 import io
@@ -17,7 +18,7 @@ fields = list(rows[0].keys())
 moved = 0
 for r in rows:
     o = outlines.get(f"{r['country_code']}|{r['name']}")
-    if not o:
+    if not o or "park" in o:
         continue
     pts = [p for ring in o["rings"] for p in ring]
     lats, lons = [p[0] for p in pts], [p[1] for p in pts]

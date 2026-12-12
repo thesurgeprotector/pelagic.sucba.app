@@ -2,7 +2,10 @@
 """Fetch dive site outlines from OpenStreetMap (via Nominatim) into outlines.json.
 
 Input: outline-ids.csv, hand-checked: "CC|Name" -> OpenStreetMap ways/relations
-(W123;R456) whose shape is the site's reef, atoll, island or bay.
+(W123;R456) whose shape is the site's reef, atoll, island or bay. When no such
+shape exists, the border of the park or marine protected area the site lies in
+is the fallback (Serge, 2026-12-12); its name goes in the park column, and the
+app then says the outline is the park's, not the site's.
 Output: outlines.json, read by make-dive-sites.py: outer rings as [lat, lon]
 pairs, simplified by Nominatim to about 0.0004 degrees (~45 m) and rounded to
 4 decimals (~11 m). In multi-part shapes, parts under 6 points (single rocks)
@@ -68,6 +71,8 @@ def main():
             "source": f"osm:{kinds[ids[0][0]]}/{ids[0][1:]}",
             "rings": [ring for i in ids for ring in shapes[i]],
         }
+        if (r.get("park") or "").strip():
+            out[r["key"]]["park"] = r["park"].strip()
     with open(os.path.join(here, "outlines.json"), "w", encoding="utf-8") as f:
         f.write("{\n" + ",\n".join(json.dumps(k, ensure_ascii=False) + ": " + json.dumps(out[k], separators=(",", ":"))
                                     for k in sorted(out)) + "\n}\n")

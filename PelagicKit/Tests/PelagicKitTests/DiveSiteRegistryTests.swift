@@ -54,13 +54,24 @@ struct DiveSiteRegistryTests {
 
     @Test func pinsComeFromOpenStreetMapWikipediaOrWikidata() throws {
         #expect(registry.sites.allSatisfy { $0.pinSource != nil })
-        #expect(registry.sites.filter { $0.pinSource == .openStreetMap }.count == 85)
+        #expect(registry.sites.filter { $0.pinSource == .openStreetMap }.count == 86)
         let eureka = try #require(registry.sites.first { $0.name == "Eureka Oil Platform" })
         #expect(eureka.pinSource == .openStreetMap && eureka.pin == .site)
         #expect(eureka.sources.first == "https://www.openstreetmap.org/node/369170149")
         #expect(abs(eureka.latitude - 33.5639) < 0.001 && abs(eureka.longitude - -118.1184) < 0.001)
         let thistlegorm = try #require(registry.sites.first { $0.name == "SS Thistlegorm" })
         #expect(thistlegorm.pinSource == .openStreetMap && thistlegorm.pin == .site)
+    }
+
+    @Test func parkOutlinesNameThePark() throws {
+        let json = #"{"id":"00000000-0000-0000-0000-000000000002","name":"Sample Wall (placeholder)","countryCode":"ID","latitude":-8.5,"longitude":119.5,"pin":"area","outline":[[[-9,119],[-9,120],[-8,120],[-8,119],[-9,119]]],"outlineArea":"Sample Marine Park (placeholder)"}"#
+        let site = try JSONDecoder().decode(RegistrySite.self, from: Data(json.utf8))
+        #expect(site.outlineArea == "Sample Marine Park (placeholder)")
+        let again = try JSONDecoder().decode(RegistrySite.self, from: JSONEncoder().encode(site))
+        #expect(again.outlineArea == site.outlineArea)
+        // A park name without an outline means nothing and is dropped.
+        let stray = #"{"id":"00000000-0000-0000-0000-000000000003","name":"Sample Spot (placeholder)","countryCode":"ID","latitude":-8.5,"longitude":119.5,"outlineArea":"Sample Marine Park (placeholder)"}"#
+        #expect(try JSONDecoder().decode(RegistrySite.self, from: Data(stray.utf8)).outlineArea == nil)
     }
 
     @Test func outlinesDecodeAsRingsAndFrameTheSite() throws {

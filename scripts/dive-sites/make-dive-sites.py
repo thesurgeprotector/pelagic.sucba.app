@@ -126,8 +126,9 @@ def load_details():
 
 
 def load_outlines():
-    """outlines.json: "CC|Name" -> {"source": "osm:way/123", "rings": [[[lat, lon], ...], ...]}.
-    Outer rings of the site's OpenStreetMap shape, simplified to about 50 m."""
+    """outlines.json: "CC|Name" -> {"source": "osm:way/123", "rings": [[[lat, lon], ...], ...]}
+    and, for a park or protected-area border used as the fallback, "park": its name.
+    Outer rings of the OpenStreetMap shape, simplified to about 50 m."""
     path = os.path.join(here, "outlines.json")
     if not os.path.exists(path):
         return {}
@@ -136,7 +137,8 @@ def load_outlines():
     for key, o in outlines.items():
         def fail(msg):
             sys.exit(f"outlines.json {key}: {msg}")
-        if set(o) != {"source", "rings"}: fail("needs exactly source and rings")
+        if not {"source", "rings"} <= set(o) <= {"source", "rings", "park"}: fail("needs source and rings, and optionally park")
+        if "park" in o and not (isinstance(o["park"], str) and o["park"].strip()): fail("park must be a name")
         if not o["source"].startswith("osm:"): fail("outlines come from OpenStreetMap")
         source_url(o["source"])
         if not o["rings"]: fail("no rings")
@@ -197,13 +199,24 @@ def load():
         if key in outlines:
             o = outlines[key]
             if row["pin"] == "site": fail("a site pin needs no outline")
-            if source_url(row["pin_source"].strip()) != source_url(o["source"]): fail("pin_source must be the outline's OpenStreetMap object")
             pts = [p for ring in o["rings"] for p in ring]
             lats, lons = [p[0] for p in pts], [p[1] for p in pts]
-            # The pin sits at the centre of the outline's bounding box.
-            if abs(lat - (min(lats) + max(lats)) / 2) > 0.0002 or abs(lon - (min(lons) + max(lons)) / 2) > 0.0002:
-                fail("pin must be the centre of the outline")
+            if "park" in o:
+                # A park border is only a fallback: the pin keeps its own
+                # rough spot and source, inside the park, and the park's
+                # OpenStreetMap object is credited as a further source.
+                if not (min(lats) <= lat <= max(lats) and min(lons) <= lon <= max(lons)):
+                    fail("pin must lie inside the park outline")
+                if source_url(o["source"]) not in sites[-1]["sources"]:
+                    sites[-1]["sources"].insert(1, source_url(o["source"]))
+            else:
+                if source_url(row["pin_source"].strip()) != source_url(o["source"]): fail("pin_source must be the outline's OpenStreetMap object")
+                # The pin sits at the centre of the outline's bounding box.
+                if abs(lat - (min(lats) + max(lats)) / 2) > 0.0002 or abs(lon - (min(lons) + max(lons)) / 2) > 0.0002:
+                    fail("pin must be the centre of the outline")
             sites[-1]["outline"] = o["rings"]
+            if "park" in o:
+                sites[-1]["outlineArea"] = o["park"]
             used_outlines.add(key)
         if key in details:
             sites[-1]["details"] = details[key]
@@ -228,7 +241,7 @@ def write_sql(sites, path):
         f"-- Pins from OpenStreetMap (© OpenStreetMap contributors, ODbL), Wikipedia or Wikidata coordinates, checked {CHECKED_ON}.",
         "",
         "insert into public.dive_sites",
-        "  (id, name, location, outline, country_code, region, state_region, pin_precision, site_types, lists, photo_search, details, max_depth_m, sources, verified_on, status, submitted_by)",
+        "  (id, name, location, outline, outline_area, country_code, region, state_region, pin_precision, site_types, lists, photo_search, details, max_depth_m, sources, verified_on, status, submitted_by)",
         "values",
     ]
     values = []
@@ -237,6 +250,7 @@ def write_sql(sites, path):
             sql_text(s["id"]), sql_text(s["name"]),
             f"'SRID=4326;POINT({s['longitude']} {s['latitude']})'",
             ("'SRID=4326;MULTIPOLYGON(" + ",".join("((" + ",".join(f"{p[1]} {p[0]}" for p in ring) + "))" for ring in s["outline"]) + ")'") if "outline" in s else "null",
+            sql_text(s.get("outlineArea")),
             sql_text(s["countryCode"]), sql_text(s["area"]), sql_text(s["state"]),
             sql_text(s["pin"]), "array[" + ", ".join(sql_text(t) for t in s["types"]) + "]::text[]",
             "array[" + ", ".join(sql_text(t) for t in s["lists"]) + "]::text[]",
