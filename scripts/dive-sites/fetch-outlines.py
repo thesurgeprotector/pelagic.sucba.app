@@ -9,7 +9,7 @@ app then says the outline is the park's, not the site's.
 Output: outlines.json, read by make-dive-sites.py: outer rings as [lat, lon]
 pairs, simplified by Nominatim to about 0.0004 degrees (~45 m) and rounded to
 4 decimals (~11 m). In multi-part shapes, parts under 6 points (single rocks)
-are dropped. OpenStreetMap data is ODbL: the app credits it.
+are dropped unless every part is that small. OpenStreetMap data is ODbL: the app credits it.
 
 Then run centre-pins-on-outlines.py and make-dive-sites.py.
 Needs network access to nominatim.openstreetmap.org; one request per second at
@@ -44,7 +44,9 @@ def rings_of(geojson):
         return []
     rings = [[[round(lat, 4), round(lon, 4)] for lon, lat in p[0]] for p in polys]
     if len(rings) > 1:
-        rings = [r for r in rings if len(r) >= 6]
+        # Drop single rocks, but keep every part when all are that simple
+        # (e.g. a park drawn as boxes, like Mu Ko Similan).
+        rings = [r for r in rings if len(r) >= 6] or rings
     for r in rings:
         if r[0] != r[-1]:
             r.append(r[0])
