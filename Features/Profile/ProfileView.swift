@@ -42,6 +42,7 @@ struct ProfileView: View {
                     }
                     accountCard
                     certifications
+                    sitesCard
                     shopsCard
                 }
                 .padding(16)
@@ -146,6 +147,34 @@ struct ProfileView: View {
             }
         }
         .padding(.top, 8)
+    }
+
+    /// My Dive Sites: sites the diver added, and their submissions to the
+    /// public list (Serge, 2026-12-12).
+    private var sitesCard: some View {
+        NavigationLink { MyDiveSitesView() } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "mappin.and.ellipse").font(.title3).foregroundStyle(.tint).frame(width: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("My Dive Sites").font(.headline).foregroundStyle(.primary)
+                    Text(sitesSummary).font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 8)
+    }
+
+    private var sitesSummary: String {
+        _ = env.dives.revision
+        let sites = (try? env.dives.diverSites()) ?? []
+        if sites.isEmpty { return String(localized: "Add your spots, and submit them to the public list") }
+        let inReview = sites.filter { $0.submission?.status == .pending }.count
+        return inReview == 0 ? String(localized: "\(sites.count) saved") : String(localized: "\(sites.count) saved, \(inReview) in review")
     }
 
     /// My Shops and Dive Centers (Serge, 2026-12-10).

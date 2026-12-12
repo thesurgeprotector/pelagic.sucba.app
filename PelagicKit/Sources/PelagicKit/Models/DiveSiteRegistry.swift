@@ -119,6 +119,9 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     /// of the park or marine protected area it lies in, named here. Nil when
     /// the outline is the site's own shape.
     public var outlineArea: String?
+    /// Who submitted the site, for sites divers added (`SiteCredit`). Nil
+    /// for the curated lists' sites, which show no credit line.
+    public var credit: SiteCredit?
 
     /// The id of the starter list (`lists`).
     public static let top100 = "top100"
@@ -127,7 +130,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     /// Where the pin's coordinates come from: the first source.
     public var pinSource: PinSource? { sources.first.flatMap(PinSource.init(url:)) }
 
-    public init(id: UUID, name: String, area: String = "", state: String = "", countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil, photoSearch: String? = nil, outline: [[Coordinate]]? = nil, outlineArea: String? = nil) {
+    public init(id: UUID, name: String, area: String = "", state: String = "", countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil, photoSearch: String? = nil, outline: [[Coordinate]]? = nil, outlineArea: String? = nil, credit: SiteCredit? = nil) {
         self.id = id
         self.name = name
         self.area = area
@@ -143,10 +146,11 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         self.photoSearch = photoSearch
         self.outline = outline
         self.outlineArea = outlineArea
+        self.credit = credit
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, area, state, countryCode, latitude, longitude, pin, types, sources, lists, details, photoSearch, outline, outlineArea
+        case id, name, area, state, countryCode, latitude, longitude, pin, types, sources, lists, details, photoSearch, outline, outlineArea, credit
     }
 
     public init(from decoder: any Decoder) throws {
@@ -169,6 +173,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
             rings.map { ring in ring.compactMap { $0.count == 2 ? Coordinate(latitude: $0[0], longitude: $0[1]) : nil } }
         }.flatMap { $0.isEmpty ? nil : $0 }
         outlineArea = outline == nil ? nil : try c.decodeIfPresent(String.self, forKey: .outlineArea).flatMap { $0.isEmpty ? nil : $0 }
+        credit = try c.decodeIfPresent(SiteCredit.self, forKey: .credit)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -188,6 +193,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         try c.encodeIfPresent(photoSearch, forKey: .photoSearch)
         try c.encodeIfPresent(outline?.map { $0.map { [$0.latitude, $0.longitude] } }, forKey: .outline)
         try c.encodeIfPresent(outlineArea, forKey: .outlineArea)
+        try c.encodeIfPresent(credit, forKey: .credit)
     }
 
     /// The outline's south-west and north-east corners, for framing a map.
@@ -413,11 +419,19 @@ public enum PinSource: String, Sendable, Equatable {
     /// Coordinates the app's own team confirmed ("pelagic:editor/<date>"),
     /// e.g. Serge's fix for Yellow Wall (2026-12-12). Not a link.
     case editor
+    /// The pin of the diver who submitted the site, checked by the team
+    /// when they published it ("pelagic:diver/<date>"). Not a link.
+    case diver
 
     public static let editorPrefix = "pelagic:editor/"
+    public static let diverPrefix = "pelagic:diver/"
+
+    /// Sources that name no web page.
+    public var isLink: Bool { self != .editor && self != .diver }
 
     public init?(url: String) {
         if url.hasPrefix(Self.editorPrefix) { self = .editor; return }
+        if url.hasPrefix(Self.diverPrefix) { self = .diver; return }
         guard let parsed = URL(string: url), parsed.scheme == "https", let host = parsed.host()?.lowercased() else { return nil }
         if host == "www.openstreetmap.org" || host == "openstreetmap.org" { self = .openStreetMap }
         else if host.hasSuffix("wikipedia.org") { self = .wikipedia }

@@ -6,8 +6,10 @@ public struct DiveSiteOption: Sendable, Equatable, Identifiable {
     public enum Origin: Sendable, Equatable {
         /// A site the diver has logged before.
         case pastDive(count: Int)
-        /// A site from the shared registry (later).
+        /// A site from the shared registry.
         case registry
+        /// A site the diver added in Profile > My Dive Sites.
+        case diverSite
     }
 
     public var location: DiveLocation
