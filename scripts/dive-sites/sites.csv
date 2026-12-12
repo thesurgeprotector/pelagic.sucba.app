@@ -23,7 +23,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 22,Aliwal Shoal,Umkomaas,KwaZulu-Natal,ZA,-30.2670,30.8873,site,Aliwal Shoal,reef;marine_park,,natgeo21:21
 23,Ulong Channel,"Ulong Island, Rock Islands",,PW,7.1873,134.3680,nearby,Ulong Island,channel;drift,,
 24,Sodwana Bay,iSimangaliso Wetland Park,KwaZulu-Natal,ZA,-27.5333,32.6833,area,Sodwana Bay,reef,,
-25,Castle Rock,Komodo National Park,East Nusa Tenggara,ID,-8.5433,119.4894,area,Komodo National Park,reef;pelagics,,
+25,Castle Rock,Komodo National Park,East Nusa Tenggara,ID,-8.4289,119.5628,site,https://www.padi.com/ko/dive-site/indonesia/castle-rock/,reef;pelagics,,
 26,Manta Reef,Tofo,Inhambane,MZ,-23.8556,35.5333,area,Tofo,reef;pelagics,,scubadiving100:54
 27,Sha'ab Rumi South,Port Sudan,Red Sea,SD,19.9288,37.4132,nearby,Continental Shelf Station Two,reef,,
 28,Maaya Thila,Ari Atoll,,MV,4.0914,72.8620,site,osm:node/8584458555,pinnacle;marine_park,,
@@ -53,7 +53,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 52,Fish Rock Cave,South West Rocks,New South Wales,AU,-30.9318,153.1012,site,Q21942326,cave,,
 53,The Boiler,"San Benedicto Island, Revillagigedo Islands",Colima,MX,19.3044,-110.8144,nearby,Isla San Benedicto,pinnacle;pelagics,,
 54,Garuae Pass,Fakarava,Tuamotus,PF,-16.0821,-145.7165,site,osm:node/4079423490,pass;drift,,
-55,Cannibal Rock,"Rinca, Komodo National Park",East Nusa Tenggara,ID,-8.7000,119.6800,nearby,Rinca,seamount,"""Cannibal Rock""",
+55,Cannibal Rock,"Rinca, Komodo National Park",East Nusa Tenggara,ID,-8.7914,119.6676,site,https://www.padi.com/ko/dive-site/indonesia/cannibal-rock/,seamount,"""Cannibal Rock""",
 56,Zenobia,Larnaca,,CY,34.8972,33.6576,site,osm:node/5021578905,wreck,Zenobia wreck,
 57,Wakatobi,Wakatobi National Park,Southeast Sulawesi,ID,-5.7000,124.0000,area,Wakatobi National Park,reef;marine_park,,scubadiving100:84
 58,Sangalaki Island,Derawan Islands,East Kalimantan,ID,2.0856,118.3997,nearby,Q19731182,pelagics,,
@@ -105,7 +105,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,SS Lord Strathcona,Bell Island,Newfoundland and Labrador,CA,47.5882,-52.9681,site,osm:node/9802778110,wreck,,scubadiving100:4
 ,Caribsea,Cape Lookout,North Carolina,US,34.6069,-76.3141,site,https://www.monitor.noaa.gov/shipwrecks/caribsea.html,wreck,,scubadiving100:6
 ,Jana's Wreck,Lake Erie,Ontario,CA,42.2,-81.2,area,Lake Erie,wreck;fresh_water,,scubadiving100:7
-,First Cathedral,Lanai,Hawaii,US,20.825,-156.92,nearby,Lanai,cave,,scubadiving100:8
+,First Cathedral,Lanai,Hawaii,US,20.7341,-156.8879,site,https://www.padi.com/ko/dive-site/amerika-habjunggug-usa/first-cathedrals/,cave,,scubadiving100:8
 ,"Hussar Point, Browning Pass",Port Hardy,British Columbia,CA,50.7244,-127.4981,area,Port Hardy,,,scubadiving100:9
 ,SS Cedarville,Straits of Mackinac,Michigan,US,45.7873,-84.6708,site,osm:node/663869532,wreck;fresh_water,,scubadiving100:10
 ,Bonne Terre Mine,Bonne Terre,Missouri,US,37.9229,-90.5514,site,osm:node/8110432645,fresh_water,,scubadiving100:11
@@ -148,10 +148,10 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Baixa do Ambrósio,Santa Maria Island,Azores,PT,36.9747,-25.0947,nearby,Santa Maria Island,,,scubadiving100:52
 ,SMS Kronprinz Wilhelm,"Scapa Flow, Orkney",Scotland,GB,58.8942,-3.1631,site,osm:node/663869632,wreck,,scubadiving100:53
 ,Al-Hallaniyah Island,Hallaniyat Islands,Dhofar,OM,17.5144,56.0247,nearby,Al-Hallaniyah,,,scubadiving100:56
-,Tulsamerican,Vis,Split-Dalmatia,HR,43.0425,16.1525,nearby,Vis (island),wreck,,scubadiving100:57
+,Tulsamerican,Vis,Split-Dalmatia,HR,43.0377,16.2684,nearby,https://www.padi.com/dive-site/croatia/wreck-b-24-liberator,wreck,,scubadiving100:57
 ,Andenes Fjord,Andenes,Nordland,NO,69.3144,16.1194,area,Andenes,,,scubadiving100:58
 ,Orda Cave,Orda,Perm Krai,RU,57.182,56.8881,site,Orda Cave,cave;fresh_water,,scubadiving100:59
-,Constandis,Limassol,,CY,34.6747,33.0442,area,Limassol,wreck,,scubadiving100:61
+,Constandis,Limassol,,CY,34.6450,33.0330,site,Constandis (wreck),wreck,,scubadiving100:61
 ,Miller's Point,Simon's Town,Western Cape,ZA,-34.2304,18.4765,nearby,osm:node/262721381,,,scubadiving100:62
 ,The Rapadura,Tenerife,Canary Islands,ES,28.2686,-16.6056,area,Tenerife,,,scubadiving100:63
 ,St Michael's Mount,Cornwall,England,GB,50.116,-5.4772,nearby,St Michael's Mount,,,scubadiving100:64
@@ -191,6 +191,6 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Galápagos Islands,Galápagos Islands,Galápagos,EC,-0.5,-90.5,site,Galápagos Islands,,,natgeo21:13
 ,Bonaire National Marine Park,Bonaire,,BQ,12.1717,-68.2937,site,Bonaire National Marine Park,marine_park,,natgeo21:14
 ,Barkley Sound,Vancouver Island,British Columbia,CA,48.8989,-125.2744,site,Barkley Sound,,,natgeo21:15
-,Tiger Beach,Grand Bahama,,BS,26.65,-78.3167,area,Q866345,pelagics,,natgeo21:16
+,Tiger Beach,Grand Bahama,,BS,26.9710,-79.1098,site,https://padi.com/dive-site/bahamas/tiger-beach,pelagics,,natgeo21:16
 ,Kuda Rah Thila,Ari Atoll,,MV,3.5588,72.9230,site,osm:node/8584302416,,,natgeo21:17
 ,John Pennekamp Coral Reef State Park,Key Largo,Florida,US,25.12,-80.405,site,John Pennekamp Coral Reef State Park,marine_park,,natgeo21:19

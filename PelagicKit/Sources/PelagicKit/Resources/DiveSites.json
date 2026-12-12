@@ -1380,15 +1380,15 @@
     "waterTempMinC": 25
    },
    "id": "d41e59e2-987b-5abb-becf-d08c7051a4ec",
-   "latitude": -8.5433,
+   "latitude": -8.4289,
    "lists": [
     "top100"
    ],
-   "longitude": 119.4894,
+   "longitude": 119.5628,
    "name": "Castle Rock",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Komodo_National_Park",
+    "https://www.padi.com/ko/dive-site/indonesia/castle-rock/",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "East Nusa Tenggara",
@@ -2975,16 +2975,16 @@
     "waterTempMinC": 20
    },
    "id": "5a57c9b9-9876-5e72-ae49-4e9d209c6641",
-   "latitude": -8.7,
+   "latitude": -8.7914,
    "lists": [
     "top100"
    ],
-   "longitude": 119.68,
+   "longitude": 119.6676,
    "name": "Cannibal Rock",
    "photoSearch": "\"Cannibal Rock\"",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Rinca",
+    "https://www.padi.com/ko/dive-site/indonesia/cannibal-rock/",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "East Nusa Tenggara",
@@ -5453,15 +5453,15 @@
     "visibilityMinMeters": 24
    },
    "id": "3af84514-b895-5da9-9fd2-2164587583c8",
-   "latitude": 20.825,
+   "latitude": 20.7341,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -156.92,
+   "longitude": -156.8879,
    "name": "First Cathedral",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Lanai",
+    "https://www.padi.com/ko/dive-site/amerika-habjunggug-usa/first-cathedrals/",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Hawaii",
@@ -7407,15 +7407,15 @@
     "summary": "The B-24 Liberator thought to be the Tulsamerican, the last B-24J built in Tulsa, which ran out of fuel and ditched off Vis in December 1944; it lies upside down on the sand with its wings spread."
    },
    "id": "280f136b-6860-5909-978c-6e55059c6e7c",
-   "latitude": 43.0425,
+   "latitude": 43.0377,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 16.1525,
+   "longitude": 16.2684,
    "name": "Tulsamerican",
    "pin": "nearby",
    "sources": [
-    "https://en.wikipedia.org/wiki/Vis_(island)",
+    "https://www.padi.com/dive-site/croatia/wreck-b-24-liberator",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Split-Dalmatia",
@@ -7536,15 +7536,15 @@
     "summary": "A Soviet-built bottom trawler from 1989 sunk off Limassol in February 2014 as a dive site, at the same time as the passenger ship Lady Thetis nearby."
    },
    "id": "461af645-9a6c-55b1-b642-3342069b9170",
-   "latitude": 34.6747,
+   "latitude": 34.645,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 33.0442,
+   "longitude": 33.033,
    "name": "Constandis",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Limassol",
+    "https://en.wikipedia.org/wiki/Constandis_(wreck)",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -9199,15 +9199,15 @@
     "yearRound": true
    },
    "id": "7be694f4-9474-5233-8150-97cea92816f2",
-   "latitude": 26.65,
+   "latitude": 26.971,
    "lists": [
     "natgeo21"
    ],
-   "longitude": -78.3167,
+   "longitude": -79.1098,
    "name": "Tiger Beach",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://www.wikidata.org/wiki/Q866345",
+    "https://padi.com/dive-site/bahamas/tiger-beach",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
    ],
    "state": "",
