@@ -69,7 +69,9 @@ struct DiveSiteDetailView: View {
             }
             .frame(height: 220)
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-            SitePhotoCarousel(site: site)
+            if let photos = SitePhotoSource(site: site) {
+                SitePhotoCarousel(site: site, source: photos)
+            }
             Text(site.name).font(.largeTitle.bold())
             Text(site.placeDescription()).font(.subheadline).foregroundStyle(.secondary)
             listBadges

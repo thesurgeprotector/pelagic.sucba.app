@@ -18,8 +18,8 @@ alter table public.dive_sites
   -- (Scuba Diving magazine), 'natgeo21' (National Geographic). See
   -- docs/dive-sites.md.
   add column lists         text[] not null default '{}',
-  -- Wikimedia Commons search for the site page's photo slider. Null means
-  -- photos geotagged near the pin. Photos are fetched when the page opens,
+  -- Wikimedia Commons search for the site page's photo slider. Checked by hand
+  -- to return photos of the dive itself; null means no photos. Photos are fetched when the page opens,
   -- never stored.
   add column photo_search  text,
   -- Description, access, best months, level, specialties, depth, water

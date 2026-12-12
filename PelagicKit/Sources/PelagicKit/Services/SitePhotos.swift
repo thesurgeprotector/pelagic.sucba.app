@@ -3,20 +3,19 @@ import Foundation
 /// Where a dive site's photo slider looks for pictures. Photos come from
 /// Wikimedia Commons (free licences) while the page is open and are never
 /// stored by the app (Serge, 2026-12-12).
+///
+/// Only photos of the dive itself: a site gets a slider only when it has a
+/// Commons search checked by hand to return photos of that site. Photos
+/// merely taken nearby (land, towns, aerials) are not used (Serge,
+/// 2026-12-12). Divers' own uploads will join later.
 public enum SitePhotoSource: Sendable, Equatable {
     /// A Commons file search picked for the site (`RegistrySite.photoSearch`).
     case search(String)
-    /// Photos geotagged within `radiusMeters` of the pin.
-    case nearby(Coordinate, radiusMeters: Int)
 
-    /// The site's own search when it has one, otherwise photos near its pin:
-    /// 5 km around a site or island pin, 10 km (Commons' widest) around an area pin.
-    public init(site: RegistrySite) {
-        if let search = site.photoSearch, !search.isEmpty {
-            self = .search(search)
-        } else {
-            self = .nearby(site.coordinate, radiusMeters: site.pin == .area ? 10_000 : 5_000)
-        }
+    /// The site's checked search, or nil: no slider.
+    public init?(site: RegistrySite) {
+        guard let search = site.photoSearch?.trimmingCharacters(in: .whitespaces), !search.isEmpty else { return nil }
+        self = .search(search)
     }
 }
 
@@ -71,21 +70,13 @@ public enum CommonsPhotos {
                 .init(name: "gsrnamespace", value: "6"),
                 .init(name: "gsrlimit", value: String(limit)),
             ]
-        case .nearby(let point, let radius):
-            items += [
-                .init(name: "generator", value: "geosearch"),
-                .init(name: "ggscoord", value: "\(point.latitude)|\(point.longitude)"),
-                .init(name: "ggsradius", value: String(min(max(radius, 10), 10_000))),
-                .init(name: "ggsnamespace", value: "6"),
-                .init(name: "ggslimit", value: String(limit)),
-            ]
         }
         var components = URLComponents(url: apiURL, resolvingAgainstBaseURL: false)!
         components.queryItems = items
         return components.url!
     }
 
-    /// Commons' own page for browsing more: the search, or photos near the pin.
+    /// Commons' own page for browsing more of the search.
     public static func browseURL(for source: SitePhotoSource) -> URL {
         switch source {
         case .search(let text):
@@ -96,8 +87,6 @@ public enum CommonsPhotos {
                 .init(name: "search", value: text),
             ]
             return components.url!
-        case .nearby(let point, _):
-            return URL(string: "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/\(point.latitude),\(point.longitude)")!
         }
     }
 
@@ -114,7 +103,7 @@ public enum CommonsPhotos {
             .sorted { ($0.element.index ?? $0.offset) < ($1.element.index ?? $1.offset) }
             .map(\.element)
         return pages.compactMap { page in
-            guard !isSpaceOrSatelliteImage(page.title),
+            guard !isSpaceOrSatelliteImage(page.title), !isMapOrDiagram(page.title),
                   let info = page.imageinfo?.first,
                   let mime = info.mime, photoTypes.contains(mime),
                   let thumb = info.thumburl.flatMap(URL.init(string:)),
@@ -134,6 +123,12 @@ public enum CommonsPhotos {
     /// They aren't dive photos, so the slider skips them (Mac test, round 6).
     public static func isSpaceOrSatelliteImage(_ title: String) -> Bool {
         title.range(of: #"\bISS-?\d|\bSTS-?\d|\bPIA\d|Sentinel-?\d|Landsat|MODIS|ASTER\)|Terra \(|Aqua \(|from space|from orbit|satellite|Space Station|Expedition \d"#,
+                    options: [.regularExpression, .caseInsensitive]) != nil
+    }
+
+    /// Maps and diagrams of a site are not photos of the dive.
+    public static func isMapOrDiagram(_ title: String) -> Bool {
+        title.range(of: #"\bmaps?\b|\bkarte\b|\bmapa\b|\bcarte\b|sch[ée]ma|diagram|\bchart\b"#,
                     options: [.regularExpression, .caseInsensitive]) != nil
     }
 

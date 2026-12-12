@@ -56,14 +56,23 @@ struct SitePhotosTests {
         #expect(CommonsPhotos.plainText("  Plain   name ") == "Plain name")
     }
 
-    @Test func sourceFollowsTheSite() {
-        let point = Coordinate(latitude: 10, longitude: 120)
+    /// Only a site with a checked search gets a slider: no photos "near
+    /// the pin" (Serge, 2026-12-12).
+    @Test func onlySitesWithACheckedSearchGetPhotos() {
         let searched = RegistrySite(id: UUID(), name: "Sample Reef (placeholder)", countryCode: "PH", latitude: 10, longitude: 120, photoSearch: "\"Sample Reef\"")
         #expect(SitePhotoSource(site: searched) == .search("\"Sample Reef\""))
-        let island = RegistrySite(id: UUID(), name: "Sample Island (placeholder)", countryCode: "PH", latitude: 10, longitude: 120, pin: .nearby)
-        #expect(SitePhotoSource(site: island) == .nearby(point, radiusMeters: 5_000))
-        let town = RegistrySite(id: UUID(), name: "Sample Town (placeholder)", countryCode: "PH", latitude: 10, longitude: 120, pin: .area)
-        #expect(SitePhotoSource(site: town) == .nearby(point, radiusMeters: 10_000))
+        let unsearched = RegistrySite(id: UUID(), name: "Sample Island (placeholder)", countryCode: "PH", latitude: 10, longitude: 120, pin: .nearby)
+        #expect(SitePhotoSource(site: unsearched) == nil)
+        let blank = RegistrySite(id: UUID(), name: "Sample Town (placeholder)", countryCode: "PH", latitude: 10, longitude: 120, photoSearch: "  ")
+        #expect(SitePhotoSource(site: blank) == nil)
+    }
+
+    @Test func mapsAndDiagramsAreSkipped() {
+        #expect(CommonsPhotos.isMapOrDiagram("File:Osprey Reef map.png"))
+        #expect(CommonsPhotos.isMapOrDiagram("File:Roca Partida Karte map.png"))
+        #expect(CommonsPhotos.isMapOrDiagram("File:Schéma Grand trou bleu du Belize.jpg"))
+        #expect(!CommonsPhotos.isMapOrDiagram("File:Manta Ray in Kona, Hawaii.jpg"))
+        #expect(!CommonsPhotos.isMapOrDiagram("File:Mapping the reef (placeholder) diver.jpg"))
     }
 
     @Test func requestsAskForImageInfoInOneCall() throws {
@@ -77,24 +86,17 @@ struct SitePhotosTests {
         #expect(s["prop"] == "imageinfo")
         #expect(s["formatversion"] == "2")
 
-        let near = try #require(URLComponents(url: CommonsPhotos.requestURL(for: .nearby(Coordinate(latitude: 27.8142, longitude: 33.92), radiusMeters: 50_000)), resolvingAgainstBaseURL: false))
-        let n = Dictionary(uniqueKeysWithValues: (near.queryItems ?? []).map { ($0.name, $0.value ?? "") })
-        #expect(n["generator"] == "geosearch")
-        #expect(n["ggscoord"] == "27.8142|33.92")
-        #expect(n["ggsradius"] == "10000") // Commons' widest radius.
     }
 
     @Test func browseLinks() {
         #expect(CommonsPhotos.browseURL(for: .search("Silfra")).absoluteString
                 == "https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=Silfra")
-        #expect(CommonsPhotos.browseURL(for: .nearby(Coordinate(latitude: 1.5, longitude: -2.25), radiusMeters: 5_000)).absoluteString
-                == "https://commons.wikimedia.org/wiki/Special:Nearby#/coord/1.5,-2.25")
     }
 
     @Test func everyBundledSiteHasAPhotoSource() {
         let registry = DiveSiteRegistry.bundled
         let searched = registry.sites.filter { $0.photoSearch != nil }
-        #expect(searched.count >= 60)
+        #expect(searched.count == 29)
         #expect(registry.sites.first { $0.name == "SS Thistlegorm" }?.photoSearch == "Thistlegorm")
     }
 }

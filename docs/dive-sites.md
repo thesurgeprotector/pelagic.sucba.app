@@ -29,7 +29,7 @@ The place on each list stays in the CSV for reference; the app shows only which 
 
 ## Photos
 
-The site page's photo slider loads free-licence photos from Wikimedia Commons while the page is open; nothing is stored (`SitePhotos.swift`). `photo_search` is a Commons file search picked by checking its results by hand (2026-12-12); empty means photos geotagged within 5 km of the pin (10 km for area pins). Each photo shows its author and licence and opens its Commons page.
+The site page's photo slider loads free-licence photos from Wikimedia Commons while the page is open; nothing is stored (`SitePhotos.swift`). Only photos of the dive itself (Serge, 2026-12-12): `photo_search` is a Commons file search checked by hand to return photos of that site (29 sites so far); empty means no slider. Photos merely taken nearby, maps and photos from orbit are not used. Each photo shows its author and licence and opens its Commons page. Divers' own uploads will join later.
 
 ## Pins
 

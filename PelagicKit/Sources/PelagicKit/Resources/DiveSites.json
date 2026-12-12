@@ -375,7 +375,7 @@
    ],
    "longitude": -155.9942,
    "name": "Manta Ray Night Dive (Kona)",
-   "photoSearch": "manta Kona",
+   "photoSearch": "\"Manta Ray\" Kona",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Kailua-Kona,_Hawaii",
@@ -663,7 +663,6 @@
    ],
    "longitude": -91.9986,
    "name": "Darwin Island",
-   "photoSearch": "\"Darwin Island\" Galapagos",
    "pin": "nearby",
    "sources": [
     "https://en.wikipedia.org/wiki/Darwin_Island",
@@ -789,7 +788,6 @@
    ],
    "longitude": 119.8675,
    "name": "Tubbataha Reefs",
-   "photoSearch": "Tubbataha",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Tubbataha_Reef",
@@ -901,7 +899,6 @@
    ],
    "longitude": 34.7985,
    "name": "Big Brother",
-   "photoSearch": "\"Brothers Islands\" Red Sea",
    "pin": "nearby",
    "sources": [
     "https://www.wikidata.org/wiki/Q990780",
@@ -1007,7 +1004,7 @@
    ],
    "longitude": 34.2097,
    "name": "Ras Mohammed",
-   "photoSearch": "\"Ras Mohammed\"",
+   "photoSearch": "\"Ras Mohammed\" underwater",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Ras_Muhammad_National_Park",
@@ -1157,7 +1154,6 @@
    ],
    "longitude": 146.6153,
    "name": "Osprey Reef",
-   "photoSearch": "\"Osprey Reef\"",
    "pin": "site",
    "sources": [
     "https://en.wikipedia.org/wiki/Osprey_Reef",
@@ -1240,7 +1236,6 @@
    ],
    "longitude": 30.8873,
    "name": "Aliwal Shoal",
-   "photoSearch": "\"Aliwal Shoal\"",
    "pin": "site",
    "sources": [
     "https://en.wikipedia.org/wiki/Aliwal_Shoal",
@@ -1608,7 +1603,6 @@
    ],
    "longitude": 34.5374,
    "name": "Blue Hole (Dahab)",
-   "photoSearch": "\"Blue Hole\" Dahab",
    "pin": "site",
    "sources": [
     "https://en.wikipedia.org/wiki/Blue_Hole_(Red_Sea)",
@@ -1658,7 +1652,6 @@
    ],
    "longitude": 121.0833,
    "name": "Verde Island Drop Off",
-   "photoSearch": "\"Verde Island\"",
    "pin": "nearby",
    "sources": [
     "https://en.wikipedia.org/wiki/Verde_Island",
@@ -1711,7 +1704,7 @@
    ],
    "longitude": 174.75,
    "name": "Poor Knights Islands",
-   "photoSearch": "\"Poor Knights\"",
+   "photoSearch": "\"Poor Knights\" underwater",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Poor_Knights_Islands",
@@ -1739,7 +1732,6 @@
    ],
    "longitude": 130.5167,
    "name": "Blue Magic",
-   "photoSearch": "\"Raja Ampat\" underwater",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Raja_Ampat_Islands",
@@ -1921,7 +1913,6 @@
    ],
    "longitude": 118.6288,
    "name": "South Point",
-   "photoSearch": "Sipadan underwater",
    "pin": "nearby",
    "sources": [
     "https://en.wikipedia.org/wiki/Sipadan",
@@ -2135,7 +2126,6 @@
    ],
    "longitude": 130.5167,
    "name": "Magic Mountain",
-   "photoSearch": "\"Raja Ampat\" reef",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Raja_Ampat_Islands",
@@ -2172,7 +2162,6 @@
    ],
    "longitude": 124.65,
    "name": "Bunaken",
-   "photoSearch": "Bunaken underwater",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Bunaken_National_Park",
@@ -2235,7 +2224,6 @@
    ],
    "longitude": 118.6288,
    "name": "Sipadan Drop Off",
-   "photoSearch": "Sipadan reef",
    "pin": "nearby",
    "sources": [
     "https://en.wikipedia.org/wiki/Sipadan",
@@ -2295,7 +2283,6 @@
    ],
    "longitude": 120.4833,
    "name": "Apo Reef",
-   "photoSearch": "\"Apo Reef\"",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Apo_Reef",
@@ -2512,7 +2499,6 @@
    ],
    "longitude": 34.4653,
    "name": "Straits of Tiran",
-   "photoSearch": "Tiran reef",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Strait_of_Tiran",
@@ -2623,7 +2609,6 @@
    ],
    "longitude": 120.9542,
    "name": "Puerto Galera",
-   "photoSearch": "\"Puerto Galera\" underwater",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Puerto_Galera",
@@ -2669,7 +2654,6 @@
    ],
    "longitude": 39.3839,
    "name": "Mnemba Island",
-   "photoSearch": "Mnemba",
    "pin": "nearby",
    "sources": [
     "https://en.wikipedia.org/wiki/Mnemba_Island",
@@ -2719,7 +2703,6 @@
    ],
    "longitude": -86.92,
    "name": "Punta Sur (Devil's Throat)",
-   "photoSearch": "Cozumel underwater",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Cozumel",
@@ -2772,7 +2755,6 @@
    ],
    "longitude": -61.3667,
    "name": "Scotts Head Pinnacle",
-   "photoSearch": "\"Scotts Head\" Dominica",
    "pin": "nearby",
    "sources": [
     "https://en.wikipedia.org/wiki/Scotts_Head,_Dominica",
@@ -2887,7 +2869,6 @@
    ],
    "longitude": -110.8144,
    "name": "The Boiler",
-   "photoSearch": "\"San Benedicto\"",
    "pin": "nearby",
    "sources": [
     "https://en.wikipedia.org/wiki/Isla_San_Benedicto",
@@ -3119,7 +3100,6 @@
    ],
    "longitude": 124.0,
    "name": "Wakatobi",
-   "photoSearch": "Wakatobi underwater",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Wakatobi_National_Park",
@@ -3170,7 +3150,6 @@
    ],
    "longitude": 118.3997,
    "name": "Sangalaki Island",
-   "photoSearch": "Sangalaki",
    "pin": "nearby",
    "sources": [
     "https://www.wikidata.org/wiki/Q19731182",
@@ -3212,7 +3191,6 @@
    ],
    "longitude": 97.6408,
    "name": "East of Eden",
-   "photoSearch": "Similan underwater",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Similan_Islands",
@@ -3267,7 +3245,6 @@
    ],
    "longitude": -87.0611,
    "name": "Alcyone",
-   "photoSearch": "\"Cocos Island\" Costa Rica underwater",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Cocos_Island",
@@ -3354,7 +3331,7 @@
    ],
    "longitude": -156.4953,
    "name": "Molokini Crater",
-   "photoSearch": "Molokini",
+   "photoSearch": "Molokini underwater",
    "pin": "site",
    "sources": [
     "https://en.wikipedia.org/wiki/Molokini",
@@ -3415,7 +3392,6 @@
    ],
    "longitude": -81.6089,
    "name": "Malpelo Island",
-   "photoSearch": "Malpelo",
    "pin": "nearby",
    "sources": [
     "https://en.wikipedia.org/wiki/Malpelo_Island",
@@ -3566,7 +3542,6 @@
    ],
    "longitude": -3.05,
    "name": "Tabarka",
-   "photoSearch": "\"Scapa Flow\" wreck",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Scapa_Flow",
@@ -3615,7 +3590,6 @@
    ],
    "longitude": -87.0611,
    "name": "Dirty Rock",
-   "photoSearch": "\"Cocos Island\" Costa Rica shark",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Cocos_Island",
@@ -3724,7 +3698,6 @@
    ],
    "longitude": 99.099,
    "name": "Hin Muang",
-   "photoSearch": "\"Hin Muang\"",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Mu_Ko_Lanta_National_Park",
@@ -3866,7 +3839,6 @@
    ],
    "longitude": 165.4986,
    "name": "USS Saratoga",
-   "photoSearch": "Saratoga Bikini",
    "pin": "site",
    "sources": [
     "https://en.wikipedia.org/wiki/USS_Saratoga_(CV-3)",
@@ -3966,7 +3938,6 @@
    ],
    "longitude": 14.3339,
    "name": "Ċirkewwa",
-   "photoSearch": "Cirkewwa",
    "pin": "site",
    "sources": [
     "https://en.wikipedia.org/wiki/%C4%8Airkewwa",
@@ -4025,7 +3996,6 @@
    ],
    "longitude": 34.7985,
    "name": "Little Brother",
-   "photoSearch": "\"Brothers Islands\" Red Sea",
    "pin": "nearby",
    "sources": [
     "https://www.wikidata.org/wiki/Q990780",
@@ -4089,7 +4059,6 @@
    ],
    "longitude": -112.065,
    "name": "Roca Partida",
-   "photoSearch": "\"Roca Partida\"",
    "pin": "site",
    "sources": [
     "https://en.wikipedia.org/wiki/Roca_Partida",
@@ -4185,7 +4154,6 @@
    ],
    "longitude": 145.4594,
    "name": "Pixie Pinnacle",
-   "photoSearch": "\"Ribbon Reefs\"",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Lizard_Island",
@@ -4290,7 +4258,6 @@
    ],
    "longitude": 134.2503,
    "name": "Peleliu Express",
-   "photoSearch": "Peleliu underwater",
    "pin": "nearby",
    "sources": [
     "https://en.wikipedia.org/wiki/Peleliu",
@@ -4530,7 +4497,6 @@
    ],
    "longitude": 159.2517,
    "name": "Ball's Pyramid",
-   "photoSearch": "\"Ball's Pyramid\"",
    "pin": "site",
    "sources": [
     "https://en.wikipedia.org/wiki/Ball's_Pyramid",
@@ -4573,7 +4539,6 @@
    ],
    "longitude": 32.6833,
    "name": "Seven Mile Reef",
-   "photoSearch": "Sodwana reef",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Sodwana_Bay",
@@ -4907,7 +4872,6 @@
    ],
    "longitude": -32.425,
    "name": "Pedras Secas",
-   "photoSearch": "\"Fernando de Noronha\" underwater",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Fernando_de_Noronha",
@@ -4999,7 +4963,7 @@
    ],
    "longitude": 46.35,
    "name": "Aldabra Atoll",
-   "photoSearch": "Aldabra",
+   "photoSearch": "Aldabra underwater",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Aldabra",
@@ -5041,7 +5005,6 @@
    ],
    "longitude": 164.9333,
    "name": "La Cathédrale",
-   "photoSearch": "Hienghène",
    "pin": "area",
    "sources": [
     "https://en.wikipedia.org/wiki/Hiengh%C3%A8ne",
@@ -5161,18 +5124,18 @@
    ]
   },
   {
-   "area": "Carmel-by-the-Sea",
+   "area": "Whalers Cove, Point Lobos",
    "countryCode": "US",
    "id": "acfe28fa-7cdb-5205-ac3a-8cb2e8b77738",
-   "latitude": 36.5171,
+   "latitude": 36.5194,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -121.9426,
+   "longitude": -121.9386,
    "name": "Point Lobos",
    "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Point_Lobos_State_Natural_Reserve",
+    "https://www.wikidata.org/wiki/Q49374579",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "California",

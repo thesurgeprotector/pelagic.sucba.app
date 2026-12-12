@@ -6,11 +6,13 @@ extension EnvironmentValues {
     @Entry var sitePhotoFetcher: any SitePhotoFetching = CommonsPhotoFetcher(appName: Brand.appName)
 }
 
-/// The small photo slider under a site page's map: free-licence photos from
-/// Wikimedia Commons, fetched while the page is open and never stored.
-/// Each photo shows its author and licence and opens its Commons page.
+/// The small photo slider under a site page's map: free-licence photos of
+/// the dive itself from Wikimedia Commons, fetched while the page is open and
+/// never stored. Each photo shows its author and licence and opens its
+/// Commons page. Shown only for sites with a checked photo search.
 struct SitePhotoCarousel: View {
     let site: RegistrySite
+    let source: SitePhotoSource
     @Environment(\.sitePhotoFetcher) private var fetcher
     @State private var state: LoadState = .loading
 
@@ -19,8 +21,6 @@ struct SitePhotoCarousel: View {
         case loaded([SitePhoto])
         case failed
     }
-
-    private var source: SitePhotoSource { SitePhotoSource(site: site) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -42,10 +42,7 @@ struct SitePhotoCarousel: View {
     }
 
     private var caption: String {
-        switch source {
-        case .search: String(localized: "Free-licence photos found for this site on Wikimedia Commons. Not stored in the app.")
-        case .nearby: String(localized: "Free-licence photos taken near this pin, from Wikimedia Commons. Not stored in the app.")
-        }
+        String(localized: "Free-licence photos of this site from Wikimedia Commons. Not stored in the app.")
     }
 
     @ViewBuilder
@@ -189,23 +186,23 @@ private let previewSite = DiveSiteRegistry.bundled.sites.first { $0.name == "SS 
     ?? RegistrySite(id: UUID(), name: "Sample Reef (placeholder)", countryCode: "EG", latitude: 27.8, longitude: 33.9)
 
 #Preview("Photos") {
-    SitePhotoCarousel(site: previewSite).padding().environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .photos))
+    SitePhotoCarousel(site: previewSite, source: .search("Thistlegorm")).padding().environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .photos))
 }
 
 #Preview("Photos, dark") {
-    SitePhotoCarousel(site: previewSite).padding().environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .photos))
+    SitePhotoCarousel(site: previewSite, source: .search("Thistlegorm")).padding().environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .photos))
         .preferredColorScheme(.dark)
 }
 
 #Preview("Loading") {
-    SitePhotoCarousel(site: previewSite).padding().environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .loading))
+    SitePhotoCarousel(site: previewSite, source: .search("Thistlegorm")).padding().environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .loading))
 }
 
 #Preview("Empty") {
-    SitePhotoCarousel(site: previewSite).padding().environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .empty))
+    SitePhotoCarousel(site: previewSite, source: .search("Thistlegorm")).padding().environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .empty))
 }
 
 #Preview("Offline, dark") {
-    SitePhotoCarousel(site: previewSite).padding().environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .failure))
+    SitePhotoCarousel(site: previewSite, source: .search("Thistlegorm")).padding().environment(\.sitePhotoFetcher, PreviewPhotoFetcher(mode: .failure))
         .preferredColorScheme(.dark)
 }

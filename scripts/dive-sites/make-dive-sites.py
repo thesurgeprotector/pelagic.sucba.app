@@ -11,8 +11,8 @@
 #                 whose coordinates the pin uses
 #   types         ";"-separated SiteType raw values (PelagicKit DiveSiteRegistry.swift);
 #                 may be empty when no source says what kind of dive it is
-#   photo_search  Wikimedia Commons search for the site's photo slider; empty
-#                 means photos geotagged near the pin
+#   photo_search  Wikimedia Commons search for the site's photo slider, checked
+#                 by hand to return photos of the dive itself; empty = no slider
 #   lists         other lists the site is in, "id:place;id:place" (LISTS below)
 #   A row with a rank is in the "top100" list. Every row is in at least one list.
 #
