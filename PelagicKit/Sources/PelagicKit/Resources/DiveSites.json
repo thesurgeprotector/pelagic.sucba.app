@@ -8435,15 +8435,15 @@
     "waterTempMaxC": 25
    },
    "id": "f955695b-fdfd-52c7-93a7-039aa2361d5d",
-   "latitude": -8.5433,
+   "latitude": -8.80258,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 119.4894,
+   "longitude": 119.67344,
    "name": "Yellow Wall",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Komodo_National_Park",
+    "pelagic:editor/2026-12-12",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "East Nusa Tenggara",

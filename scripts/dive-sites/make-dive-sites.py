@@ -77,6 +77,13 @@ def site_id(country, name):
 
 
 def source_url(ref):
+    # Coordinates the app's own team confirmed (Serge, from his own sources),
+    # e.g. "editor:2026-12-12". Kept as a non-link source the app labels.
+    if ref.startswith("editor:"):
+        day = ref[7:]
+        if len(day) != 10 or day[4] != "-" or day[7] != "-" or not day.replace("-", "").isdigit():
+            sys.exit(f"bad editor pin source {ref!r}")
+        return f"pelagic:editor/{day}"
     if ref.startswith("osm:"):
         kind, _, number = ref[4:].partition("/")
         if kind not in ("node", "way", "relation") or not number.isdigit():

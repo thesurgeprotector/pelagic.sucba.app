@@ -26,7 +26,7 @@ struct DiveSiteRegistryTests {
             // and, for a park border used as the outline, the park's shape.
             #expect(!site.lists.isEmpty && site.lists.allSatisfy { registry.list(id: $0) != nil }, "\(site.name)")
             #expect(site.sources.count == 1 + site.lists.count + (site.outlineArea == nil ? 0 : 1), "\(site.name)")
-            #expect(site.sources.allSatisfy { $0.hasPrefix("https://") }, "\(site.name)")
+            #expect(site.sources.allSatisfy { $0.hasPrefix("https://") || PinSource(url: $0) == .editor }, "\(site.name)")
         }
     }
 
@@ -62,6 +62,14 @@ struct DiveSiteRegistryTests {
         #expect(abs(eureka.latitude - 33.5639) < 0.001 && abs(eureka.longitude - -118.1184) < 0.001)
         let thistlegorm = try #require(registry.sites.first { $0.name == "SS Thistlegorm" })
         #expect(thistlegorm.pinSource == .openStreetMap && thistlegorm.pin == .site)
+    }
+
+    @Test func editorPinsAreRecognised() throws {
+        #expect(PinSource(url: "pelagic:editor/2026-12-12") == .editor)
+        let wall = try #require(registry.sites.first { $0.name == "Yellow Wall" })
+        // Serge's coordinates off south Rinca (2026-12-12), not the park's centre.
+        #expect(wall.pinSource == .editor && wall.pin == .site && wall.outline == nil)
+        #expect(abs(wall.latitude - -8.80258) < 0.00001 && abs(wall.longitude - 119.67344) < 0.00001)
     }
 
     @Test func parkOutlinesNameThePark() throws {

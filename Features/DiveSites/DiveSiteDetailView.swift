@@ -199,7 +199,9 @@ struct DiveSiteDetailView: View {
     private var sources: some View {
         Card(title: "Sources", systemImage: "link") {
             ForEach(site.sources + (site.details?.sources ?? []).filter { !site.sources.contains($0) }, id: \.self) { source in
-                if let url = URL(string: source) {
+                if PinSource(url: source) == .editor {
+                    Text(sourceTitle(source)).font(.subheadline)
+                } else if let url = URL(string: source) {
                     Link(destination: url) {
                         Text(sourceTitle(source)).font(.subheadline).multilineTextAlignment(.leading)
                     }
@@ -222,6 +224,7 @@ struct DiveSiteDetailView: View {
             case .openStreetMap: return String(localized: "Pin: OpenStreetMap")
             case .wikipedia: return String(localized: "Pin: Wikipedia")
             case .wikidata: return String(localized: "Pin: Wikidata")
+            case .editor: return String(localized: "Pin: confirmed by the \(Brand.appName) team")
             case .published:
                 let host = URL(string: source)?.host().map { $0.replacingOccurrences(of: "www.", with: "") } ?? source
                 return String(localized: "Pin: \(host)")

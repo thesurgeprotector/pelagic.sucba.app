@@ -410,8 +410,14 @@ public enum PinSource: String, Sendable, Equatable {
     /// A page that publishes the site's coordinates: a wreck record, a park
     /// or county reef list, or a dive site guide (2026-12-12).
     case published
+    /// Coordinates the app's own team confirmed ("pelagic:editor/<date>"),
+    /// e.g. Serge's fix for Yellow Wall (2026-12-12). Not a link.
+    case editor
+
+    public static let editorPrefix = "pelagic:editor/"
 
     public init?(url: String) {
+        if url.hasPrefix(Self.editorPrefix) { self = .editor; return }
         guard let parsed = URL(string: url), parsed.scheme == "https", let host = parsed.host()?.lowercased() else { return nil }
         if host == "www.openstreetmap.org" || host == "openstreetmap.org" { self = .openStreetMap }
         else if host.hasSuffix("wikipedia.org") { self = .wikipedia }
