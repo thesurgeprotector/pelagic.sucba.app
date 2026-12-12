@@ -8767,6 +8767,24 @@
   {
    "area": "Tuamotu Archipelago",
    "countryCode": "PF",
+   "details": {
+    "commonlySeen": [
+     "Triggerfish",
+     "Wrasses"
+    ],
+    "current": "strong",
+    "gettingThere": "Tuamotu Archipelago, French Polynesia.",
+    "hazards": [
+     "Strong currents in the passes: get practice with current diving first"
+    ],
+    "sources": [
+     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
+    ],
+    "specialties": [
+     "drift"
+    ],
+    "summary": "Atolls in French Polynesia whose passes act as underwater slides between the open ocean and the lagoons, with triggerfish and wrasses along the way."
+   },
    "id": "60ac699b-db9e-51dd-b8ad-350ad11e5102",
    "latitude": -18.75,
    "lists": [
@@ -8785,6 +8803,22 @@
   {
    "area": "Raja Ampat",
    "countryCode": "ID",
+   "details": {
+    "access": [
+     "liveaboard",
+     "boat"
+    ],
+    "commonlySeen": [
+     "Gorgonians",
+     "Sea pens",
+     "Hard and soft corals"
+    ],
+    "gettingThere": "Raja Ampat, West Papua, Indonesia; best explored by liveaboard.",
+    "sources": [
+     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
+    ],
+    "summary": "An archipelago off West Papua with about 500 coral species, from gorgonians to sea pens; a liveaboard is the easiest way to reach its reefs."
+   },
    "id": "34031601-7958-5eab-b9c3-8c6e683f16f9",
    "latitude": -0.2333,
    "lists": [
@@ -8803,6 +8837,13 @@
   {
    "area": "Puerto Rico",
    "countryCode": "PR",
+   "details": {
+    "gettingThere": "Puerto Rico.",
+    "sources": [
+     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
+    ],
+    "summary": "The island's reefs got a rest from visitors after Hurricane Maria, and nearly all hotels and dive businesses have since reopened. See Las Pezones at Desecheo Island for one of its offshore sites."
+   },
    "id": "bc5e67ba-bad3-55ab-a8fc-960cfe2aa877",
    "latitude": 18.2167,
    "lists": [
@@ -8823,6 +8864,36 @@
   {
    "area": "Tulum",
    "countryCode": "MX",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "Light shafts",
+     "Stalactites and stalagmites",
+     "Turtles",
+     "Bats"
+    ],
+    "current": "none",
+    "depthMaxMeters": 10,
+    "entryNotes": "Entry by stairs and a jetty; pay at the site. It gets very busy, so arrive early. Choose a well-vetted dive operator.",
+    "gettingThere": "Near Tulum, Quintana Roo, Mexico. Changing rooms, lockers and toilets on site.",
+    "hazards": [
+     "Cave tunnels beyond the cavern are for certified cave divers only"
+    ],
+    "level": "open_water",
+    "sources": [
+     "https://www.duikersgids.nl/en/dive-spots/gran-cenote",
+     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
+    ],
+    "specialties": [
+     "cavern",
+     "cave"
+    ],
+    "summary": "An open cenote near Tulum, part of the Sac Actun system, with light shafts falling through the roof, stalactites, bats overhead and turtles in clear fresh water; easy for divers and snorkellers, with cave tunnels beyond for certified cave divers.",
+    "visibilityMaxMeters": 50,
+    "visibilityMinMeters": 20
+   },
    "id": "d507210a-d0e4-554c-8480-ecd70a9ce975",
    "latitude": 20.2466,
    "lists": [
@@ -8843,6 +8914,23 @@
   {
    "area": "Ross Sea",
    "countryCode": "AQ",
+   "details": {
+    "commonlySeen": [
+     "Penguins",
+     "Antarctic octopuses"
+    ],
+    "gettingThere": "Ross Sea, Antarctica, on a specialist expedition.",
+    "hazards": [
+     "Ice diving: you need freeze-protected regulators"
+    ],
+    "sources": [
+     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
+    ],
+    "specialties": [
+     "dry_suit"
+    ],
+    "summary": "Diving under the Antarctic ice of the Ross Sea, among penguins and octopuses whose blood pigments let them survive the cold."
+   },
    "id": "654c63d4-952e-52f8-ac38-a88b68049f46",
    "latitude": -75.0,
    "lists": [
@@ -8861,6 +8949,21 @@
   {
    "area": "Fiordland National Park",
    "countryCode": "NZ",
+   "details": {
+    "commonlySeen": [
+     "Featherstars",
+     "Corals"
+    ],
+    "gettingThere": "Doubtful Sound, Fiordland, New Zealand.",
+    "hazards": [
+     "The road out crosses a mountain pass: allow extra time before driving it after diving"
+    ],
+    "parkRules": "Fiordland National Park.",
+    "sources": [
+     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
+    ],
+    "summary": "A fiord in Fiordland National Park where a dark layer of fresh water over the sea blocks the light, bringing deep-water life such as featherstars and corals up to diveable depths."
+   },
    "id": "5808d102-9660-54a9-9351-f3b95941fa05",
    "latitude": -45.3167,
    "lists": [
@@ -8879,6 +8982,24 @@
   {
    "area": "Galápagos Islands",
    "countryCode": "EC",
+   "details": {
+    "access": [
+     "liveaboard",
+     "boat"
+    ],
+    "commonlySeen": [
+     "Marine iguanas",
+     "Sea lions",
+     "Whale sharks",
+     "Hammerhead sharks"
+    ],
+    "gettingThere": "Galápagos Islands, Ecuador.",
+    "parkRules": "Galápagos National Park: diving is restricted to protect the environment.",
+    "sources": [
+     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
+    ],
+    "summary": "Volcanic islands where divers can meet marine iguanas, sea lions, whale sharks and hammerheads; diving is restricted to protect the islands, so plan well ahead."
+   },
    "id": "1106a118-898f-5bf6-b9af-0641d61010b8",
    "latitude": -0.5,
    "lists": [
@@ -8897,6 +9018,25 @@
   {
    "area": "Bonaire",
    "countryCode": "BQ",
+   "details": {
+    "access": [
+     "shore",
+     "boat"
+    ],
+    "commonlySeen": [
+     "Frogfish",
+     "Banded coral shrimp",
+     "Nudibranchs"
+    ],
+    "gettingThere": "Bonaire, Caribbean Netherlands.",
+    "level": "open_water",
+    "parkRules": "Every park user pays the yearly nature fee, and divers do an orientation dive on arrival. No gloves or knee pads; don't touch, move or grab marine life. The two reserves (Queen Máxima and King Willem-Alexander) and any sites closed for coral disease are off limits. East-coast dives are for advanced divers with a guide.",
+    "sources": [
+     "https://stinapabonaire.org/rules-and-regulations/diving/",
+     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
+    ],
+    "summary": "The marine park that rings all of Bonaire, famous for easy shore diving, with frogfish, banded coral shrimp and nudibranchs on the reefs."
+   },
    "id": "21ab7eba-994a-5e53-914c-0ebcca852968",
    "latitude": 12.1717,
    "lists": [
@@ -8917,6 +9057,23 @@
   {
    "area": "Vancouver Island",
    "countryCode": "CA",
+   "details": {
+    "commonlySeen": [
+     "Wrecks",
+     "Kelp",
+     "Anemones",
+     "Nudibranchs"
+    ],
+    "gettingThere": "Barkley Sound, Vancouver Island, British Columbia.",
+    "sources": [
+     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
+    ],
+    "specialties": [
+     "dry_suit"
+    ],
+    "summary": "A sheltered cold-water hot spot on Vancouver Island's west coast with wrecks, reefs, kelp, anemones and nudibranchs, diveable all year.",
+    "yearRound": true
+   },
    "id": "ca3c0b5f-251b-5547-9d49-571583a57d3c",
    "latitude": 48.8989,
    "lists": [
@@ -8935,6 +9092,48 @@
   {
    "area": "Grand Bahama",
    "countryCode": "BS",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "bestMonths": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "commonlySeen": [
+     "Tiger sharks",
+     "Lemon sharks",
+     "Caribbean reef sharks",
+     "Nurse sharks",
+     "Great hammerheads (December to March)",
+     "Atlantic spotted dolphins (summer)"
+    ],
+    "current": "moderate",
+    "depthMaxMeters": 6,
+    "depthMinMeters": 5,
+    "entryNotes": "Weight yourself to stay on the bottom; dives can last up to 2 hours.",
+    "gettingThere": "About 40 km off West End, Grand Bahama, by liveaboard.",
+    "hazards": [
+     "Wild sharks: self-control matters more than experience; don't get complacent"
+    ],
+    "level": "open_water",
+    "sources": [
+     "https://dive-the-world.com/diving-sites-bahamas-grand-bahama-tiger-beach.php",
+     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
+    ],
+    "summary": "A shallow white-sand bank off Grand Bahama where divers kneel on the bottom as tiger sharks up to 5.5 m, lemon sharks, Caribbean reef and nurse sharks circle the bait, with great hammerheads in winter.",
+    "visibilityMaxMeters": 40,
+    "visibilityMinMeters": 30,
+    "waterTempMaxC": 29,
+    "waterTempMinC": 22,
+    "yearRound": true
+   },
    "id": "7be694f4-9474-5233-8150-97cea92816f2",
    "latitude": 26.65,
    "lists": [
@@ -8955,6 +9154,44 @@
   {
    "area": "Ari Atoll",
    "countryCode": "MV",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "bestMonths": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "commonlySeen": [
+     "Soft corals and sea fans",
+     "Grey reef sharks",
+     "Oriental sweetlips",
+     "Napoleon wrasse",
+     "Leaf scorpionfish",
+     "Trevally"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 30,
+    "depthMinMeters": 12,
+    "gettingThere": "About 1 km from Kudarah island, South Ari Atoll, Maldives.",
+    "hazards": [
+     "Strong, swirling current"
+    ],
+    "level": "advanced",
+    "parkRules": "Protected marine area since 1995.",
+    "sources": [
+     "https://resortlife.travel/dive-sites/kudarah-thila-south-ari"
+    ],
+    "specialties": [
+     "drift",
+     "boat"
+    ],
+    "summary": "A pinnacle in the channel near Kudarah island, South Ari Atoll, a marine park since 1995, dense with soft corals and sea fans, with overhangs, swim-throughs, grey reef sharks, sweetlips and Napoleon wrasse."
+   },
    "id": "9ce8096e-622c-5305-b762-93c11def0697",
    "latitude": 3.5588,
    "lists": [
@@ -8973,6 +9210,34 @@
   {
    "area": "Key Largo",
    "countryCode": "US",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Christ of the Abyss statue",
+     "Brain corals",
+     "Spotted eagle rays",
+     "Southern stingrays",
+     "Tropical reef fish"
+    ],
+    "depthMaxMeters": 8,
+    "entryNotes": "Never stand on or touch the coral. Volunteer coral-restoration dives are run by the Coral Restoration Foundation.",
+    "gettingThere": "Key Largo, Florida.",
+    "hazards": [
+     "Shallow reef: good buoyancy needed to avoid hitting coral"
+    ],
+    "level": "open_water",
+    "parkRules": "Florida Keys National Marine Sanctuary.",
+    "sources": [
+     "https://www.scuba.com/blog/dive-arms-christ-abyss-florida-keys/",
+     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "The first undersea park in the United States, off Key Largo; its best-known dive is the bronze Christ of the Abyss statue on Key Largo Dry Rocks, about 8 m down among brain corals, eagle rays and stingrays."
+   },
    "id": "65b79a89-3af9-593b-871c-56fb6ade8f2a",
    "latitude": 25.12,
    "lists": [
