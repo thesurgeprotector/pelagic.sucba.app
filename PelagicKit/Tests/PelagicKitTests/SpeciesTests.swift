@@ -1,0 +1,221 @@
+import Foundation
+import Testing
+@testable import PelagicKit
+
+/// The species list spec (Serge, 2026-12-12): bundled data, search, the
+/// site list's data steps, the "likely" label and the life list. Other
+/// platforms should port these as they are.
+struct SpeciesTests {
+    let db = SpeciesDatabase.bundled
+    let catalina = Coordinate(latitude: 33.39, longitude: -118.42)
+    let horn = "worms:276694"
+    let green = "worms:137206"
+
+    // MARK: Bundled data
+
+    @Test func bundledDatabaseLoads() throws {
+        let loaded = try SpeciesDatabase.loadBundled()
+        #expect(loaded.species.count == 14)
+        #expect(loaded.categories.first?.id == "sharks")
+        #expect(loaded.categories.last?.id == "other")
+        #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
+        #expect(loaded.areas.map(\.id) == ["catalina-island-ca"])
+    }
+
+    @Test func everySpeciesIsComplete() {
+        for profile in db.species {
+            #expect(profile.id == "worms:\(profile.aphiaID)")
+            #expect(!profile.scientificName.isEmpty && !profile.commonName.isEmpty)
+            #expect(db.category(id: profile.category) != nil)
+            #expect(profile.iucn != nil)
+            #expect(!profile.description.isEmpty)
+            #expect(!profile.range.isEmpty)
+            // Live photos only, at most three, each credited and licensed;
+            // a species without one says why.
+            #expect(profile.photos.count <= 3)
+            #expect(!profile.photos.isEmpty || profile.needsPhoto != nil)
+            for photo in profile.photos {
+                #expect(["CC0", "CC BY 4.0", "CC BY-SA 4.0", "Public domain"].contains(photo.license))
+            }
+        }
+    }
+
+    @Test func noNonCommercialLicences() {
+        // The app has a paid tier, so NC licences are never used.
+        #expect(!db.species.flatMap(\.photos).contains { $0.license.contains("NC") })
+    }
+
+    @Test func greenTurtleStatusFollowsTheRedList() throws {
+        let turtle = try #require(db.profile(id: green))
+        #expect(turtle.iucn == .leastConcern)
+        #expect(try #require(db.profile(id: "worms:105820")).iucn == .criticallyEndangered)
+        #expect(IUCNStatus.vulnerable.isThreatened && !IUCNStatus.leastConcern.isThreatened)
+    }
+
+    // MARK: Search
+
+    @Test func searchFindsCommonOtherAndScientificNames() {
+        #expect(db.findSpecies("horn").map(\.id) == [horn])
+        #expect(db.findSpecies("HETERODONTUS").map(\.id) == [horn])
+        #expect(db.findSpecies("tope").map(\.commonName) == ["School shark"])
+        #expect(db.findSpecies("turtle", category: "turtles").count == 4)
+        #expect(db.findSpecies("turtle", category: "sharks").isEmpty)
+        #expect(db.findSpecies("").isEmpty)
+    }
+
+    @Test func commonNameMatchesComeFirst() {
+        // Common names starting "l" come before Latin-only matches
+        // ("Lamna ditropis" is the salmon shark).
+        let names = db.findSpecies("l").map(\.commonName)
+        #expect(Array(names.prefix(3)) == ["Leatherback sea turtle", "Leopard shark", "Loggerhead sea turtle"])
+        #expect(names.contains("Salmon shark"))
+    }
+
+    @Test func profileByExactName() {
+        #expect(db.profile(named: "horn shark")?.id == horn)
+        #expect(db.profile(named: "Chelonia mydas")?.id == green)
+        #expect(db.profile(named: "Horn") == nil)
+    }
+
+    @Test func databaseIsTheDivePageCatalog() {
+        let catalog: any SpeciesCatalog = db
+        #expect(catalog.search("green", limit: 5) == ["Green sea turtle"])
+    }
+
+    // MARK: Areas
+
+    @Test func areaByPinOrByName() {
+        #expect(db.area(for: DiveLocation(coordinate: Coordinate(latitude: 33.34, longitude: -118.33)))?.id == "catalina-island-ca")
+        #expect(db.area(for: DiveLocation(coordinate: Coordinate(latitude: 32.7, longitude: -117.2))) == nil)
+        #expect(db.area(for: DiveLocation(siteName: "Casino Point", city: "Avalon", countryCode: "US"))?.id == "catalina-island-ca")
+        #expect(db.area(for: DiveLocation(siteName: "Catalina wreck", countryCode: "SB")) == nil)
+        #expect(db.area(for: DiveLocation()) == nil)
+    }
+
+    @Test func distance() {
+        let km = SpeciesDatabase.distanceKm(catalina, Coordinate(latitude: 33.39, longitude: -118.0))
+        #expect(abs(km - 39.0) < 1)
+    }
+
+    // MARK: Site list
+
+    private var area: SpeciesArea { db.areas[0] }
+
+    @Test func sharksInDecemberNeedSurveyRecords() {
+        let list = SpeciesSiteList.make(area: area, category: "sharks", month: 12, database: db)
+        #expect(list.step == .survey)
+        #expect(list.stepTotals[.confirmed] == 7)
+        #expect(list.stepTotals[.allSightings] == 7)
+        #expect(list.stepTotals[.survey] == 12)
+        #expect(list.stepTotals[.yearRound] == nil)
+        #expect(list.entries.map(\.profile.commonName) == ["Horn shark", "Pacific angelshark", "Leopard shark", "Swell shark", "Brown smooth-hound"])
+        #expect(list.entries.map(\.count) == [7, 2, 1, 1, 1])
+    }
+
+    @Test func sharksInAugustAreEnoughWithSightings() {
+        let list = SpeciesSiteList.make(area: area, category: "sharks", month: 8, database: db)
+        #expect(list.step == .confirmed)
+        #expect(list.entries.first?.profile.id == horn)
+        #expect(list.entries.count <= SpeciesSiteList.limit)
+    }
+
+    @Test func turtlesInDecemberGoYearRound() {
+        let list = SpeciesSiteList.make(area: area, category: "turtles", month: 12, database: db)
+        #expect(list.step == .yearRound)
+        #expect(list.isYearRound)
+        #expect(list.stepTotals[.survey] == 1)
+        #expect(list.stepTotals[.yearRound] == 30)
+        #expect(list.entries.map(\.count) == [26, 2, 1, 1])
+        #expect(list.entries.first?.profile.id == green)
+    }
+
+    @Test func diversOwnLogsJoinAtStepTwo() {
+        // Three of the diver's own December horn sharks push step 2 to 10.
+        let list = SpeciesSiteList.make(area: area, category: "sharks", month: 12, database: db, ownSightings: [horn: [12: 3]])
+        #expect(list.step == .allSightings)
+        #expect(list.entries.first?.count == 8)
+    }
+
+    @Test func emptyCategoryHasNoEntries() {
+        let list = SpeciesSiteList.make(area: area, category: "nudibranchs", month: 6, database: db)
+        #expect(list.entries.isEmpty)
+        #expect(list.step == .yearRound)
+    }
+
+    // MARK: Likely
+
+    @Test func likelyNeedsRangeAndThreeReportsThisMonth() throws {
+        let list = SpeciesSiteList.make(area: area, category: "sharks", month: 12, database: db)
+        #expect(list.entries.map(\.likelihood) == [.likely, .unlikely, .unlikely, .unlikely, .unlikely])
+        let turtle = try #require(db.profile(id: green))
+        #expect(Likelihood.at(catalina, profile: turtle, monthReports: 6) == .likely)
+        // Far outside the range: never likely.
+        #expect(Likelihood.at(Coordinate(latitude: 60, longitude: -40), profile: try #require(db.profile(id: horn)), monthReports: 50) == .unlikely)
+    }
+
+    @Test func pointInPolygonWithHole() {
+        func c(_ lat: Double, _ lon: Double) -> Coordinate { Coordinate(latitude: lat, longitude: lon) }
+        let square = RangePolygon(outer: [c(0, 0), c(0, 10), c(10, 10), c(10, 0)], holes: [[c(4, 4), c(4, 6), c(6, 6), c(6, 4)]])
+        #expect(square.contains(c(2, 2)))
+        #expect(!square.contains(c(5, 5)))
+        #expect(!square.contains(c(12, 5)))
+        let range = SpeciesRange(rare: [square], common: [RangePolygon(outer: [c(1, 1), c(1, 3), c(3, 3), c(3, 1)])])
+        #expect(range.level(at: c(2, 2)) == .common)
+        #expect(range.level(at: c(8, 8)) == .rare)
+        #expect(range.level(at: c(20, 20)) == nil)
+        // A pin just off the edge still finds the range nearby.
+        #expect(range.level(near: c(10.03, 5), radiusKm: 10) == .rare)
+    }
+
+    @Test func monthUsesTheDivesTimeZone() {
+        // 2026-01-01 05:00 UTC is still December 31 in California.
+        let dive = DiveLog(startTime: ISO8601DateFormatter().date(from: "2026-01-01T05:00:00Z")!, timeZoneIdentifier: "America/Los_Angeles")
+        #expect(dive.localMonth == 12)
+    }
+
+    // MARK: Sightings and life list
+
+    @Test func oldSightingsDecode() throws {
+        let json = #"{"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF","name":"Sea turtle","count":2,"note":""}"#
+        let sighting = try JSONDecoder().decode(SpeciesSighting.self, from: Data(json.utf8))
+        #expect(sighting.speciesID == nil)
+        #expect(!sighting.submitForReview)
+        let round = try JSONDecoder().decode(SpeciesSighting.self, from: JSONEncoder().encode(SpeciesSighting(name: "Horn shark", speciesID: horn, submitForReview: true)))
+        #expect(round.speciesID == horn && round.submitForReview)
+    }
+
+    @Test func lifeListCountsEachSpeciesOnce() throws {
+        let t0 = ISO8601DateFormatter().date(from: "2026-06-01T17:00:00Z")!
+        let first = DiveLog(startTime: t0, species: [SpeciesSighting(name: "Horn shark", count: 2, speciesID: horn), SpeciesSighting(name: "Garibaldi")])
+        let second = DiveLog(startTime: t0.addingTimeInterval(86_400), species: [SpeciesSighting(name: "Horn shark", speciesID: horn), SpeciesSighting(name: " garibaldi ")])
+        let third = DiveLog(startTime: t0.addingTimeInterval(2 * 86_400), species: [SpeciesSighting(name: "Green turtle", speciesID: green)])
+        let entries = LifeList.entries(from: [third, first, second], database: db)
+        #expect(entries.map(\.name) == ["Green sea turtle", "Garibaldi", "Horn shark"])
+        let hornEntry = try #require(entries.first { $0.speciesID == horn })
+        #expect(hornEntry.diveCount == 2)
+        #expect(hornEntry.animalCount == 3)
+        #expect(hornEntry.firstDiveID == first.id)
+        #expect(hornEntry.lastSeen == second.startTime)
+        let groups = LifeList.grouped(entries, database: db)
+        #expect(groups.map(\.category.id) == ["sharks", "turtles", "other"])
+    }
+
+    @Test func emptyLifeList() {
+        #expect(LifeList.entries(from: [], database: db).isEmpty)
+        #expect(LifeList.grouped([], database: db).isEmpty)
+    }
+
+    @Test func ownSightingsCountOnlyLinkedSpeciesInTheArea() {
+        let december = ISO8601DateFormatter().date(from: "2026-12-05T18:00:00Z")!
+        let here = DiveLog(startTime: december, timeZoneIdentifier: "America/Los_Angeles", location: DiveLocation(coordinate: catalina),
+                           species: [SpeciesSighting(name: "Horn shark", speciesID: horn), SpeciesSighting(name: "Something")])
+        let elsewhere = DiveLog(startTime: december, location: DiveLocation(coordinate: Coordinate(latitude: 20, longitude: -87)),
+                                species: [SpeciesSighting(name: "Horn shark", speciesID: horn)])
+        let own = LifeList.ownSightings(in: area, dives: [here, elsewhere], database: db)
+        #expect(own == [horn: [12: 1]])
+    }
+
+    @Test func speciesIsFree() {
+        #expect(!ProFeature.allCases.map(\.rawValue).contains("species"))
+    }
+}

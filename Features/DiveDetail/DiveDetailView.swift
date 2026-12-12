@@ -173,7 +173,7 @@ private struct DivePage: View {
         case .photos:
             DivePhotosCard(dive: dive, access: env.entitlements.access(to: .photos), store: env.photos, save: save)
         case .species:
-            DiveSpeciesCard(dive: dive, otherDives: otherDives, access: env.entitlements.access(to: .species), save: save)
+            DiveSpeciesCard(dive: dive, otherDives: otherDives, save: save)
         case .buddies:
             if dive.people == DivePeople() {
                 AddCard(title: "Add buddies", systemImage: "person.2") { edit(.people) }

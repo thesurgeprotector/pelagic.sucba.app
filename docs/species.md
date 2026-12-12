@@ -1,0 +1,50 @@
+# Species list
+
+Decision record for the species list, species pages and life list (December 2026). Species are **free for everyone** (Serge, 2026-12-12), so nothing here checks `EntitlementsService`.
+
+## What the diver sees
+
+- On a dive, the Species card shows one chip per group (Sharks, Rays, Fish, Sea Turtles…). Groups with reports at the dive's place come first.
+- Picking a group opens the **top 5** species reported at the dive's place in the dive's month (`SpeciesSiteList`). Each row shows "Likely" or "Unlikely" and the report count; the info button opens the species page.
+- Typing a name searches the bundled list (common, other and Latin names). A name that isn't there can be added **by hand**, with "Submit species for public record" (on by default). Those sightings go to the review queue below.
+- The species page has up to 3 credited photos of live animals, common and Latin names with authority, group / order / family, IUCN status, a short description, a range map in three shades (red common, light orange reported, light yellow rare), and a month chart of reports near the place with only the current month's letter highlighted.
+- Profile > Life List lists every species logged, grouped, newest first sighting first.
+
+## Rules (Serge, 2026-12-12)
+
+- Fallback for the top 5, "thin" meaning under 10 reports for the month in that group: 1 confirmed (research-grade) sightings → 2 plus unconfirmed sightings and the diver's own logs → 3 plus survey records → 4 the whole year.
+- "Likely in the area this month" = the place is inside the reported or common range (checked within 10 km, since ranges stop at the coast) and the area has at least 3 reports that month. Otherwise "Unlikely".
+- Never show a dead or caught animal. No live photo = no photo, flagged in `needsPhoto` for a later hand check.
+- Maps never cut off land. No seasonal colours on maps.
+
+## Data and licences
+
+Only CC0, CC BY, CC BY-SA and public domain. Non-commercial (NC) licences are excluded because the app has a paid tier (FishBase, AquaMaps and IUCN range maps are NC, so not used).
+
+| What | Source | Licence |
+|---|---|---|
+| Names, authority, order, family | WoRMS | CC BY 4.0 |
+| Sightings by month near a place | iNaturalist (research grade = confirmed) | data CC0/CC BY per record |
+| Photos | iNaturalist, filtered to Alive and CC0/BY/BY-SA, picked by hand | per photo, credited |
+| Survey records, range shapes | OBIS (iNaturalist's copy excluded so nothing counts twice) | CC0 / CC BY datasets |
+| IUCN status | Wikidata P141 | CC0 |
+| Description | Wikipedia summary | CC BY-SA |
+| Coast for clipping ranges | Natural Earth 10 m | public domain |
+
+## How it's built
+
+- `scripts/species/source.json` holds the hand-checked pull (areas, monthly counts, curated photos). The pull runs in a browser because the build containers can't reach these APIs.
+- `scripts/species/make-species.py` (numpy, scipy, scikit-image, shapely; build-time only, not app dependencies) turns OBIS grid cells into smoothed, land-clipped range polygons and writes `PelagicKit/Sources/PelagicKit/Resources/Species.json`.
+- Species ids are `worms:<AphiaID>`. A sighting picked from the list stores `speciesID`; a hand-entered one has none.
+- First pull: 14 species (10 sharks, 4 sea turtles) and one area, Catalina Island, CA (20 km around 33.39, -118.42).
+
+## Review queue
+
+`supabase/migrations/20261212200000_species_review.sql` adds the `species_submission_queue` view (team only) over dives' hand-entered sightings with `submitForReview = true`. Publishing approved names as public sightings comes later.
+
+## Later
+
+- PISCO fish transects seem to log every species at every survey, so their counts look inflated. To fix.
+- A daily or weekly hand check per species (photos, names, status).
+- ID help.
+- More areas and groups.

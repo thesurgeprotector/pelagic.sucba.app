@@ -1,0 +1,9705 @@
+{
+ "pulled": "2026-12-12",
+ "species": [
+  {
+   "scientificName": "Heterodontus francisci",
+   "authority": "(Girard, 1855)",
+   "commonName": "Horn shark",
+   "otherNames": [],
+   "category": "sharks",
+   "order": "Heterodontiformes",
+   "family": "Heterodontidae",
+   "aphiaID": 276694,
+   "inaturalistTaxonID": 102710,
+   "wikidata": "Q934615",
+   "iucn": "LC",
+   "description": "The horn shark is a species of bullhead shark, in the family Heterodontidae. It is endemic to the coastal waters off the western coast of North America, from California to the Gulf of California.",
+   "wikipedia": "Horn_shark",
+   "photos": [
+    {
+     "inaturalistPhotoID": 89423513,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/89423513/medium.jpg",
+     "credit": "Chad King / SIMoN NOAA",
+     "license": "pd"
+    },
+    {
+     "inaturalistPhotoID": 467284748,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/467284748/medium.jpg",
+     "credit": "Tory Bush",
+     "license": "cc-by"
+    },
+    {
+     "inaturalistPhotoID": 741390003,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/741390003/medium.jpg",
+     "credit": "Henrik Kibak",
+     "license": "cc-by"
+    }
+   ],
+   "needsPhoto": null,
+   "grid": [
+    {
+     "cell": "9q4c",
+     "level": 8
+    },
+    {
+     "cell": "9q3r",
+     "level": 7
+    },
+    {
+     "cell": "9q92",
+     "level": 7
+    },
+    {
+     "cell": "9q51",
+     "level": 7
+    },
+    {
+     "cell": "9q48",
+     "level": 7
+    },
+    {
+     "cell": "9q43",
+     "level": 7
+    },
+    {
+     "cell": "9q49",
+     "level": 6
+    },
+    {
+     "cell": "9q60",
+     "level": 6
+    },
+    {
+     "cell": "9q3q",
+     "level": 6
+    },
+    {
+     "cell": "9q3f",
+     "level": 6
+    },
+    {
+     "cell": "9q4g",
+     "level": 6
+    },
+    {
+     "cell": "9q3s",
+     "level": 6
+    },
+    {
+     "cell": "9q94",
+     "level": 6
+    },
+    {
+     "cell": "9q4e",
+     "level": 6
+    },
+    {
+     "cell": "9qbh",
+     "level": 6
+    },
+    {
+     "cell": "9mgq",
+     "level": 6
+    },
+    {
+     "cell": "9q4k",
+     "level": 6
+    },
+    {
+     "cell": "9q3m",
+     "level": 5
+    },
+    {
+     "cell": "9q4s",
+     "level": 5
+    },
+    {
+     "cell": "9q3t",
+     "level": 5
+    },
+    {
+     "cell": "9qb7",
+     "level": 5
+    },
+    {
+     "cell": "9qbj",
+     "level": 5
+    },
+    {
+     "cell": "9q47",
+     "level": 5
+    },
+    {
+     "cell": "9q3c",
+     "level": 5
+    },
+    {
+     "cell": "9q3e",
+     "level": 5
+    },
+    {
+     "cell": "9q4j",
+     "level": 5
+    },
+    {
+     "cell": "9mud",
+     "level": 5
+    },
+    {
+     "cell": "9q53",
+     "level": 5
+    },
+    {
+     "cell": "9qb5",
+     "level": 5
+    },
+    {
+     "cell": "9q59",
+     "level": 4
+    },
+    {
+     "cell": "9pzy",
+     "level": 4
+    },
+    {
+     "cell": "9q5b",
+     "level": 4
+    },
+    {
+     "cell": "9px6",
+     "level": 4
+    },
+    {
+     "cell": "9q4n",
+     "level": 4
+    },
+    {
+     "cell": "9mgw",
+     "level": 4
+    },
+    {
+     "cell": "9px7",
+     "level": 4
+    },
+    {
+     "cell": "9mgv",
+     "level": 3
+    },
+    {
+     "cell": "9mup",
+     "level": 3
+    },
+    {
+     "cell": "9mgy",
+     "level": 3
+    },
+    {
+     "cell": "9pzz",
+     "level": 3
+    },
+    {
+     "cell": "9qb6",
+     "level": 3
+    },
+    {
+     "cell": "9pxd",
+     "level": 3
+    },
+    {
+     "cell": "9mun",
+     "level": 3
+    },
+    {
+     "cell": "9mue",
+     "level": 2
+    },
+    {
+     "cell": "9mgz",
+     "level": 2
+    },
+    {
+     "cell": "9muq",
+     "level": 2
+    },
+    {
+     "cell": "9mu9",
+     "level": 2
+    },
+    {
+     "cell": "9q61",
+     "level": 2
+    },
+    {
+     "cell": "9s2k",
+     "level": 2
+    },
+    {
+     "cell": "9s27",
+     "level": 1
+    },
+    {
+     "cell": "9kz8",
+     "level": 1
+    },
+    {
+     "cell": "9kz9",
+     "level": 1
+    },
+    {
+     "cell": "9kyn",
+     "level": 1
+    },
+    {
+     "cell": "9s8j",
+     "level": 1
+    },
+    {
+     "cell": "9mq9",
+     "level": 1
+    },
+    {
+     "cell": "9mpk",
+     "level": 1
+    },
+    {
+     "cell": "9mp9",
+     "level": 1
+    },
+    {
+     "cell": "9sbr",
+     "level": 1
+    },
+    {
+     "cell": "9q5c",
+     "level": 1
+    },
+    {
+     "cell": "9m5y",
+     "level": 1
+    },
+    {
+     "cell": "9s2h",
+     "level": 1
+    },
+    {
+     "cell": "9mtj",
+     "level": 1
+    },
+    {
+     "cell": "9m5v",
+     "level": 1
+    },
+    {
+     "cell": "9kyy",
+     "level": 1
+    },
+    {
+     "cell": "9kxr",
+     "level": 1
+    },
+    {
+     "cell": "9t01",
+     "level": 0
+    },
+    {
+     "cell": "9scn",
+     "level": 0
+    },
+    {
+     "cell": "9q55",
+     "level": 0
+    },
+    {
+     "cell": "9mum",
+     "level": 0
+    },
+    {
+     "cell": "9mgx",
+     "level": 0
+    },
+    {
+     "cell": "9m5u",
+     "level": 0
+    },
+    {
+     "cell": "9kz0",
+     "level": 0
+    },
+    {
+     "cell": "9kym",
+     "level": 0
+    },
+    {
+     "cell": "d29j",
+     "level": 0
+    },
+    {
+     "cell": "d282",
+     "level": 0
+    },
+    {
+     "cell": "9s39",
+     "level": 0
+    },
+    {
+     "cell": "9q8z",
+     "level": 0
+    },
+    {
+     "cell": "9q54",
+     "level": 0
+    },
+    {
+     "cell": "9mus",
+     "level": 0
+    },
+    {
+     "cell": "9mqt",
+     "level": 0
+    },
+    {
+     "cell": "9mpz",
+     "level": 0
+    },
+    {
+     "cell": "9mph",
+     "level": 0
+    },
+    {
+     "cell": "9mge",
+     "level": 0
+    },
+    {
+     "cell": "9kyd",
+     "level": 0
+    },
+    {
+     "cell": "tdk3",
+     "level": 0
+    },
+    {
+     "cell": "d28v",
+     "level": 0
+    },
+    {
+     "cell": "9t05",
+     "level": 0
+    },
+    {
+     "cell": "9sb7",
+     "level": 0
+    },
+    {
+     "cell": "9sb5",
+     "level": 0
+    },
+    {
+     "cell": "9s91",
+     "level": 0
+    },
+    {
+     "cell": "9s84",
+     "level": 0
+    },
+    {
+     "cell": "9s3m",
+     "level": 0
+    },
+    {
+     "cell": "9s36",
+     "level": 0
+    },
+    {
+     "cell": "9s30",
+     "level": 0
+    },
+    {
+     "cell": "9s2d",
+     "level": 0
+    },
+    {
+     "cell": "9s25",
+     "level": 0
+    },
+    {
+     "cell": "9s1q",
+     "level": 0
+    },
+    {
+     "cell": "9q5d",
+     "level": 0
+    },
+    {
+     "cell": "9q58",
+     "level": 0
+    },
+    {
+     "cell": "9mw2",
+     "level": 0
+    },
+    {
+     "cell": "9muc",
+     "level": 0
+    },
+    {
+     "cell": "9mu8",
+     "level": 0
+    },
+    {
+     "cell": "9mth",
+     "level": 0
+    },
+    {
+     "cell": "9mt2",
+     "level": 0
+    },
+    {
+     "cell": "9mt1",
+     "level": 0
+    },
+    {
+     "cell": "9msz",
+     "level": 0
+    },
+    {
+     "cell": "9mr2",
+     "level": 0
+    },
+    {
+     "cell": "9mr0",
+     "level": 0
+    },
+    {
+     "cell": "9mqm",
+     "level": 0
+    },
+    {
+     "cell": "9mps",
+     "level": 0
+    },
+    {
+     "cell": "9mpq",
+     "level": 0
+    },
+    {
+     "cell": "9mpg",
+     "level": 0
+    },
+    {
+     "cell": "9mpe",
+     "level": 0
+    },
+    {
+     "cell": "9mp7",
+     "level": 0
+    },
+    {
+     "cell": "9mnm",
+     "level": 0
+    },
+    {
+     "cell": "9mnf",
+     "level": 0
+    },
+    {
+     "cell": "9mne",
+     "level": 0
+    },
+    {
+     "cell": "9mms",
+     "level": 0
+    },
+    {
+     "cell": "9mmr",
+     "level": 0
+    },
+    {
+     "cell": "9mgf",
+     "level": 0
+    },
+    {
+     "cell": "9kz2",
+     "level": 0
+    },
+    {
+     "cell": "9kyz",
+     "level": 0
+    },
+    {
+     "cell": "9kyp",
+     "level": 0
+    },
+    {
+     "cell": "9kxv",
+     "level": 0
+    },
+    {
+     "cell": "9kxp",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "scientificName": "Triakis semifasciata",
+   "authority": "Girard, 1855",
+   "commonName": "Leopard shark",
+   "otherNames": [],
+   "category": "sharks",
+   "order": "Carcharhiniformes",
+   "family": "Triakidae",
+   "aphiaID": 279060,
+   "inaturalistTaxonID": 52297,
+   "wikidata": "Q1478899",
+   "iucn": "LC",
+   "description": "The leopard shark is a species of houndshark, in the family Triakidae. It is found along the Pacific coast of North America, from the U.S. state of Oregon to Mazatlán in Mexico.",
+   "wikipedia": "Leopard_shark",
+   "photos": [
+    {
+     "inaturalistPhotoID": 520058155,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/520058155/medium.jpg",
+     "credit": "Mfield",
+     "license": "cc-by-sa"
+    },
+    {
+     "inaturalistPhotoID": 539414893,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/539414893/medium.jpg",
+     "credit": "Emma Stein",
+     "license": "cc-by"
+    },
+    {
+     "inaturalistPhotoID": 22868665,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/22868665/medium.jpg",
+     "credit": "Brian Gratwicke",
+     "license": "cc-by"
+    }
+   ],
+   "needsPhoto": null,
+   "grid": [
+    {
+     "cell": "9q4c",
+     "level": 8
+    },
+    {
+     "cell": "9q3r",
+     "level": 7
+    },
+    {
+     "cell": "9q92",
+     "level": 7
+    },
+    {
+     "cell": "9q51",
+     "level": 7
+    },
+    {
+     "cell": "9q48",
+     "level": 7
+    },
+    {
+     "cell": "9q43",
+     "level": 7
+    },
+    {
+     "cell": "9q49",
+     "level": 6
+    },
+    {
+     "cell": "9q60",
+     "level": 6
+    },
+    {
+     "cell": "9q3q",
+     "level": 6
+    },
+    {
+     "cell": "9q3f",
+     "level": 6
+    },
+    {
+     "cell": "9q4g",
+     "level": 6
+    },
+    {
+     "cell": "9q3s",
+     "level": 6
+    },
+    {
+     "cell": "9q94",
+     "level": 6
+    },
+    {
+     "cell": "9q4e",
+     "level": 6
+    },
+    {
+     "cell": "9qbh",
+     "level": 6
+    },
+    {
+     "cell": "9mgq",
+     "level": 6
+    },
+    {
+     "cell": "9mud",
+     "level": 6
+    },
+    {
+     "cell": "9q4k",
+     "level": 6
+    },
+    {
+     "cell": "9q3m",
+     "level": 5
+    },
+    {
+     "cell": "9q4s",
+     "level": 5
+    },
+    {
+     "cell": "9q3t",
+     "level": 5
+    },
+    {
+     "cell": "9qb7",
+     "level": 5
+    },
+    {
+     "cell": "9qbj",
+     "level": 5
+    },
+    {
+     "cell": "9q47",
+     "level": 5
+    },
+    {
+     "cell": "9q3c",
+     "level": 5
+    },
+    {
+     "cell": "9q3e",
+     "level": 5
+    },
+    {
+     "cell": "9q4j",
+     "level": 5
+    },
+    {
+     "cell": "9q53",
+     "level": 5
+    },
+    {
+     "cell": "9qb5",
+     "level": 5
+    },
+    {
+     "cell": "9pzy",
+     "level": 4
+    },
+    {
+     "cell": "9q59",
+     "level": 4
+    },
+    {
+     "cell": "9px6",
+     "level": 4
+    },
+    {
+     "cell": "9q4n",
+     "level": 4
+    },
+    {
+     "cell": "9q9j",
+     "level": 4
+    },
+    {
+     "cell": "9px7",
+     "level": 4
+    },
+    {
+     "cell": "9q8z",
+     "level": 3
+    },
+    {
+     "cell": "9q8y",
+     "level": 3
+    },
+    {
+     "cell": "9q9n",
+     "level": 3
+    },
+    {
+     "cell": "9pzz",
+     "level": 3
+    },
+    {
+     "cell": "9qb6",
+     "level": 3
+    },
+    {
+     "cell": "9mun",
+     "level": 3
+    },
+    {
+     "cell": "9q55",
+     "level": 3
+    },
+    {
+     "cell": "9pxd",
+     "level": 3
+    },
+    {
+     "cell": "9q9p",
+     "level": 3
+    },
+    {
+     "cell": "9mup",
+     "level": 3
+    },
+    {
+     "cell": "9q96",
+     "level": 3
+    },
+    {
+     "cell": "9mue",
+     "level": 3
+    },
+    {
+     "cell": "9mgw",
+     "level": 3
+    },
+    {
+     "cell": "9qb8",
+     "level": 3
+    },
+    {
+     "cell": "9q8v",
+     "level": 2
+    },
+    {
+     "cell": "9muq",
+     "level": 2
+    },
+    {
+     "cell": "9mus",
+     "level": 2
+    },
+    {
+     "cell": "9q93",
+     "level": 2
+    },
+    {
+     "cell": "9q5b",
+     "level": 2
+    },
+    {
+     "cell": "9mu9",
+     "level": 2
+    },
+    {
+     "cell": "9mgv",
+     "level": 2
+    },
+    {
+     "cell": "9qbb",
+     "level": 2
+    },
+    {
+     "cell": "9pr8",
+     "level": 2
+    },
+    {
+     "cell": "9mgy",
+     "level": 2
+    },
+    {
+     "cell": "9q8x",
+     "level": 2
+    },
+    {
+     "cell": "9q5c",
+     "level": 2
+    },
+    {
+     "cell": "9qb9",
+     "level": 1
+    },
+    {
+     "cell": "9mmt",
+     "level": 1
+    },
+    {
+     "cell": "9mgz",
+     "level": 1
+    },
+    {
+     "cell": "9q61",
+     "level": 1
+    },
+    {
+     "cell": "9q54",
+     "level": 1
+    },
+    {
+     "cell": "9q3b",
+     "level": 1
+    },
+    {
+     "cell": "9prb",
+     "level": 1
+    },
+    {
+     "cell": "9kz9",
+     "level": 1
+    },
+    {
+     "cell": "9kym",
+     "level": 1
+    },
+    {
+     "cell": "r23m",
+     "level": 1
+    },
+    {
+     "cell": "9q91",
+     "level": 1
+    },
+    {
+     "cell": "9mmr",
+     "level": 1
+    },
+    {
+     "cell": "9q95",
+     "level": 0
+    },
+    {
+     "cell": "9mum",
+     "level": 0
+    },
+    {
+     "cell": "9mnm",
+     "level": 0
+    },
+    {
+     "cell": "xnhr",
+     "level": 0
+    },
+    {
+     "cell": "c28u",
+     "level": 0
+    },
+    {
+     "cell": "9s2k",
+     "level": 0
+    },
+    {
+     "cell": "9qc0",
+     "level": 0
+    },
+    {
+     "cell": "9qbd",
+     "level": 0
+    },
+    {
+     "cell": "9q8w",
+     "level": 0
+    },
+    {
+     "cell": "9q8u",
+     "level": 0
+    },
+    {
+     "cell": "9q8g",
+     "level": 0
+    },
+    {
+     "cell": "9njr",
+     "level": 0
+    },
+    {
+     "cell": "9muc",
+     "level": 0
+    },
+    {
+     "cell": "9mms",
+     "level": 0
+    },
+    {
+     "cell": "9mge",
+     "level": 0
+    },
+    {
+     "cell": "9kz2",
+     "level": 0
+    },
+    {
+     "cell": "9kyt",
+     "level": 0
+    },
+    {
+     "cell": "wwwf",
+     "level": 0
+    },
+    {
+     "cell": "wwh0",
+     "level": 0
+    },
+    {
+     "cell": "rk87",
+     "level": 0
+    },
+    {
+     "cell": "qd67",
+     "level": 0
+    },
+    {
+     "cell": "d1nz",
+     "level": 0
+    },
+    {
+     "cell": "9t0n",
+     "level": 0
+    },
+    {
+     "cell": "9sbr",
+     "level": 0
+    },
+    {
+     "cell": "9s82",
+     "level": 0
+    },
+    {
+     "cell": "9s2e",
+     "level": 0
+    },
+    {
+     "cell": "9qfj",
+     "level": 0
+    },
+    {
+     "cell": "9qb3",
+     "level": 0
+    },
+    {
+     "cell": "9q9h",
+     "level": 0
+    },
+    {
+     "cell": "9q8j",
+     "level": 0
+    },
+    {
+     "cell": "9prt",
+     "level": 0
+    },
+    {
+     "cell": "9ppx",
+     "level": 0
+    },
+    {
+     "cell": "9ppg",
+     "level": 0
+    },
+    {
+     "cell": "9mut",
+     "level": 0
+    },
+    {
+     "cell": "9muh",
+     "level": 0
+    },
+    {
+     "cell": "9mtj",
+     "level": 0
+    },
+    {
+     "cell": "9mth",
+     "level": 0
+    },
+    {
+     "cell": "9mpk",
+     "level": 0
+    },
+    {
+     "cell": "9mp9",
+     "level": 0
+    },
+    {
+     "cell": "9mnf",
+     "level": 0
+    },
+    {
+     "cell": "9mjc",
+     "level": 0
+    },
+    {
+     "cell": "9mgf",
+     "level": 0
+    },
+    {
+     "cell": "9kyn",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "scientificName": "Cephaloscyllium ventriosum",
+   "authority": "(Garman, 1880)",
+   "commonName": "Swell shark",
+   "otherNames": [],
+   "category": "sharks",
+   "order": "Carcharhiniformes",
+   "family": "Scyliorhinidae",
+   "aphiaID": 277105,
+   "inaturalistTaxonID": 59223,
+   "wikidata": "Q2639496",
+   "iucn": "LC",
+   "description": "The swell shark is a catshark in the family Scyliorhinidae. It is found in the tropical and subtropical eastern Pacific Ocean from between central California to southern Mexico, with an additional population off the coast of Chile.",
+   "wikipedia": "Swell_shark",
+   "photos": [
+    {
+     "inaturalistPhotoID": 522715815,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/522715815/medium.jpg",
+     "credit": "D Ross Robertson",
+     "license": "pd"
+    },
+    {
+     "inaturalistPhotoID": 30458531,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30458531/medium.jpg",
+     "credit": "D Ross Robertson",
+     "license": "pd"
+    },
+    {
+     "inaturalistPhotoID": 263995148,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263995148/medium.jpg",
+     "credit": "D Ross Robertson",
+     "license": "pd"
+    }
+   ],
+   "needsPhoto": null,
+   "grid": [
+    {
+     "cell": "9q4c",
+     "level": 8
+    },
+    {
+     "cell": "9q3r",
+     "level": 7
+    },
+    {
+     "cell": "9q92",
+     "level": 7
+    },
+    {
+     "cell": "9q51",
+     "level": 7
+    },
+    {
+     "cell": "9q48",
+     "level": 7
+    },
+    {
+     "cell": "9q43",
+     "level": 7
+    },
+    {
+     "cell": "9q49",
+     "level": 6
+    },
+    {
+     "cell": "9q60",
+     "level": 6
+    },
+    {
+     "cell": "9q3q",
+     "level": 6
+    },
+    {
+     "cell": "9q4g",
+     "level": 6
+    },
+    {
+     "cell": "9q3f",
+     "level": 6
+    },
+    {
+     "cell": "9q3s",
+     "level": 6
+    },
+    {
+     "cell": "9q94",
+     "level": 6
+    },
+    {
+     "cell": "9q4e",
+     "level": 6
+    },
+    {
+     "cell": "9qbh",
+     "level": 6
+    },
+    {
+     "cell": "9mgq",
+     "level": 6
+    },
+    {
+     "cell": "9q4s",
+     "level": 6
+    },
+    {
+     "cell": "9q4k",
+     "level": 6
+    },
+    {
+     "cell": "9q3m",
+     "level": 5
+    },
+    {
+     "cell": "9q3t",
+     "level": 5
+    },
+    {
+     "cell": "9qb7",
+     "level": 5
+    },
+    {
+     "cell": "9qbj",
+     "level": 5
+    },
+    {
+     "cell": "9q47",
+     "level": 5
+    },
+    {
+     "cell": "9q3c",
+     "level": 5
+    },
+    {
+     "cell": "9q3e",
+     "level": 5
+    },
+    {
+     "cell": "9q4j",
+     "level": 5
+    },
+    {
+     "cell": "9q53",
+     "level": 5
+    },
+    {
+     "cell": "9qb5",
+     "level": 5
+    },
+    {
+     "cell": "9pzy",
+     "level": 4
+    },
+    {
+     "cell": "9q59",
+     "level": 4
+    },
+    {
+     "cell": "9px6",
+     "level": 4
+    },
+    {
+     "cell": "9q4n",
+     "level": 4
+    },
+    {
+     "cell": "9px7",
+     "level": 4
+    },
+    {
+     "cell": "9pzz",
+     "level": 3
+    },
+    {
+     "cell": "9qb6",
+     "level": 3
+    },
+    {
+     "cell": "9mgw",
+     "level": 3
+    },
+    {
+     "cell": "9pxd",
+     "level": 3
+    },
+    {
+     "cell": "9mu9",
+     "level": 2
+    },
+    {
+     "cell": "9mud",
+     "level": 2
+    },
+    {
+     "cell": "9q55",
+     "level": 2
+    },
+    {
+     "cell": "9mgy",
+     "level": 2
+    },
+    {
+     "cell": "9mgz",
+     "level": 1
+    },
+    {
+     "cell": "9mgv",
+     "level": 1
+    },
+    {
+     "cell": "9q54",
+     "level": 1
+    },
+    {
+     "cell": "9mue",
+     "level": 1
+    },
+    {
+     "cell": "9q61",
+     "level": 1
+    },
+    {
+     "cell": "9mup",
+     "level": 1
+    },
+    {
+     "cell": "9q5b",
+     "level": 1
+    },
+    {
+     "cell": "9muq",
+     "level": 1
+    },
+    {
+     "cell": "9m5u",
+     "level": 1
+    },
+    {
+     "cell": "9mun",
+     "level": 0
+    },
+    {
+     "cell": "9mmd",
+     "level": 0
+    },
+    {
+     "cell": "9q93",
+     "level": 0
+    },
+    {
+     "cell": "9q56",
+     "level": 0
+    },
+    {
+     "cell": "9mth",
+     "level": 0
+    },
+    {
+     "cell": "9mgj",
+     "level": 0
+    },
+    {
+     "cell": "9m5y",
+     "level": 0
+    },
+    {
+     "cell": "9kym",
+     "level": 0
+    },
+    {
+     "cell": "wwh0",
+     "level": 0
+    },
+    {
+     "cell": "9s3e",
+     "level": 0
+    },
+    {
+     "cell": "9s1w",
+     "level": 0
+    },
+    {
+     "cell": "9q58",
+     "level": 0
+    },
+    {
+     "cell": "9q4p",
+     "level": 0
+    },
+    {
+     "cell": "9q3u",
+     "level": 0
+    },
+    {
+     "cell": "9mu8",
+     "level": 0
+    },
+    {
+     "cell": "9mt2",
+     "level": 0
+    },
+    {
+     "cell": "9msg",
+     "level": 0
+    },
+    {
+     "cell": "9mpe",
+     "level": 0
+    },
+    {
+     "cell": "9mjc",
+     "level": 0
+    },
+    {
+     "cell": "9mfv",
+     "level": 0
+    },
+    {
+     "cell": "9m5v",
+     "level": 0
+    },
+    {
+     "cell": "9kyn",
+     "level": 0
+    },
+    {
+     "cell": "9etj",
+     "level": 0
+    },
+    {
+     "cell": "66j5",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "scientificName": "Squatina californica",
+   "authority": "Ayres, 1859",
+   "commonName": "Pacific angelshark",
+   "otherNames": [],
+   "category": "sharks",
+   "order": "Squatiniformes",
+   "family": "Squatinidae",
+   "aphiaID": 271667,
+   "inaturalistTaxonID": 113051,
+   "wikidata": "Q29150",
+   "iucn": "VU",
+   "description": "The Pacific angelshark is a species of angelshark, family Squatinidae, found in the eastern Pacific Ocean from Alaska to the Gulf of California, and from Ecuador to Chile, although those in the Gulf of California and southeastern Pacific may in fact be separate species. The Pacific angelshark inhabits shallow, coastal waters on sandy flats, usually near rocky reefs, kelp forests, or other underwater features.",
+   "wikipedia": "Pacific_angelshark",
+   "photos": [
+    {
+     "inaturalistPhotoID": 28346801,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/28346801/medium.jpg",
+     "credit": "Tony Chess / NOAA SWFSC",
+     "license": "pd"
+    },
+    {
+     "inaturalistPhotoID": 734153961,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/734153961/medium.jpg",
+     "credit": "Nathan",
+     "license": "cc-by"
+    }
+   ],
+   "needsPhoto": null,
+   "grid": [
+    {
+     "cell": "9q4c",
+     "level": 8
+    },
+    {
+     "cell": "9q3r",
+     "level": 7
+    },
+    {
+     "cell": "9q92",
+     "level": 7
+    },
+    {
+     "cell": "9q51",
+     "level": 7
+    },
+    {
+     "cell": "9q48",
+     "level": 7
+    },
+    {
+     "cell": "9q43",
+     "level": 7
+    },
+    {
+     "cell": "9q49",
+     "level": 6
+    },
+    {
+     "cell": "9q60",
+     "level": 6
+    },
+    {
+     "cell": "9q3q",
+     "level": 6
+    },
+    {
+     "cell": "9q3f",
+     "level": 6
+    },
+    {
+     "cell": "9q4g",
+     "level": 6
+    },
+    {
+     "cell": "9q3s",
+     "level": 6
+    },
+    {
+     "cell": "9q94",
+     "level": 6
+    },
+    {
+     "cell": "9q4e",
+     "level": 6
+    },
+    {
+     "cell": "9qbh",
+     "level": 6
+    },
+    {
+     "cell": "9mgq",
+     "level": 6
+    },
+    {
+     "cell": "9q4k",
+     "level": 6
+    },
+    {
+     "cell": "9q3m",
+     "level": 5
+    },
+    {
+     "cell": "9q4s",
+     "level": 5
+    },
+    {
+     "cell": "9q3t",
+     "level": 5
+    },
+    {
+     "cell": "9qb7",
+     "level": 5
+    },
+    {
+     "cell": "9qbj",
+     "level": 5
+    },
+    {
+     "cell": "9q47",
+     "level": 5
+    },
+    {
+     "cell": "9q3c",
+     "level": 5
+    },
+    {
+     "cell": "9q3e",
+     "level": 5
+    },
+    {
+     "cell": "9q4j",
+     "level": 5
+    },
+    {
+     "cell": "9q53",
+     "level": 5
+    },
+    {
+     "cell": "9qb5",
+     "level": 5
+    },
+    {
+     "cell": "9pzy",
+     "level": 4
+    },
+    {
+     "cell": "9q59",
+     "level": 4
+    },
+    {
+     "cell": "9px6",
+     "level": 4
+    },
+    {
+     "cell": "9q4n",
+     "level": 4
+    },
+    {
+     "cell": "9px7",
+     "level": 4
+    },
+    {
+     "cell": "9pzz",
+     "level": 3
+    },
+    {
+     "cell": "9qb6",
+     "level": 3
+    },
+    {
+     "cell": "9pxd",
+     "level": 3
+    },
+    {
+     "cell": "9mue",
+     "level": 3
+    },
+    {
+     "cell": "9mgw",
+     "level": 2
+    },
+    {
+     "cell": "9mud",
+     "level": 2
+    },
+    {
+     "cell": "9q55",
+     "level": 2
+    },
+    {
+     "cell": "9qb9",
+     "level": 2
+    },
+    {
+     "cell": "9mgy",
+     "level": 2
+    },
+    {
+     "cell": "9q54",
+     "level": 2
+    },
+    {
+     "cell": "9qb8",
+     "level": 1
+    },
+    {
+     "cell": "9q46",
+     "level": 1
+    },
+    {
+     "cell": "9mgz",
+     "level": 1
+    },
+    {
+     "cell": "9sbr",
+     "level": 1
+    },
+    {
+     "cell": "9q96",
+     "level": 1
+    },
+    {
+     "cell": "9q5b",
+     "level": 1
+    },
+    {
+     "cell": "9q4u",
+     "level": 1
+    },
+    {
+     "cell": "9mu9",
+     "level": 1
+    },
+    {
+     "cell": "9mgv",
+     "level": 1
+    },
+    {
+     "cell": "9mum",
+     "level": 1
+    },
+    {
+     "cell": "d282",
+     "level": 0
+    },
+    {
+     "cell": "9scn",
+     "level": 0
+    },
+    {
+     "cell": "9s3q",
+     "level": 0
+    },
+    {
+     "cell": "9q4f",
+     "level": 0
+    },
+    {
+     "cell": "9mus",
+     "level": 0
+    },
+    {
+     "cell": "9muq",
+     "level": 0
+    },
+    {
+     "cell": "9mup",
+     "level": 0
+    },
+    {
+     "cell": "9mpm",
+     "level": 0
+    },
+    {
+     "cell": "9sfj",
+     "level": 0
+    },
+    {
+     "cell": "9s8c",
+     "level": 0
+    },
+    {
+     "cell": "9s39",
+     "level": 0
+    },
+    {
+     "cell": "9q9n",
+     "level": 0
+    },
+    {
+     "cell": "9q8y",
+     "level": 0
+    },
+    {
+     "cell": "9q8x",
+     "level": 0
+    },
+    {
+     "cell": "9q5d",
+     "level": 0
+    },
+    {
+     "cell": "9q56",
+     "level": 0
+    },
+    {
+     "cell": "9q4p",
+     "level": 0
+    },
+    {
+     "cell": "9q4h",
+     "level": 0
+    },
+    {
+     "cell": "9mut",
+     "level": 0
+    },
+    {
+     "cell": "9kzv",
+     "level": 0
+    },
+    {
+     "cell": "9kyz",
+     "level": 0
+    },
+    {
+     "cell": "9kww",
+     "level": 0
+    },
+    {
+     "cell": "eyu3",
+     "level": 0
+    },
+    {
+     "cell": "d1ey",
+     "level": 0
+    },
+    {
+     "cell": "d0ty",
+     "level": 0
+    },
+    {
+     "cell": "9t20",
+     "level": 0
+    },
+    {
+     "cell": "9t0k",
+     "level": 0
+    },
+    {
+     "cell": "9t09",
+     "level": 0
+    },
+    {
+     "cell": "9t05",
+     "level": 0
+    },
+    {
+     "cell": "9s91",
+     "level": 0
+    },
+    {
+     "cell": "9s3e",
+     "level": 0
+    },
+    {
+     "cell": "9s36",
+     "level": 0
+    },
+    {
+     "cell": "9s2h",
+     "level": 0
+    },
+    {
+     "cell": "9qbd",
+     "level": 0
+    },
+    {
+     "cell": "9q4d",
+     "level": 0
+    },
+    {
+     "cell": "9q3p",
+     "level": 0
+    },
+    {
+     "cell": "9mub",
+     "level": 0
+    },
+    {
+     "cell": "9mu6",
+     "level": 0
+    },
+    {
+     "cell": "9mrp",
+     "level": 0
+    },
+    {
+     "cell": "9mr0",
+     "level": 0
+    },
+    {
+     "cell": "9mqk",
+     "level": 0
+    },
+    {
+     "cell": "9mpk",
+     "level": 0
+    },
+    {
+     "cell": "9mph",
+     "level": 0
+    },
+    {
+     "cell": "9mgr",
+     "level": 0
+    },
+    {
+     "cell": "9mfy",
+     "level": 0
+    },
+    {
+     "cell": "6pq3",
+     "level": 0
+    },
+    {
+     "cell": "6pnn",
+     "level": 0
+    },
+    {
+     "cell": "6pn7",
+     "level": 0
+    },
+    {
+     "cell": "6pn1",
+     "level": 0
+    },
+    {
+     "cell": "67vu",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "scientificName": "Galeorhinus galeus",
+   "authority": "(Linnaeus, 1758)",
+   "commonName": "School shark",
+   "otherNames": [
+    "Tope",
+    "Soupfin shark"
+   ],
+   "category": "sharks",
+   "order": "Carcharhiniformes",
+   "family": "Triakidae",
+   "aphiaID": 105820,
+   "inaturalistTaxonID": 101176,
+   "wikidata": "Q586662",
+   "iucn": "CR",
+   "description": "The school shark is a houndshark of the family Triakidae, and the only living member of the genus Galeorhinus. Common names also include tope, tope shark, snapper shark, and soupfin shark.",
+   "wikipedia": "School_shark",
+   "photos": [],
+   "needsPhoto": "No free photo of a live animal found.",
+   "grid": [
+    {
+     "cell": "20",
+     "level": 4
+    },
+    {
+     "cell": "66",
+     "level": 0
+    },
+    {
+     "cell": "67",
+     "level": 0
+    },
+    {
+     "cell": "68",
+     "level": 2
+    },
+    {
+     "cell": "69",
+     "level": 1
+    },
+    {
+     "cell": "97",
+     "level": 0
+    },
+    {
+     "cell": "9q",
+     "level": 8
+    },
+    {
+     "cell": "k3",
+     "level": 8
+    },
+    {
+     "cell": "r2",
+     "level": 6
+    },
+    {
+     "cell": "r1",
+     "level": 6
+    },
+    {
+     "cell": "k9",
+     "level": 6
+    },
+    {
+     "cell": "9m",
+     "level": 6
+    },
+    {
+     "cell": "rb",
+     "level": 6
+    },
+    {
+     "cell": "4x",
+     "level": 5
+    },
+    {
+     "cell": "px",
+     "level": 5
+    },
+    {
+     "cell": "rc",
+     "level": 5
+    },
+    {
+     "cell": "rj",
+     "level": 5
+    },
+    {
+     "cell": "k6",
+     "level": 5
+    },
+    {
+     "cell": "9p",
+     "level": 5
+    },
+    {
+     "cell": "pz",
+     "level": 4
+    },
+    {
+     "cell": "r0",
+     "level": 4
+    },
+    {
+     "cell": "qc",
+     "level": 4
+    },
+    {
+     "cell": "gc",
+     "level": 4
+    },
+    {
+     "cell": "6f",
+     "level": 4
+    },
+    {
+     "cell": "r3",
+     "level": 4
+    },
+    {
+     "cell": "u1",
+     "level": 3
+    },
+    {
+     "cell": "qf",
+     "level": 3
+    },
+    {
+     "cell": "eb",
+     "level": 3
+    },
+    {
+     "cell": "eq",
+     "level": 3
+    },
+    {
+     "cell": "s0",
+     "level": 3
+    },
+    {
+     "cell": "e9",
+     "level": 3
+    },
+    {
+     "cell": "kp",
+     "level": 3
+    },
+    {
+     "cell": "gb",
+     "level": 3
+    },
+    {
+     "cell": "s1",
+     "level": 3
+    },
+    {
+     "cell": "r6",
+     "level": 3
+    },
+    {
+     "cell": "ec",
+     "level": 3
+    },
+    {
+     "cell": "6c",
+     "level": 3
+    },
+    {
+     "cell": "kr",
+     "level": 3
+    },
+    {
+     "cell": "kd",
+     "level": 2
+    },
+    {
+     "cell": "kq",
+     "level": 2
+    },
+    {
+     "cell": "ed",
+     "level": 2
+    },
+    {
+     "cell": "gf",
+     "level": 2
+    },
+    {
+     "cell": "c1",
+     "level": 2
+    },
+    {
+     "cell": "r8",
+     "level": 2
+    },
+    {
+     "cell": "r7",
+     "level": 2
+    },
+    {
+     "cell": "rd",
+     "level": 2
+    },
+    {
+     "cell": "er",
+     "level": 2
+    },
+    {
+     "cell": "sp",
+     "level": 1
+    },
+    {
+     "cell": "c0",
+     "level": 1
+    },
+    {
+     "cell": "u2",
+     "level": 1
+    },
+    {
+     "cell": "u0",
+     "level": 1
+    },
+    {
+     "cell": "sr",
+     "level": 1
+    },
+    {
+     "cell": "ey",
+     "level": 1
+    },
+    {
+     "cell": "u6",
+     "level": 1
+    },
+    {
+     "cell": "q9",
+     "level": 1
+    },
+    {
+     "cell": "ez",
+     "level": 1
+    },
+    {
+     "cell": "6g",
+     "level": 1
+    },
+    {
+     "cell": "r4",
+     "level": 1
+    },
+    {
+     "cell": "qs",
+     "level": 1
+    },
+    {
+     "cell": "py",
+     "level": 1
+    },
+    {
+     "cell": "pw",
+     "level": 1
+    },
+    {
+     "cell": "6q",
+     "level": 1
+    },
+    {
+     "cell": "u4",
+     "level": 0
+    },
+    {
+     "cell": "qe",
+     "level": 0
+    },
+    {
+     "cell": "pr",
+     "level": 0
+    },
+    {
+     "cell": "g9",
+     "level": 0
+    },
+    {
+     "cell": "9s",
+     "level": 0
+    },
+    {
+     "cell": "rk",
+     "level": 0
+    },
+    {
+     "cell": "qd",
+     "level": 0
+    },
+    {
+     "cell": "q7",
+     "level": 0
+    },
+    {
+     "cell": "q5",
+     "level": 0
+    },
+    {
+     "cell": "gg",
+     "level": 0
+    },
+    {
+     "cell": "9n",
+     "level": 0
+    },
+    {
+     "cell": "6n",
+     "level": 0
+    },
+    {
+     "cell": "0p",
+     "level": 0
+    },
+    {
+     "cell": "sq",
+     "level": 0
+    },
+    {
+     "cell": "rm",
+     "level": 0
+    },
+    {
+     "cell": "re",
+     "level": 0
+    },
+    {
+     "cell": "r9",
+     "level": 0
+    },
+    {
+     "cell": "k7",
+     "level": 0
+    },
+    {
+     "cell": "et",
+     "level": 0
+    },
+    {
+     "cell": "en",
+     "level": 0
+    },
+    {
+     "cell": "9k",
+     "level": 0
+    },
+    {
+     "cell": "9g",
+     "level": 0
+    },
+    {
+     "cell": "9e",
+     "level": 0
+    },
+    {
+     "cell": "6m",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "scientificName": "Carcharodon carcharias",
+   "authority": "(Linnaeus, 1758)",
+   "commonName": "Great white shark",
+   "otherNames": [],
+   "category": "sharks",
+   "order": "Lamniformes",
+   "family": "Lamnidae",
+   "aphiaID": 105838,
+   "inaturalistTaxonID": 50873,
+   "wikidata": "Q129026",
+   "iucn": "VU",
+   "description": "The great white shark, also known as the white shark, white pointer, or great white, is a large shark. It is closely related to the mako sharks, the porbeagle, and the salmon shark.",
+   "wikipedia": "Great_white_shark",
+   "photos": [
+    {
+     "inaturalistPhotoID": 570941063,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/570941063/medium.jpg",
+     "credit": "Ben Jobson",
+     "license": "cc-by"
+    },
+    {
+     "inaturalistPhotoID": 290568772,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/290568772/medium.jpg",
+     "credit": "Dirk Froebel",
+     "license": "cc-by"
+    },
+    {
+     "inaturalistPhotoID": 75109887,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75109887/medium.jpg",
+     "credit": "Fábio Olmos",
+     "license": "cc-by"
+    }
+   ],
+   "needsPhoto": null,
+   "grid": [
+    {
+     "cell": "20",
+     "level": 5
+    },
+    {
+     "cell": "21",
+     "level": 2
+    },
+    {
+     "cell": "22",
+     "level": 0
+    },
+    {
+     "cell": "23",
+     "level": 0
+    },
+    {
+     "cell": "24",
+     "level": 2
+    },
+    {
+     "cell": "25",
+     "level": 0
+    },
+    {
+     "cell": "26",
+     "level": 0
+    },
+    {
+     "cell": "27",
+     "level": 1
+    },
+    {
+     "cell": "29",
+     "level": 0
+    },
+    {
+     "cell": "76",
+     "level": 0
+    },
+    {
+     "cell": "87",
+     "level": 0
+    },
+    {
+     "cell": "97",
+     "level": 0
+    },
+    {
+     "cell": "r6",
+     "level": 6
+    },
+    {
+     "cell": "r3",
+     "level": 6
+    },
+    {
+     "cell": "px",
+     "level": 5
+    },
+    {
+     "cell": "r1",
+     "level": 5
+    },
+    {
+     "cell": "9q",
+     "level": 4
+    },
+    {
+     "cell": "k3",
+     "level": 4
+    },
+    {
+     "cell": "r2",
+     "level": 4
+    },
+    {
+     "cell": "r7",
+     "level": 3
+    },
+    {
+     "cell": "pz",
+     "level": 3
+    },
+    {
+     "cell": "9m",
+     "level": 3
+    },
+    {
+     "cell": "rd",
+     "level": 3
+    },
+    {
+     "cell": "qf",
+     "level": 3
+    },
+    {
+     "cell": "dr",
+     "level": 3
+    },
+    {
+     "cell": "kv",
+     "level": 3
+    },
+    {
+     "cell": "dj",
+     "level": 3
+    },
+    {
+     "cell": "re",
+     "level": 3
+    },
+    {
+     "cell": "ru",
+     "level": 3
+    },
+    {
+     "cell": "rs",
+     "level": 2
+    },
+    {
+     "cell": "r8",
+     "level": 2
+    },
+    {
+     "cell": "mp",
+     "level": 2
+    },
+    {
+     "cell": "kd",
+     "level": 2
+    },
+    {
+     "cell": "0p",
+     "level": 2
+    },
+    {
+     "cell": "dm",
+     "level": 2
+    },
+    {
+     "cell": "dq",
+     "level": 2
+    },
+    {
+     "cell": "rk",
+     "level": 2
+    },
+    {
+     "cell": "f8",
+     "level": 2
+    },
+    {
+     "cell": "k9",
+     "level": 2
+    },
+    {
+     "cell": "dx",
+     "level": 2
+    },
+    {
+     "cell": "rc",
+     "level": 2
+    },
+    {
+     "cell": "mh",
+     "level": 2
+    },
+    {
+     "cell": "mr",
+     "level": 2
+    },
+    {
+     "cell": "ku",
+     "level": 1
+    },
+    {
+     "cell": "2h",
+     "level": 1
+    },
+    {
+     "cell": "u2",
+     "level": 1
+    },
+    {
+     "cell": "sp",
+     "level": 1
+    },
+    {
+     "cell": "rb",
+     "level": 1
+    },
+    {
+     "cell": "qe",
+     "level": 1
+    },
+    {
+     "cell": "pw",
+     "level": 1
+    },
+    {
+     "cell": "rg",
+     "level": 1
+    },
+    {
+     "cell": "rf",
+     "level": 1
+    },
+    {
+     "cell": "py",
+     "level": 1
+    },
+    {
+     "cell": "ke",
+     "level": 1
+    },
+    {
+     "cell": "eq",
+     "level": 1
+    },
+    {
+     "cell": "eh",
+     "level": 1
+    },
+    {
+     "cell": "e5",
+     "level": 1
+    },
+    {
+     "cell": "9t",
+     "level": 1
+    },
+    {
+     "cell": "wv",
+     "level": 0
+    },
+    {
+     "cell": "sw",
+     "level": 0
+    },
+    {
+     "cell": "sr",
+     "level": 0
+    },
+    {
+     "cell": "qd",
+     "level": 0
+    },
+    {
+     "cell": "ed",
+     "level": 0
+    },
+    {
+     "cell": "eb",
+     "level": 0
+    },
+    {
+     "cell": "dh",
+     "level": 0
+    },
+    {
+     "cell": "c1",
+     "level": 0
+    },
+    {
+     "cell": "9p",
+     "level": 0
+    },
+    {
+     "cell": "xp",
+     "level": 0
+    },
+    {
+     "cell": "xn",
+     "level": 0
+    },
+    {
+     "cell": "wy",
+     "level": 0
+    },
+    {
+     "cell": "u1",
+     "level": 0
+    },
+    {
+     "cell": "sx",
+     "level": 0
+    },
+    {
+     "cell": "sn",
+     "level": 0
+    },
+    {
+     "cell": "rh",
+     "level": 0
+    },
+    {
+     "cell": "r9",
+     "level": 0
+    },
+    {
+     "cell": "r0",
+     "level": 0
+    },
+    {
+     "cell": "qs",
+     "level": 0
+    },
+    {
+     "cell": "qc",
+     "level": 0
+    },
+    {
+     "cell": "q9",
+     "level": 0
+    },
+    {
+     "cell": "mk",
+     "level": 0
+    },
+    {
+     "cell": "kg",
+     "level": 0
+    },
+    {
+     "cell": "9v",
+     "level": 0
+    },
+    {
+     "cell": "9u",
+     "level": 0
+    },
+    {
+     "cell": "z0",
+     "level": 0
+    },
+    {
+     "cell": "xj",
+     "level": 0
+    },
+    {
+     "cell": "wt",
+     "level": 0
+    },
+    {
+     "cell": "td",
+     "level": 0
+    },
+    {
+     "cell": "t9",
+     "level": 0
+    },
+    {
+     "cell": "t0",
+     "level": 0
+    },
+    {
+     "cell": "sq",
+     "level": 0
+    },
+    {
+     "cell": "rm",
+     "level": 0
+    },
+    {
+     "cell": "r4",
+     "level": 0
+    },
+    {
+     "cell": "qw",
+     "level": 0
+    },
+    {
+     "cell": "kz",
+     "level": 0
+    },
+    {
+     "cell": "kf",
+     "level": 0
+    },
+    {
+     "cell": "gb",
+     "level": 0
+    },
+    {
+     "cell": "f2",
+     "level": 0
+    },
+    {
+     "cell": "ez",
+     "level": 0
+    },
+    {
+     "cell": "ey",
+     "level": 0
+    },
+    {
+     "cell": "dc",
+     "level": 0
+    },
+    {
+     "cell": "d7",
+     "level": 0
+    },
+    {
+     "cell": "d0",
+     "level": 0
+    },
+    {
+     "cell": "c0",
+     "level": 0
+    },
+    {
+     "cell": "9s",
+     "level": 0
+    },
+    {
+     "cell": "9k",
+     "level": 0
+    },
+    {
+     "cell": "9j",
+     "level": 0
+    },
+    {
+     "cell": "7h",
+     "level": 0
+    },
+    {
+     "cell": "6p",
+     "level": 0
+    },
+    {
+     "cell": "6k",
+     "level": 0
+    },
+    {
+     "cell": "6g",
+     "level": 0
+    },
+    {
+     "cell": "6f",
+     "level": 0
+    },
+    {
+     "cell": "2k",
+     "level": 0
+    },
+    {
+     "cell": "2d",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "scientificName": "Rhincodon typus",
+   "authority": "Smith, 1828",
+   "commonName": "Whale shark",
+   "otherNames": [],
+   "category": "sharks",
+   "order": "Orectolobiformes",
+   "family": "Rhincodontidae",
+   "aphiaID": 105847,
+   "inaturalistTaxonID": 52188,
+   "wikidata": "Q80378",
+   "iucn": "EN",
+   "description": "The whale shark is a slow-moving, filter-feeding carpet shark and the largest known extant fish species. An individual with a length of 18.8 m (61.7 ft) has been considered the largest reliably recorded.",
+   "wikipedia": "Whale_shark",
+   "photos": [
+    {
+     "inaturalistPhotoID": 229381770,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/229381770/medium.jpg",
+     "credit": "Daniel Benák",
+     "license": "cc-by"
+    },
+    {
+     "inaturalistPhotoID": 48126075,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/48126075/medium.jpeg",
+     "credit": "Dan Schofield",
+     "license": "cc-by"
+    },
+    {
+     "inaturalistPhotoID": 153806773,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/153806773/medium.jpeg",
+     "credit": "Trevor Harding",
+     "license": "cc-by"
+    }
+   ],
+   "needsPhoto": null,
+   "grid": [
+    {
+     "cell": "37",
+     "level": 4
+    },
+    {
+     "cell": "64",
+     "level": 0
+    },
+    {
+     "cell": "75",
+     "level": 2
+    },
+    {
+     "cell": "77",
+     "level": 0
+    },
+    {
+     "cell": "80",
+     "level": 0
+    },
+    {
+     "cell": "87",
+     "level": 1
+    },
+    {
+     "cell": "90",
+     "level": 0
+    },
+    {
+     "cell": "91",
+     "level": 0
+    },
+    {
+     "cell": "92",
+     "level": 3
+    },
+    {
+     "cell": "93",
+     "level": 0
+    },
+    {
+     "cell": "96",
+     "level": 0
+    },
+    {
+     "cell": "97",
+     "level": 0
+    },
+    {
+     "cell": "98",
+     "level": 2
+    },
+    {
+     "cell": "99",
+     "level": 0
+    },
+    {
+     "cell": "qs",
+     "level": 6
+    },
+    {
+     "cell": "wd",
+     "level": 6
+    },
+    {
+     "cell": "qe",
+     "level": 6
+    },
+    {
+     "cell": "rj",
+     "level": 5
+    },
+    {
+     "cell": "kg",
+     "level": 5
+    },
+    {
+     "cell": "d5",
+     "level": 5
+    },
+    {
+     "cell": "d4",
+     "level": 5
+    },
+    {
+     "cell": "9b",
+     "level": 4
+    },
+    {
+     "cell": "9m",
+     "level": 4
+    },
+    {
+     "cell": "t8",
+     "level": 4
+    },
+    {
+     "cell": "9s",
+     "level": 4
+    },
+    {
+     "cell": "6p",
+     "level": 4
+    },
+    {
+     "cell": "d0",
+     "level": 4
+    },
+    {
+     "cell": "w9",
+     "level": 4
+    },
+    {
+     "cell": "6n",
+     "level": 4
+    },
+    {
+     "cell": "qq",
+     "level": 4
+    },
+    {
+     "cell": "rm",
+     "level": 4
+    },
+    {
+     "cell": "rn",
+     "level": 3
+    },
+    {
+     "cell": "w1",
+     "level": 3
+    },
+    {
+     "cell": "ke",
+     "level": 3
+    },
+    {
+     "cell": "3w",
+     "level": 3
+    },
+    {
+     "cell": "7v",
+     "level": 3
+    },
+    {
+     "cell": "su",
+     "level": 3
+    },
+    {
+     "cell": "ky",
+     "level": 3
+    },
+    {
+     "cell": "6j",
+     "level": 3
+    },
+    {
+     "cell": "sf",
+     "level": 3
+    },
+    {
+     "cell": "qz",
+     "level": 3
+    },
+    {
+     "cell": "mj",
+     "level": 2
+    },
+    {
+     "cell": "rk",
+     "level": 2
+    },
+    {
+     "cell": "mp",
+     "level": 2
+    },
+    {
+     "cell": "e8",
+     "level": 2
+    },
+    {
+     "cell": "kp",
+     "level": 2
+    },
+    {
+     "cell": "wc",
+     "level": 2
+    },
+    {
+     "cell": "rq",
+     "level": 2
+    },
+    {
+     "cell": "qw",
+     "level": 2
+    },
+    {
+     "cell": "kd",
+     "level": 2
+    },
+    {
+     "cell": "dh",
+     "level": 2
+    },
+    {
+     "cell": "dr",
+     "level": 2
+    },
+    {
+     "cell": "3x",
+     "level": 2
+    },
+    {
+     "cell": "kv",
+     "level": 2
+    },
+    {
+     "cell": "d1",
+     "level": 2
+    },
+    {
+     "cell": "9e",
+     "level": 2
+    },
+    {
+     "cell": "w8",
+     "level": 2
+    },
+    {
+     "cell": "k3",
+     "level": 2
+    },
+    {
+     "cell": "9u",
+     "level": 2
+    },
+    {
+     "cell": "3z",
+     "level": 2
+    },
+    {
+     "cell": "r3",
+     "level": 2
+    },
+    {
+     "cell": "9f",
+     "level": 2
+    },
+    {
+     "cell": "ws",
+     "level": 2
+    },
+    {
+     "cell": "wg",
+     "level": 2
+    },
+    {
+     "cell": "tk",
+     "level": 2
+    },
+    {
+     "cell": "q7",
+     "level": 2
+    },
+    {
+     "cell": "rp",
+     "level": 2
+    },
+    {
+     "cell": "r7",
+     "level": 2
+    },
+    {
+     "cell": "e2",
+     "level": 1
+    },
+    {
+     "cell": "w3",
+     "level": 1
+    },
+    {
+     "cell": "rs",
+     "level": 1
+    },
+    {
+     "cell": "rc",
+     "level": 1
+    },
+    {
+     "cell": "qt",
+     "level": 1
+    },
+    {
+     "cell": "dj",
+     "level": 1
+    },
+    {
+     "cell": "wu",
+     "level": 1
+    },
+    {
+     "cell": "t0",
+     "level": 1
+    },
+    {
+     "cell": "ku",
+     "level": 1
+    },
+    {
+     "cell": "k6",
+     "level": 1
+    },
+    {
+     "cell": "eq",
+     "level": 1
+    },
+    {
+     "cell": "em",
+     "level": 1
+    },
+    {
+     "cell": "r6",
+     "level": 1
+    },
+    {
+     "cell": "k9",
+     "level": 1
+    },
+    {
+     "cell": "sg",
+     "level": 1
+    },
+    {
+     "cell": "dq",
+     "level": 1
+    },
+    {
+     "cell": "9g",
+     "level": 1
+    },
+    {
+     "cell": "8e",
+     "level": 1
+    },
+    {
+     "cell": "2j",
+     "level": 1
+    },
+    {
+     "cell": "w2",
+     "level": 1
+    },
+    {
+     "cell": "th",
+     "level": 1
+    },
+    {
+     "cell": "te",
+     "level": 1
+    },
+    {
+     "cell": "tc",
+     "level": 1
+    },
+    {
+     "cell": "qj",
+     "level": 1
+    },
+    {
+     "cell": "dc",
+     "level": 1
+    },
+    {
+     "cell": "d9",
+     "level": 1
+    },
+    {
+     "cell": "4u",
+     "level": 1
+    },
+    {
+     "cell": "wb",
+     "level": 0
+    },
+    {
+     "cell": "w4",
+     "level": 0
+    },
+    {
+     "cell": "td",
+     "level": 0
+    },
+    {
+     "cell": "t9",
+     "level": 0
+    },
+    {
+     "cell": "s0",
+     "level": 0
+    },
+    {
+     "cell": "rr",
+     "level": 0
+    },
+    {
+     "cell": "re",
+     "level": 0
+    },
+    {
+     "cell": "qy",
+     "level": 0
+    },
+    {
+     "cell": "d3",
+     "level": 0
+    },
+    {
+     "cell": "d2",
+     "level": 0
+    },
+    {
+     "cell": "9v",
+     "level": 0
+    },
+    {
+     "cell": "2t",
+     "level": 0
+    },
+    {
+     "cell": "xe",
+     "level": 0
+    },
+    {
+     "cell": "x8",
+     "level": 0
+    },
+    {
+     "cell": "w7",
+     "level": 0
+    },
+    {
+     "cell": "w6",
+     "level": 0
+    },
+    {
+     "cell": "ts",
+     "level": 0
+    },
+    {
+     "cell": "tj",
+     "level": 0
+    },
+    {
+     "cell": "t4",
+     "level": 0
+    },
+    {
+     "cell": "sv",
+     "level": 0
+    },
+    {
+     "cell": "ru",
+     "level": 0
+    },
+    {
+     "cell": "qm",
+     "level": 0
+    },
+    {
+     "cell": "qk",
+     "level": 0
+    },
+    {
+     "cell": "qd",
+     "level": 0
+    },
+    {
+     "cell": "mh",
+     "level": 0
+    },
+    {
+     "cell": "kz",
+     "level": 0
+    },
+    {
+     "cell": "et",
+     "level": 0
+    },
+    {
+     "cell": "dt",
+     "level": 0
+    },
+    {
+     "cell": "dm",
+     "level": 0
+    },
+    {
+     "cell": "dk",
+     "level": 0
+    },
+    {
+     "cell": "d6",
+     "level": 0
+    },
+    {
+     "cell": "9q",
+     "level": 0
+    },
+    {
+     "cell": "8d",
+     "level": 0
+    },
+    {
+     "cell": "7r",
+     "level": 0
+    },
+    {
+     "cell": "7h",
+     "level": 0
+    },
+    {
+     "cell": "6g",
+     "level": 0
+    },
+    {
+     "cell": "4s",
+     "level": 0
+    },
+    {
+     "cell": "2e",
+     "level": 0
+    },
+    {
+     "cell": "xn",
+     "level": 0
+    },
+    {
+     "cell": "xh",
+     "level": 0
+    },
+    {
+     "cell": "x4",
+     "level": 0
+    },
+    {
+     "cell": "ww",
+     "level": 0
+    },
+    {
+     "cell": "wt",
+     "level": 0
+    },
+    {
+     "cell": "wf",
+     "level": 0
+    },
+    {
+     "cell": "we",
+     "level": 0
+    },
+    {
+     "cell": "w0",
+     "level": 0
+    },
+    {
+     "cell": "tg",
+     "level": 0
+    },
+    {
+     "cell": "tf",
+     "level": 0
+    },
+    {
+     "cell": "t6",
+     "level": 0
+    },
+    {
+     "cell": "t5",
+     "level": 0
+    },
+    {
+     "cell": "t1",
+     "level": 0
+    },
+    {
+     "cell": "sy",
+     "level": 0
+    },
+    {
+     "cell": "rh",
+     "level": 0
+    },
+    {
+     "cell": "rg",
+     "level": 0
+    },
+    {
+     "cell": "qn",
+     "level": 0
+    },
+    {
+     "cell": "q9",
+     "level": 0
+    },
+    {
+     "cell": "mx",
+     "level": 0
+    },
+    {
+     "cell": "mn",
+     "level": 0
+    },
+    {
+     "cell": "mk",
+     "level": 0
+    },
+    {
+     "cell": "mf",
+     "level": 0
+    },
+    {
+     "cell": "km",
+     "level": 0
+    },
+    {
+     "cell": "kj",
+     "level": 0
+    },
+    {
+     "cell": "kc",
+     "level": 0
+    },
+    {
+     "cell": "ey",
+     "level": 0
+    },
+    {
+     "cell": "ej",
+     "level": 0
+    },
+    {
+     "cell": "eb",
+     "level": 0
+    },
+    {
+     "cell": "dx",
+     "level": 0
+    },
+    {
+     "cell": "dd",
+     "level": 0
+    },
+    {
+     "cell": "d7",
+     "level": 0
+    },
+    {
+     "cell": "cc",
+     "level": 0
+    },
+    {
+     "cell": "c2",
+     "level": 0
+    },
+    {
+     "cell": "9p",
+     "level": 0
+    },
+    {
+     "cell": "9k",
+     "level": 0
+    },
+    {
+     "cell": "9d",
+     "level": 0
+    },
+    {
+     "cell": "8h",
+     "level": 0
+    },
+    {
+     "cell": "7w",
+     "level": 0
+    },
+    {
+     "cell": "7p",
+     "level": 0
+    },
+    {
+     "cell": "7n",
+     "level": 0
+    },
+    {
+     "cell": "6m",
+     "level": 0
+    },
+    {
+     "cell": "6k",
+     "level": 0
+    },
+    {
+     "cell": "6f",
+     "level": 0
+    },
+    {
+     "cell": "3y",
+     "level": 0
+    },
+    {
+     "cell": "3u",
+     "level": 0
+    },
+    {
+     "cell": "3g",
+     "level": 0
+    },
+    {
+     "cell": "3f",
+     "level": 0
+    },
+    {
+     "cell": "2y",
+     "level": 0
+    },
+    {
+     "cell": "2v",
+     "level": 0
+    },
+    {
+     "cell": "2u",
+     "level": 0
+    },
+    {
+     "cell": "2r",
+     "level": 0
+    },
+    {
+     "cell": "2h",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "scientificName": "Lamna ditropis",
+   "authority": "Hubbs & Follett, 1947",
+   "commonName": "Salmon shark",
+   "otherNames": [],
+   "category": "sharks",
+   "order": "Lamniformes",
+   "family": "Lamnidae",
+   "aphiaID": 271421,
+   "inaturalistTaxonID": 62739,
+   "wikidata": "Q74371",
+   "iucn": "LC",
+   "description": "The salmon shark is a species of mackerel shark found in the northern Pacific ocean. Similar to other mackerel sharks, salmon sharks have a thunniform body type.",
+   "wikipedia": "Salmon_shark",
+   "photos": [
+    {
+     "inaturalistPhotoID": 4856883,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4856883/medium.jpeg",
+     "credit": "psweet",
+     "license": "cc-by-sa"
+    },
+    {
+     "inaturalistPhotoID": 296178242,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/296178242/medium.jpg",
+     "credit": "avocat",
+     "license": "cc-by"
+    }
+   ],
+   "needsPhoto": null,
+   "grid": [
+    {
+     "cell": "b3f",
+     "level": 4
+    },
+    {
+     "cell": "b3d",
+     "level": 3
+    },
+    {
+     "cell": "bfb",
+     "level": 3
+    },
+    {
+     "cell": "b4k",
+     "level": 3
+    },
+    {
+     "cell": "bd5",
+     "level": 3
+    },
+    {
+     "cell": "b60",
+     "level": 3
+    },
+    {
+     "cell": "b4n",
+     "level": 3
+    },
+    {
+     "cell": "b3c",
+     "level": 3
+    },
+    {
+     "cell": "b3g",
+     "level": 3
+    },
+    {
+     "cell": "b3b",
+     "level": 3
+    },
+    {
+     "cell": "bd1",
+     "level": 3
+    },
+    {
+     "cell": "b4m",
+     "level": 2
+    },
+    {
+     "cell": "bd6",
+     "level": 2
+    },
+    {
+     "cell": "b61",
+     "level": 2
+    },
+    {
+     "cell": "9q9",
+     "level": 2
+    },
+    {
+     "cell": "9q8",
+     "level": 2
+    },
+    {
+     "cell": "bd7",
+     "level": 2
+    },
+    {
+     "cell": "b4e",
+     "level": 2
+    },
+    {
+     "cell": "b4d",
+     "level": 2
+    },
+    {
+     "cell": "b4p",
+     "level": 2
+    },
+    {
+     "cell": "b4j",
+     "level": 2
+    },
+    {
+     "cell": "bd4",
+     "level": 2
+    },
+    {
+     "cell": "b65",
+     "level": 2
+    },
+    {
+     "cell": "bdk",
+     "level": 2
+    },
+    {
+     "cell": "b47",
+     "level": 2
+    },
+    {
+     "cell": "b3y",
+     "level": 2
+    },
+    {
+     "cell": "b39",
+     "level": 2
+    },
+    {
+     "cell": "9qb",
+     "level": 2
+    },
+    {
+     "cell": "9pr",
+     "level": 2
+    },
+    {
+     "cell": "b64",
+     "level": 2
+    },
+    {
+     "cell": "b3e",
+     "level": 2
+    },
+    {
+     "cell": "c0p",
+     "level": 2
+    },
+    {
+     "cell": "bdh",
+     "level": 2
+    },
+    {
+     "cell": "b4s",
+     "level": 2
+    },
+    {
+     "cell": "b3v",
+     "level": 2
+    },
+    {
+     "cell": "b49",
+     "level": 2
+    },
+    {
+     "cell": "b4h",
+     "level": 1
+    },
+    {
+     "cell": "bd3",
+     "level": 1
+    },
+    {
+     "cell": "9pz",
+     "level": 1
+    },
+    {
+     "cell": "b46",
+     "level": 1
+    },
+    {
+     "cell": "9q4",
+     "level": 1
+    },
+    {
+     "cell": "9pp",
+     "level": 1
+    },
+    {
+     "cell": "c0r",
+     "level": 1
+    },
+    {
+     "cell": "bdt",
+     "level": 1
+    },
+    {
+     "cell": "b9c",
+     "level": 1
+    },
+    {
+     "cell": "9q5",
+     "level": 1
+    },
+    {
+     "cell": "wys",
+     "level": 1
+    },
+    {
+     "cell": "wyg",
+     "level": 1
+    },
+    {
+     "cell": "c19",
+     "level": 1
+    },
+    {
+     "cell": "c0w",
+     "level": 1
+    },
+    {
+     "cell": "bfp",
+     "level": 1
+    },
+    {
+     "cell": "bdm",
+     "level": 1
+    },
+    {
+     "cell": "b3u",
+     "level": 1
+    },
+    {
+     "cell": "b12",
+     "level": 1
+    },
+    {
+     "cell": "b11",
+     "level": 1
+    },
+    {
+     "cell": "9px",
+     "level": 1
+    },
+    {
+     "cell": "9mu",
+     "level": 1
+    },
+    {
+     "cell": "9mg",
+     "level": 1
+    },
+    {
+     "cell": "c16",
+     "level": 0
+    },
+    {
+     "cell": "c0x",
+     "level": 0
+    },
+    {
+     "cell": "bf8",
+     "level": 0
+    },
+    {
+     "cell": "bdz",
+     "level": 0
+    },
+    {
+     "cell": "b7b",
+     "level": 0
+    },
+    {
+     "cell": "b6p",
+     "level": 0
+    },
+    {
+     "cell": "b3z",
+     "level": 0
+    },
+    {
+     "cell": "b1z",
+     "level": 0
+    },
+    {
+     "cell": "b1y",
+     "level": 0
+    },
+    {
+     "cell": "zck",
+     "level": 0
+    },
+    {
+     "cell": "z92",
+     "level": 0
+    },
+    {
+     "cell": "xpk",
+     "level": 0
+    },
+    {
+     "cell": "c28",
+     "level": 0
+    },
+    {
+     "cell": "bfr",
+     "level": 0
+    },
+    {
+     "cell": "bbp",
+     "level": 0
+    },
+    {
+     "cell": "b9f",
+     "level": 0
+    },
+    {
+     "cell": "b4q",
+     "level": 0
+    },
+    {
+     "cell": "b3w",
+     "level": 0
+    },
+    {
+     "cell": "b32",
+     "level": 0
+    },
+    {
+     "cell": "b2d",
+     "level": 0
+    },
+    {
+     "cell": "b1m",
+     "level": 0
+    },
+    {
+     "cell": "b1k",
+     "level": 0
+    },
+    {
+     "cell": "b14",
+     "level": 0
+    },
+    {
+     "cell": "zcn",
+     "level": 0
+    },
+    {
+     "cell": "zcj",
+     "level": 0
+    },
+    {
+     "cell": "zc7",
+     "level": 0
+    },
+    {
+     "cell": "z44",
+     "level": 0
+    },
+    {
+     "cell": "z21",
+     "level": 0
+    },
+    {
+     "cell": "xnk",
+     "level": 0
+    },
+    {
+     "cell": "c1k",
+     "level": 0
+    },
+    {
+     "cell": "c1h",
+     "level": 0
+    },
+    {
+     "cell": "c1d",
+     "level": 0
+    },
+    {
+     "cell": "c17",
+     "level": 0
+    },
+    {
+     "cell": "c15",
+     "level": 0
+    },
+    {
+     "cell": "c13",
+     "level": 0
+    },
+    {
+     "cell": "c0m",
+     "level": 0
+    },
+    {
+     "cell": "c0f",
+     "level": 0
+    },
+    {
+     "cell": "c0e",
+     "level": 0
+    },
+    {
+     "cell": "bum",
+     "level": 0
+    },
+    {
+     "cell": "bfk",
+     "level": 0
+    },
+    {
+     "cell": "bfd",
+     "level": 0
+    },
+    {
+     "cell": "bdx",
+     "level": 0
+    },
+    {
+     "cell": "bdw",
+     "level": 0
+    },
+    {
+     "cell": "bdq",
+     "level": 0
+    },
+    {
+     "cell": "bd0",
+     "level": 0
+    },
+    {
+     "cell": "bcz",
+     "level": 0
+    },
+    {
+     "cell": "b9b",
+     "level": 0
+    },
+    {
+     "cell": "b6h",
+     "level": 0
+    },
+    {
+     "cell": "b5m",
+     "level": 0
+    },
+    {
+     "cell": "b4t",
+     "level": 0
+    },
+    {
+     "cell": "b4f",
+     "level": 0
+    },
+    {
+     "cell": "b43",
+     "level": 0
+    },
+    {
+     "cell": "b3t",
+     "level": 0
+    },
+    {
+     "cell": "b38",
+     "level": 0
+    },
+    {
+     "cell": "b33",
+     "level": 0
+    },
+    {
+     "cell": "b1t",
+     "level": 0
+    },
+    {
+     "cell": "b16",
+     "level": 0
+    },
+    {
+     "cell": "b15",
+     "level": 0
+    },
+    {
+     "cell": "9q3",
+     "level": 0
+    },
+    {
+     "cell": "9nv",
+     "level": 0
+    },
+    {
+     "cell": "8w9",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "scientificName": "Mustelus californicus",
+   "authority": "Gill, 1864",
+   "commonName": "Gray smooth-hound",
+   "otherNames": [],
+   "category": "sharks",
+   "order": "Carcharhiniformes",
+   "family": "Triakidae",
+   "aphiaID": 271381,
+   "inaturalistTaxonID": 106254,
+   "wikidata": "Q2544976",
+   "iucn": "LC",
+   "description": "The gray smooth-hound is a houndshark of the family Triakidae. It is spotless and smooth with a narrow head and long blunted snout.",
+   "wikipedia": "Gray_smooth-hound",
+   "photos": [
+    {
+     "inaturalistPhotoID": 56533715,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56533715/medium.jpeg",
+     "credit": "James M. Maley",
+     "license": "cc-by"
+    },
+    {
+     "inaturalistPhotoID": 5445551,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/5445551/medium.jpg",
+     "credit": "James M. Maley",
+     "license": "cc-by"
+    }
+   ],
+   "needsPhoto": null,
+   "grid": [
+    {
+     "cell": "9mu",
+     "level": 3
+    },
+    {
+     "cell": "9q5",
+     "level": 3
+    },
+    {
+     "cell": "9q9",
+     "level": 2
+    },
+    {
+     "cell": "9mx",
+     "level": 1
+    },
+    {
+     "cell": "9mr",
+     "level": 1
+    },
+    {
+     "cell": "9mg",
+     "level": 1
+    },
+    {
+     "cell": "9sc",
+     "level": 1
+    },
+    {
+     "cell": "9mw",
+     "level": 1
+    },
+    {
+     "cell": "9mp",
+     "level": 1
+    },
+    {
+     "cell": "9mm",
+     "level": 1
+    },
+    {
+     "cell": "9q4",
+     "level": 0
+    },
+    {
+     "cell": "9mt",
+     "level": 0
+    },
+    {
+     "cell": "9ky",
+     "level": 0
+    },
+    {
+     "cell": "9s8",
+     "level": 0
+    },
+    {
+     "cell": "9s2",
+     "level": 0
+    },
+    {
+     "cell": "9s1",
+     "level": 0
+    },
+    {
+     "cell": "9qh",
+     "level": 0
+    },
+    {
+     "cell": "9q6",
+     "level": 0
+    },
+    {
+     "cell": "9kz",
+     "level": 0
+    },
+    {
+     "cell": "d28",
+     "level": 0
+    },
+    {
+     "cell": "d1d",
+     "level": 0
+    },
+    {
+     "cell": "9t0",
+     "level": 0
+    },
+    {
+     "cell": "9sb",
+     "level": 0
+    },
+    {
+     "cell": "9s4",
+     "level": 0
+    },
+    {
+     "cell": "9s3",
+     "level": 0
+    },
+    {
+     "cell": "9qb",
+     "level": 0
+    },
+    {
+     "cell": "9pr",
+     "level": 0
+    },
+    {
+     "cell": "9mq",
+     "level": 0
+    },
+    {
+     "cell": "9mn",
+     "level": 0
+    },
+    {
+     "cell": "9me",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "scientificName": "Mustelus henlei",
+   "authority": "(Gill, 1863)",
+   "commonName": "Brown smooth-hound",
+   "otherNames": [],
+   "category": "sharks",
+   "order": "Carcharhiniformes",
+   "family": "Triakidae",
+   "aphiaID": 271386,
+   "inaturalistTaxonID": 106258,
+   "wikidata": "Q2657865",
+   "iucn": "LC",
+   "description": "The brown smooth-hound is a houndshark of the family Triakidae. The reproduction of this shark is viviparous.",
+   "wikipedia": "Brown_smooth-hound",
+   "photos": [],
+   "needsPhoto": "The only free photo of a live animal shows it hooked on a fishing line.",
+   "grid": [
+    {
+     "cell": "d282",
+     "level": 3
+    },
+    {
+     "cell": "9q9n",
+     "level": 2
+    },
+    {
+     "cell": "9q8z",
+     "level": 2
+    },
+    {
+     "cell": "9q8y",
+     "level": 2
+    },
+    {
+     "cell": "9q9j",
+     "level": 2
+    },
+    {
+     "cell": "9mup",
+     "level": 2
+    },
+    {
+     "cell": "9mud",
+     "level": 2
+    },
+    {
+     "cell": "9pr8",
+     "level": 2
+    },
+    {
+     "cell": "9qbb",
+     "level": 1
+    },
+    {
+     "cell": "9qb8",
+     "level": 1
+    },
+    {
+     "cell": "9q9p",
+     "level": 1
+    },
+    {
+     "cell": "9mrw",
+     "level": 1
+    },
+    {
+     "cell": "9s39",
+     "level": 1
+    },
+    {
+     "cell": "9q8v",
+     "level": 1
+    },
+    {
+     "cell": "9mus",
+     "level": 1
+    },
+    {
+     "cell": "9sby",
+     "level": 1
+    },
+    {
+     "cell": "9sbr",
+     "level": 1
+    },
+    {
+     "cell": "9qb9",
+     "level": 1
+    },
+    {
+     "cell": "9q93",
+     "level": 1
+    },
+    {
+     "cell": "9q8w",
+     "level": 1
+    },
+    {
+     "cell": "9scn",
+     "level": 0
+    },
+    {
+     "cell": "9q8x",
+     "level": 0
+    },
+    {
+     "cell": "9q59",
+     "level": 0
+    },
+    {
+     "cell": "d22x",
+     "level": 0
+    },
+    {
+     "cell": "9s2p",
+     "level": 0
+    },
+    {
+     "cell": "9qc0",
+     "level": 0
+    },
+    {
+     "cell": "9q92",
+     "level": 0
+    },
+    {
+     "cell": "9q91",
+     "level": 0
+    },
+    {
+     "cell": "9q90",
+     "level": 0
+    },
+    {
+     "cell": "9q8r",
+     "level": 0
+    },
+    {
+     "cell": "9q4p",
+     "level": 0
+    },
+    {
+     "cell": "9q4g",
+     "level": 0
+    },
+    {
+     "cell": "9q3r",
+     "level": 0
+    },
+    {
+     "cell": "9prb",
+     "level": 0
+    },
+    {
+     "cell": "9mue",
+     "level": 0
+    },
+    {
+     "cell": "9mgz",
+     "level": 0
+    },
+    {
+     "cell": "9mgw",
+     "level": 0
+    },
+    {
+     "cell": "6pq3",
+     "level": 0
+    },
+    {
+     "cell": "6nym",
+     "level": 0
+    },
+    {
+     "cell": "d29h",
+     "level": 0
+    },
+    {
+     "cell": "d1qy",
+     "level": 0
+    },
+    {
+     "cell": "d1mf",
+     "level": 0
+    },
+    {
+     "cell": "c0rd",
+     "level": 0
+    },
+    {
+     "cell": "c0r9",
+     "level": 0
+    },
+    {
+     "cell": "9s84",
+     "level": 0
+    },
+    {
+     "cell": "9s2n",
+     "level": 0
+    },
+    {
+     "cell": "9s1t",
+     "level": 0
+    },
+    {
+     "cell": "9q96",
+     "level": 0
+    },
+    {
+     "cell": "9q8u",
+     "level": 0
+    },
+    {
+     "cell": "9q5b",
+     "level": 0
+    },
+    {
+     "cell": "9q56",
+     "level": 0
+    },
+    {
+     "cell": "9q54",
+     "level": 0
+    },
+    {
+     "cell": "9q4c",
+     "level": 0
+    },
+    {
+     "cell": "9prx",
+     "level": 0
+    },
+    {
+     "cell": "9ppx",
+     "level": 0
+    },
+    {
+     "cell": "9mw2",
+     "level": 0
+    },
+    {
+     "cell": "9mum",
+     "level": 0
+    },
+    {
+     "cell": "9muh",
+     "level": 0
+    },
+    {
+     "cell": "9mu9",
+     "level": 0
+    },
+    {
+     "cell": "9msg",
+     "level": 0
+    },
+    {
+     "cell": "9mqv",
+     "level": 0
+    },
+    {
+     "cell": "9mqk",
+     "level": 0
+    },
+    {
+     "cell": "9mgy",
+     "level": 0
+    },
+    {
+     "cell": "9mgv",
+     "level": 0
+    },
+    {
+     "cell": "9kz2",
+     "level": 0
+    },
+    {
+     "cell": "6pq2",
+     "level": 0
+    },
+    {
+     "cell": "6pnh",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "scientificName": "Chelonia mydas",
+   "authority": "(Linnaeus, 1758)",
+   "commonName": "Green sea turtle",
+   "otherNames": [
+    "Green turtle"
+   ],
+   "category": "turtles",
+   "order": "Testudines",
+   "family": "Cheloniidae",
+   "aphiaID": 137206,
+   "inaturalistTaxonID": 39659,
+   "wikidata": "Q199458",
+   "iucn": "LC",
+   "description": "The green sea turtle, also known as the green turtle, black sea turtle, and Pacific green turtle, is a species of large sea turtle of the family Cheloniidae. It is the only species in the genus Chelonia.",
+   "wikipedia": "Green_sea_turtle",
+   "photos": [
+    {
+     "inaturalistPhotoID": 184199270,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/184199270/medium.jpg",
+     "credit": "Susan Aide",
+     "license": "cc-by"
+    },
+    {
+     "inaturalistPhotoID": 377275536,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/377275536/medium.jpg",
+     "credit": "",
+     "license": "cc0"
+    },
+    {
+     "inaturalistPhotoID": 363583343,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/363583343/medium.jpg",
+     "credit": "ian_mcallan",
+     "license": "cc-by"
+    }
+   ],
+   "needsPhoto": null,
+   "grid": [
+    {
+     "cell": "20",
+     "level": 0
+    },
+    {
+     "cell": "24",
+     "level": 0
+    },
+    {
+     "cell": "35",
+     "level": 0
+    },
+    {
+     "cell": "66",
+     "level": 0
+    },
+    {
+     "cell": "67",
+     "level": 1
+    },
+    {
+     "cell": "68",
+     "level": 0
+    },
+    {
+     "cell": "69",
+     "level": 2
+    },
+    {
+     "cell": "70",
+     "level": 0
+    },
+    {
+     "cell": "74",
+     "level": 0
+    },
+    {
+     "cell": "75",
+     "level": 4
+    },
+    {
+     "cell": "82",
+     "level": 0
+    },
+    {
+     "cell": "83",
+     "level": 2
+    },
+    {
+     "cell": "84",
+     "level": 0
+    },
+    {
+     "cell": "87",
+     "level": 7
+    },
+    {
+     "cell": "88",
+     "level": 0
+    },
+    {
+     "cell": "94",
+     "level": 0
+    },
+    {
+     "cell": "97",
+     "level": 2
+    },
+    {
+     "cell": "98",
+     "level": 0
+    },
+    {
+     "cell": "qs",
+     "level": 9
+    },
+    {
+     "cell": "r7",
+     "level": 8
+    },
+    {
+     "cell": "dh",
+     "level": 8
+    },
+    {
+     "cell": "qe",
+     "level": 7
+    },
+    {
+     "cell": "th",
+     "level": 7
+    },
+    {
+     "cell": "3z",
+     "level": 6
+    },
+    {
+     "cell": "rk",
+     "level": 6
+    },
+    {
+     "cell": "8e",
+     "level": 7
+    },
+    {
+     "cell": "dc",
+     "level": 6
+    },
+    {
+     "cell": "ee",
+     "level": 6
+    },
+    {
+     "cell": "sm",
+     "level": 6
+    },
+    {
+     "cell": "rs",
+     "level": 5
+    },
+    {
+     "cell": "s0",
+     "level": 6
+    },
+    {
+     "cell": "wu",
+     "level": 5
+    },
+    {
+     "cell": "d6",
+     "level": 6
+    },
+    {
+     "cell": "9u",
+     "level": 5
+    },
+    {
+     "cell": "rn",
+     "level": 5
+    },
+    {
+     "cell": "qw",
+     "level": 6
+    },
+    {
+     "cell": "6p",
+     "level": 6
+    },
+    {
+     "cell": "d5",
+     "level": 6
+    },
+    {
+     "cell": "rd",
+     "level": 6
+    },
+    {
+     "cell": "rj",
+     "level": 6
+    },
+    {
+     "cell": "r6",
+     "level": 6
+    },
+    {
+     "cell": "de",
+     "level": 6
+    },
+    {
+     "cell": "t7",
+     "level": 5
+    },
+    {
+     "cell": "dd",
+     "level": 5
+    },
+    {
+     "cell": "ky",
+     "level": 5
+    },
+    {
+     "cell": "r3",
+     "level": 5
+    },
+    {
+     "cell": "kz",
+     "level": 5
+    },
+    {
+     "cell": "su",
+     "level": 5
+    },
+    {
+     "cell": "dr",
+     "level": 5
+    },
+    {
+     "cell": "we",
+     "level": 5
+    },
+    {
+     "cell": "dj",
+     "level": 5
+    },
+    {
+     "cell": "d1",
+     "level": 6
+    },
+    {
+     "cell": "9m",
+     "level": 5
+    },
+    {
+     "cell": "dq",
+     "level": 6
+    },
+    {
+     "cell": "wb",
+     "level": 4
+    },
+    {
+     "cell": "w9",
+     "level": 5
+    },
+    {
+     "cell": "tk",
+     "level": 5
+    },
+    {
+     "cell": "9e",
+     "level": 5
+    },
+    {
+     "cell": "qt",
+     "level": 5
+    },
+    {
+     "cell": "w8",
+     "level": 5
+    },
+    {
+     "cell": "9g",
+     "level": 5
+    },
+    {
+     "cell": "sn",
+     "level": 5
+    },
+    {
+     "cell": "7w",
+     "level": 5
+    },
+    {
+     "cell": "rh",
+     "level": 4
+    },
+    {
+     "cell": "qy",
+     "level": 5
+    },
+    {
+     "cell": "d4",
+     "level": 5
+    },
+    {
+     "cell": "t5",
+     "level": 4
+    },
+    {
+     "cell": "tc",
+     "level": 4
+    },
+    {
+     "cell": "2s",
+     "level": 4
+    },
+    {
+     "cell": "9s",
+     "level": 5
+    },
+    {
+     "cell": "te",
+     "level": 4
+    },
+    {
+     "cell": "mn",
+     "level": 4
+    },
+    {
+     "cell": "sv",
+     "level": 4
+    },
+    {
+     "cell": "9f",
+     "level": 5
+    },
+    {
+     "cell": "7h",
+     "level": 4
+    },
+    {
+     "cell": "w3",
+     "level": 4
+    },
+    {
+     "cell": "x4",
+     "level": 4
+    },
+    {
+     "cell": "ey",
+     "level": 4
+    },
+    {
+     "cell": "ts",
+     "level": 4
+    },
+    {
+     "cell": "wc",
+     "level": 4
+    },
+    {
+     "cell": "dk",
+     "level": 4
+    },
+    {
+     "cell": "sf",
+     "level": 4
+    },
+    {
+     "cell": "d7",
+     "level": 4
+    },
+    {
+     "cell": "6g",
+     "level": 4
+    },
+    {
+     "cell": "db",
+     "level": 3
+    },
+    {
+     "cell": "qz",
+     "level": 4
+    },
+    {
+     "cell": "2k",
+     "level": 3
+    },
+    {
+     "cell": "wd",
+     "level": 4
+    },
+    {
+     "cell": "ws",
+     "level": 4
+    },
+    {
+     "cell": "w2",
+     "level": 4
+    },
+    {
+     "cell": "ev",
+     "level": 4
+    },
+    {
+     "cell": "7j",
+     "level": 3
+    },
+    {
+     "cell": "7q",
+     "level": 5
+    },
+    {
+     "cell": "es",
+     "level": 4
+    },
+    {
+     "cell": "mj",
+     "level": 4
+    },
+    {
+     "cell": "w1",
+     "level": 4
+    },
+    {
+     "cell": "ke",
+     "level": 3
+    },
+    {
+     "cell": "qv",
+     "level": 4
+    },
+    {
+     "cell": "3e",
+     "level": 3
+    },
+    {
+     "cell": "re",
+     "level": 3
+    },
+    {
+     "cell": "sp",
+     "level": 4
+    },
+    {
+     "cell": "7n",
+     "level": 4
+    },
+    {
+     "cell": "sw",
+     "level": 4
+    },
+    {
+     "cell": "9t",
+     "level": 3
+    },
+    {
+     "cell": "qj",
+     "level": 3
+    },
+    {
+     "cell": "kp",
+     "level": 3
+    },
+    {
+     "cell": "ed",
+     "level": 3
+    },
+    {
+     "cell": "t8",
+     "level": 4
+    },
+    {
+     "cell": "7r",
+     "level": 3
+    },
+    {
+     "cell": "9k",
+     "level": 4
+    },
+    {
+     "cell": "sy",
+     "level": 3
+    },
+    {
+     "cell": "et",
+     "level": 3
+    },
+    {
+     "cell": "6c",
+     "level": 3
+    },
+    {
+     "cell": "e6",
+     "level": 3
+    },
+    {
+     "cell": "8j",
+     "level": 3
+    },
+    {
+     "cell": "9b",
+     "level": 3
+    },
+    {
+     "cell": "dm",
+     "level": 3
+    },
+    {
+     "cell": "rm",
+     "level": 3
+    },
+    {
+     "cell": "mh",
+     "level": 3
+    },
+    {
+     "cell": "d0",
+     "level": 4
+    },
+    {
+     "cell": "9v",
+     "level": 3
+    },
+    {
+     "cell": "mr",
+     "level": 2
+    },
+    {
+     "cell": "mp",
+     "level": 3
+    },
+    {
+     "cell": "mk",
+     "level": 3
+    },
+    {
+     "cell": "9q",
+     "level": 3
+    },
+    {
+     "cell": "qr",
+     "level": 3
+    },
+    {
+     "cell": "sq",
+     "level": 3
+    },
+    {
+     "cell": "d9",
+     "level": 3
+    },
+    {
+     "cell": "sj",
+     "level": 2
+    },
+    {
+     "cell": "x9",
+     "level": 2
+    },
+    {
+     "cell": "rc",
+     "level": 3
+    },
+    {
+     "cell": "qq",
+     "level": 3
+    },
+    {
+     "cell": "dx",
+     "level": 3
+    },
+    {
+     "cell": "dt",
+     "level": 3
+    },
+    {
+     "cell": "c2",
+     "level": 2
+    },
+    {
+     "cell": "t4",
+     "level": 3
+    },
+    {
+     "cell": "e8",
+     "level": 2
+    },
+    {
+     "cell": "dw",
+     "level": 3
+    },
+    {
+     "cell": "d3",
+     "level": 3
+    },
+    {
+     "cell": "w0",
+     "level": 2
+    },
+    {
+     "cell": "st",
+     "level": 4
+    },
+    {
+     "cell": "e7",
+     "level": 2
+    },
+    {
+     "cell": "eq",
+     "level": 3
+    },
+    {
+     "cell": "ep",
+     "level": 2
+    },
+    {
+     "cell": "xn",
+     "level": 2
+    },
+    {
+     "cell": "wv",
+     "level": 3
+    },
+    {
+     "cell": "kd",
+     "level": 2
+    },
+    {
+     "cell": "2m",
+     "level": 2
+    },
+    {
+     "cell": "2j",
+     "level": 3
+    },
+    {
+     "cell": "ru",
+     "level": 3
+    },
+    {
+     "cell": "ku",
+     "level": 3
+    },
+    {
+     "cell": "d2",
+     "level": 2
+    },
+    {
+     "cell": "7v",
+     "level": 2
+    },
+    {
+     "cell": "xh",
+     "level": 2
+    },
+    {
+     "cell": "k3",
+     "level": 2
+    },
+    {
+     "cell": "w4",
+     "level": 2
+    },
+    {
+     "cell": "rt",
+     "level": 2
+    },
+    {
+     "cell": "eb",
+     "level": 2
+    },
+    {
+     "cell": "7z",
+     "level": 1
+    },
+    {
+     "cell": "6m",
+     "level": 2
+    },
+    {
+     "cell": "wf",
+     "level": 2
+    },
+    {
+     "cell": "r1",
+     "level": 2
+    },
+    {
+     "cell": "mw",
+     "level": 1
+    },
+    {
+     "cell": "kv",
+     "level": 2
+    },
+    {
+     "cell": "e9",
+     "level": 2
+    },
+    {
+     "cell": "8k",
+     "level": 1
+    },
+    {
+     "cell": "t9",
+     "level": 3
+    },
+    {
+     "cell": "7t",
+     "level": 2
+    },
+    {
+     "cell": "7p",
+     "level": 2
+    },
+    {
+     "cell": "2t",
+     "level": 2
+    },
+    {
+     "cell": "sr",
+     "level": 2
+    },
+    {
+     "cell": "qx",
+     "level": 2
+    },
+    {
+     "cell": "qp",
+     "level": 2
+    },
+    {
+     "cell": "qd",
+     "level": 2
+    },
+    {
+     "cell": "kk",
+     "level": 1
+    },
+    {
+     "cell": "g0",
+     "level": 2
+    },
+    {
+     "cell": "dz",
+     "level": 2
+    },
+    {
+     "cell": "c0",
+     "level": 1
+    },
+    {
+     "cell": "6k",
+     "level": 1
+    },
+    {
+     "cell": "6f",
+     "level": 3
+    },
+    {
+     "cell": "u1",
+     "level": 2
+    },
+    {
+     "cell": "t2",
+     "level": 2
+    },
+    {
+     "cell": "xd",
+     "level": 1
+    },
+    {
+     "cell": "wy",
+     "level": 2
+    },
+    {
+     "cell": "wt",
+     "level": 1
+    },
+    {
+     "cell": "td",
+     "level": 1
+    },
+    {
+     "cell": "rq",
+     "level": 1
+    },
+    {
+     "cell": "r4",
+     "level": 1
+    },
+    {
+     "cell": "q0",
+     "level": 2
+    },
+    {
+     "cell": "nr",
+     "level": 2
+    },
+    {
+     "cell": "mb",
+     "level": 2
+    },
+    {
+     "cell": "kg",
+     "level": 1
+    },
+    {
+     "cell": "8h",
+     "level": 2
+    },
+    {
+     "cell": "2h",
+     "level": 2
+    },
+    {
+     "cell": "w7",
+     "level": 1
+    },
+    {
+     "cell": "w6",
+     "level": 0
+    },
+    {
+     "cell": "tb",
+     "level": 2
+    },
+    {
+     "cell": "t3",
+     "level": 2
+    },
+    {
+     "cell": "sg",
+     "level": 1
+    },
+    {
+     "cell": "rw",
+     "level": 1
+    },
+    {
+     "cell": "np",
+     "level": 2
+    },
+    {
+     "cell": "kr",
+     "level": 1
+    },
+    {
+     "cell": "dy",
+     "level": 1
+    },
+    {
+     "cell": "7k",
+     "level": 0
+    },
+    {
+     "cell": "6n",
+     "level": 1
+    },
+    {
+     "cell": "3v",
+     "level": 1
+    },
+    {
+     "cell": "xc",
+     "level": 1
+    },
+    {
+     "cell": "x5",
+     "level": 1
+    },
+    {
+     "cell": "wh",
+     "level": 0
+    },
+    {
+     "cell": "w5",
+     "level": 1
+    },
+    {
+     "cell": "tj",
+     "level": 0
+    },
+    {
+     "cell": "tg",
+     "level": 2
+    },
+    {
+     "cell": "t6",
+     "level": 1
+    },
+    {
+     "cell": "sx",
+     "level": 0
+    },
+    {
+     "cell": "ss",
+     "level": 0
+    },
+    {
+     "cell": "sb",
+     "level": 1
+    },
+    {
+     "cell": "rv",
+     "level": 0
+    },
+    {
+     "cell": "qf",
+     "level": 0
+    },
+    {
+     "cell": "q2",
+     "level": 1
+    },
+    {
+     "cell": "nn",
+     "level": 1
+    },
+    {
+     "cell": "mz",
+     "level": 1
+    },
+    {
+     "cell": "k9",
+     "level": 1
+    },
+    {
+     "cell": "jz",
+     "level": 2
+    },
+    {
+     "cell": "jx",
+     "level": 2
+    },
+    {
+     "cell": "gf",
+     "level": 1
+    },
+    {
+     "cell": "fb",
+     "level": 0
+    },
+    {
+     "cell": "3y",
+     "level": 2
+    },
+    {
+     "cell": "3x",
+     "level": 0
+    },
+    {
+     "cell": "2v",
+     "level": 0
+    },
+    {
+     "cell": "2p",
+     "level": 1
+    },
+    {
+     "cell": "xp",
+     "level": 0
+    },
+    {
+     "cell": "xj",
+     "level": 0
+    },
+    {
+     "cell": "xe",
+     "level": 0
+    },
+    {
+     "cell": "x8",
+     "level": 0
+    },
+    {
+     "cell": "x6",
+     "level": 0
+    },
+    {
+     "cell": "x3",
+     "level": 0
+    },
+    {
+     "cell": "x1",
+     "level": 0
+    },
+    {
+     "cell": "x0",
+     "level": 0
+    },
+    {
+     "cell": "u2",
+     "level": 0
+    },
+    {
+     "cell": "tx",
+     "level": 0
+    },
+    {
+     "cell": "tt",
+     "level": 0
+    },
+    {
+     "cell": "tn",
+     "level": 0
+    },
+    {
+     "cell": "tf",
+     "level": 0
+    },
+    {
+     "cell": "t1",
+     "level": 0
+    },
+    {
+     "cell": "t0",
+     "level": 0
+    },
+    {
+     "cell": "sd",
+     "level": 0
+    },
+    {
+     "cell": "sc",
+     "level": 0
+    },
+    {
+     "cell": "s2",
+     "level": 0
+    },
+    {
+     "cell": "s1",
+     "level": 0
+    },
+    {
+     "cell": "ry",
+     "level": 0
+    },
+    {
+     "cell": "rr",
+     "level": 0
+    },
+    {
+     "cell": "rp",
+     "level": 0
+    },
+    {
+     "cell": "rb",
+     "level": 1
+    },
+    {
+     "cell": "r2",
+     "level": 0
+    },
+    {
+     "cell": "q9",
+     "level": 0
+    },
+    {
+     "cell": "q7",
+     "level": 0
+    },
+    {
+     "cell": "mx",
+     "level": 0
+    },
+    {
+     "cell": "kq",
+     "level": 0
+    },
+    {
+     "cell": "km",
+     "level": 0
+    },
+    {
+     "cell": "kb",
+     "level": 0
+    },
+    {
+     "cell": "k7",
+     "level": 0
+    },
+    {
+     "cell": "jy",
+     "level": 0
+    },
+    {
+     "cell": "gc",
+     "level": 0
+    },
+    {
+     "cell": "gb",
+     "level": 0
+    },
+    {
+     "cell": "ew",
+     "level": 0
+    },
+    {
+     "cell": "er",
+     "level": 0
+    },
+    {
+     "cell": "e3",
+     "level": 0
+    },
+    {
+     "cell": "e1",
+     "level": 0
+    },
+    {
+     "cell": "e0",
+     "level": 0
+    },
+    {
+     "cell": "ds",
+     "level": 0
+    },
+    {
+     "cell": "dn",
+     "level": 0
+    },
+    {
+     "cell": "dg",
+     "level": 1
+    },
+    {
+     "cell": "df",
+     "level": 0
+    },
+    {
+     "cell": "c1",
+     "level": 0
+    },
+    {
+     "cell": "9x",
+     "level": 0
+    },
+    {
+     "cell": "9p",
+     "level": 0
+    },
+    {
+     "cell": "9d",
+     "level": 0
+    },
+    {
+     "cell": "8t",
+     "level": 0
+    },
+    {
+     "cell": "2y",
+     "level": 0
+    },
+    {
+     "cell": "2u",
+     "level": 0
+    },
+    {
+     "cell": "2q",
+     "level": 0
+    },
+    {
+     "cell": "2n",
+     "level": 0
+    },
+    {
+     "cell": "2g",
+     "level": 0
+    },
+    {
+     "cell": "1z",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "scientificName": "Caretta caretta",
+   "authority": "(Linnaeus, 1758)",
+   "commonName": "Loggerhead sea turtle",
+   "otherNames": [
+    "Loggerhead"
+   ],
+   "category": "turtles",
+   "order": "Testudines",
+   "family": "Cheloniidae",
+   "aphiaID": 137205,
+   "inaturalistTaxonID": 39665,
+   "wikidata": "Q192095",
+   "iucn": "VU",
+   "description": "The loggerhead sea turtle, loggerhead turtle or loggerhead, is a species of sea turtle distributed throughout the world. It is a marine reptile, belonging to the family Cheloniidae.",
+   "wikipedia": "Loggerhead_sea_turtle",
+   "photos": [
+    {
+     "inaturalistPhotoID": 428968449,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/428968449/medium.jpeg",
+     "credit": "Michael Bommerer",
+     "license": "cc-by"
+    },
+    {
+     "inaturalistPhotoID": 556576115,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/556576115/medium.jpg",
+     "credit": "Philip Schaffer",
+     "license": "cc-by"
+    },
+    {
+     "inaturalistPhotoID": 183028089,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/183028089/medium.jpeg",
+     "credit": "Jan Ebr & Ivana Ebrová",
+     "license": "cc-by"
+    }
+   ],
+   "needsPhoto": null,
+   "grid": [
+    {
+     "cell": "66",
+     "level": 0
+    },
+    {
+     "cell": "68",
+     "level": 0
+    },
+    {
+     "cell": "69",
+     "level": 3
+    },
+    {
+     "cell": "71",
+     "level": 2
+    },
+    {
+     "cell": "74",
+     "level": 1
+    },
+    {
+     "cell": "75",
+     "level": 2
+    },
+    {
+     "cell": "85",
+     "level": 0
+    },
+    {
+     "cell": "87",
+     "level": 0
+    },
+    {
+     "cell": "93",
+     "level": 0
+    },
+    {
+     "cell": "95",
+     "level": 2
+    },
+    {
+     "cell": "97",
+     "level": 3
+    },
+    {
+     "cell": "dq",
+     "level": 8
+    },
+    {
+     "cell": "qs",
+     "level": 7
+    },
+    {
+     "cell": "d6",
+     "level": 7
+    },
+    {
+     "cell": "dj",
+     "level": 7
+    },
+    {
+     "cell": "eq",
+     "level": 7
+    },
+    {
+     "cell": "ey",
+     "level": 7
+    },
+    {
+     "cell": "sn",
+     "level": 7
+    },
+    {
+     "cell": "dr",
+     "level": 7
+    },
+    {
+     "cell": "sp",
+     "level": 7
+    },
+    {
+     "cell": "sq",
+     "level": 7
+    },
+    {
+     "cell": "mh",
+     "level": 7
+    },
+    {
+     "cell": "dh",
+     "level": 6
+    },
+    {
+     "cell": "k9",
+     "level": 6
+    },
+    {
+     "cell": "dm",
+     "level": 6
+    },
+    {
+     "cell": "xn",
+     "level": 6
+    },
+    {
+     "cell": "t4",
+     "level": 6
+    },
+    {
+     "cell": "ke",
+     "level": 5
+    },
+    {
+     "cell": "sw",
+     "level": 6
+    },
+    {
+     "cell": "mm",
+     "level": 5
+    },
+    {
+     "cell": "8q",
+     "level": 7
+    },
+    {
+     "cell": "m5",
+     "level": 6
+    },
+    {
+     "cell": "8n",
+     "level": 7
+    },
+    {
+     "cell": "xy",
+     "level": 7
+    },
+    {
+     "cell": "t1",
+     "level": 5
+    },
+    {
+     "cell": "wv",
+     "level": 6
+    },
+    {
+     "cell": "r7",
+     "level": 5
+    },
+    {
+     "cell": "ws",
+     "level": 6
+    },
+    {
+     "cell": "ez",
+     "level": 5
+    },
+    {
+     "cell": "sm",
+     "level": 6
+    },
+    {
+     "cell": "d5",
+     "level": 5
+    },
+    {
+     "cell": "et",
+     "level": 5
+    },
+    {
+     "cell": "wu",
+     "level": 5
+    },
+    {
+     "cell": "8t",
+     "level": 6
+    },
+    {
+     "cell": "kg",
+     "level": 5
+    },
+    {
+     "cell": "xr",
+     "level": 6
+    },
+    {
+     "cell": "d3",
+     "level": 4
+    },
+    {
+     "cell": "8m",
+     "level": 6
+    },
+    {
+     "cell": "d4",
+     "level": 4
+    },
+    {
+     "cell": "xq",
+     "level": 7
+    },
+    {
+     "cell": "xz",
+     "level": 6
+    },
+    {
+     "cell": "xp",
+     "level": 6
+    },
+    {
+     "cell": "xw",
+     "level": 6
+    },
+    {
+     "cell": "mj",
+     "level": 6
+    },
+    {
+     "cell": "kb",
+     "level": 4
+    },
+    {
+     "cell": "xv",
+     "level": 6
+    },
+    {
+     "cell": "g0",
+     "level": 5
+    },
+    {
+     "cell": "z0",
+     "level": 5
+    },
+    {
+     "cell": "de",
+     "level": 4
+    },
+    {
+     "cell": "9s",
+     "level": 4
+    },
+    {
+     "cell": "xx",
+     "level": 6
+    },
+    {
+     "cell": "k8",
+     "level": 4
+    },
+    {
+     "cell": "k3",
+     "level": 5
+    },
+    {
+     "cell": "dx",
+     "level": 5
+    },
+    {
+     "cell": "t3",
+     "level": 5
+    },
+    {
+     "cell": "8j",
+     "level": 6
+    },
+    {
+     "cell": "m1",
+     "level": 5
+    },
+    {
+     "cell": "kc",
+     "level": 5
+    },
+    {
+     "cell": "wt",
+     "level": 5
+    },
+    {
+     "cell": "sr",
+     "level": 5
+    },
+    {
+     "cell": "m4",
+     "level": 5
+    },
+    {
+     "cell": "8r",
+     "level": 5
+    },
+    {
+     "cell": "8p",
+     "level": 6
+    },
+    {
+     "cell": "qe",
+     "level": 4
+    },
+    {
+     "cell": "mn",
+     "level": 6
+    },
+    {
+     "cell": "xj",
+     "level": 5
+    },
+    {
+     "cell": "8w",
+     "level": 5
+    },
+    {
+     "cell": "st",
+     "level": 5
+    },
+    {
+     "cell": "mx",
+     "level": 4
+    },
+    {
+     "cell": "d9",
+     "level": 4
+    },
+    {
+     "cell": "dz",
+     "level": 5
+    },
+    {
+     "cell": "t6",
+     "level": 4
+    },
+    {
+     "cell": "es",
+     "level": 5
+    },
+    {
+     "cell": "t2",
+     "level": 5
+    },
+    {
+     "cell": "t0",
+     "level": 5
+    },
+    {
+     "cell": "sv",
+     "level": 4
+    },
+    {
+     "cell": "t5",
+     "level": 4
+    },
+    {
+     "cell": "k2",
+     "level": 4
+    },
+    {
+     "cell": "8v",
+     "level": 5
+    },
+    {
+     "cell": "mp",
+     "level": 5
+    },
+    {
+     "cell": "ky",
+     "level": 4
+    },
+    {
+     "cell": "xt",
+     "level": 5
+    },
+    {
+     "cell": "u2",
+     "level": 4
+    },
+    {
+     "cell": "9k",
+     "level": 5
+    },
+    {
+     "cell": "t7",
+     "level": 5
+    },
+    {
+     "cell": "ew",
+     "level": 5
+    },
+    {
+     "cell": "kf",
+     "level": 5
+    },
+    {
+     "cell": "d7",
+     "level": 4
+    },
+    {
+     "cell": "sb",
+     "level": 3
+    },
+    {
+     "cell": "wy",
+     "level": 5
+    },
+    {
+     "cell": "mk",
+     "level": 4
+    },
+    {
+     "cell": "ww",
+     "level": 4
+    },
+    {
+     "cell": "ep",
+     "level": 4
+    },
+    {
+     "cell": "e6",
+     "level": 4
+    },
+    {
+     "cell": "8y",
+     "level": 5
+    },
+    {
+     "cell": "kv",
+     "level": 4
+    },
+    {
+     "cell": "ku",
+     "level": 4
+    },
+    {
+     "cell": "9u",
+     "level": 4
+    },
+    {
+     "cell": "sj",
+     "level": 3
+    },
+    {
+     "cell": "u1",
+     "level": 3
+    },
+    {
+     "cell": "er",
+     "level": 4
+    },
+    {
+     "cell": "r6",
+     "level": 3
+    },
+    {
+     "cell": "rs",
+     "level": 3
+    },
+    {
+     "cell": "we",
+     "level": 4
+    },
+    {
+     "cell": "mq",
+     "level": 4
+    },
+    {
+     "cell": "kz",
+     "level": 4
+    },
+    {
+     "cell": "9j",
+     "level": 4
+    },
+    {
+     "cell": "dk",
+     "level": 4
+    },
+    {
+     "cell": "mr",
+     "level": 4
+    },
+    {
+     "cell": "gb",
+     "level": 4
+    },
+    {
+     "cell": "dw",
+     "level": 5
+    },
+    {
+     "cell": "9g",
+     "level": 3
+    },
+    {
+     "cell": "z2",
+     "level": 3
+    },
+    {
+     "cell": "6c",
+     "level": 4
+    },
+    {
+     "cell": "8x",
+     "level": 4
+    },
+    {
+     "cell": "sy",
+     "level": 3
+    },
+    {
+     "cell": "9m",
+     "level": 4
+    },
+    {
+     "cell": "8s",
+     "level": 4
+    },
+    {
+     "cell": "wz",
+     "level": 3
+    },
+    {
+     "cell": "8k",
+     "level": 4
+    },
+    {
+     "cell": "z8",
+     "level": 3
+    },
+    {
+     "cell": "sx",
+     "level": 3
+    },
+    {
+     "cell": "fb",
+     "level": 3
+    },
+    {
+     "cell": "ed",
+     "level": 4
+    },
+    {
+     "cell": "8z",
+     "level": 3
+    },
+    {
+     "cell": "rk",
+     "level": 4
+    },
+    {
+     "cell": "dt",
+     "level": 4
+    },
+    {
+     "cell": "9v",
+     "level": 3
+    },
+    {
+     "cell": "7h",
+     "level": 3
+    },
+    {
+     "cell": "gc",
+     "level": 4
+    },
+    {
+     "cell": "9n",
+     "level": 3
+    },
+    {
+     "cell": "dy",
+     "level": 4
+    },
+    {
+     "cell": "6f",
+     "level": 3
+    },
+    {
+     "cell": "ds",
+     "level": 3
+    },
+    {
+     "cell": "8u",
+     "level": 3
+    },
+    {
+     "cell": "en",
+     "level": 4
+    },
+    {
+     "cell": "ee",
+     "level": 4
+    },
+    {
+     "cell": "dd",
+     "level": 3
+    },
+    {
+     "cell": "gf",
+     "level": 3
+    },
+    {
+     "cell": "xm",
+     "level": 4
+    },
+    {
+     "cell": "kd",
+     "level": 3
+    },
+    {
+     "cell": "em",
+     "level": 3
+    },
+    {
+     "cell": "dg",
+     "level": 3
+    },
+    {
+     "cell": "7j",
+     "level": 3
+    },
+    {
+     "cell": "re",
+     "level": 2
+    },
+    {
+     "cell": "qv",
+     "level": 3
+    },
+    {
+     "cell": "e9",
+     "level": 3
+    },
+    {
+     "cell": "qt",
+     "level": 3
+    },
+    {
+     "cell": "th",
+     "level": 3
+    },
+    {
+     "cell": "rj",
+     "level": 3
+    },
+    {
+     "cell": "ex",
+     "level": 3
+    },
+    {
+     "cell": "ev",
+     "level": 3
+    },
+    {
+     "cell": "7p",
+     "level": 3
+    },
+    {
+     "cell": "wg",
+     "level": 1
+    },
+    {
+     "cell": "w2",
+     "level": 2
+    },
+    {
+     "cell": "ej",
+     "level": 3
+    },
+    {
+     "cell": "e7",
+     "level": 2
+    },
+    {
+     "cell": "dv",
+     "level": 3
+    },
+    {
+     "cell": "9h",
+     "level": 3
+    },
+    {
+     "cell": "6g",
+     "level": 2
+    },
+    {
+     "cell": "zb",
+     "level": 1
+    },
+    {
+     "cell": "xk",
+     "level": 2
+    },
+    {
+     "cell": "r1",
+     "level": 2
+    },
+    {
+     "cell": "dn",
+     "level": 2
+    },
+    {
+     "cell": "8h",
+     "level": 2
+    },
+    {
+     "cell": "7n",
+     "level": 2
+    },
+    {
+     "cell": "w7",
+     "level": 2
+    },
+    {
+     "cell": "w6",
+     "level": 2
+    },
+    {
+     "cell": "w3",
+     "level": 2
+    },
+    {
+     "cell": "sz",
+     "level": 2
+    },
+    {
+     "cell": "s0",
+     "level": 1
+    },
+    {
+     "cell": "qy",
+     "level": 2
+    },
+    {
+     "cell": "9t",
+     "level": 1
+    },
+    {
+     "cell": "wh",
+     "level": 1
+    },
+    {
+     "cell": "w8",
+     "level": 1
+    },
+    {
+     "cell": "tp",
+     "level": 2
+    },
+    {
+     "cell": "tk",
+     "level": 2
+    },
+    {
+     "cell": "rn",
+     "level": 2
+    },
+    {
+     "cell": "rm",
+     "level": 2
+    },
+    {
+     "cell": "q9",
+     "level": 1
+    },
+    {
+     "cell": "g2",
+     "level": 3
+    },
+    {
+     "cell": "eh",
+     "level": 3
+    },
+    {
+     "cell": "ef",
+     "level": 2
+    },
+    {
+     "cell": "dc",
+     "level": 2
+    },
+    {
+     "cell": "db",
+     "level": 2
+    },
+    {
+     "cell": "9e",
+     "level": 2
+    },
+    {
+     "cell": "6m",
+     "level": 2
+    },
+    {
+     "cell": "6k",
+     "level": 2
+    },
+    {
+     "cell": "6j",
+     "level": 2
+    },
+    {
+     "cell": "w9",
+     "level": 1
+    },
+    {
+     "cell": "v2",
+     "level": 1
+    },
+    {
+     "cell": "tj",
+     "level": 2
+    },
+    {
+     "cell": "tc",
+     "level": 1
+    },
+    {
+     "cell": "rh",
+     "level": 0
+    },
+    {
+     "cell": "ek",
+     "level": 2
+    },
+    {
+     "cell": "e2",
+     "level": 1
+    },
+    {
+     "cell": "du",
+     "level": 2
+    },
+    {
+     "cell": "d8",
+     "level": 2
+    },
+    {
+     "cell": "d1",
+     "level": 1
+    },
+    {
+     "cell": "d0",
+     "level": 1
+    },
+    {
+     "cell": "6b",
+     "level": 1
+    },
+    {
+     "cell": "xu",
+     "level": 2
+    },
+    {
+     "cell": "xs",
+     "level": 2
+    },
+    {
+     "cell": "u0",
+     "level": 1
+    },
+    {
+     "cell": "tm",
+     "level": 0
+    },
+    {
+     "cell": "ss",
+     "level": 0
+    },
+    {
+     "cell": "sh",
+     "level": 1
+    },
+    {
+     "cell": "s3",
+     "level": 0
+    },
+    {
+     "cell": "rq",
+     "level": 0
+    },
+    {
+     "cell": "r3",
+     "level": 1
+    },
+    {
+     "cell": "qw",
+     "level": 1
+    },
+    {
+     "cell": "kk",
+     "level": 0
+    },
+    {
+     "cell": "g8",
+     "level": 2
+    },
+    {
+     "cell": "fc",
+     "level": 1
+    },
+    {
+     "cell": "f8",
+     "level": 1
+    },
+    {
+     "cell": "eu",
+     "level": 2
+    },
+    {
+     "cell": "e8",
+     "level": 1
+    },
+    {
+     "cell": "e5",
+     "level": 1
+    },
+    {
+     "cell": "e3",
+     "level": 2
+    },
+    {
+     "cell": "e0",
+     "level": 1
+    },
+    {
+     "cell": "df",
+     "level": 2
+    },
+    {
+     "cell": "d2",
+     "level": 1
+    },
+    {
+     "cell": "c1",
+     "level": 0
+    },
+    {
+     "cell": "c0",
+     "level": 0
+    },
+    {
+     "cell": "9f",
+     "level": 1
+    },
+    {
+     "cell": "7w",
+     "level": 2
+    },
+    {
+     "cell": "7r",
+     "level": 2
+    },
+    {
+     "cell": "6z",
+     "level": 2
+    },
+    {
+     "cell": "6y",
+     "level": 0
+    },
+    {
+     "cell": "6w",
+     "level": 2
+    },
+    {
+     "cell": "6q",
+     "level": 1
+    },
+    {
+     "cell": "6n",
+     "level": 1
+    },
+    {
+     "cell": "6h",
+     "level": 1
+    },
+    {
+     "cell": "3u",
+     "level": 0
+    },
+    {
+     "cell": "xg",
+     "level": 0
+    },
+    {
+     "cell": "w4",
+     "level": 0
+    },
+    {
+     "cell": "v9",
+     "level": 0
+    },
+    {
+     "cell": "v3",
+     "level": 0
+    },
+    {
+     "cell": "v1",
+     "level": 0
+    },
+    {
+     "cell": "v0",
+     "level": 0
+    },
+    {
+     "cell": "ub",
+     "level": 1
+    },
+    {
+     "cell": "u8",
+     "level": 0
+    },
+    {
+     "cell": "u6",
+     "level": 0
+    },
+    {
+     "cell": "u4",
+     "level": 0
+    },
+    {
+     "cell": "u3",
+     "level": 0
+    },
+    {
+     "cell": "tz",
+     "level": 0
+    },
+    {
+     "cell": "tx",
+     "level": 0
+    },
+    {
+     "cell": "tu",
+     "level": 0
+    },
+    {
+     "cell": "ts",
+     "level": 1
+    },
+    {
+     "cell": "tr",
+     "level": 0
+    },
+    {
+     "cell": "tq",
+     "level": 0
+    },
+    {
+     "cell": "tn",
+     "level": 1
+    },
+    {
+     "cell": "tg",
+     "level": 0
+    },
+    {
+     "cell": "tf",
+     "level": 0
+    },
+    {
+     "cell": "td",
+     "level": 0
+    },
+    {
+     "cell": "t9",
+     "level": 0
+    },
+    {
+     "cell": "su",
+     "level": 0
+    },
+    {
+     "cell": "sd",
+     "level": 0
+    },
+    {
+     "cell": "sc",
+     "level": 0
+    },
+    {
+     "cell": "s7",
+     "level": 0
+    },
+    {
+     "cell": "s5",
+     "level": 0
+    },
+    {
+     "cell": "s1",
+     "level": 0
+    },
+    {
+     "cell": "rv",
+     "level": 0
+    },
+    {
+     "cell": "rt",
+     "level": 0
+    },
+    {
+     "cell": "rf",
+     "level": 0
+    },
+    {
+     "cell": "rd",
+     "level": 0
+    },
+    {
+     "cell": "rc",
+     "level": 1
+    },
+    {
+     "cell": "rb",
+     "level": 0
+    },
+    {
+     "cell": "r2",
+     "level": 0
+    },
+    {
+     "cell": "r0",
+     "level": 0
+    },
+    {
+     "cell": "qz",
+     "level": 0
+    },
+    {
+     "cell": "qk",
+     "level": 0
+    },
+    {
+     "cell": "qd",
+     "level": 0
+    },
+    {
+     "cell": "my",
+     "level": 0
+    },
+    {
+     "cell": "kp",
+     "level": 0
+    },
+    {
+     "cell": "kj",
+     "level": 1
+    },
+    {
+     "cell": "k6",
+     "level": 0
+    },
+    {
+     "cell": "k5",
+     "level": 0
+    },
+    {
+     "cell": "hz",
+     "level": 0
+    },
+    {
+     "cell": "hr",
+     "level": 0
+    },
+    {
+     "cell": "g9",
+     "level": 0
+    },
+    {
+     "cell": "g3",
+     "level": 0
+    },
+    {
+     "cell": "g1",
+     "level": 0
+    },
+    {
+     "cell": "ff",
+     "level": 0
+    },
+    {
+     "cell": "fd",
+     "level": 0
+    },
+    {
+     "cell": "eg",
+     "level": 0
+    },
+    {
+     "cell": "ec",
+     "level": 0
+    },
+    {
+     "cell": "eb",
+     "level": 0
+    },
+    {
+     "cell": "e4",
+     "level": 0
+    },
+    {
+     "cell": "e1",
+     "level": 0
+    },
+    {
+     "cell": "c2",
+     "level": 0
+    },
+    {
+     "cell": "bb",
+     "level": 0
+    },
+    {
+     "cell": "9y",
+     "level": 0
+    },
+    {
+     "cell": "9w",
+     "level": 0
+    },
+    {
+     "cell": "9r",
+     "level": 0
+    },
+    {
+     "cell": "9q",
+     "level": 0
+    },
+    {
+     "cell": "9p",
+     "level": 0
+    },
+    {
+     "cell": "7z",
+     "level": 0
+    },
+    {
+     "cell": "7y",
+     "level": 1
+    },
+    {
+     "cell": "7v",
+     "level": 0
+    },
+    {
+     "cell": "7u",
+     "level": 0
+    },
+    {
+     "cell": "7t",
+     "level": 0
+    },
+    {
+     "cell": "7q",
+     "level": 1
+    },
+    {
+     "cell": "7m",
+     "level": 0
+    },
+    {
+     "cell": "7f",
+     "level": 0
+    },
+    {
+     "cell": "7c",
+     "level": 0
+    },
+    {
+     "cell": "6s",
+     "level": 1
+    },
+    {
+     "cell": "6p",
+     "level": 0
+    },
+    {
+     "cell": "3w",
+     "level": 0
+    },
+    {
+     "cell": "3v",
+     "level": 0
+    },
+    {
+     "cell": "3t",
+     "level": 0
+    },
+    {
+     "cell": "3q",
+     "level": 0
+    },
+    {
+     "cell": "2h",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "scientificName": "Lepidochelys olivacea",
+   "authority": "(Eschscholtz, 1829)",
+   "commonName": "Olive ridley sea turtle",
+   "otherNames": [
+    "Pacific ridley"
+   ],
+   "category": "turtles",
+   "order": "Testudines",
+   "family": "Cheloniidae",
+   "aphiaID": 220293,
+   "inaturalistTaxonID": 39670,
+   "wikidata": "Q282385",
+   "iucn": "VU",
+   "description": "The olive ridley sea turtle, also known commonly as the Pacific ridley sea turtle, is a species of turtle in the family Cheloniidae. The species is the second-smallest and most abundant of all sea turtles found in the world.",
+   "wikipedia": "Olive_ridley_sea_turtle",
+   "photos": [
+    {
+     "inaturalistPhotoID": 185236672,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/185236672/medium.jpg",
+     "credit": "Dan Harville",
+     "license": "cc-by-sa"
+    },
+    {
+     "inaturalistPhotoID": 158927228,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/158927228/medium.jpeg",
+     "credit": "Victor E. Chocho",
+     "license": "cc-by"
+    },
+    {
+     "inaturalistPhotoID": 468846048,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/468846048/medium.jpeg",
+     "credit": "",
+     "license": "cc0"
+    }
+   ],
+   "needsPhoto": null,
+   "grid": [
+    {
+     "cell": "25",
+     "level": 0
+    },
+    {
+     "cell": "66",
+     "level": 1
+    },
+    {
+     "cell": "67",
+     "level": 1
+    },
+    {
+     "cell": "75",
+     "level": 0
+    },
+    {
+     "cell": "81",
+     "level": 2
+    },
+    {
+     "cell": "83",
+     "level": 0
+    },
+    {
+     "cell": "84",
+     "level": 2
+    },
+    {
+     "cell": "85",
+     "level": 1
+    },
+    {
+     "cell": "86",
+     "level": 4
+    },
+    {
+     "cell": "87",
+     "level": 4
+    },
+    {
+     "cell": "91",
+     "level": 2
+    },
+    {
+     "cell": "92",
+     "level": 1
+    },
+    {
+     "cell": "93",
+     "level": 2
+    },
+    {
+     "cell": "94",
+     "level": 2
+    },
+    {
+     "cell": "96",
+     "level": 2
+    },
+    {
+     "cell": "97",
+     "level": 3
+    },
+    {
+     "cell": "98",
+     "level": 2
+    },
+    {
+     "cell": "99",
+     "level": 3
+    },
+    {
+     "cell": "rj",
+     "level": 8
+    },
+    {
+     "cell": "rn",
+     "level": 7
+    },
+    {
+     "cell": "rh",
+     "level": 6
+    },
+    {
+     "cell": "d0",
+     "level": 5
+    },
+    {
+     "cell": "6p",
+     "level": 6
+    },
+    {
+     "cell": "qv",
+     "level": 6
+    },
+    {
+     "cell": "qy",
+     "level": 7
+    },
+    {
+     "cell": "9f",
+     "level": 6
+    },
+    {
+     "cell": "9e",
+     "level": 6
+    },
+    {
+     "cell": "s0",
+     "level": 6
+    },
+    {
+     "cell": "qs",
+     "level": 5
+    },
+    {
+     "cell": "rk",
+     "level": 5
+    },
+    {
+     "cell": "d1",
+     "level": 6
+    },
+    {
+     "cell": "9s",
+     "level": 5
+    },
+    {
+     "cell": "r7",
+     "level": 5
+    },
+    {
+     "cell": "9d",
+     "level": 5
+    },
+    {
+     "cell": "d4",
+     "level": 5
+    },
+    {
+     "cell": "qt",
+     "level": 4
+    },
+    {
+     "cell": "tf",
+     "level": 4
+    },
+    {
+     "cell": "s1",
+     "level": 3
+    },
+    {
+     "cell": "9g",
+     "level": 3
+    },
+    {
+     "cell": "tc",
+     "level": 4
+    },
+    {
+     "cell": "db",
+     "level": 3
+    },
+    {
+     "cell": "kp",
+     "level": 4
+    },
+    {
+     "cell": "9c",
+     "level": 4
+    },
+    {
+     "cell": "tg",
+     "level": 4
+    },
+    {
+     "cell": "8h",
+     "level": 3
+    },
+    {
+     "cell": "t0",
+     "level": 3
+    },
+    {
+     "cell": "d3",
+     "level": 3
+    },
+    {
+     "cell": "7x",
+     "level": 3
+    },
+    {
+     "cell": "8d",
+     "level": 3
+    },
+    {
+     "cell": "qw",
+     "level": 3
+    },
+    {
+     "cell": "7r",
+     "level": 3
+    },
+    {
+     "cell": "t2",
+     "level": 2
+    },
+    {
+     "cell": "8e",
+     "level": 4
+    },
+    {
+     "cell": "8s",
+     "level": 4
+    },
+    {
+     "cell": "kr",
+     "level": 2
+    },
+    {
+     "cell": "d2",
+     "level": 2
+    },
+    {
+     "cell": "9t",
+     "level": 2
+    },
+    {
+     "cell": "8u",
+     "level": 2
+    },
+    {
+     "cell": "kq",
+     "level": 3
+    },
+    {
+     "cell": "km",
+     "level": 3
+    },
+    {
+     "cell": "te",
+     "level": 2
+    },
+    {
+     "cell": "kn",
+     "level": 3
+    },
+    {
+     "cell": "dc",
+     "level": 2
+    },
+    {
+     "cell": "8k",
+     "level": 3
+    },
+    {
+     "cell": "eb",
+     "level": 2
+    },
+    {
+     "cell": "w5",
+     "level": 2
+    },
+    {
+     "cell": "td",
+     "level": 3
+    },
+    {
+     "cell": "w4",
+     "level": 2
+    },
+    {
+     "cell": "xu",
+     "level": 2
+    },
+    {
+     "cell": "xf",
+     "level": 2
+    },
+    {
+     "cell": "xd",
+     "level": 3
+    },
+    {
+     "cell": "kj",
+     "level": 3
+    },
+    {
+     "cell": "9m",
+     "level": 2
+    },
+    {
+     "cell": "8j",
+     "level": 2
+    },
+    {
+     "cell": "xv",
+     "level": 2
+    },
+    {
+     "cell": "wd",
+     "level": 2
+    },
+    {
+     "cell": "w9",
+     "level": 1
+    },
+    {
+     "cell": "t8",
+     "level": 3
+    },
+    {
+     "cell": "9q",
+     "level": 2
+    },
+    {
+     "cell": "6n",
+     "level": 2
+    },
+    {
+     "cell": "xc",
+     "level": 2
+    },
+    {
+     "cell": "t9",
+     "level": 3
+    },
+    {
+     "cell": "qz",
+     "level": 2
+    },
+    {
+     "cell": "9k",
+     "level": 2
+    },
+    {
+     "cell": "8f",
+     "level": 2
+    },
+    {
+     "cell": "8c",
+     "level": 2
+    },
+    {
+     "cell": "7h",
+     "level": 1
+    },
+    {
+     "cell": "xg",
+     "level": 2
+    },
+    {
+     "cell": "ts",
+     "level": 1
+    },
+    {
+     "cell": "tk",
+     "level": 2
+    },
+    {
+     "cell": "tb",
+     "level": 2
+    },
+    {
+     "cell": "qq",
+     "level": 2
+    },
+    {
+     "cell": "e9",
+     "level": 2
+    },
+    {
+     "cell": "d9",
+     "level": 1
+    },
+    {
+     "cell": "7n",
+     "level": 2
+    },
+    {
+     "cell": "7j",
+     "level": 2
+    },
+    {
+     "cell": "3z",
+     "level": 1
+    },
+    {
+     "cell": "xt",
+     "level": 1
+    },
+    {
+     "cell": "x6",
+     "level": 2
+    },
+    {
+     "cell": "th",
+     "level": 1
+    },
+    {
+     "cell": "t7",
+     "level": 2
+    },
+    {
+     "cell": "t5",
+     "level": 1
+    },
+    {
+     "cell": "rb",
+     "level": 0
+    },
+    {
+     "cell": "r1",
+     "level": 1
+    },
+    {
+     "cell": "qx",
+     "level": 1
+    },
+    {
+     "cell": "qp",
+     "level": 0
+    },
+    {
+     "cell": "px",
+     "level": 0
+    },
+    {
+     "cell": "9p",
+     "level": 1
+    },
+    {
+     "cell": "7z",
+     "level": 1
+    },
+    {
+     "cell": "7p",
+     "level": 2
+    },
+    {
+     "cell": "xe",
+     "level": 0
+    },
+    {
+     "cell": "wh",
+     "level": 0
+    },
+    {
+     "cell": "wc",
+     "level": 0
+    },
+    {
+     "cell": "w3",
+     "level": 0
+    },
+    {
+     "cell": "w1",
+     "level": 1
+    },
+    {
+     "cell": "t6",
+     "level": 1
+    },
+    {
+     "cell": "rp",
+     "level": 1
+    },
+    {
+     "cell": "rc",
+     "level": 1
+    },
+    {
+     "cell": "r6",
+     "level": 0
+    },
+    {
+     "cell": "r0",
+     "level": 1
+    },
+    {
+     "cell": "qm",
+     "level": 1
+    },
+    {
+     "cell": "pz",
+     "level": 0
+    },
+    {
+     "cell": "mx",
+     "level": 1
+    },
+    {
+     "cell": "ey",
+     "level": 0
+    },
+    {
+     "cell": "ed",
+     "level": 1
+    },
+    {
+     "cell": "e8",
+     "level": 2
+    },
+    {
+     "cell": "e6",
+     "level": 1
+    },
+    {
+     "cell": "e2",
+     "level": 1
+    },
+    {
+     "cell": "d5",
+     "level": 1
+    },
+    {
+     "cell": "c0",
+     "level": 1
+    },
+    {
+     "cell": "9b",
+     "level": 2
+    },
+    {
+     "cell": "8g",
+     "level": 1
+    },
+    {
+     "cell": "7q",
+     "level": 1
+    },
+    {
+     "cell": "6z",
+     "level": 1
+    },
+    {
+     "cell": "6m",
+     "level": 0
+    },
+    {
+     "cell": "3w",
+     "level": 1
+    },
+    {
+     "cell": "xs",
+     "level": 0
+    },
+    {
+     "cell": "x4",
+     "level": 0
+    },
+    {
+     "cell": "wy",
+     "level": 0
+    },
+    {
+     "cell": "ws",
+     "level": 0
+    },
+    {
+     "cell": "wb",
+     "level": 0
+    },
+    {
+     "cell": "w8",
+     "level": 0
+    },
+    {
+     "cell": "w7",
+     "level": 0
+    },
+    {
+     "cell": "w6",
+     "level": 0
+    },
+    {
+     "cell": "w2",
+     "level": 0
+    },
+    {
+     "cell": "w0",
+     "level": 0
+    },
+    {
+     "cell": "tj",
+     "level": 0
+    },
+    {
+     "cell": "t4",
+     "level": 0
+    },
+    {
+     "cell": "t3",
+     "level": 0
+    },
+    {
+     "cell": "rs",
+     "level": 0
+    },
+    {
+     "cell": "rm",
+     "level": 0
+    },
+    {
+     "cell": "r3",
+     "level": 0
+    },
+    {
+     "cell": "qr",
+     "level": 0
+    },
+    {
+     "cell": "qh",
+     "level": 0
+    },
+    {
+     "cell": "mp",
+     "level": 0
+    },
+    {
+     "cell": "kz",
+     "level": 0
+    },
+    {
+     "cell": "ky",
+     "level": 0
+    },
+    {
+     "cell": "ku",
+     "level": 0
+    },
+    {
+     "cell": "kh",
+     "level": 0
+    },
+    {
+     "cell": "kg",
+     "level": 0
+    },
+    {
+     "cell": "ke",
+     "level": 0
+    },
+    {
+     "cell": "k9",
+     "level": 0
+    },
+    {
+     "cell": "k6",
+     "level": 0
+    },
+    {
+     "cell": "k3",
+     "level": 0
+    },
+    {
+     "cell": "gf",
+     "level": 0
+    },
+    {
+     "cell": "f8",
+     "level": 0
+    },
+    {
+     "cell": "ee",
+     "level": 0
+    },
+    {
+     "cell": "ec",
+     "level": 0
+    },
+    {
+     "cell": "e0",
+     "level": 0
+    },
+    {
+     "cell": "dh",
+     "level": 1
+    },
+    {
+     "cell": "d8",
+     "level": 0
+    },
+    {
+     "cell": "c2",
+     "level": 0
+    },
+    {
+     "cell": "c1",
+     "level": 0
+    },
+    {
+     "cell": "9j",
+     "level": 0
+    },
+    {
+     "cell": "8y",
+     "level": 0
+    },
+    {
+     "cell": "8b",
+     "level": 0
+    },
+    {
+     "cell": "7w",
+     "level": 0
+    },
+    {
+     "cell": "7v",
+     "level": 0
+    },
+    {
+     "cell": "7u",
+     "level": 0
+    },
+    {
+     "cell": "7t",
+     "level": 0
+    },
+    {
+     "cell": "7m",
+     "level": 0
+    },
+    {
+     "cell": "6y",
+     "level": 0
+    },
+    {
+     "cell": "6t",
+     "level": 0
+    },
+    {
+     "cell": "6g",
+     "level": 0
+    },
+    {
+     "cell": "6f",
+     "level": 0
+    },
+    {
+     "cell": "3x",
+     "level": 1
+    },
+    {
+     "cell": "3r",
+     "level": 0
+    },
+    {
+     "cell": "3p",
+     "level": 0
+    },
+    {
+     "cell": "3e",
+     "level": 0
+    },
+    {
+     "cell": "2h",
+     "level": 0
+    },
+    {
+     "cell": "0p",
+     "level": 0
+    }
+   ]
+  },
+  {
+   "scientificName": "Dermochelys coriacea",
+   "authority": "(Vandelli, 1761)",
+   "commonName": "Leatherback sea turtle",
+   "otherNames": [
+    "Leatherback"
+   ],
+   "category": "turtles",
+   "order": "Testudines",
+   "family": "Dermochelyidae",
+   "aphiaID": 137209,
+   "inaturalistTaxonID": 39677,
+   "wikidata": "Q120043",
+   "iucn": "VU",
+   "description": "The leatherback sea turtle, sometimes called the lute turtle, leathery turtle or simply the luth, is a large species of sea turtle. The largest of all living turtles and the heaviest non-crocodilian reptile, it reaches lengths of up to 2.7 metres and weights of 500 kilograms (1,100 lb).",
+   "wikipedia": "Leatherback_sea_turtle",
+   "photos": [
+    {
+     "inaturalistPhotoID": 60970251,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60970251/medium.jpeg",
+     "credit": "RJ Baltierra",
+     "license": "cc-by"
+    },
+    {
+     "inaturalistPhotoID": 358937019,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/358937019/medium.jpg",
+     "credit": "James H",
+     "license": "cc-by"
+    },
+    {
+     "inaturalistPhotoID": 660042429,
+     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/660042429/medium.jpg",
+     "credit": "Ángela María Gómez M",
+     "license": "cc-by-sa"
+    }
+   ],
+   "needsPhoto": null,
+   "grid": [
+    {
+     "cell": "20",
+     "level": 0
+    },
+    {
+     "cell": "33",
+     "level": 0
+    },
+    {
+     "cell": "34",
+     "level": 1
+    },
+    {
+     "cell": "35",
+     "level": 0
+    },
+    {
+     "cell": "36",
+     "level": 2
+    },
+    {
+     "cell": "37",
+     "level": 2
+    },
+    {
+     "cell": "39",
+     "level": 2
+    },
+    {
+     "cell": "61",
+     "level": 0
+    },
+    {
+     "cell": "62",
+     "level": 0
+    },
+    {
+     "cell": "64",
+     "level": 2
+    },
+    {
+     "cell": "65",
+     "level": 2
+    },
+    {
+     "cell": "66",
+     "level": 0
+    },
+    {
+     "cell": "67",
+     "level": 1
+    },
+    {
+     "cell": "69",
+     "level": 2
+    },
+    {
+     "cell": "74",
+     "level": 2
+    },
+    {
+     "cell": "75",
+     "level": 3
+    },
+    {
+     "cell": "76",
+     "level": 0
+    },
+    {
+     "cell": "77",
+     "level": 2
+    },
+    {
+     "cell": "80",
+     "level": 3
+    },
+    {
+     "cell": "81",
+     "level": 2
+    },
+    {
+     "cell": "82",
+     "level": 3
+    },
+    {
+     "cell": "83",
+     "level": 3
+    },
+    {
+     "cell": "84",
+     "level": 2
+    },
+    {
+     "cell": "85",
+     "level": 1
+    },
+    {
+     "cell": "86",
+     "level": 3
+    },
+    {
+     "cell": "87",
+     "level": 2
+    },
+    {
+     "cell": "88",
+     "level": 1
+    },
+    {
+     "cell": "89",
+     "level": 3
+    },
+    {
+     "cell": "91",
+     "level": 1
+    },
+    {
+     "cell": "92",
+     "level": 3
+    },
+    {
+     "cell": "93",
+     "level": 2
+    },
+    {
+     "cell": "94",
+     "level": 2
+    },
+    {
+     "cell": "95",
+     "level": 2
+    },
+    {
+     "cell": "96",
+     "level": 0
+    },
+    {
+     "cell": "97",
+     "level": 1
+    },
+    {
+     "cell": "98",
+     "level": 3
+    },
+    {
+     "cell": "99",
+     "level": 0
+    },
+    {
+     "cell": "dj",
+     "level": 6
+    },
+    {
+     "cell": "d3",
+     "level": 6
+    },
+    {
+     "cell": "ke",
+     "level": 5
+    },
+    {
+     "cell": "dq",
+     "level": 6
+    },
+    {
+     "cell": "gc",
+     "level": 6
+    },
+    {
+     "cell": "dr",
+     "level": 6
+    },
+    {
+     "cell": "ku",
+     "level": 5
+    },
+    {
+     "cell": "d9",
+     "level": 4
+    },
+    {
+     "cell": "k9",
+     "level": 5
+    },
+    {
+     "cell": "dc",
+     "level": 4
+    },
+    {
+     "cell": "9u",
+     "level": 5
+    },
+    {
+     "cell": "kd",
+     "level": 5
+    },
+    {
+     "cell": "g0",
+     "level": 5
+    },
+    {
+     "cell": "gb",
+     "level": 5
+    },
+    {
+     "cell": "db",
+     "level": 4
+    },
+    {
+     "cell": "k6",
+     "level": 5
+    },
+    {
+     "cell": "kg",
+     "level": 5
+    },
+    {
+     "cell": "kc",
+     "level": 4
+    },
+    {
+     "cell": "dz",
+     "level": 5
+    },
+    {
+     "cell": "s0",
+     "level": 4
+    },
+    {
+     "cell": "k7",
+     "level": 4
+    },
+    {
+     "cell": "d1",
+     "level": 4
+    },
+    {
+     "cell": "dh",
+     "level": 5
+    },
+    {
+     "cell": "dx",
+     "level": 4
+    },
+    {
+     "cell": "u1",
+     "level": 4
+    },
+    {
+     "cell": "k3",
+     "level": 5
+    },
+    {
+     "cell": "eq",
+     "level": 4
+    },
+    {
+     "cell": "9f",
+     "level": 3
+    },
+    {
+     "cell": "r7",
+     "level": 3
+    },
+    {
+     "cell": "kf",
+     "level": 4
+    },
+    {
+     "cell": "dm",
+     "level": 4
+    },
+    {
+     "cell": "9q",
+     "level": 3
+    },
+    {
+     "cell": "d7",
+     "level": 3
+    },
+    {
+     "cell": "ep",
+     "level": 4
+    },
+    {
+     "cell": "gf",
+     "level": 4
+    },
+    {
+     "cell": "f8",
+     "level": 3
+    },
+    {
+     "cell": "r6",
+     "level": 3
+    },
+    {
+     "cell": "t0",
+     "level": 2
+    },
+    {
+     "cell": "e9",
+     "level": 3
+    },
+    {
+     "cell": "de",
+     "level": 4
+    },
+    {
+     "cell": "k2",
+     "level": 3
+    },
+    {
+     "cell": "7w",
+     "level": 2
+    },
+    {
+     "cell": "6p",
+     "level": 3
+    },
+    {
+     "cell": "r1",
+     "level": 3
+    },
+    {
+     "cell": "k8",
+     "level": 3
+    },
+    {
+     "cell": "sn",
+     "level": 2
+    },
+    {
+     "cell": "7x",
+     "level": 2
+    },
+    {
+     "cell": "dd",
+     "level": 3
+    },
+    {
+     "cell": "kv",
+     "level": 2
+    },
+    {
+     "cell": "kp",
+     "level": 4
+    },
+    {
+     "cell": "fb",
+     "level": 3
+    },
+    {
+     "cell": "kn",
+     "level": 4
+    },
+    {
+     "cell": "k1",
+     "level": 3
+    },
+    {
+     "cell": "7z",
+     "level": 3
+    },
+    {
+     "cell": "ey",
+     "level": 3
+    },
+    {
+     "cell": "7s",
+     "level": 3
+    },
+    {
+     "cell": "m1",
+     "level": 3
+    },
+    {
+     "cell": "kj",
+     "level": 3
+    },
+    {
+     "cell": "ez",
+     "level": 3
+    },
+    {
+     "cell": "d6",
+     "level": 2
+    },
+    {
+     "cell": "7t",
+     "level": 3
+    },
+    {
+     "cell": "3z",
+     "level": 3
+    },
+    {
+     "cell": "3x",
+     "level": 3
+    },
+    {
+     "cell": "rc",
+     "level": 2
+    },
+    {
+     "cell": "r3",
+     "level": 3
+    },
+    {
+     "cell": "qd",
+     "level": 2
+    },
+    {
+     "cell": "k4",
+     "level": 3
+    },
+    {
+     "cell": "ds",
+     "level": 3
+    },
+    {
+     "cell": "d5",
+     "level": 2
+    },
+    {
+     "cell": "df",
+     "level": 3
+    },
+    {
+     "cell": "c0",
+     "level": 3
+    },
+    {
+     "cell": "7y",
+     "level": 3
+    },
+    {
+     "cell": "qy",
+     "level": 2
+    },
+    {
+     "cell": "er",
+     "level": 3
+    },
+    {
+     "cell": "7v",
+     "level": 3
+    },
+    {
+     "cell": "6j",
+     "level": 3
+    },
+    {
+     "cell": "6c",
+     "level": 3
+    },
+    {
+     "cell": "qz",
+     "level": 3
+    },
+    {
+     "cell": "kh",
+     "level": 3
+    },
+    {
+     "cell": "kb",
+     "level": 2
+    },
+    {
+     "cell": "du",
+     "level": 3
+    },
+    {
+     "cell": "dg",
+     "level": 3
+    },
+    {
+     "cell": "9v",
+     "level": 2
+    },
+    {
+     "cell": "9p",
+     "level": 3
+    },
+    {
+     "cell": "9e",
+     "level": 2
+    },
+    {
+     "cell": "7h",
+     "level": 2
+    },
+    {
+     "cell": "3y",
+     "level": 3
+    },
+    {
+     "cell": "sx",
+     "level": 1
+    },
+    {
+     "cell": "e1",
+     "level": 2
+    },
+    {
+     "cell": "6n",
+     "level": 3
+    },
+    {
+     "cell": "3u",
+     "level": 3
+    },
+    {
+     "cell": "k5",
+     "level": 3
+    },
+    {
+     "cell": "g8",
+     "level": 2
+    },
+    {
+     "cell": "ex",
+     "level": 2
+    },
+    {
+     "cell": "eb",
+     "level": 2
+    },
+    {
+     "cell": "dy",
+     "level": 3
+    },
+    {
+     "cell": "dv",
+     "level": 3
+    },
+    {
+     "cell": "dt",
+     "level": 2
+    },
+    {
+     "cell": "d0",
+     "level": 3
+    },
+    {
+     "cell": "9c",
+     "level": 3
+    },
+    {
+     "cell": "6g",
+     "level": 2
+    },
+    {
+     "cell": "6f",
+     "level": 3
+    },
+    {
+     "cell": "3v",
+     "level": 3
+    },
+    {
+     "cell": "3m",
+     "level": 3
+    },
+    {
+     "cell": "xt",
+     "level": 3
+    },
+    {
+     "cell": "xk",
+     "level": 3
+    },
+    {
+     "cell": "xh",
+     "level": 2
+    },
+    {
+     "cell": "xf",
+     "level": 2
+    },
+    {
+     "cell": "x8",
+     "level": 3
+    },
+    {
+     "cell": "x2",
+     "level": 3
+    },
+    {
+     "cell": "x0",
+     "level": 3
+    },
+    {
+     "cell": "wh",
+     "level": 1
+    },
+    {
+     "cell": "wf",
+     "level": 3
+    },
+    {
+     "cell": "we",
+     "level": 2
+    },
+    {
+     "cell": "wb",
+     "level": 3
+    },
+    {
+     "cell": "w9",
+     "level": 3
+    },
+    {
+     "cell": "w8",
+     "level": 2
+    },
+    {
+     "cell": "w3",
+     "level": 2
+    },
+    {
+     "cell": "ts",
+     "level": 1
+    },
+    {
+     "cell": "th",
+     "level": 1
+    },
+    {
+     "cell": "sw",
+     "level": 1
+    },
+    {
+     "cell": "m4",
+     "level": 1
+    },
+    {
+     "cell": "m0",
+     "level": 2
+    },
+    {
+     "cell": "g9",
+     "level": 2
+    },
+    {
+     "cell": "g2",
+     "level": 3
+    },
+    {
+     "cell": "en",
+     "level": 3
+    },
+    {
+     "cell": "c1",
+     "level": 1
+    },
+    {
+     "cell": "9s",
+     "level": 2
+    },
+    {
+     "cell": "9n",
+     "level": 3
+    },
+    {
+     "cell": "9j",
+     "level": 3
+    },
+    {
+     "cell": "9h",
+     "level": 3
+    },
+    {
+     "cell": "9b",
+     "level": 3
+    },
+    {
+     "cell": "8v",
+     "level": 2
+    },
+    {
+     "cell": "8u",
+     "level": 3
+    },
+    {
+     "cell": "8t",
+     "level": 1
+    },
+    {
+     "cell": "8s",
+     "level": 3
+    },
+    {
+     "cell": "8h",
+     "level": 2
+    },
+    {
+     "cell": "8g",
+     "level": 3
+    },
+    {
+     "cell": "8f",
+     "level": 3
+    },
+    {
+     "cell": "8e",
+     "level": 3
+    },
+    {
+     "cell": "8d",
+     "level": 3
+    },
+    {
+     "cell": "7k",
+     "level": 3
+    },
+    {
+     "cell": "3w",
+     "level": 3
+    },
+    {
+     "cell": "3t",
+     "level": 3
+    },
+    {
+     "cell": "3s",
+     "level": 2
+    },
+    {
+     "cell": "3q",
+     "level": 3
+    },
+    {
+     "cell": "3p",
+     "level": 2
+    },
+    {
+     "cell": "3g",
+     "level": 3
+    },
+    {
+     "cell": "3f",
+     "level": 3
+    },
+    {
+     "cell": "3d",
+     "level": 2
+    },
+    {
+     "cell": "3c",
+     "level": 2
+    },
+    {
+     "cell": "xw",
+     "level": 2
+    },
+    {
+     "cell": "xv",
+     "level": 2
+    },
+    {
+     "cell": "xu",
+     "level": 2
+    },
+    {
+     "cell": "xs",
+     "level": 2
+    },
+    {
+     "cell": "xm",
+     "level": 2
+    },
+    {
+     "cell": "xe",
+     "level": 2
+    },
+    {
+     "cell": "xd",
+     "level": 2
+    },
+    {
+     "cell": "xb",
+     "level": 3
+    },
+    {
+     "cell": "x6",
+     "level": 2
+    },
+    {
+     "cell": "x5",
+     "level": 2
+    },
+    {
+     "cell": "x4",
+     "level": 2
+    },
+    {
+     "cell": "x3",
+     "level": 2
+    },
+    {
+     "cell": "x1",
+     "level": 3
+    },
+    {
+     "cell": "wd",
+     "level": 2
+    },
+    {
+     "cell": "wc",
+     "level": 3
+    },
+    {
+     "cell": "w2",
+     "level": 2
+    },
+    {
+     "cell": "sj",
+     "level": 0
+    },
+    {
+     "cell": "rw",
+     "level": 2
+    },
+    {
+     "cell": "rs",
+     "level": 2
+    },
+    {
+     "cell": "rr",
+     "level": 2
+    },
+    {
+     "cell": "rq",
+     "level": 1
+    },
+    {
+     "cell": "rp",
+     "level": 2
+    },
+    {
+     "cell": "rd",
+     "level": 1
+    },
+    {
+     "cell": "rb",
+     "level": 1
+    },
+    {
+     "cell": "qv",
+     "level": 1
+    },
+    {
+     "cell": "kr",
+     "level": 1
+    },
+    {
+     "cell": "km",
+     "level": 1
+    },
+    {
+     "cell": "kk",
+     "level": 1
+    },
+    {
+     "cell": "e4",
+     "level": 1
+    },
+    {
+     "cell": "dw",
+     "level": 2
+    },
+    {
+     "cell": "d4",
+     "level": 2
+    },
+    {
+     "cell": "9m",
+     "level": 3
+    },
+    {
+     "cell": "9k",
+     "level": 1
+    },
+    {
+     "cell": "9g",
+     "level": 2
+    },
+    {
+     "cell": "8y",
+     "level": 2
+    },
+    {
+     "cell": "8q",
+     "level": 1
+    },
+    {
+     "cell": "8k",
+     "level": 2
+    },
+    {
+     "cell": "8j",
+     "level": 3
+    },
+    {
+     "cell": "7u",
+     "level": 2
+    },
+    {
+     "cell": "6h",
+     "level": 3
+    },
+    {
+     "cell": "3r",
+     "level": 2
+    },
+    {
+     "cell": "3e",
+     "level": 1
+    },
+    {
+     "cell": "2x",
+     "level": 0
+    },
+    {
+     "cell": "xy",
+     "level": 2
+    },
+    {
+     "cell": "xj",
+     "level": 1
+    },
+    {
+     "cell": "xg",
+     "level": 1
+    },
+    {
+     "cell": "xc",
+     "level": 3
+    },
+    {
+     "cell": "x9",
+     "level": 2
+    },
+    {
+     "cell": "x7",
+     "level": 1
+    },
+    {
+     "cell": "ws",
+     "level": 1
+    },
+    {
+     "cell": "wg",
+     "level": 2
+    },
+    {
+     "cell": "w6",
+     "level": 2
+    },
+    {
+     "cell": "w1",
+     "level": 0
+    },
+    {
+     "cell": "u4",
+     "level": 1
+    },
+    {
+     "cell": "tk",
+     "level": 0
+    },
+    {
+     "cell": "sv",
+     "level": 0
+    },
+    {
+     "cell": "rz",
+     "level": 1
+    },
+    {
+     "cell": "ry",
+     "level": 1
+    },
+    {
+     "cell": "rx",
+     "level": 2
+    },
+    {
+     "cell": "rt",
+     "level": 1
+    },
+    {
+     "cell": "rj",
+     "level": 0
+    },
+    {
+     "cell": "re",
+     "level": 1
+    },
+    {
+     "cell": "r4",
+     "level": 0
+    },
+    {
+     "cell": "r2",
+     "level": 2
+    },
+    {
+     "cell": "r0",
+     "level": 0
+    },
+    {
+     "cell": "qw",
+     "level": 1
+    },
+    {
+     "cell": "qs",
+     "level": 0
+    },
+    {
+     "cell": "mq",
+     "level": 1
+    },
+    {
+     "cell": "mj",
+     "level": 0
+    },
+    {
+     "cell": "kz",
+     "level": 0
+    },
+    {
+     "cell": "g1",
+     "level": 1
+    },
+    {
+     "cell": "ew",
+     "level": 1
+    },
+    {
+     "cell": "et",
+     "level": 1
+    },
+    {
+     "cell": "ed",
+     "level": 1
+    },
+    {
+     "cell": "e7",
+     "level": 0
+    },
+    {
+     "cell": "e5",
+     "level": 0
+    },
+    {
+     "cell": "e3",
+     "level": 2
+    },
+    {
+     "cell": "e0",
+     "level": 2
+    },
+    {
+     "cell": "dk",
+     "level": 2
+    },
+    {
+     "cell": "9d",
+     "level": 1
+    },
+    {
+     "cell": "8n",
+     "level": 1
+    },
+    {
+     "cell": "8m",
+     "level": 2
+    },
+    {
+     "cell": "7e",
+     "level": 1
+    },
+    {
+     "cell": "3n",
+     "level": 2
+    },
+    {
+     "cell": "3k",
+     "level": 2
+    },
+    {
+     "cell": "3j",
+     "level": 0
+    },
+    {
+     "cell": "2z",
+     "level": 1
+    },
+    {
+     "cell": "2y",
+     "level": 1
+    },
+    {
+     "cell": "2r",
+     "level": 0
+    },
+    {
+     "cell": "2p",
+     "level": 2
+    },
+    {
+     "cell": "xz",
+     "level": 0
+    },
+    {
+     "cell": "xq",
+     "level": 0
+    },
+    {
+     "cell": "xn",
+     "level": 0
+    },
+    {
+     "cell": "wy",
+     "level": 0
+    },
+    {
+     "cell": "w7",
+     "level": 0
+    },
+    {
+     "cell": "ug",
+     "level": 0
+    },
+    {
+     "cell": "u5",
+     "level": 0
+    },
+    {
+     "cell": "tc",
+     "level": 0
+    },
+    {
+     "cell": "t9",
+     "level": 0
+    },
+    {
+     "cell": "sy",
+     "level": 0
+    },
+    {
+     "cell": "st",
+     "level": 0
+    },
+    {
+     "cell": "sr",
+     "level": 0
+    },
+    {
+     "cell": "sq",
+     "level": 0
+    },
+    {
+     "cell": "sp",
+     "level": 0
+    },
+    {
+     "cell": "s1",
+     "level": 0
+    },
+    {
+     "cell": "rv",
+     "level": 0
+    },
+    {
+     "cell": "ru",
+     "level": 0
+    },
+    {
+     "cell": "rk",
+     "level": 0
+    },
+    {
+     "cell": "rh",
+     "level": 0
+    },
+    {
+     "cell": "qx",
+     "level": 0
+    },
+    {
+     "cell": "qf",
+     "level": 0
+    },
+    {
+     "cell": "qe",
+     "level": 0
+    },
+    {
+     "cell": "m3",
+     "level": 0
+    },
+    {
+     "cell": "gd",
+     "level": 0
+    },
+    {
+     "cell": "g3",
+     "level": 0
+    },
+    {
+     "cell": "es",
+     "level": 0
+    },
+    {
+     "cell": "em",
+     "level": 0
+    },
+    {
+     "cell": "ej",
+     "level": 1
+    },
+    {
+     "cell": "ee",
+     "level": 0
+    },
+    {
+     "cell": "e8",
+     "level": 0
+    },
+    {
+     "cell": "e6",
+     "level": 0
+    },
+    {
+     "cell": "e2",
+     "level": 1
+    },
+    {
+     "cell": "9r",
+     "level": 0
+    },
+    {
+     "cell": "8c",
+     "level": 1
+    },
+    {
+     "cell": "7p",
+     "level": 0
+    },
+    {
+     "cell": "7m",
+     "level": 0
+    },
+    {
+     "cell": "7g",
+     "level": 0
+    },
+    {
+     "cell": "6x",
+     "level": 0
+    },
+    {
+     "cell": "6q",
+     "level": 0
+    },
+    {
+     "cell": "6m",
+     "level": 0
+    },
+    {
+     "cell": "6e",
+     "level": 0
+    },
+    {
+     "cell": "6b",
+     "level": 1
+    },
+    {
+     "cell": "2s",
+     "level": 0
+    },
+    {
+     "cell": "2n",
+     "level": 0
+    },
+    {
+     "cell": "2j",
+     "level": 0
+    },
+    {
+     "cell": "1x",
+     "level": 0
+    }
+   ]
+  }
+ ],
+ "areas": [
+  {
+   "id": "catalina-island-ca",
+   "name": "Catalina Island, California",
+   "center": [
+    33.39,
+    -118.42
+   ],
+   "radiusKm": 20,
+   "keywords": [
+    "catalina",
+    "avalon",
+    "two harbors"
+   ],
+   "countryCode": "US",
+   "categories": {
+    "sharks": [
+     {
+      "species": "Heterodontus francisci",
+      "sightings": [
+       1,
+       4,
+       5,
+       12,
+       32,
+       10,
+       19,
+       17,
+       19,
+       9,
+       10,
+       5
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       1,
+       3,
+       0,
+       2,
+       7,
+       1,
+       0,
+       12,
+       36,
+       29,
+       118,
+       2
+      ]
+     },
+     {
+      "species": "Triakis semifasciata",
+      "sightings": [
+       1,
+       3,
+       0,
+       8,
+       5,
+       10,
+       10,
+       7,
+       2,
+       8,
+       4,
+       0
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1,
+       3,
+       0,
+       34,
+       1
+      ]
+     },
+     {
+      "species": "Cephaloscyllium ventriosum",
+      "sightings": [
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       1,
+       3,
+       0,
+       0,
+       0,
+       1
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       36,
+       2,
+       0,
+       35,
+       0
+      ]
+     },
+     {
+      "species": "Squatina californica",
+      "sightings": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       1
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       1,
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       33,
+       1
+      ]
+     },
+     {
+      "species": "Galeorhinus galeus",
+      "sightings": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "species": "Carcharodon carcharias",
+      "sightings": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "species": "Rhincodon typus",
+      "sightings": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "species": "Lamna ditropis",
+      "sightings": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "species": "Mustelus californicus",
+      "sightings": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "species": "Mustelus henlei",
+      "sightings": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1
+      ]
+     }
+    ],
+    "turtles": [
+     {
+      "species": "Chelonia mydas",
+      "sightings": [
+       1,
+       0,
+       0,
+       1,
+       2,
+       1,
+       1,
+       5,
+       6,
+       1,
+       5,
+       0
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "species": "Caretta caretta",
+      "sightings": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "species": "Lepidochelys olivacea",
+      "sightings": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "species": "Dermochelys coriacea",
+      "sightings": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "unconfirmed": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "survey": [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

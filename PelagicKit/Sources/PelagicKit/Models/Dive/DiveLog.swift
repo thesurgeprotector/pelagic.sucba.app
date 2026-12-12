@@ -41,7 +41,7 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
     public var samples: [DiveSample]
     /// Photos attached to the dive (Pro). Image files live in `PhotoStore`.
     public var photos: [DivePhoto]
-    /// Species seen (Pro). Free text until the species catalog arrives.
+    /// Species seen (free). Linked to the species list by `speciesID` when picked from it.
     public var species: [SpeciesSighting]
 
     public init(

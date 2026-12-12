@@ -41,8 +41,8 @@ Never bury logic that Android or the web will also need inside a view or an Appl
 
 (The tier is "<display name> Pro"; use `Brand.proName` in UI.)
 
-- **Free:** log dives by hand and edit any field (including the dive title), dive count, file import and dive computer sync, a map pin per dive, export, friends, and sharing dives to Instagram and with friends.
-- **Pro (paid):** everything else: the full interactive profile chart and advanced stats, dive site registry pages, gear locker and maintenance, photos, species, trips and buddy dives, year in review, conditions, the tech diving section (trimix, doubles, stage and deco tanks, deco stops, tech equipment).
+- **Free:** log dives by hand and edit any field (including the dive title), dive count, file import and dive computer sync, a map pin per dive, export, friends, sharing dives to Instagram and with friends, and species (the species list, species pages and the life list; Serge, 2026-12-12).
+- **Pro (paid):** everything else: the full interactive profile chart and advanced stats, dive site registry pages, gear locker and maintenance, photos, trips and buddy dives, year in review, conditions, the tech diving section (trimix, doubles, stage and deco tanks, deco stops, tech equipment).
 - Every Pro feature checks the one **`EntitlementsService`** (`PelagicKit/Sources/PelagicKit/Services/EntitlementsService.swift`) with `access(to: ProFeature)`. Never check StoreKit, a flag or a user default directly from a feature. Free features are never gated and must not be added to `ProFeature`.
 - Debug builds can switch Pro on and off (`EntitlementsService.debugOverride`). Debug builds start as Pro. Only expose the switch in `#if DEBUG` UI.
 - **If Pro lapses, nothing is deleted or hidden: Pro data becomes read-only** (`FeatureAccess.readOnly`). It stays visible and exportable.
@@ -62,7 +62,7 @@ Never bury logic that Android or the web will also need inside a view or an Appl
 
 - **v1:** manual logging, dive detail with profile chart, file import, site registry, gear locker, photos, basic species tags, friends, shared trips, share cards, free tier + Pelagic Pro.
 - **v2:** Bluetooth sync from dive computers. Which brands and models can be downloaded directly (BLE via libdivecomputer) and which need a file export or partner API is recorded in **`docs/dive-computer-support.md`**. Work from it, and re-check its sources before relying on a row.
-- **v3:** species catalog per region, "who saw what" on each dive.
+- **v3:** species catalog for more regions (started early: see `docs/species.md`), "who saw what" on each dive, ID help.
 - **v4:** weather, tides and dive conditions.
 
 ## Repository layout
