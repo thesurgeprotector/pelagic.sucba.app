@@ -5612,6 +5612,33 @@
   {
    "area": "Key Largo",
    "countryCode": "US",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Large groupers",
+     "Schools of reef fish"
+    ],
+    "depthMaxMeters": 40,
+    "depthMinMeters": 18,
+    "entryNotes": "Advanced Open Water or higher is wanted for a normal dive; open water divers should expect their logs to be checked. Do not enter openings below 27 m or below the main deck. Entering the upper decks needs overhead-environment training and proof of certification. Boats tie off to mooring buoys.",
+    "gettingThere": "About 10 km off Key Largo, Florida, by dive boat.",
+    "hazards": [
+     "Not a beginner dive",
+     "Overhead areas inside the wreck"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://visitfloridakeys.com/experiences/what-were-famous-for/diving-snorkeling/shipwrecks/spiegel-grove"
+    ],
+    "specialties": [
+     "wreck",
+     "deep",
+     "boat"
+    ],
+    "summary": "Retired Navy ship, 155 m long, sunk as an artificial reef off Key Largo in 2002 and now home to big groupers and schools of reef fish."
+   },
    "id": "21c2fe89-a618-538e-8341-a7c997f095cb",
    "latitude": 25.0667,
    "lists": [
@@ -5632,6 +5659,39 @@
   {
    "area": "Riviera Beach",
    "countryCode": "US",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "Nudibranchs",
+     "Frogfish",
+     "Dragonets",
+     "Octopuses",
+     "Mantis shrimp",
+     "Sea stars",
+     "Manatees (winter)"
+    ],
+    "current": "variable",
+    "depthMaxMeters": 6,
+    "entryNotes": "Dive at slack high tide: go in about an hour before high tide. A dive flag and float are required by law on every dive; night divers also need tank lights.",
+    "gettingThere": "Southern end of Phil Foster Park, Riviera Beach, just north of West Palm Beach, Florida. Parking is free but fills early on weekends.",
+    "hazards": [
+     "Boat traffic in the nearby channel",
+     "Currents outside slack tide"
+    ],
+    "level": "open_water",
+    "parkRules": "Diving is free. Night dives need a permit and parking pass.",
+    "sources": [
+     "https://www.scubadiving.com/how-to-dive-blue-heron-bridge-in-palm-beach-county-florida"
+    ],
+    "specialties": [
+     "night"
+    ],
+    "summary": "Calm, shallow shore dive under a bridge in Lake Worth Lagoon, famous for muck critters: over 100 nudibranch species, frogfish, dragonets, octopuses and mantis shrimp, with manatees in winter.",
+    "waterTempMinC": 24,
+    "yearRound": true
+   },
    "id": "c6e8bcca-a38d-5884-b868-71e8e0604d60",
    "latitude": 26.783,
    "lists": [
@@ -5650,6 +5710,36 @@
   {
    "area": "Ginnie Springs",
    "countryCode": "US",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "River cooters",
+     "Snapping turtles",
+     "Musk turtles",
+     "Manatees (sometimes)"
+    ],
+    "entryNotes": "Open water divers can swim the spring run but may not enter the overhead environment of Devil's Eye, Devil's Ear or Little Devil. Only registered cavern and cave divers may carry lights in or near the system, and the rule covers the whole team.",
+    "gettingThere": "Ginnie Springs, near High Springs, Florida.",
+    "hazards": [
+     "Overhead environment: open water divers may not enter it"
+    ],
+    "level": "open_water",
+    "parkRules": "Cave diving only for certified cave divers. Open water and cavern divers use a single cylinder. No solo diving. Register at the office and pay the dive fee by 5 PM (4 PM in winter).",
+    "sources": [
+     "https://ginniespringsoutdoors.com/dive/",
+     "https://www.scubadiving.com/best-introductory-cave-dives-florida"
+    ],
+    "specialties": [
+     "cavern",
+     "cave"
+    ],
+    "summary": "One of three springs in the Devil's Spring System at Ginnie Springs, where clear spring water mixes with the tannic Santa Fe River; turtles are common in the run, and the cave beyond is for trained cave divers only.",
+    "waterTempMaxC": 22,
+    "waterTempMinC": 22,
+    "yearRound": true
+   },
    "id": "c4350971-8b39-5a46-87ac-b8cb34bdc8e1",
    "latitude": 29.836,
    "lists": [
@@ -5671,6 +5761,37 @@
   {
    "area": "Boynton Beach",
    "countryCode": "US",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "bestMonths": [
+     9
+    ],
+    "commonlySeen": [
+     "Goliath groupers",
+     "Bait balls"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 36,
+    "depthMinMeters": 24,
+    "entryNotes": "79 m long; the bow rises to about 24 m and the deck sits at about 29 m. Advanced Open Water, nitrox, deep and wreck training, and strong-current experience recommended.",
+    "gettingThere": "About 20 minutes by boat from Boynton Inlet, Boynton Beach, Florida.",
+    "hazards": [
+     "Strong current (around 3 knots)"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://scubadiverlife.com/dive-site-mv-castor-boynton-beach-florida/"
+    ],
+    "specialties": [
+     "wreck",
+     "deep",
+     "drift",
+     "nitrox"
+    ],
+    "summary": "Dutch freighter seized with a cocaine cargo and sunk as an artificial reef off Boynton Beach in 2001, home year-round to goliath groupers, with over 100 gathering for the spawning aggregation around late September."
+   },
    "id": "b9e89ba0-163b-5827-a25f-827993ca2be8",
    "latitude": 26.51,
    "lists": [
@@ -5691,6 +5812,41 @@
   {
    "area": "Waikīkī, Oahu",
    "countryCode": "US",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Green sea turtles",
+     "Spotted eagle rays",
+     "Whitetip reef sharks",
+     "Butterflyfish",
+     "Pufferfish",
+     "Nudibranchs",
+     "Octopuses"
+    ],
+    "current": "variable",
+    "depthMaxMeters": 30,
+    "depthMinMeters": 23,
+    "entryNotes": "Main deck at about 23 m, sand at 30 m. The San Pedro sits in 18 m of water.",
+    "gettingThere": "Off Waikīkī, Oahu, by dive boat.",
+    "hazards": [
+     "Currents around Diamond Head",
+     "San Pedro is deteriorating: penetration not advised"
+    ],
+    "level": "advanced",
+    "sources": [
+     "https://www.scubadiving.com/divie-yo-257-wreck-in-oahu-hawaii"
+    ],
+    "specialties": [
+     "wreck",
+     "deep",
+     "boat"
+    ],
+    "summary": "Navy oiler, 53 m long, sunk as an artificial reef off Waikīkī in 1989, where large turtles rest on deck and spotted eagle rays and whitetip reef sharks pass by; the hospital ship San Pedro lies 21 m away.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 15
+   },
    "id": "32526367-90dc-5a14-9ff8-49b0ce690df8",
    "latitude": 21.2752,
    "lists": [
@@ -5711,6 +5867,36 @@
   {
    "area": "Fernandina Island",
    "countryCode": "EC",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Marine iguanas",
+     "Flightless cormorants",
+     "Galápagos penguins",
+     "Sea lions",
+     "Turtles",
+     "Red-lipped batfish",
+     "Seahorses"
+    ],
+    "depthMaxMeters": 33,
+    "depthMinMeters": 5,
+    "entryNotes": "Marine iguanas feed in the shallows at about 5 to 10 m.",
+    "gettingThere": "By liveaboard only, an overnight sail from Darwin and Wolf; dives start from pangas.",
+    "hazards": [
+     "Cold water: bring extra thermal protection",
+     "Very high swell close to shore"
+    ],
+    "level": "open_water",
+    "sources": [
+     "https://www.liveaboard.com/diving/galapagos/cabo-douglas"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "On Fernandina's western shore, the one place divers regularly see marine iguanas grazing algae underwater, with flightless cormorants, Galápagos penguins, sea lions, turtles and red-lipped batfish in the cold, rich water."
+   },
    "id": "8658f020-2241-54c5-a40b-7f3b615189f1",
    "latitude": -0.3167,
    "lists": [
@@ -5729,6 +5915,35 @@
   {
    "area": "Sea of Cortez",
    "countryCode": "MX",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "California sea lions",
+     "King angelfish",
+     "Sally Lightfoot crabs",
+     "Seahorses",
+     "Golden cup corals"
+    ],
+    "depthMaxMeters": 15,
+    "depthMinMeters": 8,
+    "entryNotes": "Summer is pupping season. It can be done on scuba or snorkel.",
+    "gettingThere": "Los Islotes is about 45 minutes by boat from La Paz, Baja California Sur.",
+    "hazards": [
+     "Territorial bulls, above all in the early-autumn breeding season: keep clear of the rocks"
+    ],
+    "level": "open_water",
+    "sources": [
+     "https://scubadiverlife.com/dive-site-los-islotes-baja-california/"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "Diving with California sea lions in the Sea of Cortez; the best-known colony is Los Islotes near La Paz, where divers and snorkellers share shallow rocky water with the sea lions and their pups.",
+    "waterTempMaxC": 20,
+    "waterTempMinC": 20
+   },
    "id": "72542e33-2b0f-5b31-b5bd-105f70d8849e",
    "latitude": 28.0,
    "lists": [
@@ -5749,6 +5964,19 @@
   {
    "area": "Guadalupe Island",
    "countryCode": "MX",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Great white sharks"
+    ],
+    "parkRules": "All tourism, including cage diving, and filming are banned at Isla Guadalupe since January 2023.",
+    "sources": [
+     "https://www.scubadiving.com/shark-diving-hot-spot-isla-guadalupe-permanently-closed"
+    ],
+    "summary": "Volcanic island off Baja California that was the world's best-known great white shark cage-diving spot, with liveaboards there through a six-month season. Closed: Mexico banned all tourism at the island in January 2023."
+   },
    "id": "b66e7d9f-d2fa-5f5b-a430-0d074db17b37",
    "latitude": 29.0308,
    "lists": [
@@ -5767,6 +5995,23 @@
   {
    "area": "Easter Island",
    "countryCode": "CL",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Replica moai",
+     "Hard coral reefs"
+    ],
+    "depthMaxMeters": 20,
+    "entryNotes": "The water is cold and low in nutrients, so expect clarity rather than colourful fish life.",
+    "gettingThere": "With the dive centres in Hanga Roa, Easter Island (Rapa Nui).",
+    "level": "open_water",
+    "sources": [
+     "https://www.divessi.com/es/blog/colossal-visibility-amidst-seawater-with-low-nutrient-content-at-easter-island-506"
+    ],
+    "summary": "A replica moai statue sitting on the bottom off Easter Island among well-preserved hard coral, an easy dive for beginners in the island's famously clear water."
+   },
    "id": "d0de8977-6b91-56f9-8e27-25c6033ebed6",
    "latitude": -27.12,
    "lists": [
@@ -5785,6 +6030,28 @@
   {
    "area": "Cabo Pulmo",
    "countryCode": "MX",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Bigeye jacks",
+     "Sea turtles",
+     "Bull sharks",
+     "Whitetip reef sharks",
+     "Mobula, cownose and eagle rays",
+     "Eels"
+    ],
+    "gettingThere": "Cabo Pulmo is about 72 km from San José del Cabo via the Camino Cabo Este, with a graded dirt road at the end (four-wheel drive likely needed, no public bus). Day trips from Los Cabos take about 8 hours.",
+    "parkRules": "Every dive needs a credentialed guide and certified divers, in groups of up to six; daily diver numbers are capped and sites rotated. A small national park fee applies.",
+    "sources": [
+     "https://mexiconewsdaily.com/travel/los-cabos-best-dive-site-is-also-its-greatest-conservation-story/"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "A dive site in Cabo Pulmo National Park, the reef in the Sea of Cortez where fish biomass grew 463% in a decade after fishing stopped: home to schools of bigeye jacks, turtles, sharks and rays."
+   },
    "id": "9bbfd16e-b99b-563c-8737-8deb80a599ab",
    "latitude": 23.4336,
    "lists": [
@@ -5805,6 +6072,50 @@
   {
    "area": "Cocos Island",
    "countryCode": "CR",
+   "details": {
+    "access": [
+     "liveaboard"
+    ],
+    "bestMonths": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "commonlySeen": [
+     "Whitetip reef sharks",
+     "Scalloped hammerheads",
+     "Marble rays",
+     "Tiger sharks",
+     "Spiny lobsters",
+     "Bigscale soldierfish",
+     "Bluefin trevally"
+    ],
+    "depthMaxMeters": 22,
+    "entryNotes": "The outer edge of the coral garden is at about 22 m. On night dives the whitetips feed actively on fish lit by torches.",
+    "gettingThere": "Only by liveaboard from Puntarenas, Costa Rica: about 36 hours each way. Book about a year ahead.",
+    "hazards": [
+     "Surge in the shallows",
+     "Remote: a surface marker buoy is mandatory at Cocos"
+    ],
+    "level": "advanced",
+    "parkRules": "Cocos Island National Park.",
+    "sources": [
+     "https://dive-the-world.com/diving-sites-cocos.php"
+    ],
+    "specialties": [
+     "night",
+     "boat"
+    ],
+    "summary": "The shallow coral garden at Manuelita islet off Cocos Island, busy with soldierfish, lobsters, snappers and trevally, where hammerheads pass in the blue and whitetip reef sharks hunt across the reef in large numbers at night.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 10,
+    "waterTempMaxC": 30,
+    "waterTempMinC": 24
+   },
    "id": "98823f6b-54bc-5195-86b1-ebeaa72ec355",
    "latitude": 5.5281,
    "lists": [
@@ -5823,6 +6134,33 @@
   {
    "area": "Saba",
    "countryCode": "BQ",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Nassau and yellowfin groupers",
+     "Reef sharks",
+     "Yellowtail snappers",
+     "Barrel sponges",
+     "Manta rays (sometimes)",
+     "Humpback whales (January to April)"
+    ],
+    "depthMinMeters": 27,
+    "entryNotes": "A deep dive: the top of the pinnacle is at about 27 m; divers circle it a few times before ascending.",
+    "gettingThere": "About 1.6 km off Saba's west coast. Liveaboards visit from St. Kitts or St. Maarten.",
+    "level": "advanced",
+    "parkRules": "Saba National Marine Park.",
+    "sources": [
+     "https://www.liveaboard.com/diving/saba-st-kitts/eye-of-the-needle"
+    ],
+    "specialties": [
+     "deep",
+     "boat"
+    ],
+    "summary": "A pinnacle only a few metres wide rising from deep water off Saba's west coast, near Third Encounter, circled by big groupers, reef sharks and schools of fish, with the odd manta."
+   },
    "id": "e51130a0-84da-5fcf-b609-647b8b8a2f67",
    "latitude": 17.6325,
    "lists": [
@@ -5843,6 +6181,27 @@
   {
    "area": "Utila",
    "countryCode": "HN",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Whale sharks (most reliable February to April and October to December)"
+    ],
+    "gettingThere": "Utila, Bay Islands, Honduras.",
+    "sources": [
+     "https://www.dive-the-world.com/diving-sites-honduras-utila.php"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "A wall dive on Utila, the Bay Island known for year-round whale shark sightings and warm, clear water.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 20,
+    "waterTempMaxC": 29,
+    "waterTempMinC": 26,
+    "yearRound": true
+   },
    "id": "fc0677d8-a32b-57c2-9dc6-07bd3ac329ef",
    "latitude": 16.1,
    "lists": [
@@ -5863,6 +6222,31 @@
   {
    "area": "Desecheo Island",
    "countryCode": "PR",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Sea fans",
+     "Coral mounds",
+     "Turtles",
+     "Cleaner shrimp"
+    ],
+    "gettingThere": "About 45 minutes by boat from Rincón, Puerto Rico.",
+    "hazards": [
+     "Rough seas on the crossing, especially on the way back",
+     "Trips run weather permitting"
+    ],
+    "parkRules": "Desecheo is a US Fish & Wildlife Service refuge: landing on the island is forbidden because of possible unexploded ordnance. A marine park fee applies.",
+    "sources": [
+     "https://puertoricodaytrips.com/dive-desecheo-island"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "A dive site at Desecheo Island, a wildlife refuge about 19 km west of Rincón, with clear water, sea fans, coral mounds, boulders and swim-throughs.",
+    "visibilityMinMeters": 24
+   },
    "id": "67f5a365-4b00-5ded-a240-6c375a138731",
    "latitude": 18.3872,
    "lists": [
@@ -5881,6 +6265,34 @@
   {
    "area": "West Caicos",
    "countryCode": "TC",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Blacktip reef sharks",
+     "Sea turtles",
+     "Nassau groupers",
+     "Barracuda",
+     "Barrel sponges",
+     "Humpback whales heard in season"
+    ],
+    "depthMaxMeters": 18,
+    "depthMinMeters": 15,
+    "entryNotes": "Guides typically keep divers to about 18 m along the wall.",
+    "gettingThere": "About an hour by boat from Providenciales.",
+    "sources": [
+     "https://www.scubadiving.com/wall-diving-west-caicos-in-turks-and-caicos"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "One of the wall dives off West Caicos, where the reef top over sand at about 15 m drops away into deep blue water, with blacktip reef sharks, turtles, groupers and barrel sponges.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 24,
+    "waterTempMaxC": 29,
+    "waterTempMinC": 23
+   },
    "id": "82e86b93-c89d-5ad6-9db7-f666e769d5c0",
    "latitude": 21.6667,
    "lists": [
