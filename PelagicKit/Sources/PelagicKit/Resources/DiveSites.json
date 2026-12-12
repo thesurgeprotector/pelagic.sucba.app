@@ -6313,6 +6313,31 @@
   {
    "area": "Curaçao",
    "countryCode": "CW",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "Hawksbill turtles",
+     "Longsnout seahorses",
+     "Caribbean reef octopuses",
+     "Tarpon",
+     "Blue parrotfish"
+    ],
+    "depthMaxMeters": 6,
+    "depthMinMeters": 3,
+    "entryNotes": "Swim about 174 m out from the beach at the northern end of the bay; a reef and wall drop away next to the plateau.",
+    "gettingThere": "Caracasbaai peninsula, south of Jan Thiel, Curaçao.",
+    "level": "open_water",
+    "sources": [
+     "https://reefsmartguides.com/tugboat-curacao/"
+    ],
+    "specialties": [
+     "wreck",
+     "night"
+    ],
+    "summary": "A small tugboat wreck on a shallow sandy plateau in Caracas Bay, only about 3 m below the surface in places, popular with divers and snorkellers alike and good at night."
+   },
    "id": "356a5808-e00c-5e1e-a666-07c01f1bb885",
    "latitude": 12.069,
    "lists": [
@@ -6333,6 +6358,34 @@
   {
    "area": "Eleuthera",
    "countryCode": "BS",
+   "details": {
+    "access": [
+     "boat",
+     "liveaboard"
+    ],
+    "commonlySeen": [
+     "Caribbean reef sharks",
+     "Stingrays",
+     "Juvenile fish",
+     "Soft corals and gorgonian fans"
+    ],
+    "depthMaxMeters": 16,
+    "entryNotes": "The mound sits on sand at about 16 m. Sharks are most likely in the cooler winter months.",
+    "gettingThere": "Cape Eleuthera, Bahamas. Liveaboards leave from Nassau; Eleuthera has airports at North Eleuthera, Governor's Harbour and Rock Sound.",
+    "level": "open_water",
+    "sources": [
+     "https://www.dive-the-world.com/diving-sites-bahamas-eleuthera.php"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "A huge coral mound off Cape Eleuthera, split down the middle and grown up about 6 m from the sand, its crack full of soft corals and gorgonian fans, with curious Caribbean reef sharks and stingrays around it.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 25,
+    "waterTempMaxC": 29,
+    "waterTempMinC": 24,
+    "yearRound": true
+   },
    "id": "f3d2ba72-530e-5f73-a19b-2bc3ded923e4",
    "latitude": 25.1,
    "lists": [
@@ -6353,6 +6406,37 @@
   {
    "area": "St. Croix",
    "countryCode": "VI",
+   "details": {
+    "access": [
+     "shore",
+     "boat"
+    ],
+    "commonlySeen": [
+     "Sea turtles",
+     "Stingrays",
+     "Reef sharks",
+     "Barracuda",
+     "Flamingo tongues",
+     "Nudibranchs",
+     "Octopuses"
+    ],
+    "depthMinMeters": 8,
+    "entryNotes": "Enter from the sand in front of the boat ramp and swim out to the white mooring buoy (about 8 m). Visibility drops after rain runoff.",
+    "gettingThere": "Cane Bay, north shore of St. Croix, US Virgin Islands; dive shops are across the road.",
+    "hazards": [
+     "Bottomless wall: watch your depth"
+    ],
+    "level": "open_water",
+    "sources": [
+     "https://www.gotostcroix.com/discover/dive-sites/cane-bay-wall/"
+    ],
+    "specialties": [
+     "deep"
+    ],
+    "summary": "A shore dive to a true wall: swim about 90 m out from Cane Bay Beach on St. Croix's north shore and the reef drops from about 12 m to over 900 m, with turtles, rays, reef sharks and the odd dolphin.",
+    "visibilityMaxMeters": 18,
+    "visibilityMinMeters": 6
+   },
    "id": "7172eefe-ab22-59fa-ab74-308690f2b21d",
    "latitude": 17.732,
    "lists": [
@@ -6373,6 +6457,27 @@
   {
    "area": "Roatán",
    "countryCode": "HN",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "depthMaxMeters": 34,
+    "gettingThere": "A couple of hundred metres off Sandy Bay, Roatán, Bay Islands, Honduras.",
+    "hazards": [
+     "Overhead areas: experience with overhead diving recommended"
+    ],
+    "level": "advanced",
+    "parkRules": "Roatán Marine Park.",
+    "sources": [
+     "https://theoutbound.com/honduras/diving/dive-the-el-aguila-shipwreck"
+    ],
+    "specialties": [
+     "wreck",
+     "deep",
+     "boat"
+    ],
+    "summary": "A ship 70 m long sunk off Sandy Bay, Roatán, by Anthony's Key Resort and broken into three pieces by Hurricane Mitch in 1998."
+   },
    "id": "840737cf-2f94-5cfb-8891-023eb3ce4916",
    "latitude": 16.3833,
    "lists": [
@@ -6393,6 +6498,23 @@
   {
    "area": "St. Eustatius",
    "countryCode": "BQ",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Blue glass beads",
+     "Carib blennies",
+     "Macro life"
+    ],
+    "gettingThere": "Southwestern side of St. Eustatius (Statia).",
+    "parkRules": "Divers who find a blue bead here may keep it.",
+    "sources": [
+     "https://www.scubadiving.com/trending-dive-spots-blue-bead-hole"
+    ],
+    "summary": "A sandy bottom with seagrass, rocks and corals off St. Eustatius where divers still find blue glass beads once used as currency on the island; legend says freed slaves threw them into the sea in 1863. Rare Carib blennies live here.",
+    "yearRound": true
+   },
    "id": "13969c3f-6324-58f8-92c7-eafc7a9d97a1",
    "latitude": 17.495,
    "lists": [
@@ -6411,6 +6533,36 @@
   {
    "area": "Bonaire",
    "countryCode": "BQ",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "Spotted eagle rays",
+     "Turtles",
+     "Parrotfish",
+     "Doctorfish",
+     "Grunts",
+     "Barracuda",
+     "Green morays"
+    ],
+    "current": "moderate",
+    "depthMaxMeters": 37,
+    "depthMinMeters": 8,
+    "gettingThere": "Bonaire; parking is ample.",
+    "hazards": [
+     "Sea urchins at the entry: wear good boots",
+     "Sometimes a fair current"
+    ],
+    "level": "open_water",
+    "parkRules": "Bonaire National Marine Park: every diver needs the Nature Fee tag.",
+    "sources": [
+     "https://www.duikersgids.nl/en/dive-spots/margate-bay"
+    ],
+    "summary": "A shore dive on Bonaire where a wide shallow plateau leads to a drop-off with coral growing denser from about 8 to 20 m, visited by eagle rays, turtles, parrotfish and barracuda.",
+    "visibilityMaxMeters": 30,
+    "visibilityMinMeters": 10
+   },
    "id": "bd6b6202-08db-53ee-a8e9-86672d153684",
    "latitude": 12.2,
    "lists": [
@@ -6449,6 +6601,28 @@
   {
    "area": "Cancún",
    "countryCode": "MX",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "The Silent Evolution",
+     "Juvenile corals on the statues"
+    ],
+    "depthMaxMeters": 8,
+    "depthMinMeters": 4,
+    "entryNotes": "Salón Manchones (about 8 m) is open to divers and snorkellers; Salón Nizuc (about 4 m) is for snorkelling only.",
+    "gettingThere": "Near Isla Mujeres and Punta Nizuc, Cancún, by boat.",
+    "level": "open_water",
+    "parkRules": "Cancún Marine Park.",
+    "sources": [
+     "https://underwatersculpture.com/projects/musa-mexico/"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "Over 500 life-size sculptures by Jason deCaires Taylor, sunk off Cancún and Isla Mujeres from 2009 to draw visitors away from the natural reefs and grow new coral; The Silent Evolution alone has over 400 figures."
+   },
    "id": "6fa8dff6-f3f0-508a-9ae5-d7933142a113",
    "latitude": 21.2009,
    "lists": [
@@ -6467,6 +6641,35 @@
   {
    "area": "Cozumel",
    "countryCode": "MX",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Lobsters",
+     "Green morays",
+     "French and gray angelfish",
+     "Grunts and snappers",
+     "Turtles",
+     "Eagle rays",
+     "Barracuda"
+    ],
+    "current": "strong",
+    "depthMaxMeters": 18,
+    "gettingThere": "Cozumel, by dive boat.",
+    "hazards": [
+     "Moderate to strong current"
+    ],
+    "level": "open_water",
+    "sources": [
+     "https://underwatercolours.com/cozumel/maps/cedral.html"
+    ],
+    "specialties": [
+     "drift",
+     "boat"
+    ],
+    "summary": "Paso del Cedral, a Cozumel drift dive along a reef of small caves, coves and crevices full of big lobsters, green morays, angelfish, snappers and grunts, with turtles, eagle rays and the odd shark passing by."
+   },
    "id": "9aeea891-b781-58bd-8d5a-3d0becad5465",
    "latitude": 20.42,
    "lists": [
@@ -6485,6 +6688,33 @@
   {
    "area": "Isla Contoy",
    "countryCode": "MX",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "bestMonths": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "commonlySeen": [
+     "Sailfish",
+     "Sardine bait balls",
+     "Manta rays",
+     "Dolphins",
+     "Whale sharks"
+    ],
+    "gettingThere": "Off Isla Contoy, Quintana Roo, by boat.",
+    "parkRules": "Scuba is not permitted: snorkel only.",
+    "sources": [
+     "https://www.scubadiving.com/where-snorkel-sailfish"
+    ],
+    "specialties": [
+     "boat"
+    ],
+    "summary": "Snorkelling with sailfish off Isla Contoy as groups of a dozen or more herd and slash through balls of sardines, sometimes with manta rays, dolphins and whale sharks nearby. Scuba isn't allowed and sightings aren't guaranteed."
+   },
    "id": "613efe96-6b7d-5bb4-9e68-dd7140373353",
    "latitude": 21.5064,
    "lists": [
@@ -6505,6 +6735,32 @@
   {
    "area": "Riviera Maya",
    "countryCode": "MX",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "Halocline",
+     "Light beams",
+     "Air dome",
+     "Stalactites"
+    ],
+    "depthMaxMeters": 12,
+    "entryNotes": "Suits novice cavern divers; longer penetration is for trained cave divers.",
+    "gettingThere": "About 100 m south of Puerto Aventuras, Quintana Roo.",
+    "hazards": [
+     "Overhead environment: stay within your training and the guide's limits"
+    ],
+    "level": "open_water",
+    "sources": [
+     "https://www.prodiveinternational.com/dive-site/chac-mool/"
+    ],
+    "specialties": [
+     "cavern",
+     "cave"
+    ],
+    "summary": "A cavern dive near Puerto Aventuras with two entrances into the same rooms, a halocline where salt and fresh water meet, laser-like light beams at the main entrance on sunny days, and an air dome to surface in."
+   },
    "id": "91267cef-97c3-5b9c-b8c9-078686c8983f",
    "latitude": 20.5132,
    "lists": [
@@ -6525,6 +6781,32 @@
   {
    "area": "Grand Cayman",
    "countryCode": "KY",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Wheelhouse",
+     "Engine room",
+     "Five decks to explore"
+    ],
+    "depthMaxMeters": 19,
+    "depthMinMeters": 9,
+    "gettingThere": "Grand Cayman, by licensed dive boat.",
+    "hazards": [
+     "Boat and jet-ski traffic: swimming out from shore is prohibited"
+    ],
+    "level": "open_water",
+    "parkRules": "Only with a CITA-licensed dive or snorkel operator; the marine park fee is included and divers wear a medallion. No touching or removing anything, no gloves, no fishing.",
+    "sources": [
+     "https://www.explorecayman.com/things-to-do/scuba-diving/wreck-of-the-kittiwake-diving-snorkeling"
+    ],
+    "specialties": [
+     "wreck",
+     "boat"
+    ],
+    "summary": "A former US Navy submarine rescue ship, 77 m long with five decks, sunk as an artificial reef off Grand Cayman; the top is shallow enough for snorkellers to see down to the hull and engine room."
+   },
    "id": "8eabcdd7-cf81-544c-9db7-7ba51a577615",
    "latitude": 19.3621,
    "lists": [
@@ -6545,6 +6827,34 @@
   {
    "area": "Bonaire",
    "countryCode": "BQ",
+   "details": {
+    "access": [
+     "shore"
+    ],
+    "commonlySeen": [
+     "Schools of barracuda",
+     "Tarpon",
+     "Grunts",
+     "Sea turtles",
+     "Spotted eagle rays",
+     "Seahorses",
+     "Octopuses"
+    ],
+    "current": "mild",
+    "depthMaxMeters": 15,
+    "depthMinMeters": 5,
+    "entryNotes": "Enter on the north or south side of the pier; the sandy south side is better when waves are higher.",
+    "gettingThere": "Bonaire, by car.",
+    "hazards": [
+     "Sharp edges on the pillars"
+    ],
+    "level": "open_water",
+    "parkRules": "Dive or snorkel only when no ship is docking. Bonaire's nature fee applies.",
+    "sources": [
+     "https://sunwisebonaire.com/blog/bonaire-dive-sites-salt-pier/"
+    ],
+    "summary": "The pillars of Bonaire's salt-loading pier, covered in sponges and gorgonians, with schools of barracuda, tarpon and grunts, turtles and eagle rays, and seahorses and octopuses for macro fans."
+   },
    "id": "d8c9507a-3930-52ca-84ce-29c9e3fdf5c7",
    "latitude": 12.083,
    "lists": [
@@ -6565,6 +6875,30 @@
   {
    "area": "Cayman Brac",
    "countryCode": "KY",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Barracuda",
+     "Groupers",
+     "Turtles",
+     "Rays",
+     "Eels"
+    ],
+    "depthMaxMeters": 24,
+    "depthMinMeters": 6,
+    "gettingThere": "Cayman Brac, Cayman Islands, by dive boat.",
+    "level": "open_water",
+    "sources": [
+     "https://explorecayman.com/mv-captain-keith-tibbetts"
+    ],
+    "specialties": [
+     "wreck",
+     "boat"
+    ],
+    "summary": "A Russian destroyer about 100 m long, bought from Cuba and sunk off Cayman Brac in 1996, broken by Hurricane Ivan in 2004 and storms in 2017, with barracuda and groupers in the hull."
+   },
    "id": "853efc12-5d3f-5cc4-9653-b1bbbcc3374f",
    "latitude": 19.72,
    "lists": [
@@ -6585,6 +6919,28 @@
   {
    "area": "Salt Island",
    "countryCode": "VG",
+   "details": {
+    "access": [
+     "boat"
+    ],
+    "commonlySeen": [
+     "Bow section",
+     "Stern section"
+    ],
+    "depthMaxMeters": 26,
+    "depthMinMeters": 9,
+    "gettingThere": "Off Salt Island, British Virgin Islands, by dive boat.",
+    "level": "open_water",
+    "parkRules": "RMS Rhone National Park (since 1980).",
+    "sources": [
+     "https://en.wikipedia.org/wiki/RMS_Rhone"
+    ],
+    "specialties": [
+     "wreck",
+     "boat"
+    ],
+    "summary": "Royal Mail steam packet, 94 m long, that broke in two on Black Rock Point off Salt Island in the hurricane of October 1867; the wreck, used in the 1977 film The Deep, is the heart of the RMS Rhone National Park."
+   },
    "id": "3a45988a-08f0-551e-933e-7a06dd0bd8e6",
    "latitude": 18.3689,
    "lists": [
