@@ -274,66 +274,124 @@ struct ZoomablePhoto: View {
     }
 }
 
-/// Filled range areas in three shades, with the dive area ringed. Ranges
-/// that cross the date line are drawn in one piece (`dateLineCut`).
-struct SpeciesRangeMap: View {
+/// Filled range areas in three shades, with the dive area ringed.
+///
+/// Drawn with MKMapView in map points rather than coordinates: a range
+/// that crosses the date line keeps going east past 180° instead of
+/// stopping there (`dateLineCut`), which coordinates can't express (they
+/// wrap back to -180 and the area gets drawn the long way round).
+struct SpeciesRangeMap: UIViewRepresentable {
     let range: SpeciesRange
     var place: Coordinate?
 
-    private var cut: Double? { range.dateLineCut(including: place.map { [$0] } ?? []) }
+    func makeCoordinator() -> Coordinator { Coordinator() }
 
-    var body: some View {
-        let cut = cut
-        Map(initialPosition: .rect(Self.frame(range: range, place: place, cut: cut)), interactionModes: [.pan, .zoom]) {
-            ForEach(SpeciesRange.Level.allCases, id: \.self) { level in
-                ForEach(Array(range.polygons(level).enumerated()), id: \.offset) { _, polygon in
-                    MapPolygon(Self.mkPolygon(SpeciesRange.shifted(polygon, cut: cut)))
-                        .foregroundStyle(Color.range(level).opacity(0.85))
-                }
-            }
-            if let place {
-                Annotation("", coordinate: CLLocationCoordinate2D(latitude: place.latitude, longitude: place.longitude)) {
-                    Circle()
-                        .strokeBorder(.primary, lineWidth: 2.5)
-                        .background(Circle().fill(.primary.opacity(0.0001)))
-                        .overlay(Circle().fill(.primary).frame(width: 6, height: 6))
-                        .frame(width: 22, height: 22)
-                }
+    func makeUIView(context: Context) -> MKMapView {
+        let map = MKMapView()
+        map.delegate = context.coordinator
+        map.isRotateEnabled = false
+        map.isPitchEnabled = false
+        let configuration = MKStandardMapConfiguration(elevationStyle: .flat)
+        configuration.pointOfInterestFilter = .excludingAll
+        map.preferredConfiguration = configuration
+        load(into: map, coordinator: context.coordinator)
+        return map
+    }
+
+    func updateUIView(_ map: MKMapView, context: Context) {
+        guard context.coordinator.loaded != Loaded(range: range, place: place) else { return }
+        map.removeOverlays(map.overlays)
+        load(into: map, coordinator: context.coordinator)
+    }
+
+    struct Loaded: Equatable {
+        let range: SpeciesRange
+        let place: Coordinate?
+    }
+
+    private func load(into map: MKMapView, coordinator: Coordinator) {
+        coordinator.loaded = Loaded(range: range, place: place)
+        let cut = range.dateLineCut(including: place.map { [$0] } ?? [])
+        for level in SpeciesRange.Level.allCases {
+            for polygon in range.polygons(level) {
+                let shape = Self.mkPolygon(SpeciesRange.shifted(polygon, cut: cut))
+                shape.title = level.rawValue
+                map.addOverlay(shape, level: .aboveRoads)
             }
         }
-        .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
+        let frame = Self.frame(range: range, place: place, cut: cut)
+        if let place {
+            let p = Self.mapPoint(SpeciesRange.shifted(place, cut: cut))
+            let ring = max(frame.width, frame.height) * 0.018
+            let outer = MKCircle(mapRect: MKMapRect(x: p.x - ring, y: p.y - ring, width: ring * 2, height: ring * 2))
+            outer.title = "ring"
+            let dot = MKCircle(mapRect: MKMapRect(x: p.x - ring * 0.3, y: p.y - ring * 0.3, width: ring * 0.6, height: ring * 0.6))
+            dot.title = "dot"
+            map.addOverlays([outer, dot], level: .aboveLabels)
+        }
+        map.setVisibleMapRect(frame, animated: false)
+    }
+
+    /// Map point for a coordinate without wrapping: longitudes past 180°
+    /// land east of the world's right edge.
+    static func mapPoint(_ c: Coordinate) -> MKMapPoint {
+        let world = MKMapSize.world.width
+        let y = MKMapPoint(CLLocationCoordinate2D(latitude: min(85, max(-85, c.latitude)), longitude: 0)).y
+        return MKMapPoint(x: (c.longitude + 180) / 360 * world, y: y)
     }
 
     static func mkPolygon(_ polygon: RangePolygon) -> MKPolygon {
-        func coords(_ ring: [Coordinate]) -> [CLLocationCoordinate2D] {
-            ring.map { CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude) }
-        }
         let holes = polygon.holes.map { ring -> MKPolygon in
-            let c = coords(ring)
-            return MKPolygon(coordinates: c, count: c.count)
+            let points = ring.map(mapPoint)
+            return MKPolygon(points: points, count: points.count)
         }
-        let outer = coords(polygon.outer)
-        return MKPolygon(coordinates: outer, count: outer.count, interiorPolygons: holes)
+        let outer = polygon.outer.map(mapPoint)
+        return MKPolygon(points: outer, count: outer.count, interiorPolygons: holes)
     }
 
     /// The whole range plus the place. A range wider than about half the
-    /// world gets a world-wide view centred on it, so its middle (not the
-    /// date line) sits in the middle of the map.
+    /// world gets a world-wide view centred on the dive (or on the range),
+    /// so the dive is never off the edge.
     static func frame(range: SpeciesRange, place: Coordinate?, cut: Double?) -> MKMapRect {
-        var points = range.allPoints.map { SpeciesRange.shifted($0, cut: cut) }
-        if let place { points.append(SpeciesRange.shifted(place, cut: cut)) }
+        var points = range.allPoints.map { mapPoint(SpeciesRange.shifted($0, cut: cut)) }
+        let placePoint = place.map { mapPoint(SpeciesRange.shifted($0, cut: cut)) }
+        if let placePoint { points.append(placePoint) }
         guard !points.isEmpty else { return .world }
         var rect = MKMapRect.null
-        for p in points {
-            let x = (p.longitude + 180) / 360 * MKMapSize.world.width
-            let y = MKMapPoint(CLLocationCoordinate2D(latitude: p.latitude, longitude: 0)).y
-            rect = rect.union(MKMapRect(x: x, y: y, width: 0, height: 0))
-        }
-        if rect.width > MKMapSize.world.width * 200 / 360 {
-            let world = MKMapSize.world
-            return MKMapRect(x: rect.midX - world.width / 2, y: 0, width: world.width, height: world.height)
+        for p in points { rect = rect.union(MKMapRect(origin: p, size: MKMapSize(width: 0, height: 0))) }
+        let world = MKMapSize.world
+        if rect.width > world.width * 200 / 360 {
+            let midX = placePoint?.x ?? rect.midX
+            let height = min(world.height, rect.height * 1.25)
+            return MKMapRect(x: midX - world.width / 2, y: max(0, rect.midY - height / 2), width: world.width, height: height)
         }
         return rect.insetBy(dx: -rect.width * 0.12 - 50_000, dy: -rect.height * 0.12 - 50_000)
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, MKMapViewDelegate {
+        var loaded: Loaded?
+
+        func mapView(_ mapView: MKMapView, rendererFor overlay: any MKOverlay) -> MKOverlayRenderer {
+            if let circle = overlay as? MKCircle {
+                let renderer = MKCircleRenderer(circle: circle)
+                if circle.title == "dot" {
+                    renderer.fillColor = .label
+                } else {
+                    renderer.strokeColor = .label
+                    renderer.lineWidth = 2.5
+                }
+                return renderer
+            }
+            if let polygon = overlay as? MKPolygon {
+                let renderer = MKPolygonRenderer(polygon: polygon)
+                let level = SpeciesRange.Level(rawValue: polygon.title ?? "") ?? .rare
+                renderer.fillColor = UIColor(Color.range(level)).withAlphaComponent(0.85)
+                renderer.strokeColor = nil
+                return renderer
+            }
+            return MKOverlayRenderer(overlay: overlay)
+        }
     }
 }
 
@@ -375,8 +433,10 @@ struct MonthReportsChart: View {
     }
 
     var body: some View {
+        // Months are categories ("01"..."12"): bar widths need a band
+        // scale, and a numeric x axis draws them zero wide (no bars).
         Chart(bars) { bar in
-            BarMark(x: .value("Month", bar.month), y: .value("Reports", bar.count), width: .ratio(0.7))
+            BarMark(x: .value("Month", Self.key(bar.month)), y: .value("Reports", bar.count), width: .ratio(0.7))
                 .foregroundStyle(by: .value("Source", bar.source))
         }
         .chartForegroundStyleScale([
@@ -384,11 +444,11 @@ struct MonthReportsChart: View {
             String(localized: "Unconfirmed"): Color.reportUnconfirmed,
             String(localized: "Survey records"): Color.reportSurvey,
         ])
-        .chartXScale(domain: 0.5...12.5)
+        .chartXScale(domain: (1...12).map(Self.key))
         .chartXAxis {
-            AxisMarks(values: Array(1...12)) { value in
-                AxisValueLabel(centered: false) {
-                    if let m = value.as(Int.self) {
+            AxisMarks(values: (1...12).map(Self.key)) { value in
+                AxisValueLabel {
+                    if let m = value.as(String.self).flatMap({ Int($0) }) {
                         Text(Self.letter(m))
                             .fontWeight(m == currentMonth ? .heavy : .regular)
                             .foregroundStyle(m == currentMonth ? Color.rangeCommon : Color.secondary)
@@ -400,6 +460,8 @@ struct MonthReportsChart: View {
         .frame(height: 170)
         .accessibilityLabel(Text("Reports by month"))
     }
+
+    static func key(_ month: Int) -> String { String(format: "%02d", month) }
 
     static func letter(_ month: Int) -> String {
         let symbols = Calendar.current.veryShortMonthSymbols
