@@ -14,9 +14,22 @@ struct PelagicApp: App {
         }
     }
 
+    @ViewBuilder
+    private var root: some View {
+        #if DEBUG
+        if let probe = SpeciesDebugProbe.fromLaunchArguments() {
+            probe
+        } else {
+            MainTabView()
+        }
+        #else
+        MainTabView()
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
-            MainTabView()
+            root
                 .environment(environment)
                 .environment(environment.entitlements)
                 .environment(\.dateTimePreferences, environment.preferences.dateTime)
