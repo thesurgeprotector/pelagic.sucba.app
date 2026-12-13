@@ -103,7 +103,15 @@ def ranges(grid, LAND):
     # Ocean-wide maps wrap at the date line, so smoothing carries across it.
     A = gaussian_filter(A, sigma=sigma / res, mode=('nearest', 'wrap') if wide else 'reflect'); A /= A.max()
     labels, n = label(A >= 0.06)
-    weight = [raw[labels == k].sum() for k in range(1, n + 1)]
+    if wide and n:  # an area crossing the date line is one area, not two
+        parent = list(range(n + 1))
+        def find(k):
+            while parent[k] != k: k = parent[k]
+            return k
+        for a, b in zip(labels[:, 0], labels[:, -1]):
+            if a and b: parent[find(a)] = find(b)
+        labels = np.vectorize(find)(labels)
+    weight = [raw[labels == k].sum() for k in range(1, n + 1)]  # merged-away ids weigh 0
     # Drop faint strays, but keep any area with well-recorded cells (level 2+),
     # so isolated island populations (Hawaii, Tahiti) stay on the map.
     strong_ids = set(np.unique(labels[raw >= 3]).tolist()) - {0}
