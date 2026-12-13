@@ -37,7 +37,7 @@ struct DiveSpeciesCard: View {
             addField
         }
         .sheet(item: $editing) { sighting in
-            SightingEditor(sighting: sighting, place: dive.location.coordinate, month: dive.localMonth) { result in
+            SightingEditor(sighting: sighting, location: dive.location, month: dive.localMonth) { result in
                 var copy = dive
                 switch result {
                 case .save(let updated):
@@ -233,7 +233,7 @@ private struct SightingEditor: View {
     enum Result { case save(SpeciesSighting), delete }
 
     @State var sighting: SpeciesSighting
-    var place: Coordinate?
+    var location: DiveLocation?
     var month: Int = Calendar.current.component(.month, from: .now)
     let done: (Result) -> Void
     @Environment(\.dismiss) private var dismiss
@@ -250,7 +250,7 @@ private struct SightingEditor: View {
                 if sighting.speciesID != nil {
                     Section {
                         NavigationLink {
-                            SpeciesDetailLoader(speciesID: sighting.speciesID, place: place, month: month)
+                            SpeciesDetailLoader(speciesID: sighting.speciesID, location: location, month: month)
                         } label: {
                             Label("About this species", systemImage: "info.circle")
                         }

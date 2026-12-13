@@ -52,7 +52,7 @@ struct SpeciesPickerSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             }
             .navigationDestination(for: SpeciesProfile.self) { profile in
-                SpeciesDetailView(profile: profile, place: dive.location.coordinate ?? area?.center, area: area, month: month, database: database) {
+                SpeciesDetailView(profile: profile, place: dive.location.coordinate ?? area?.center, area: area, placeName: dive.location.siteName, month: month, database: database) {
                     pick(profile)
                 }
             }

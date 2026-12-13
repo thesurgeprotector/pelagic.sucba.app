@@ -66,6 +66,14 @@ public struct SpeciesPhoto: Codable, Sendable, Equatable, Hashable {
         self.licenseURL = licenseURL
         self.sourceURL = sourceURL
     }
+
+    /// The same photo at full screen size (iNaturalist's "large", 1024 px);
+    /// other hosts keep the one URL.
+    public var largeURL: URL {
+        let text = url.absoluteString
+        guard text.contains("inaturalist"), let range = text.range(of: "/medium.", options: .backwards) else { return url }
+        return URL(string: text.replacingCharacters(in: range, with: "/large.")) ?? url
+    }
 }
 
 /// One filled area of a range map, latitude/longitude rings.
@@ -192,6 +200,52 @@ public struct SpeciesRange: Codable, Sendable, Equatable, Hashable {
 
     /// Every point of every outer ring, for framing a map.
     public var allPoints: [Coordinate] { (rare + seen + common).flatMap(\.outer) }
+
+    /// Where to cut the world so the range is drawn in one piece: the middle
+    /// of the widest stretch of longitude no area covers. Areas lying west
+    /// of the cut are drawn 360° further east, so a Pacific range runs on
+    /// across the date line instead of stopping at it (Serge, 2026-12-13).
+    /// nil when the widest empty stretch already spans the date line.
+    public func dateLineCut(including extra: [Coordinate] = []) -> Double? {
+        var spans = (rare + seen + common).compactMap { polygon -> (Double, Double)? in
+            let lons = polygon.outer.map(\.longitude)
+            guard let lo = lons.min(), let hi = lons.max() else { return nil }
+            return (lo, hi)
+        }
+        spans += extra.map { ($0.longitude, $0.longitude) }
+        guard !spans.isEmpty else { return nil }
+        spans.sort { $0.0 < $1.0 }
+        // Merge overlapping spans, then find the widest gap between them.
+        var merged: [(Double, Double)] = []
+        for span in spans {
+            if let last = merged.last, span.0 <= last.1 {
+                merged[merged.count - 1].1 = max(last.1, span.1)
+            } else {
+                merged.append(span)
+            }
+        }
+        let wrapGap = (merged[0].0 + 360) - merged[merged.count - 1].1
+        var best: (gap: Double, cut: Double)?
+        for i in merged.indices.dropFirst() {
+            let gap = merged[i].0 - merged[i - 1].1
+            if gap > (best?.gap ?? 0) { best = (gap, (merged[i].0 + merged[i - 1].1) / 2) }
+        }
+        guard let best, best.gap > wrapGap else { return nil }
+        return best.cut
+    }
+
+    /// A polygon moved for drawing with `dateLineCut`.
+    public static func shifted(_ polygon: RangePolygon, cut: Double?) -> RangePolygon {
+        guard let cut, let hi = polygon.outer.map(\.longitude).max(), hi < cut else { return polygon }
+        func move(_ ring: [Coordinate]) -> [Coordinate] { ring.map { Coordinate(latitude: $0.latitude, longitude: $0.longitude + 360) } }
+        return RangePolygon(outer: move(polygon.outer), holes: polygon.holes.map(move))
+    }
+
+    /// A point moved for drawing with `dateLineCut`.
+    public static func shifted(_ point: Coordinate, cut: Double?) -> Coordinate {
+        guard let cut, point.longitude < cut else { return point }
+        return Coordinate(latitude: point.latitude, longitude: point.longitude + 360)
+    }
 }
 
 /// Everything the species page shows. Ids are "worms:<AphiaID>", the World

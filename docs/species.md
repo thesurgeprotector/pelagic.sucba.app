@@ -50,3 +50,7 @@ Only CC0, CC BY, CC BY-SA and public domain. Non-commercial (NC) licences are ex
 - A daily or weekly hand check per species (photos, names, status).
 - ID help.
 - More areas and groups.
+
+## Month reports outside the bundled places (2026-12-13)
+
+The bundled list carries month reports only for its own places: Catalina and every registry dive site, 20 km around each. A dive anywhere else looks its species up live when the species page opens (`SpeciesReportsService`): the same iNaturalist histograms and OBIS circle query as `scripts/species/pull-group.py`, for that one species, cached on the device for 30 days and shown from the cache when offline. The life list opens a species at the place it was last logged. Range maps that cross the date line are drawn in one piece (`SpeciesRange.dateLineCut`), and wide ranges are centred on the range rather than on Greenwich.

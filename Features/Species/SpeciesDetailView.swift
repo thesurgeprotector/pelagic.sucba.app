@@ -7,15 +7,37 @@ struct SpeciesDetailView: View {
     let profile: SpeciesProfile
     /// The dive's pin, ringed on the map.
     var place: Coordinate?
+    /// A bundled place with pulled reports, when the dive is in one.
     var area: SpeciesArea?
+    /// The dive's site name, for the month chart's title when reports are
+    /// looked up live.
+    var placeName: String?
     var month: Int = Calendar.current.component(.month, from: .now)
     var database: SpeciesDatabase = .bundled
+    var reportsService = SpeciesReportsService()
     /// Shown as an "Add to Dive" button when picking.
     var add: (() -> Void)?
 
     @Environment(\.dismiss) private var dismiss
+    @State private var live: LiveReports = .idle
 
-    private var reports: AreaSpeciesReports? { area?.reports(for: profile.id) }
+    enum LiveReports: Equatable {
+        case idle, loading
+        case loaded(AreaSpeciesReports)
+        case failed
+    }
+
+    /// Bundled reports for a bundled place (none there means none
+    /// reported), else what the live lookup found.
+    private var reports: AreaSpeciesReports? {
+        if let area { return area.reports(for: profile.id) ?? AreaSpeciesReports(species: profile.id) }
+        if case .loaded(let found) = live { return found }
+        return nil
+    }
+
+    /// Where to look reports up live: only outside the bundled places.
+    private var lookupPoint: Coordinate? { area == nil ? place : nil }
+
     private var likelihood: Likelihood? {
         guard let point = place ?? area?.center else { return nil }
         return Likelihood.at(point, profile: profile, monthReports: reports?.total(month: month) ?? 0)
@@ -28,11 +50,12 @@ struct SpeciesDetailView: View {
                 header
                 if !profile.description.isEmpty { about }
                 rangeSection
-                if let reports, let area { monthSection(reports, area: area) }
+                monthSection
                 sources
             }
             .padding()
         }
+        .task(id: lookupPoint.map { "\($0.latitude),\($0.longitude)" }) { await lookUp() }
         .background(Color(.systemGroupedBackground))
         .navigationTitle(profile.commonName)
         .navigationBarTitleDisplayMode(.inline)
@@ -93,12 +116,57 @@ struct SpeciesDetailView: View {
         }
     }
 
-    private func monthSection(_ reports: AreaSpeciesReports, area: SpeciesArea) -> some View {
-        Card(title: "Reports Near \(area.name)", systemImage: "calendar") {
-            MonthReportsChart(reports: reports, currentMonth: month)
-            Text("\(reports.total(month: month)) this month · \(reports.yearTotal) all year, within \(Int(area.radiusKm)) km")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+    private var monthTitle: String {
+        if let area { return String(localized: "Reports Near \(area.name)") }
+        if let placeName, !placeName.isEmpty { return String(localized: "Reports Near \(placeName)") }
+        return String(localized: "Reports Near This Dive")
+    }
+
+    @ViewBuilder
+    private var monthSection: some View {
+        Card(title: monthTitle, systemImage: "calendar") {
+            if let reports {
+                if reports.yearTotal == 0 {
+                    Text("No reports within \(Int(area?.radiusKm ?? SpeciesReportsLookup.radiusKm)) km yet. Your own sighting would be one of the first.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                } else {
+                    MonthReportsChart(reports: reports, currentMonth: month)
+                    Text("\(reports.total(month: month)) this month · \(reports.yearTotal) all year, within \(Int(area?.radiusKm ?? SpeciesReportsLookup.radiusKm)) km")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            } else if lookupPoint == nil {
+                Text("Add a map pin to the dive to see reports by month near it.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            } else if live == .failed {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Couldn't load reports near this dive. They load when you're online.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                    Button("Try Again") { Task { await lookUp() } }
+                        .font(.callout.weight(.semibold))
+                }
+            } else {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("Looking up reports near this dive…").font(.callout).foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity, minHeight: 80)
+            }
+        }
+    }
+
+    private func lookUp() async {
+        guard let point = lookupPoint else { return }
+        if let cached = reportsService.cached(for: profile, near: point) { live = .loaded(cached.reports) } else { live = .loading }
+        do {
+            live = .loaded(try await reportsService.reports(for: profile, near: point))
+        } catch is CancellationError {
+        } catch {
+            if case .loaded = live { return }
+            live = .failed
         }
     }
 
@@ -118,17 +186,19 @@ struct SpeciesDetailView: View {
     }
 }
 
-/// Opens a species page from an id, or says it isn't in the list.
+/// Opens a species page from an id, at a dive's location (its registry
+/// site, pin or typed place), or says it isn't in the list.
 struct SpeciesDetailLoader: View {
     let speciesID: String?
-    var place: Coordinate?
+    var location: DiveLocation?
     var month: Int = Calendar.current.component(.month, from: .now)
     var database: SpeciesDatabase = .bundled
 
     var body: some View {
         if let profile = database.profile(id: speciesID) {
-            let area = place.flatMap { p in database.area(for: DiveLocation(coordinate: p)) }
-            SpeciesDetailView(profile: profile, place: place, area: area, month: month, database: database)
+            let area = location.flatMap { database.area(for: $0) }
+            SpeciesDetailView(profile: profile, place: location?.coordinate ?? area?.center, area: area,
+                              placeName: location?.siteName, month: month, database: database)
         } else {
             ContentUnavailableView("Species not found", systemImage: "exclamationmark.magnifyingglass", description: Text("This species isn't in the species list on this device."))
         }
@@ -161,6 +231,39 @@ enum SpeciesPreviewData {
         }
     }
     .preferredColorScheme(.dark)
+}
+
+#Preview("Live reports loading") {
+    let db = SpeciesDatabase.bundled
+    NavigationStack {
+        if let horn = db.findSpecies("horn").first {
+            SpeciesDetailView(profile: horn, place: Coordinate(latitude: 36.6, longitude: -121.9), placeName: "Monterey (preview)",
+                              month: 12, reportsService: SpeciesReportsService(fetcher: NeverFetcher(), cacheDirectory: nil))
+        }
+    }
+}
+
+#Preview("Live reports failed, dark") {
+    let db = SpeciesDatabase.bundled
+    NavigationStack {
+        if let horn = db.findSpecies("horn").first {
+            SpeciesDetailView(profile: horn, place: Coordinate(latitude: 36.6, longitude: -121.9), placeName: "Monterey (preview)",
+                              month: 12, reportsService: SpeciesReportsService(fetcher: FailingFetcher(), cacheDirectory: nil))
+        }
+    }
+    .preferredColorScheme(.dark)
+}
+
+/// Preview fetchers: one that never answers, one that fails.
+private struct NeverFetcher: SpeciesReportsFetching {
+    func data(from url: URL) async throws -> Data {
+        try await Task.sleep(for: .seconds(3600))
+        throw CancellationError()
+    }
+}
+
+private struct FailingFetcher: SpeciesReportsFetching {
+    func data(from url: URL) async throws -> Data { throw URLError(.notConnectedToInternet) }
 }
 
 #Preview("Not found (error)") {

@@ -69,7 +69,7 @@ struct LifeListContent: View {
                     ForEach(group.entries) { entry in
                         if entry.speciesID != nil {
                             NavigationLink {
-                                SpeciesDetailLoader(speciesID: entry.speciesID, database: database)
+                                SpeciesDetailLoader(speciesID: entry.speciesID, location: entry.lastLocation, database: database)
                             } label: {
                                 LifeListRow(entry: entry, profile: database.profile(id: entry.speciesID), systemImage: group.category.systemImage)
                             }

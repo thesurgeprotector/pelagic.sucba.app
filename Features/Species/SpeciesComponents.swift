@@ -110,6 +110,12 @@ struct SpeciesThumbnail: View {
 /// Up to three credited photos, side by side, swiping sideways.
 struct SpeciesPhotoStrip: View {
     let profile: SpeciesProfile
+    @State private var opened: OpenedPhoto?
+
+    struct OpenedPhoto: Identifiable {
+        let index: Int
+        var id: Int { index }
+    }
 
     var body: some View {
         if profile.photos.isEmpty {
@@ -134,6 +140,10 @@ struct SpeciesPhotoStrip: View {
                             .frame(width: 260, height: 190)
                             .background(Color(.tertiarySystemFill))
                             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .onTapGesture { opened = OpenedPhoto(index: profile.photos.firstIndex(of: photo) ?? 0) }
+                            .accessibilityAddTraits(.isButton)
+                            .accessibilityHint(Text("Opens the photo full screen"))
                             HStack(spacing: 4) {
                                 Text(photo.credit ?? String(localized: "Anonymous"))
                                 Text("·")
@@ -152,20 +162,132 @@ struct SpeciesPhotoStrip: View {
             }
             .scrollTargetBehavior(.viewAligned)
             .scrollIndicators(.hidden)
+            .fullScreenCover(item: $opened) { opened in
+                SpeciesPhotoViewer(photos: profile.photos, title: profile.commonName, selection: opened.index)
+            }
         }
     }
 }
 
-/// Filled range areas in three shades, with the dive area ringed.
+/// The species' photos full screen: swipe between them, pinch or
+/// double-tap to zoom, credit underneath.
+struct SpeciesPhotoViewer: View {
+    let photos: [SpeciesPhoto]
+    let title: String
+    @State var selection: Int
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            TabView(selection: $selection) {
+                ForEach(Array(photos.enumerated()), id: \.offset) { index, photo in
+                    VStack(spacing: 10) {
+                        ZoomablePhoto(url: photo.largeURL, fallback: photo.url)
+                        HStack(spacing: 4) {
+                            Text(photo.credit ?? String(localized: "Anonymous"))
+                            Text("·")
+                            Link(photo.license, destination: photo.licenseURL)
+                            Text("·")
+                            Link("iNaturalist", destination: photo.sourceURL)
+                        }
+                        .font(.footnote)
+                        .foregroundStyle(.white.opacity(0.8))
+                        .tint(.white)
+                        .lineLimit(1)
+                        .padding(.horizontal)
+                        .padding(.bottom, 36)
+                    }
+                    .tag(index)
+                }
+            }
+            .tabViewStyle(.page(indexDisplayMode: photos.count > 1 ? .always : .never))
+            .background(.black)
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(.black, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+        .preferredColorScheme(.dark)
+    }
+}
+
+/// One photo that fills the screen and zooms with a pinch or double tap.
+struct ZoomablePhoto: View {
+    let url: URL
+    var fallback: URL?
+    @State private var scale: CGFloat = 1
+    @State private var lastScale: CGFloat = 1
+    @State private var offset: CGSize = .zero
+    @State private var lastOffset: CGSize = .zero
+    @State private var useFallback = false
+
+    var body: some View {
+        AsyncImage(url: useFallback ? (fallback ?? url) : url) { phase in
+            switch phase {
+            case .success(let image):
+                image.resizable().scaledToFit()
+                    .scaleEffect(scale)
+                    .offset(offset)
+                    .gesture(zoom.simultaneously(with: pan))
+                    .onTapGesture(count: 2) { withAnimation(.spring) { reset(to: scale > 1 ? 1 : 2.5) } }
+            case .failure:
+                if !useFallback, fallback != nil {
+                    ProgressView().onAppear { useFallback = true }
+                } else {
+                    ContentUnavailableView("Photo didn't load", systemImage: "photo", description: Text("Check your connection and try again."))
+                }
+            default:
+                ProgressView().tint(.white)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
+    }
+
+    private var zoom: some Gesture {
+        MagnifyGesture()
+            .onChanged { scale = min(5, max(1, lastScale * $0.magnification)) }
+            .onEnded { _ in
+                lastScale = scale
+                if scale <= 1 { withAnimation(.spring) { reset(to: 1) } }
+            }
+    }
+
+    private var pan: some Gesture {
+        DragGesture(minimumDistance: scale > 1 ? 0 : 10_000)
+            .onChanged { offset = CGSize(width: lastOffset.width + $0.translation.width, height: lastOffset.height + $0.translation.height) }
+            .onEnded { _ in lastOffset = offset }
+    }
+
+    private func reset(to newScale: CGFloat) {
+        scale = newScale
+        lastScale = newScale
+        if newScale == 1 {
+            offset = .zero
+            lastOffset = .zero
+        }
+    }
+}
+
+/// Filled range areas in three shades, with the dive area ringed. Ranges
+/// that cross the date line are drawn in one piece (`dateLineCut`).
 struct SpeciesRangeMap: View {
     let range: SpeciesRange
     var place: Coordinate?
 
+    private var cut: Double? { range.dateLineCut(including: place.map { [$0] } ?? []) }
+
     var body: some View {
-        Map(initialPosition: .rect(frame), interactionModes: [.pan, .zoom]) {
+        let cut = cut
+        Map(initialPosition: .rect(Self.frame(range: range, place: place, cut: cut)), interactionModes: [.pan, .zoom]) {
             ForEach(SpeciesRange.Level.allCases, id: \.self) { level in
                 ForEach(Array(range.polygons(level).enumerated()), id: \.offset) { _, polygon in
-                    MapPolygon(Self.mkPolygon(polygon))
+                    MapPolygon(Self.mkPolygon(SpeciesRange.shifted(polygon, cut: cut)))
                         .foregroundStyle(Color.range(level).opacity(0.85))
                 }
             }
@@ -194,17 +316,22 @@ struct SpeciesRangeMap: View {
         return MKPolygon(coordinates: outer, count: outer.count, interiorPolygons: holes)
     }
 
-    /// The whole range plus the place, or the world for ocean-wide ranges.
-    private var frame: MKMapRect {
-        var points = range.allPoints
-        if let place { points.append(place) }
+    /// The whole range plus the place. A range wider than about half the
+    /// world gets a world-wide view centred on it, so its middle (not the
+    /// date line) sits in the middle of the map.
+    static func frame(range: SpeciesRange, place: Coordinate?, cut: Double?) -> MKMapRect {
+        var points = range.allPoints.map { SpeciesRange.shifted($0, cut: cut) }
+        if let place { points.append(SpeciesRange.shifted(place, cut: cut)) }
         guard !points.isEmpty else { return .world }
-        let lons = points.map(\.longitude)
-        if (lons.max()! - lons.min()!) > 200 { return .world }
         var rect = MKMapRect.null
         for p in points {
-            let mp = MKMapPoint(CLLocationCoordinate2D(latitude: p.latitude, longitude: p.longitude))
-            rect = rect.union(MKMapRect(x: mp.x, y: mp.y, width: 0, height: 0))
+            let x = (p.longitude + 180) / 360 * MKMapSize.world.width
+            let y = MKMapPoint(CLLocationCoordinate2D(latitude: p.latitude, longitude: 0)).y
+            rect = rect.union(MKMapRect(x: x, y: y, width: 0, height: 0))
+        }
+        if rect.width > MKMapSize.world.width * 200 / 360 {
+            let world = MKMapSize.world
+            return MKMapRect(x: rect.midX - world.width / 2, y: 0, width: world.width, height: world.height)
         }
         return rect.insetBy(dx: -rect.width * 0.12 - 50_000, dy: -rect.height * 0.12 - 50_000)
     }
@@ -288,6 +415,13 @@ extension SpeciesDatabase {
 }
 
 // MARK: - Previews
+
+#Preview("Photo viewer, dark") {
+    let db = SpeciesDatabase.bundled
+    if let profile = db.species.first(where: { $0.photos.count > 1 }) {
+        SpeciesPhotoViewer(photos: profile.photos, title: profile.commonName, selection: 0)
+    }
+}
 
 #Preview("Badges") {
     VStack(alignment: .leading, spacing: 10) {

@@ -15,6 +15,8 @@ public struct LifeListEntry: Sendable, Equatable, Identifiable {
     public var animalCount: Int
     /// Dive where it was first logged.
     public var firstDiveID: UUID
+    /// Where it was last logged: the species page shows reports there.
+    public var lastLocation: DiveLocation? = nil
 }
 
 public enum LifeList {
@@ -32,6 +34,7 @@ public enum LifeList {
                 let animals = sighting.count ?? 1
                 if var entry = byKey[key] {
                     entry.lastSeen = dive.startTime
+                    if !dive.location.isEmpty { entry.lastLocation = dive.location }
                     entry.animalCount += animals
                     if seenOnDive.insert(key).inserted { entry.diveCount += 1 }
                     byKey[key] = entry
@@ -39,7 +42,8 @@ public enum LifeList {
                     seenOnDive.insert(key)
                     byKey[key] = LifeListEntry(id: key, name: profile?.commonName ?? sighting.name.trimmingCharacters(in: .whitespaces),
                                                speciesID: profile?.id, firstSeen: dive.startTime, lastSeen: dive.startTime,
-                                               diveCount: 1, animalCount: animals, firstDiveID: dive.id)
+                                               diveCount: 1, animalCount: animals, firstDiveID: dive.id,
+                                               lastLocation: dive.location.isEmpty ? nil : dive.location)
                 }
             }
         }
