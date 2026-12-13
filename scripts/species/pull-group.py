@@ -39,7 +39,11 @@ def get(url, tries=5):
     for t in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
-                return json.load(r)
+                body = r.read()
+                # WoRMS answers 204 with no body when a name is unknown.
+                if r.status == 204 or not body.strip():
+                    return None
+                return json.loads(body)
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
@@ -129,6 +133,8 @@ def main():
         if a:
             p.update(aphia=a['AphiaID'] if a['status'] == 'accepted' else a['valid_AphiaID'], valid=a['valid_name'],
                      authority=a.get('valid_authority') or a.get('authority'), family=a.get('family'), order=a.get('order'), status=a['status'])
+        if not a:
+            print('no WoRMS record, skipped:', name, flush=True)
         tx = inat('taxa/' + str(t['inat']))['results'][0]
         p['wikipedia_url'] = tx.get('wikipedia_url')
         q = f'SELECT ?i ?s WHERE {{?i wdt:P225 "{name}". OPTIONAL{{?i wdt:P141 ?st. ?st rdfs:label ?s FILTER(lang(?s)="en")}}}}'
