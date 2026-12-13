@@ -37,6 +37,8 @@ Only CC0, CC BY, CC BY-SA and public domain. Non-commercial (NC) licences are ex
 - `scripts/species/make-species.py` (numpy, scipy, scikit-image, shapely; build-time only, not app dependencies) turns OBIS grid cells into smoothed, land-clipped range polygons and writes `PelagicKit/Sources/PelagicKit/Resources/Species.json`.
 - Species ids are `worms:<AphiaID>`. A sighting picked from the list stores `speciesID`; a hand-entered one has none.
 - First pull: 14 species (10 sharks, 4 sea turtles) and one area, Catalina Island, CA (20 km around 33.39, -118.42).
+- 2026-12-13 (Serge: turtles at every dive site in their range): all 7 sea turtles. `pull-site-reports.js` (run in a browser) pulls turtle reports by month within 20 km of every registry dive site into `site-reports/turtles.json`; `make-species.py` turns each site with reports into an area whose id is the site's id (a dive at that site uses it). Where a place has fewer than 5 reported species, the list is topped up with species whose range covers it ("In its range, no reports here yet"); a pinned dive with no reports nearby gets the in-range list alone.
+- Sharks follow the same way next.
 
 ## Review queue
 

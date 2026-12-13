@@ -15,11 +15,15 @@ struct SpeciesTests {
 
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 14)
+        #expect(loaded.species.count == 17)
+        #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
-        #expect(loaded.areas.map(\.id) == ["catalina-island-ca"])
+        #expect(loaded.areas.first?.id == "catalina-island-ca")
+        // One reports area per registry dive site that has turtle reports.
+        #expect(loaded.areas.count > 150)
+        #expect(loaded.areas.contains { $0.id == "6bb99db3-821d-56ca-b390-9c56b254f8d5" && $0.name == "Barracuda Point" })
     }
 
     @Test func everySpeciesIsComplete() {
@@ -58,7 +62,7 @@ struct SpeciesTests {
         #expect(db.findSpecies("horn").map(\.id) == [horn])
         #expect(db.findSpecies("HETERODONTUS").map(\.id) == [horn])
         #expect(db.findSpecies("tope").map(\.commonName) == ["School shark"])
-        #expect(db.findSpecies("turtle", category: "turtles").count == 4)
+        #expect(db.findSpecies("turtle", category: "turtles").count == 7)
         #expect(db.findSpecies("turtle", category: "sharks").isEmpty)
         #expect(db.findSpecies("").isEmpty)
     }
@@ -125,8 +129,33 @@ struct SpeciesTests {
         #expect(list.isYearRound)
         #expect(list.stepTotals[.survey] == 1)
         #expect(list.stepTotals[.yearRound] == 30)
-        #expect(list.entries.map(\.count) == [26, 2, 1, 1])
+        #expect(list.entries.prefix(4).map(\.count) == [26, 2, 1, 1])
         #expect(list.entries.first?.profile.id == green)
+        // The rest of the top 5 are turtles whose range covers Catalina.
+        #expect(list.entries.count == SpeciesSiteList.limit)
+        #expect(list.entries.dropFirst(4).allSatisfy { $0.inRangeOnly && $0.rangeLevel != nil && $0.likelihood == .unlikely })
+    }
+
+    @Test func registrySiteUsesItsOwnReports() throws {
+        let siteID = try #require(UUID(uuidString: "6bb99db3-821d-56ca-b390-9c56b254f8d5"))
+        let location = DiveLocation(siteName: "Barracuda Point", siteID: siteID, coordinate: Coordinate(latitude: 4.115, longitude: 118.629))
+        let area = try #require(db.area(for: location))
+        #expect(area.name == "Barracuda Point")
+        let list = SpeciesSiteList.make(area: area, point: location.coordinate!, category: "turtles", month: 12, database: db)
+        #expect(list.step == .confirmed)
+        #expect(list.entries.prefix(2).map(\.profile.commonName) == ["Green sea turtle", "Hawksbill sea turtle"])
+        #expect(list.entries.prefix(2).map(\.count) == [17, 4])
+    }
+
+    @Test func placeWithoutReportsListsSpeciesInRange() {
+        // Off Padre Island, Texas: no reports area, inside Kemp's ridley's range.
+        let point = Coordinate(latitude: 27.6, longitude: -97.1)
+        let list = SpeciesSiteList.make(area: nil, point: point, category: "turtles", month: 6, database: db)
+        #expect(list.step == .range)
+        #expect(!list.entries.isEmpty && list.entries.count <= SpeciesSiteList.limit)
+        #expect(list.entries.allSatisfy(\.inRangeOnly))
+        #expect(list.entries.contains { $0.profile.commonName == "Kemp's ridley sea turtle" })
+        #expect(!list.entries.contains { $0.profile.commonName == "Flatback sea turtle" })
     }
 
     @Test func diversOwnLogsJoinAtStepTwo() {
@@ -139,7 +168,7 @@ struct SpeciesTests {
     @Test func emptyCategoryHasNoEntries() {
         let list = SpeciesSiteList.make(area: area, category: "nudibranchs", month: 6, database: db)
         #expect(list.entries.isEmpty)
-        #expect(list.step == .yearRound)
+        #expect(list.step == .range)
     }
 
     // MARK: Likely

@@ -127,6 +127,42 @@ def ranges(grid, LAND):
         out[name] = [{'outer': rnd(p.exterior), 'holes': [rnd(r) for r in p.interiors if Polygon(r).area > min_hole]} for p in parts]
     return out
 
+SITES = os.path.join(HERE, '..', '..', 'PelagicKit', 'Sources', 'PelagicKit', 'Resources', 'DiveSites.json')
+SITE_REPORTS = os.path.join(HERE, 'site-reports')
+
+def site_areas(by_name):
+    """One reports area per registry dive site (id = the site's id, 20 km),
+    from site-reports/<category>.json, which pull-site-reports.js writes:
+    {"<lat>,<lon>": {"i": {name: [confirmed[12], unconfirmed[12]]},
+                     "o": {name: survey[12]}}}. Sites with no reports are
+    left out; the app falls back to ranges there."""
+    sites = json.load(open(SITES))['sites']
+    pulls = {}
+    for f in sorted(os.listdir(SITE_REPORTS)) if os.path.isdir(SITE_REPORTS) else []:
+        if f.endswith('.json'):
+            pulls[f[:-5]] = json.load(open(os.path.join(SITE_REPORTS, f)))
+    out = []
+    for site in sites:
+        key = f"{round(site['latitude'], 3)},{round(site['longitude'], 3)}"
+        cats = {}
+        for cat, pull in pulls.items():
+            r = pull.get(key)
+            if not r: continue
+            names = sorted(set(r.get('i', {})) | set(r.get('o', {})))
+            rows = []
+            for n in names:
+                conf, unconf = r.get('i', {}).get(n, [[0] * 12, [0] * 12])
+                survey = r.get('o', {}).get(n, [0] * 12)
+                if sum(conf) + sum(unconf) + sum(survey) == 0 or n not in by_name: continue
+                rows.append({'species': by_name[n], 'sightings': conf, 'unconfirmed': unconf, 'survey': survey})
+            if rows: cats[cat] = rows
+        if cats:
+            out.append({'id': site['id'], 'name': site['name'],
+                        'center': {'latitude': site['latitude'], 'longitude': site['longitude']},
+                        'radiusKm': 20, 'keywords': [], 'countryCode': site.get('countryCode'), 'categories': cats})
+    print(len(out), 'dive site areas')
+    return out
+
 def main():
     src = json.load(open(os.path.join(HERE, 'source.json')))
     LAND = land()
@@ -156,6 +192,7 @@ def main():
                           'unconfirmed': r['unconfirmed'], 'survey': r['survey']} for r in rows]
         areas.append({'id': a['id'], 'name': a['name'], 'center': {'latitude': a['center'][0], 'longitude': a['center'][1]},
                       'radiusKm': a['radiusKm'], 'keywords': a['keywords'], 'countryCode': a['countryCode'], 'categories': cats})
+    areas += site_areas(by_name)
     db = {'version': 1, 'pulled': src['pulled'],
           'categories': [{'id': i, 'name': n, 'systemImage': img, 'taxa': t} for i, n, img, t in CATEGORIES],
           'species': species, 'areas': areas}

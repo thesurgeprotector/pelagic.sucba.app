@@ -19,10 +19,13 @@ struct SpeciesPickerSheet: View {
     private var area: SpeciesArea? { database.area(for: dive.location) }
     private var month: Int { dive.localMonth }
 
+    /// The dive's pin, else its reports area's centre.
+    private var point: Coordinate? { dive.location.coordinate ?? area?.center }
+
     private var siteList: SpeciesSiteList? {
-        guard let area else { return nil }
-        let own = LifeList.ownSightings(in: area, dives: otherDives.filter { $0.id != dive.id } + [dive], database: database)
-        return SpeciesSiteList.make(area: area, category: category.id, month: month, database: database, ownSightings: own)
+        guard let point else { return nil }
+        let own = area.map { a in LifeList.ownSightings(in: a, dives: otherDives.filter { $0.id != dive.id } + [dive], database: database) } ?? [:]
+        return SpeciesSiteList.make(area: area, point: point, category: category.id, month: month, database: database, ownSightings: own)
     }
 
     private var results: [SpeciesProfile] {
@@ -68,17 +71,21 @@ struct SpeciesPickerSheet: View {
         if let siteList, !siteList.entries.isEmpty {
             Section {
                 ForEach(siteList.entries) { entry in
-                    row(entry.profile, count: entry.count, likelihood: entry.likelihood)
+                    row(entry.profile, count: entry.inRangeOnly ? nil : entry.count, likelihood: entry.likelihood, inRangeOnly: entry.inRangeOnly)
                 }
             } header: {
-                Text("Top reported near \(siteList.area.name)")
+                if let area = siteList.area, siteList.step != .range {
+                    Text("Top reported near \(area.name)")
+                } else {
+                    Text("In range here")
+                }
             } footer: {
                 Text(footer(for: siteList))
             }
         } else {
             Section {
                 ContentUnavailableView {
-                    Label(area == nil ? "No reports for this place yet" : "No \(category.name.lowercased()) reported here", systemImage: category.systemImage)
+                    Label(point == nil ? "Add a map pin to see what's here" : "No \(category.name.lowercased()) reported or in range here", systemImage: category.systemImage)
                 } description: {
                     Text("Search by name above, or add a species by hand.")
                 }
@@ -99,7 +106,7 @@ struct SpeciesPickerSheet: View {
             Section("Results") {
                 ForEach(results) { profile in
                     let reports = area?.reports(for: profile.id)
-                    row(profile, count: nil, likelihood: area.map { Likelihood.at(dive.location.coordinate ?? $0.center, profile: profile, monthReports: reports?.total(month: month) ?? 0) })
+                    row(profile, count: nil, likelihood: point.map { Likelihood.at($0, profile: profile, monthReports: reports?.total(month: month) ?? 0) })
                 }
             }
         }
@@ -116,7 +123,7 @@ struct SpeciesPickerSheet: View {
         }
     }
 
-    private func row(_ profile: SpeciesProfile, count: Int?, likelihood: Likelihood?) -> some View {
+    private func row(_ profile: SpeciesProfile, count: Int?, likelihood: Likelihood?, inRangeOnly: Bool = false) -> some View {
         HStack(spacing: 12) {
             Button { pick(profile) } label: {
                 HStack(spacing: 12) {
@@ -128,6 +135,8 @@ struct SpeciesPickerSheet: View {
                             if let likelihood { LikelihoodBadge(likelihood: likelihood, compact: true) }
                             if let count {
                                 Text("\(count) report\(count == 1 ? "" : "s")").font(.caption2).foregroundStyle(.secondary)
+                            } else if inRangeOnly {
+                                Text("In its range, no reports here yet").font(.caption2).foregroundStyle(.secondary)
                             }
                         }
                     }
@@ -149,12 +158,19 @@ struct SpeciesPickerSheet: View {
 
     private func footer(for list: SpeciesSiteList) -> String {
         let monthName = Calendar.current.monthSymbols[max(0, min(11, list.month - 1))]
+        let radius = Int(list.area?.radiusKm ?? 20)
+        let base: String
         switch list.step {
-        case .confirmed: return String(localized: "Confirmed sightings in \(monthName), within \(Int(list.area.radiusKm)) km.")
-        case .allSightings: return String(localized: "Few confirmed sightings in \(monthName), so this adds unconfirmed sightings and your own logs.")
-        case .survey: return String(localized: "Few sightings in \(monthName), so this adds survey records too.")
-        case .yearRound: return String(localized: "Too few reports in \(monthName). Showing reports from the whole year.")
+        case .confirmed: base = String(localized: "Confirmed sightings in \(monthName), within \(radius) km.")
+        case .allSightings: base = String(localized: "Few confirmed sightings in \(monthName), so this adds unconfirmed sightings and your own logs.")
+        case .survey: base = String(localized: "Few sightings in \(monthName), so this adds survey records too.")
+        case .yearRound: base = String(localized: "Too few reports in \(monthName). Showing reports from the whole year.")
+        case .range: return String(localized: "No reports within \(radius) km yet. These species' ranges cover this place.")
         }
+        if list.entries.contains(where: \.inRangeOnly) {
+            return base + " " + String(localized: "The rest have no reports here, but their range covers this place.")
+        }
+        return base
     }
 
     private func pick(_ profile: SpeciesProfile) {

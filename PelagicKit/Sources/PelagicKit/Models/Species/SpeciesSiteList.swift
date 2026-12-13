@@ -7,7 +7,10 @@ import Foundation
 /// `thinBelow` reports for the category, the next source joins: all
 /// sightings (unconfirmed ones and the diver's own logs), then historical
 /// survey records. If the month is still thin, the list covers the whole
-/// year instead and each species shows its trend.
+/// year instead and each species shows its trend. Places with fewer than
+/// `limit` reported species are topped up with species whose range covers
+/// the place, marked `inRangeOnly` (Serge, 2026-12-13: every dive site gets
+/// the species in its range).
 public struct SpeciesSiteList: Sendable, Equatable {
     public enum Step: Int, Sendable, Comparable, CaseIterable {
         /// Research-grade sightings for the month.
@@ -18,6 +21,8 @@ public struct SpeciesSiteList: Sendable, Equatable {
         case survey = 3
         /// All sources, all months.
         case yearRound = 4
+        /// No reports near the place: species whose range covers it.
+        case range = 5
 
         public static func < (a: Step, b: Step) -> Bool { a.rawValue < b.rawValue }
     }
@@ -31,9 +36,16 @@ public struct SpeciesSiteList: Sendable, Equatable {
         public var monthCount: Int
         public var yearCount: Int
         public var likelihood: Likelihood
+        /// Where the place sits in the species' range, if inside it.
+        public var rangeLevel: SpeciesRange.Level?
+        /// No reports near the place; listed because its range covers it.
+        public var inRangeOnly: Bool { count == 0 }
     }
 
-    public var area: SpeciesArea
+    /// The reports area, nil when there are no reports near the place.
+    public var area: SpeciesArea?
+    /// The place the list is for.
+    public var point: Coordinate
     public var category: String
     /// 1-12.
     public var month: Int
@@ -50,10 +62,17 @@ public struct SpeciesSiteList: Sendable, Equatable {
     /// Serge: show only the top hits (up to 5).
     public static let limit = 5
 
-    /// Builds the list. `ownSightings` are the diver's own logged counts by
-    /// species id and month (1-12) in this area; they join at step 2.
+    /// Builds the list for an area's centre. `ownSightings` are the diver's
+    /// own logged counts by species id and month (1-12) in this area; they
+    /// join at step 2.
     public static func make(area: SpeciesArea, category: String, month: Int, database: SpeciesDatabase, ownSightings: [String: [Int: Int]] = [:], limit: Int = limit) -> SpeciesSiteList {
-        let rows = (area.categories[category] ?? []).filter { database.profile(id: $0.species) != nil }
+        make(area: area, point: area.center, category: category, month: month, database: database, ownSightings: ownSightings, limit: limit)
+    }
+
+    /// Builds the list for a place: its area's reports (if any), topped up
+    /// with species whose range covers `point`.
+    public static func make(area: SpeciesArea?, point: Coordinate, category: String, month: Int, database: SpeciesDatabase, ownSightings: [String: [Int: Int]] = [:], limit: Int = limit) -> SpeciesSiteList {
+        let rows = (area?.categories[category] ?? []).filter { database.profile(id: $0.species) != nil }
         let i = min(max(month, 1), 12) - 1
         func own(_ id: String) -> Int { ownSightings[id]?[i + 1] ?? 0 }
         func ownYear(_ id: String) -> Int { ownSightings[id]?.values.reduce(0, +) ?? 0 }
@@ -66,26 +85,42 @@ public struct SpeciesSiteList: Sendable, Equatable {
         ]
         var totals: [Step: Int] = [:]
         var chosen = Step.yearRound
-        for step in Step.allCases {
+        for step in Step.allCases where step != .range {
             let total = counts[step]!.values.reduce(0, +)
             totals[step] = total
             if step == .yearRound || total >= thinBelow { chosen = step; break }
         }
         let ranking = counts[chosen]!
-        let entries = rows.compactMap { row -> Entry? in
+        var entries = rows.compactMap { row -> Entry? in
             guard let profile = database.profile(id: row.species) else { return nil }
             let monthCount = row.total(month: i + 1) + own(row.species)
             let count = ranking[row.species] ?? 0
             guard count > 0 else { return nil }
             return Entry(profile: profile, count: count, monthCount: monthCount, yearCount: row.yearTotal + ownYear(row.species),
-                         likelihood: Likelihood.at(area.center, profile: profile, monthReports: monthCount))
+                         likelihood: Likelihood.at(point, profile: profile, monthReports: monthCount),
+                         rangeLevel: profile.range.level(near: point))
         }
         .sorted { a, b in
             if a.count != b.count { return a.count > b.count }
             if a.yearCount != b.yearCount { return a.yearCount > b.yearCount }
             return a.profile.commonName < b.profile.commonName
         }
-        return SpeciesSiteList(area: area, category: category, month: i + 1, step: chosen, stepTotals: totals, entries: Array(entries.prefix(limit)))
+        if entries.isEmpty { chosen = .range }
+        if entries.count < limit {
+            let listed = Set(entries.map(\.id))
+            let inRange = database.species
+                .filter { $0.category == category && !listed.contains($0.id) }
+                .compactMap { profile -> Entry? in
+                    guard let level = profile.range.level(near: point) else { return nil }
+                    return Entry(profile: profile, count: 0, monthCount: 0, yearCount: 0, likelihood: .unlikely, rangeLevel: level)
+                }
+                .sorted { a, b in
+                    let ra = a.rangeLevel.map(SpeciesRange.rank) ?? -1, rb = b.rangeLevel.map(SpeciesRange.rank) ?? -1
+                    return ra != rb ? ra > rb : a.profile.commonName < b.profile.commonName
+                }
+            entries += inRange
+        }
+        return SpeciesSiteList(area: area, point: point, category: category, month: i + 1, step: chosen, stepTotals: totals, entries: Array(entries.prefix(limit)))
     }
 }
 

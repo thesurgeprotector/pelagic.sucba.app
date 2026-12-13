@@ -396,7 +396,13 @@ public struct SpeciesDatabase: Codable, Sendable, Equatable {
 
     /// The area a dive location falls in: within the area's radius of its
     /// pin, else a keyword in its typed site, area or city. Nil elsewhere.
+    /// Areas made from registry dive sites use the site's id.
     public func area(for location: DiveLocation) -> SpeciesArea? {
+        // A dive at a registry site uses that site's own reports.
+        if let siteID = location.siteID?.uuidString.lowercased(),
+           let area = areas.first(where: { $0.id.lowercased() == siteID }) {
+            return area
+        }
         if let point = location.coordinate {
             let hits = areas
                 .map { ($0, Self.distanceKm($0.center, point)) }
