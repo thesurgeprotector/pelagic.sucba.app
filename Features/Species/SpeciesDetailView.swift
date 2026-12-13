@@ -124,7 +124,7 @@ struct SpeciesDetailView: View {
 
     @ViewBuilder
     private var monthSection: some View {
-        Card(title: monthTitle, systemImage: "calendar") {
+        Card(title: LocalizedStringKey(monthTitle), systemImage: "calendar") {
             if let reports {
                 if reports.yearTotal == 0 {
                     Text("No reports within \(Int(area?.radiusKm ?? SpeciesReportsLookup.radiusKm)) km yet. Your own sighting would be one of the first.")
