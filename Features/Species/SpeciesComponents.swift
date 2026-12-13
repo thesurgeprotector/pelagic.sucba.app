@@ -312,12 +312,16 @@ struct SpeciesRangeMap: UIViewRepresentable {
     private func load(into map: MKMapView, coordinator: Coordinator) {
         coordinator.loaded = Loaded(range: range, place: place)
         let cut = range.dateLineCut(including: place.map { [$0] } ?? [])
+        // One overlay per shade. MapKit only draws past 180° for an overlay
+        // whose bounds start inside the world and run over its right edge;
+        // a polygon lying wholly past it is skipped. Grouping a shade's
+        // areas into one multipolygon gives bounds that span the date line.
         for level in SpeciesRange.Level.allCases {
-            for polygon in range.polygons(level) {
-                let shape = Self.mkPolygon(SpeciesRange.shifted(polygon, cut: cut))
-                shape.title = level.rawValue
-                map.addOverlay(shape, level: .aboveRoads)
-            }
+            let polygons = range.polygons(level).map { Self.mkPolygon(SpeciesRange.shifted($0, cut: cut)) }
+            guard !polygons.isEmpty else { continue }
+            let shape = MKMultiPolygon(polygons)
+            shape.title = level.rawValue
+            map.addOverlay(shape, level: .aboveRoads)
         }
         let frame = Self.frame(range: range, place: place, cut: cut)
         if let place {
@@ -383,8 +387,8 @@ struct SpeciesRangeMap: UIViewRepresentable {
                 }
                 return renderer
             }
-            if let polygon = overlay as? MKPolygon {
-                let renderer = MKPolygonRenderer(polygon: polygon)
+            if let polygon = overlay as? MKMultiPolygon {
+                let renderer = MKMultiPolygonRenderer(multiPolygon: polygon)
                 let level = SpeciesRange.Level(rawValue: polygon.title ?? "") ?? .rare
                 renderer.fillColor = UIColor(Color.range(level)).withAlphaComponent(0.85)
                 renderer.strokeColor = nil

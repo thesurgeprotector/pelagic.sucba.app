@@ -100,10 +100,14 @@ def ranges(grid, LAND):
         j0, j1 = max(0, int((a - X0) / res)), min(nx - 1, int((c - X0) / res))
         A[i0:i1 + 1, j0:j1 + 1] = np.maximum(A[i0:i1 + 1, j0:j1 + 1], lv + 1)
     raw = A.copy()
-    A = gaussian_filter(A, sigma=sigma / res); A /= A.max()
+    # Ocean-wide maps wrap at the date line, so smoothing carries across it.
+    A = gaussian_filter(A, sigma=sigma / res, mode=('nearest', 'wrap') if wide else 'reflect'); A /= A.max()
     labels, n = label(A >= 0.06)
     weight = [raw[labels == k].sum() for k in range(1, n + 1)]
-    keep = [k + 1 for k, v in enumerate(weight) if v >= 0.1 * max(weight)]
+    # Drop faint strays, but keep any area with well-recorded cells (level 2+),
+    # so isolated island populations (Hawaii, Tahiti) stay on the map.
+    strong_ids = set(np.unique(labels[raw >= 3]).tolist()) - {0}
+    keep = [k + 1 for k, v in enumerate(weight) if v >= 0.1 * max(weight) or (k + 1) in strong_ids]
     A = A * np.isin(labels, keep)
     coast = LAND.intersection(box(X0, Y0, X1, Y1))
     if wide:  # ocean-wide maps: coarse coastline, no small islands
