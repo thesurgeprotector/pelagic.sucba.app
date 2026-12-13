@@ -15,7 +15,8 @@ struct SpeciesTests {
 
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 17)
+        #expect(loaded.species.count == 97)
+        #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
@@ -59,8 +60,9 @@ struct SpeciesTests {
     // MARK: Search
 
     @Test func searchFindsCommonOtherAndScientificNames() {
-        #expect(db.findSpecies("horn").map(\.id) == [horn])
-        #expect(db.findSpecies("HETERODONTUS").map(\.id) == [horn])
+        #expect(db.findSpecies("horn").first?.id == horn)
+        #expect(db.findSpecies("horn").map(\.commonName).contains("Mexican horn shark"))
+        #expect(db.findSpecies("HETERODONTUS").map(\.id).contains(horn))
         #expect(db.findSpecies("tope").map(\.commonName) == ["School shark"])
         #expect(db.findSpecies("turtle", category: "turtles").count == 7)
         #expect(db.findSpecies("turtle", category: "sharks").isEmpty)
@@ -71,7 +73,7 @@ struct SpeciesTests {
         // Common names starting "l" come before Latin-only matches
         // ("Lamna ditropis" is the salmon shark).
         let names = db.findSpecies("l").map(\.commonName)
-        #expect(Array(names.prefix(3)) == ["Leatherback sea turtle", "Leopard shark", "Loggerhead sea turtle"])
+        #expect(Array(names.prefix(3)) == ["Leatherback sea turtle", "Lemon shark", "Leopard catshark"])
         #expect(names.contains("Salmon shark"))
     }
 
@@ -145,6 +147,13 @@ struct SpeciesTests {
         #expect(list.step == .confirmed)
         #expect(list.entries.prefix(2).map(\.profile.commonName) == ["Green sea turtle", "Hawksbill sea turtle"])
         #expect(list.entries.prefix(2).map(\.count) == [17, 4])
+    }
+
+    @Test func registrySiteSharks() throws {
+        let area = try #require(db.areas.first { $0.id == "6bb99db3-821d-56ca-b390-9c56b254f8d5" })
+        let list = SpeciesSiteList.make(area: area, point: area.center, category: "sharks", month: 12, database: db)
+        #expect(list.step == .confirmed)
+        #expect(list.entries.prefix(2).map(\.profile.commonName) == ["Whitetip reef shark", "Grey reef shark"])
     }
 
     @Test func placeWithoutReportsListsSpeciesInRange() {
