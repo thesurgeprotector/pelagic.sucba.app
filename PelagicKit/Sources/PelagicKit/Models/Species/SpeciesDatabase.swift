@@ -234,10 +234,23 @@ public struct SpeciesRange: Codable, Sendable, Equatable, Hashable {
         return best.cut
     }
 
-    /// A polygon moved for drawing with `dateLineCut`.
+    /// How far areas cut at the date line reach over it when drawn, so the
+    /// two halves overlap a little instead of leaving a hairline between them.
+    public static let seamOverlap = 0.08
+
+    /// A polygon moved for drawing with `dateLineCut`. With a cut, edges
+    /// lying on the date line reach `seamOverlap` degrees across it.
     public static func shifted(_ polygon: RangePolygon, cut: Double?) -> RangePolygon {
-        guard let cut, let hi = polygon.outer.map(\.longitude).max(), hi < cut else { return polygon }
-        func move(_ ring: [Coordinate]) -> [Coordinate] { ring.map { Coordinate(latitude: $0.latitude, longitude: $0.longitude + 360) } }
+        guard let cut else { return polygon }
+        let east = (polygon.outer.map(\.longitude).max() ?? 0) < cut
+        func move(_ ring: [Coordinate]) -> [Coordinate] {
+            ring.map { c in
+                var lon = east ? c.longitude + 360 : c.longitude
+                if east, c.longitude <= -180 { lon -= seamOverlap }
+                if !east, c.longitude >= 180 { lon += seamOverlap }
+                return Coordinate(latitude: c.latitude, longitude: lon)
+            }
+        }
         return RangePolygon(outer: move(polygon.outer), holes: polygon.holes.map(move))
     }
 

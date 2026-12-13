@@ -390,12 +390,8 @@ struct SpeciesRangeMap: UIViewRepresentable {
             if let polygon = overlay as? MKMultiPolygon {
                 let renderer = MKMultiPolygonRenderer(multiPolygon: polygon)
                 let level = SpeciesRange.Level(rawValue: polygon.title ?? "") ?? .rare
-                let color = UIColor(Color.range(level)).withAlphaComponent(0.85)
-                renderer.fillColor = color
-                // A thin edge in the same colour hides the hairline where
-                // areas meet at the date line.
-                renderer.strokeColor = color
-                renderer.lineWidth = 0.75
+                renderer.fillColor = UIColor(Color.range(level)).withAlphaComponent(0.85)
+                renderer.strokeColor = nil
                 return renderer
             }
             return MKOverlayRenderer(overlay: overlay)

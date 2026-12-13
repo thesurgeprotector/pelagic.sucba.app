@@ -120,8 +120,12 @@ struct SpeciesReportsLookupTests {
         let cut = try #require(range.dateLineCut())
         #expect(cut > -170 && cut < 100)
         let moved = SpeciesRange.shifted(east, cut: cut)
-        #expect(moved.outer.map(\.longitude) == [180, 180, 190, 190])
-        #expect(SpeciesRange.shifted(west, cut: cut) == west)
+        // The halves overlap a little at 180° so no hairline shows.
+        let o = SpeciesRange.seamOverlap
+        #expect(moved.outer.map(\.longitude) == [180 - o, 180 - o, 190, 190])
+        #expect(SpeciesRange.shifted(west, cut: cut).outer.map(\.longitude) == [170, 170, 180 + o, 180 + o])
+        #expect(SpeciesRange.shifted(asia, cut: cut) == asia)
+        #expect(SpeciesRange.shifted(east, cut: nil) == east)
         #expect(SpeciesRange.shifted(Coordinate(latitude: -14, longitude: -171), cut: cut).longitude == 189)
     }
 
