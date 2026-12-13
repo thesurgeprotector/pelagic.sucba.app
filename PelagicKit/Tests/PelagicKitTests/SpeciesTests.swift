@@ -153,7 +153,7 @@ struct SpeciesTests {
         let list = SpeciesSiteList.make(area: nil, point: point, category: "turtles", month: 6, database: db)
         #expect(list.step == .range)
         #expect(!list.entries.isEmpty && list.entries.count <= SpeciesSiteList.limit)
-        #expect(list.entries.allSatisfy(\.inRangeOnly))
+        #expect(list.entries.allSatisfy { $0.inRangeOnly })
         #expect(list.entries.contains { $0.profile.commonName == "Kemp's ridley sea turtle" })
         #expect(!list.entries.contains { $0.profile.commonName == "Flatback sea turtle" })
     }
