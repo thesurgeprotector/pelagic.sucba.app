@@ -74,18 +74,36 @@ def geohash(lat, lon, p):
     return h
 
 
-def obis_grid(aphia, p):
+def obis_grid_one(aphia, p):
+    """Cells for one AphiaID, or None when OBIS doesn't know the id."""
     url = f'https://api.obis.org/v3/occurrence/grid/{p}?taxonid={aphia}'
     g = get(url) or {'features': []}
     for wait in (5, 30):  # OBIS sometimes answers without its features list; ask again
-        if 'features' in g: break
+        if 'features' in g or g.get('error') == 'NAME_NOT_FOUND': break
         time.sleep(wait); g = get(url) or {'features': []}
+    if g.get('error') == 'NAME_NOT_FOUND': return None
     if 'features' not in g: raise RuntimeError(f'OBIS grid for {aphia} came back without features: {str(g)[:200]}')
     out = []
     for f in g['features']:
         c = f['geometry']['coordinates'][0]
         out.append((geohash(sum(x[1] for x in c) / len(c), sum(x[0] for x in c) / len(c), p), f['properties']['n']))
     return out
+
+
+def obis_grid(aphias, p):
+    """Cells for the first of the ids (accepted, then synonyms) OBIS has
+    records under. A newly renamed species can be unknown to OBIS under its
+    new id while its records sit under an older name. Returns (cells, id)."""
+    for aphia in aphias:
+        cells = obis_grid_one(aphia, p)
+        if cells: return cells, aphia
+    return [], None
+
+
+def synonyms(aphia):
+    """WoRMS synonyms: [(AphiaID, scientificname)]."""
+    rows = get(f'https://www.marinespecies.org/rest/AphiaSynonymsByAphiaID/{aphia}?offset=1') or []
+    return [(r['AphiaID'], r['scientificname']) for r in rows if r.get('AphiaID')]
 
 
 def grid_levels(cells):
@@ -153,11 +171,15 @@ def main():
         if s:
             p['wikipedia'] = s.get('titles', {}).get('canonical'); p['extract'] = s.get('extract')
         if p.get('aphia'):
-            cells = obis_grid(p['aphia'], 2)
+            syn = synonyms(p['aphia'])
+            p['synonyms'] = [n for _, n in syn]
+            ids = [p['aphia']] + [i for i, _ in syn]
+            cells, used = obis_grid(ids, 2)
+            p['obis_aphia'] = used
             strong = [c for c in grid_levels(cells) if c[1] >= 2]
             p['precision'] = 2
-            if 0 < len(strong) <= 12:
-                cells = obis_grid(p['aphia'], 3); p['precision'] = 3
+            if 0 < len(strong) <= 12 and used:
+                cells, _ = obis_grid([used], 3); p['precision'] = 3
             p['grid'] = ' '.join(h + str(l) for h, l in grid_levels(cells))
         r = inat('observations', taxon_id=t['inat'], quality_grade='research', photo_license='cc0,cc-by,cc-by-sa',
                  term_id=17, term_value_id=18, order_by='votes', per_page=8)
@@ -171,7 +193,11 @@ def main():
 
     # 3. Reports by month at each site.
     want = set(names)
-    by_valid = {C['species'][n].get('valid') or n: n for n in names}
+    by_valid = {}
+    for n in names:  # OBIS may file records under an older name
+        for alias in C['species'][n].get('synonyms', []):
+            by_valid.setdefault(' '.join(alias.split()[:2]), n)
+    by_valid.update({C['species'][n].get('valid') or n: n for n in names})
     ids = {C['species'][n]['inat']: n for n in names}
     for i, k in enumerate(keys):
         if k in C['sites']: continue
