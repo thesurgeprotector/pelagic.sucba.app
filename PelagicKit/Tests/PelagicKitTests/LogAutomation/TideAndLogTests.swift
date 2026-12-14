@@ -5,7 +5,7 @@ import Testing
 /// Tide stage from hourly sea levels, and the other log automations:
 /// gas used, numbering and surface interval switches, settings storage.
 struct TideAndLogTests {
-    static let start = Date(timeIntervalSince1970: 1_700_000_000 - 1_700_000_000 % 3600)
+    static let start = Date(timeIntervalSince1970: TimeInterval(1_700_000_000 - 1_700_000_000 % 3600))
     /// A semidiurnal tide: high at `start` + 3 h, 12.42 h period, 1 m amplitude.
     static func series(hours: Int = 72, amplitude: Double = 1, highAt: Double = 3) -> [TideStage.Sample] {
         (0..<hours).map { h in
