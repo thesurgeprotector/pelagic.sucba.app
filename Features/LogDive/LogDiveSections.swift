@@ -239,14 +239,39 @@ struct EnvironmentFields: View {
     }
 }
 
+/// Gear automations on the log form (Serge, 2026-12-14).
+struct GearHelp {
+    /// From the diver's dives in the same suit and tank, else most used.
+    var weightSuggestion: Double?
+    var weightSetup = WeightCalculator.Setup()
+    var history: [DiveLog] = []
+    /// Tanks on this dive out of inspection or hydro test.
+    var tankWarnings: [TankInspections.Status] = []
+}
+
 struct GearFields: View {
     @Binding var gear: DiveGear
     let units: UnitPreferences
     let suggestions: DiveSuggestions
     let locker: GearLockerContext
+    var help: GearHelp? = nil
+    @State private var showingCalculator = false
 
     var body: some View {
-        MeasureField(title: "Weight", value: $gear.weightKilograms, kind: .weight, units: units, suggestion: suggestions.weightKilograms)
+        MeasureField(title: "Weight", value: $gear.weightKilograms, kind: .weight, units: units, suggestion: help?.weightSuggestion ?? suggestions.weightKilograms)
+        if let help {
+            Button("Weight Calculator", systemImage: "scalemass") { showingCalculator = true }
+                .sheet(isPresented: $showingCalculator) {
+                    NavigationStack {
+                        WeightCalculatorView(setup: help.weightSetup, history: help.history) { gear.weightKilograms = $0 }
+                            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { showingCalculator = false } } }
+                    }
+                }
+            ForEach(help.tankWarnings) { warning in
+                Label(Self.tankWarning(warning), systemImage: "exclamationmark.triangle")
+                    .foregroundStyle(.orange)
+            }
+        }
         OptionalPicker(title: "Exposure suit", selection: suitKind, label: Labels.suit)
         if let kind = gear.suit?.kind, [ExposureSuit.Kind.shorty, .wetsuit, .semiDry].contains(kind) {
             NumberField(title: "Thickness", value: thickness, suffix: "mm")
@@ -259,6 +284,14 @@ struct GearFields: View {
         GearPicker(title: "Regulator", kind: .regulator, name: $gear.regulator, locker: locker)
         GearListPicker(title: "Camera(s)", kind: .camera, items: $gear.cameras, locker: locker)
         GearListPicker(title: "Other gear", items: $gear.other, locker: locker)
+    }
+
+    private static func tankWarning(_ status: TankInspections.Status) -> String {
+        let date = status.dueDate?.formatted(date: .abbreviated, time: .omitted) ?? ""
+        return switch status.role {
+        case .visualInspection: String(localized: "\(status.item.name): visual inspection was due \(date)")
+        case .hydroTest: String(localized: "\(status.item.name): hydro test was due \(date)")
+        }
     }
 
     private var suitKind: Binding<ExposureSuit.Kind?> {

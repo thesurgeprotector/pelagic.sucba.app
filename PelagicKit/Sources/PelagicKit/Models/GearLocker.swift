@@ -574,13 +574,50 @@ public struct MaintenanceTask: Codable, Sendable, Equatable, Hashable, Identifia
     public var intervalMonths: Int?
     public var intervalDives: Int?
     public var lastDone: Date?
+    /// What the task is, when the app needs to know: a tank's visual
+    /// inspection or hydrostatic test (for tank alerts). Nil for the rest.
+    public var role: Role?
 
-    public init(id: UUID = UUID(), title: String, intervalMonths: Int? = nil, intervalDives: Int? = nil, lastDone: Date? = nil) {
+    /// Tasks the app treats specially.
+    public enum Role: String, Codable, Sendable, CaseIterable, Hashable {
+        /// Tank visual inspection (VIP).
+        case visualInspection = "visual_inspection"
+        /// Tank hydrostatic test.
+        case hydroTest = "hydro_test"
+    }
+
+    public init(id: UUID = UUID(), title: String, intervalMonths: Int? = nil, intervalDives: Int? = nil, lastDone: Date? = nil, role: Role? = nil) {
         self.id = id
         self.title = title
         self.intervalMonths = intervalMonths
         self.intervalDives = intervalDives
         self.lastDone = lastDone
+        self.role = role
+    }
+
+    private enum CodingKeys: String, CodingKey { case id, title, intervalMonths, intervalDives, lastDone, role }
+
+    /// Lenient: tasks saved before roles existed still read, and an unknown
+    /// role from a newer version reads as none.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        title = try c.decode(String.self, forKey: .title)
+        intervalMonths = try? c.decodeIfPresent(Int.self, forKey: .intervalMonths)
+        intervalDives = try? c.decodeIfPresent(Int.self, forKey: .intervalDives)
+        lastDone = try? c.decodeIfPresent(Date.self, forKey: .lastDone)
+        role = (try? c.decodeIfPresent(String.self, forKey: .role)).flatMap(Role.init(rawValue:))
+    }
+
+    /// The role as stored, else worked out from a tank task's suggested
+    /// English title (tanks saved before roles existed).
+    public var resolvedRole: Role? {
+        if let role { return role }
+        switch title.lowercased() {
+        case "visual inspection": return .visualInspection
+        case "hydrostatic test": return .hydroTest
+        default: return nil
+        }
     }
 }
 

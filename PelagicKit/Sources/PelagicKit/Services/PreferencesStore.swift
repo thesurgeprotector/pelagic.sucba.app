@@ -26,6 +26,7 @@ public final class PreferencesStore {
         static let profileChart = "profile.chart.v2"
         static let mapLayers = "map.layers"
         static let mapViewport = "map.viewport"
+        static let gear = "gear.automation"
         static let autoFillConditions = "conditions.autoFill"
         static let logAutomation = "log.automation"
     }
@@ -87,6 +88,12 @@ public final class PreferencesStore {
         didSet { defaults.set(try? JSONEncoder().encode(mapViewport), forKey: Key.mapViewport) }
     }
 
+    /// Default kit, weight suggestion, gear and certification alerts, and
+    /// usage stats (Gear Locker settings).
+    public var gear: GearAutomationSettings {
+        didSet { defaults.set(try? JSONEncoder().encode(gear), forKey: Key.gear) }
+    }
+
     /// Look up weather and sea conditions when a dive is saved (Pro). On by default.
     public var autoFillConditions: Bool {
         didSet { defaults.set(autoFillConditions, forKey: Key.autoFillConditions) }
@@ -129,6 +136,7 @@ public final class PreferencesStore {
         self.profileChart = defaults.data(forKey: Key.profileChart).flatMap { try? JSONDecoder().decode(ProfileChartSettings.self, from: $0) } ?? ProfileChartSettings()
         self.mapLayers = defaults.data(forKey: Key.mapLayers).flatMap { try? JSONDecoder().decode(MapLayers.self, from: $0) } ?? MapLayers()
         self.mapViewport = defaults.data(forKey: Key.mapViewport).flatMap { try? JSONDecoder().decode(MapViewport.self, from: $0) }
+        self.gear = defaults.data(forKey: Key.gear).flatMap { try? JSONDecoder().decode(GearAutomationSettings.self, from: $0) } ?? GearAutomationSettings()
         self.autoFillConditions = defaults.object(forKey: Key.autoFillConditions) as? Bool ?? true
         self.logAutomation = defaults.data(forKey: Key.logAutomation).flatMap { try? JSONDecoder().decode(LogAutomationSettings.self, from: $0) } ?? LogAutomationSettings()
         self.logging = defaults.data(forKey: Key.logging).flatMap { try? JSONDecoder().decode(LoggingDefaults.self, from: $0) } ?? LoggingDefaults()

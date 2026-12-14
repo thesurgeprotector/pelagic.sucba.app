@@ -14,6 +14,8 @@ struct CertificationEditor: View {
     @State private var number = ""
     @State private var hasDate = false
     @State private var issuedOn = Date.now
+    @State private var expires = false
+    @State private var expiresOn = Calendar.current.date(byAdding: .year, value: 2, to: .now) ?? .now
     @State private var confirmingDelete = false
 
     init(editing certification: Certification? = nil) {
@@ -68,6 +70,14 @@ struct CertificationEditor: View {
                         DatePicker("Issued", selection: $issuedOn, in: ...Date.now, displayedComponents: .date)
                     }
                 }
+                Section {
+                    Toggle("Expires", isOn: $expires.animation())
+                    if expires {
+                        DatePicker("Expires on", selection: $expiresOn, displayedComponents: .date)
+                    }
+                } footer: {
+                    Text("For cards that need renewing, like first aid, oxygen provider or instructor ratings. You'll get a reminder before it runs out.")
+                }
                 if original != nil {
                     Section {
                         Button("Delete Certification", role: .destructive) { confirmingDelete = true }
@@ -102,6 +112,8 @@ struct CertificationEditor: View {
         number = original.number
         hasDate = original.issuedOn != nil
         issuedOn = original.issuedOn ?? .now
+        expires = original.expiresOn != nil
+        if let date = original.expiresOn { expiresOn = date }
     }
 
     private func save() {
@@ -110,9 +122,12 @@ struct CertificationEditor: View {
             id: original?.id ?? UUID(),
             course: TrainingCourse(agency: agency, agencyName: agency == .other ? trimmedAgency : nil, name: course.trimmingCharacters(in: .whitespaces)),
             number: number.trimmingCharacters(in: .whitespaces),
-            issuedOn: hasDate ? issuedOn : nil
+            issuedOn: hasDate ? issuedOn : nil,
+            expiresOn: expires ? expiresOn : nil
         )
         env.diver.upsert(certification)
+        GearReminderScheduler.reschedule(env: env)
+        if expires { Task { await GearReminderScheduler.requestPermission() } }
         dismiss()
     }
 }

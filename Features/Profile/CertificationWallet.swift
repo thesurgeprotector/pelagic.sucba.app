@@ -51,10 +51,15 @@ struct CertificationCard: View {
             HStack(alignment: .top) {
                 AgencyBadge(name: agencyLabel)
                 Spacer()
-                if let date = certification.issuedOn {
-                    Text(date.formatted(.dateTime.month(.abbreviated).year()))
-                        .font(.footnote.weight(.medium))
-                        .foregroundStyle(.white.opacity(0.85))
+                VStack(alignment: .trailing, spacing: 4) {
+                    if let date = certification.issuedOn {
+                        Text(date.formatted(.dateTime.month(.abbreviated).year()))
+                            .font(.footnote.weight(.medium))
+                            .foregroundStyle(.white.opacity(0.85))
+                    }
+                    if let expires = certification.expiresOn {
+                        ExpiryPill(date: expires, state: CertificationExpiry.state(of: certification) ?? .ok)
+                    }
                 }
             }
             Spacer(minLength: 12)
@@ -75,6 +80,30 @@ struct CertificationCard: View {
         .background(AgencyBadge.color(for: agencyLabel).gradient, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(.white.opacity(0.15)))
         .shadow(color: .black.opacity(0.18), radius: 6, y: 3)
+    }
+}
+
+/// "Expires Mar 2027" on a card; orange when soon, red once expired.
+private struct ExpiryPill: View {
+    let date: Date
+    let state: GearMaintenance.State
+
+    var body: some View {
+        let month = date.formatted(.dateTime.month(.abbreviated).year())
+        Text(state == .due ? String(localized: "Expired \(month)") : String(localized: "Expires \(month)"))
+            .font(.caption2.weight(.bold))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .foregroundStyle(.white)
+            .background(background, in: Capsule())
+    }
+
+    private var background: Color {
+        switch state {
+        case .ok: .white.opacity(0.22)
+        case .dueSoon: .orange
+        case .due: .red
+        }
     }
 }
 

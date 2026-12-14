@@ -10,6 +10,8 @@ struct GearLockerView: View {
     @State private var dives: [DiveLog] = []
     @State private var loadError: String?
     @State private var adding: GearLockerItem?
+    @State private var showingSettings = false
+    @State private var editingCertification: Certification?
 
     private var access: FeatureAccess { env.entitlements.access(to: .gearLocker) }
     private var usage: [UUID: Int] { GearLockerItem.diveCounts(in: dives, locker: items ?? []) }
@@ -24,6 +26,9 @@ struct GearLockerView: View {
                     }
                 }
                 .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Gear Settings", systemImage: "gearshape") { showingSettings = true }
+                    }
                     ToolbarItem(placement: .topBarTrailing) { ProfileButton() }
                     if access.canEdit {
                         ToolbarItem(placement: .primaryAction) {
@@ -31,6 +36,8 @@ struct GearLockerView: View {
                         }
                     }
                 }
+                .sheet(isPresented: $showingSettings) { GearSettingsView() }
+                .sheet(item: $editingCertification) { CertificationEditor(editing: $0) }
                 .sheet(item: $adding) { item in
                     NavigationStack {
                         GearEditor(item: item, isNew: true, dives: dives, locker: items ?? [], onSave: save)
@@ -71,11 +78,16 @@ struct GearLockerView: View {
 
     private func list(_ items: [GearLockerItem]) -> some View {
         List {
-            let reminders = GearMaintenance.reminders(items: items, dives: dives)
-            if !reminders.isEmpty {
+            let reminders = GearAlerts.reminders(items: items, dives: dives, settings: env.preferences.gear)
+            let certifications = GearAlerts.certifications(env.diver.profile.certifications, settings: env.preferences.gear)
+            if !reminders.isEmpty || !certifications.isEmpty {
                 Section("Needs Attention") {
                     ForEach(reminders) { reminder in
                         NavigationLink(value: reminder.item.id) { ReminderRow(reminder: reminder) }
+                    }
+                    ForEach(certifications) { alert in
+                        Button { editingCertification = alert.certification } label: { CertificationAlertRow(alert: alert) }
+                            .foregroundStyle(.primary)
                     }
                 }
             }
@@ -182,7 +194,7 @@ struct GearLockerView: View {
             items = loaded
             dives = try env.dives.allDives()
             loadError = nil
-            GearReminderScheduler.reschedule(items: loaded)
+            GearReminderScheduler.reschedule(items: loaded, certifications: env.diver.profile.certifications, settings: env.preferences.gear)
         } catch {
             loadError = error.localizedDescription
         }
@@ -272,6 +284,25 @@ private struct ReminderRow: View {
                 parts.append(due < .now ? String(localized: "due since \(due.formatted(date: .abbreviated, time: .omitted))") : String(localized: "due \(due.formatted(date: .abbreviated, time: .omitted))"))
             }
             return parts.joined(separator: " · ")
+        }
+    }
+}
+
+/// A certification expiring or expired, under Needs Attention.
+private struct CertificationAlertRow: View {
+    let alert: CertificationExpiry.Alert
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: alert.state == .due ? "exclamationmark.circle.fill" : "person.text.rectangle")
+                .font(.title3)
+                .foregroundStyle(alert.state == .due ? .red : .orange)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(alert.certification.course.displayName).font(.body.weight(.medium))
+                let date = alert.expiresOn.formatted(date: .abbreviated, time: .omitted)
+                Text(alert.state == .due ? String(localized: "Certification expired \(date)") : String(localized: "Certification expires \(date)"))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
         }
     }
 }

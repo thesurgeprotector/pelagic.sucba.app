@@ -184,6 +184,9 @@ struct GearEditor: View {
             } footer: {
                 Text(divesFooter)
             }
+            if !isNew, env.preferences.gear.showsUsageStats {
+                UsageSection(stats: GearUsage.stats(for: item, dives: dives, locker: lockerWithItem), units: units)
+            }
             WarrantySection(item: $item)
             MaintenanceSection(item: $item, dives: dives, locker: locker)
             PurchasedFromSection(shop: $item.specs.purchasedFrom, savedShops: env.diver.profile.shops)
@@ -358,6 +361,12 @@ private struct MaintenanceSection: View {
             }
             .onDelete { item.maintenance.remove(atOffsets: $0) }
             Button("Add a Reminder", systemImage: "plus") { addingTask = true }
+            if item.kind == .tank {
+                // Tank alerts need these two; offer them back if removed.
+                ForEach(GearMaintenance.suggestedTasks(for: .tank).filter { task in !item.maintenance.contains { $0.resolvedRole == task.role } }) { task in
+                    Button("Add \(task.title)", systemImage: "plus") { item.maintenance.append(task) }
+                }
+            }
             let suggested = GearMaintenance.suggestedTasks(for: item.kind)
             if !suggested.isEmpty, item.maintenance.map(\.title) != suggested.map(\.title) {
                 Button("Use the Suggested Schedule", systemImage: "wand.and.stars") {
@@ -370,7 +379,7 @@ private struct MaintenanceSection: View {
             Text("Suggested schedules are a starting point. Check your gear's manual and local rules; tank inspection and hydrostatic test intervals differ by country.")
         }
         .sheet(isPresented: $addingTask) {
-            TaskEditor { item.maintenance.append($0) }
+            TaskEditor(templates: GearMaintenance.optionalTasks(for: item.kind).filter { t in !item.maintenance.contains { $0.title == t.title } }) { item.maintenance.append($0) }
         }
     }
 }
@@ -388,9 +397,16 @@ private struct MaintenanceRow: View {
             }
             Text(interval).font(.caption).foregroundStyle(.secondary)
             HStack {
-                Text(task.lastDone.map { String(localized: "Last done \($0.formatted(date: .abbreviated, time: .omitted))") } ?? String(localized: "Not done yet"))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                // A date can be set back, e.g. the hydro test date stamped on a tank.
+                if let done = task.lastDone {
+                    DatePicker("Last done", selection: Binding(get: { done }, set: { task.lastDone = $0 }), in: ...Date.now, displayedComponents: .date)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("Not done yet")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                 Spacer()
                 Button("Done Today") { task.lastDone = .now }
                     .font(.caption.weight(.semibold))
@@ -446,6 +462,8 @@ struct StatusText: View {
 
 /// A new reminder: a name and how often.
 private struct TaskEditor: View {
+    /// Common reminders for this kind of gear, one tap to fill in.
+    var templates: [MaintenanceTask] = []
     let add: (MaintenanceTask) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var title = ""
@@ -457,6 +475,30 @@ private struct TaskEditor: View {
     var body: some View {
         NavigationStack {
             Form {
+                if !templates.isEmpty {
+                    Section {
+                        ForEach(templates) { template in
+                            Button {
+                                title = template.title
+                                byMonths = template.intervalMonths != nil
+                                months = template.intervalMonths ?? months
+                                byDives = template.intervalDives != nil
+                                diveCount = template.intervalDives ?? diveCount
+                            } label: {
+                                HStack {
+                                    Text(template.title)
+                                    Spacer()
+                                    if title == template.title { Image(systemName: "checkmark").foregroundStyle(.tint) }
+                                }
+                            }
+                            .foregroundStyle(.primary)
+                        }
+                    } header: {
+                        Text("Common Reminders")
+                    } footer: {
+                        Text("How often is only a starting point we picked, not the maker's figure. Set it from your gear's manual.")
+                    }
+                }
                 TextField("What, e.g. Service", text: $title)
                 Section("How often") {
                     Toggle("By time", isOn: $byMonths)
@@ -596,4 +638,41 @@ private struct TaskEditor: View {
     }
     .environment(AppEnvironment.preview())
     .preferredColorScheme(.dark)
+}
+
+/// How much the item has been used (Serge, 2026-12-14). Kit gear counts
+/// the dives of what it's kept with.
+private struct UsageSection: View {
+    let stats: GearUsage.Stats
+    let units: UnitPreferences
+
+    var body: some View {
+        Section("Usage") {
+            if stats.dives == 0 {
+                Text("Not on any dives yet.").foregroundStyle(.secondary)
+            } else {
+                LabeledContent("Dives", value: stats.dives.formatted())
+                if stats.totalSeconds > 0 {
+                    LabeledContent("Time underwater", value: Formatting.duration(stats.totalSeconds))
+                }
+                if let average = stats.averageSeconds {
+                    LabeledContent("Average dive", value: Formatting.duration(average))
+                }
+                if let deepest = stats.deepestMeters {
+                    LabeledContent("Deepest dive", value: Formatting.measure(deepest, .length, units))
+                }
+                LabeledContent("Dives this year", value: stats.divesThisYear.formatted())
+                if stats.sites > 0 {
+                    LabeledContent("Dive sites", value: stats.sites.formatted())
+                }
+                if let first = stats.firstUsed {
+                    LabeledContent("First used", value: first.formatted(date: .abbreviated, time: .omitted))
+                }
+                if let last = stats.lastUsed {
+                    LabeledContent("Last used", value: last.formatted(date: .abbreviated, time: .omitted))
+                }
+            }
+        }
+    }
+
 }
