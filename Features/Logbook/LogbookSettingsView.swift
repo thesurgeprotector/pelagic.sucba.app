@@ -104,6 +104,12 @@ struct LogbookSettingsView: View {
                 ConditionsSettingsSection()
 
                 Section {
+                    NavigationLink("Automatic Details") { AutomationSettingsView() }
+                } footer: {
+                    Text("Dive numbers, surface interval, gas and SAC, night and dawn tags, moon, tide and likely species. Switch each on or off.")
+                }
+
+                Section {
                     NavigationLink("Backup and Restore") { BackupView() }
                 } footer: {
                     Text("Save all your dives and gear in one file, or move them to a new device.")

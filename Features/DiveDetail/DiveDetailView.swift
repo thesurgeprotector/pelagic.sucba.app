@@ -51,7 +51,7 @@ struct DiveDetailView: View {
                 phase = .missing
                 return
             }
-            phase = .loaded(dive: dive, number: try env.dives.numbers()[dive.id], all: try env.dives.allDives())
+            phase = .loaded(dive: dive, number: try env.dives.numbers(automatic: env.preferences.logAutomation.diveNumbers)[dive.id], all: try env.dives.allDives())
         } catch {
             phase = .failed(error.localizedDescription)
         }
@@ -77,6 +77,18 @@ private struct DivePage: View {
 
     private var units: UnitPreferences { env.preferences.units }
     private var otherDives: [DiveLog] { allDives.filter { $0.id != dive.id } }
+    private var automation: LogAutomationSettings { env.preferences.logAutomation }
+
+    /// Sun, moon and tide. Sun and moon are worked out fresh, so they are
+    /// Pro (conditions); a tide already looked up stays visible either way.
+    private var sky: DiveSky? {
+        var settings = automation
+        if !env.entitlements.access(to: .conditions).canEdit {
+            settings.sunTags = false
+            settings.moonPhase = false
+        }
+        return DiveSky.make(for: dive, settings: settings)
+    }
 
     var body: some View {
         ScrollView {
@@ -144,7 +156,7 @@ private struct DivePage: View {
     private func card(_ card: DivePageLayout.Card) -> some View {
         switch card {
         case .stats:
-            DiveStatsGrid(dive: dive, stats: env.preferences.divePage.stats, units: units, surfaceInterval: SurfaceInterval.seconds(for: dive, in: allDives))
+            DiveStatsGrid(dive: dive, stats: env.preferences.divePage.stats, units: units, surfaceInterval: SurfaceInterval.seconds(for: dive, in: allDives, automatic: automation.surfaceInterval), showsConsumption: automation.gasConsumption)
         case .profile:
             if let profile = DiveProfile.make(for: dive) {
                 DiveProfileCard(
@@ -159,7 +171,7 @@ private struct DivePage: View {
                 AddCard(title: "Add depth and time for a profile", systemImage: "chart.xyaxis.line") { edit(.details) }
             }
         case .gas:
-            GasCard(dive: dive, units: units) { edit(.gas) }
+            GasCard(dive: dive, units: units, showsGasUsed: automation.gasConsumption) { edit(.gas) }
         case .gear:
             if dive.gear == DiveGear() {
                 AddCard(title: "Add gear", systemImage: "backpack") { edit(.gear) }
@@ -169,11 +181,11 @@ private struct DivePage: View {
         case .diveType:
             DetailsCard(dive: dive, units: units) { edit(.details) }
         case .conditions:
-            ConditionsCard(environment: dive.environment, units: units, timeZone: dive.timeZone) { edit(.environment) }
+            ConditionsCard(environment: dive.environment, units: units, timeZone: dive.timeZone, sky: sky) { edit(.environment) }
         case .photos:
             DivePhotosCard(dive: dive, access: env.entitlements.access(to: .photos), store: env.photos, save: save)
         case .species:
-            DiveSpeciesCard(dive: dive, otherDives: otherDives, save: save)
+            DiveSpeciesCard(dive: dive, otherDives: otherDives, showsLikely: automation.likelySpecies, save: save)
         case .buddies:
             if dive.people == DivePeople() {
                 AddCard(title: "Add buddies", systemImage: "person.2") { edit(.people) }

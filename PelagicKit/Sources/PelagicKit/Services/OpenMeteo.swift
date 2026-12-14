@@ -55,10 +55,12 @@ public enum OpenMeteo {
         return url(base, c, hour, variables: weatherVariables, extra: [.init(name: "wind_speed_unit", value: "ms")], apiKey: apiKey)
     }
 
+    /// Covers the day before to the day after, so the tide's highs and lows
+    /// around the dive are in the answer.
     public static func seaRequest(at c: Coordinate, hour: Date, model: String? = nil, apiKey: String? = nil) -> URL {
         var extra: [URLQueryItem] = [.init(name: "cell_selection", value: "sea")]
         if let model { extra.append(.init(name: "models", value: model)) }
-        return url(marineURL, c, hour, variables: seaVariables, extra: extra, apiKey: apiKey)
+        return url(marineURL, c, hour, variables: seaVariables, extra: extra, apiKey: apiKey, daysAround: 1)
     }
 
     // MARK: Answers
@@ -86,9 +88,22 @@ public enum OpenMeteo {
         return Hour(values: values)
     }
 
+    /// Every hour's value of one variable, oldest first. Missing values
+    /// (null) are left out.
+    public static func series(_ name: String, in data: Data) throws -> [TideStage.Sample] {
+        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { throw ConditionsError.badResponse }
+        if json["error"] as? Bool == true { throw ConditionsError.server(json["reason"] as? String ?? "") }
+        guard let hourly = json["hourly"] as? [String: Any], let times = hourly["time"] as? [NSNumber] else { throw ConditionsError.badResponse }
+        guard let column = hourly[name] as? [Any] else { return [] }
+        return zip(times, column).compactMap { time, value in
+            guard let number = value as? NSNumber else { return nil }
+            return TideStage.Sample(time: Date(timeIntervalSince1970: time.doubleValue), meters: number.doubleValue)
+        }
+    }
+
     /// Combines an air answer and a sea answer into stored readings. Ocean
     /// current comes in km/h and is stored in m/s.
-    public static func conditions(weather: Hour, sea: Hour, coordinate: Coordinate, hour: Date, fetchedAt: Date = .now) -> MeasuredConditions {
+    public static func conditions(weather: Hour, sea: Hour, coordinate: Coordinate, hour: Date, tide: TideStage? = nil, fetchedAt: Date = .now) -> MeasuredConditions {
         MeasuredConditions(
             time: hour,
             coordinate: coordinate,
@@ -110,20 +125,21 @@ public enum OpenMeteo {
             swellDirectionDegrees: sea["swell_wave_direction"],
             currentSpeedMetersPerSecond: sea["ocean_current_velocity"].map { $0 / 3.6 },
             currentDirectionDegrees: sea["ocean_current_direction"],
-            seaLevelMeters: sea["sea_level_height_msl"]
+            seaLevelMeters: sea["sea_level_height_msl"],
+            tide: tide
         )
     }
 
     // MARK: Private
 
-    private static func url(_ base: URL, _ c: Coordinate, _ hour: Date, variables: [String], extra: [URLQueryItem], apiKey: String?) -> URL {
-        let date = Self.day(hour)
+    private static func url(_ base: URL, _ c: Coordinate, _ hour: Date, variables: [String], extra: [URLQueryItem], apiKey: String?, daysAround: Int = 0) -> URL {
+        let around = TimeInterval(daysAround * 86_400)
         var items: [URLQueryItem] = [
             .init(name: "latitude", value: String(format: "%.4f", c.latitude)),
             .init(name: "longitude", value: String(format: "%.4f", c.longitude)),
             .init(name: "hourly", value: variables.joined(separator: ",")),
-            .init(name: "start_date", value: date),
-            .init(name: "end_date", value: date),
+            .init(name: "start_date", value: Self.day(hour.addingTimeInterval(-around))),
+            .init(name: "end_date", value: Self.day(hour.addingTimeInterval(around))),
             .init(name: "timeformat", value: "unixtime"),
         ] + extra
         if let apiKey, !apiKey.isEmpty { items.append(.init(name: "apikey", value: apiKey)) }
@@ -158,8 +174,11 @@ public struct OpenMeteoProvider: ConditionsProvider {
     public func conditions(at coordinate: Coordinate, hour: Date, includeSea: Bool) async throws -> MeasuredConditions {
         async let weatherData = fetch(OpenMeteo.weatherRequest(at: coordinate, hour: hour, apiKey: apiKey))
         var sea = OpenMeteo.Hour(values: [:])
+        var tide: TideStage?
         if includeSea {
-            sea = try OpenMeteo.hour(hour, in: try await fetch(OpenMeteo.seaRequest(at: coordinate, hour: hour, apiKey: apiKey)))
+            let seaData = try await fetch(OpenMeteo.seaRequest(at: coordinate, hour: hour, apiKey: apiKey))
+            sea = try OpenMeteo.hour(hour, in: seaData)
+            tide = TideStage.at(hour, samples: try OpenMeteo.series("sea_level_height_msl", in: seaData))
             if sea["wave_height"] == nil {
                 // Older dives: the best model starts around 2022; ERA5-Ocean has waves back to 1940.
                 let older = try OpenMeteo.hour(hour, in: try await fetch(OpenMeteo.seaRequest(at: coordinate, hour: hour, model: OpenMeteo.reanalysisSeaModel, apiKey: apiKey)))
@@ -167,6 +186,6 @@ public struct OpenMeteoProvider: ConditionsProvider {
             }
         }
         let weather = try OpenMeteo.hour(hour, in: try await weatherData)
-        return OpenMeteo.conditions(weather: weather, sea: sea, coordinate: coordinate, hour: hour)
+        return OpenMeteo.conditions(weather: weather, sea: sea, coordinate: coordinate, hour: hour, tide: tide)
     }
 }

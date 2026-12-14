@@ -39,6 +39,19 @@ public enum GasConsumption {
         public var sacBarPerMinute: Double
         /// Nil when the tank size is unknown.
         public var rmvLitersPerMinute: Double?
+        /// Pressure used, start minus end, bar.
+        public var usedBar: Double = 0
+        /// Gas breathed at surface pressure, liters. Nil when the tank size is unknown.
+        public var usedLiters: Double?
+    }
+
+    /// Gas breathed at surface pressure, liters: pressure used × water
+    /// capacity (ideal gas, like SAC). Nil when anything is missing or the
+    /// end pressure is higher than the start.
+    public static func gasUsedLiters(startPressureBar: Double, endPressureBar: Double, waterCapacityLiters: Double) -> Double? {
+        let used = startPressureBar - endPressureBar
+        guard used >= 0, waterCapacityLiters > 0 else { return nil }
+        return used * waterCapacityLiters
     }
 
     /// Consumption for a dive, from its first tank. Nil when anything needed
@@ -50,7 +63,9 @@ public enum GasConsumption {
               let avg = dive.details.averageDepthMeters,
               let sac = sac(startPressureBar: start, endPressureBar: end, durationSeconds: duration, averageDepthMeters: avg, water: dive.environment.water ?? .salt)
         else { return nil }
-        let rmv = tank.tank.totalWaterCapacityLiters.flatMap { rmv(sacBarPerMinute: sac, waterCapacityLiters: $0) }
-        return Result(sacBarPerMinute: sac, rmvLitersPerMinute: rmv)
+        let capacity = tank.tank.totalWaterCapacityLiters
+        let rmv = capacity.flatMap { rmv(sacBarPerMinute: sac, waterCapacityLiters: $0) }
+        let used = capacity.flatMap { gasUsedLiters(startPressureBar: start, endPressureBar: end, waterCapacityLiters: $0) }
+        return Result(sacBarPerMinute: sac, rmvLitersPerMinute: rmv, usedBar: start - end, usedLiters: used)
     }
 }

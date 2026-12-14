@@ -188,7 +188,9 @@ public struct DiveDetails: Codable, Sendable, Equatable {
 
 public enum DiveType: String, Codable, Sendable, CaseIterable, Hashable {
     case boat, shore, night, drift, wreck, deep, cave, cavern, reef, wall,
-         muck, ice, altitude, training, photo, freedive, pool
+         muck, ice, altitude, training, photo, freedive, pool,
+         // Tagged from sunrise and sunset (SunTags); the diver can tick them too.
+         dawn, dusk
 }
 
 public struct SafetyStop: Codable, Sendable, Equatable, Hashable {

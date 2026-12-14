@@ -8,6 +8,8 @@ struct DiveSpeciesCard: View {
     let dive: DiveLog
     let otherDives: [DiveLog]
     var database: SpeciesDatabase = .bundled
+    /// Settings > Automatic Details > Likely species.
+    var showsLikely = true
     let save: (DiveLog) -> Void
 
     @State private var newName = ""
@@ -32,6 +34,9 @@ struct DiveSpeciesCard: View {
                         .buttonStyle(.plain)
                     }
                 }
+            }
+            if showsLikely {
+                LikelySpeciesChecklist(dive: dive, otherDives: otherDives, database: database, save: save)
             }
             categoryChips
             addField

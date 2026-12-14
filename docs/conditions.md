@@ -18,6 +18,8 @@ and "Fill Conditions for Past Dives" for the existing logbook. Lookups need a
 connection; a dive saved offline is filled on its next save or the next run.
 Freshwater dives skip the sea lookup (it would return the nearest sea).
 "Copy last dive" copies the diver's own conditions, not the looked-up ones.
+The sea lookup covers the day before and after, for the tide stage (see
+`docs/log-automation.md`).
 
 The rules live in `PelagicKit/Calculations/ConditionsAutofill.swift` and are
 pinned by `PelagicKitTests/Conditions`; other platforms follow those tests.

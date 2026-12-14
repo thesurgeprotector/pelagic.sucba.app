@@ -22,6 +22,8 @@ enum Labels {
         case .photo: String(localized: "Photo")
         case .freedive: String(localized: "Freedive")
         case .pool: String(localized: "Pool")
+        case .dawn: String(localized: "Dawn")
+        case .dusk: String(localized: "Dusk")
         }
     }
 
