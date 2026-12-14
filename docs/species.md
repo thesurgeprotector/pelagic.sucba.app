@@ -54,3 +54,7 @@ Only CC0, CC BY, CC BY-SA and public domain. Non-commercial (NC) licences are ex
 ## Month reports outside the bundled places (2026-12-13)
 
 The bundled list carries month reports only for its own places: Catalina and every registry dive site, 20 km around each. A dive anywhere else looks its species up live when the species page opens (`SpeciesReportsService`): the same iNaturalist histograms and OBIS circle query as `scripts/species/pull-group.py`, for that one species, cached on the device for 30 days and shown from the cache when offline. The life list opens a species at the place it was last logged. Range maps that cross the date line are drawn in one piece (`SpeciesRange.dateLineCut`), and wide ranges are centred on the range rather than on Greenwich.
+
+## Rays (2026-12-14)
+
+111 rays, skates, guitarfish, sawfish and electric rays (iNaturalist Batoidea 448201, WoRMS 368409), pulled with `pull-group.py` for every dive site plus the hand-made Catalina area, then `pull-extra.py` for more photo candidates, descriptions and IUCN statuses. Photos were checked by hand: egg cases, landed, handled and dead animals are left out; 18 rays have no free live photo yet (`needsPhoto`). Renamed species OBIS doesn't know under the new id fall back to WoRMS synonyms (Caliraja inornata, C. rhina). Eleven rays have no English Wikipedia article and seven no IUCN status under their current name; they show none. Myliobatis tenuicaudata has no WoRMS record under that name and is left out.

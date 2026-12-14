@@ -15,9 +15,10 @@ struct SpeciesTests {
 
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 97)
+        #expect(loaded.species.count == 208)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
+        #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
@@ -32,8 +33,13 @@ struct SpeciesTests {
             #expect(profile.id == "worms:\(profile.aphiaID)")
             #expect(!profile.scientificName.isEmpty && !profile.commonName.isEmpty)
             #expect(db.category(id: profile.category) != nil)
-            #expect(profile.iucn != nil)
-            #expect(!profile.description.isEmpty)
+            // Some newly described or renamed rays have no English Wikipedia
+            // article or no IUCN status under their current name yet: they
+            // show none rather than a guess. Sharks and turtles have both.
+            if profile.category != "rays" {
+                #expect(profile.iucn != nil)
+                #expect(!profile.description.isEmpty)
+            }
             #expect(!profile.range.isEmpty)
             // Live photos only, at most three, each credited and licensed;
             // a species without one says why.
@@ -43,6 +49,25 @@ struct SpeciesTests {
                 #expect(["CC0", "CC BY 4.0", "CC BY-SA 4.0", "Public domain"].contains(photo.license))
             }
         }
+    }
+
+    @Test func almostEveryRayHasAStatusAndDescription() {
+        let rays = db.species.filter { $0.category == "rays" }
+        #expect(rays.filter { $0.iucn == nil }.count <= 7)
+        #expect(rays.filter { $0.description.isEmpty }.count <= 11)
+    }
+
+    @Test func raysAtDiveSites() throws {
+        // Catalina in December: Haller's round ray is the most reported.
+        let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
+        let december = SpeciesSiteList.make(area: catalinaArea, category: "rays", month: 12, database: db)
+        #expect(december.entries.first?.profile.commonName == "Haller's round ray")
+        // Barracuda Point, Sipadan: bluespotted fantail ray tops the list.
+        let sipadan = try #require(db.areas.first { $0.id == "6bb99db3-821d-56ca-b390-9c56b254f8d5" })
+        let list = SpeciesSiteList.make(area: sipadan, category: "rays", month: 12, database: db)
+        #expect(list.entries.first?.profile.commonName == "Bluespotted fantail ray")
+        #expect(db.findSpecies("manta").map(\.commonName).contains("Reef manta ray"))
+        #expect(db.findSpecies("bat ray").first?.scientificName == "Myliobatis californica")
     }
 
     @Test func noNonCommercialLicences() {
