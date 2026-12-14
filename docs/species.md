@@ -5,7 +5,7 @@ Decision record for the species list, species pages and life list (December 2026
 ## What the diver sees
 
 - On a dive, the Species card shows one chip per group (Sharks, Rays, Fish, Sea Turtles…). Groups with reports at the dive's place come first.
-- Picking a group opens the **top 5** species reported at the dive's place in the dive's month (`SpeciesSiteList`). Each row shows "Likely" or "Unlikely" and the report count; the info button opens the species page.
+- Picking a group opens the **top 5** species reported at the dive's place in the dive's month (`SpeciesSiteList`). Each row shows "Likely", "Possible" or "Unlikely" and the report count; the info button opens the species page.
 - Typing a name searches the bundled list (common, other and Latin names). A name that isn't there can be added **by hand**, with "Submit species for public record" (on by default). Those sightings go to the review queue below.
 - The species page has up to 3 credited photos of live animals, common and Latin names with authority, group / order / family, IUCN status, a short description, a range map in three shades (red common, light orange reported, light yellow rare), and a month chart of reports near the place with only the current month's letter highlighted.
 - Profile > Life List lists every species logged, grouped, newest first sighting first.
@@ -13,7 +13,7 @@ Decision record for the species list, species pages and life list (December 2026
 ## Rules (Serge, 2026-12-12)
 
 - Fallback for the top 5, "thin" meaning under 10 reports for the month in that group: 1 confirmed (research-grade) sightings → 2 plus unconfirmed sightings and the diver's own logs → 3 plus survey records → 4 the whole year.
-- "Likely in the area this month" = the place is inside the reported or common range (checked within 10 km, since ranges stop at the coast) and the area has at least 3 reports that month. Otherwise "Unlikely".
+- Likelihood (Serge, 2026-12-13), with "in range" meaning any shade of the range map within 10 km (ranges stop at the coast): **Likely** = in range and, this month, 3+ reports of any kind (confirmed, unconfirmed, survey, the diver's own logs) or at least 1 official one (confirmed sighting or survey record). **Possible** = in range otherwise, reported or not. **Unlikely** = outside the range, however it's reported.
 - Never show a dead or caught animal. No live photo = no photo, flagged in `needsPhoto` for a later hand check.
 - Maps never cut off land. No seasonal colours on maps.
 

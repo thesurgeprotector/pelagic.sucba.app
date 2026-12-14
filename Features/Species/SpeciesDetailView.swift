@@ -40,7 +40,7 @@ struct SpeciesDetailView: View {
 
     private var likelihood: Likelihood? {
         guard let point = place ?? area?.center else { return nil }
-        return Likelihood.at(point, profile: profile, monthReports: reports?.total(month: month) ?? 0)
+        return Likelihood.at(point, profile: profile, month: month, reports: reports)
     }
 
     var body: some View {

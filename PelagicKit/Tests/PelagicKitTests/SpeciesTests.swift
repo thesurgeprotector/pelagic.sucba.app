@@ -161,7 +161,7 @@ struct SpeciesTests {
         #expect(list.entries.first?.profile.id == green)
         // The rest of the top 5 are turtles whose range covers Catalina.
         #expect(list.entries.count == SpeciesSiteList.limit)
-        #expect(list.entries.dropFirst(4).allSatisfy { $0.inRangeOnly && $0.rangeLevel != nil && $0.likelihood == .unlikely })
+        #expect(list.entries.dropFirst(4).allSatisfy { $0.inRangeOnly && $0.rangeLevel != nil && $0.likelihood == .possible })
     }
 
     @Test func registrySiteUsesItsOwnReports() throws {
@@ -208,13 +208,36 @@ struct SpeciesTests {
 
     // MARK: Likely
 
-    @Test func likelyNeedsRangeAndThreeReportsThisMonth() throws {
+    @Test func likelihoodFollowsRangeAndThisMonthsReports() throws {
+        let horn = try #require(db.profile(id: self.horn))
+        func reports(sightings: Int = 0, unconfirmed: Int = 0, survey: Int = 0) -> AreaSpeciesReports {
+            var r = AreaSpeciesReports(species: horn.id)
+            r.sightings[11] = sightings; r.unconfirmed[11] = unconfirmed; r.survey[11] = survey
+            return r
+        }
+        // In range: one official report (confirmed or survey) is enough...
+        #expect(Likelihood.at(catalina, profile: horn, month: 12, reports: reports(sightings: 1)) == .likely)
+        #expect(Likelihood.at(catalina, profile: horn, month: 12, reports: reports(survey: 1)) == .likely)
+        // ...or three of any kind, the diver's own logs included.
+        #expect(Likelihood.at(catalina, profile: horn, month: 12, reports: reports(unconfirmed: 3)) == .likely)
+        #expect(Likelihood.at(catalina, profile: horn, month: 12, reports: reports(unconfirmed: 2), ownReports: 1) == .likely)
+        // Otherwise possible, reported or not; other months don't count.
+        #expect(Likelihood.at(catalina, profile: horn, month: 12, reports: reports(unconfirmed: 2)) == .possible)
+        #expect(Likelihood.at(catalina, profile: horn, month: 12, reports: nil) == .possible)
+        #expect(Likelihood.at(catalina, profile: horn, month: 11, reports: reports(sightings: 9)) == .possible)
+        // Outside the range: unlikely, however it's reported.
+        #expect(Likelihood.at(Coordinate(latitude: 60, longitude: -40), profile: horn, month: 12, reports: reports(sightings: 50)) == .unlikely)
+    }
+
+    @Test func siteListLikelihoods() {
         let list = SpeciesSiteList.make(area: area, category: "sharks", month: 12, database: db)
-        #expect(list.entries.map(\.likelihood) == [.likely, .unlikely, .unlikely, .unlikely, .unlikely])
-        let turtle = try #require(db.profile(id: green))
-        #expect(Likelihood.at(catalina, profile: turtle, monthReports: 6) == .likely)
-        // Far outside the range: never likely.
-        #expect(Likelihood.at(Coordinate(latitude: 60, longitude: -40), profile: try #require(db.profile(id: horn)), monthReports: 50) == .unlikely)
+        for entry in list.entries {
+            let expected = Likelihood.at(catalina, profile: entry.profile, month: 12, reports: area.reports(for: entry.profile.id))
+            #expect(entry.likelihood == expected)
+        }
+        // Species added only because the range covers the place are possible.
+        let turtles = SpeciesSiteList.make(area: area, category: "turtles", month: 12, database: db)
+        #expect(turtles.entries.filter(\.inRangeOnly).allSatisfy { $0.likelihood == .possible })
     }
 
     @Test func pointInPolygonWithHole() {

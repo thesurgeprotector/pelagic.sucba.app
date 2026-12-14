@@ -106,7 +106,7 @@ struct SpeciesPickerSheet: View {
             Section("Results") {
                 ForEach(results) { profile in
                     let reports = area?.reports(for: profile.id)
-                    row(profile, count: nil, likelihood: point.map { Likelihood.at($0, profile: profile, monthReports: reports?.total(month: month) ?? 0) })
+                    row(profile, count: nil, likelihood: point.map { Likelihood.at($0, profile: profile, month: month, reports: reports) })
                 }
             }
         }

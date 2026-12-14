@@ -97,7 +97,7 @@ public struct SpeciesSiteList: Sendable, Equatable {
             let count = ranking[row.species] ?? 0
             guard count > 0 else { return nil }
             return Entry(profile: profile, count: count, monthCount: monthCount, yearCount: row.yearTotal + ownYear(row.species),
-                         likelihood: Likelihood.at(point, profile: profile, monthReports: monthCount),
+                         likelihood: Likelihood.at(point, profile: profile, month: i + 1, reports: row, ownReports: own(row.species)),
                          rangeLevel: profile.range.level(near: point))
         }
         .sorted { a, b in
@@ -112,7 +112,7 @@ public struct SpeciesSiteList: Sendable, Equatable {
                 .filter { $0.category == category && !listed.contains($0.id) }
                 .compactMap { profile -> Entry? in
                     guard let level = profile.range.level(near: point) else { return nil }
-                    return Entry(profile: profile, count: 0, monthCount: 0, yearCount: 0, likelihood: .unlikely, rangeLevel: level)
+                    return Entry(profile: profile, count: 0, monthCount: 0, yearCount: 0, likelihood: .possible, rangeLevel: level)
                 }
                 .sorted { a, b in
                     let ra = a.rangeLevel.map(SpeciesRange.rank) ?? -1, rb = b.rangeLevel.map(SpeciesRange.rank) ?? -1
@@ -124,25 +124,45 @@ public struct SpeciesSiteList: Sendable, Equatable {
     }
 }
 
-/// "Likely in the area this month" or not (Serge, 2026-12-12): likely when
-/// the place is inside the species' reported range (Reported or Commonly
-/// reported) and the area has at least 3 reports of it this month.
-public enum Likelihood: String, Sendable, Equatable {
+/// How likely a species is at a place this month (Serge, 2026-12-13):
+///
+/// * Likely: inside its range, with 3 or more reports of any kind this
+///   month (confirmed or unconfirmed sightings, survey records, the
+///   diver's own logs), or at least 1 official one (a confirmed sighting
+///   or a survey record).
+/// * Possible: inside its range otherwise, reported here or not.
+/// * Unlikely: outside its range, however it's reported.
+///
+/// "Inside its range" means any shade of the range map, within 10 km.
+public enum Likelihood: String, Sendable, Equatable, CaseIterable {
     case likely
+    case possible
     case unlikely
 
     public static let minimumMonthReports = 3
 
-    public static func at(_ point: Coordinate, profile: SpeciesProfile, monthReports: Int) -> Likelihood {
-        let level = profile.range.level(near: point)
-        let inRange = level == .seen || level == .common
-        return inRange && monthReports >= minimumMonthReports ? .likely : .unlikely
+    public static func at(_ point: Coordinate, profile: SpeciesProfile, month: Int, reports: AreaSpeciesReports?, ownReports: Int = 0) -> Likelihood {
+        guard profile.range.level(near: point) != nil else { return .unlikely }
+        let i = month - 1
+        guard (0..<12).contains(i) else { return .possible }
+        let official = reports.map { $0.sightings[i] + $0.survey[i] } ?? 0
+        let all = (reports?.total(month: month) ?? 0) + ownReports
+        return official >= 1 || all >= minimumMonthReports ? .likely : .possible
     }
 
     public var label: String {
         switch self {
         case .likely: "Likely in the area this month"
-        case .unlikely: "Unlikely in the area this month"
+        case .possible: "Possible in the area this month"
+        case .unlikely: "Unlikely in the area"
+        }
+    }
+
+    public var shortLabel: String {
+        switch self {
+        case .likely: "Likely"
+        case .possible: "Possible"
+        case .unlikely: "Unlikely"
         }
     }
 }

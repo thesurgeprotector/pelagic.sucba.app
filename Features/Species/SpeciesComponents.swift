@@ -62,18 +62,26 @@ struct IUCNBadge: View {
     }
 }
 
-/// "Likely in the area this month" / "Unlikely…".
+/// "Likely", "Possible" or "Unlikely" in the area this month.
 struct LikelihoodBadge: View {
     let likelihood: Likelihood
     var compact = false
 
     var body: some View {
-        Text(compact ? (likelihood == .likely ? "Likely" : "Unlikely") : likelihood.label)
+        Text(compact ? likelihood.shortLabel : likelihood.label)
             .font(.caption.weight(.semibold))
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
-            .background(likelihood == .likely ? Color.rangeCommon : Color.rangeRare, in: Capsule())
+            .background(background, in: Capsule())
             .foregroundStyle(likelihood == .likely ? Color.white : Color.black)
+    }
+
+    private var background: Color {
+        switch likelihood {
+        case .likely: .rangeCommon
+        case .possible: .rangeSeen
+        case .unlikely: .rangeRare
+        }
     }
 }
 
@@ -492,8 +500,7 @@ extension SpeciesDatabase {
 #Preview("Badges") {
     VStack(alignment: .leading, spacing: 10) {
         ForEach(IUCNStatus.allCases, id: \.self) { IUCNBadge(status: $0) }
-        LikelihoodBadge(likelihood: .likely)
-        LikelihoodBadge(likelihood: .unlikely)
+        ForEach(Likelihood.allCases, id: \.self) { LikelihoodBadge(likelihood: $0) }
     }
     .padding()
 }
