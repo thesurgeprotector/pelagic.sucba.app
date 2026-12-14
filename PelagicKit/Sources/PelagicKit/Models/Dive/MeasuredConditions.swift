@@ -48,6 +48,17 @@ public struct MeasuredConditions: Codable, Sendable, Equatable {
     /// Sea level against global mean sea level, tides included, meters.
     /// Not a chart datum: compare it only with other hours at the same place.
     public var seaLevelMeters: Double?
+    /// High, low, rising or falling, from the sea levels around the hour.
+    public var tide: TideStage?
+    /// Which version of the lookup filled these readings. Nil means the
+    /// first version (before tides). Older readings are looked up again.
+    public var lookupVersion: Int?
+
+    /// 2: sea levels for the day before and after too, for the tide stage.
+    public static let currentLookupVersion = 2
+
+    /// Whether these readings come from the current lookup.
+    public var isCurrentLookup: Bool { (lookupVersion ?? 1) >= Self.currentLookupVersion }
 
     public init(
         time: Date,
@@ -70,7 +81,9 @@ public struct MeasuredConditions: Codable, Sendable, Equatable {
         swellDirectionDegrees: Double? = nil,
         currentSpeedMetersPerSecond: Double? = nil,
         currentDirectionDegrees: Double? = nil,
-        seaLevelMeters: Double? = nil
+        seaLevelMeters: Double? = nil,
+        tide: TideStage? = nil,
+        lookupVersion: Int? = MeasuredConditions.currentLookupVersion
     ) {
         self.time = time
         self.coordinate = coordinate
@@ -93,6 +106,8 @@ public struct MeasuredConditions: Codable, Sendable, Equatable {
         self.currentSpeedMetersPerSecond = currentSpeedMetersPerSecond
         self.currentDirectionDegrees = currentDirectionDegrees
         self.seaLevelMeters = seaLevelMeters
+        self.tide = tide
+        self.lookupVersion = lookupVersion
     }
 
     /// True when the lookup found nothing at all (e.g. a point no source covers).

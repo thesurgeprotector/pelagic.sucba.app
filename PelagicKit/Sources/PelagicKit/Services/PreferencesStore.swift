@@ -27,6 +27,7 @@ public final class PreferencesStore {
         static let mapLayers = "map.layers"
         static let mapViewport = "map.viewport"
         static let autoFillConditions = "conditions.autoFill"
+        static let logAutomation = "log.automation"
     }
 
     public var units: UnitPreferences {
@@ -91,6 +92,12 @@ public final class PreferencesStore {
         didSet { defaults.set(autoFillConditions, forKey: Key.autoFillConditions) }
     }
 
+    /// Details the app works out for each dive (numbers, surface interval,
+    /// gas, sun tags, moon, tide, likely species), each switchable.
+    public var logAutomation: LogAutomationSettings {
+        didSet { defaults.set(try? JSONEncoder().encode(logAutomation), forKey: Key.logAutomation) }
+    }
+
     /// Reads saved settings, or picks units from the region on first launch.
     /// A single "metric or imperial" choice from an earlier version is kept.
     public init(defaults: UserDefaults = .standard, locale: Locale = .current) {
@@ -123,6 +130,7 @@ public final class PreferencesStore {
         self.mapLayers = defaults.data(forKey: Key.mapLayers).flatMap { try? JSONDecoder().decode(MapLayers.self, from: $0) } ?? MapLayers()
         self.mapViewport = defaults.data(forKey: Key.mapViewport).flatMap { try? JSONDecoder().decode(MapViewport.self, from: $0) }
         self.autoFillConditions = defaults.object(forKey: Key.autoFillConditions) as? Bool ?? true
+        self.logAutomation = defaults.data(forKey: Key.logAutomation).flatMap { try? JSONDecoder().decode(LogAutomationSettings.self, from: $0) } ?? LogAutomationSettings()
         self.logging = defaults.data(forKey: Key.logging).flatMap { try? JSONDecoder().decode(LoggingDefaults.self, from: $0) } ?? LoggingDefaults()
     }
 }

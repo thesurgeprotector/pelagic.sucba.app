@@ -49,11 +49,14 @@ struct LogDiveView: View {
     @State private var lockerItems: [GearLockerItem] = []
     @State private var pendingLocker: [GearLockerItem] = []
     @State private var copiedFromLast = false
+    /// The dive as it was opened, so sun tags only change when the time or place does.
+    private let original: DiveLog?
 
     init(dive: DiveLog, mode: Mode, focus: LogSection? = nil, onSave: @escaping (DiveLog) -> Void) {
         self.mode = mode
         self.onSave = onSave
         _draft = State(initialValue: dive)
+        original = mode == .edit ? dive : nil
         let initial: Set<LogSection> = if let focus { [focus] } else if mode == .new { [.details] } else { [] }
         _expanded = State(initialValue: initial)
     }
@@ -62,8 +65,17 @@ struct LogDiveView: View {
     private var others: [DiveLog] { history.filter { $0.id != draft.id } }
     private var suggestions: DiveSuggestions { DiveAutofill.suggestions(from: others) }
     private var lastDive: DiveLog? { DiveAutofill.lastDive(before: draft.startTime, in: others) }
-    private var autoNumber: Int {
-        DiveNumbering.number(forNewDiveAt: draft.startTime, among: others.map(DiveNumbering.Entry.init), startingNumber: env.dives.startingNumber)
+    private var automation: LogAutomationSettings { env.preferences.logAutomation }
+    /// Nil when automatic numbering is off in Settings.
+    private var autoNumber: Int? {
+        guard automation.diveNumbers else { return nil }
+        return DiveNumbering.number(forNewDiveAt: draft.startTime, among: others.map(DiveNumbering.Entry.init), startingNumber: env.dives.startingNumber)
+    }
+    private var autoSurfaceInterval: TimeInterval? {
+        guard automation.surfaceInterval else { return nil }
+        var withoutTyped = draft
+        withoutTyped.details.surfaceIntervalOverrideSeconds = nil
+        return SurfaceInterval.seconds(for: withoutTyped, in: others)
     }
 
     var body: some View {
@@ -98,7 +110,7 @@ struct LogDiveView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-                        onSave(savingPendingGear(draft))
+                        onSave(savingPendingGear(withSunTags(draft)))
                         dismiss()
                     }
                     .bold()
@@ -114,8 +126,8 @@ struct LogDiveView: View {
     @ViewBuilder
     private func fields(for section: LogSection) -> some View {
         switch section {
-        case .details: DetailsFields(details: $draft.details, units: units, suggestedTypes: suggestions.diveTypes, defaultStop: env.preferences.logging.safetyStop)
-        case .gas: GasFields(dive: $draft, units: units, suggestions: suggestions)
+        case .details: DetailsFields(details: $draft.details, units: units, suggestedTypes: suggestions.diveTypes, defaultStop: env.preferences.logging.safetyStop, autoSurfaceInterval: autoSurfaceInterval)
+        case .gas: GasFields(dive: $draft, units: units, suggestions: suggestions, showsConsumption: automation.gasConsumption)
         case .tech: TechDivingFields(dive: $draft, units: units, access: env.entitlements.access(to: .techDiving))
         case .environment: EnvironmentFields(environment: $draft.environment, units: units)
         case .gear: GearFields(gear: $draft.gear, units: units, suggestions: suggestions, locker: lockerContext)
@@ -131,6 +143,13 @@ struct LogDiveView: View {
             options[kind] = GearOptions.options(for: kind, locker: lockerItems, dives: others)
         }
         return GearLockerContext(options: options, canSave: env.entitlements.access(to: .gearLocker).canEdit, pending: $pendingLocker)
+    }
+
+    /// Night or early morning tag from the sun at the dive's place (Settings >
+    /// Automatic Details).
+    private func withSunTags(_ dive: DiveLog) -> DiveLog {
+        guard automation.sunTags else { return dive }
+        return SunTags.applying(to: dive, previous: original)
     }
 
     /// Saves gear marked "Save to Gear Locker?" that is still on the dive,
@@ -189,12 +208,13 @@ private struct CopyLastDiveRow: View {
 /// Number, title and date: always visible.
 private struct HeaderFields: View {
     @Binding var draft: DiveLog
-    let autoNumber: Int
+    /// Nil when automatic numbering is off.
+    let autoNumber: Int?
 
     var body: some View {
         Section {
             LabeledContent("Dive number") {
-                TextField(String(autoNumber), value: $draft.manualNumber, format: .number.grouping(.never))
+                TextField(autoNumber.map { String($0) } ?? String(localized: "None"), value: $draft.manualNumber, format: .number.grouping(.never))
                     .keyboardType(.numberPad)
                     .multilineTextAlignment(.trailing)
             }
@@ -202,10 +222,14 @@ private struct HeaderFields: View {
             DatePicker("Entry time", selection: $draft.startTime)
                 .environment(\.timeZone, draft.timeZone)
         } footer: {
-            if draft.manualNumber == nil {
-                Text("Numbered automatically as #\(autoNumber). Type a number to set it yourself.")
+            if let autoNumber {
+                if draft.manualNumber == nil {
+                    Text("Numbered automatically as #\(autoNumber). Type a number to set it yourself.")
+                } else {
+                    Text("Dives after this one count on from #\(draft.manualNumber ?? autoNumber). Clear it to number automatically.")
+                }
             } else {
-                Text("Dives after this one count on from #\(draft.manualNumber ?? autoNumber). Clear it to number automatically.")
+                Text("Automatic dive numbers are off in Settings. Type a number to give this dive one.")
             }
         }
     }

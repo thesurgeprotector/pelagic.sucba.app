@@ -41,7 +41,7 @@ public struct DiveLog: Codable, Sendable, Equatable, Identifiable {
     public var samples: [DiveSample]
     /// Photos attached to the dive (Pro). Image files live in `PhotoStore`.
     public var photos: [DivePhoto]
-    /// Species seen (Pro). Free text until the species catalog arrives.
+    /// Species seen (free). Linked to the species list by `speciesID` when picked from it.
     public var species: [SpeciesSighting]
 
     public init(
@@ -188,7 +188,9 @@ public struct DiveDetails: Codable, Sendable, Equatable {
 
 public enum DiveType: String, Codable, Sendable, CaseIterable, Hashable {
     case boat, shore, night, drift, wreck, deep, cave, cavern, reef, wall,
-         muck, ice, altitude, training, photo, freedive, pool
+         muck, ice, altitude, training, photo, freedive, pool,
+         // Tagged from sunrise and sunset (SunTags); the diver can tick them too.
+         dawn, dusk
 }
 
 public struct SafetyStop: Codable, Sendable, Equatable, Hashable {

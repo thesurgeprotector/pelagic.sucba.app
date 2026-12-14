@@ -40,7 +40,7 @@ public enum ConditionsAutofill {
         case inFuture
         /// Before the archive starts (1940).
         case tooOld
-        /// Already looked up for this place and hour.
+        /// Already looked up for this place and hour by the current lookup.
         case upToDate
     }
 
@@ -50,6 +50,7 @@ public enum ConditionsAutofill {
         if hour > now { return .inFuture }
         if hour < earliestDate { return .tooOld }
         if let measured = dive.environment.measured,
+           measured.isCurrentLookup,
            measured.time == hour,
            DiveSites.distanceMeters(measured.coordinate, coordinate) <= samePlaceMeters {
             return .upToDate

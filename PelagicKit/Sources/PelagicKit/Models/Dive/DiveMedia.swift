@@ -71,21 +71,42 @@ public struct DivePhoto: Codable, Sendable, Equatable, Identifiable, Hashable {
     public var sortDate: Date { takenAt ?? addedAt }
 }
 
-/// A species seen on a dive (Pro). Free-text names for now; the v3 catalog
-/// will link a catalog id on top without changing this record.
+/// A species seen on a dive. Free for everyone (Serge, 2026-12-12).
+/// `name` is what the diver sees; `speciesID` links the species database
+/// when the species came from it.
 public struct SpeciesSighting: Codable, Sendable, Equatable, Identifiable, Hashable {
     public var id: UUID
-    /// Name as the diver typed it, e.g. "Hawksbill turtle".
+    /// Name as shown, e.g. "Horn shark", or as the diver typed it.
     public var name: String
     /// How many were seen, if counted.
     public var count: Int?
     public var note: String
+    /// A `SpeciesProfile` id ("worms:<AphiaID>"), nil for a hand-typed name.
+    public var speciesID: String?
+    /// A hand-entered species the diver sent for review, so the team can
+    /// check it and list it as a public sighting.
+    public var submitForReview: Bool
 
-    public init(id: UUID = UUID(), name: String, count: Int? = nil, note: String = "") {
+    public init(id: UUID = UUID(), name: String, count: Int? = nil, note: String = "", speciesID: String? = nil, submitForReview: Bool = false) {
         self.id = id
         self.name = name
         self.count = count.map { max(1, $0) }
         self.note = note
+        self.speciesID = speciesID
+        self.submitForReview = submitForReview
+    }
+
+    enum CodingKeys: String, CodingKey { case id, name, count, note, speciesID, submitForReview }
+
+    // Older logs have no speciesID or submitForReview.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        name = try c.decode(String.self, forKey: .name)
+        count = try c.decodeIfPresent(Int.self, forKey: .count)
+        note = try c.decodeIfPresent(String.self, forKey: .note) ?? ""
+        speciesID = try c.decodeIfPresent(String.self, forKey: .speciesID)
+        submitForReview = try c.decodeIfPresent(Bool.self, forKey: .submitForReview) ?? false
     }
 }
 
@@ -178,12 +199,12 @@ public enum DiveMediaMatching {
         return 0
     }
 
-    static func fold(_ text: String) -> String {
+    public static func fold(_ text: String) -> String {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil).trimmingCharacters(in: .whitespaces)
     }
 
     /// Whole name or any word starts with the query.
-    static func matches(_ folded: String, _ query: String) -> Bool {
+    public static func matches(_ folded: String, _ query: String) -> Bool {
         folded.hasPrefix(query) || folded.split(whereSeparator: { $0 == " " || $0 == "-" }).contains { $0.hasPrefix(query) }
     }
 }

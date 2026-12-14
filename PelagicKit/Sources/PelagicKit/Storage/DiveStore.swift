@@ -61,12 +61,12 @@ public final class DiveStore {
         return row?.startingNumber ?? DiveNumbering.defaultStartingNumber
     }
 
-    /// Log numbers for every dive, by id.
-    public func numbers() throws -> [UUID: Int] {
+    /// Log numbers for every dive, by id. `automatic` false gives typed numbers only.
+    public func numbers(automatic: Bool = true) throws -> [UUID: Int] {
         let entries = try context.fetch(FetchDescriptor<DiveRecord>()).map {
             DiveNumbering.Entry(id: $0.id, startTime: $0.startTime, manualNumber: $0.manualNumber)
         }
-        return DiveNumbering.numbers(for: entries, startingNumber: startingNumber)
+        return DiveNumbering.numbers(for: entries, startingNumber: startingNumber, automatic: automatic)
     }
 
     // MARK: Writing

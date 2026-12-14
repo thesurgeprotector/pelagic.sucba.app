@@ -10,6 +10,9 @@ struct DetailsFields: View {
     let suggestedTypes: [DiveType]
     /// The diver's own safety stop from Settings, if set.
     var defaultStop: SafetyStop? = nil
+    /// Worked out from the previous dive (Settings > Automatic Details),
+    /// shown until the diver types their own.
+    var autoSurfaceInterval: TimeInterval? = nil
 
     var body: some View {
         MinutesField(title: "Duration", seconds: $details.durationSeconds)
@@ -26,6 +29,11 @@ struct DetailsFields: View {
             MinutesField(title: "Stop time", seconds: stopTime)
         }
         MinutesField(title: "Surface interval", seconds: $details.surfaceIntervalOverrideSeconds)
+        if details.surfaceIntervalOverrideSeconds == nil, let autoSurfaceInterval {
+            Text("Worked out from your previous dive: \(Formatting.surfaceInterval(autoSurfaceInterval)). Type a time to set it yourself.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
     }
 
     private var safetyStopOn: Binding<Bool> {
@@ -81,6 +89,8 @@ struct GasFields: View {
     @Binding var dive: DiveLog
     let units: UnitPreferences
     let suggestions: DiveSuggestions
+    /// Settings > Automatic Details > Gas and SAC.
+    var showsConsumption = true
 
     var body: some View {
         if let setup = suggestions.tankSetup, setup != dive.gas.primary?.setup {
@@ -105,7 +115,9 @@ struct GasFields: View {
         }
         MeasureField(title: "Start pressure", value: tank.startPressureBar, kind: .pressure, units: units, suggestion: suggestions.startPressureBar)
         MeasureField(title: "End pressure", value: tank.endPressureBar, kind: .pressure, units: units)
-        ConsumptionRow(result: GasConsumption.forDive(dive), units: units)
+        if showsConsumption {
+            ConsumptionRow(result: GasConsumption.forDive(dive), units: units)
+        }
     }
 
     /// The first tank, created on first edit.
@@ -183,6 +195,7 @@ struct ConsumptionRow: View {
 
     var body: some View {
         if let result {
+            LabeledContent("Gas used", value: gasUsed(result))
             LabeledContent("SAC", value: "\(Formatting.measure(result.sacBarPerMinute, .pressure, units))/min")
             if let rmv = result.rmvLitersPerMinute {
                 LabeledContent("RMV", value: "\(units.displayVolume(rmv).formatted(.number.precision(.fractionLength(units.volume == .liters ? 0 : 2)))) \(units.volumeSymbol)/min")
@@ -192,6 +205,12 @@ struct ConsumptionRow: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
+    }
+
+    private func gasUsed(_ result: GasConsumption.Result) -> String {
+        let pressure = Formatting.measure(result.usedBar, .pressure, units)
+        guard let liters = result.usedLiters else { return pressure }
+        return "\(GasUsedRows.volume(liters, units, digits: units.volume == .liters ? 0 : 1)) (\(pressure))"
     }
 }
 
