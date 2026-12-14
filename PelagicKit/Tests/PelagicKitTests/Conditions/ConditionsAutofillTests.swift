@@ -16,7 +16,7 @@ struct ConditionsAutofillTests {
 
     static func readings(hour: Date = ISO8601DateFormatter().date(from: "2023-03-10T02:00:00Z")!) -> MeasuredConditions {
         MeasuredConditions(
-            time: hour, coordinate: pin, source: "test",
+            time: hour, coordinate: pin, source: "test", fetchedAt: hour,
             airTemperatureCelsius: 28.04, weatherCode: 2, windSpeedMetersPerSecond: 5,
             seaSurfaceTemperatureCelsius: 29.0, waveHeightMeters: 0.8, currentSpeedMetersPerSecond: 1.7 / 3.6
         )
