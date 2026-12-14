@@ -13,7 +13,7 @@ Decision record for the species list, species pages and life list (December 2026
 ## Rules (Serge, 2026-12-12)
 
 - Fallback for the top 5, "thin" meaning under 10 reports for the month in that group: 1 confirmed (research-grade) sightings → 2 plus unconfirmed sightings and the diver's own logs → 3 plus survey records → 4 the whole year.
-- Likelihood (Serge, 2026-12-13), with "in range" meaning any shade of the range map within 10 km (ranges stop at the coast): **Likely** = in range and, this month, 3+ reports of any kind (confirmed, unconfirmed, survey, the diver's own logs) or at least 1 official one (confirmed sighting or survey record). **Possible** = in range otherwise, reported or not. **Unlikely** = outside the range, however it's reported.
+- Likelihood (Serge, 2026-12-13), using the strongest range shade within 10 km (ranges stop at the coast) and this month's reports of any kind (confirmed, unconfirmed, survey, the diver's own logs; "official" = confirmed or survey): **Likely** = Reported or Commonly reported range with 3+ reports or 1 official one. **Possible** = Reported or Commonly reported range otherwise, or the Rarely reported edge with at least 1 report. **Unlikely** = outside the range, or the Rarely reported edge with no reports this month.
 - Never show a dead or caught animal. No live photo = no photo, flagged in `needsPhoto` for a later hand check.
 - Maps never cut off land. No seasonal colours on maps.
 
