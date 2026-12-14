@@ -22,7 +22,20 @@ public enum SampleDives {
         gas: DiveGas(tanks: [
             TankUse(tank: TankPreset.preset(id: "al80")!.spec, mix: .nitrox(32), startPressureBar: 200, endPressureBar: 60),
         ]),
-        environment: DiveEnvironment(water: .salt, surfaceTemperatureCelsius: 28, bottomTemperatureCelsius: 26, airTemperatureCelsius: 30, visibilityMeters: 20, current: .light, surge: Strength.none, waves: .light, weather: .sunny),
+        environment: DiveEnvironment(
+            water: .salt, surfaceTemperatureCelsius: 28, bottomTemperatureCelsius: 26, airTemperatureCelsius: 30, visibilityMeters: 20,
+            current: .light, surge: Strength.none, waves: .light, weather: .sunny,
+            // Invented sample readings, not a real lookup.
+            measured: MeasuredConditions(
+                time: date("2026-03-14T02:00:00Z"), coordinate: Coordinate(latitude: 10.0, longitude: 120.0), source: "sample",
+                fetchedAt: date("2026-03-14T03:00:00Z"), airTemperatureCelsius: 29.4, weatherCode: 1, cloudCoverPercent: 22,
+                precipitationMillimeters: 0, windSpeedMetersPerSecond: 4.2, windGustMetersPerSecond: 6.8, windDirectionDegrees: 60,
+                seaSurfaceTemperatureCelsius: 28.3, waveHeightMeters: 0.6, wavePeriodSeconds: 6.5, waveDirectionDegrees: 70,
+                swellHeightMeters: 0.4, swellPeriodSeconds: 9, swellDirectionDegrees: 95,
+                currentSpeedMetersPerSecond: 0.2, currentDirectionDegrees: 250, seaLevelMeters: 0.3
+            ),
+            autoFilled: [.waves, .weather]
+        ),
         gear: DiveGear(weightKilograms: 4, suit: ExposureSuit(kind: .wetsuit, thicknessMillimeters: 3), bcd: "Sample BCD", regulator: "Sample Regulator", computer: "Sample Computer"),
         location: DiveLocation(siteName: "Sample Reef (placeholder)", coordinate: Coordinate(latitude: 10.0, longitude: 120.0), country: "Sampleland (placeholder)", region: "Sample Bay (placeholder)", operatorName: "Sample Dive Shop (placeholder)"),
         people: DivePeople(buddies: ["Alex (sample)"], guide: "Sam (sample)"),

@@ -22,7 +22,14 @@ struct DiveAutofillTests {
 
         // Copied
         #expect(filled.location == SampleDives.morningReef.location)
-        #expect(filled.environment == SampleDives.morningReef.environment)
+        // Conditions the diver typed are copied; looked-up ones are not.
+        #expect(filled.environment.water == .salt)
+        #expect(filled.environment.airTemperatureCelsius == 30)
+        #expect(filled.environment.current == .light)
+        #expect(filled.environment.waves == nil)
+        #expect(filled.environment.weather == nil)
+        #expect(filled.environment.measured == nil)
+        #expect(filled.environment.autoFilled.isEmpty)
         #expect(filled.gear == SampleDives.morningReef.gear)
         #expect(filled.people == SampleDives.morningReef.people)
         #expect(filled.details.diveTypes == [.boat, .reef])

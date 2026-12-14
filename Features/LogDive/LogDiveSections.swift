@@ -212,6 +212,11 @@ struct EnvironmentFields: View {
         OptionalPicker(title: "Surge", selection: $environment.surge, label: Labels.strength)
         OptionalPicker(title: "Waves", selection: $environment.waves, label: Labels.strength)
         OptionalPicker(title: "Weather", selection: $environment.weather, label: Labels.weather)
+        if !environment.autoFilled.isEmpty {
+            Label("Some fields were filled from weather data. Change any of them and yours is kept.", systemImage: "cloud.sun")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
     }
 }
 

@@ -35,14 +35,15 @@ public enum DiveAutofill {
     /// "Copy last dive": takes what usually repeats between dives and keeps
     /// what is unique to this one.
     ///
-    /// Copied: location, environment, gear, tech extras, buddies and guide, dive types,
+    /// Copied: location, environment (minus looked-up conditions), gear, tech extras, buddies and guide, dive types,
     /// and each tank's size, gas and start pressure.
     /// Kept from `draft`: id, number, title, start time, duration, depths,
     /// stops, end pressures, notes, rating, source and samples.
     public static func copyingLastDive(_ last: DiveLog, into draft: DiveLog) -> DiveLog {
         var result = draft
         result.location = last.location
-        result.environment = last.environment
+        // Looked-up conditions belong to the other dive's hour; the new dive gets its own.
+        result.environment = ConditionsAutofill.withoutLookup(last.environment)
         result.gear = last.gear
         result.people = last.people
         result.tech = last.tech

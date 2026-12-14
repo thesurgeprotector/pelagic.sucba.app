@@ -26,6 +26,7 @@ public final class PreferencesStore {
         static let profileChart = "profile.chart.v2"
         static let mapLayers = "map.layers"
         static let mapViewport = "map.viewport"
+        static let autoFillConditions = "conditions.autoFill"
     }
 
     public var units: UnitPreferences {
@@ -85,6 +86,11 @@ public final class PreferencesStore {
         didSet { defaults.set(try? JSONEncoder().encode(mapViewport), forKey: Key.mapViewport) }
     }
 
+    /// Look up weather and sea conditions when a dive is saved (Pro). On by default.
+    public var autoFillConditions: Bool {
+        didSet { defaults.set(autoFillConditions, forKey: Key.autoFillConditions) }
+    }
+
     /// Reads saved settings, or picks units from the region on first launch.
     /// A single "metric or imperial" choice from an earlier version is kept.
     public init(defaults: UserDefaults = .standard, locale: Locale = .current) {
@@ -116,6 +122,7 @@ public final class PreferencesStore {
         self.profileChart = defaults.data(forKey: Key.profileChart).flatMap { try? JSONDecoder().decode(ProfileChartSettings.self, from: $0) } ?? ProfileChartSettings()
         self.mapLayers = defaults.data(forKey: Key.mapLayers).flatMap { try? JSONDecoder().decode(MapLayers.self, from: $0) } ?? MapLayers()
         self.mapViewport = defaults.data(forKey: Key.mapViewport).flatMap { try? JSONDecoder().decode(MapViewport.self, from: $0) }
+        self.autoFillConditions = defaults.object(forKey: Key.autoFillConditions) as? Bool ?? true
         self.logging = defaults.data(forKey: Key.logging).flatMap { try? JSONDecoder().decode(LoggingDefaults.self, from: $0) } ?? LoggingDefaults()
     }
 }
