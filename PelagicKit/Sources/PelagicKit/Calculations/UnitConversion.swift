@@ -11,6 +11,8 @@ public enum UnitConversion {
     public static let litersPerCubicFoot = 28.316_846_592
     /// 1 pound = 0.45359237 kg (exact).
     public static let kilogramsPerPound = 0.453_592_37
+    /// 1 knot = 1852 m per hour (exact).
+    public static let metersPerSecondPerKnot = 1852.0 / 3600.0
 
     // MARK: Depth / distance
 
@@ -32,8 +34,23 @@ public enum UnitConversion {
     public static func cubicFeet(fromLiters liters: Double) -> Double { liters / litersPerCubicFoot }
     public static func liters(fromCubicFeet cubicFeet: Double) -> Double { cubicFeet * litersPerCubicFoot }
 
+    // MARK: Speed (wind and current; shown in knots, as on dive boats)
+
+    public static func knots(fromMetersPerSecond speed: Double) -> Double { speed / metersPerSecondPerKnot }
+    public static func metersPerSecond(fromKnots knots: Double) -> Double { knots * metersPerSecondPerKnot }
+
     // MARK: Weight
 
     public static func pounds(fromKilograms kilograms: Double) -> Double { kilograms / kilogramsPerPound }
     public static func kilograms(fromPounds pounds: Double) -> Double { pounds * kilogramsPerPound }
+}
+
+/// Compass points for wind, wave and current directions.
+public enum Compass {
+    /// The nearest of the 8 main points ("N", "NE", … "NW") for degrees true.
+    public static func point(_ degrees: Double) -> String {
+        let points = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+        let normalized = (degrees.truncatingRemainder(dividingBy: 360) + 360).truncatingRemainder(dividingBy: 360)
+        return points[Int((normalized / 45).rounded()) % 8]
+    }
 }

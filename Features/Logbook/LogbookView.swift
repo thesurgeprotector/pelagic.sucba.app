@@ -59,6 +59,7 @@ struct LogbookView: View {
         .sheet(isPresented: $showingImport) { ImportView() }
         .sheet(isPresented: $showingSettings) { LogbookSettingsView() }
         .task(id: env.dives.revision) { reload() }
+        .onChange(of: env.preferences.logAutomation.diveNumbers) { reload() }
     }
 
     @ViewBuilder
@@ -110,7 +111,7 @@ struct LogbookView: View {
     private func reload() {
         do {
             dives = try env.dives.allDives()
-            numbers = try env.dives.numbers()
+            numbers = try env.dives.numbers(automatic: env.preferences.logAutomation.diveNumbers)
             loadError = nil
         } catch {
             loadError = error.localizedDescription

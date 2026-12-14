@@ -30,8 +30,12 @@ public enum DiveNumbering {
 
     public static let defaultStartingNumber = 1
 
-    /// Number for every dive, by id.
-    public static func numbers(for entries: [Entry], startingNumber: Int = defaultStartingNumber) -> [UUID: Int] {
+    /// Number for every dive, by id. With `automatic` off (Settings >
+    /// Automatic Details), only typed numbers are given.
+    public static func numbers(for entries: [Entry], startingNumber: Int = defaultStartingNumber, automatic: Bool = true) -> [UUID: Int] {
+        guard automatic else {
+            return Dictionary(uniqueKeysWithValues: entries.compactMap { e in e.manualNumber.map { (e.id, $0) } })
+        }
         var result: [UUID: Int] = [:]
         var next = startingNumber
         for entry in sorted(entries) {

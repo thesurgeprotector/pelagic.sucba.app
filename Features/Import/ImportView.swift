@@ -107,7 +107,11 @@ struct ImportView: View {
 
     private func save(_ dives: [DiveLog]) {
         do {
-            try env.dives.save(DiveImport.forLogging(dives))
+            var logged = DiveImport.forLogging(dives)
+            if env.preferences.logAutomation.sunTags {
+                logged = logged.map { SunTags.applying(to: $0, previous: nil) }
+            }
+            try env.dives.save(logged)
             phase = .done(dives.count)
         } catch {
             phase = .failed(error.localizedDescription)

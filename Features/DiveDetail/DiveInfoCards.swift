@@ -12,6 +12,8 @@ struct DiveStatsGrid: View {
     let stats: [DivePageLayout.Stat]
     let units: UnitPreferences
     let surfaceInterval: TimeInterval?
+    /// Settings > Automatic Details > Gas and SAC.
+    var showsConsumption = true
 
     private struct Item { let label: LocalizedStringKey; let value: String; let symbol: String; let detail: String? }
 
@@ -27,6 +29,7 @@ struct DiveStatsGrid: View {
                 Item(label: "Water", value: Formatting.measure($0, .temperature, units), symbol: "thermometer.medium", detail: dive.environment.surfaceTemperatureCelsius.map { String(localized: "Surface \(Formatting.measure($0, .temperature, units))") })
             }
         case .consumption:
+            guard showsConsumption else { return nil }
             return GasConsumption.forDive(dive).map { consumption in
                 let rmv = consumption.rmvLitersPerMinute.map { liters in
                     units.volume == .liters
@@ -38,7 +41,12 @@ struct DiveStatsGrid: View {
         case .visibility:
             return dive.environment.visibilityMeters.map { Item(label: "Visibility", value: Formatting.measure($0, .length, units), symbol: "eye", detail: nil) }
         case .surfaceInterval:
-            return surfaceInterval.map { Item(label: "Surface interval", value: Formatting.duration($0), symbol: "sun.max", detail: nil) }
+            return surfaceInterval.map { seconds in
+                if case .days = SurfaceInterval.display(seconds) {
+                    return Item(label: "Surface interval", value: Formatting.surfaceInterval(seconds), symbol: "calendar", detail: String(localized: "Since last dive"))
+                }
+                return Item(label: "Surface interval", value: Formatting.duration(seconds), symbol: "sun.max", detail: nil)
+            }
         }
     }
 
@@ -102,6 +110,8 @@ struct DetailsCard: View {
 struct GasCard: View {
     let dive: DiveLog
     let units: UnitPreferences
+    /// Settings > Automatic Details > Gas and SAC.
+    var showsGasUsed = true
     let edit: () -> Void
 
     var body: some View {
@@ -110,6 +120,9 @@ struct GasCard: View {
             Card(title: shown.count > 1 ? "Tanks & Gas" : "Tank & Gas", systemImage: "gauge.with.dots.needle.67percent", actionTitle: "Edit", action: edit) {
                 ForEach(Array(shown.enumerated()), id: \.offset) { position, entry in
                     TankRow(tank: entry.tank, index: entry.index, label: shown.count > 1 ? (position == 0 ? String(localized: "Back gas") : String(localized: "Stage \(position)")) : nil, units: units)
+                }
+                if showsGasUsed, let consumption = GasConsumption.forDive(dive) {
+                    GasUsedRows(result: consumption, units: units)
                 }
                 TechRows(dive: dive, units: units)
             }
@@ -200,17 +213,26 @@ private struct TechRows: View {
 struct ConditionsCard: View {
     let environment: DiveEnvironment
     let units: UnitPreferences
+    var timeZone: TimeZone = .current
+    /// Sun, moon and tide, when the diver has them switched on (Pro).
+    var sky: DiveSky? = nil
     let edit: () -> Void
 
     var body: some View {
-        if environment != DiveEnvironment() {
+        if environment != DiveEnvironment() || sky != nil {
             Card(title: "Conditions", systemImage: "cloud.sun", actionTitle: "Edit", action: edit) {
                 CardRow("Water", environment.water.map(Labels.water))
-                CardRow("Air temp", environment.airTemperatureCelsius.map { Formatting.measure($0, .temperature, units) })
-                CardRow("Current", environment.current.map(Labels.strength))
+                ConditionsRow("Air temp", environment.airTemperatureCelsius.map { Formatting.measure($0, .temperature, units) }, auto: environment.autoFilled.contains(.airTemperature))
+                ConditionsRow("Current", environment.current.map(Labels.strength), auto: environment.autoFilled.contains(.current))
                 CardRow("Surge", environment.surge.map(Labels.strength))
-                CardRow("Waves", environment.waves.map(Labels.strength))
-                CardRow("Weather", environment.weather.map(Labels.weather))
+                ConditionsRow("Waves", environment.waves.map(Labels.strength), auto: environment.autoFilled.contains(.waves))
+                ConditionsRow("Weather", environment.weather.map(Labels.weather), auto: environment.autoFilled.contains(.weather))
+                if let measured = environment.measured, !measured.isEmpty {
+                    MeasuredConditionsSection(measured: measured, units: units, timeZone: timeZone)
+                }
+                if let sky {
+                    DiveSkyRows(sky: sky, timeZone: timeZone)
+                }
             }
         }
     }

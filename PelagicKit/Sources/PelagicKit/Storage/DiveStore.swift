@@ -17,6 +17,9 @@ public final class DiveStore {
     /// Called after every change made on this device (not after changes
     /// that sync brings in). Sync uses it to push soon after an edit.
     @ObservationIgnored public var onLocalChange: (@MainActor () -> Void)?
+    /// Called with the dives just saved on this device (not with dives sync
+    /// brings in). Conditions lookups start from here.
+    @ObservationIgnored public var onDivesSaved: (@MainActor ([DiveLog]) -> Void)?
 
     public static let schema = Schema([DiveRecord.self, LogbookSettings.self, GearLockerRecord.self, DiverSiteRecord.self, SyncTombstone.self])
 
@@ -58,18 +61,19 @@ public final class DiveStore {
         return row?.startingNumber ?? DiveNumbering.defaultStartingNumber
     }
 
-    /// Log numbers for every dive, by id.
-    public func numbers() throws -> [UUID: Int] {
+    /// Log numbers for every dive, by id. `automatic` false gives typed numbers only.
+    public func numbers(automatic: Bool = true) throws -> [UUID: Int] {
         let entries = try context.fetch(FetchDescriptor<DiveRecord>()).map {
             DiveNumbering.Entry(id: $0.id, startTime: $0.startTime, manualNumber: $0.manualNumber)
         }
-        return DiveNumbering.numbers(for: entries, startingNumber: startingNumber)
+        return DiveNumbering.numbers(for: entries, startingNumber: startingNumber, automatic: automatic)
     }
 
     // MARK: Writing
 
     /// Inserts or updates a dive.
     public func save(_ dive: DiveLog) throws {
+        let dive = Self.prepared(dive)
         if let existing = try record(id: dive.id) {
             existing.update(dive)
         } else {
@@ -77,10 +81,12 @@ public final class DiveStore {
             try removeTombstone(.dives, id: dive.id)
         }
         try commit()
+        onDivesSaved?([dive])
     }
 
     /// Inserts or updates many dives in one save (imports).
     public func save(_ dives: [DiveLog]) throws {
+        let dives = dives.map(Self.prepared)
         for dive in dives {
             if let existing = try record(id: dive.id) {
                 existing.update(dive)
@@ -90,6 +96,15 @@ public final class DiveStore {
             }
         }
         try commit()
+        onDivesSaved?(dives)
+    }
+
+    /// Every local save goes through here: a conditions field the diver
+    /// changed by hand stops counting as auto-filled.
+    static func prepared(_ dive: DiveLog) -> DiveLog {
+        var dive = dive
+        dive.environment = ConditionsAutofill.reconciled(dive.environment)
+        return dive
     }
 
     public func delete(id: UUID) throws {

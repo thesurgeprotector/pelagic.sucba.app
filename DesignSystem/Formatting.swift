@@ -30,6 +30,14 @@ enum Formatting {
         return String(format: "%d:%02d", total / 60, total % 60)
     }
 
+    /// "1 h 12 min", or "3 days" once it is over 36 hours.
+    static func surfaceInterval(_ seconds: TimeInterval) -> String {
+        switch SurfaceInterval.display(seconds) {
+        case .duration(let s): duration(s)
+        case .days(let days): days == 1 ? String(localized: "1 day") : String(localized: "\(days) days")
+        }
+    }
+
     static func duration(_ seconds: TimeInterval) -> String {
         Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
     }

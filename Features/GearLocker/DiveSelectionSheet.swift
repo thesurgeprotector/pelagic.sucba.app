@@ -74,7 +74,7 @@ struct DiveSelectionSheet: View {
             }
             .onAppear {
                 draft = selection
-                numbers = (try? env.dives.numbers()) ?? [:]
+                numbers = (try? env.dives.numbers(automatic: env.preferences.logAutomation.diveNumbers)) ?? [:]
             }
         }
     }
