@@ -16,30 +16,29 @@ public enum GearUsage {
         public var divesThisYear: Int
         /// Sites dived with it (distinct names, ignoring case).
         public var sites: Int
+        /// Average time of the dives with a duration, in seconds.
+        public var averageSeconds: TimeInterval?
 
-        public static let none = Stats(dives: 0, totalSeconds: 0, deepestMeters: nil, firstUsed: nil, lastUsed: nil, divesThisYear: 0, sites: 0)
-
-        /// Average time per dive with a duration, in seconds.
-        public var averageSeconds: TimeInterval? {
-            dives > 0 && totalSeconds > 0 ? totalSeconds / Double(dives) : nil
-        }
+        public static let unused = Stats(dives: 0, totalSeconds: 0, deepestMeters: nil, firstUsed: nil, lastUsed: nil, divesThisYear: 0, sites: 0, averageSeconds: nil)
     }
 
     public static func stats(for item: GearLockerItem, dives: [DiveLog], locker: [GearLockerItem], now: Date = .now, calendar: Calendar = .current) -> Stats {
         let lockerWithItem = locker.contains { $0.id == item.id } ? locker : locker + [item]
         let ids = GearKits.diveIDs(of: item, in: dives, locker: lockerWithItem)
         let used = dives.filter { ids.contains($0.id) }
-        guard !used.isEmpty else { return .none }
+        guard !used.isEmpty else { return .unused }
         let year = calendar.component(.year, from: now)
+        let durations = used.compactMap(\.details.durationSeconds)
         let sites = Set(used.map { $0.location.siteName.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }.filter { !$0.isEmpty })
         return Stats(
             dives: used.count,
-            totalSeconds: used.compactMap(\.details.durationSeconds).reduce(0, +),
+            totalSeconds: durations.reduce(0, +),
             deepestMeters: used.compactMap(\.details.maxDepthMeters).max(),
             firstUsed: used.map(\.startTime).min(),
             lastUsed: used.map(\.startTime).max(),
             divesThisYear: used.filter { calendar.component(.year, from: $0.startTime) == year }.count,
-            sites: sites.count
+            sites: sites.count,
+            averageSeconds: durations.isEmpty ? nil : durations.reduce(0, +) / Double(durations.count)
         )
     }
 }

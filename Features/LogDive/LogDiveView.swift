@@ -49,6 +49,9 @@ struct LogDiveView: View {
     @State private var lockerItems: [GearLockerItem] = []
     @State private var pendingLocker: [GearLockerItem] = []
     @State private var copiedFromLast = false
+    /// The gear the default kit filled in, while the diver hasn't changed
+    /// it: picking a site can then swap in the gear used there.
+    @State private var autoGear: DiveGear?
 
     init(dive: DiveLog, mode: Mode, focus: LogSection? = nil, onSave: @escaping (DiveLog) -> Void) {
         self.mode = mode
@@ -56,6 +59,7 @@ struct LogDiveView: View {
         _draft = State(initialValue: dive)
         let initial: Set<LogSection> = if let focus { [focus] } else if mode == .new { [.details] } else { [] }
         _expanded = State(initialValue: initial)
+        _autoGear = State(initialValue: mode == .new ? dive.gear : nil)
     }
 
     private var units: UnitPreferences { env.preferences.units }
@@ -108,6 +112,8 @@ struct LogDiveView: View {
                 history = (try? env.dives.allDives()) ?? []
                 lockerItems = (try? env.dives.lockerItems()) ?? []
             }
+            .onChange(of: draft.location.siteName) { _, _ in useSiteGear() }
+            .onChange(of: draft.location.siteID) { _, _ in useSiteGear() }
         }
     }
 
@@ -118,10 +124,38 @@ struct LogDiveView: View {
         case .gas: GasFields(dive: $draft, units: units, suggestions: suggestions)
         case .tech: TechDivingFields(dive: $draft, units: units, access: env.entitlements.access(to: .techDiving))
         case .environment: EnvironmentFields(environment: $draft.environment, units: units)
-        case .gear: GearFields(gear: $draft.gear, units: units, suggestions: suggestions, locker: lockerContext)
+        case .gear: GearFields(gear: $draft.gear, units: units, suggestions: suggestions, locker: lockerContext, help: gearHelp)
         case .location: LocationFields(location: $draft.location, suggestions: suggestions, sites: PastDiveSites(dives: others))
         case .people: PeopleFields(people: $draft.people, past: PastPeople(dives: others))
         case .notes: NotesFields(notes: $draft.notes, suggestedTags: suggestions.tags)
+        }
+    }
+
+    /// Weight suggestion, the calculator and tank alerts for the Gear section.
+    private var gearHelp: GearHelp {
+        let settings = env.preferences.gear
+        let setup = WeightCalculator.Setup(dive: draft)
+        let weight = settings.suggestsWeight
+            ? WeightCalculator.suggestion(for: setup, history: others, bodyWeightKilograms: settings.bodyWeightKilograms, estimateWithoutHistory: false)?.kilograms
+            : nil
+        return GearHelp(
+            weightSuggestion: weight ?? suggestions.weightKilograms,
+            weightSetup: setup,
+            history: others,
+            tankWarnings: settings.tankAlerts ? TankInspections.outOfDate(on: draft, locker: lockerItems) : []
+        )
+    }
+
+    /// Default kit "per site": once a site the diver has dived before is
+    /// picked, its gear replaces the starting gear, unless the diver has
+    /// changed the gear since.
+    private func useSiteGear() {
+        guard mode == .new, env.preferences.gear.kitMode == .perSite, let autoGear, draft.gear == autoGear,
+              let site = GearDefaults.siteGear(for: draft.location, before: draft.startTime, history: others, excluding: draft.id, locker: lockerItems)
+        else { return }
+        withAnimation {
+            draft.gear = site.gear
+            self.autoGear = site.gear
         }
     }
 

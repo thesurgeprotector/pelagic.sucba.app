@@ -7,7 +7,8 @@ struct MainTabView: View {
     enum TabID: Hashable { case log, map, gear, friends }
     @State private var selection = TabID.log
     @Environment(AppEnvironment.self) private var env
-    /// Gear due for service or with a warranty ending, for the tab badge.
+    /// Gear due for service, warranty, tank inspections and expiring
+    /// certifications, for the tab badge.
     @State private var gearAttention = 0
 
     var body: some View {
@@ -29,7 +30,12 @@ struct MainTabView: View {
         .task(id: env.dives.revision) {
             let items = (try? env.dives.lockerItems()) ?? []
             let dives = items.isEmpty ? [] : ((try? env.dives.allDives()) ?? [])
-            gearAttention = GearMaintenance.reminders(items: items, dives: dives).count
+            gearAttention = GearAlerts.count(items: items, dives: dives, certifications: env.diver.profile.certifications, settings: env.preferences.gear)
+        }
+        .onChange(of: env.preferences.gear) { _, settings in
+            let items = (try? env.dives.lockerItems()) ?? []
+            let dives = items.isEmpty ? [] : ((try? env.dives.allDives()) ?? [])
+            gearAttention = GearAlerts.count(items: items, dives: dives, certifications: env.diver.profile.certifications, settings: settings)
         }
     }
 }

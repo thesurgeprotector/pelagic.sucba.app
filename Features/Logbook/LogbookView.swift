@@ -102,7 +102,9 @@ struct LogbookView: View {
     }
 
     private func startNewDive() {
-        newDive = DiveAutofill.newDive(startTime: .now, timeZone: .current, history: dives ?? [], defaults: env.preferences.logging, units: env.preferences.units)
+        let dive = DiveAutofill.newDive(startTime: .now, timeZone: .current, history: dives ?? [], defaults: env.preferences.logging, units: env.preferences.units)
+        // Default kit (Gear Locker settings): last dive's gear, a saved kit, or none.
+        newDive = GearDefaults.applying(GearDefaults.startingGear(on: dive.startTime, history: dives ?? [], settings: env.preferences.gear, locker: try? env.dives.lockerItems()), to: dive)
     }
 
     private func reload() {
