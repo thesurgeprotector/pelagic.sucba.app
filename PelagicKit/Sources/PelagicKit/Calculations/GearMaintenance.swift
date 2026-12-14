@@ -34,8 +34,8 @@ public enum GearMaintenance {
             [MaintenanceTask(title: String(localized: "Drysuit service"), intervalMonths: 12)]
         case .tank:
             [
-                MaintenanceTask(title: String(localized: "Visual inspection"), intervalMonths: 12),
-                MaintenanceTask(title: String(localized: "Hydrostatic test"), intervalMonths: 60),
+                MaintenanceTask(title: String(localized: "Visual inspection"), intervalMonths: 12, role: .visualInspection),
+                MaintenanceTask(title: String(localized: "Hydrostatic test"), intervalMonths: 60, role: .hydroTest),
             ]
         case .mask, .fins, .camera, .gauge, .tech, .other:
             []
@@ -51,6 +51,30 @@ public enum GearMaintenance {
         // only drysuits keep the drysuit service.
         if kind == .suit, let category, category != .drysuit { return [] }
         return suggestedTasks(for: kind)
+    }
+
+    /// More reminders the diver can add with one tap from "Add a Reminder"
+    /// (Serge, 2026-12-14: every kind of gear can have a reminder). None is
+    /// added on its own. The intervals are starting points the app picked,
+    /// not maker or legal figures, and the diver sets them from their
+    /// manual before adding.
+    public static func optionalTasks(for kind: GearKind) -> [MaintenanceTask] {
+        func task(_ title: String.LocalizationValue, months: Int? = nil, dives: Int? = nil) -> MaintenanceTask {
+            MaintenanceTask(title: String(localized: title), intervalMonths: months, intervalDives: dives)
+        }
+        return switch kind {
+        case .computer: [task("Battery check", months: 12), task("Firmware update check", months: 6)]
+        case .bcd: [task("Check harness and webbing", months: 12), task("Rinse and dry inside the bladder", dives: 10)]
+        case .regulator: [task("Hoses and mouthpiece check", months: 6)]
+        case .tank: [task("Valve service", months: 12), task("Burst disc replacement", months: 60)]
+        case .suit: [task("Zip wax or lube", dives: 10), task("Seams and seals check", months: 12)]
+        case .mask: [task("Strap and skirt check", months: 12)]
+        case .fins: [task("Strap and buckle check", months: 12)]
+        case .camera: [task("Housing o-ring replacement", months: 12), task("O-ring clean and grease", dives: 5), task("Strobe and light battery check", months: 6)]
+        case .gauge: [task("Transmitter battery", months: 12), task("Gauge service", months: 12)]
+        case .tech: [task("Rebreather service", months: 12), task("Oxygen cell replacement", months: 12), task("Scrubber and o-ring check", dives: 10)]
+        case .other: [task("Battery and o-ring check", months: 6), task("Service", months: 12), task("Check for wear", months: 12)]
+        }
     }
 
     // MARK: Status

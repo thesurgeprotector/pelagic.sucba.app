@@ -65,12 +65,16 @@ public struct Certification: Codable, Sendable, Equatable, Identifiable, Hashabl
     /// The number printed on the card, as the agency writes it.
     public var number: String
     public var issuedOn: Date?
+    /// When the card runs out, for the ones that do (first aid, oxygen
+    /// provider, instructor and other renewals). Nil: it doesn't expire.
+    public var expiresOn: Date?
 
-    public init(id: UUID = UUID(), course: TrainingCourse, number: String = "", issuedOn: Date? = nil) {
+    public init(id: UUID = UUID(), course: TrainingCourse, number: String = "", issuedOn: Date? = nil, expiresOn: Date? = nil) {
         self.id = id
         self.course = course
         self.number = number
         self.issuedOn = issuedOn
+        self.expiresOn = expiresOn
     }
 
     /// For picking the highest level. Core courses rank by their place in
@@ -89,7 +93,7 @@ public struct Certification: Codable, Sendable, Equatable, Identifiable, Hashabl
         return 0
     }
 
-    private enum CodingKeys: String, CodingKey { case id, course, number, issuedOn }
+    private enum CodingKeys: String, CodingKey { case id, course, number, issuedOn, expiresOn }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -97,5 +101,6 @@ public struct Certification: Codable, Sendable, Equatable, Identifiable, Hashabl
         course = try c.decode(TrainingCourse.self, forKey: .course)
         number = try c.decodeIfPresent(String.self, forKey: .number) ?? ""
         issuedOn = try c.decodeIfPresent(Date.self, forKey: .issuedOn)
+        expiresOn = try? c.decodeIfPresent(Date.self, forKey: .expiresOn)
     }
 }
