@@ -1,70 +1,87 @@
 import SwiftUI
 import PelagicKit
 
-/// Species seen on the dive (Pro). Free-text names with an optional count,
-/// suggested from species logged on earlier dives. Without Pro the list
-/// stays visible but read-only.
+/// Species seen on the dive (free for everyone). Pick a group to see the
+/// top species reported at the dive's place this month, or type a name.
+/// Names not in the species list can be added by hand and sent for review.
 struct DiveSpeciesCard: View {
     let dive: DiveLog
     let otherDives: [DiveLog]
-    let access: FeatureAccess
-    /// The species database to search. None ships yet; see `SpeciesCatalog`.
-    var catalog: any SpeciesCatalog = EmptySpeciesCatalog()
+    var database: SpeciesDatabase = .bundled
     let save: (DiveLog) -> Void
 
     @State private var newName = ""
     @State private var editing: SpeciesSighting?
+    @State private var picking: SpeciesCategory?
+    @State private var manualName: String?
     @FocusState private var fieldFocused: Bool
     @State private var fieldHeight: CGFloat = 44
 
     private var suggestions: [String] {
-        DiveMediaMatching.speciesSuggestions(for: dive, from: otherDives, matching: newName, catalog: catalog, limit: 5)
+        DiveMediaMatching.speciesSuggestions(for: dive, from: otherDives, matching: newName, catalog: database, limit: 5)
     }
 
     var body: some View {
-        if dive.species.isEmpty && !access.canEdit {
-            Card(title: "Species", systemImage: "fish") {
-                HStack(spacing: 14) {
-                    Image(systemName: "fish.circle").font(.largeTitle).foregroundStyle(.tint)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Keep track of what you saw").font(.subheadline.weight(.semibold))
-                        Text("Species are part of \(Brand.proName).").font(.footnote).foregroundStyle(.secondary)
-                    }
-                }
-            }
-        } else {
-            Card(title: "Species", systemImage: "fish") {
-                if !dive.species.isEmpty {
-                    FlowLayout {
-                        ForEach(dive.species) { sighting in
-                            Button { if access.canEdit { editing = sighting } } label: {
-                                SightingChip(sighting: sighting)
-                            }
-                            .buttonStyle(.plain)
-                            .disabled(!access.canEdit)
+        Card(title: "Species", systemImage: "fish") {
+            if !dive.species.isEmpty {
+                FlowLayout {
+                    ForEach(dive.species) { sighting in
+                        Button { editing = sighting } label: {
+                            SightingChip(sighting: sighting)
                         }
+                        .buttonStyle(.plain)
                     }
-                }
-                if access.canEdit {
-                    addField
-                } else {
-                    ProBadge(text: String(localized: "Adding species is part of \(Brand.proName)."))
                 }
             }
-            .sheet(item: $editing) { sighting in
-                SightingEditor(sighting: sighting) { result in
-                    var copy = dive
-                    switch result {
-                    case .save(let updated):
-                        if let index = copy.species.firstIndex(where: { $0.id == updated.id }) { copy.species[index] = updated }
-                    case .delete:
-                        copy.species.removeAll { $0.id == sighting.id }
-                    }
-                    save(copy)
+            categoryChips
+            addField
+        }
+        .sheet(item: $editing) { sighting in
+            SightingEditor(sighting: sighting, location: dive.location, month: dive.localMonth) { result in
+                var copy = dive
+                switch result {
+                case .save(let updated):
+                    if let index = copy.species.firstIndex(where: { $0.id == updated.id }) { copy.species[index] = updated }
+                case .delete:
+                    copy.species.removeAll { $0.id == sighting.id }
                 }
+                save(copy)
+            }
+            .presentationDetents([.medium, .large])
+        }
+        .sheet(item: $picking) { category in
+            SpeciesPickerSheet(category: category, dive: dive, otherDives: otherDives, database: database) { add($0) }
+        }
+        .sheet(isPresented: Binding(get: { manualName != nil }, set: { if !$0 { manualName = nil } })) {
+            ManualSpeciesSheet(name: manualName ?? "") { add($0) }
                 .presentationDetents([.medium])
+        }
+    }
+
+    /// One chip per group, groups with reports at this place first.
+    private var categoryChips: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) {
+                ForEach(orderedCategories) { category in
+                    Button { picking = category } label: {
+                        Label(category.name, systemImage: category.systemImage)
+                            .font(.subheadline)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 7)
+                            .background(.tint.opacity(0.14), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.tint)
+                }
             }
         }
+        .scrollIndicators(.hidden)
+    }
+
+    private var orderedCategories: [SpeciesCategory] {
+        let area = database.area(for: dive.location)
+        let withData = database.categories.filter { !(area?.categories[$0.id]?.isEmpty ?? true) }
+        return withData + database.categories.filter { c in !withData.contains(c) }
     }
 
     private var dropdownOpen: Bool { fieldFocused && (!suggestions.isEmpty || !typedName.isEmpty) }
@@ -150,17 +167,35 @@ struct DiveSpeciesCard: View {
         .shadow(color: .black.opacity(0.18), radius: 16, y: 6)
     }
 
+    /// Adds a typed or suggested name: linked when it's in the species list,
+    /// otherwise opens hand entry so the diver can send it for review.
     private func add(_ name: String) {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        var copy = dive
-        if let index = copy.species.firstIndex(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }) {
-            // Adding the same name again counts one more.
-            copy.species[index].count = (copy.species[index].count ?? 1) + 1
-        } else {
-            copy.species.append(SpeciesSighting(name: trimmed))
-        }
         newName = ""
+        if let profile = database.profile(named: trimmed) {
+            add(SpeciesSighting(name: profile.commonName, speciesID: profile.id))
+        } else if otherDives.contains(where: { $0.species.contains { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame } })
+                    || dive.species.contains(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }) {
+            // A name from the diver's own earlier logs: add it as is.
+            add(SpeciesSighting(name: trimmed))
+        } else {
+            fieldFocused = false
+            manualName = trimmed
+        }
+    }
+
+    private func add(_ sighting: SpeciesSighting) {
+        var copy = dive
+        if let index = copy.species.firstIndex(where: {
+            ($0.speciesID != nil && $0.speciesID == sighting.speciesID) || $0.name.caseInsensitiveCompare(sighting.name) == .orderedSame
+        }) {
+            // Adding the same species again counts one more.
+            copy.species[index].count = (copy.species[index].count ?? 1) + 1
+            if copy.species[index].speciesID == nil { copy.species[index].speciesID = sighting.speciesID }
+        } else {
+            copy.species.append(sighting)
+        }
         save(copy)
     }
 }
@@ -179,6 +214,10 @@ private struct SightingChip: View {
                     .background(.tint.opacity(0.18), in: Capsule())
                     .foregroundStyle(.tint)
             }
+            if sighting.submitForReview {
+                Image(systemName: "clock.badge.checkmark").imageScale(.small).foregroundStyle(.secondary)
+                    .accessibilityLabel(Text("Sent for review"))
+            }
             if !sighting.note.isEmpty {
                 Image(systemName: "text.bubble").imageScale(.small).foregroundStyle(.secondary)
             }
@@ -194,6 +233,8 @@ private struct SightingEditor: View {
     enum Result { case save(SpeciesSighting), delete }
 
     @State var sighting: SpeciesSighting
+    var location: DiveLocation?
+    var month: Int = Calendar.current.component(.month, from: .now)
     let done: (Result) -> Void
     @Environment(\.dismiss) private var dismiss
 
@@ -206,6 +247,21 @@ private struct SightingEditor: View {
                 }
                 TextField("Note", text: $sighting.note, axis: .vertical)
                     .lineLimit(2...5)
+                if sighting.speciesID != nil {
+                    Section {
+                        NavigationLink {
+                            SpeciesDetailLoader(speciesID: sighting.speciesID, location: location, month: month)
+                        } label: {
+                            Label("About this species", systemImage: "info.circle")
+                        }
+                    }
+                } else {
+                    Section {
+                        Toggle("Submit species for public record", isOn: $sighting.submitForReview)
+                    } footer: {
+                        Text("Not in the species list. We'll check it and, once confirmed, list it as a public sighting.")
+                    }
+                }
                 Section {
                     Button("Remove from Dive", role: .destructive) {
                         done(.delete)
@@ -231,28 +287,17 @@ private struct SightingEditor: View {
     }
 }
 
-#Preview("Pro") {
+#Preview("Logged") {
     ScrollView {
-        DiveSpeciesCard(dive: SampleDives.morningReef, otherDives: SampleDives.all, access: .full, save: { _ in }).padding()
+        DiveSpeciesCard(dive: SampleDives.morningReef, otherDives: SampleDives.all, save: { _ in }).padding()
     }
     .background(Color(.systemGroupedBackground))
 }
 
-#Preview("Pro, empty, dark") {
+#Preview("Catalina, empty, dark") {
     ScrollView {
-        DiveSpeciesCard(dive: SampleDives.nightShore, otherDives: SampleDives.all, access: .full, save: { _ in }).padding()
+        DiveSpeciesCard(dive: SpeciesPreviewData.catalinaDive, otherDives: SampleDives.all, save: { _ in }).padding()
     }
     .background(Color(.systemGroupedBackground))
     .preferredColorScheme(.dark)
-}
-
-#Preview("Free") {
-    ScrollView {
-        VStack(spacing: 12) {
-            DiveSpeciesCard(dive: SampleDives.nightShore, otherDives: [], access: .readOnly, save: { _ in })
-            DiveSpeciesCard(dive: SampleDives.morningReef, otherDives: [], access: .readOnly, save: { _ in })
-        }
-        .padding()
-    }
-    .background(Color(.systemGroupedBackground))
 }

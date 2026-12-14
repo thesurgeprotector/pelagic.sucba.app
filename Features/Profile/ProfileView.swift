@@ -42,6 +42,7 @@ struct ProfileView: View {
                     }
                     accountCard
                     certifications
+                    lifeListCard
                     sitesCard
                     shopsCard
                 }
@@ -167,6 +168,31 @@ struct ProfileView: View {
         }
         .buttonStyle(.plain)
         .padding(.top, 8)
+    }
+
+    /// Every species logged (free for everyone).
+    private var lifeListCard: some View {
+        NavigationLink { LifeListView() } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "fish").font(.title3).foregroundStyle(.tint).frame(width: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Life List").font(.headline).foregroundStyle(.primary)
+                    Text(lifeListSummary).font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 8)
+    }
+
+    private var lifeListSummary: String {
+        _ = env.dives.revision
+        let count = LifeList.entries(from: (try? env.dives.allDives()) ?? []).count
+        return count == 0 ? String(localized: "Species you log show up here") : String(localized: "\(count) species")
     }
 
     private var sitesSummary: String {
