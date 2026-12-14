@@ -97,9 +97,10 @@ struct SpeciesTests {
     @Test func commonNameMatchesComeFirst() {
         // Common names starting "l" come before Latin-only matches
         // ("Lamna ditropis" is the salmon shark).
-        let names = db.findSpecies("l").map(\.commonName)
+        let names = db.findSpecies("l", limit: 500).map(\.commonName)
         #expect(Array(names.prefix(3)) == ["Leatherback sea turtle", "Lemon shark", "Leopard catshark"])
         #expect(names.contains("Salmon shark"))
+        #expect(names.firstIndex(of: "Salmon shark")! > names.firstIndex(of: "Lemon shark")!)
     }
 
     @Test func profileByExactName() {
