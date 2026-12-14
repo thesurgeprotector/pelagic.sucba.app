@@ -142,6 +142,29 @@ def ranges(grid, LAND):
 SITES = os.path.join(HERE, '..', '..', 'PelagicKit', 'Sources', 'PelagicKit', 'Resources', 'DiveSites.json')
 SITE_REPORTS = os.path.join(HERE, 'site-reports')
 
+def load_pulls():
+    pulls = {}
+    for f in sorted(os.listdir(SITE_REPORTS)) if os.path.isdir(SITE_REPORTS) else []:
+        if f.endswith('.json'):
+            pulls[f[:-5]] = json.load(open(os.path.join(SITE_REPORTS, f)))
+    return pulls
+
+def reports_at(pulls, by_name, lat, lon):
+    """Category -> report rows for the pulled place at lat, lon."""
+    key = f"{round(lat, 3)},{round(lon, 3)}"
+    cats = {}
+    for cat, pull in pulls.items():
+        r = pull.get(key)
+        if not r: continue
+        rows = []
+        for n in sorted(set(r.get('i', {})) | set(r.get('o', {}))):
+            conf, unconf = r.get('i', {}).get(n, [[0] * 12, [0] * 12])
+            survey = r.get('o', {}).get(n, [0] * 12)
+            if sum(conf) + sum(unconf) + sum(survey) == 0 or n not in by_name: continue
+            rows.append({'species': by_name[n], 'sightings': conf, 'unconfirmed': unconf, 'survey': survey})
+        if rows: cats[cat] = rows
+    return cats
+
 def site_areas(by_name):
     """One reports area per registry dive site (id = the site's id, 20 km),
     from site-reports/<category>.json, which pull-site-reports.js writes:
@@ -149,25 +172,10 @@ def site_areas(by_name):
                      "o": {name: survey[12]}}}. Sites with no reports are
     left out; the app falls back to ranges there."""
     sites = json.load(open(SITES))['sites']
-    pulls = {}
-    for f in sorted(os.listdir(SITE_REPORTS)) if os.path.isdir(SITE_REPORTS) else []:
-        if f.endswith('.json'):
-            pulls[f[:-5]] = json.load(open(os.path.join(SITE_REPORTS, f)))
+    pulls = load_pulls()
     out = []
     for site in sites:
-        key = f"{round(site['latitude'], 3)},{round(site['longitude'], 3)}"
-        cats = {}
-        for cat, pull in pulls.items():
-            r = pull.get(key)
-            if not r: continue
-            names = sorted(set(r.get('i', {})) | set(r.get('o', {})))
-            rows = []
-            for n in names:
-                conf, unconf = r.get('i', {}).get(n, [[0] * 12, [0] * 12])
-                survey = r.get('o', {}).get(n, [0] * 12)
-                if sum(conf) + sum(unconf) + sum(survey) == 0 or n not in by_name: continue
-                rows.append({'species': by_name[n], 'sightings': conf, 'unconfirmed': unconf, 'survey': survey})
-            if rows: cats[cat] = rows
+        cats = reports_at(pulls, by_name, site['latitude'], site['longitude'])
         if cats:
             out.append({'id': site['id'], 'name': site['name'],
                         'center': {'latitude': site['latitude'], 'longitude': site['longitude']},
@@ -191,7 +199,7 @@ def main():
             'commonName': s['commonName'], 'otherNames': s['otherNames'], 'category': s['category'],
             'order': s['order'], 'family': s['family'], 'aphiaID': s['aphiaID'],
             'inaturalistTaxonID': s['inaturalistTaxonID'], 'wikidata': s['wikidata'], 'iucn': s['iucn'],
-            'description': s['description'], 'descriptionURL': f"https://en.wikipedia.org/wiki/{s['wikipedia']}",
+            'description': s['description'], 'descriptionURL': f"https://en.wikipedia.org/wiki/{s['wikipedia']}" if s.get('wikipedia') else None,
             'photos': photos, 'needsPhoto': s['needsPhoto'], 'range': ranges(s['grid'], LAND),
         })
         print(sid, s['commonName'], {k: len(v) for k, v in species[-1]['range'].items()})
@@ -202,6 +210,10 @@ def main():
         for cat, rows in a['categories'].items():
             cats[cat] = [{'species': by_name[r['species']], 'sightings': r['sightings'],
                           'unconfirmed': r['unconfirmed'], 'survey': r['survey']} for r in rows]
+        # Groups pulled later (pull-group.py includes these centres) fill in
+        # categories the hand-made area doesn't have yet.
+        for cat, rows in reports_at(load_pulls(), by_name, a['center'][0], a['center'][1]).items():
+            cats.setdefault(cat, rows)
         areas.append({'id': a['id'], 'name': a['name'], 'center': {'latitude': a['center'][0], 'longitude': a['center'][1]},
                       'radiusKm': a['radiusKm'], 'keywords': a['keywords'], 'countryCode': a['countryCode'], 'categories': cats})
     areas += site_areas(by_name)

@@ -129,6 +129,10 @@ def main():
     save = lambda: json.dump(C, open(cache_path, 'w'))
     sites = json.load(open(SITES))['sites']
     keys = list(dict.fromkeys(f"{round(s['latitude'], 3)},{round(s['longitude'], 3)}" for s in sites))
+    # Plus the hand-made areas in source.json (e.g. Catalina), so they get every group too.
+    for a in json.load(open(os.path.join(HERE, 'source.json')))['areas']:
+        keys.append(f"{round(a['center'][0], 3)},{round(a['center'][1], 3)}")
+    keys = list(dict.fromkeys(keys))
 
     # 1. Which species are seen near the sites.
     for i, k in enumerate(keys):

@@ -4,6 +4,11 @@ Wikipedia descriptions and missing IUCN statuses. Standard library only;
 run where the public APIs are reachable.
 
     python3 scripts/species/pull-extra.py rays
+    python3 scripts/species/pull-extra.py rays --more "Myliobatis californica,Raja brachyura"
+
+With --more, only the named species get up to 16 further photo candidates
+(older than any already listed, up to 90 observations deep); the rest of
+the file is kept.
 
 Reads scripts/species/pulled/<category>.json, writes
 scripts/species/pulled/<category>-extra.json:
@@ -61,16 +66,23 @@ def iucn(title):
 
 def main():
     cat = sys.argv[1]
+    more = set(sys.argv[sys.argv.index('--more') + 1].split(',')) if '--more' in sys.argv else None
     pulled = json.load(open(os.path.join(HERE, 'pulled', cat + '.json')))
-    out = {}
+    dest = os.path.join(HERE, 'pulled', cat + '-extra.json')
+    out = json.load(open(dest)) if more and os.path.exists(dest) else {}
     for name, p in pulled['species'].items():
-        e = {}
-        if len(p.get('photos') or []) < 3:
-            r = inat('observations', taxon_id=p['inat'], quality_grade='research', photo_license='cc0,cc-by,cc-by-sa',
-                     order_by='votes', per_page=30)
-            picked = {str(x[0]) for x in p.get('photos') or []}
-            photos = []
-            for o in r['results']:
+        if more is not None and name not in more:
+            continue
+        e = out.get(name, {}) if more else {}
+        if more or len(p.get('photos') or []) < 3:
+            results = []
+            for page in ((1, 2, 3) if more else (1,)):
+                results += inat('observations', taxon_id=p['inat'], quality_grade='research', photo_license='cc0,cc-by,cc-by-sa',
+                                order_by='votes', per_page=30, page=page)['results']
+            picked = {str(x[0]) for x in (p.get('photos') or []) + (e.get('photos') or [])}
+            photos = list(e.get('photos') or []) if more else []
+            limit = len(photos) + 16 if more else 12
+            for o in results:
                 ann = {(a.get('controlled_attribute_id'), a.get('controlled_value_id')) for a in o.get('annotations') or []}
                 if (17, 19) in ann:
                     continue  # dead
@@ -82,9 +94,13 @@ def main():
                     if m and m.group(1) not in picked:
                         photos.append([m.group(1), m.group(2), ph['license_code'], o['user'].get('name') or o['user']['login'], alive])
                         break
-                if len(photos) >= 12:
+                if len(photos) >= limit:
                     break
             e['photos'] = photos
+        if more:
+            out[name] = e
+            print(name, len(e['photos']), flush=True)
+            continue
         if not p.get('extract'):
             tries = [urllib.parse.unquote(p['wikipedia_url'].split('/wiki/')[1])] if p.get('wikipedia_url') else []
             tries += [p.get('valid') or name, name, p.get('common') or '']
@@ -102,7 +118,6 @@ def main():
         if e:
             out[name] = e
         print(name, {k: (len(v) if isinstance(v, list) else bool(v)) for k, v in e.items()}, flush=True)
-    dest = os.path.join(HERE, 'pulled', cat + '-extra.json')
     json.dump(out, open(dest, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
     print('wrote', dest, len(out))
 
