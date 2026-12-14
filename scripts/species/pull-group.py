@@ -75,7 +75,12 @@ def geohash(lat, lon, p):
 
 
 def obis_grid(aphia, p):
-    g = get(f'https://api.obis.org/v3/occurrence/grid/{p}?taxonid={aphia}') or {'features': []}
+    url = f'https://api.obis.org/v3/occurrence/grid/{p}?taxonid={aphia}'
+    g = get(url) or {'features': []}
+    for wait in (5, 30):  # OBIS sometimes answers without its features list; ask again
+        if 'features' in g: break
+        time.sleep(wait); g = get(url) or {'features': []}
+    if 'features' not in g: raise RuntimeError(f'OBIS grid for {aphia} came back without features: {str(g)[:200]}')
     out = []
     for f in g['features']:
         c = f['geometry']['coordinates'][0]
