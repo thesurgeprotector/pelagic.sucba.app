@@ -200,17 +200,21 @@ private struct TechRows: View {
 struct ConditionsCard: View {
     let environment: DiveEnvironment
     let units: UnitPreferences
+    var timeZone: TimeZone = .current
     let edit: () -> Void
 
     var body: some View {
         if environment != DiveEnvironment() {
             Card(title: "Conditions", systemImage: "cloud.sun", actionTitle: "Edit", action: edit) {
                 CardRow("Water", environment.water.map(Labels.water))
-                CardRow("Air temp", environment.airTemperatureCelsius.map { Formatting.measure($0, .temperature, units) })
-                CardRow("Current", environment.current.map(Labels.strength))
+                ConditionsRow("Air temp", environment.airTemperatureCelsius.map { Formatting.measure($0, .temperature, units) }, auto: environment.autoFilled.contains(.airTemperature))
+                ConditionsRow("Current", environment.current.map(Labels.strength), auto: environment.autoFilled.contains(.current))
                 CardRow("Surge", environment.surge.map(Labels.strength))
-                CardRow("Waves", environment.waves.map(Labels.strength))
-                CardRow("Weather", environment.weather.map(Labels.weather))
+                ConditionsRow("Waves", environment.waves.map(Labels.strength), auto: environment.autoFilled.contains(.waves))
+                ConditionsRow("Weather", environment.weather.map(Labels.weather), auto: environment.autoFilled.contains(.weather))
+                if let measured = environment.measured, !measured.isEmpty {
+                    MeasuredConditionsSection(measured: measured, units: units, timeZone: timeZone)
+                }
             }
         }
     }

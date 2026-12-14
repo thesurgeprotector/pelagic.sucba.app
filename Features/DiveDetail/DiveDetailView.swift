@@ -169,7 +169,7 @@ private struct DivePage: View {
         case .diveType:
             DetailsCard(dive: dive, units: units) { edit(.details) }
         case .conditions:
-            ConditionsCard(environment: dive.environment, units: units) { edit(.environment) }
+            ConditionsCard(environment: dive.environment, units: units, timeZone: dive.timeZone) { edit(.environment) }
         case .photos:
             DivePhotosCard(dive: dive, access: env.entitlements.access(to: .photos), store: env.photos, save: save)
         case .species:

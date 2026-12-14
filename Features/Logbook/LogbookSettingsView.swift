@@ -101,6 +101,8 @@ struct LogbookSettingsView: View {
                     Text("Choose the order of the cards on each dive and the numbers in the stat cards.")
                 }
 
+                ConditionsSettingsSection()
+
                 Section {
                     NavigationLink("Backup and Restore") { BackupView() }
                 } footer: {

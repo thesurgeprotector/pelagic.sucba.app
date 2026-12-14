@@ -368,6 +368,13 @@ public struct DiveEnvironment: Codable, Sendable, Equatable {
     public var surge: Strength?
     public var waves: Strength?
     public var weather: Weather?
+    /// Weather and sea readings looked up for the dive's place and hour
+    /// (Pro, see `ConditionsAutofill`). Nil until looked up.
+    public var measured: MeasuredConditions?
+    /// Fields above that the lookup filled in, not the diver. A lookup only
+    /// ever writes empty fields or these; changing one by hand drops it
+    /// from this set, so the diver's value is never overwritten.
+    public var autoFilled: Set<ConditionsField>
 
     public init(
         water: WaterType? = nil,
@@ -378,7 +385,9 @@ public struct DiveEnvironment: Codable, Sendable, Equatable {
         current: Strength? = nil,
         surge: Strength? = nil,
         waves: Strength? = nil,
-        weather: Weather? = nil
+        weather: Weather? = nil,
+        measured: MeasuredConditions? = nil,
+        autoFilled: Set<ConditionsField> = []
     ) {
         self.water = water
         self.surfaceTemperatureCelsius = surfaceTemperatureCelsius
@@ -389,6 +398,46 @@ public struct DiveEnvironment: Codable, Sendable, Equatable {
         self.surge = surge
         self.waves = waves
         self.weather = weather
+        self.measured = measured
+        self.autoFilled = autoFilled
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case water, surfaceTemperatureCelsius, bottomTemperatureCelsius, airTemperatureCelsius, visibilityMeters, current, surge, waves, weather, measured, autoFilled
+    }
+
+    /// Lenient: dives saved before conditions lookups have no `autoFilled`.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            water: try c.decodeIfPresent(WaterType.self, forKey: .water),
+            surfaceTemperatureCelsius: try c.decodeIfPresent(Double.self, forKey: .surfaceTemperatureCelsius),
+            bottomTemperatureCelsius: try c.decodeIfPresent(Double.self, forKey: .bottomTemperatureCelsius),
+            airTemperatureCelsius: try c.decodeIfPresent(Double.self, forKey: .airTemperatureCelsius),
+            visibilityMeters: try c.decodeIfPresent(Double.self, forKey: .visibilityMeters),
+            current: try c.decodeIfPresent(Strength.self, forKey: .current),
+            surge: try c.decodeIfPresent(Strength.self, forKey: .surge),
+            waves: try c.decodeIfPresent(Strength.self, forKey: .waves),
+            weather: try c.decodeIfPresent(Weather.self, forKey: .weather),
+            measured: try c.decodeIfPresent(MeasuredConditions.self, forKey: .measured),
+            autoFilled: try c.decodeIfPresent(Set<ConditionsField>.self, forKey: .autoFilled) ?? []
+        )
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encodeIfPresent(water, forKey: .water)
+        try c.encodeIfPresent(surfaceTemperatureCelsius, forKey: .surfaceTemperatureCelsius)
+        try c.encodeIfPresent(bottomTemperatureCelsius, forKey: .bottomTemperatureCelsius)
+        try c.encodeIfPresent(airTemperatureCelsius, forKey: .airTemperatureCelsius)
+        try c.encodeIfPresent(visibilityMeters, forKey: .visibilityMeters)
+        try c.encodeIfPresent(current, forKey: .current)
+        try c.encodeIfPresent(surge, forKey: .surge)
+        try c.encodeIfPresent(waves, forKey: .waves)
+        try c.encodeIfPresent(weather, forKey: .weather)
+        try c.encodeIfPresent(measured, forKey: .measured)
+        // Sorted so the stored JSON is stable.
+        if !autoFilled.isEmpty { try c.encode(autoFilled.sorted { $0.rawValue < $1.rawValue }, forKey: .autoFilled) }
     }
 }
 

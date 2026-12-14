@@ -117,4 +117,5 @@ PelagicKit folders are organisation inside one module. Split into separate modul
 - **Bundle ID** `com.example.pelagic` is a placeholder (guess).
 - **App icon and accent color** are empty placeholders.
 - **Dive computer download library.** libdivecomputer (LGPL-2.1) is the likely base for v2 Bluetooth sync, but it is a third-party dependency and has not been approved, and the LGPL plan for the App Store needs a legal check. See `docs/dive-computer-support.md`.
+- **Weather and sea conditions** come from Open-Meteo (approved "for now", 2026-12-14). Its free API is non-commercial only: a paid launch needs its commercial plan. See `docs/conditions.md`.
 - **Supported orientations:** portrait only on iPhone for now (guess; revisit for iPad).
