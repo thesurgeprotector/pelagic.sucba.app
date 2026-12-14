@@ -27,11 +27,13 @@ final class AppEnvironment {
     let sync: SyncEngine
     /// Looks up weather and sea conditions for dives (Pro).
     let conditions: ConditionsService
+    /// Puts dives in their place's time zone.
+    let timeZones: PlaceTimeZoneService
     /// Set when the on-disk store could not open and dives are kept in
     /// memory for this session. The logbook shows an error state.
     let storageError: (any Error)?
 
-    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), storageError: (any Error)? = nil) {
+    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), storageError: (any Error)? = nil) {
         self.entitlements = entitlements
         self.backend = backend
         self.dives = dives
@@ -47,11 +49,23 @@ final class AppEnvironment {
         conditions.autoFillEnabled = { [entitlements, preferences] in
             entitlements.access(to: .conditions).canEdit && preferences.autoFillConditions
         }
-        dives.onDivesSaved = { [weak conditions] saved in conditions?.divesSaved(saved) }
+        let timeZones = PlaceTimeZoneService(lookup: timeZoneLookup, store: dives)
+        self.timeZones = timeZones
+        timeZones.sunTagsEnabled = { [preferences] in preferences.logAutomation.sunTags }
+        timeZones.onSettled = { [weak conditions] settled in conditions?.divesSaved(settled) }
+        // A dive that may be in the wrong time zone is looked up for
+        // conditions after its zone is checked, at its corrected time.
+        dives.onDivesSaved = { [weak conditions, weak timeZones] saved in
+            guard let timeZones else { return }
+            let waiting = saved.filter(timeZones.needsCheck)
+            timeZones.divesSaved(waiting)
+            conditions?.divesSaved(saved.filter { !timeZones.needsCheck($0) })
+        }
     }
 
     /// Restores the saved sign-in. Sync follows `auth.account` (see `PelagicApp`).
     func start() async {
+        timeZones.checkAll()
         await auth.start()
     }
 
@@ -85,6 +99,7 @@ final class AppEnvironment {
             auth: auth,
             sync: sync,
             conditionsProvider: OpenMeteoProvider(),
+            timeZoneLookup: GeocoderTimeZoneLookup(),
             storageError: storageError
         )
     }
@@ -133,6 +148,13 @@ extension EntitlementsService {
         #else
         EntitlementsService(source: StubEntitlementSource(tier: .free), initialTier: .free)
         #endif
+    }
+}
+
+/// For previews and tests: never touches the network.
+struct OfflineTimeZoneLookup: PlaceTimeZoneLookup {
+    func timeZone(at coordinate: Coordinate) async throws -> TimeZone? {
+        throw URLError(.notConnectedToInternet)
     }
 }
 

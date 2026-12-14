@@ -1,6 +1,20 @@
 import Foundation
 
 public enum SurfaceInterval {
+    /// Longer than this, the interval reads as whole days since the last
+    /// dive instead of hours and minutes (Serge, 2026-12-14).
+    public static let daysAfter: TimeInterval = 36 * 3_600
+
+    public enum Display: Sendable, Equatable {
+        case duration(TimeInterval)
+        /// Whole days since the last dive (rounded down).
+        case days(Int)
+    }
+
+    public static func display(_ seconds: TimeInterval) -> Display {
+        seconds > daysAfter ? .days(Int(seconds / 86_400)) : .duration(seconds)
+    }
+
     /// Time on the surface between the previous dive's exit and this
     /// dive's entry, rounded to whole seconds. Nil when there is no earlier dive, its duration is
     /// unknown, or the dives overlap. A typed override always wins.

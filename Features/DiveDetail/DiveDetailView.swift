@@ -83,11 +83,17 @@ private struct DivePage: View {
     /// Pro (conditions); a tide already looked up stays visible either way.
     private var sky: DiveSky? {
         var settings = automation
-        if !env.entitlements.access(to: .conditions).canEdit {
+        let isPro = env.entitlements.access(to: .conditions).canEdit
+        if !isPro {
             settings.sunTags = false
             settings.moonPhase = false
         }
-        return DiveSky.make(for: dive, settings: settings)
+        guard var sky = DiveSky.make(for: dive, settings: settings) else { return nil }
+        if !isPro {
+            sky.missingTide = nil
+            if sky.tide == nil { return nil }
+        }
+        return sky
     }
 
     var body: some View {

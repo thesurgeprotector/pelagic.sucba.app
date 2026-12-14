@@ -41,7 +41,12 @@ struct DiveStatsGrid: View {
         case .visibility:
             return dive.environment.visibilityMeters.map { Item(label: "Visibility", value: Formatting.measure($0, .length, units), symbol: "eye", detail: nil) }
         case .surfaceInterval:
-            return surfaceInterval.map { Item(label: "Surface interval", value: Formatting.duration($0), symbol: "sun.max", detail: nil) }
+            return surfaceInterval.map { seconds in
+                if case .days = SurfaceInterval.display(seconds) {
+                    return Item(label: "Surface interval", value: Formatting.surfaceInterval(seconds), symbol: "calendar", detail: String(localized: "Since last dive"))
+                }
+                return Item(label: "Surface interval", value: Formatting.duration(seconds), symbol: "sun.max", detail: nil)
+            }
         }
     }
 

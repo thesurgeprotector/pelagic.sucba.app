@@ -8,9 +8,12 @@ import Foundation
 /// - The place is the dive's pin, else its reports area's centre. No
 ///   place, no list.
 /// - Each group's site list (`SpeciesSiteList`, the diver's own logs
-///   included) gives its entries; only Likely and Possible ones are kept.
-/// - Likely comes before Possible; then more reports first, then name.
-/// - Species already on the dive stay in the list (shown ticked).
+///   included) gives its entries; only Likely and Possible ones are kept,
+///   never Unlikely.
+/// - Likely comes before Possible; then more reports this month first,
+///   then more this year, then name. Top 10.
+/// - Species already on the dive leave the list, so ticking one off brings
+///   in the next (Serge, 2026-12-14).
 public enum LikelySpecies {
     public static let limit = 10
 
@@ -18,10 +21,11 @@ public enum LikelySpecies {
         let area = database.area(for: dive.location)
         guard let point = dive.location.coordinate ?? area?.center else { return [] }
         let own = area.map { LifeList.ownSightings(in: $0, dives: otherDives.filter { $0.id != dive.id }, database: database) } ?? [:]
-        var seen = Set<String>()
+        var seen = Set(dive.species.compactMap(\.speciesID))
+        let perGroup = limit + seen.count
         var entries: [SpeciesSiteList.Entry] = []
         for category in database.categories {
-            let list = SpeciesSiteList.make(area: area, point: point, category: category.id, month: dive.localMonth, database: database, ownSightings: own)
+            let list = SpeciesSiteList.make(area: area, point: point, category: category.id, month: dive.localMonth, database: database, ownSightings: own, limit: perGroup)
             for entry in list.entries where entry.likelihood != .unlikely && seen.insert(entry.id).inserted {
                 entries.append(entry)
             }

@@ -14,7 +14,7 @@ public struct LogAutomationSettings: Codable, Sendable, Equatable {
     public var surfaceInterval: Bool
     /// Gas used, SAC and RMV from the tank, pressures, time and depth.
     public var gasConsumption: Bool
-    /// Tag dives as night, dawn or dusk dives from sunrise and sunset at
+    /// Tag dives as night or early morning (dawn) dives from sunrise and sunset at
     /// the dive's place, and show the sun times on the dive page.
     public var sunTags: Bool
     /// Show the moon phase on the dive page.

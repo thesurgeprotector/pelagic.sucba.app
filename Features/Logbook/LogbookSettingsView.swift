@@ -106,7 +106,7 @@ struct LogbookSettingsView: View {
                 Section {
                     NavigationLink("Automatic Details") { AutomationSettingsView() }
                 } footer: {
-                    Text("Dive numbers, surface interval, gas and SAC, night and dawn tags, moon, tide and likely species. Switch each on or off.")
+                    Text("Dive numbers, surface interval, gas and SAC, night and early morning tags, moon, tide and likely species. Switch each on or off.")
                 }
 
                 Section {

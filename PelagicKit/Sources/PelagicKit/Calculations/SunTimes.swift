@@ -84,27 +84,26 @@ public enum SunTimes {
 }
 
 /// When in the day a dive started, from sunrise and sunset at its place
-/// (the app's own rule, Serge 2026-12-14):
+/// (Serge, 2026-12-14):
 ///
-/// * Dawn: entry from 1 hour before to 1 hour after sunrise.
-/// * Dusk: entry in the hour before sunset.
-/// * Night: entry after sunset, or more than 1 hour before sunrise, or a
-///   day the sun doesn't rise.
-/// * Day: everything else.
+/// * Night: entry after sunset, up to 3 hours before sunrise (or a day the
+///   sun doesn't rise).
+/// * Dawn (early morning): entry from 3 hours before sunrise until sunrise.
+/// * Day: sunrise to sunset.
 public enum DaylightPeriod: String, Sendable, Equatable, CaseIterable {
-    case day, dawn, dusk, night
+    case day, dawn, night
 
-    public static let window: TimeInterval = 3_600
+    /// How long before sunrise an entry counts as an early morning dive.
+    public static let dawnWindow: TimeInterval = 3 * 3_600
 
     public static func at(_ entry: Date, coordinate: Coordinate) -> DaylightPeriod {
         let day = SunTimes.day(containing: entry, at: coordinate)
         if day.alwaysDown { return .night }
         guard let sunrise = day.sunrise, let sunset = day.sunset else { return .day }
-        if entry < sunrise.addingTimeInterval(-window) { return .night }
-        if entry <= sunrise.addingTimeInterval(window) { return .dawn }
         if entry >= sunset { return .night }
-        if entry >= sunset.addingTimeInterval(-window) { return .dusk }
-        return .day
+        if entry >= sunrise { return .day }
+        if entry >= sunrise.addingTimeInterval(-dawnWindow) { return .dawn }
+        return .night
     }
 
     /// The dive type this period tags the dive with; nil for daytime.
@@ -112,13 +111,12 @@ public enum DaylightPeriod: String, Sendable, Equatable, CaseIterable {
         switch self {
         case .day: nil
         case .dawn: .dawn
-        case .dusk: .dusk
         case .night: .night
         }
     }
 }
 
-/// Tags a dive as a night, dawn or dusk dive from the sun at its place.
+/// Tags a dive as a night or early morning (dawn) dive from the sun at its place.
 ///
 /// Rules (the spec other platforms follow):
 /// - The place is the dive's pin, else its registry site's pin. No place,

@@ -13,6 +13,20 @@ public struct DiveSky: Sendable, Equatable {
     public var tide: TideStage?
     /// The hour the tide stage describes.
     public var tideTime: Date?
+    /// Why there is no tide, when the switch is on.
+    public var missingTide: MissingTide?
+
+    public enum MissingTide: Sendable, Equatable {
+        /// Conditions haven't been looked up for this dive (yet).
+        case notLookedUp
+        /// Before the sea-level model starts (about 2022).
+        case tooOld
+        /// Looked up, but the model has no tide here.
+        case noData
+    }
+
+    /// The sea-level model starts around here (checked 2026-12-14).
+    public static let tideDataStart = Date(timeIntervalSince1970: 1_640_995_200) // 2022-01-01
 
     public static func make(for dive: DiveLog, settings: LogAutomationSettings, registry: DiveSiteRegistry = .bundled) -> DiveSky? {
         var sky = DiveSky()
@@ -21,9 +35,17 @@ public struct DiveSky: Sendable, Equatable {
             sky.period = DaylightPeriod.at(dive.startTime, coordinate: coordinate)
         }
         if settings.moonPhase { sky.moon = MoonPhase.at(dive.startTime) }
-        if settings.tideStage, let measured = dive.environment.measured, let tide = measured.tide {
-            sky.tide = tide
-            sky.tideTime = measured.time
+        if settings.tideStage, dive.environment.water != .fresh {
+            if let measured = dive.environment.measured, let tide = measured.tide {
+                sky.tide = tide
+                sky.tideTime = measured.time
+            } else if dive.startTime < tideDataStart {
+                sky.missingTide = .tooOld
+            } else if dive.environment.measured?.isCurrentLookup == true {
+                sky.missingTide = .noData
+            } else {
+                sky.missingTide = .notLookedUp
+            }
         }
         return sky == DiveSky() ? nil : sky
     }

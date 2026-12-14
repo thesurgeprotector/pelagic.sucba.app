@@ -26,6 +26,17 @@ struct LikelySpeciesTests {
         #expect(Set(list.map(\.profile.category)).count > 1)
     }
 
+    @Test func tickedSpeciesLeaveAndTheNextMovesUp() throws {
+        var dive = Self.catalinaDive()
+        let before = LikelySpecies.list(for: dive, otherDives: [], database: db)
+        let first = try #require(before.first)
+        dive = LikelySpecies.toggling(first.profile, on: dive)
+        let after = LikelySpecies.list(for: dive, otherDives: [], database: db)
+        #expect(!after.contains { $0.id == first.id })
+        #expect(Array(after.prefix(before.count - 1)).map(\.id) == Array(before.dropFirst()).map(\.id))
+        if before.count == LikelySpecies.limit { #expect(after.count == LikelySpecies.limit) }
+    }
+
     @Test func noPlaceNoList() {
         #expect(LikelySpecies.list(for: DiveLog(startTime: .now), otherDives: [], database: db).isEmpty)
     }

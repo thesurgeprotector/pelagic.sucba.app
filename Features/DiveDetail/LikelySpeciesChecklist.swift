@@ -1,9 +1,9 @@
 import SwiftUI
 import PelagicKit
 
-/// "Likely here this month": species likely or possible at the dive's
-/// place in its month, across every group. Tap one to tick it off as seen,
-/// tap again to untick. Hidden when the place has no list.
+/// "Likely here this month": the top 10 species likely (then possible) at
+/// the dive's place in its month, across every group. Tap one to add it to
+/// the dive's species; the next one moves up. Hidden when the place has no list.
 struct LikelySpeciesChecklist: View {
     let dive: DiveLog
     let otherDives: [DiveLog]
@@ -23,13 +23,12 @@ struct LikelySpeciesChecklist: View {
                     .foregroundStyle(.secondary)
                 FlowLayout {
                     ForEach(entries) { entry in
-                        let seen = dive.species.contains { $0.speciesID == entry.profile.id }
                         Button {
-                            save(LikelySpecies.toggling(entry.profile, on: dive))
+                            withAnimation(.snappy) { save(LikelySpecies.toggling(entry.profile, on: dive)) }
                         } label: {
                             HStack(spacing: 5) {
-                                Image(systemName: seen ? "checkmark.circle.fill" : "circle")
-                                    .foregroundStyle(seen ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                                Image(systemName: "plus.circle")
+                                    .foregroundStyle(.tint)
                                 Text(entry.profile.commonName)
                                 if entry.likelihood == .possible {
                                     Text("Possible")
@@ -40,10 +39,10 @@ struct LikelySpeciesChecklist: View {
                             .font(.subheadline)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
-                            .background(seen ? AnyShapeStyle(.tint.opacity(0.14)) : AnyShapeStyle(Color(.tertiarySystemFill)), in: Capsule())
+                            .background(Color(.tertiarySystemFill), in: Capsule())
                         }
                         .buttonStyle(.plain)
-                        .accessibilityAddTraits(seen ? .isSelected : [])
+                        .accessibilityHint(Text("Adds it to the species you saw"))
                     }
                 }
             }

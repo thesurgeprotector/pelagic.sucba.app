@@ -79,6 +79,13 @@ struct TideAndLogTests {
         #expect(SurfaceInterval.seconds(for: second, in: [first, second], automatic: false) == 3600)
     }
 
+    @Test func longSurfaceIntervalsReadAsDays() {
+        #expect(SurfaceInterval.display(90 * 60) == .duration(90 * 60))
+        #expect(SurfaceInterval.display(36 * 3600) == .duration(36 * 3600))
+        #expect(SurfaceInterval.display(36 * 3600 + 60) == .days(1))
+        #expect(SurfaceInterval.display(3.5 * 86_400) == .days(3))
+    }
+
     // MARK: Settings
 
     @Test func everySwitchStartsOnAndOldSettingsLoad() throws {

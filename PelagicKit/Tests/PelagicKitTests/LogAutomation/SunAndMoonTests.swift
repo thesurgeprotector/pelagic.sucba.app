@@ -48,12 +48,15 @@ struct SunAndMoonTests {
 
     @Test func periodsAroundSunriseAndSunset() {
         // Catalina, 15 Dec 2024: sunrise ~14:51 UTC, sunset ~00:48 UTC on the 16th.
+        // Night after sunset up to 3 h before sunrise; then early morning until sunrise; then day.
         func at(_ s: String) -> DaylightPeriod { DaylightPeriod.at(Self.utc(s), coordinate: Self.catalina) }
-        #expect(at("2024-12-15T12:00:00Z") == .night)   // 04:00 local
-        #expect(at("2024-12-15T14:30:00Z") == .dawn)    // 20 min before sunrise
-        #expect(at("2024-12-15T15:40:00Z") == .dawn)    // 50 min after
+        #expect(at("2024-12-15T11:00:00Z") == .night)   // 3 h 51 before sunrise
+        #expect(at("2024-12-15T12:00:00Z") == .dawn)    // 2 h 51 before
+        #expect(at("2024-12-15T14:30:00Z") == .dawn)    // 21 min before
+        #expect(at("2024-12-15T15:00:00Z") == .day)     // just after sunrise
         #expect(at("2024-12-15T18:00:00Z") == .day)
-        #expect(at("2024-12-16T00:10:00Z") == .dusk)    // 38 min before sunset
+        #expect(at("2024-12-16T00:10:00Z") == .day)     // 38 min before sunset
+        #expect(at("2024-12-16T01:00:00Z") == .night)   // 12 min after sunset
         #expect(at("2024-12-16T02:00:00Z") == .night)
         #expect(DaylightPeriod.at(Self.utc("2024-12-21T12:00:00Z"), coordinate: Self.tromso) == .night)
         #expect(DaylightPeriod.at(Self.utc("2024-06-21T23:00:00Z"), coordinate: Self.tromso) == .day)
@@ -69,7 +72,7 @@ struct SunAndMoonTests {
     @Test func newDivesGetTheirTag() {
         #expect(SunTags.applying(to: Self.dive("2024-12-16T02:00:00Z", types: [.shore]), previous: nil).details.diveTypes == [.shore, .night])
         #expect(SunTags.applying(to: Self.dive("2024-12-15T14:30:00Z"), previous: nil).details.diveTypes == [.dawn])
-        #expect(SunTags.applying(to: Self.dive("2024-12-16T00:10:00Z"), previous: nil).details.diveTypes == [.dusk])
+        #expect(SunTags.applying(to: Self.dive("2024-12-16T00:10:00Z"), previous: nil).details.diveTypes == [])
         #expect(SunTags.applying(to: Self.dive("2024-12-15T18:00:00Z"), previous: nil).details.diveTypes == [])
         // No place, no tag.
         #expect(SunTags.applying(to: Self.dive("2024-12-16T02:00:00Z", pin: nil), previous: nil).details.diveTypes == [])
@@ -119,6 +122,8 @@ struct SunAndMoonTests {
         var dive = Self.dive("2024-12-16T02:00:00Z")
         let all = try #require(DiveSky.make(for: dive, settings: LogAutomationSettings()))
         #expect(all.period == .night && all.sun?.sunset != nil && all.moon != nil && all.tide == nil)
+        #expect(all.missingTide == .notLookedUp)
+        #expect(DiveSky.make(for: Self.dive("2021-12-16T02:00:00Z"), settings: LogAutomationSettings())?.missingTide == .tooOld)
         let off = LogAutomationSettings(sunTags: false, moonPhase: false, tideStage: false)
         #expect(DiveSky.make(for: dive, settings: off) == nil)
         // The tide comes from a lookup.

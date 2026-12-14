@@ -26,14 +26,14 @@ struct AutomationSettingsView: View {
             }
 
             Section {
-                Toggle("Night, dawn and dusk tags", isOn: $preferences.logAutomation.sunTags)
+                Toggle("Night and early morning tags", isOn: $preferences.logAutomation.sunTags)
                 Toggle("Moon phase", isOn: $preferences.logAutomation.moonPhase)
                 Toggle("Tide stage", isOn: $preferences.logAutomation.tideStage)
             } header: {
                 Text("Sun, Moon and Tide")
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Uses the dive's pin or site. A dive entered from an hour before to an hour after sunrise is tagged Dawn, in the hour before sunset Dusk, and after sunset Night. Remove a tag and it stays removed unless you change the dive's time or place.")
+                    Text("Uses the dive's pin or site, in the site's own time zone. A dive entered after sunset, up to 3 hours before sunrise, is tagged Night; from 3 hours before sunrise until sunrise, Early Morning. Remove a tag and it stays removed unless you change the dive's time or place.")
                     Text("Tide stage (rising, falling, high or low) comes with the weather and sea lookup, from about 2022 on.")
                     if !isPro {
                         Text("Sunrise, sunset, moon and tide on the dive page are part of \(Brand.proName). Tags are free.")
@@ -44,7 +44,7 @@ struct AutomationSettingsView: View {
             Section {
                 Toggle("Likely species", isOn: $preferences.logAutomation.likelySpecies)
             } footer: {
-                Text("Shows the species likely at the dive's place in its month on the dive page, so you can tick off what you saw.")
+                Text("Shows the top 10 species likely at the dive's place in its month on the dive page, then possible ones. Tap one to add it; the next one moves up.")
             }
         }
         .navigationTitle("Automatic Details")

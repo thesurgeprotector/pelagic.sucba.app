@@ -145,7 +145,7 @@ struct LogDiveView: View {
         return GearLockerContext(options: options, canSave: env.entitlements.access(to: .gearLocker).canEdit, pending: $pendingLocker)
     }
 
-    /// Night, dawn or dusk tag from the sun at the dive's place (Settings >
+    /// Night or early morning tag from the sun at the dive's place (Settings >
     /// Automatic Details).
     private func withSunTags(_ dive: DiveLog) -> DiveLog {
         guard automation.sunTags else { return dive }

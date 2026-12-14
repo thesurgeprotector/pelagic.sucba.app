@@ -30,7 +30,7 @@ struct DetailsFields: View {
         }
         MinutesField(title: "Surface interval", seconds: $details.surfaceIntervalOverrideSeconds)
         if details.surfaceIntervalOverrideSeconds == nil, let autoSurfaceInterval {
-            Text("Worked out from your previous dive: \(Formatting.duration(autoSurfaceInterval)). Type a time to set it yourself.")
+            Text("Worked out from your previous dive: \(Formatting.surfaceInterval(autoSurfaceInterval)). Type a time to set it yourself.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
