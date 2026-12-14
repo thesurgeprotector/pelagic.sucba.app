@@ -136,17 +136,24 @@ def load_outlines():
     """outlines.json: "CC|Name" -> {"source": "osm:way/123", "rings": [[[lat, lon], ...], ...]}
     and, for a park or protected-area border used as the fallback, "park": its name.
     Outer rings of the OpenStreetMap shape, simplified to about 50 m."""
-    path = os.path.join(here, "outlines.json")
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding="utf-8") as f:
-        outlines = json.load(f)
+    outlines = {}
+    # outlines.json comes from OpenStreetMap (fetch-outlines.py, rewritten on
+    # each fetch); drawn-outlines.json holds shapes drawn by hand around
+    # points Serge gave, sourced "editor:<date>" (e.g. St Johns, 2026-12-13).
+    for name in ("outlines.json", "drawn-outlines.json"):
+        path = os.path.join(here, name)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                for key, o in json.load(f).items():
+                    if key in outlines: sys.exit(f"{name} {key}: outlined twice")
+                    outlines[key] = o
     for key, o in outlines.items():
         def fail(msg):
             sys.exit(f"outlines.json {key}: {msg}")
         if not {"source", "rings"} <= set(o) <= {"source", "rings", "park"}: fail("needs source and rings, and optionally park")
         if "park" in o and not (isinstance(o["park"], str) and o["park"].strip()): fail("park must be a name")
-        if not o["source"].startswith("osm:"): fail("outlines come from OpenStreetMap")
+        if not o["source"].startswith(("osm:", "editor:")): fail("outlines come from OpenStreetMap or are drawn by the team")
+        if o["source"].startswith("editor:") and "park" in o: fail("a drawn outline is the site's own shape")
         source_url(o["source"])
         if not o["rings"]: fail("no rings")
         for ring in o["rings"]:
@@ -217,7 +224,7 @@ def load():
                 if source_url(o["source"]) not in sites[-1]["sources"]:
                     sites[-1]["sources"].insert(1, source_url(o["source"]))
             else:
-                if source_url(row["pin_source"].strip()) != source_url(o["source"]): fail("pin_source must be the outline's OpenStreetMap object")
+                if source_url(row["pin_source"].strip()) != source_url(o["source"]): fail("pin_source must be the outline's source")
                 # The pin sits at the centre of the outline's bounding box.
                 if abs(lat - (min(lats) + max(lats)) / 2) > 0.0002 or abs(lon - (min(lons) + max(lons)) / 2) > 0.0002:
                     fail("pin must be the centre of the outline")
