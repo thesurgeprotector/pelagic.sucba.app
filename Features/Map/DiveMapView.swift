@@ -52,12 +52,14 @@ struct DiveMapView: View {
         }
     }
 
-    /// The opening view: inclined and close in, on the latest dive with a
-    /// pin (Serge, 2026-12-15), else on the Caribbean.
+    /// The opening view (Serge, 2026-12-15): inclined, close enough to see
+    /// your part of the world, looking north. Centred south of your dives so
+    /// they sit in the top half, above the list; else on the Caribbean.
     static func openingCamera(for dives: [DiveLog]) -> MapCamera {
-        let latest = dives.filter { $0.location.coordinate != nil }.max { $0.startTime < $1.startTime }
-        let c = latest?.location.coordinate ?? Coordinate(latitude: 18, longitude: -80)
-        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: c.latitude - 8, longitude: c.longitude),
+        let points = dives.compactMap(\.location.coordinate)
+        let lon = points.isEmpty ? -80 : points.map(\.longitude).reduce(0, +) / Double(points.count)
+        let south = points.map(\.latitude).min() ?? 18
+        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, south - 14), longitude: lon),
                          distance: 11_000_000, heading: 0, pitch: 35)
     }
 
@@ -102,7 +104,8 @@ struct DiveMapView: View {
                 }
             }
         }
-        .mapStyle(satellite ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic))
+        // The still globe is pure imagery: no labels on top of the dive dots.
+        .mapStyle(!interactive ? .imagery(elevation: .realistic) : satellite ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic))
         .mapControls {}
         .onAppear { placeCameraOnce() }
         .overlay(alignment: .topTrailing) {
