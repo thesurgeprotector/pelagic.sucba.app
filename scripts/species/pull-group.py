@@ -52,6 +52,11 @@ def get(url, tries=5):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
+            if e.code == 429:
+                # Rate limited: honour Retry-After, else back off for minutes.
+                wait = e.headers.get('Retry-After')
+                time.sleep(int(wait) if wait and wait.isdigit() else 60 * (t + 1))
+                continue
             time.sleep(5 * (t + 1))
         except Exception:
             time.sleep(5 * (t + 1))
@@ -60,7 +65,7 @@ def get(url, tries=5):
 
 def inat(path, **q):
     time.sleep(1.1)
-    return get('https://api.inaturalist.org/v1/' + path + '?' + urllib.parse.urlencode(q))
+    return get('https://api.inaturalist.org/v1/' + path + '?' + urllib.parse.urlencode(q), tries=8)
 
 
 def geohash(lat, lon, p):
@@ -219,13 +224,32 @@ def main():
         if k in C['sites']: continue
         lat, lon = k.split(',')
         out = {'i': {}, 'o': {}}
-        for tid, name, _, _ in C['counts'].get(k, []):
-            if name not in want: continue
-            h = []
-            for q in ({'quality_grade': 'research'}, {'verifiable': 'true'}):
-                r = inat('observations/histogram', taxon_id=tid, lat=lat, lng=lon, radius=RADIUS_KM, interval='month_of_year', date_field='observed', **q)
-                h.append([r['results']['month_of_year'].get(str(m), 0) for m in range(1, 13)])
-            out['i'][name] = [h[0], [max(0, b - a) for a, b in zip(*h)]]
+        here = [(tid, name) for tid, name, _, _ in C['counts'].get(k, []) if name in want]
+        if len(here) > 12:
+            # Many species here: 24 species-count calls (12 months x research /
+            # all verifiable) cost fewer requests than 2 histograms each.
+            h = {name: [[0] * 12, [0] * 12] for _, name in here}
+            names_here = {tid: name for tid, name in here}
+            for mi in range(12):
+                for qi, q in enumerate(({'quality_grade': 'research'}, {'verifiable': 'true'})):
+                    page = 1
+                    while True:
+                        r = inat('observations/species_counts', taxon_id=group_inat, lat=lat, lng=lon, radius=RADIUS_KM,
+                                 month=mi + 1, per_page=500, page=page, **q)
+                        for x in r['results']:
+                            nm = names_here.get(x['taxon']['id'])
+                            if nm: h[nm][qi][mi] = x['count']
+                        if page * 500 >= r.get('total_results', 0): break
+                        page += 1
+            for name, (rg, allv) in h.items():
+                out['i'][name] = [rg, [max(0, b - a) for a, b in zip(rg, allv)]]
+        else:
+            for tid, name in here:
+                h = []
+                for q in ({'quality_grade': 'research'}, {'verifiable': 'true'}):
+                    r = inat('observations/histogram', taxon_id=tid, lat=lat, lng=lon, radius=RADIUS_KM, interval='month_of_year', date_field='observed', **q)
+                    h.append([r['results']['month_of_year'].get(str(m), 0) for m in range(1, 13)])
+                out['i'][name] = [h[0], [max(0, b - a) for a, b in zip(*h)]]
         geo = urllib.parse.quote(circle(float(lat), float(lon), RADIUS_KM))
         ob = get(f'https://api.obis.org/v3/occurrence?taxonid={group_obis}&geometry={geo}&size=10000&fields=scientificName,month,eventDate,datasetName') or {}
         if ob.get('total', 0) > 10000: out['cap'] = ob['total']
