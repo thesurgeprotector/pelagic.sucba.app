@@ -40,8 +40,8 @@ struct DiveStatsTests {
         let s = Self.stats(dives)
         #expect(s.diveCount == 3)
         #expect(s.totalSeconds == 150 * 60)
-        #expect(s.averageSeconds == 50 * 60)
-        #expect(s.shortestSeconds == 40 * 60)
+        #expect(s.averageSeconds == TimeInterval(50 * 60))
+        #expect(s.shortestSeconds == TimeInterval(40 * 60))
         #expect(s.deepestMeters == 30)
         #expect(s.averageMaxDepthMeters == 20)
         #expect(s.longest?.diveID == dives[1].id)
@@ -103,7 +103,7 @@ struct DiveStatsTests {
         #expect(record(.warmestWater)?.value == 30)
         #expect(record(.mostDivesInADay)?.value == 2)
         #expect(record(.mostDivesInADay)?.diveID == deep.id)
-        #expect(record(.longestDayUnderwater)?.value == 120 * 60)
+        #expect(record(.longestDayUnderwater)?.value == Double(120 * 60))
         #expect(record(.bestSAC) == nil) // no tank data logged
     }
 
@@ -181,7 +181,7 @@ struct DiveStatsTests {
         let s = Self.stats(dives)
         let computer = s.gear.first { $0.role == .computer }
         #expect(computer?.dives == 2)
-        #expect(computer?.seconds == 60 * 60)
+        #expect(computer?.seconds == TimeInterval(60 * 60))
         #expect(s.gear.first { $0.role == .regulator }?.dives == 1)
         #expect(s.gear.first { $0.role == .suit }?.name == "Wetsuit 5 mm")
     }

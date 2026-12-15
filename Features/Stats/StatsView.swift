@@ -84,7 +84,7 @@ private struct StatsPage: View {
                     TimeCard(stats: stats)
                     DepthCard(stats: stats, units: units, access: access)
                     RecordsCard(stats: stats, units: units)
-                    GasCard(stats: stats, units: units, access: access)
+                    StatsGasCard(stats: stats, units: units, access: access)
                     if let year = period.year {
                         CompareCard(allDives: allDives, year: year, access: access)
                     }
@@ -105,7 +105,7 @@ private struct StatsPage: View {
                     MoonCard(stats: stats)
                     if !stats.gear.isEmpty {
                         GroupHeader(title: "Gear")
-                        GearCard(stats: stats)
+                        StatsGearCard(stats: stats)
                     }
                 }
             }
@@ -303,7 +303,7 @@ private struct RecordsCard: View {
     }
 }
 
-private struct GasCard: View {
+private struct StatsGasCard: View {
     let stats: DiveStats
     let units: UnitPreferences
     let access: FeatureAccess
@@ -508,7 +508,7 @@ private struct MoonCard: View {
 
 // MARK: - Gear
 
-private struct GearCard: View {
+private struct StatsGearCard: View {
     let stats: DiveStats
 
     var body: some View {
