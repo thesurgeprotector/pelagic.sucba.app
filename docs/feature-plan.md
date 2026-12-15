@@ -248,6 +248,18 @@ Apple-only APIs stay in thin app-side adapters.
 - A Stats tab with a hero card, then sections; every number taps through to the
   dives behind it. Year in Review reuses the same value.
 - No dependency: Swift Charts and MapKit.
+- **Trends** (Serge, 2026-12-15: "how much better the air consumption gets, how
+  much better the buoyancy is"): `Stats/DiveTrends.swift` compares the earliest
+  third of the dives that have a measure with the latest third (at least 4
+  dives; changes under 3 % count as steady). Measures: SAC and RMV (lower is
+  better), buoyancy = depth wobble (RMS distance, m, between the depth and its
+  own centred two-minute average, deeper than 3 m, needs 5 min of samples;
+  slow planned level changes barely count, yo-yoing does), fastest ascent over
+  30 s, share of dives with a safety stop (logged, or 3+ min at 3–6 m after the
+  deepest point), and lead carried. The verdicts are free; the charts are Pro
+  (`advancedStats`).
+- Stamps & Passport sit on the Stats page under the hero card (one button to
+  the stamps, where the passport opens).
 
 ### 3. Widgets and the Lock Screen dive timer
 - New widget extension target (WidgetKit + ActivityKit). Adding a target means

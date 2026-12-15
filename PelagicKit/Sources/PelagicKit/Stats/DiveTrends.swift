@@ -1,0 +1,148 @@
+import Foundation
+
+/// How the diver is getting better (Serge, 2026-12-15): air consumption,
+/// buoyancy (a steadier depth, less up and down), ascent speed, safety stops
+/// and weighting, dive by dive. Pure and tested; all values metric.
+///
+/// A trend compares the average of the earliest third of the dives that have
+/// the measure with the latest third. It needs at least `minimumDives`.
+public enum DiveTrends {
+    public enum Metric: String, Sendable, CaseIterable, Identifiable {
+        /// Surface air consumption, bar/min. Lower is better.
+        case sac
+        /// Breathing volume, liters/min (needs the tank size). Lower is better.
+        case rmv
+        /// Depth wobble, meters: how far the depth strays from its own
+        /// two-minute average, deeper than 3 m. Lower is steadier buoyancy.
+        case buoyancy
+        /// Fastest ascent, m/min over 30 s. Lower is better.
+        case ascentRate
+        /// Share of dives with a safety stop, 0...1. Higher is better.
+        case safetyStops
+        /// Lead carried, kg. Lower usually means better trim and buoyancy.
+        case weight
+
+        public var id: String { rawValue }
+        public var lowerIsBetter: Bool { self != .safetyStops }
+    }
+
+    public struct Trend: Sendable, Equatable, Identifiable {
+        public var metric: Metric
+        /// One value per dive that has the measure, oldest first.
+        public var points: [StatPoint]
+        /// Average of the earliest third and the latest third.
+        public var early: Double
+        public var recent: Double
+        /// Recent against early, as a fraction: -0.12 is 12 % lower.
+        public var change: Double
+        public var isImprovement: Bool
+        public var id: Metric { metric }
+    }
+
+    public static let minimumDives = 4
+    /// Changes smaller than this (as a fraction) count as no change.
+    public static let steadyBand = 0.03
+
+    /// Every trend with enough dives, in `Metric` order.
+    public static func trends(for dives: [DiveLog]) -> [Trend] {
+        let sorted = dives.sorted { $0.startTime < $1.startTime }
+        return Metric.allCases.compactMap { trend($0, dives: sorted) }
+    }
+
+    public static func trend(_ metric: Metric, dives: [DiveLog]) -> Trend? {
+        let sorted = dives.sorted { $0.startTime < $1.startTime }
+        let points: [StatPoint]
+        if metric == .safetyStops {
+            // A running share, so the line shows the habit forming.
+            var made = 0
+            points = sorted.enumerated().map { index, dive in
+                if hasSafetyStop(dive) { made += 1 }
+                return StatPoint(date: dive.startTime, value: Double(made) / Double(index + 1), diveID: dive.id)
+            }
+        } else {
+            points = sorted.compactMap { dive in value(metric, for: dive).map { StatPoint(date: dive.startTime, value: $0, diveID: dive.id) } }
+        }
+        guard points.count >= minimumDives else { return nil }
+        let third = max(1, points.count / 3)
+        let early: Double
+        let recent: Double
+        if metric == .safetyStops {
+            // Share of stops among the earliest and latest dives themselves.
+            let first = sorted.prefix(third), last = sorted.suffix(third)
+            early = Double(first.filter(hasSafetyStop).count) / Double(first.count)
+            recent = Double(last.filter(hasSafetyStop).count) / Double(last.count)
+        } else {
+            early = average(points.prefix(third).map(\.value))
+            recent = average(points.suffix(third).map(\.value))
+        }
+        let change: Double = early == 0 ? (recent == 0 ? 0 : 1) : (recent - early) / abs(early)
+        let better = metric.lowerIsBetter ? change < -steadyBand : change > steadyBand
+        return Trend(metric: metric, points: points, early: early, recent: recent, change: change, isImprovement: better)
+    }
+
+    /// A rolling average for the chart's trend line.
+    public static func rolling(_ points: [StatPoint], window: Int = 5) -> [StatPoint] {
+        guard window > 1 else { return points }
+        return points.indices.map { i in
+            let slice = points[max(0, i - window + 1)...i]
+            return StatPoint(date: points[i].date, value: average(slice.map(\.value)), diveID: points[i].diveID)
+        }
+    }
+
+    // MARK: - Per-dive measures
+
+    public static func value(_ metric: Metric, for dive: DiveLog) -> Double? {
+        switch metric {
+        case .sac: GasConsumption.forDive(dive)?.sacBarPerMinute
+        case .rmv: GasConsumption.forDive(dive)?.rmvLitersPerMinute
+        case .buoyancy: depthWobble(dive.samples)
+        case .ascentRate: DiveProfile.measured(dive.samples).map { $0.maxAscentRate() }.flatMap { $0 > 0 ? $0 : nil }
+        case .safetyStops: hasSafetyStop(dive) ? 1 : 0
+        case .weight: dive.gear.weightKilograms.flatMap { $0 > 0 ? $0 : nil }
+        }
+    }
+
+    /// Root-mean-square distance, meters, between the depth and its own
+    /// centred two-minute average, for samples deeper than 3 m. Intended
+    /// level changes are slow and mostly vanish in the average; yo-yoing up
+    /// and down shows. Needs at least five minutes of samples at depth.
+    public static func depthWobble(_ samples: [DiveSample], windowSeconds: TimeInterval = 120, floorMeters: Double = 3) -> Double? {
+        let deep = samples.filter { $0.depthMeters > floorMeters }.sorted { $0.timeSeconds < $1.timeSeconds }
+        guard deep.count >= 10, let first = deep.first, let last = deep.last, last.timeSeconds - first.timeSeconds >= 300 else { return nil }
+        let half = windowSeconds / 2
+        var sumSquares = 0.0
+        var low = 0, high = 0
+        var windowSum = 0.0
+        for sample in deep {
+            while high < deep.count, deep[high].timeSeconds <= sample.timeSeconds + half {
+                windowSum += deep[high].depthMeters
+                high += 1
+            }
+            while low < high, deep[low].timeSeconds < sample.timeSeconds - half {
+                windowSum -= deep[low].depthMeters
+                low += 1
+            }
+            let mean = windowSum / Double(high - low)
+            sumSquares += pow(sample.depthMeters - mean, 2)
+        }
+        return (sumSquares / Double(deep.count)).squareRoot()
+    }
+
+    /// Logged by hand, or seen in the profile: three minutes or more between
+    /// 3 and 6 m in the last part of the dive.
+    public static func hasSafetyStop(_ dive: DiveLog) -> Bool {
+        if dive.details.safetyStop != nil || !dive.details.decoStops.isEmpty { return true }
+        let samples = dive.samples.sorted { $0.timeSeconds < $1.timeSeconds }
+        guard let deepest = samples.max(by: { $0.depthMeters < $1.depthMeters }), deepest.depthMeters > 8 else { return false }
+        let after = samples.filter { $0.timeSeconds > deepest.timeSeconds }
+        var time = 0.0
+        for (a, b) in zip(after, after.dropFirst()) where (3...6).contains(a.depthMeters) && (3...6).contains(b.depthMeters) {
+            time += b.timeSeconds - a.timeSeconds
+        }
+        return time >= 180
+    }
+
+    static func average(_ values: [Double]) -> Double {
+        values.isEmpty ? 0 : values.reduce(0, +) / Double(values.count)
+    }
+}

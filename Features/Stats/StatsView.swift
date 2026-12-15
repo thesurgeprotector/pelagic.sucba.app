@@ -5,13 +5,14 @@ import PelagicKit
 /// The Stats tab (Serge, 2026-12-15: it replaces the Map tab). Year tabs
 /// across the top like Flighty's Passport and Slopes; the whole page follows
 /// the chosen year. Groups: dive records and stats, locations and places,
-/// life and environment, gear. Totals, records and lists are free; the
+/// trends, life and environment, gear. Stamps sit under the hero card. Totals, records and lists are free; the
 /// deeper charts and Compare are Pro (`advancedStats`).
 struct StatsView: View {
     @Environment(AppEnvironment.self) private var env
     @State private var allDives: [DiveLog]?
     @State private var loadError: String?
     @State private var period: StatsPeriod = .allTime
+    @State private var stamps: [Stamp] = []
     @State private var path: [UUID] = []
 
     var body: some View {
@@ -42,7 +43,7 @@ struct StatsView: View {
                     Text("Log or import a dive and your totals, records and places show up here, year by year.")
                 }
             } else {
-                StatsPage(allDives: allDives, period: $period, diverName: env.diver.profile.name,
+                StatsPage(allDives: allDives, stamps: stamps, period: $period, diverName: env.diver.profile.name,
                           units: env.preferences.units, access: env.entitlements.access(to: .advancedStats))
             }
         } else {
@@ -54,6 +55,7 @@ struct StatsView: View {
         do {
             let dives = try env.dives.allDives()
             allDives = dives
+            stamps = StampBook.stamps(dives: dives, certifications: env.diver.profile.certifications)
             if !DiveStats.periods(for: dives).contains(period) { period = .allTime }
             loadError = nil
         } catch {
@@ -65,6 +67,7 @@ struct StatsView: View {
 /// The page for one period.
 private struct StatsPage: View {
     let allDives: [DiveLog]
+    let stamps: [Stamp]
     @Binding var period: StatsPeriod
     let diverName: String
     let units: UnitPreferences
@@ -76,6 +79,7 @@ private struct StatsPage: View {
             VStack(alignment: .leading, spacing: 16) {
                 PeriodPicker(periods: DiveStats.periods(for: allDives), selection: $period)
                 PassportHeroCard(stats: stats, diverName: diverName, units: units)
+                StatsStampsCard(stamps: stamps)
                 if stats.diveCount == 0 {
                     ContentUnavailableView("No dives in this year", systemImage: "calendar")
                 } else {
@@ -88,6 +92,8 @@ private struct StatsPage: View {
                     if let year = period.year {
                         CompareCard(allDives: allDives, year: year, access: access)
                     }
+                    GroupHeader(title: "Trends")
+                    TrendsCard(dives: DiveStats.filter(allDives, to: period), units: units, access: access)
                     GroupHeader(title: "Locations & Places")
                     PlacesCard(stats: stats)
                     if !stats.topSites.isEmpty {
