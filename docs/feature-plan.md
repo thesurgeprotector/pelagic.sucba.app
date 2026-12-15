@@ -83,8 +83,48 @@ gear, tags.
 **Totals and stats.** Keep totals cards (like Dyvo's dives / bottom time /
 deepest). Stats go by year with tabs (All-Time, 2026, 2025, ...) like Flighty's
 Passport and Slopes, split into three groups: **Dive records and stats**,
-**Locations and places**, **Life and environment**. Serge is sending more
-stats screenshots: hold the stats layout until they arrive.
+**Locations and places**, **Life and environment**.
+
+### Stats page layout (from Serge's Flighty and Slopes screenshots, 2026-12-15)
+
+Borrow the structure, not the art. Every number taps through to its dives.
+
+- **Year tabs** across the top: All-Time, then each year with dives, newest
+  first (Flighty). The whole page follows the chosen tab.
+- **Passport hero card** (Flighty Passport): world map with the period's dive
+  pins, a strip of country flags (+N), and big numbers: dives, time
+  underwater (as days and hours), deepest, sites, countries. A share button.
+  A machine-readable-style line at the bottom with the diver's name and the
+  period is a nice touch, in our own design.
+- **Cards, one per stat, each with its own Share button and "Show More"**
+  (Flighty): a big headline number, a short breakdown, then a chart or a
+  ranked bar list.
+- **Records grid** (Slopes): two columns of tappable tiles, e.g. deepest,
+  longest dive, coldest and warmest water, longest day underwater, most dives
+  in a day, best SAC.
+- **Compare** (Slopes): "vs 2025, vs 2024, ..." chips; small cumulative line
+  charts through the year for dives, time underwater, sites and species, with
+  the difference in red or green.
+
+Cards by group:
+
+1. **Dive records and stats:** Dives (boat / shore / night split; per year,
+   month or weekday chart), Time underwater (total; in days and weeks;
+   average dive; longest and shortest dive), Depth (deepest, average max,
+   depth bands chart), records grid, gas (air vs nitrox; SAC trend).
+2. **Locations and places:** top sites (ranked bars), countries and
+   territories with flags and continent tiles with %, registry list progress
+   (e.g. Top 100: 7 of 100), dive centres and boats, a "Dived with" list of
+   buddies (Slopes' "Rode With").
+3. **Life and environment:** species seen and new this period, top species,
+   animal groups, water temperature range and chart, visibility, salt vs
+   fresh, day vs night, moon and tide at dive time.
+4. **Gear** (like Flighty's aircraft stats): most-used computer, regulator,
+   BCD and suit, with dives and hours each.
+
+Free vs Pro: every year tab, the hero card, totals, records and ranked lists
+are free. Pro (`advancedStats`): the Compare charts, per-month/weekday charts,
+SAC trend and the depth and temperature charts.
 
 **Stamps.** A stamp for each milestone, shown on one screen, and openable as a
 passport-style logbook graphic with the stamps inked on its pages, which is
@@ -143,7 +183,7 @@ free features never touch `ProFeature`.
 | Feature | Free | Pro |
 | --- | --- | --- |
 | Stamps (badges) | all stamps | 3D/animated stamp art (later, if made) |
-| Stats | totals, records and map for any time range (all time, this year, 12 months, any year or trip) | trends, charts, breakdowns, comparisons (`advancedStats`) |
+| Stats | every year tab, hero card, totals, records, ranked lists | Compare charts, month/weekday charts, SAC trend, depth and temperature charts (`advancedStats`) |
 | Widgets, Lock Screen dive timer | yes | |
 | Apple Health import | yes (it is file/computer import) | |
 | Paper logbook scan | yes (import) | |
