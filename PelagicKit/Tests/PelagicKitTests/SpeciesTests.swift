@@ -15,11 +15,12 @@ struct SpeciesTests {
 
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 322)
+        #expect(loaded.species.count == 388)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
         #expect(loaded.species.filter { $0.category == "cephalopods" }.count == 114)
+        #expect(loaded.species.filter { $0.category == "mammals" }.count == 66)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
@@ -37,7 +38,7 @@ struct SpeciesTests {
             // Some newly described or renamed rays have no English Wikipedia
             // article or no IUCN status under their current name yet: they
             // show none rather than a guess. Sharks and turtles have both.
-            if !["rays", "cephalopods"].contains(profile.category) {
+            if !["rays", "cephalopods", "mammals"].contains(profile.category) {
                 #expect(profile.iucn != nil)
                 #expect(!profile.description.isEmpty)
             }
@@ -75,6 +76,22 @@ struct SpeciesTests {
         let names = db.findSpecies("l", limit: 500).map(\.commonName)
         #expect(names.firstIndex(of: "Lemon shark")! < names.firstIndex(of: "Atlantic longarm octopus")!)
         #expect(db.findSpecies("mimic").first?.scientificName == "Thaumoctopus mimicus")
+    }
+
+    @Test func marineMammals() throws {
+        let mammals = db.species.filter { $0.category == "mammals" }
+        #expect(mammals.allSatisfy { !$0.description.isEmpty })
+        #expect(mammals.filter { $0.iucn == nil }.count <= 1)
+        // Catalina in December: humpbacks and California sea lions.
+        let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
+        let december = SpeciesSiteList.make(area: catalinaArea, category: "mammals", month: 12, database: db)
+        let names = december.entries.map(\.profile.commonName)
+        #expect(names.contains("Humpback whale"))
+        #expect(names.contains("California sea lion"))
+        // Renamed dolphins are found by their common names.
+        #expect(db.findSpecies("dusky").map(\.commonName).contains("Dusky dolphin"))
+        #expect(db.findSpecies("white-sided").map(\.commonName).contains("Pacific white-sided dolphin"))
+        #expect(db.findSpecies("manatee").first?.commonName == "West Indian manatee")
     }
 
     @Test func raysAtDiveSites() throws {
