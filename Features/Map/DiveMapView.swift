@@ -57,10 +57,23 @@ struct DiveMapView: View {
     /// they sit in the top half, above the list; else on the Caribbean.
     static func openingCamera(for dives: [DiveLog]) -> MapCamera {
         let points = spots(dives.compactMap(\.location.coordinate))
-        let lon = points.isEmpty ? -80 : points.map(\.longitude).reduce(0, +) / Double(points.count)
-        let lat = points.isEmpty ? 18 : points.map(\.latitude).reduce(0, +) / Double(points.count)
-        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 15), longitude: lon - 3),
-                         distance: 16_000_000, heading: 0, pitch: 25)
+        guard let first = points.first else {
+            return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: 10, longitude: -80), distance: 9_000_000, heading: 0, pitch: 30)
+        }
+        // Fit the box around every spot (the map shows only above the list
+        // here, so its centre is the visible centre), then tilt.
+        var minLat = first.latitude, maxLat = first.latitude, minLon = first.longitude, maxLon = first.longitude
+        for p in points {
+            minLat = min(minLat, p.latitude); maxLat = max(maxLat, p.latitude)
+            minLon = min(minLon, p.longitude); maxLon = max(maxLon, p.longitude)
+        }
+        let midLat = (minLat + maxLat) / 2
+        let spanKm = max((maxLat - minLat) * 111, (maxLon - minLon) * 111 * cos(midLat * .pi / 180))
+        let distance = min(12_000_000, max(3_000_000, spanKm * 1000 * 2.6))
+        // Tilted cameras look ahead of their centre: aim a little south.
+        let aim = midLat - (maxLat - minLat) * 0.12 - distance / 1_000_000 * 0.8
+        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, aim), longitude: (minLon + maxLon) / 2),
+                         distance: distance, heading: 0, pitch: 30)
     }
 
     /// Dive spots once each (dives within about 50 km count as one spot).

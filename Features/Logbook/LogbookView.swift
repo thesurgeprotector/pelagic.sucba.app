@@ -137,6 +137,8 @@ struct LogbookView: View {
             ZStack(alignment: .top) {
                 DiveMapView(dives: dives, interactive: stop == .peek, focused: $focused, bottomInset: Self.peekHeight,
                             openDive: { path.append($0) }, openSite: { path.append($0) })
+                    // Above the list only, so the opening view centres in what shows.
+                    .frame(height: stop == .peek ? height : max(height * 0.5 + 24, top + 24))
                     .ignoresSafeArea(edges: .top)
                     .allowsHitTesting(stop == .peek)
                     .opacity(stop == .full && drag == 0 ? 0 : 1)
