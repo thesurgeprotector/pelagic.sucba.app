@@ -25000,10 +25000,17 @@
 },
 "species": {
 "Aethalodelphis obliquidens": {
+"aphia": 1571909,
+"authority": "(Gill, 1865)",
 "common": "Pacific White-sided Dolphin",
 "extract": "The Pacific white-sided dolphin, also known as the hookfin porpoise, is an active dolphin found in the cool or temperate waters of the North Pacific Ocean.",
+"family": "Delphinidae",
+"grid": "9q9 9m8 c07 9p7 xp7 c16 9n6 9k5 c44 b34 bd3 c23 8q3 wy2 b62 9s2 8w2 bf2 b91 bc1 9j1 xr0 td0 t90 nz0 nx0 nq0 f80",
 "inat": 1664971,
+"iucn": "least concern",
+"obis_aphia": 1571909,
 "obs": 161,
+"order": "Cetartiodactyla",
 "photos": [
 [
 "62155155",
@@ -25054,15 +25061,32 @@
 "Fil"
 ]
 ],
+"precision": 2,
 "sites": 4,
+"status": "junior objective synonym",
+"synonyms": [
+"Delphinus longidens",
+"Lagenorhynchus longidens",
+"Lagenorhynchus obliquidens",
+"Lagenorhynchus ognevi"
+],
+"valid": "Sagmatias obliquidens",
+"wikidata": "Q300946",
 "wikipedia": "Pacific_white-sided_dolphin",
 "wikipedia_url": "https://en.wikipedia.org/wiki/Aethalodelphis obliquidens"
 },
 "Aethalodelphis obscurus": {
+"aphia": 231434,
+"authority": "(Gray, 1828)",
 "common": "Dusky Dolphin",
 "extract": "The dusky dolphin is a small oceanic dolphin found in coastal waters of the Southern Hemisphere. It is most closely related to the Pacific white-sided dolphin. The dolphin's range is patchy, major populations occurring around South America, southwestern Africa, New Zealand, and several oceanic islands, with some sightings around southern Australia. It has a somewhat stocky body with a short beak and a curved dorsal fin and flippers. Like its closest relative, the dusky dolphin has a multi-coloured pigmentation of black, grey, and white.",
+"family": "Delphinidae",
+"grid": "rb9 4w8 k36 4q6 k66 686 4x5 6m5 kk5 k75 204 664 623 rc3 r23 6n3 px3 6q3 4r3 7b2 r12 pz2 pw2 jw2 r81 pr1 pq1 nz1 6p1 631 4t1 r30 qb0 nw0 nn0 hr0 7c0 6c0 6b0 5p0 4y0 4v0",
 "inat": 1664972,
+"iucn": "least concern",
+"obis_aphia": 231434,
 "obs": 11,
+"order": "Cetartiodactyla",
 "photos": [
 [
 "372539742",
@@ -25113,7 +25137,23 @@
 "William Harland"
 ]
 ],
+"precision": 2,
 "sites": 2,
+"status": "accepted",
+"synonyms": [
+"Delphinus (Tursio) obscurus",
+"Electra breviceps",
+"Lagenorhynchus breviceps",
+"Lagenorhynchus fitzroy",
+"Lagenorhynchus fitzroyi",
+"Lissodelphis panope",
+"Phocaena fitzroyi",
+"Prodelphinus obscurus",
+"Tursio obscurus",
+"Tursio panope"
+],
+"valid": "Lagenorhynchus obscurus",
+"wikidata": "Q300994",
 "wikipedia": "Dusky_dolphin",
 "wikipedia_url": "https://en.wikipedia.org/wiki/Dusky_dolphin"
 },
