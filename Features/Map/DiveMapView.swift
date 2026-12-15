@@ -95,7 +95,7 @@ struct DiveMapView: View {
                 // Still globe: circles, which MapKit never hides when they
                 // overlap at this scale (annotations it does).
                 ForEach(diveAnnotations) { pin in
-                    MapCircle(center: pin.coordinate, radius: 60_000)
+                    MapCircle(center: pin.coordinate, radius: 40_000)
                         .foregroundStyle(.orange)
                         .stroke(.white, lineWidth: 1.5)
                 }
@@ -132,7 +132,17 @@ struct DiveMapView: View {
         }
         .animation(.snappy, value: selected)
         .animation(.snappy, value: interactive)
-        .onChange(of: focused) { _, id in fly(to: id) }
+        // The globe only flies while it is live (list pulled down); the
+        // still globe keeps the wide, inclined opening view.
+        .onChange(of: focused) { _, id in if interactive { fly(to: id) } }
+        .onChange(of: interactive) { _, live in
+            if live {
+                fly(to: focused)
+            } else {
+                selected = nil
+                withAnimation(.easeInOut(duration: 1.0)) { position = .camera(Self.openingCamera(for: dives)) }
+            }
+        }
         .onChange(of: selected) { _, id in
             if let id, divePins.contains(where: { $0.dive.id == id }), focused != id { focused = id }
         }
