@@ -31,6 +31,11 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 SITES = os.path.join(ROOT, 'PelagicKit/Sources/PelagicKit/Resources/DiveSites.json')
 MIN_OBS = 2
 RADIUS_KM = 20
+# iNaturalist names WoRMS doesn't know yet, looked up under WoRMS's name.
+WORMS_NAMES = {
+    'Aethalodelphis obliquidens': 'Lagenorhynchus obliquidens',  # Pacific white-sided dolphin
+    'Aethalodelphis obscurus': 'Lagenorhynchus obscurus',  # dusky dolphin
+}
 UA = {'User-Agent': 'PelagicSpeciesPull/1.0 (dive log species list; build-time script)'}
 B32 = '0123456789bcdefghjkmnpqrstuvwxyz'
 
@@ -152,10 +157,10 @@ def main():
 
     # 2. Profiles.
     for j, name in enumerate(names):
-        if name in C['species']: continue
+        if name in C['species'] and (C['species'][name].get('aphia') or name not in WORMS_NAMES): continue
         t = total[name]
         p = {'inat': t['inat'], 'common': t['common'], 'sites': t['sites'], 'obs': t['obs']}
-        w = get('https://www.marinespecies.org/rest/AphiaRecordsByName/' + urllib.parse.quote(name) + '?like=false&marine_only=true') or []
+        w = get('https://www.marinespecies.org/rest/AphiaRecordsByName/' + urllib.parse.quote(WORMS_NAMES.get(name, name)) + '?like=false&marine_only=true') or []
         a = next((x for x in w if x['status'] == 'accepted'), w[0] if w else None)
         if a:
             p.update(aphia=a['AphiaID'] if a['status'] == 'accepted' else a['valid_AphiaID'], valid=a['valid_name'],
@@ -164,9 +169,12 @@ def main():
             print('no WoRMS record, skipped:', name, flush=True)
         tx = inat('taxa/' + str(t['inat']))['results'][0]
         p['wikipedia_url'] = tx.get('wikipedia_url')
-        q = f'SELECT ?i ?s WHERE {{?i wdt:P225 "{name}". OPTIONAL{{?i wdt:P141 ?st. ?st rdfs:label ?s FILTER(lang(?s)="en")}}}}'
-        wd = get('https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(q))
-        b = (wd or {}).get('results', {}).get('bindings', [])
+        b = []
+        for taxon in dict.fromkeys([name, WORMS_NAMES.get(name, name)]):
+            q = f'SELECT ?i ?s WHERE {{?i wdt:P225 "{taxon}". OPTIONAL{{?i wdt:P141 ?st. ?st rdfs:label ?s FILTER(lang(?s)="en")}}}}'
+            wd = get('https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(q))
+            b = (wd or {}).get('results', {}).get('bindings', [])
+            if b: break
         if b:
             p['wikidata'] = b[0]['i']['value'].rsplit('/', 1)[-1]
             p['iucn'] = b[0].get('s', {}).get('value')
