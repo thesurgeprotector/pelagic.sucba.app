@@ -78,7 +78,13 @@ struct TrendsCard: View {
                 }
                 if let trend = current(trends) {
                     ProLocked(access: access, what: String(localized: "Trend charts")) {
-                        TrendChart(trend: trend, units: units)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(TrendText.title(trend.metric)).font(.subheadline.weight(.semibold))
+                            Text(trend.metric == .safetyStops ? String(localized: "Share of your dives with a stop, so far. Tap a row to chart it.")
+                                                              : String(localized: "Each dot is a dive; the line is the average of the last 5. Tap a row to chart it."))
+                                .font(.caption).foregroundStyle(.secondary)
+                            TrendChart(trend: trend, units: units)
+                        }
                     }
                 }
             }

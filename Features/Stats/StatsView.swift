@@ -259,13 +259,29 @@ private struct DepthCard: View {
                 BigNumber(value: stats.averageMaxDepthMeters.map { Formatting.measure($0, .length, units) } ?? "–", caption: "average max", size: .title3.weight(.semibold))
             }
             ProLocked(access: access, what: String(localized: "Depth charts")) {
-                Chart(stats.depthBands) { band in
-                    BarMark(x: .value("Dives", band.dives), y: .value("Depth", label(band)))
-                        .foregroundStyle(.blue.gradient)
-                        .annotation(position: .trailing) { Text("\(band.dives)").font(.caption2).foregroundStyle(.secondary) }
+                // Plain rows rather than a chart, so each label sits on its own bar.
+                let most = max(1, stats.depthBands.map(\.dives).max() ?? 1)
+                VStack(spacing: 8) {
+                    ForEach(stats.depthBands, id: \.lower) { band in
+                        HStack(spacing: 8) {
+                            Text(label(band))
+                                .font(.caption.monospacedDigit())
+                                .foregroundStyle(.secondary)
+                                .frame(width: 78, alignment: .leading)
+                            GeometryReader { geo in
+                                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                                    .fill(.blue.gradient)
+                                    .frame(width: max(band.dives > 0 ? 4 : 0, geo.size.width * CGFloat(band.dives) / CGFloat(most)))
+                            }
+                            .frame(height: 18)
+                            Text("\(band.dives)")
+                                .font(.caption2.monospacedDigit())
+                                .foregroundStyle(.secondary)
+                                .frame(width: 28, alignment: .trailing)
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
                 }
-                .chartXAxis(.hidden)
-                .frame(height: 150)
             }
         }
     }

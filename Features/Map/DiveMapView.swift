@@ -55,11 +55,17 @@ struct DiveMapView: View {
     /// The opening view (Serge, 2026-12-15): inclined, close enough to see
     /// your part of the world, looking north. Centred south of your dives so
     /// they sit in the top half, above the list; else on the Caribbean.
-    static func openingCamera(for dives: [DiveLog]) -> MapCamera {
+    /// `fullScreen`: the list is pulled down, so the globe moves down into
+    /// the whole screen, a little closer (Serge, 2026-12-15).
+    static func openingCamera(for dives: [DiveLog], fullScreen: Bool = false) -> MapCamera {
         let points = spots(dives.compactMap(\.location.coordinate))
         let lon = points.isEmpty ? -80 : points.map(\.longitude).reduce(0, +) / Double(points.count)
         let lat = points.isEmpty ? 22 : points.map(\.latitude).reduce(0, +) / Double(points.count)
-        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 4), longitude: lon + 3),
+        if fullScreen {
+            return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 5), longitude: lon + 4),
+                             distance: 12_500_000, heading: 0, pitch: 28)
+        }
+        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 12), longitude: lon + 4),
                          distance: 14_500_000, heading: 0, pitch: 22)
     }
 
@@ -150,7 +156,9 @@ struct DiveMapView: View {
         .onChange(of: focused) { _, id in if interactive { fly(to: id) } }
         .onChange(of: interactive) { _, live in
             if live {
-                fly(to: focused)
+                // Pulled down: the globe glides into the full screen; the
+                // dive cards fly it to a dive once swiped.
+                withAnimation(.easeInOut(duration: 0.9)) { position = .camera(Self.openingCamera(for: dives, fullScreen: true)) }
             } else {
                 selected = nil
                 withAnimation(.easeInOut(duration: 1.0)) { position = .camera(Self.openingCamera(for: dives)) }

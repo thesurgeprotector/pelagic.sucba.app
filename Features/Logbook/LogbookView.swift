@@ -131,17 +131,6 @@ struct LogbookView: View {
     /// Rounded glass corners, square once the list fills the screen.
     private var panelRadius: CGFloat { stop == .full && drag <= 0 ? 0 : 28 }
 
-    /// Half way up, the globe is centred in the space above the list; pulled
-    /// down, it slides with the list to fill the screen. With the list full
-    /// screen it sits whole behind the frosted glass.
-    private func globeOffset(top: CGFloat, height: CGFloat) -> CGFloat {
-        let half = panelTop(.half, height: height), peek = panelTop(.peek, height: height)
-        guard peek > half, half > 0 else { return 0 }
-        let lift = -(height - half) / 2
-        if top < half { return lift * max(0, top / half) } // full list: the whole globe behind the glass
-        return lift * (1 - min(1, (top - half) / (peek - half)))
-    }
-
     private func home(_ dives: [DiveLog]) -> some View {
         let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
         let shown = DiveSearch.filter(dives, query: query)
@@ -152,9 +141,6 @@ struct LogbookView: View {
                 DiveMapView(dives: dives, interactive: stop == .peek, focused: $focused, bottomInset: Self.peekHeight,
                             openDive: { path.append($0) }, openSite: { path.append($0) })
                     .ignoresSafeArea(edges: .top)
-                    // The globe sits centred in the space above the panel and
-                    // follows it down as the list is pulled, into the full screen.
-                    .offset(y: globeOffset(top: top, height: height))
                     .allowsHitTesting(stop == .peek)
                 if stop == .half {
                     // Tapping the globe pulls the list down and lets the map fill.
