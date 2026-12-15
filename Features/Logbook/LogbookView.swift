@@ -28,6 +28,8 @@ struct LogbookView: View {
                 .navigationTitle("Dive Log")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbarBackground(expanded || dives?.isEmpty != false ? .automatic : .hidden, for: .navigationBar)
+                // Light title and buttons over the dark globe.
+                .toolbarColorScheme(expanded || dives?.isEmpty != false ? nil : .dark, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
@@ -284,11 +286,12 @@ private struct HomeGlobe: View {
 
     var body: some View {
         Map(initialPosition: .camera(camera), interactionModes: []) {
+            // Circles, not annotations: MapKit hides annotations that
+            // overlap at globe scale, but always draws overlays.
             ForEach(Array(coordinates.enumerated()), id: \.offset) { _, c in
-                Annotation("", coordinate: CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude), anchor: .center) {
-                    Circle().fill(.orange).frame(width: 8, height: 8).overlay(Circle().stroke(.white, lineWidth: 1.5))
-                }
-                .annotationTitles(.hidden)
+                MapCircle(center: CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude), radius: 70_000)
+                    .foregroundStyle(.orange)
+                    .stroke(.white, lineWidth: 1.5)
             }
         }
         .mapStyle(.imagery(elevation: .realistic))
