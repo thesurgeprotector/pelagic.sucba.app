@@ -29,8 +29,6 @@ struct DiveMapView: View {
     /// The camera is placed once; after that it stays where the diver left it.
     @State private var placedCamera = false
     @State private var location = LocationAccess()
-    /// Bumped as the camera moves, so the still dots follow it.
-    @State private var cameraTick = 0
 
     private var layers: MapLayers { env.preferences.mapLayers }
     /// Dive sites show only on the live globe; the still one shows your dives.
@@ -67,7 +65,7 @@ struct DiveMapView: View {
             return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 5), longitude: lon + 4),
                              distance: 12_500_000, heading: 0, pitch: 28)
         }
-        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 12), longitude: lon + 4),
+        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 12), longitude: lon + 2),
                          distance: 14_500_000, heading: 0, pitch: 22)
     }
 
@@ -78,7 +76,6 @@ struct DiveMapView: View {
     }
 
     var body: some View {
-        MapReader { proxy in
         Map(position: $position, selection: $selected) {
             UserAnnotation()
             // Inexact sites: the mapped outline of the reef, atoll or island
@@ -109,21 +106,20 @@ struct DiveMapView: View {
                     }
                     .tag(pin.id)
                 }
+            } else {
+                // Still globe: one round dot per spot, drawn as map circles
+                // (about 260 km across) so MapKit never leaves one out and
+                // each sits exactly on its spot, tilt and curve included.
+                ForEach(Array(Self.spots(divePins.compactMap(\.dive.location.coordinate)).enumerated()), id: \.offset) { _, c in
+                    MapCircle(center: CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude), radius: 130_000)
+                        .foregroundStyle(.orange)
+                        .stroke(.white, lineWidth: 2)
+                }
             }
         }
         // The still globe is pure imagery: no labels on top of the dive dots.
         .mapStyle(!interactive ? .imagery(elevation: .realistic) : satellite ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic))
         .mapControls {}
-        // Still globe: one round dot per spot, drawn over the map rather than
-        // as MapKit annotations, which a still map sometimes leaves out.
-        .onMapCameraChange(frequency: .continuous) { cameraTick &+= 1 }
-        .overlay {
-            if !interactive {
-                StillDots(points: Self.spots(divePins.compactMap(\.dive.location.coordinate)), proxy: proxy, tick: cameraTick)
-                    .allowsHitTesting(false)
-            }
-        }
-        }
         // The globe runs up under the bar; the buttons stay below it.
         .ignoresSafeArea(edges: .top)
         .onAppear { placeCameraOnce() }
@@ -202,29 +198,6 @@ struct DiveMapView: View {
         guard !placedCamera else { return }
         placedCamera = true
         position = .camera(Self.openingCamera(for: dives))
-    }
-}
-
-/// The still globe's dive dots, placed where the map draws each spot.
-private struct StillDots: View {
-    let points: [Coordinate]
-    let proxy: MapProxy
-    /// Changes with the camera; read so the dots redraw as it moves.
-    let tick: Int
-
-    var body: some View {
-        let _ = tick
-        ZStack(alignment: .topLeading) {
-            ForEach(Array(points.enumerated()), id: \.offset) { _, c in
-                if let p = proxy.convert(CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude), to: .local) {
-                    Circle().fill(.orange).frame(width: 12, height: 12)
-                        .overlay(Circle().stroke(.white, lineWidth: 2))
-                        .shadow(color: .black.opacity(0.4), radius: 2)
-                        .position(p)
-                }
-            }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
