@@ -9,14 +9,14 @@ public enum Tier: String, Codable, Sendable {
 
 /// Every Pro feature. Free features (manual logging, editing any field,
 /// dive count, file import and dive computer sync, map pin, export,
-/// friends, sharing, species) are never gated and must not appear here.
+/// friends, sharing, trips and buddy dives, species) are never gated and
+/// must not appear here.
 public enum ProFeature: String, CaseIterable, Sendable {
     case profileChart
     case advancedStats
     case siteRegistry
     case gearLocker
     case photos
-    case tripsAndBuddyDives
     case yearInReview
     case conditions
     /// Tech diving section: trimix, doubles, stage/deco tanks, deco stops.

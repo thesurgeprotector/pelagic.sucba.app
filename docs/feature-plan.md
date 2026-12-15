@@ -1,0 +1,118 @@
+# Feature plan: matching and beating rival dive logs
+
+Decision record (Serge, 2026-12-15). Start any of the features below from here.
+
+## Why
+
+We compared Pelagic with Dyvo (iPhone dive log, launched July 2026, App Store
+id6786026473, getdyvo.com, checked 2026-12-15). Serge's calls:
+
+- **Give more away free than rivals.** Trips, buddy dives and buddy sharing are
+  now free. Dyvo's free tier allows one import and one piece of gear (Serge
+  checked in the app); Pelagic's imports are free and unlimited.
+- **Match Dyvo on:** Bluetooth download, paper logbook scanning, badges,
+  widgets, Apple Health import, the Lock Screen dive timer and a "divability"
+  score. Also build dive planning, and make stats as deep as Slopes or Flighty.
+
+Dyvo's pricing, for reference: Pro $6.99/month, $39.99/year, $129.99 lifetime.
+Its free tier includes unlimited manual logging, all badges, trips, buddy
+links, CSV export and marine warnings. Re-check before relying on it.
+
+## Free or Pro
+
+Proposed by Claude, not yet confirmed by Serge. Follow the CLAUDE.md rule:
+free features never touch `ProFeature`.
+
+| Feature | Free | Pro |
+| --- | --- | --- |
+| Badges | all badges | 3D/animated badge art (later, if made) |
+| Stats | lifetime totals, records, this year, map of dives | trends, charts, breakdowns, comparisons (`advancedStats`) |
+| Widgets, Lock Screen dive timer | yes | |
+| Apple Health import | yes (it is file/computer import) | |
+| Paper logbook scan | yes (import) | |
+| Bluetooth download | yes (dive computer sync) | |
+| Divability score | today's score for a site | multi-day forecast (`conditions`) |
+| Dive planning | | yes (new `divePlanning`) |
+| Gear Locker | open question to Serge, 2026-12-15 | |
+
+## How each is built
+
+Logic goes in PelagicKit with tests (the spec for Android and the web);
+Apple-only APIs stay in thin app-side adapters.
+
+### 1. Badges
+- `Badges/`: badge rules as data (id, title, rule, tiers), evaluated over the
+  whole logbook by a pure function, so they are awarded retroactively and
+  recomputed, never stored. Earned date = date of the dive that crossed the line.
+- Rules from what we already log: dive counts, depth, time underwater,
+  countries/sites, night dives (sun tags), nitrox, species on the life list,
+  registry lists (Top 100 etc.), gear, buddies, trips.
+- Badge art is our own. Never use agency or brand marks.
+
+### 2. Stats (Slopes / Flighty style)
+- `Stats/`: one `LogbookStats` value from dives + gear + sites + species:
+  totals (dives, hours, deepest, longest, coldest), per year/trip/site/country/
+  buddy/gear, records with the dive that set them, SAC trend, depth and
+  temperature histograms, "passport" of countries and sites.
+- A Stats tab with a hero card, then sections; every number taps through to the
+  dives behind it. Year in Review reuses the same value.
+- No dependency: Swift Charts and MapKit.
+
+### 3. Widgets and the Lock Screen dive timer
+- New widget extension target (WidgetKit + ActivityKit). Adding a target means
+  editing `project.pbxproj`; do it once, carefully, and verify it builds.
+- Widgets: dive count, last dive, next planned dive, days since last dive,
+  gear due. The data comes from a snapshot the app writes to a shared container.
+- Dive timer: a Live Activity (Lock Screen and Dynamic Island) started from the
+  app or a Shortcut, counting surface interval or dive time; ends into a draft log.
+- Siri and Shortcuts through App Intents ("Log a dive", "Start dive timer").
+- Check first: whether App Groups and Live Activities work with Serge's free
+  Personal Team signing. If not, this waits for a paid developer account.
+
+### 4. Apple Health import (Apple Watch Ultra)
+- HealthKit underwater depth and water temperature samples, grouped by the
+  underwater diving workouts, mapped into `DiveLog` with a profile.
+- Mapping and grouping live in PelagicKit (`Import/HealthDiveMapper`), tested
+  with recorded sample data; the HealthKit reader is app-side.
+- Check first (short spike): which types a third-party iPhone app may read,
+  whether an Apple entitlement is needed, and whether it works on a free
+  Personal Team. Sources found so far are inconclusive.
+
+### 5. Paper logbook scan
+- VisionKit document camera + Vision text recognition (on device, offline, no
+  dependency, handwriting included).
+- PelagicKit `Import/PaperLogParser`: recognised text lines -> draft dives
+  (date, site, depth, time, tank pressures, buddy, notes), with units detected
+  and converted to metric. The diver reviews every draft before saving.
+- Tests use typed-out text from real log pages (Serge can supply photos).
+
+### 6. Divability score and marine warnings
+- `Conditions/Divability`: a 0-100 score from waves, swell period, wind,
+  current, rain and visibility hints, using the Open-Meteo marine and weather
+  forecasts we already call (`ConditionsProvider`). The bands are the app's own
+  guide, labelled as such, never safety advice.
+- Tides from the existing tide work; US marine warnings from the National
+  Weather Service API (public domain).
+- Open-Meteo's free tier is non-commercial: the paid plan is needed before
+  launch (see docs/conditions.md).
+
+### 7. Dive planning
+- Plan a dive at a registry or own site on a date: divability by day, tide and
+  slack windows, sun and moon, water temperature, likely species, the default
+  gear kit as a checklist, and a gas plan from the diver's own SAC history.
+- A planned dive turns into a pre-filled draft log afterwards.
+- No decompression or no-stop planning: that is left to dive computers.
+
+### 8. Bluetooth download (v2)
+- Plan and per-brand status: docs/dive-computer-support.md.
+- Needs Serge's OK for libdivecomputer (LGPL-2.1) and a legal check on shipping
+  it in an App Store app. Dyvo has shipped Bluetooth download since August 2026.
+
+## Order
+
+1. Badges and stats (pure PelagicKit, testable anywhere).
+2. Paper logbook scan.
+3. Apple Health import (after the spike).
+4. Widgets, Lock Screen timer, Shortcuts (after the signing check).
+5. Divability score, then dive planning.
+6. Bluetooth download, once libdivecomputer is approved.

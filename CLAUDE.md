@@ -41,8 +41,9 @@ Never bury logic that Android or the web will also need inside a view or an Appl
 
 (The tier is "<display name> Pro"; use `Brand.proName` in UI.)
 
-- **Free:** log dives by hand and edit any field (including the dive title), dive count, file import and dive computer sync, a map pin per dive, export, friends, sharing dives to Instagram and with friends, and species (the species list, species pages and the life list; Serge, 2026-12-12).
-- **Pro (paid):** everything else: the full interactive profile chart and advanced stats, dive site registry pages, gear locker and maintenance, photos, trips and buddy dives, year in review, conditions, the tech diving section (trimix, doubles, stage and deco tanks, deco stops, tech equipment).
+- **Free:** log dives by hand and edit any field (including the dive title), dive count, file import and dive computer sync, a map pin per dive, export, friends, sharing dives to Instagram and with friends, trips, buddy dives and buddy sharing (Serge, 2026-12-15), and species (the species list, species pages and the life list; Serge, 2026-12-12).
+- **Give more away free than rivals do** (Serge, 2026-12-15). Before gating anything new, check `docs/feature-plan.md` and the free tiers it lists for competing apps.
+- **Pro (paid):** everything else: the full interactive profile chart and advanced stats, dive site registry pages, gear locker and maintenance, photos, year in review, conditions, the tech diving section (trimix, doubles, stage and deco tanks, deco stops, tech equipment).
 - Every Pro feature checks the one **`EntitlementsService`** (`PelagicKit/Sources/PelagicKit/Services/EntitlementsService.swift`) with `access(to: ProFeature)`. Never check StoreKit, a flag or a user default directly from a feature. Free features are never gated and must not be added to `ProFeature`.
 - Debug builds can switch Pro on and off (`EntitlementsService.debugOverride`). Debug builds start as Pro. Only expose the switch in `#if DEBUG` UI.
 - **If Pro lapses, nothing is deleted or hidden: Pro data becomes read-only** (`FeatureAccess.readOnly`). It stays visible and exportable.
@@ -64,6 +65,8 @@ Never bury logic that Android or the web will also need inside a view or an Appl
 - **v2:** Bluetooth sync from dive computers. Which brands and models can be downloaded directly (BLE via libdivecomputer) and which need a file export or partner API is recorded in **`docs/dive-computer-support.md`**. Work from it, and re-check its sources before relying on a row.
 - **v3:** species catalog for more regions (started early: see `docs/species.md`), "who saw what" on each dive, ID help.
 - **v4:** weather, tides and dive conditions.
+
+Features added to match or beat competing apps (Serge, 2026-12-15): badges, a stats section as deep as Slopes or Flighty, Home Screen widgets, a Lock Screen and Dynamic Island dive timer, Apple Health import (Apple Watch Ultra dives), paper logbook scanning, a dive "divability" score and dive planning. How and when each is built: **`docs/feature-plan.md`**.
 
 ## Repository layout
 
