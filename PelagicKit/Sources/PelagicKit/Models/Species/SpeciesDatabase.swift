@@ -451,7 +451,10 @@ public struct SpeciesDatabase: Codable, Sendable, Equatable {
         guard !query.isEmpty else { return [] }
         let pool = species.filter { category == nil || $0.category == category }
         let ranked = pool.compactMap { profile -> (SpeciesProfile, Int)? in
-            if let rank = DiveMediaMatching.matchRank(DiveMediaMatching.fold(profile.commonName), query) { return (profile, rank) }
+            // A species with no English name shows its Latin one as its
+            // common name; it ranks with the Latin matches.
+            if profile.commonName != profile.scientificName,
+               let rank = DiveMediaMatching.matchRank(DiveMediaMatching.fold(profile.commonName), query) { return (profile, rank) }
             if profile.otherNames.contains(where: { DiveMediaMatching.matches(DiveMediaMatching.fold($0), query) }) { return (profile, 2) }
             if DiveMediaMatching.matches(DiveMediaMatching.fold(profile.scientificName), query) { return (profile, 3) }
             return nil
