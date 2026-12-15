@@ -82,12 +82,13 @@ struct SpeciesTests {
         let mammals = db.species.filter { $0.category == "mammals" }
         #expect(mammals.allSatisfy { !$0.description.isEmpty })
         #expect(mammals.filter { $0.iucn == nil }.count <= 1)
-        // Catalina in December: humpbacks and California sea lions.
+        // Catalina in December: California sea lions lead the confirmed
+        // sightings, then Risso's dolphins.
         let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
         let december = SpeciesSiteList.make(area: catalinaArea, category: "mammals", month: 12, database: db)
         let names = december.entries.map(\.profile.commonName)
-        #expect(names.contains("Humpback whale"))
-        #expect(names.contains("California sea lion"))
+        #expect(names.first == "California sea lion")
+        #expect(names.contains("Risso's dolphin"))
         // Renamed dolphins are found by their common names.
         #expect(db.findSpecies("dusky").map(\.commonName).contains("Dusky dolphin"))
         #expect(db.findSpecies("white-sided").map(\.commonName).contains("Pacific white-sided dolphin"))
