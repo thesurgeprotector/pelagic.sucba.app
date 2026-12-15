@@ -1,0 +1,1299 @@
+{
+"pulled": "2026-12-14",
+"sites": {
+"-0.507,130.737": {
+"i": {
+"Dugong dugon": [
+[
+0,
+2,
+2,
+2,
+1,
+0,
+1,
+0,
+1,
+1,
+6,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Dugong dugon": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+]
+}
+},
+"-10.261,150.698": {
+"i": {
+"Dugong dugon": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"-15.524,167.235": {
+"i": {
+"Dugong dugon": [
+[
+0,
+0,
+0,
+2,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Dugong dugon": [
+0,
+1,
+0,
+0,
+2,
+1,
+4,
+2,
+0,
+4,
+1,
+7
+]
+}
+},
+"-21.817,114.192": {
+"i": {
+"Dugong dugon": [
+[
+0,
+0,
+0,
+0,
+5,
+0,
+1,
+0,
+1,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Dugong dugon": [
+0,
+0,
+0,
+0,
+6,
+0,
+0,
+0,
+1,
+0,
+10,
+0
+]
+}
+},
+"-22.562,113.81": {
+"i": {
+"Dugong dugon": [
+[
+0,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Dugong dugon": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+5,
+0
+]
+}
+},
+"-28.611,153.629": {
+"i": {},
+"o": {
+"Dugong dugon": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+1
+]
+}
+},
+"-8.429,119.563": {
+"i": {
+"Dugong dugon": [
+[
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+2,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Dugong dugon": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+]
+}
+},
+"-8.537,119.614": {
+"i": {
+"Dugong dugon": [
+[
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+2,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Dugong dugon": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+]
+}
+},
+"-9.43,46.362": {
+"i": {
+"Dugong dugon": [
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+2,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Dugong dugon": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"12.052,-68.272": {
+"i": {},
+"o": {
+"Trichechus manatus": [
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"12.083,-68.283": {
+"i": {},
+"o": {
+"Trichechus manatus": [
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"12.104,-68.29": {
+"i": {},
+"o": {
+"Trichechus manatus": [
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"12.172,-68.294": {
+"i": {},
+"o": {
+"Trichechus manatus": [
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"20.247,-87.464": {
+"i": {
+"Trichechus manatus": [
+[
+2,
+5,
+5,
+2,
+2,
+3,
+2,
+3,
+1,
+1,
+2,
+3
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Trichechus manatus": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+}
+},
+"20.306,-87.026": {
+"i": {
+"Trichechus manatus": [
+[
+0,
+1,
+1,
+1,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"20.325,-87.392": {
+"i": {
+"Trichechus manatus": [
+[
+2,
+4,
+5,
+3,
+1,
+3,
+1,
+4,
+2,
+0,
+4,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"20.344,-87.026": {
+"i": {
+"Trichechus manatus": [
+[
+0,
+1,
+2,
+1,
+1,
+1,
+0,
+0,
+0,
+1,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"20.42,-86.92": {
+"i": {
+"Trichechus manatus": [
+[
+0,
+1,
+1,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"20.513,-87.247": {
+"i": {
+"Trichechus manatus": [
+[
+4,
+3,
+6,
+4,
+4,
+2,
+2,
+0,
+2,
+3,
+3,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+]
+},
+"o": {}
+},
+"21.201,-86.725": {
+"i": {
+"Trichechus manatus": [
+[
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+1,
+1,
+2,
+0,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"25.03,-77.405": {
+"i": {
+"Trichechus manatus": [
+[
+1,
+0,
+2,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Trichechus manatus": [
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"25.067,-80.311": {
+"i": {
+"Trichechus manatus": [
+[
+12,
+24,
+29,
+17,
+15,
+12,
+10,
+13,
+3,
+3,
+12,
+16
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Trichechus manatus": [
+176,
+73,
+7,
+7,
+4,
+2,
+5,
+2,
+2,
+3,
+3,
+3
+]
+}
+},
+"25.1,-76.133": {
+"i": {
+"Trichechus manatus": [
+[
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"25.12,-80.405": {
+"i": {
+"Trichechus manatus": [
+[
+21,
+41,
+42,
+28,
+24,
+24,
+15,
+24,
+5,
+7,
+20,
+30
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Trichechus manatus": [
+281,
+131,
+19,
+18,
+7,
+8,
+7,
+4,
+2,
+5,
+8,
+7
+]
+}
+},
+"25.309,34.861": {
+"i": {
+"Dugong dugon": [
+[
+1,
+2,
+2,
+5,
+2,
+1,
+10,
+5,
+6,
+6,
+5,
+3
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Dugong dugon": [
+0,
+0,
+0,
+2,
+1,
+0,
+0,
+0,
+1,
+0,
+1,
+1
+]
+}
+},
+"26.479,-80.037": {
+"i": {
+"Trichechus manatus": [
+[
+31,
+13,
+2,
+5,
+5,
+2,
+4,
+0,
+1,
+0,
+3,
+9
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Trichechus manatus": [
+332,
+130,
+24,
+5,
+4,
+7,
+7,
+2,
+4,
+1,
+0,
+12
+]
+}
+},
+"26.783,-80.045": {
+"i": {
+"Trichechus manatus": [
+[
+102,
+58,
+10,
+9,
+6,
+10,
+14,
+10,
+6,
+4,
+5,
+29
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+]
+]
+},
+"o": {
+"Trichechus manatus": [
+825,
+397,
+52,
+15,
+12,
+6,
+6,
+6,
+2,
+4,
+7,
+25
+]
+}
+},
+"29.836,-82.7": {
+"i": {
+"Trichechus manatus": [
+[
+7,
+16,
+17,
+12,
+0,
+0,
+0,
+2,
+4,
+2,
+5,
+7
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"7.341,134.451": {
+"i": {
+"Dugong dugon": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+}
+},
+"species": {
+"Dugong dugon": {
+"aphia": 220227,
+"authority": "(Müller, 1776) Palmer, 1895",
+"common": "Dugong",
+"extract": "The dugong is a marine mammal. It is one of four living species of the order Sirenia, which also includes three species of manatees. It is the only living representative of the once-diverse family Dugongidae; its closest modern relative, Steller's sea cow, was hunted to extinction in the 18th century.",
+"family": "Dugongidae",
+"grid": "qs9 rj8 r78 rk8 qe8 qv7 rn7 qt7 rs7 rt7 rh6 qy6 su5 r34 ru4 wd4 r63 mj3 ku2 w12 th2 qz2 tc2 qw2 w42 re2 kv2 w21 ts1 t91 mn1 wb1 w91 te1 sf1 rq1 q71 kz1 ke1 wc0 tk0 rr0 rp0 qu0",
+"inat": 46311,
+"iucn": "vulnerable",
+"obis_aphia": 220227,
+"obs": 91,
+"order": "Sirenia",
+"photos": [
+[
+"15625387",
+"jpg",
+"cc-by",
+"Wynand Uys"
+],
+[
+"335161470",
+"jpeg",
+"cc-by",
+"Gergely Nigg"
+],
+[
+"595584198",
+"jpg",
+"cc-by",
+"Jacek Pietruszewski"
+],
+[
+"62606828",
+"jpg",
+"cc-by-sa",
+"Dr. Guido Bohne"
+],
+[
+"168378319",
+"jpg",
+"cc0",
+"Jean-Paul Boerekamps"
+],
+[
+"598085737",
+"jpg",
+"cc-by",
+"Melissa Meadows"
+],
+[
+"766963074",
+"jpg",
+"cc-by",
+"Bryce Watts-Parker"
+],
+[
+"184052146",
+"jpeg",
+"cc-by",
+"Dan Schofield"
+]
+],
+"precision": 2,
+"sites": 10,
+"status": "accepted",
+"synonyms": [
+"Halicore dugong",
+"Halicore halicore",
+"Trichechus dugon",
+"Trichechus dugong"
+],
+"valid": "Dugong dugon",
+"wikidata": "Q129544",
+"wikipedia": "Dugong",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Dugong dugon"
+},
+"Trichechus manatus": {
+"aphia": 159509,
+"authority": "Linnaeus, 1758",
+"common": "West Indian Manatee",
+"extract": "The West Indian manatee, also known as the North American manatee, is a large, aquatic mammal native to warm coastal areas of the Caribbean, from the Eastern United States to northern Brazil. Living alone or in herds, it feeds on underwater plants and uses its whiskers to navigate. It is divided into two subspecies, the Florida manatee in the United States and the Antillean manatee in the Caribbean, of which the Florida manatee is classified as threatened and the Antillean manatee is classified as endangered; both face pressure from habitat loss, pollution, and other human activity. The West Indian manatee is the largest living member of the sirenians, a group of large aquatic mammals that includes the dugong, other manatees, and the extinct Steller's sea cow.",
+"family": "Trichechidae",
+"grid": "dh9 dj8 d55 d75 d35 de4 9g3 d43 7n3 dk3 d13 dq3 db2 d92 dc2 d61 9u1 7j1 dd1 9v1 7p1 td0 t90 dr0 d80",
+"inat": 46316,
+"iucn": "vulnerable",
+"obis_aphia": 159509,
+"obs": 984,
+"order": "Sirenia",
+"photos": [
+[
+"138203360",
+"jpeg",
+"cc-by",
+"Lucy Keith-Diagne"
+],
+[
+"147774105",
+"jpeg",
+"cc0",
+"Jade Fortnash"
+],
+[
+"186967568",
+"jpg",
+"cc-by",
+"Robin White"
+],
+[
+"360443828",
+"jpeg",
+"cc-by",
+"Viktor"
+],
+[
+"339198289",
+"jpg",
+"cc-by",
+"nebrooks"
+],
+[
+"460377028",
+"jpeg",
+"cc-by",
+"elik03"
+],
+[
+"38109445",
+"jpg",
+"cc-by",
+"keesgroenendijk"
+],
+[
+"462966858",
+"jpg",
+"cc-by",
+"Christine Loew"
+]
+],
+"precision": 2,
+"sites": 14,
+"status": "accepted",
+"synonyms": [],
+"valid": "Trichechus manatus",
+"wikidata": "Q40261",
+"wikipedia": "West_Indian_manatee",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Trichechus manatus"
+}
+}
+}

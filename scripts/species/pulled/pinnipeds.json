@@ -1,0 +1,4297 @@
+{
+"pulled": "2026-12-14",
+"sites": {
+"-0.317,-91.667": {
+"i": {
+"Arctocephalus galapagoensis": [
+[
+1,
+1,
+2,
+0,
+3,
+0,
+2,
+1,
+3,
+1,
+2,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Zalophus wollebaeki": [
+[
+1,
+0,
+3,
+0,
+4,
+12,
+5,
+5,
+1,
+0,
+3,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Arctocephalus galapagoensis": [
+0,
+1,
+2,
+0,
+0,
+0,
+0,
+1,
+0,
+12,
+0,
+1
+],
+"Zalophus wollebaeki": [
+2,
+5,
+1,
+0,
+0,
+1,
+0,
+1,
+0,
+10,
+4,
+1
+]
+}
+},
+"-0.5,-90.5": {
+"i": {
+"Arctocephalus galapagoensis": [
+[
+2,
+4,
+3,
+1,
+0,
+2,
+4,
+4,
+0,
+3,
+2,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Zalophus wollebaeki": [
+[
+17,
+14,
+25,
+16,
+17,
+26,
+25,
+35,
+12,
+18,
+11,
+16
+],
+[
+0,
+0,
+3,
+0,
+2,
+3,
+4,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Arctocephalus galapagoensis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+],
+"Zalophus wollebaeki": [
+0,
+1,
+1,
+1,
+1,
+0,
+2,
+2,
+0,
+11,
+2,
+6
+]
+}
+},
+"-0.555,-90.071": {
+"i": {
+"Arctocephalus galapagoensis": [
+[
+1,
+4,
+1,
+0,
+1,
+1,
+3,
+1,
+2,
+1,
+3,
+4
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Zalophus wollebaeki": [
+[
+39,
+18,
+36,
+10,
+16,
+31,
+20,
+43,
+21,
+18,
+29,
+12
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Arctocephalus galapagoensis": [
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+"Zalophus wollebaeki": [
+0,
+0,
+2,
+3,
+1,
+3,
+1,
+10,
+0,
+13,
+4,
+4
+]
+}
+},
+"-22.562,113.81": {
+"i": {},
+"o": {
+"Hydrurga leptonyx": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+]
+}
+},
+"-27.12,-109.35": {
+"i": {
+"Hydrurga leptonyx": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Mirounga leonina": [
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"-28.611,153.629": {
+"i": {
+"Arctocephalus forsteri": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+]
+],
+"Hydrurga leptonyx": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"-3.855,-32.434": {
+"i": {},
+"o": {
+"Mirounga leonina": [
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"-30.267,30.887": {
+"i": {
+"Arctocephalus tropicalis": [
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Mirounga leonina": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"-30.932,153.101": {
+"i": {
+"Arctocephalus forsteri": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"-34.23,18.477": {
+"i": {
+"Arctocephalus pusillus": [
+[
+125,
+153,
+81,
+246,
+149,
+90,
+87,
+72,
+131,
+381,
+381,
+305
+],
+[
+2,
+1,
+2,
+0,
+0,
+3,
+0,
+0,
+3,
+3,
+1,
+2
+]
+],
+"Arctocephalus tropicalis": [
+[
+0,
+0,
+0,
+0,
+0,
+3,
+0,
+0,
+1,
+1,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Hydrurga leptonyx": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+11,
+9,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Mirounga leonina": [
+[
+4,
+26,
+17,
+0,
+2,
+4,
+0,
+2,
+2,
+0,
+7,
+5
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Arctocephalus pusillus": [
+12,
+9,
+22,
+10,
+23,
+3,
+11,
+11,
+19,
+12,
+34,
+15
+],
+"Arctocephalus tropicalis": [
+0,
+0,
+1,
+0,
+1,
+1,
+0,
+2,
+1,
+0,
+0,
+0
+],
+"Mirounga leonina": [
+0,
+2,
+1,
+1,
+0,
+0,
+12,
+0,
+0,
+0,
+1,
+1
+]
+}
+},
+"-34.964,136.06": {
+"i": {
+"Arctocephalus forsteri": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Neophoca cinerea": [
+[
+3,
+5,
+2,
+4,
+4,
+7,
+3,
+0,
+1,
+1,
+6,
+7
+],
+[
+0,
+1,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+]
+},
+"o": {
+"Arctocephalus pusillus": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0
+],
+"Neophoca cinerea": [
+172,
+82,
+56,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+3,
+3
+]
+}
+},
+"-35.466,174.739": {
+"i": {
+"Arctocephalus forsteri": [
+[
+3,
+2,
+4,
+2,
+1,
+1,
+9,
+4,
+3,
+12,
+7,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"-45.317,166.983": {
+"i": {
+"Arctocephalus forsteri": [
+[
+17,
+12,
+13,
+10,
+6,
+0,
+3,
+5,
+3,
+6,
+5,
+14
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"1.385,-91.819": {
+"i": {
+"Arctocephalus galapagoensis": [
+[
+0,
+1,
+0,
+1,
+1,
+0,
+2,
+0,
+0,
+1,
+0,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Zalophus wollebaeki": [
+[
+0,
+0,
+1,
+5,
+0,
+0,
+2,
+3,
+0,
+0,
+1,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Arctocephalus galapagoensis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+8
+],
+"Zalophus wollebaeki": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+]
+}
+},
+"1.678,-92.004": {
+"i": {
+"Arctocephalus galapagoensis": [
+[
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+2,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Zalophus wollebaeki": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+1,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"19.65,-155.994": {
+"i": {
+"Neomonachus schauinslandi": [
+[
+31,
+23,
+22,
+13,
+13,
+10,
+13,
+11,
+2,
+7,
+7,
+9
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Neomonachus schauinslandi": [
+1,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"20.631,-156.495": {
+"i": {
+"Neomonachus schauinslandi": [
+[
+4,
+12,
+3,
+4,
+1,
+10,
+6,
+0,
+3,
+6,
+3,
+5
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"20.734,-156.888": {
+"i": {
+"Neomonachus schauinslandi": [
+[
+4,
+2,
+1,
+2,
+1,
+0,
+4,
+0,
+3,
+2,
+1,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"21.275,-157.831": {
+"i": {
+"Neomonachus schauinslandi": [
+[
+24,
+14,
+24,
+40,
+51,
+45,
+48,
+49,
+40,
+40,
+18,
+30
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Neomonachus schauinslandi": [
+0,
+1,
+0,
+1,
+0,
+0,
+0,
+2,
+0,
+1,
+0,
+0
+]
+}
+},
+"23.434,-109.424": {
+"i": {
+"Arctocephalus townsendi": [
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Zalophus californianus": [
+[
+16,
+5,
+8,
+5,
+1,
+4,
+0,
+0,
+2,
+2,
+7,
+6
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+3,
+1,
+1
+]
+]
+},
+"o": {}
+},
+"29.035,-118.293": {
+"i": {
+"Arctocephalus townsendi": [
+[
+0,
+3,
+1,
+4,
+18,
+21,
+16,
+5,
+3,
+6,
+6,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Mirounga angustirostris": [
+[
+1,
+0,
+3,
+9,
+0,
+5,
+2,
+0,
+3,
+2,
+3,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Zalophus californianus": [
+[
+0,
+0,
+0,
+0,
+0,
+4,
+2,
+1,
+2,
+4,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Mirounga angustirostris": [
+0,
+0,
+1,
+0,
+13,
+0,
+0,
+0,
+0,
+1,
+1,
+0
+]
+}
+},
+"33.39,-118.42": {
+"i": {
+"Callorhinus ursinus": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Mirounga angustirostris": [
+[
+0,
+0,
+1,
+4,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Phoca vitulina": [
+[
+2,
+3,
+6,
+2,
+2,
+6,
+4,
+3,
+2,
+5,
+3,
+4
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Zalophus californianus": [
+[
+13,
+8,
+23,
+16,
+17,
+15,
+18,
+8,
+4,
+11,
+12,
+14
+],
+[
+0,
+3,
+7,
+3,
+2,
+2,
+2,
+1,
+1,
+3,
+0,
+1
+]
+]
+},
+"o": {
+"Mirounga angustirostris": [
+0,
+0,
+2,
+0,
+1,
+1,
+1,
+0,
+0,
+0,
+0,
+0
+],
+"Phoca vitulina": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Zalophus californianus": [
+19,
+0,
+23,
+0,
+4,
+0,
+6,
+4,
+6,
+8,
+6,
+3
+]
+}
+},
+"33.564,-118.118": {
+"i": {
+"Arctocephalus townsendi": [
+[
+0,
+0,
+0,
+2,
+0,
+0,
+2,
+0,
+2,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Mirounga angustirostris": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Phoca vitulina": [
+[
+4,
+3,
+5,
+0,
+2,
+3,
+0,
+2,
+1,
+2,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+],
+"Zalophus californianus": [
+[
+27,
+15,
+24,
+24,
+22,
+19,
+30,
+23,
+27,
+17,
+23,
+21
+],
+[
+4,
+1,
+4,
+2,
+1,
+1,
+1,
+1,
+5,
+2,
+4,
+0
+]
+]
+},
+"o": {
+"Mirounga angustirostris": [
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+1,
+0,
+0,
+2,
+0
+],
+"Zalophus californianus": [
+5,
+2,
+4,
+6,
+2,
+0,
+3,
+6,
+2,
+4,
+3,
+3
+]
+}
+},
+"36.519,-121.939": {
+"i": {
+"Arctocephalus townsendi": [
+[
+0,
+0,
+1,
+1,
+2,
+0,
+1,
+0,
+5,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0
+]
+],
+"Callorhinus ursinus": [
+[
+0,
+0,
+0,
+1,
+2,
+2,
+0,
+3,
+12,
+2,
+0,
+2
+],
+[
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+2,
+1,
+0,
+0
+]
+],
+"Eumetopias jubatus": [
+[
+3,
+4,
+2,
+3,
+1,
+2,
+2,
+3,
+4,
+1,
+0,
+2
+],
+[
+1,
+2,
+2,
+0,
+0,
+0,
+3,
+0,
+1,
+0,
+0,
+0
+]
+],
+"Mirounga angustirostris": [
+[
+15,
+6,
+26,
+20,
+9,
+14,
+11,
+14,
+40,
+13,
+14,
+15
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+]
+],
+"Phoca vitulina": [
+[
+215,
+247,
+314,
+581,
+357,
+325,
+536,
+390,
+310,
+261,
+254,
+253
+],
+[
+2,
+0,
+3,
+5,
+5,
+7,
+2,
+2,
+5,
+7,
+10,
+2
+]
+],
+"Zalophus californianus": [
+[
+150,
+136,
+244,
+242,
+408,
+451,
+346,
+679,
+576,
+440,
+265,
+142
+],
+[
+7,
+1,
+10,
+9,
+13,
+7,
+14,
+16,
+17,
+10,
+15,
+3
+]
+]
+},
+"o": {
+"Callorhinus ursinus": [
+0,
+0,
+0,
+0,
+1,
+0,
+14,
+0,
+1,
+2,
+0,
+3
+],
+"Mirounga angustirostris": [
+0,
+1,
+1,
+3,
+3,
+2,
+5,
+2,
+2,
+0,
+0,
+0
+],
+"Phoca vitulina": [
+5,
+6,
+5,
+35,
+22,
+14,
+30,
+20,
+10,
+7,
+4,
+6
+],
+"Zalophus californianus": [
+14,
+13,
+7,
+20,
+25,
+21,
+56,
+34,
+23,
+15,
+18,
+14
+]
+}
+},
+"47.588,-52.968": {
+"i": {
+"Cystophora cristata": [
+[
+0,
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Halichoerus grypus": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Pagophilus groenlandicus": [
+[
+2,
+0,
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+]
+],
+"Phoca vitulina": [
+[
+1,
+0,
+2,
+3,
+0,
+0,
+0,
+0,
+1,
+0,
+1,
+0
+],
+[
+0,
+0,
+1,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"48.899,-125.274": {
+"i": {
+"Eumetopias jubatus": [
+[
+2,
+2,
+12,
+5,
+13,
+13,
+24,
+14,
+14,
+4,
+6,
+1
+],
+[
+0,
+0,
+3,
+0,
+1,
+1,
+0,
+2,
+2,
+1,
+0,
+0
+]
+],
+"Mirounga angustirostris": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Phoca vitulina": [
+[
+2,
+5,
+11,
+12,
+21,
+33,
+62,
+21,
+22,
+13,
+2,
+1
+],
+[
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+2,
+0,
+0,
+0,
+0
+]
+],
+"Zalophus californianus": [
+[
+2,
+8,
+10,
+10,
+7,
+7,
+1,
+13,
+12,
+9,
+3,
+2
+],
+[
+0,
+1,
+1,
+0,
+3,
+0,
+0,
+1,
+1,
+1,
+2,
+0
+]
+]
+},
+"o": {
+"Eumetopias jubatus": [
+0,
+0,
+0,
+0,
+1,
+0,
+3,
+1,
+7,
+0,
+0,
+0
+],
+"Mirounga angustirostris": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+],
+"Phoca vitulina": [
+0,
+0,
+0,
+0,
+3,
+0,
+11,
+8,
+3,
+0,
+0,
+0
+],
+"Zalophus californianus": [
+0,
+0,
+1,
+0,
+2,
+0,
+0,
+2,
+3,
+0,
+0,
+0
+]
+}
+},
+"50.118,-5.478": {
+"i": {
+"Halichoerus grypus": [
+[
+12,
+15,
+12,
+13,
+13,
+16,
+34,
+34,
+33,
+21,
+10,
+13
+],
+[
+0,
+0,
+0,
+2,
+2,
+4,
+4,
+10,
+5,
+3,
+1,
+0
+]
+],
+"Phoca vitulina": [
+[
+1,
+1,
+1,
+1,
+1,
+1,
+0,
+0,
+0,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halichoerus grypus": [
+51,
+1,
+1,
+14,
+24,
+45,
+112,
+123,
+103,
+276,
+112,
+1
+],
+"Pagophilus groenlandicus": [
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Phoca vitulina": [
+0,
+0,
+0,
+1,
+0,
+1,
+2,
+2,
+1,
+0,
+0,
+0
+]
+}
+},
+"50.842,-127.644": {
+"i": {
+"Eumetopias jubatus": [
+[
+0,
+0,
+1,
+1,
+3,
+1,
+2,
+10,
+8,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+0
+]
+],
+"Mirounga angustirostris": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Phoca vitulina": [
+[
+0,
+0,
+0,
+1,
+0,
+1,
+3,
+8,
+4,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Zalophus californianus": [
+[
+0,
+1,
+4,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Eumetopias jubatus": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+7,
+0,
+0
+],
+"Phoca vitulina": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+]
+}
+},
+"55.304,-7.591": {
+"i": {
+"Halichoerus grypus": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Phoca vitulina": [
+[
+0,
+0,
+0,
+2,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halichoerus grypus": [
+1,
+2,
+0,
+0,
+0,
+0,
+0,
+5,
+2,
+0,
+0,
+0
+],
+"Phoca vitulina": [
+0,
+0,
+0,
+2,
+1,
+0,
+0,
+6,
+1,
+0,
+0,
+0
+]
+}
+},
+"58.887,-3.069": {
+"i": {
+"Erignathus barbatus": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Halichoerus grypus": [
+[
+0,
+0,
+0,
+0,
+4,
+3,
+4,
+4,
+3,
+4,
+2,
+2
+],
+[
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+0
+]
+],
+"Phoca vitulina": [
+[
+0,
+2,
+2,
+1,
+5,
+6,
+6,
+7,
+2,
+2,
+2,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+1,
+3,
+2,
+1,
+1,
+0,
+0
+]
+]
+},
+"o": {
+"Halichoerus grypus": [
+0,
+1,
+1,
+0,
+8,
+41,
+22,
+69,
+8,
+11,
+2,
+0
+],
+"Phoca vitulina": [
+0,
+1,
+2,
+4,
+10,
+4,
+6,
+54,
+3,
+0,
+0,
+0
+]
+}
+},
+"58.894,-3.163": {
+"i": {
+"Erignathus barbatus": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Halichoerus grypus": [
+[
+0,
+0,
+0,
+0,
+5,
+3,
+4,
+5,
+2,
+2,
+2,
+0
+],
+[
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+0
+]
+],
+"Phoca vitulina": [
+[
+0,
+2,
+1,
+1,
+5,
+6,
+3,
+8,
+2,
+2,
+2,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+1,
+3,
+2,
+1,
+1,
+0,
+0
+]
+]
+},
+"o": {
+"Halichoerus grypus": [
+0,
+1,
+1,
+0,
+4,
+24,
+15,
+64,
+6,
+8,
+2,
+0
+],
+"Phoca vitulina": [
+0,
+1,
+2,
+4,
+10,
+2,
+6,
+49,
+3,
+0,
+0,
+0
+]
+}
+},
+"64.255,-21.117": {
+"i": {
+"Phoca vitulina": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Phoca vitulina": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+]
+}
+},
+"69.314,16.119": {
+"i": {
+"Phoca vitulina": [
+[
+0,
+1,
+1,
+0,
+0,
+1,
+1,
+1,
+1,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halichoerus grypus": [
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+"Phoca vitulina": [
+0,
+1,
+1,
+0,
+3,
+4,
+6,
+3,
+2,
+1,
+0,
+0
+]
+}
+}
+},
+"species": {
+"Arctocephalus forsteri": {
+"aphia": 477318,
+"authority": "(Lesson, 1828)",
+"common": "Long-nosed Fur Seal",
+"extract": "Arctocephalus forsteri is a species of fur seal found mainly around southern Australia and New Zealand. The name New Zealand fur seal is used by English speakers in New Zealand; kekeno is used in the Māori language. As of 2014, the common name long-nosed fur seal has been proposed for the population of seals inhabiting Australia.",
+"family": "Otariidae",
+"grid": "r39 rb8 pz7 rc6 r16 r86 px6 r25 204 qd4 py4 r64 pw4 q94 qf3 r93 qc3 r43 r73 0p3 m92 pq1 rs1 re1 r01 pt0 2t0 2k0 2e0",
+"inat": 41752,
+"iucn": "least concern",
+"obis_aphia": 477318,
+"obs": 148,
+"order": "Carnivora",
+"photos": [
+[
+"479253024",
+"jpeg",
+"cc-by-sa",
+"Christopher Stephens"
+],
+[
+"161205193",
+"jpg",
+"cc0",
+"Timothée Duhamel"
+],
+[
+"292819801",
+"jpeg",
+"cc-by",
+"Chris Ecroyd"
+],
+[
+"567221999",
+"jpg",
+"cc-by-sa",
+"Christopher Stephens"
+],
+[
+"213238742",
+"jpeg",
+"cc-by",
+"Gary Dickson"
+],
+[
+"508204366",
+"jpg",
+"cc-by-sa",
+"Christopher Stephens"
+],
+[
+"412141338",
+"jpg",
+"cc-by",
+"Sockrosma"
+],
+[
+"465006997",
+"jpeg",
+"cc-by",
+"Halema J"
+]
+],
+"precision": 2,
+"sites": 5,
+"status": "unaccepted",
+"synonyms": [
+"Arctocephalus forsteri"
+],
+"valid": "Arctocephalus australis forsteri",
+"wikidata": "Q832379",
+"wikipedia": "Arctocephalus_forsteri",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Arctocephalus forsteri"
+},
+"Arctocephalus galapagoensis": {
+"aphia": 255008,
+"authority": "Heller, 1904",
+"common": "Galápagos Fur Seal",
+"extract": "The Galápagos fur seal is one of eight seals in the genus Arctocephalus. It is the smallest of all eared seals. It is endemic to the Galápagos Islands in the eastern Pacific. The total estimated population as of 1970 was said to be about 30,000, although the population has been said to be on the decline since the 1980s due to environmental factors such as pollution, disease, invasive species, and their limited territory. Due to the population having been historically vulnerable to hunting, the Galápagos fur seal has been protected by the Ecuadorian government since 1934.",
+"family": "Otariidae",
+"grid": "3zz9 3zy8 d007 9bn6 6pb6 9bp5 9bq2 6pw2 d0r1 d0p1 3zw1 d290 9s30 9fc0 6py0 3zx0",
+"inat": 41747,
+"iucn": "endangered",
+"obis_aphia": 255008,
+"obs": 77,
+"order": "Carnivora",
+"photos": [
+[
+"64369355",
+"jpg",
+"cc-by",
+"William Stephens"
+],
+[
+"524209736",
+"jpg",
+"cc0",
+"Barb Hauck-Mah"
+],
+[
+"525203754",
+"jpg",
+"cc0",
+"Barb Hauck-Mah"
+],
+[
+"40021090",
+"jpg",
+"cc-by-sa",
+"John Brew"
+],
+[
+"41394500",
+"jpg",
+"cc-by",
+"John Brew"
+],
+[
+"223683046",
+"jpeg",
+"cc-by",
+"Arthur de Jesús Chavarría Pérez"
+],
+[
+"756940163",
+"jpg",
+"cc-by",
+"Gail A Baker"
+],
+[
+"31245012",
+"jpg",
+"cc-by",
+"Carrie Seltzer"
+]
+],
+"precision": 3,
+"sites": 5,
+"status": "accepted",
+"synonyms": [],
+"valid": "Arctocephalus galapagoensis",
+"wikidata": "Q571618",
+"wikipedia": "Galápagos_fur_seal",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Arctocephalus galapagoensis"
+},
+"Arctocephalus pusillus": {
+"aphia": 231410,
+"authority": "(Schreber, 1775)",
+"common": "Brown Fur Seal",
+"extract": "Arctocephalus pusillus, commonly known as the Afro-Australian fur seal, or brown fur seal is a species of fur seal. The species is often referred to as the Cape fur seal, although this name is also used specifically for the nominate subspecies, A. p. pusillus, of southern Africa. The other subspecies, A. p. doriferus, is found in Australia and is known as the Australian fur seal.",
+"family": "Otariidae",
+"grid": "r39 k38 k67 k77 r17 kk6 r66 k96 r25 r05 pq3 kd3 7d2 km2 792 pp1 rk0 re0 rb0 q90 pz0 k10",
+"inat": 41742,
+"iucn": "least concern",
+"obis_aphia": 231410,
+"obs": 2218,
+"order": "Carnivora",
+"photos": [
+[
+"175391908",
+"jpeg",
+"cc-by",
+"Shaun Swanepoel"
+],
+[
+"342235186",
+"jpg",
+"cc-by",
+"Michael Silberbauer"
+],
+[
+"425232861",
+"jpeg",
+"cc-by",
+"Jo Roberts"
+],
+[
+"577016006",
+"jpg",
+"cc-by-sa",
+"Robert Webster"
+],
+[
+"174947848",
+"jpeg",
+"cc-by-sa",
+"Nicola van Berkel"
+],
+[
+"103601647",
+"jpeg",
+"cc-by",
+"Tim"
+],
+[
+"296406896",
+"jpeg",
+"cc-by-sa",
+"Chris Oldnall"
+],
+[
+"341719794",
+"jpeg",
+"cc-by-sa",
+"Noeleen du Toit"
+]
+],
+"precision": 2,
+"sites": 1,
+"status": "accepted",
+"synonyms": [],
+"valid": "Arctocephalus pusillus",
+"wikidata": "Q466597",
+"wikipedia": "Arctocephalus_pusillus",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Arctocephalus pusillus"
+},
+"Arctocephalus townsendi": {
+"aphia": 477319,
+"authority": "(Merriam, 1897)",
+"common": "Guadalupe Fur Seal",
+"extract": "The Guadalupe fur seal is one of eight members of the fur seal genus Arctocephalus. They are the northernmost members of this genus. Sealers reduced the population to just a few dozen by the late 19th century, but the species had recovered to about 10,000 individuals by the late 1990s. Many individuals can be found on Mexico's Guadalupe Island.",
+"family": "Otariidae",
+"grid": "9q89 9qb8 9q98 9mu8 9m58 9q36 c0r6 9q46 9pp6 9q56 9s35 c0p5 9mj5 9q64 9pr4 9m74 9ky4 9s13 9q23 9kw3 9sd3 9pz3 9ec3 9s23 9mm3 9t02 9r02 9nz2 9mg2 9mf2 9kx2 9ms2 9q11 9px1 9nx1 9mx1 9mh1 9me1 9md1 9kv1 9ku1 9kr1 9et1 9es1 c0x0 c0u0 b4n0 9s40 9s00 9r10 9mc0 9m80 9eu0 9en0 9em0 9ek0 9ef0 9ed0 9eb0 9e90 9e60 92d0",
+"inat": 41746,
+"iucn": "least concern",
+"obis_aphia": 477319,
+"obs": 105,
+"order": "Carnivora",
+"photos": [
+[
+"488146242",
+"jpeg",
+"cc-by",
+"yongestation"
+],
+[
+"464213591",
+"jpeg",
+"cc0",
+"steve b"
+]
+],
+"precision": 3,
+"sites": 4,
+"status": "unaccepted",
+"synonyms": [
+"Arctocephalus townsendi"
+],
+"valid": "Arctocephalus philippii townsendi",
+"wikidata": "Q221088",
+"wikipedia": "Guadalupe_fur_seal",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Arctocephalus townsendi"
+},
+"Arctocephalus tropicalis": {
+"aphia": 231432,
+"authority": "(Gray, 1872)",
+"common": "Subantarctic Fur Seal",
+"extract": "The subantarctic fur seal is a species of eared seal found in the southern parts of the Indian, Pacific, and Atlantic Oceans. It was first described by Gray in 1872 from a specimen recovered in northern Australia—hence the inappropriate specific name tropicalis.",
+"family": "Otariidae",
+"grid": "r19 7b8 qf7 m96 796 pz6 hz5 jw5 k35 kd5 6c5 pw4 r34 6g4 204 rc4 r24 pq3 6f3 693 rb2 r01 781 s00 r70 px0 mh0 m80 kz0 k90 k60 jx0 750 610 5r0",
+"inat": 41753,
+"iucn": "least concern",
+"obis_aphia": 231432,
+"obs": 6,
+"order": "Carnivora",
+"photos": [
+[
+"128945526",
+"jpeg",
+"cc-by-sa",
+"Christopher Stephens"
+],
+[
+"201550941",
+"jpeg",
+"cc-by",
+"Nick Schaller"
+],
+[
+"74772914",
+"jpeg",
+"cc-by",
+"Fábio Olmos"
+],
+[
+"510779388",
+"jpg",
+"cc-by-sa",
+"Christopher Stephens"
+],
+[
+"436604752",
+"jpeg",
+"cc0",
+"Peter Shanks"
+],
+[
+"407331306",
+"jpg",
+"cc-by",
+"Guilherme Thielen"
+],
+[
+"318775104",
+"jpg",
+"cc-by",
+"Erick Speck"
+],
+[
+"436617070",
+"jpeg",
+"cc0",
+"Peter Shanks"
+]
+],
+"precision": 2,
+"sites": 2,
+"status": "accepted",
+"synonyms": [],
+"valid": "Arctocephalus tropicalis",
+"wikidata": "Q844643",
+"wikipedia": "Subantarctic_fur_seal",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Arctocephalus tropicalis"
+},
+"Callorhinus ursinus": {
+"aphia": 254997,
+"authority": "(Linnaeus, 1758)",
+"common": "Northern Fur Seal",
+"extract": "The northern fur seal is an eared seal found along the north Pacific Ocean, the Bering Sea, Sea of Japan and the Sea of Okhotsk. It is the largest member of the fur seal subfamily (Arctocephalinae) and the only living species in the genus Callorhinus. A single fossil species, Callorhinus gilmorei, is known from the mid-late Pliocene of California, Mexico, and Japan.",
+"family": "Otariidae",
+"grid": "9q9 9p9 b48 c07 9n7 9m6 z95 b35 bf5 bd5 b64 b14 z23 xp3 c23 bc3 9j3 zd3 z02 c12 8w2 9k2 xn1 be1 b51 8z1 zf1 bb1 b91 z80 wz0 ww0 td0 t90 9r0",
+"inat": 41757,
+"iucn": "vulnerable",
+"obis_aphia": 254997,
+"obs": 30,
+"order": "Carnivora",
+"photos": [
+[
+"5120049",
+"jpeg",
+"cc-by",
+"Adam J. Searcy"
+],
+[
+"306868691",
+"jpg",
+"cc0",
+"Лариса Артемьева"
+],
+[
+"431335233",
+"jpg",
+"cc-by",
+"Pete Lypkie"
+],
+[
+"127664938",
+"jpeg",
+"cc0",
+"Richard Fuller"
+],
+[
+"721681599",
+"jpg",
+"cc0",
+"steve b"
+],
+[
+"557263351",
+"jpg",
+"cc-by",
+"Emily Turteltaub Nelson"
+],
+[
+"559946650",
+"jpg",
+"cc0",
+"scott_young"
+],
+[
+"131190735",
+"jpeg",
+"cc-by",
+"datadan"
+]
+],
+"precision": 2,
+"sites": 2,
+"status": "accepted",
+"synonyms": [
+"Callorhinus alascanus"
+],
+"valid": "Callorhinus ursinus",
+"wikidata": "Q7966",
+"wikipedia": "Northern_fur_seal",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Callorhinus ursinus"
+},
+"Cystophora cristata": {
+"aphia": 137078,
+"authority": "(Erxleben, 1777)",
+"common": "Hooded Seal",
+"extract": "The hooded seal or bladdernose seal is a large phocid found only in the central and western North Atlantic, ranging from Svalbard in the east to the Gulf of St. Lawrence in the west. The seals are typically silver-grey or white in color, with black spots that vary in size covering most of the body. Hooded seal pups are known as \"blue-backs\" because their coats are blue-grey on the back with whitish bellies. This coat is shed after 14 months of age when the pups molt. It is the only species in the genus Cystophora.",
+"family": "Phocidae",
+"grid": "gv9 gs6 u16 um6 dr5 un5 gu4 gb4 uj4 gg4 f84 fc4 dq4 uq4 ez4 uz3 gk3 g73 gt3 fm3 ff3 gf3 uh2 ge2 fe2 fb2 ut2 us2 fj2 g52 vm1 uv1 uu1 uk1 u71 u51 u41 gy1 g41 fs1 fk1 ey1 dx1 dk1 cv1 vr0 u00 fu0 ft0 fd0 f90 de0 dd0",
+"inat": 41706,
+"iucn": "endangered",
+"obis_aphia": 137078,
+"obs": 2,
+"order": "Carnivora",
+"photos": [
+[
+"264306074",
+"jpeg",
+"cc-by",
+"Michael Bakker Paiva"
+],
+[
+"209640402",
+"jpg",
+"cc-by",
+"Pål A. Olsvik"
+],
+[
+"294863378",
+"jpeg",
+"cc-by",
+"Zac Peterson"
+],
+[
+"469766145",
+"jpg",
+"cc-by",
+"CaracalShan"
+],
+[
+"446620076",
+"jpg",
+"cc-by",
+"Julien Savoie"
+],
+[
+"469765942",
+"jpg",
+"cc-by",
+"CaracalShan"
+],
+[
+"469765797",
+"jpg",
+"cc-by",
+"CaracalShan"
+],
+[
+"298407984",
+"jpeg",
+"cc-by",
+"Fábio Olmos"
+]
+],
+"precision": 2,
+"sites": 1,
+"status": "accepted",
+"synonyms": [
+"Cystophora borealis",
+"Phoca cristata"
+],
+"valid": "Cystophora cristata",
+"wikidata": "Q214287",
+"wikipedia": "Hooded_seal",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Cystophora cristata"
+},
+"Erignathus barbatus": {
+"aphia": 137079,
+"authority": "(Erxleben, 1777)",
+"common": "Bearded Seal",
+"extract": "The bearded seal, also known as the square-flipper seal, is a medium-sized pinniped that is found in and near to the Arctic Ocean. It gets its generic name from two Greek words that refer to its heavy jaw. The other part of its Linnaean name means bearded and refers to its most characteristic feature, the conspicuous and abundant whiskers. When dry, these whiskers curl elegantly, giving the bearded seal a \"raffish\" look.",
+"family": "Phocidae",
+"grid": "bs9 bk9 b78 bu7 bh7 b47 b57 b66 uq6 um6 ue5 fj4 ch4 f74 uv4 fm4 ug4 ut4 fk4 bj4 cv4 us4 un4 cu3 fb3 f13 uw3 bm3 uy3 uu3 z13 vm3 g43 vh2 cs2 gf2 fu2 fh2 ck2 gk2 fd2 cf2 yq2 ym2 vj2 f82 vn2 gs2 fc2 uk1 gm1 fs1 f61 f21 z61 vr1 vq1 u41 u11 u01 gv1 gt1 ge1 fq1 fe1 f91 bx1 bt1 zu0 zm0 zj0 zg0 z40 z30 yj0 xn0 vs0 vk0 gc0 gb0 g70 fw0 ft0 ff0 cm0 c70 bn0",
+"inat": 41720,
+"iucn": "near threatened",
+"obis_aphia": 137079,
+"obs": 2,
+"order": "Carnivora",
+"photos": [
+[
+"115358081",
+"jpg",
+"cc-by",
+"Blair Dudeck"
+],
+[
+"67324962",
+"jpg",
+"cc-by",
+"William Stephens"
+],
+[
+"95563784",
+"jpg",
+"cc0",
+"Meghan"
+],
+[
+"182337144",
+"jpeg",
+"cc0",
+"Светлана Царахова"
+],
+[
+"216407312",
+"jpeg",
+"cc0",
+"Светлана Царахова"
+],
+[
+"216414980",
+"jpeg",
+"cc0",
+"Светлана Царахова"
+],
+[
+"706511917",
+"jpg",
+"cc-by",
+"Rosario Douglas"
+],
+[
+"220146646",
+"jpg",
+"cc-by",
+"Алексей Логинов"
+]
+],
+"precision": 2,
+"sites": 2,
+"status": "accepted",
+"synonyms": [
+"Phoca barbata"
+],
+"valid": "Erignathus barbatus",
+"wikidata": "Q149405",
+"wikipedia": "Bearded_seal",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Erignathus barbatus"
+},
+"Eumetopias jubatus": {
+"aphia": 254999,
+"authority": "(Schreber, 1776)",
+"common": "Steller Sea Lion",
+"extract": "The Steller sea lion, also known as Steller's sea lion or the northern sea lion, is a large, near-threatened species of sea lion, predominantly found in the coastal marine habitats of the northeast Pacific Ocean and the Pacific Northwest regions of North America, from north-central California to Oregon, Washington and British Columbia to Alaska. Its range continues across the Northern Pacific and the Aleutian Islands, all the way to Kamchatka, Magadan Oblast, and the Sea of Okhotsk, south to Honshu's northern coastline. It is the sole member of the genus Eumetopias, and the largest of the so-called eared seals (Otariidae). Among pinnipeds, only the walrus and the two species of elephant seal are bigger. The species is named for the naturalist and explorer Georg Wilhelm Steller, who first described them in 1741. Steller sea lions have attracted considerable attention in recent decades, both from scientists and the general public, due to significant declines in their numbers over an extensive portion of their northern range, notably in Alaska.",
+"family": "Otariidae",
+"grid": "c29 c09 bd8 9p8 c18 9q8 bf8 c47 b16 b36 z95 z05 z25 b95 xp4 b44 wz3 b63 z13 b53 9m3 9n2 z62 zc1 bc1 zd1 z41 xr1 be1 td0 t90",
+"inat": 41755,
+"iucn": "near threatened",
+"obis_aphia": 254999,
+"obs": 184,
+"order": "Carnivora",
+"photos": [
+[
+"640707452",
+"jpg",
+"cc-by",
+"Ashwin Viswanathan"
+],
+[
+"586806224",
+"jpg",
+"cc-by",
+"Tser"
+],
+[
+"458951136",
+"jpg",
+"cc-by",
+"Dan Vickers"
+],
+[
+"196059365",
+"jpeg",
+"cc0",
+"Ben Keen"
+],
+[
+"661930628",
+"jpg",
+"cc-by",
+"k7hpn"
+],
+[
+"590000509",
+"jpg",
+"cc-by",
+"Mason Holum"
+],
+[
+"221292362",
+"jpg",
+"cc-by",
+"Tuoichen"
+],
+[
+"657110353",
+"jpg",
+"cc-by",
+"Mason Holum"
+]
+],
+"precision": 2,
+"sites": 3,
+"status": "accepted",
+"synonyms": [],
+"valid": "Eumetopias jubatus",
+"wikidata": "Q431981",
+"wikipedia": "Steller_sea_lion",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Eumetopias jubatus"
+},
+"Halichoerus grypus": {
+"aphia": 137080,
+"authority": "(Fabricius, 1791)",
+"common": "Grey Seal",
+"extract": "The grey seal, or gray seal in the United States, is a large seal of the family Phocidae, which are commonly referred to as \"true seals\" or \"earless seals\". The only species classified in the genus Halichoerus, it is found on both shores of the North Atlantic Ocean. The name Halichoerus grypus is taken from Ancient Greek via Latin, and means \"hook-nosed sea pig\". It is also known as the horsehead seal, owing to its large head.",
+"family": "Phocidae",
+"grid": "gb9 u19 gc8 u08 u68 gf7 f86 u36 u76 dr6 ue5 dx5 ud5 us5 u44 ez4 f24 g74 ge4 dq4 g93 gg3 gd3 uk3 uu3 fb2 t02 ey2 u52 fc1 gs1 um1 f91 eq1 un0 td0 t90 ff0 f60 c00",
+"inat": 41733,
+"iucn": "least concern",
+"obis_aphia": 137080,
+"obs": 314,
+"order": "Carnivora",
+"photos": [
+[
+"27179788",
+"jpeg",
+"cc-by",
+"Dean Hester"
+],
+[
+"83153847",
+"jpeg",
+"cc-by",
+"Kevin Lynch"
+],
+[
+"346978996",
+"jpeg",
+"cc-by",
+"Lars Willighagen"
+],
+[
+"32691948",
+"jpg",
+"cc-by",
+"Joshua Liverman"
+],
+[
+"655492716",
+"jpg",
+"cc-by",
+"Duarte Frade"
+],
+[
+"567360018",
+"jpg",
+"cc0",
+"Christian Kahle"
+],
+[
+"415033228",
+"jpg",
+"cc-by",
+"Ella McCausland"
+],
+[
+"88556964",
+"jpeg",
+"cc-by",
+"Kevin Lynch"
+]
+],
+"precision": 2,
+"sites": 5,
+"status": "accepted",
+"synonyms": [
+"Phoca grypus"
+],
+"valid": "Halichoerus grypus",
+"wikidata": "Q27370",
+"wikipedia": "Grey_seal",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Halichoerus grypus"
+},
+"Hydrurga leptonyx": {
+"aphia": 231417,
+"authority": "(Blainville, 1820)",
+"common": "Leopard Seal",
+"extract": "The leopard seal, also referred to as the sea leopard, is a long and muscular seal native to the Southern Ocean of Antarctica and southern Patagonia. It is the second largest species of seal in the Antarctic. It is the same length as, but half the weight of, a walrus. Its fur coat is countershaded, being silver on the bottom and dark gray on the top, and is distinctive for its leopard-like pattern of dark spots.",
+"family": "Phocidae",
+"grid": "4s9 jw7 r16 rb6 5n6 r35 pz5 4w5 rc5 4k4 r64 px4 4v4 474 je4 4u4 js4 r23 pw3 pd3 nk3 py3 pg3 k33 ju3 4q3 4r3 4e3 5j3 qd3 nh3 jk3 r03 pq2 ns2 jh2 1g2 jx2 5g2 ph2 pf2 202 nm2 5m2 062 r71 nu1 jt1 hj1 141 r81 qf1 qe1 q91 pk1 jv1 hg1 he1 h61 691 1e1 rd0 r40 pu0 ps0 km0 jm0 jj0 hz0 ht0 h50 7b0 6c0 680 620 5u0 5e0 4x0 4h0 450 350 2g0 0f0 050",
+"inat": 41724,
+"iucn": "least concern",
+"obis_aphia": 231417,
+"obs": 22,
+"order": "Carnivora",
+"photos": [
+[
+"374620739",
+"jpg",
+"cc-by",
+"Sebastián Saiter V."
+],
+[
+"19460647",
+"jpeg",
+"cc-by",
+"Mike Bowie"
+],
+[
+"22530265",
+"jpg",
+"cc0",
+"gregs"
+],
+[
+"344221485",
+"png",
+"cc-by",
+"Genevieve Early"
+],
+[
+"354472609",
+"jpeg",
+"cc0",
+"steve b"
+],
+[
+"476914609",
+"jpg",
+"cc-by",
+"Kane Fleury"
+],
+[
+"347110451",
+"jpeg",
+"cc-by-sa",
+"Christopher Stephens"
+]
+],
+"precision": 2,
+"sites": 3,
+"status": "accepted",
+"synonyms": [],
+"valid": "Hydrurga leptonyx",
+"wikidata": "Q186663",
+"wikipedia": "Leopard_seal",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Hydrurga leptonyx"
+},
+"Mirounga angustirostris": {
+"aphia": 255018,
+"authority": "(Gill, 1866)",
+"common": "Northern Elephant Seal",
+"extract": "The northern elephant seal or northern sea elephant, is one of two species of elephant seal. It is a member of the family Phocidae. Elephant seals derive their name from their great size and from the male's large proboscis. Sexual dimorphism in size is great. Correspondingly, the mating system is highly polygynous; a successful male is able to impregnate up to 50 females in one season.",
+"family": "Phocidae",
+"grid": "9q9 9p7 c07 bb7 8z7 8x6 9m6 9n6 b86 8r6 bc6 c26 8p6 b26 c15 b95 bf5 xz5 b34 bd4 9k4 8y4 b14 b04 8w4 8q3 9j3 9r3 zb2 zc2 gf1 c41 9s1 xx1 ww0 td0 t90 c80 9z0 9x0 9w0 8t0 8n0",
+"inat": 41728,
+"iucn": "least concern",
+"obis_aphia": 255018,
+"obs": 239,
+"order": "Carnivora",
+"photos": [
+[
+"176093011",
+"jpeg",
+"cc-by",
+"Garth Harwood"
+],
+[
+"128426658",
+"jpg",
+"cc-by",
+"James M. Maley"
+],
+[
+"32810655",
+"jpg",
+"cc-by",
+"Sula Vanderplank"
+],
+[
+"465237984",
+"jpeg",
+"cc0",
+"Bud Lensing"
+],
+[
+"139424367",
+"jpg",
+"cc-by",
+"Zack Abbey"
+],
+[
+"119201802",
+"jpg",
+"cc-by",
+"Justin"
+],
+[
+"351702391",
+"jpeg",
+"cc-by",
+"Henrik Kibak"
+],
+[
+"711065996",
+"jpg",
+"cc-by",
+"Irina Mitine"
+]
+],
+"precision": 2,
+"sites": 6,
+"status": "accepted",
+"synonyms": [
+"Macrorhinus angustirostris"
+],
+"valid": "Mirounga angustirostris",
+"wikidata": "Q626023",
+"wikipedia": "Northern_elephant_seal",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Mirounga angustirostris"
+},
+"Mirounga leonina": {
+"aphia": 231413,
+"authority": "(Linnaeus, 1758)",
+"common": "Southern Elephant Seal",
+"extract": "The southern elephant seal is one of two species of elephant seals. It is the largest member of the clade Pinnipedia and the order Carnivora, as well as the largest extant marine mammal that is not a cetacean. It gets its name from its massive size and the large proboscis of the adult male, which is used to produce very loud roars, especially during the breeding season. A bull southern elephant seal is about more than twice the weight of a male northern elephant seal as large sub-adult southern elephant seals have weighed 3 tons, as well as more than twice the weight of a male Pacific walrus.",
+"family": "Phocidae",
+"grid": "pw9 478 4s8 jw8 hz8 4v8 5n8 jx8 hx8 4k7 457 je7 hw7 hr7 hn7 ju7 js7 hq7 4t7 hp7 k87 4u7 hj7 5j7 jv7 ht7 nk7 hm7 5z7 jt7 5y7 5q7 jy7 5m7 jh6 0h6 5v6 5p6 1g6 pk6 jz6 nn6 kb6 hy6 k26 4w6 jr6 nh6 nu6 5r6 ph6 np6 ps6 nw6 nq6 5x6 pt6 jp6 jk6 jm6 ns6 0k6 5w6 hv6 686 k06 hs6 pv6 4m6 ny6 pu6 5e6 5t6 pm6 706 7b6 hk6 1e6 546 4y6 he6 jq6 056 hu6 4h6 nr6 hh6 5g6 pg6 0t6 nj6 h56 5u5 pn5 mb5 1j5 445 0u5 nm5 nt5 4r5 6b5 pj5 0m5 pq5 175 jg5 jn5 785 1u5 m05 0v5 1v5 1t5 4z5 nv5 0s5 4j5 nx5 jj5 4n5 hg5 px5 725 pp5 4q5 0j5 1m5 1n5 m25 k95 0y5 1s5 1h5 nz5 565 h75 pr5 5s5 py5 1q5 qb5 075 1d4 4g4 5k4 1y4 0e4 0g4 pf4 1k4 5h4 4x4 m94 pe4 k34 154 1w4 r14 q04 6c4 pz4 693 r03 0q3 553 4e3 463 q83 573 j73 m83 r23 0w3 043 4f3 163 k63 0n3 kd3 rb3 kk3 k72 6f2 202 4p2 662 pd2 622 0p2 9m2 7h2 6g2 752 5d2 9e2 062 j52 rc2 672 r31 9s1 6p1 6k1 631 3z1 qd1 q91 d21 741 mp1 mh1 ku1 7n1 791 6m1 641 td0 t90 qs0 qf0 d30 9f0 7r0 7j0 3e0 350",
+"inat": 41729,
+"iucn": "vulnerable",
+"obis_aphia": 231413,
+"obs": 70,
+"order": "Carnivora",
+"photos": [
+[
+"115701",
+"jpg",
+"cc-by",
+"Brian Gratwicke"
+],
+[
+"583399391",
+"jpg",
+"cc-by",
+"Julia Palmer"
+],
+[
+"463014423",
+"jpeg",
+"cc-by",
+"Julia Palmer"
+],
+[
+"630299866",
+"jpg",
+"cc-by",
+"Sebastian Doak"
+],
+[
+"104096094",
+"jpeg",
+"cc-by",
+"Joe Dillon"
+],
+[
+"470306931",
+"jpeg",
+"cc0",
+"Philip Precey"
+],
+[
+"30055547",
+"jpeg",
+"cc-by",
+"Alex Fergus"
+],
+[
+"376642062",
+"jpeg",
+"cc-by",
+"Agustín Zarco"
+]
+],
+"precision": 2,
+"sites": 2,
+"status": "accepted",
+"synonyms": [
+"Phoca leonina"
+],
+"valid": "Mirounga leonina",
+"wikidata": "Q215343",
+"wikipedia": "Southern_elephant_seal",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Mirounga leonina"
+},
+"Neomonachus schauinslandi": {
+"aphia": 1663107,
+"authority": "(Matschie, 1905)",
+"common": "Hawaiian Monk Seal",
+"extract": "The Hawaiian monk seal is a vulnerable species of earless seal in the family Phocidae that is endemic to the Hawaiian Islands.",
+"family": "Phocidae",
+"grid": "87y9 87z9 8e87 8e96 8e35 8j15 8e24 8eb4 8ht3 8hf2 8k12 87v1 8k31 8hs1 tdk0 t9t0 8kh0 8k20 8hc0",
+"inat": 446640,
+"iucn": "vulnerable",
+"obis_aphia": 1663107,
+"obs": 663,
+"order": "Carnivora",
+"photos": [
+[
+"289719732",
+"jpg",
+"cc-by-sa",
+"Djibo Zanzot"
+],
+[
+"60935840",
+"jpeg",
+"cc-by",
+"Matthew Zarzeka"
+],
+[
+"353556635",
+"jpg",
+"cc-by",
+"cello caruso-turiello"
+],
+[
+"307227402",
+"jpg",
+"cc-by",
+"norcalmc"
+],
+[
+"107991147",
+"jpg",
+"cc-by",
+"Lucy Keith-Diagne"
+],
+[
+"169953740",
+"jpg",
+"cc-by",
+"Jason Hernandez"
+],
+[
+"78910756",
+"jpeg",
+"cc0",
+"Richard Fuller"
+],
+[
+"590259092",
+"jpg",
+"cc-by",
+"Heather Dawnstar Sabin"
+]
+],
+"precision": 3,
+"sites": 4,
+"status": "accepted",
+"synonyms": [
+"Monachus schauinslandi"
+],
+"valid": "Neomonachus schauinslandi",
+"wikidata": "Q28173851",
+"wikipedia": "Hawaiian_monk_seal",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Neomonachus schauinslandi"
+},
+"Neophoca cinerea": {
+"aphia": 255001,
+"authority": "(Péron, 1816)",
+"common": "Australian Sea Lion",
+"extract": "The Australian sea lion, also known as the Australian sea-lion or Australian sealion, is a species of sea lion that is the only endemic pinniped in Australia. It is currently monotypic in the genus Neophoca, with the extinct Pleistocene New Zealand sea lion Neophoca palatina the only known congener. With a population estimated at 14,730 animals, the Wildlife Conservation Act of Western Australia (1950) has listed them as \"in need of special protection\". Their conservation status is listed as endangered. These pinnipeds are specifically known for their abnormal breeding cycles, which are varied between a 5-month breeding cycle and a 17-18-month aseasonal breeding cycle, compared to other pinnipeds, which fit into a 12-month reproductive cycle. Females are either silver or fawn with a cream underbelly, and males are dark brown with a yellow mane and are bigger than the females.",
+"family": "Otariidae",
+"grid": "qfp9 r199 qcz9 qfn8 r1b8 qfm8 qfj8 r188 r1d8 r168 q9v8 r137 qf07 r176 qcy6 q9u6 r1f6 qcx5 qd65 r1e4 qfq4 qfh4 q9s4 qd94 qdb4 r1c4 qfr4 r404 q9y3 qdc3 qd43 q9z3 r1h3 r0y2 qcb2 q9g2 qf32 qd32 r6h1 r421 r411 r121 qd11 r3g1 r2c1 r1j1 r0x1 q9c1 r441 r3d1 qfk1 qdj1 qcw1 q9e1 q6c1 q4z1 4ws1 rdf0 r7p0 r6m0 r6c0 r6b0 r650 r4n0 r430 r3b0 r320 r310 r2b0 r290 r230 r1t0 r1p0 r0c0 qf70 qf50 qe10 qdg0 qcv0 qcc0 qc60 qc10 q9f0 q990 q960 q950 q6z0 q2y0",
+"inat": 41759,
+"iucn": "endangered",
+"obis_aphia": 255001,
+"obs": 47,
+"order": "Carnivora",
+"photos": [
+[
+"12819154",
+"jpg",
+"cc-by",
+"katunchik"
+],
+[
+"464302996",
+"jpeg",
+"cc-by",
+"Paul Coddington"
+],
+[
+"471552560",
+"jpeg",
+"cc0",
+"Astrid Osborne"
+],
+[
+"40858874",
+"jpg",
+"cc-by-sa",
+"Tony Eales"
+],
+[
+"146890408",
+"jpg",
+"cc-by-sa",
+"Franca Wermuth"
+],
+[
+"13218130",
+"jpg",
+"cc-by",
+"Donald Hobern"
+],
+[
+"140818360",
+"jpeg",
+"cc-by",
+"Kim Lapere"
+],
+[
+"60706240",
+"jpg",
+"cc-by",
+"Andrew Harvey"
+]
+],
+"precision": 3,
+"sites": 1,
+"status": "accepted",
+"synonyms": [],
+"valid": "Neophoca cinerea",
+"wikidata": "Q744392",
+"wikipedia": "Australian_sea_lion",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Neophoca cinerea"
+},
+"Pagophilus groenlandicus": {
+"aphia": 159019,
+"authority": "(Erxleben, 1777)",
+"common": "Harp Seal",
+"extract": "The harp seal, also known as the saddleback seal or Greenland seal, is a species of earless seal, or true seal, native to the northernmost Atlantic Ocean and Arctic Ocean. Originally in the genus Phoca with a number of other species, it was reclassified into the monotypic genus Pagophilus in 1844. In Greek, its scientific name translates to \"Greenlandic ice-lover\", and its taxonomic synonym, Phoca groenlandica translates to \"Greenlandic seal\".",
+"family": "Phocidae",
+"grid": "gv9 um9 dr8 fc8 uv8 ut8 us7 f87 fb7 uu7 uy7 f77 un7 fj6 fu6 vj6 uj6 uq6 cv6 vh6 fg5 dq5 gs5 vm5 gy5 uw5 fk5 u15 fe4 uk4 f24 dx4 f94 gu4 fd4 cu4 fs4 ff3 gt3 fm3 dz3 gb3 vn3 g53 fh3 u02 gk2 g42 vq2 ft2 f62 vt2 uh2 ug2 ez2 ue1 g71 eq1 ym0 u70 sn0 gf0 ge0 gc0 fw0 fq0 ck0",
+"inat": 41702,
+"iucn": "near threatened",
+"obis_aphia": 159019,
+"obs": 5,
+"order": "Carnivora",
+"photos": [
+[
+"324783323",
+"jpeg",
+"cc-by",
+"Abdenour Kheloufi"
+],
+[
+"13597936",
+"jpeg",
+"cc-by",
+"Joshua Liverman"
+],
+[
+"141027830",
+"jpg",
+"cc-by",
+"Doug Suitor"
+],
+[
+"22922892",
+"jpg",
+"cc0",
+"Leonel Richard"
+],
+[
+"208685618",
+"jpg",
+"cc-by",
+"Griha Hasanov"
+],
+[
+"30718000",
+"jpg",
+"cc-by",
+"Morgan Freese"
+],
+[
+"30830065",
+"jpg",
+"cc-by",
+"Joshua Liverman"
+],
+[
+"2129281",
+"JPG",
+"cc-by",
+"Paul Prior"
+]
+],
+"precision": 2,
+"sites": 1,
+"status": "accepted",
+"synonyms": [
+"Phoca groenlandica"
+],
+"valid": "Pagophilus groenlandicus",
+"wikidata": "Q209324",
+"wikipedia": "Harp_seal",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Pagophilus groenlandicus"
+},
+"Phoca vitulina": {
+"aphia": 137084,
+"authority": "Linnaeus, 1758",
+"common": "Harbor Seal",
+"extract": "The harbor seal, also known as the common seal, is a true seal found along temperate and Arctic marine coastlines of the Northern Hemisphere. The most widely distributed species of pinniped, they are found in coastal waters of the northern Atlantic and Pacific oceans, Baltic and North seas.",
+"family": "Phocidae",
+"grid": "u19 gb8 c28 u08 9q8 u67 dr7 u47 f87 c07 9m7 9p6 gf6 u36 gc6 ge6 bd6 dx6 g75 c15 f25 bf5 c45 dq5 uk4 9n4 b64 fb4 uq4 xp4 um4 u74 b43 cf3 us3 u53 un3 b33 uu3 z93 fc2 f92 b12 9k2 z22 fk2 ez1 zg1 z01 fj1 xr1 uj1 ug1 zc1 ut1 gg1 fd1 dj1 z30 yu0 ud0 td0 t90 g60 fm0 fh0 ff0 f70 ch0 c30 bc0 b90 b70 b50 9s0 9r0 9c0 4s0",
+"inat": 41708,
+"iucn": "least concern",
+"obis_aphia": 137084,
+"obs": 4502,
+"order": "Carnivora",
+"photos": [
+[
+"7517869",
+"png",
+"cc-by-sa",
+"David Badke"
+],
+[
+"412227485",
+"jpeg",
+"cc-by",
+"coasterbloom"
+],
+[
+"331671523",
+"jpeg",
+"cc-by",
+"nbasargin"
+],
+[
+"174034252",
+"jpg",
+"cc-by",
+"Elizabeth Axley"
+],
+[
+"628462029",
+"jpg",
+"cc-by",
+"Marcel_Pepin"
+],
+[
+"114933088",
+"jpeg",
+"cc-by",
+"Daniel Cahen"
+],
+[
+"254083810",
+"jpg",
+"cc-by",
+"Siddarth Machado"
+],
+[
+"56782129",
+"jpg",
+"cc-by",
+"Mike Duran"
+]
+],
+"precision": 2,
+"sites": 12,
+"status": "accepted",
+"synonyms": [
+"Phoca vitulina vitulina"
+],
+"valid": "Phoca vitulina",
+"wikidata": "Q26913",
+"wikipedia": "Harbor_seal",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Phoca vitulina"
+},
+"Zalophus californianus": {
+"aphia": 255003,
+"authority": "(Lesson, 1828)",
+"common": "California Sea Lion",
+"extract": "The California sea lion is a coastal eared seal native to western North America. It is one of six species of sea lions. Its natural habitat ranges from southeast Alaska to central Mexico, including the Gulf of California. California sea lions are sexually dimorphic; males are larger than females, and have a thicker neck, and a protruding sagittal crest. They mainly haul out on sandy or rocky beaches, but they also frequent manmade environments such as marinas and wharves. California sea lions feed on a number of species of fish and squid, and are preyed on by orcas and great white sharks.",
+"family": "Otariidae",
+"grid": "9q9 9m9 c27 9p7 9s7 c07 9k4 9n4 9t4 bf3 9e3 3z2 c12 9u2 dh2 9r2 9j1 9f1 331 dj1 bd1 9v1 k31 ew1 9b1 ww0 u10 td0 t90 d10 c40 bc0 b90 9x0 6p0 6m0 680 670",
+"inat": 41740,
+"iucn": "least concern",
+"obis_aphia": 255003,
+"obs": 4857,
+"order": "Carnivora",
+"photos": [
+[
+"454257135",
+"jpg",
+"cc-by",
+"Marcel_Pepin"
+],
+[
+"593312082",
+"jpg",
+"cc-by",
+"Trey Philips"
+],
+[
+"255016897",
+"jpg",
+"cc-by",
+"cello caruso-turiello"
+],
+[
+"680013150",
+"jpg",
+"cc-by",
+"Jay Brasher"
+],
+[
+"661930667",
+"jpg",
+"cc-by",
+"k7hpn"
+],
+[
+"217938410",
+"jpeg",
+"cc-by",
+"Crap Fou"
+],
+[
+"624824597",
+"jpg",
+"cc-by",
+"znot"
+],
+[
+"132458129",
+"jpeg",
+"cc-by",
+"Liam Steele"
+]
+],
+"precision": 2,
+"sites": 7,
+"status": "accepted",
+"synonyms": [],
+"valid": "Zalophus californianus",
+"wikidata": "Q379732",
+"wikipedia": "California_sea_lion",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Zalophus californianus"
+},
+"Zalophus wollebaeki": {
+"aphia": 255005,
+"authority": "Sivertsen, 1953",
+"common": "Galápagos Sea Lion",
+"extract": "The Galápagos sea lion is a species of sea lion that lives and breeds on the Galápagos Islands and, in smaller numbers, on Isla de la Plata (Ecuador). They are the smallest sea lion species.",
+"family": "Otariidae",
+"grid": "3zz9 6pb9 3zy7 d006 9bp4 9bn3 6py2 3zx2 d221 d1s0 d1k0 9bq0 6pw0 6p80 6nh0 6m90",
+"inat": 41738,
+"iucn": "endangered",
+"obis_aphia": 255005,
+"obs": 590,
+"order": "Carnivora",
+"photos": [
+[
+"599055632",
+"jpg",
+"cc-by",
+"kevin_orca"
+],
+[
+"58764202",
+"jpg",
+"cc-by",
+"Tom Heijnen"
+],
+[
+"31244938",
+"jpg",
+"cc-by",
+"Carrie Seltzer"
+],
+[
+"58858322",
+"jpg",
+"cc-by",
+"Tom Heijnen"
+],
+[
+"31244722",
+"jpg",
+"cc-by",
+"Carrie Seltzer"
+],
+[
+"470165865",
+"jpg",
+"cc-by",
+"Raúl A. Ruiz M."
+],
+[
+"64899465",
+"jpg",
+"cc-by",
+"Kai Squires"
+],
+[
+"262675291",
+"jpeg",
+"cc-by",
+"Darren Obbard"
+]
+],
+"precision": 3,
+"sites": 5,
+"status": "accepted",
+"synonyms": [],
+"valid": "Zalophus wollebaeki",
+"wikidata": "Q998769",
+"wikipedia": "Galápagos_sea_lion",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Zalophus wollebaeki"
+}
+}
+}
