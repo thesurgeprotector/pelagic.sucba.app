@@ -42,6 +42,7 @@ struct ProfileView: View {
                     }
                     accountCard
                     certifications
+                    stampsCard
                     lifeListCard
                     sitesCard
                     shopsCard
@@ -171,6 +172,31 @@ struct ProfileView: View {
     }
 
     /// Every species logged (free for everyone).
+    private var stampsCard: some View {
+        NavigationLink { StampsView() } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "seal").font(.title3).foregroundStyle(.tint).frame(width: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Stamps").font(.headline).foregroundStyle(.primary)
+                    Text(stampsSummary).font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 8)
+    }
+
+    private var stampsSummary: String {
+        _ = env.dives.revision
+        let stamps = StampBook.stamps(dives: (try? env.dives.allDives()) ?? [], certifications: env.diver.profile.certifications)
+        let summary = StampSummary(stamps)
+        return summary.earned == 0 ? String(localized: "Log a dive to earn your first stamp") : String(localized: "\(summary.earned) of \(summary.total) stamped")
+    }
+
     private var lifeListCard: some View {
         NavigationLink { LifeListView() } label: {
             HStack(spacing: 12) {

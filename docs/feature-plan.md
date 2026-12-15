@@ -39,7 +39,8 @@ Add Gear, Data & Credits, Badges). What they show, and what we do about it:
   and lean on what only we have: registry lists (Top 100 and the others),
   confirmed sites, life list families, measured conditions (cold water,
   current), tech dives, gear service kept up. Thresholds are stored in metric
-  and shown in the diver's units, so they are round in both (e.g. 30 m, not 130 ft).
+  and shown in the diver's units; imperial depths round to the nearest 5 ft
+  (30 m shows as 100 ft).
 - **Pro paywall:** dive planning (slack, current, tides, daylight, divability),
   unlimited import, every stat, and "good stuff" (3D medals, clean Year in
   Review, card styles, 10 photos a dive). 7-day trial, then $39.99/year.
@@ -138,6 +139,14 @@ a stamp for every new certification or specialty.
   the entry date; the flag shows on the small grid tile. Outlines would come
   from Natural Earth (public domain), simplified and bundled (Serge approved,
   2026-12-15).
+- **Built (2026-12-15):** rules in `PelagicKit/Stamps/StampBook.swift` (computed
+  from dives, certifications, the site registry and the life list; nothing
+  stored), passport placement in `PassportLayout.swift` (seeded by stamp id,
+  so pages look the same on every device), outlines in
+  `Resources/CountryOutlines.json` made by `scripts/stamps/make-country-outlines.py`
+  from Natural Earth 10m Admin 0 Countries (public domain, credit:
+  "Made with Natural Earth"). Screens: Profile > Stamps (grid, detail sheet,
+  Open Passport with Share). Stamps are free.
 - **Registry-list sites (Top 100 etc.):** each gets its own unique design,
   made later in batches. Until then a shared placeholder stamp.
 - **Sizes in the passport:** certification stamps biggest, specialties next,
