@@ -31,7 +31,8 @@ struct DiveMapView: View {
     @State private var location = LocationAccess()
 
     private var layers: MapLayers { env.preferences.mapLayers }
-    private var sitePins: [RegistrySite] { layers.sites(from: registry) }
+    /// Dive sites show only on the live globe; the still one shows your dives.
+    private var sitePins: [RegistrySite] { interactive ? layers.sites(from: registry) : [] }
     private var divePins: [MapLayers.DivePin] { layers.divePins(from: dives) }
 
     private struct DiveAnnotation: Identifiable {
@@ -56,8 +57,8 @@ struct DiveMapView: View {
     static func openingCamera(for dives: [DiveLog]) -> MapCamera {
         let latest = dives.filter { $0.location.coordinate != nil }.max { $0.startTime < $1.startTime }
         let c = latest?.location.coordinate ?? Coordinate(latitude: 18, longitude: -80)
-        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: c.latitude - 6, longitude: c.longitude),
-                         distance: 5_500_000, heading: 0, pitch: 55)
+        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: c.latitude - 8, longitude: c.longitude),
+                         distance: 11_000_000, heading: 0, pitch: 35)
     }
 
     var body: some View {
@@ -95,7 +96,7 @@ struct DiveMapView: View {
                 // Still globe: circles, which MapKit never hides when they
                 // overlap at this scale (annotations it does).
                 ForEach(diveAnnotations) { pin in
-                    MapCircle(center: pin.coordinate, radius: 40_000)
+                    MapCircle(center: pin.coordinate, radius: 70_000)
                         .foregroundStyle(.orange)
                         .stroke(.white, lineWidth: 1.5)
                 }
