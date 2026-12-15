@@ -18,6 +18,19 @@ struct EntitlementsServiceTests {
         }
     }
 
+    @Test func tripsAndBuddySharingAreFree() {
+        // Serge, 2026-12-15: trips, buddy dives and buddy sharing are free.
+        let gated = ProFeature.allCases.map { $0.rawValue.lowercased() }
+        #expect(!gated.contains { $0.contains("trip") || $0.contains("buddy") })
+    }
+
+    @Test func gearLockerIsFreeButRemindersArePro() {
+        // Serge, 2026-12-15: free locker, Pro service reminders.
+        let gated = ProFeature.allCases.map(\.rawValue)
+        #expect(!gated.contains("gearLocker"))
+        #expect(gated.contains("gearMaintenance"))
+    }
+
     @Test func refreshReadsTheSource() async {
         let service = EntitlementsService(source: StubEntitlementSource(tier: .pro), initialTier: .free)
         #expect(service.isPro == false)

@@ -34,7 +34,8 @@ struct GearEditor: View {
         self.onDelete = onDelete
     }
 
-    private var canEdit: Bool { env.entitlements.access(to: .gearLocker).canEdit }
+    /// The locker is free; service schedules are Pro (`MaintenanceSection`).
+    private let canEdit = true
     private var canSave: Bool { !item.name.trimmingCharacters(in: .whitespaces).isEmpty }
     /// Unsaved edits: leaving asks first (Serge, 2026-12-10).
     /// The dives the item is on now, kit included.
@@ -188,7 +189,7 @@ struct GearEditor: View {
                 UsageSection(stats: GearUsage.stats(for: item, dives: dives, locker: lockerWithItem), units: units)
             }
             WarrantySection(item: $item)
-            MaintenanceSection(item: $item, dives: dives, locker: locker)
+            MaintenanceSection(item: $item, dives: dives, locker: locker, access: env.entitlements.access(to: .gearMaintenance))
             PurchasedFromSection(shop: $item.specs.purchasedFrom, savedShops: env.diver.profile.shops)
             Section("Notes") {
                 TextField("Notes", text: $item.notes, axis: .vertical).lineLimit(2...6)
@@ -198,11 +199,7 @@ struct GearEditor: View {
                     Button("Delete from Gear Locker", role: .destructive) { confirmingDelete = true }
                 }
             }
-            if !canEdit {
-                Section { ProBadge(text: String(localized: "Editing gear is part of \(Brand.proName). Your details stay here.")) }
-            }
         }
-        .disabled(!canEdit)
         .navigationTitle(isNew ? "Add Gear" : (item.name.isEmpty ? String(localized: "Gear") : item.name))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(!isNew && hasChanges)
@@ -352,9 +349,26 @@ private struct MaintenanceSection: View {
     @Binding var item: GearLockerItem
     let dives: [DiveLog]
     let locker: [GearLockerItem]
+    let access: FeatureAccess
     @State private var addingTask = false
 
     var body: some View {
+        if access.canEdit { editable } else { locked }
+    }
+
+    /// Without Pro: the schedule stays visible, read-only, with no due status.
+    private var locked: some View {
+        Section {
+            ForEach(item.maintenance) { task in
+                Text(task.title).foregroundStyle(.secondary)
+            }
+            ProBadge(text: String(localized: "Service schedules and reminders are part of \(Brand.proName)."))
+        } header: {
+            Text("Service & Inspections")
+        }
+    }
+
+    private var editable: some View {
         Section {
             ForEach($item.maintenance) { $task in
                 MaintenanceRow(task: $task, status: GearMaintenance.status(of: task, on: item, dives: dives, locker: locker))

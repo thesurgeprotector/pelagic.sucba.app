@@ -12,7 +12,9 @@ struct GearSettingsView: View {
     @State private var editingKit: SavedKit?
     @State private var loadError: String?
 
-    private var canEditKits: Bool { env.entitlements.access(to: .gearLocker).canEdit }
+    /// Kits are free with the locker (Serge chose a free locker, 2026-12-15).
+    private let canEditKits = true
+    private var maintenance: FeatureAccess { env.entitlements.access(to: .gearMaintenance) }
 
     var body: some View {
         @Bindable var preferences = env.preferences
@@ -82,13 +84,20 @@ struct GearSettingsView: View {
                 }
 
                 Section {
-                    Toggle("Service and warranty reminders", isOn: $preferences.gear.serviceReminders)
-                    Toggle("Tank inspection and hydro test", isOn: $preferences.gear.tankAlerts)
+                    Group {
+                        Toggle("Service and warranty reminders", isOn: $preferences.gear.serviceReminders)
+                        Toggle("Tank inspection and hydro test", isOn: $preferences.gear.tankAlerts)
+                    }
+                    .disabled(!maintenance.canEdit)
                     Toggle("Certification expiry", isOn: $preferences.gear.certificationAlerts)
                 } header: {
                     Text("Alerts")
                 } footer: {
-                    Text("Shown under Needs Attention and as notifications. Turning one off hides the alert only; each item still shows its status.")
+                    if maintenance.canEdit {
+                        Text("Shown under Needs Attention and as notifications. Turning one off hides the alert only; each item still shows its status.")
+                    } else {
+                        Text("Service, warranty and tank alerts are part of \(Brand.proName). Certification expiry alerts are free.")
+                    }
                 }
 
                 Section {
