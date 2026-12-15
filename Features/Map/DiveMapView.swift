@@ -122,6 +122,8 @@ struct DiveMapView: View {
         // The still globe is pure imagery: no labels on top of the dive dots.
         .mapStyle(!interactive ? .imagery(elevation: .realistic) : satellite ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic))
         .mapControls {}
+        // The globe runs up under the bar; the buttons stay below it.
+        .ignoresSafeArea(edges: .top)
         .onAppear { placeCameraOnce() }
         .overlay(alignment: .topTrailing) {
             if interactive {

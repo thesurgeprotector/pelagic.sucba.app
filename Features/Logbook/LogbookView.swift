@@ -140,7 +140,6 @@ struct LogbookView: View {
             ZStack(alignment: .top) {
                 DiveMapView(dives: dives, interactive: stop == .peek, focused: $focused, bottomInset: Self.peekHeight,
                             openDive: { path.append($0) }, openSite: { path.append($0) })
-                    .ignoresSafeArea(edges: .top)
                     .allowsHitTesting(stop == .peek)
                 if stop == .half {
                     // Tapping the globe pulls the list down and lets the map fill.
