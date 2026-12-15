@@ -194,7 +194,7 @@ public struct DiveStats: Sendable {
         depthBands = edges.indices.map { i in
             let lower = edges[i]
             let upper = i + 1 < edges.count ? edges[i + 1] : nil
-            let count = depths.filter { $0 >= lower && (upper.map { u in $0 < u } ?? true) }.count
+            let count = depths.filter { d in d >= lower && (upper.map { d < $0 } ?? true) }.count
             return DepthBand(lower: lower, upper: upper, dives: count)
         }
 
