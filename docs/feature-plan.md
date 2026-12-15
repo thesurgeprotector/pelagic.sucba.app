@@ -96,8 +96,8 @@ a stamp for every new certification or specialty.
 - **Country stamps:** one for every new country. Claude's call: the stamp
   shows the country's outline (ink, like a real entry stamp) with its name and
   the entry date; the flag shows on the small grid tile. Outlines would come
-  from Natural Earth (public domain), simplified and bundled: needs Serge's OK
-  as bundled data.
+  from Natural Earth (public domain), simplified and bundled (Serge approved,
+  2026-12-15).
 - **Registry-list sites (Top 100 etc.):** each gets its own unique design,
   made later in batches. Until then a shared placeholder stamp.
 - **Sizes in the passport:** certification stamps biggest, specialties next,
