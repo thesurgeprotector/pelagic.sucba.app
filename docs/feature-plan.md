@@ -18,6 +18,49 @@ Dyvo's pricing, for reference: Pro $6.99/month, $39.99/year, $129.99 lifetime.
 Its free tier includes unlimited manual logging, all badges, trips, buddy
 links, CSV export and marine warnings. Re-check before relying on it.
 
+## What Dyvo's screens show (Serge's screenshots, 2026-12-15)
+
+Serge sent screenshots of Dyvo (Globe, Logbook, Stats, Profile, Pro paywall,
+Add Gear, Data & Credits, Badges). What they show, and what we do about it:
+
+- **Stats tab, free:** an all-time world map of dive spots, sites and regions
+  counts, dives / bottom time / deepest tiles, Year in Review, badge progress
+  ("Next: 50 Dives, 34/50"). "This Year" and "12 Mo" are Pro. Their map said
+  "0 regions" while the Globe said "1 region". *Ours:* every time range free
+  (all time, this year, last 12 months, any year, any trip). Advanced charts
+  and breakdowns stay Pro. One definition of "region" used everywhere, with tests.
+- **Badges:** 60 round medals in a 3-column grid, unlocked with dates, locked
+  dimmed with the rule ("Log 50 dives"). Categories: dive counts, depth,
+  dive time and total hours, night/dawn, wreck/drift/shore/boat/freshwater,
+  nitrox/trimix, species counts and single species (shark, turtle), sites and
+  regions, streaks (days in a row, every month of a year), gear and notes.
+  3D medal art is Pro. *Ours (Stamps):* never reuse their names or art. Make
+  them a dive passport: stamps look like inked logbook stamps, not medals,
+  and lean on what only we have: registry lists (Top 100 and the others),
+  confirmed sites, life list families, measured conditions (cold water,
+  current), tech dives, gear service kept up. Thresholds are stored in metric
+  and shown in the diver's units, so they are round in both (e.g. 30 m, not 130 ft).
+- **Pro paywall:** dive planning (slack, current, tides, daylight, divability),
+  unlimited import, every stat, and "good stuff" (3D medals, clean Year in
+  Review, card styles, 10 photos a dive). 7-day trial, then $39.99/year.
+- **Add Gear:** name, type, brand, model, serial, purchased, photo; "Track
+  service" is Pro. This is the same split we chose; our catalog picker and
+  specs go further.
+- **Profile:** share-a-link to add buddies, certifications, gear, totals. It
+  shows the diver's email on the profile; ours must not.
+- **Globe and Logbook:** dark satellite globe with dive dots and a swipeable
+  card of recent dives; logbook with search, Type/Year filters, a totals card
+  and LOGGED/BOAT pills.
+- **Data & Credits:** they ship **libdivecomputer 0.9.0 unmodified under
+  LGPL-2.1**, offering source and relink materials on request. That is a
+  working App Store precedent for our open libdivecomputer decision (a legal
+  check is still needed). Data: WoRMS and OBIS (species), NOAA World Ocean
+  Atlas (typical water temperature by month and depth), NASA GOT5.5 tide
+  model (offline tides where no station covers the site), NOAA CO-OPS (US tide
+  and current stations), NWS (marine warnings), game-icons.net (CC BY 3.0
+  silhouettes). Worth checking each for our own use; all but the icons are
+  public domain or CC BY 4.0, per that screen.
+
 ## Free or Pro
 
 Proposed by Claude, not yet confirmed by Serge. Follow the CLAUDE.md rule:
@@ -26,7 +69,7 @@ free features never touch `ProFeature`.
 | Feature | Free | Pro |
 | --- | --- | --- |
 | Stamps (badges) | all stamps | 3D/animated stamp art (later, if made) |
-| Stats | lifetime totals, records, this year, map of dives | trends, charts, breakdowns, comparisons (`advancedStats`) |
+| Stats | totals, records and map for any time range (all time, this year, 12 months, any year or trip) | trends, charts, breakdowns, comparisons (`advancedStats`) |
 | Widgets, Lock Screen dive timer | yes | |
 | Apple Health import | yes (it is file/computer import) | |
 | Paper logbook scan | yes (import) | |
