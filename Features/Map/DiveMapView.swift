@@ -3,13 +3,18 @@ import MapKit
 import CoreLocation
 import PelagicKit
 
-/// The Map tab: your dives, your map lists and dive sites, as chosen in Map
-/// Settings (gear at the top left, which also holds the Profile). The only
-/// floating controls are the map type and your current location (Serge,
-/// 2026-12-11). Tap a pin to open the dive or the site page.
+/// The full-screen globe, opened by tapping the globe on the Dive Log
+/// (Serge, 2026-12-15: it replaces the Map tab). Your dives, your map lists
+/// and dive sites, as chosen in Map Settings (gear at the top left). One dive
+/// card sits at the top, newest first; scroll it up or down, one dive at a
+/// time, and the globe flies to that dive (vertical only, no sideways
+/// carousel). Tap a pin to bring up its dive or site, tap a card to open it.
 struct DiveMapView: View {
     @Environment(AppEnvironment.self) private var env
+    @Environment(\.dismiss) private var dismiss
     var registry: DiveSiteRegistry = .bundled
+    /// The dive card the pager is on.
+    @State private var focused: UUID?
     @State private var dives: [DiveLog]?
     @State private var loadError: String?
     @State private var selected: UUID?
@@ -31,6 +36,11 @@ struct DiveMapView: View {
         let title: String
         let coordinate: CLLocationCoordinate2D
         let color: Color
+    }
+
+    /// Dives for the card pager: those on the map, newest first.
+    private var cardDives: [DiveLog] {
+        divePins.map(\.dive).sorted { $0.startTime > $1.startTime }
     }
 
     private var diveAnnotations: [DiveAnnotation] {
@@ -114,29 +124,56 @@ struct DiveMapView: View {
             MapCompass()
             MapScaleView()
         }
-        .overlay(alignment: .topLeading) {
-            Button { showingSettings = true } label: {
-                Image(systemName: "gearshape")
+        .safeAreaInset(edge: .top) {
+            VStack(spacing: 10) {
+                HStack {
+                    Button { showingSettings = true } label: {
+                        Image(systemName: "gearshape")
+                            .font(.title3)
+                            .frame(width: 44, height: 44)
+                            .background(.regularMaterial, in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("Map Settings"))
+                    Spacer()
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark")
+                            .font(.title3.weight(.semibold))
+                            .frame(width: 44, height: 44)
+                            .background(.regularMaterial, in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("Close"))
+                }
+                if !cardDives.isEmpty {
+                    DiveCardPager(dives: cardDives, focused: $focused) { path.append($0) }
+                }
+                HStack {
+                    Spacer()
+                    VStack(spacing: 14) {
+                        Button(satellite ? "Map" : "Satellite", systemImage: satellite ? "map" : "globe.americas") { satellite.toggle() }
+                        Divider().frame(width: 24)
+                        Button("Current Location", systemImage: location.isDenied ? "location.slash" : "location") { goToCurrentLocation() }
+                    }
+                    .labelStyle(.iconOnly)
                     .font(.title3)
-                    .frame(width: 44, height: 44)
-                    .background(.regularMaterial, in: Circle())
+                    .buttonStyle(.plain)
+                    .padding(12)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(Text("Map Settings"))
-            .padding()
+            .padding(.horizontal)
         }
-        .overlay(alignment: .topTrailing) {
-            VStack(spacing: 14) {
-                Button(satellite ? "Map" : "Satellite", systemImage: satellite ? "map" : "globe.americas") { satellite.toggle() }
-                Divider().frame(width: 24)
-                Button("Current Location", systemImage: location.isDenied ? "location.slash" : "location") { goToCurrentLocation() }
+        .onChange(of: focused) { _, id in
+            guard let id, let dive = cardDives.first(where: { $0.id == id }), let c = dive.location.coordinate else { return }
+            if selected != id { selected = id }
+            withAnimation(.easeInOut(duration: 1.2)) {
+                position = .camera(MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude),
+                                             distance: 400_000, heading: 0, pitch: 0))
             }
-            .labelStyle(.iconOnly)
-            .font(.title3)
-            .buttonStyle(.plain)
-            .padding(12)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .padding()
+        }
+        .onChange(of: selected) { _, id in
+            if let id, cardDives.contains(where: { $0.id == id }), focused != id { focused = id }
         }
         .overlay {
             if divePins.isEmpty && sitePins.isEmpty {
@@ -153,7 +190,7 @@ struct DiveMapView: View {
             }
         }
         .safeAreaInset(edge: .bottom) {
-            if let id = selected, let pin = divePins.first(where: { $0.dive.id == id }) {
+            if let id = selected, !cardDives.contains(where: { $0.id == id }), let pin = divePins.first(where: { $0.dive.id == id }) {
                 SelectedDiveBar(dive: pin.dive, list: pin.list) { path.append(pin.dive.id) }
                     .padding()
                     .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -381,6 +418,70 @@ private struct SelectedDiveBar: View {
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// One dive card at a time, scrolled vertically (Serge, 2026-12-15).
+private struct DiveCardPager: View {
+    @Environment(\.dateTimePreferences) private var dateTime
+    @Environment(AppEnvironment.self) private var env
+    let dives: [DiveLog]
+    @Binding var focused: UUID?
+    let open: (UUID) -> Void
+    static let height: CGFloat = 84
+
+    var body: some View {
+        ScrollView(.vertical, showsIndicators: false) {
+            LazyVStack(spacing: 0) {
+                ForEach(dives) { dive in
+                    Button { open(dive.id) } label: { card(dive) }
+                        .buttonStyle(.plain)
+                        .frame(height: Self.height)
+                        .id(dive.id)
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .scrollTargetBehavior(.paging)
+        .scrollPosition(id: $focused)
+        .frame(height: Self.height)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(alignment: .trailing) {
+            if let index = dives.firstIndex(where: { $0.id == (focused ?? dives.first?.id) }) {
+                Text("\(index + 1)/\(dives.count)")
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .padding(.trailing, 12)
+                    .frame(maxHeight: .infinity, alignment: .bottom)
+                    .padding(.bottom, 8)
+            }
+        }
+        .onAppear { if focused == nil { focused = dives.first?.id } }
+        .sensoryFeedback(.selection, trigger: focused)
+    }
+
+    private func card(_ dive: DiveLog) -> some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(dive.displayTitle ?? String(localized: "Untitled dive")).font(.headline).lineLimit(1)
+                if let place = dive.listLocation {
+                    Text("\(dive.location.resolvedCountry()?.flag ?? "") \(place)").font(.subheadline).lineLimit(1)
+                }
+                HStack(spacing: 6) {
+                    Text(dateTime.date(dive.startTime, timeZone: dive.timeZone))
+                    if let depth = dive.details.maxDepthMeters { Text(verbatim: "·"); Text(Formatting.measure(depth, .length, env.preferences.units)) }
+                    if let duration = dive.details.durationSeconds { Text(verbatim: "·"); Text(Formatting.duration(duration)) }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+            Spacer()
+            Image(systemName: "chevron.right").foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 14)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
     }
 }
 

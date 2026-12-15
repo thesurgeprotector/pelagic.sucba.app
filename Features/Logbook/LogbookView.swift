@@ -1,9 +1,18 @@
 import SwiftUI
+import MapKit
 import PelagicKit
 
-/// Root screen: the list of logged dives, newest first.
+/// Root screen (Serge, 2026-12-15): a globe on the top half with your dives,
+/// the dive list, newest first, on the bottom half. Scrolling the list up
+/// fills the screen and brings up the search bar (any term: site, place,
+/// buddy, notes, species, gear, tags). Tapping the globe opens it full
+/// screen. Light or dark follows the system.
 struct LogbookView: View {
     @Environment(AppEnvironment.self) private var env
+    @State private var showingGlobe = false
+    @State private var expanded = false
+    @State private var query = ""
+    @FocusState private var searchFocused: Bool
     @State private var dives: [DiveLog]?
     @State private var numbers: [UUID: Int] = [:]
     @State private var loadError: String?
@@ -17,6 +26,8 @@ struct LogbookView: View {
         NavigationStack(path: $path) {
             content
                 .navigationTitle("Dive Log")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbarBackground(expanded || dives?.isEmpty != false ? .automatic : .hidden, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
@@ -57,6 +68,7 @@ struct LogbookView: View {
             }
         }
         .sheet(isPresented: $showingImport) { ImportView() }
+        .fullScreenCover(isPresented: $showingGlobe) { DiveMapView() }
         .sheet(isPresented: $showingSettings) { LogbookSettingsView() }
         .task(id: env.dives.revision) { reload() }
         .onChange(of: env.preferences.logAutomation.diveNumbers) { reload() }
@@ -90,16 +102,102 @@ struct LogbookView: View {
                     #endif
                 }
             } else {
-                let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
-                List(dives) { dive in
-                    NavigationLink(value: dive.id) {
-                        DiveRow(dive: dive, number: numbers[dive.id], isDuplicateNumber: numbers[dive.id].map(duplicates.contains) ?? false, units: env.preferences.units)
-                    }
-                }
+                home(dives)
             }
         } else {
             ProgressView("Loading dives…")
         }
+    }
+
+    /// Globe behind, list panel in front. The panel starts halfway down; a
+    /// clear spacer above it shows the globe and opens it when tapped.
+    private func home(_ dives: [DiveLog]) -> some View {
+        let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
+        let shown = DiveSearch.filter(dives, query: query)
+        return GeometryReader { proxy in
+            let globeHeight = proxy.size.height * 0.5
+            ZStack(alignment: .top) {
+                HomeGlobe(dives: dives)
+                    .frame(height: globeHeight + proxy.safeAreaInsets.top + 40)
+                    .ignoresSafeArea(edges: .top)
+                    .opacity(expanded ? 0 : 1)
+                ScrollView {
+                    LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
+                        Color.clear
+                            .frame(height: globeHeight)
+                            .contentShape(Rectangle())
+                            .onTapGesture { showingGlobe = true }
+                            .accessibilityElement()
+                            .accessibilityLabel(Text("Globe of your dives"))
+                            .accessibilityHint(Text("Opens the globe full screen"))
+                            .accessibilityAddTraits(.isButton)
+                        Section {
+                            if shown.isEmpty {
+                                ContentUnavailableView.search(text: query)
+                                    .padding(.vertical, 40)
+                            }
+                            ForEach(shown) { dive in
+                                NavigationLink(value: dive.id) {
+                                    DiveRow(dive: dive, number: numbers[dive.id], isDuplicateNumber: numbers[dive.id].map(duplicates.contains) ?? false, units: env.preferences.units)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .padding(.horizontal, 16)
+                                        .padding(.vertical, 10)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                Divider().padding(.leading, 72)
+                            }
+                            Color.clear.frame(height: max(0, proxy.size.height - CGFloat(shown.count) * 76))
+                        } header: {
+                            panelHeader(count: dives.count)
+                        }
+                        .background(Color(.systemBackground))
+                    }
+                }
+                .scrollDismissesKeyboard(.immediately)
+                .onScrollGeometryChange(for: Bool.self) { geometry in
+                    geometry.contentOffset.y + geometry.contentInsets.top > globeHeight - 24
+                } action: { _, isExpanded in
+                    withAnimation(.snappy) { expanded = isExpanded }
+                    if !isExpanded { searchFocused = false }
+                }
+            }
+        }
+    }
+
+    /// The panel's top edge: a grabber, then the search bar once the list
+    /// fills the screen.
+    private func panelHeader(count: Int) -> some View {
+        VStack(spacing: 8) {
+            Capsule().fill(.secondary.opacity(0.5)).frame(width: 36, height: 5).padding(.top, 8)
+            if expanded {
+                HStack {
+                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                    TextField("Search sites, places, buddies, species, gear…", text: $query)
+                        .focused($searchFocused)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .submitLabel(.search)
+                    if !query.isEmpty {
+                        Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text("Clear search"))
+                    }
+                }
+                .padding(10)
+                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .padding(.horizontal, 16)
+                .transition(.move(edge: .top).combined(with: .opacity))
+            } else {
+                Text(count == 1 ? String(localized: "1 dive") : String(localized: "\(count) dives"))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.bottom, 8)
+        .frame(maxWidth: .infinity)
+        .background(Color(.systemBackground))
+        .clipShape(UnevenRoundedRectangle(topLeadingRadius: expanded ? 0 : 22, topTrailingRadius: expanded ? 0 : 22, style: .continuous))
     }
 
     private func startNewDive() {
@@ -167,6 +265,37 @@ private struct DiveRow: View {
         if let depth = dive.details.maxDepthMeters { parts.append(Formatting.measure(depth, .length, units)) }
         if let duration = dive.details.durationSeconds { parts.append(Formatting.duration(duration)) }
         return parts.joined(separator: " · ")
+    }
+}
+
+/// The home screen's globe: a still, zoomed-out satellite globe with a pin
+/// per dive, centred on your dives. Tapping it opens the full-screen globe.
+private struct HomeGlobe: View {
+    let dives: [DiveLog]
+
+    private var coordinates: [Coordinate] { dives.compactMap(\.location.coordinate) }
+
+    private var camera: MapCamera {
+        let points = coordinates
+        let lat = points.isEmpty ? 15 : points.map(\.latitude).reduce(0, +) / Double(points.count)
+        let lon = points.isEmpty ? -40 : points.map(\.longitude).reduce(0, +) / Double(points.count)
+        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: lat, longitude: lon), distance: 24_000_000, heading: 0, pitch: 0)
+    }
+
+    var body: some View {
+        Map(initialPosition: .camera(camera), interactionModes: []) {
+            ForEach(Array(coordinates.enumerated()), id: \.offset) { _, c in
+                Annotation("", coordinate: CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude), anchor: .center) {
+                    Circle().fill(.orange).frame(width: 8, height: 8).overlay(Circle().stroke(.white, lineWidth: 1.5))
+                }
+                .annotationTitles(.hidden)
+            }
+        }
+        .mapStyle(.imagery(elevation: .realistic))
+        .mapControls {}
+        .allowsHitTesting(false)
+        .background(Color.black)
+        .accessibilityHidden(true)
     }
 }
 

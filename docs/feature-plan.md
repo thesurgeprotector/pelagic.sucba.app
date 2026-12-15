@@ -123,6 +123,15 @@ Cards by group:
 4. **Gear** (like Flighty's aircraft stats): most-used computer, regulator,
    BCD and suit, with dives and hours each.
 
+**Built (2026-12-15, Serge: Stats together with the globe home):**
+`PelagicKit/Stats/DiveStats.swift` (all numbers, per period, tested),
+`DiveSearch.swift` (search any term), `WorldMap.json` from
+`scripts/stats/make-world-map.py` (Natural Earth land + continents). Screens:
+Stats tab (`Features/Stats`), Dive Log home with the globe (`LogbookView`),
+full-screen globe with the vertical dive-card pager (`DiveMapView`, map
+layer settings kept there). The Map tab is gone. Not yet: tapping a ranked
+row to see its dives, tide at dive time.
+
 Free vs Pro: every year tab, the hero card, totals, records and ranked lists
 are free. Pro (`advancedStats`): the Compare charts, per-month/weekday charts,
 SAC trend and the depth and temperature charts.
