@@ -108,10 +108,10 @@ struct DiveMapView: View {
                 }
             } else {
                 // Still globe: one round dot per spot, drawn as map circles
-                // (about 260 km across) so MapKit never leaves one out and
+                // (about 120 km across) so MapKit never leaves one out and
                 // each sits exactly on its spot, tilt and curve included.
                 ForEach(Array(Self.spots(divePins.compactMap(\.dive.location.coordinate)).enumerated()), id: \.offset) { _, c in
-                    MapCircle(center: CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude), radius: 130_000)
+                    MapCircle(center: CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude), radius: 60_000)
                         .foregroundStyle(.orange)
                         .stroke(.white, lineWidth: 2)
                 }

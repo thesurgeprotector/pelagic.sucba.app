@@ -31,6 +31,8 @@ struct LogbookView: View {
                 .navigationTitle("Dive Log")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbarBackground(expanded || dives?.isEmpty != false ? .visible : .hidden, for: .navigationBar)
+                // Plain light (or dark) bar over the full list, so the title reads.
+                .toolbarBackground(Color(.systemBackground), for: .navigationBar)
                 // Light title and buttons over the dark globe.
                 .toolbarColorScheme(expanded || dives?.isEmpty != false ? nil : .dark, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
