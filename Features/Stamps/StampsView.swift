@@ -16,7 +16,7 @@ struct StampsView: View {
         content
             .navigationTitle("Stamps")
             .sheet(item: $selected) { StampDetailView(stamp: $0) }
-            .fullScreenCover(isPresented: $showingPassport) { PassportView(stamps: stamps ?? []) }
+            .fullScreenCover(isPresented: $showingPassport) { PassportView(stamps: stamps ?? [], diverName: env.diver.profile.name) }
             .task(id: env.dives.revision) { reload() }
     }
 
@@ -113,7 +113,7 @@ private struct StampSection: View {
                 Spacer()
                 Text("\(stamps.filter(\.isEarned).count) of \(stamps.count)").font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
             }
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], alignment: .center, spacing: 16) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .top), count: 3), alignment: .center, spacing: 16) {
                 ForEach(stamps) { stamp in
                     Button { select(stamp) } label: { StampTile(stamp: stamp, units: units) }
                         .buttonStyle(.plain)
@@ -123,7 +123,9 @@ private struct StampSection: View {
     }
 }
 
-/// One standard-size tile, whatever the stamp's passport size.
+/// One standard-size tile, whatever the stamp's passport size: the art,
+/// then the name (always shown), then the date or what earns it. The art
+/// stays level across a row however many lines the text takes.
 private struct StampTile: View {
     let stamp: Stamp
     let units: UnitPreferences
@@ -132,14 +134,23 @@ private struct StampTile: View {
         VStack(spacing: 6) {
             StampArtwork(stamp: stamp, width: 96, locked: !stamp.isEarned)
                 .frame(width: 100, height: 100)
-            if stamp.category == .countries, let code = stamp.countryCode {
-                Text(StampFlag.emoji(code)).font(.caption)
+            VStack(spacing: 2) {
+                Text(StampText.label(stamp))
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(2)
+                Text(detail)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
             }
-            Text(caption).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center).lineLimit(2)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity, alignment: .top)
         }
+        .frame(maxHeight: .infinity, alignment: .top)
     }
 
-    private var caption: String {
+    private var detail: String {
         if stamp.isEarned {
             return stamp.earnedOn?.formatted(date: .abbreviated, time: .omitted) ?? String(localized: "Stamped")
         }

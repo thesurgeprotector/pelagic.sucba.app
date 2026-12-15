@@ -22,8 +22,8 @@ struct StampBookTests {
     static let empty = SpeciesDatabase()
     static let noSites = DiveSiteRegistry(sites: [])
 
-    static func book(_ dives: [DiveLog], certifications: [Certification] = [], registry: DiveSiteRegistry = noSites, species: SpeciesDatabase = empty) -> [Stamp] {
-        StampBook.stamps(dives: dives, certifications: certifications, registry: registry, species: species)
+    static func book(_ dives: [DiveLog], certifications: [Certification] = [], registry: DiveSiteRegistry = noSites, species: SpeciesDatabase = empty, lists: Bool = false) -> [Stamp] {
+        StampBook.stamps(dives: dives, certifications: certifications, registry: registry, species: species, includeListStamps: lists)
     }
 
     @Test func emptyLogbookHasOnlyLockedStamps() {
@@ -135,10 +135,47 @@ struct StampBookTests {
         let site = RegistrySite(id: UUID(), name: "Sample Wall (placeholder)", countryCode: "PW", latitude: 7, longitude: 134, lists: ["top100"])
         let registry = DiveSiteRegistry(sites: [site], lists: [SiteList(id: "top100", title: "Top 100", shortTitle: "Top 100", url: "")])
         let dives = Self.dives(2) { _, dive in dive.location = DiveLocation(siteName: site.name, siteID: site.id, countryCode: "PW") }
-        let stamps = Self.book(dives, registry: registry)
+        let stamps = Self.book(dives, registry: registry, lists: true)
         #expect(stamps.filter { $0.id == "site.\(site.id.uuidString)" }.count == 1)
         #expect(Self.stamp("site.\(site.id.uuidString)", in: stamps)?.diveID == dives[0].id)
         #expect(Self.stamp("list.top100.5", in: stamps)?.progress == StampProgress(current: 1, target: 5))
+    }
+
+    @Test func listStampsAreHiddenByDefault() {
+        // Hidden until each list site has its own design (Serge, 2026-12-15).
+        let site = RegistrySite(id: UUID(), name: "Sample Wall (placeholder)", countryCode: "PW", latitude: 7, longitude: 134, lists: ["top100"])
+        let registry = DiveSiteRegistry(sites: [site], lists: [SiteList(id: "top100", title: "Top 100", shortTitle: "Top 100", url: "")])
+        let dives = Self.dives(2) { _, dive in dive.location = DiveLocation(siteName: site.name, siteID: site.id, countryCode: "PW") }
+        let stamps = Self.book(dives, registry: registry)
+        #expect(!stamps.contains { $0.id.hasPrefix("site.") || $0.id.hasPrefix("list.") })
+    }
+
+    @Test func certificationStampsCarryTheAgency() {
+        let padi = Certification(course: TrainingCourse(agency: .padi, name: "Sample Course"))
+        let typed = Certification(course: TrainingCourse(agency: .other, agencyName: "Club", name: "Underwater Knots"))
+        let blank = Certification(course: TrainingCourse(agency: .other, agencyName: "  ", name: "Knots"))
+        let stamps = Self.book([], certifications: [padi, typed, blank])
+        #expect(Self.stamp("cert.\(padi.id.uuidString)", in: stamps)?.agency == TrainingAgency.padi.shortName)
+        #expect(Self.stamp("cert.\(typed.id.uuidString)", in: stamps)?.agency == "Club")
+        #expect(Self.stamp("cert.\(blank.id.uuidString)", in: stamps)?.agency == nil)
+    }
+
+    @Test func placeCountsUseSergesNames() {
+        let dives = Self.dives(30) { i, dive in dive.location = DiveLocation(siteName: "Reef \(i)", countryCode: ["MX", "US", "EG", "PH", "ID", "AU"][i % 6]) }
+        let stamps = Self.book(dives)
+        #expect(Self.stamp("countries.5", in: stamps)?.title == "Tourist")
+        #expect(Self.stamp("countries.10", in: stamps)?.title == "Explorer")
+        #expect(Self.stamp("countries.25", in: stamps)?.title == "Adventurer")
+        #expect(Self.stamp("countries.5", in: stamps)?.isEarned == true)
+        #expect(Self.stamp("sites.10", in: stamps)?.title == "Casual Diver")
+        #expect(Self.stamp("sites.25", in: stamps)?.title == "Reef Roamer")
+        #expect(Self.stamp("sites.50", in: stamps)?.title == "Ocean Explorer")
+        // Every counted stamp in a group has its own picture.
+        for prefix in ["hours.", "countries.", "sites.", "dives."] where prefix != "dives." {
+            let symbols = stamps.filter { $0.id.hasPrefix(prefix) }.map(\.symbol)
+            #expect(Set(symbols).count == symbols.count, "\(prefix) repeats a symbol")
+        }
+        #expect(stamps.filter { $0.id.hasPrefix("dives.") }.allSatisfy { $0.symbol == "pelagic.tank" })
     }
 
     @Test func distinctSitesByIdOrName() {

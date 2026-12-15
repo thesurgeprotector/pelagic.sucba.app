@@ -80,6 +80,43 @@ struct PassportLayoutTests {
         #expect(pages.allSatisfy { !$0.placements.isEmpty })
     }
 
+    static func stamp(_ id: String, _ category: Stamp.Category, size: Stamp.Size = .small, day: Double = 0) -> Stamp {
+        Stamp(id: id, title: id, requirement: .dives(1), category: category, size: size, shape: .rectangle,
+              symbol: "circle", isEarned: true, earnedOn: Date(timeIntervalSince1970: day * 86_400))
+    }
+
+    @Test func certificationPageComesFirstBigStampsFirst() {
+        let stamps = [Self.stamp("dives.1", .milestones), Self.stamp("cert.special", .certifications, size: .medium),
+                      Self.stamp("cert.core", .certifications, size: .large, day: 5), Self.stamp("country.MX", .countries)]
+        let pages = PassportLayout.pages(for: stamps)
+        #expect(pages.map(\.section) == [.certifications, .milestones, .countries])
+        #expect(pages[0].placements.map(\.stampID) == ["cert.core", "cert.special"])
+        #expect(pages.allSatisfy { !$0.isContinued })
+    }
+
+    @Test func eachPageHoldsOneGroupAndEmptyGroupsHaveNoPage() {
+        var stamps = Self.stamps(30)
+        stamps += [Self.stamp("depth.18", .depth), Self.stamp("gas.nitrox", .gas)]
+        var locked = Self.stamp("water.cold", .water)
+        locked.isEarned = false
+        stamps.append(locked)
+        let pages = PassportLayout.pages(for: stamps)
+        #expect(!pages.contains { $0.section == .water })
+        #expect(pages.filter { $0.section == .milestones }.count > 1)
+        #expect(pages.filter { $0.section == .milestones }.dropFirst().allSatisfy(\.isContinued))
+        let section = Dictionary(stamps.map { ($0.id, $0.category) }, uniquingKeysWith: { a, _ in a })
+        for page in pages { #expect(page.placements.allSatisfy { section[$0.stampID] == page.section }) }
+    }
+
+    @Test func stampsLeaveRoomForHeaderAndFooter() {
+        for page in PassportLayout.pages(for: Self.stamps(40)) {
+            for p in page.placements {
+                #expect(p.y - p.height / 2 >= PassportLayout.headerHeight)
+                #expect(p.y + p.height / 2 <= PassportLayout.pageAspect - PassportLayout.footerHeight + 0.02)
+            }
+        }
+    }
+
     @Test func noStampsNoPages() {
         #expect(PassportLayout.pages(for: []).isEmpty)
     }

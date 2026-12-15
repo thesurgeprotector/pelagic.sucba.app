@@ -45,8 +45,12 @@ public struct Stamp: Sendable, Equatable, Hashable, Identifiable {
     public var category: Category
     public var size: Size
     public var shape: Shape
-    /// SF Symbol for the stamp's centre (placeholder art).
+    /// The stamp's centre picture: an SF Symbol name, or one of our own
+    /// drawings named "pelagic.<name>" (tank, wreck, cave).
     public var symbol: String
+    /// Certification stamps: the agency's name, shown as the stamp's big
+    /// centre text with the course name above it (Serge, 2026-12-15).
+    public var agency: String?
     /// ISO 3166-1 alpha-2, for country stamps (outline and flag).
     public var countryCode: String?
     public var isEarned: Bool
@@ -58,7 +62,11 @@ public struct Stamp: Sendable, Equatable, Hashable, Identifiable {
     /// How far along a locked counting stamp is.
     public var progress: StampProgress?
 
-    public init(id: String, title: String, requirement: StampRequirement, category: Category, size: Size = .small, shape: Shape = .circle, symbol: String, countryCode: String? = nil, isEarned: Bool = false, earnedOn: Date? = nil, diveID: UUID? = nil, progress: StampProgress? = nil) {
+    /// A stable value in -1...1 for this stamp's n-th random choice (tilt,
+    /// worn edge...), the same on every device.
+    public func seeded(_ n: UInt64) -> Double { PassportLayout.Seed(id).unit(n) }
+
+    public init(id: String, title: String, requirement: StampRequirement, category: Category, size: Size = .small, shape: Shape = .circle, symbol: String, agency: String? = nil, countryCode: String? = nil, isEarned: Bool = false, earnedOn: Date? = nil, diveID: UUID? = nil, progress: StampProgress? = nil) {
         self.id = id
         self.title = title
         self.requirement = requirement
@@ -66,6 +74,7 @@ public struct Stamp: Sendable, Equatable, Hashable, Identifiable {
         self.size = size
         self.shape = shape
         self.symbol = symbol
+        self.agency = agency
         self.countryCode = countryCode
         self.isEarned = isEarned
         self.earnedOn = earnedOn

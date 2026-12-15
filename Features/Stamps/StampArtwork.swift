@@ -11,36 +11,24 @@ struct StampArtwork: View {
     var width: CGFloat = 110
     /// Locked stamps are drawn faint and grey.
     var locked: Bool = false
+    /// Ink colour override (the passport's hologram view draws in light ink).
+    var inkOverride: Color?
 
     private var height: CGFloat { width * stamp.shape.aspect }
-    private var ink: Color { locked ? .secondary : StampInk.color(for: stamp) }
+    private var ink: Color { inkOverride ?? (locked ? .secondary : StampInk.color(for: stamp)) }
+    private var isRound: Bool { stamp.shape == .circle || stamp.shape == .oval }
+    private var isCountry: Bool { stamp.category == .countries && stamp.countryCode != nil }
+    private var dateText: String? {
+        guard !locked, let date = stamp.earnedOn else { return nil }
+        return date.formatted(.dateTime.day().month(.abbreviated).year()).uppercased()
+    }
 
     var body: some View {
         ZStack {
-            StampOutline(shape: stamp.shape)
-                .stroke(ink, lineWidth: max(1.5, width * 0.03))
-            StampOutline(shape: stamp.shape)
-                .inset(by: width * 0.06)
-                .stroke(ink, lineWidth: max(0.75, width * 0.012))
-            VStack(spacing: width * 0.02) {
-                Text(StampText.title(stamp).uppercased())
-                    .font(.system(size: width * 0.085, weight: .heavy, design: .rounded))
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.6)
-                centre
-                    .frame(width: width * 0.36, height: width * 0.28)
-                if let date = stamp.earnedOn, !locked {
-                    Text(date.formatted(.dateTime.day().month(.abbreviated).year()).uppercased())
-                        .font(.system(size: width * 0.065, weight: .semibold, design: .monospaced))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                }
-            }
-            .foregroundStyle(ink)
-            .padding(.horizontal, width * 0.14)
-            .padding(.vertical, height * 0.12)
+            outline
+            if isRound { roundFace } else { flatFace }
         }
+        .foregroundStyle(ink)
         .frame(width: width, height: height)
         .opacity(locked ? 0.45 : 0.9)
         .accessibilityElement(children: .ignore)
@@ -48,18 +36,95 @@ struct StampArtwork: View {
         .accessibilityValue(locked ? Text("Not stamped yet") : Text(stamp.earnedOn?.formatted(date: .abbreviated, time: .omitted) ?? ""))
     }
 
-    @ViewBuilder
-    private var centre: some View {
-        if let code = stamp.countryCode, stamp.category == .countries, !CountryOutlines.bundled.rings(for: code).isEmpty {
-            CountryOutlineShape(rings: CountryOutlines.bundled.rings(for: code))
-                .fill(ink.opacity(0.85))
-                .aspectRatio(1, contentMode: .fit)
-        } else {
-            Image(systemName: stamp.symbol)
-                .resizable()
-                .scaledToFit()
-                .fontWeight(.semibold)
+    /// The double outline, worn away on one side like a real rubber stamp
+    /// pressed unevenly. Where the wear falls is seeded per stamp; the text
+    /// and picture stay crisp (Serge, 2026-12-15).
+    private var outline: some View {
+        ZStack {
+            StampOutline(shape: stamp.shape)
+                .strokeBorder(ink, lineWidth: max(1.5, width * 0.03))
+            StampOutline(shape: stamp.shape)
+                .inset(by: width * (isRound ? 0.17 : 0.06))
+                .strokeBorder(ink, lineWidth: max(0.75, width * 0.012))
+                .opacity(isCountry ? 0.6 : 1)
         }
+        .mask {
+            AngularGradient(stops: [
+                .init(color: .black.opacity(0.18), location: 0),
+                .init(color: .black, location: 0.16),
+                .init(color: .black, location: 0.84),
+                .init(color: .black.opacity(0.18), location: 1),
+            ], center: .center, angle: .degrees(stamp.seeded(7) * 180))
+        }
+    }
+
+    /// Circle and oval stamps: name curved over the top, date curved under
+    /// the bottom, picture in the middle (Serge, 2026-12-15).
+    private var roundFace: some View {
+        ZStack {
+            if isCountry, let code = stamp.countryCode {
+                // The country fills the stamp, faint, with the text on top.
+                CountryOutlineShape(rings: CountryOutlines.bundled.rings(for: code))
+                    .fill(ink.opacity(0.22))
+                    .padding(width * 0.1)
+            } else {
+                StampSymbol(name: stamp.symbol)
+                    .frame(width: width * 0.32, height: height * 0.34)
+            }
+            CurvedText(top: StampText.title(stamp).uppercased(), bottom: dateText ?? (locked ? nil : "★"),
+                       size: width * 0.085, inset: width * 0.095, tracking: width * 0.006)
+            if !isCountry {
+                // Small stars where the two lines of text meet.
+                HStack {
+                    Text("★")
+                    Spacer()
+                    Text("★")
+                }
+                .font(.system(size: width * 0.05))
+                .padding(.horizontal, width * 0.075)
+            }
+        }
+    }
+
+    /// Rectangle and octagon stamps: name on top, picture, date below. The
+    /// picture keeps its place whether the name takes one line or two.
+    /// Certifications put the agency's name in the middle, in big letters,
+    /// with the course above it.
+    private var flatFace: some View {
+        VStack(spacing: 0) {
+            Text(flatTitle.uppercased())
+                .font(.system(size: width * 0.075, weight: .heavy, design: .rounded))
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.55)
+                .frame(height: height * 0.26, alignment: .bottom)
+            Group {
+                if let agency = stamp.agency {
+                    Text(agency.uppercased())
+                        .font(.system(size: width * 0.2, weight: .black, design: .serif))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.4)
+                } else {
+                    StampSymbol(name: stamp.symbol)
+                        .padding(.vertical, height * 0.03)
+                }
+            }
+            .frame(width: width * 0.56, height: height * 0.36)
+            Text(dateText ?? " ")
+                .font(.system(size: width * 0.06, weight: .semibold, design: .monospaced))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .frame(height: height * 0.14)
+        }
+        .padding(.horizontal, width * (stamp.shape == .octagon ? 0.16 : 0.1))
+        .frame(width: width, height: height)
+    }
+
+    /// The course alone when the agency is the big centre text.
+    private var flatTitle: String {
+        let title = StampText.title(stamp)
+        guard let agency = stamp.agency, title.hasPrefix(agency + " ") else { return title }
+        return String(title.dropFirst(agency.count + 1))
     }
 }
 

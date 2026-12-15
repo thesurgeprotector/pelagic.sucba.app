@@ -15,7 +15,7 @@ struct StampDetailView: View {
                         .rotationEffect(.degrees(stamp.isEarned ? -4 : 0))
                         .padding(.top, 24)
                     VStack(spacing: 6) {
-                        Text(StampText.title(stamp)).font(.title2.weight(.bold)).multilineTextAlignment(.center)
+                        Text(StampText.label(stamp)).font(.title2.weight(.bold)).multilineTextAlignment(.center)
                         Text(StampText.requirement(stamp.requirement, units: env.preferences.units))
                             .font(.body).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     }

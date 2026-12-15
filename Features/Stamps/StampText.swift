@@ -11,6 +11,14 @@ enum StampText {
         return stamp.title
     }
 
+    /// The name with the country's flag beside it, for country stamps.
+    static func label(_ stamp: Stamp) -> String {
+        if stamp.category == .countries, let code = stamp.countryCode {
+            return "\(StampFlag.emoji(code)) \(title(stamp))"
+        }
+        return title(stamp)
+    }
+
     static func category(_ category: Stamp.Category) -> String {
         switch category {
         case .milestones: String(localized: "Milestones")

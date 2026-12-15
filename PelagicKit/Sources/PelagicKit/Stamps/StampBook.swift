@@ -7,14 +7,21 @@ import Foundation
 /// Returns earned stamps first, oldest first (undated ones after the dated
 /// ones), then the locked stamps in catalog order. Countries, list sites and
 /// certifications only appear once earned; the rest show locked with progress.
+///
+/// Registry-list stamps (Top 100 and the others) are hidden for now (Serge,
+/// 2026-12-15) until their own designs are made: `includeListStamps`.
 public enum StampBook {
     public static let diveMilestones = [1, 10, 25, 50, 100, 250, 500, 1000]
     public static let depthMilestones: [(meters: Double, title: String)] = [(18, "Going Down"), (30, "Deep Blue"), (40, "Edge of the Blue")]
     public static let hourMilestones: [(hours: Double, title: String)] = [
         (10, "Ten Hours Wet"), (24, "Sunrise to Sunrise"), (50, "Fifty Hours Wet"), (100, "Hundred Hours Wet"), (168, "Seven Days Wet"),
     ]
-    public static let countryMilestones: [(count: Int, title: String)] = [(5, "Five Flags"), (10, "Ten Flags")]
-    public static let siteMilestones: [(count: Int, title: String)] = [(10, "Site Seer"), (25, "Reef Roamer"), (50, "Wide Wanderer")]
+    public static let countryMilestones: [(count: Int, title: String)] = [(5, "Tourist"), (10, "Explorer"), (25, "Adventurer")]
+    public static let siteMilestones: [(count: Int, title: String)] = [(10, "Casual Diver"), (25, "Reef Roamer"), (50, "Ocean Explorer")]
+    /// Each count stamp's own picture (Serge, 2026-12-15: every one unique).
+    static let hourSymbols: [Double: String] = [10: "clock.fill", 24: "clock.arrow.circlepath", 50: "timer", 100: "stopwatch.fill", 168: "calendar.badge.clock"]
+    static let countrySymbols: [Int: String] = [5: "suitcase.rolling.fill", 10: "map.fill", 25: "globe.americas.fill"]
+    static let siteSymbols: [Int: String] = [10: "mappin.and.ellipse", 25: "fish.fill", 50: "location.north.line.fill"]
     public static let listMilestones = [5, 10, 25]
     public static let speciesMilestones = [1, 10, 50, 100, 250]
     /// Water this cold or colder (bottom temperature, else surface) earns Cold Blooded.
@@ -26,7 +33,8 @@ public enum StampBook {
         dives: [DiveLog],
         certifications: [Certification] = [],
         registry: DiveSiteRegistry = .bundled,
-        species database: SpeciesDatabase = .bundled
+        species database: SpeciesDatabase = .bundled,
+        includeListStamps: Bool = false
     ) -> [Stamp] {
         let sorted = dives.sorted { $0.startTime < $1.startTime }
         var list: [Stamp] = []
@@ -48,16 +56,18 @@ public enum StampBook {
         // Milestones: first dive, then 10, 25, 50, 100...
         for n in diveMilestones {
             counting("dives.\(n)", n == 1 ? "First Splash" : "Dive No. \(n)", .dives(n), .milestones, .circle,
-                     n == 1 ? "drop.fill" : "number.circle", target: n, matches: sorted)
+                     "pelagic.tank", target: n, matches: sorted)
         }
 
         // Certifications (biggest) and specialties, from the profile's cards.
         for cert in certifications.sorted(by: { ($0.issuedOn ?? .distantFuture) < ($1.issuedOn ?? .distantFuture) }) {
             let specialty = cert.levelRank == 0
+            let agency = cert.course.agency == .other ? cert.course.agencyName : cert.course.agency.shortName
             list.append(Stamp(id: "cert.\(cert.id.uuidString)", title: cert.course.displayName,
                               requirement: specialty ? .specialty(course: cert.course.displayName) : .certification(course: cert.course.displayName),
                               category: .certifications, size: specialty ? .medium : .large, shape: specialty ? .octagon : .rectangle,
-                              symbol: specialty ? "seal" : "person.text.rectangle", isEarned: true, earnedOn: cert.issuedOn))
+                              symbol: specialty ? "seal" : "person.text.rectangle",
+                              agency: agency.flatMap { $0.trimmingCharacters(in: .whitespaces).isEmpty ? nil : $0 }, isEarned: true, earnedOn: cert.issuedOn))
         }
 
         // Countries: an entry stamp for each, then counts.
@@ -79,7 +89,7 @@ public enum StampBook {
         }
         let countryDives = countryOrder.compactMap { countryFirst[$0] }
         for (count, title) in countryMilestones {
-            counting("countries.\(count)", title, .countries(count), .places, .oval, "flag.2.crossed", target: count, matches: countryDives)
+            counting("countries.\(count)", title, .countries(count), .places, .oval, countrySymbols[count] ?? "flag.2.crossed", target: count, matches: countryDives)
         }
 
         // Sites: distinct sites, by registry id or by name and country.
@@ -92,14 +102,14 @@ public enum StampBook {
             siteDives.append(dive)
         }
         for (count, title) in siteMilestones {
-            counting("sites.\(count)", title, .sites(count), .places, .oval, "mappin.and.ellipse", target: count, matches: siteDives)
+            counting("sites.\(count)", title, .sites(count), .places, .oval, siteSymbols[count] ?? "mappin.and.ellipse", target: count, matches: siteDives)
         }
 
         // Curated list sites (Top 100 and the others): one stamp per site,
         // unique designs later (Serge, 2026-12-15); then list progress.
         var listSiteDives: [String: [DiveLog]] = [:]
         var stampedSites = Set<UUID>()
-        for dive in sorted {
+        for dive in sorted where includeListStamps {
             guard let id = dive.location.siteID, let site = registry.site(id: id), !site.lists.isEmpty else { continue }
             guard stampedSites.insert(id).inserted else { continue }
             list.append(Stamp(id: "site.\(id.uuidString)", title: site.name, requirement: .listSite(listID: site.lists[0]), category: .sites,
@@ -107,7 +117,7 @@ public enum StampBook {
                               isEarned: true, earnedOn: dive.startTime, diveID: dive.id))
             for listID in site.lists { listSiteDives[listID, default: []].append(dive) }
         }
-        for siteList in registry.lists {
+        for siteList in registry.lists where includeListStamps {
             for n in listMilestones {
                 counting("list.\(siteList.id).\(n)", "\(siteList.shortTitle): \(n)", .listSites(listID: siteList.id, listTitle: siteList.shortTitle, count: n),
                          .sites, .oval, "list.star", target: n, matches: listSiteDives[siteList.id] ?? [])
@@ -134,7 +144,7 @@ public enum StampBook {
         for (hours, title) in hourMilestones {
             let dive = hourDives[hours]
             list.append(Stamp(id: "hours.\(Int(hours))", title: title, requirement: .hoursUnderwater(hours), category: .time, shape: .circle,
-                              symbol: "clock", isEarned: dive != nil, earnedOn: dive?.startTime, diveID: dive?.id,
+                              symbol: hourSymbols[hours] ?? "clock", isEarned: dive != nil, earnedOn: dive?.startTime, diveID: dive?.id,
                               progress: dive == nil ? StampProgress(current: runningHours, target: hours) : nil))
         }
 
@@ -143,11 +153,11 @@ public enum StampBook {
         once("light.night", "After Dark", .diveType(.night), .light, .circle, "moon.stars") { $0.details.diveTypes.contains(.night) }
 
         // Kinds of dive.
-        once("type.wreck", "Shipwrecked", .diveType(.wreck), .diveTypes, .rectangle, "ferry") { $0.details.diveTypes.contains(.wreck) }
+        once("type.wreck", "Shipwrecked", .diveType(.wreck), .diveTypes, .rectangle, "pelagic.wreck") { $0.details.diveTypes.contains(.wreck) }
         once("type.drift", "Along for the Ride", .diveType(.drift), .diveTypes, .rectangle, "wind") { $0.details.diveTypes.contains(.drift) }
         once("type.shore", "From the Beach", .diveType(.shore), .diveTypes, .rectangle, "beach.umbrella") { $0.details.diveTypes.contains(.shore) }
-        once("type.boat", "Off the Back", .diveType(.boat), .diveTypes, .rectangle, "sailboat") { $0.details.diveTypes.contains(.boat) }
-        once("type.cave", "Into the Overhead", .cave, .diveTypes, .rectangle, "mountain.2") {
+        once("type.boat", "Off the Back", .diveType(.boat), .diveTypes, .rectangle, "ferry.fill") { $0.details.diveTypes.contains(.boat) }
+        once("type.cave", "Into the Overhead", .cave, .diveTypes, .rectangle, "pelagic.cave") {
             $0.details.diveTypes.contains(.cave) || $0.details.diveTypes.contains(.cavern)
         }
         once("type.altitude", "Thin Air", .diveType(.altitude), .diveTypes, .rectangle, "mountain.2.fill") { $0.details.diveTypes.contains(.altitude) }

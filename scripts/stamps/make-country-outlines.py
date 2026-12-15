@@ -21,6 +21,11 @@ MAX_PARTS = 12
 TOLERANCE = 0.006  # of the shape's larger side
 
 
+# Tighter reach where far parts shrink the main shape: the US stamp shows the
+# lower 48 only, big enough to read (Serge, 2026-12-15).
+REACH = {"US": 0.2}
+
+
 def ring_area(r):
     a = 0.0
     for (x1, y1), (x2, y2) in zip(r, r[1:] + r[:1]):
@@ -74,7 +79,7 @@ def main(src, out):
             xs, ys = [x for x, _ in r], [y for _, y in r]
             return min(xs), min(ys), max(xs), max(ys)
         bx0, by0, bx1, by1 = bbox(rings[0])
-        reach = max(bx1 - bx0, by1 - by0, 1.0) * 1.5
+        reach = max(bx1 - bx0, by1 - by0, 1.0) * REACH.get(code, 1.5)
         def near(r):
             x0, y0, x1, y1 = bbox(r)
             cx, cy = (x0 + x1) / 2, (y0 + y1) / 2

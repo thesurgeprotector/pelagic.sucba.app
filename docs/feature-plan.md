@@ -147,6 +147,20 @@ a stamp for every new certification or specialty.
   from Natural Earth 10m Admin 0 Countries (public domain, credit:
   "Made with Natural Earth"). Screens: Profile > Stamps (grid, detail sheet,
   Open Passport with Share). Stamps are free.
+- **Serge's notes on the first build (2026-12-15):** list-site stamps hidden
+  until designed (`includeListStamps`); round stamps curve the name over the
+  top and the date under; dive counts show a tank; certifications show the
+  agency in big letters with the course above; country outlines fill the
+  stamp, faint, under curved text (US shows the lower 48), flag beside the
+  name; every count stamp has its own picture; country counts are Tourist 5,
+  Explorer 10, Adventurer 25; site counts Casual Diver, Reef Roamer, Ocean
+  Explorer; boat = motor boat, wreck = shipwreck, cave = cave drawing; tiles
+  always show the name with the date under it, art level across a row; outer
+  rings worn on one seeded side. Passport (after Flighty's): cover, page-curl
+  pages, hologram view, a header per page and the app's name punched at the
+  foot with the diver's name under it; first page "Certification Stamps" (big
+  then small), then one group per page, empty groups skipped. Background is a
+  passport sequence for now; our own passport style comes later.
 - **Registry-list sites (Top 100 etc.):** each gets its own unique design,
   made later in batches. Until then a shared placeholder stamp.
 - **Sizes in the passport:** certification stamps biggest, specialties next,
