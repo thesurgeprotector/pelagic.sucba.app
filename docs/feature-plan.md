@@ -7,8 +7,8 @@ Decision record (Serge, 2026-12-15). Start any of the features below from here.
 We compared Pelagic with Dyvo (iPhone dive log, launched July 2026, App Store
 id6786026473, getdyvo.com, checked 2026-12-15). Serge's calls:
 
-- **Give more away free than rivals.** Trips, buddy dives and buddy sharing are
-  now free. Dyvo's free tier allows one import and one piece of gear (Serge
+- **Give more away free than rivals.** Trips, buddy dives, buddy sharing and
+  the Gear Locker itself are now free; gear service reminders stay Pro. Dyvo's free tier allows one import and one piece of gear (Serge
   checked in the app); Pelagic's imports are free and unlimited.
 - **Match Dyvo on:** Bluetooth download, paper logbook scanning, badges,
   widgets, Apple Health import, the Lock Screen dive timer and a "divability"
@@ -33,7 +33,7 @@ free features never touch `ProFeature`.
 | Bluetooth download | yes (dive computer sync) | |
 | Divability score | today's score for a site | multi-day forecast (`conditions`) |
 | Dive planning | | yes (new `divePlanning`) |
-| Gear Locker | open question to Serge, 2026-12-15 | |
+| Gear Locker (items, kits, usage) | yes (Serge, 2026-12-15) | service schedules and reminders (`gearMaintenance`) |
 
 ## How each is built
 

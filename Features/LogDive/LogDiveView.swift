@@ -176,7 +176,7 @@ struct LogDiveView: View {
         for kind in GearKind.allCases {
             options[kind] = GearOptions.options(for: kind, locker: lockerItems, dives: others)
         }
-        return GearLockerContext(options: options, canSave: env.entitlements.access(to: .gearLocker).canEdit, pending: $pendingLocker)
+        return GearLockerContext(options: options, canSave: true, pending: $pendingLocker)
     }
 
     /// Night or early morning tag from the sun at the dive's place (Settings >

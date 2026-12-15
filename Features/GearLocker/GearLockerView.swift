@@ -1,9 +1,9 @@
 import SwiftUI
 import PelagicKit
 
-/// Gear Locker tab (Pro): your gear by category with dive counts, what
-/// needs service or has a warranty ending, and each item's details. Without
-/// Pro, items already saved stay visible and read-only.
+/// Gear Locker tab (free): your gear by category with dive counts and each
+/// item's details. What needs service or has a warranty ending is Pro
+/// (`ProFeature.gearMaintenance`); certification expiry stays free.
 struct GearLockerView: View {
     @Environment(AppEnvironment.self) private var env
     @State private var items: [GearLockerItem]?
@@ -13,7 +13,7 @@ struct GearLockerView: View {
     @State private var showingSettings = false
     @State private var editingCertification: Certification?
 
-    private var access: FeatureAccess { env.entitlements.access(to: .gearLocker) }
+    private var maintenance: FeatureAccess { env.entitlements.access(to: .gearMaintenance) }
     private var usage: [UUID: Int] { GearLockerItem.diveCounts(in: dives, locker: items ?? []) }
 
     var body: some View {
@@ -30,10 +30,8 @@ struct GearLockerView: View {
                         Button("Gear Settings", systemImage: "gearshape") { showingSettings = true }
                     }
                     ToolbarItem(placement: .topBarTrailing) { ProfileButton() }
-                    if access.canEdit {
-                        ToolbarItem(placement: .primaryAction) {
-                            Button("Add Gear", systemImage: "plus") { add(.computer) }
-                        }
+                    ToolbarItem(placement: .primaryAction) {
+                        Button("Add Gear", systemImage: "plus") { add(.computer) }
                     }
                 }
                 .sheet(isPresented: $showingSettings) { GearSettingsView() }
@@ -62,11 +60,11 @@ struct GearLockerView: View {
                 ContentUnavailableView {
                     Label("Your locker is empty", systemImage: "backpack")
                 } description: {
-                    Text(access.canEdit
+                    Text(maintenance.canEdit
                          ? "Add your computer, BCD, regulator, tanks, cameras and more. Each dive you log with them counts toward their use, and you'll get reminders when service or a warranty comes up."
-                         : "The Gear Locker is part of \(Brand.proName). It tracks each item's dives and tells you when it needs service.")
+                         : "Add your computer, BCD, regulator, tanks, cameras and more. Each dive you log with them counts toward their use.")
                 } actions: {
-                    if access.canEdit { Button("Add Gear") { add(.computer) }.buttonStyle(.borderedProminent) }
+                    Button("Add Gear") { add(.computer) }.buttonStyle(.borderedProminent)
                 }
             } else {
                 list(items)
@@ -78,7 +76,7 @@ struct GearLockerView: View {
 
     private func list(_ items: [GearLockerItem]) -> some View {
         List {
-            let reminders = GearAlerts.reminders(items: items, dives: dives, settings: env.preferences.gear)
+            let reminders = maintenance.canEdit ? GearAlerts.reminders(items: items, dives: dives, settings: env.preferences.gear) : []
             let certifications = GearAlerts.certifications(env.diver.profile.certifications, settings: env.preferences.gear)
             if !reminders.isEmpty || !certifications.isEmpty {
                 Section("Needs Attention") {
@@ -95,23 +93,21 @@ struct GearLockerView: View {
                 let group = items.filter { $0.kind == kind }
                 if kind == .other {
                     otherSections(group)
-                } else if !group.isEmpty || access.canEdit {
+                } else {
                     Section(Self.title(kind)) {
                         ForEach(group) { item in
                             NavigationLink(value: item.id) {
                                 GearRow(item: item, dives: usage[item.id] ?? 0)
                             }
                         }
-                        if access.canEdit {
-                            Button { add(kind) } label: {
-                                Label(Self.addTitle(kind), systemImage: "plus.circle.fill")
-                            }
+                        Button { add(kind) } label: {
+                            Label(Self.addTitle(kind), systemImage: "plus.circle.fill")
                         }
                     }
                 }
             }
-            if !access.canEdit {
-                Section { ProBadge(text: String(localized: "Adding and editing gear is part of \(Brand.proName). Your items stay here.")) }
+            if !maintenance.canEdit {
+                Section { ProBadge(text: String(localized: "Service and warranty reminders are part of \(Brand.proName).")) }
             }
         }
     }
@@ -131,17 +127,15 @@ struct GearLockerView: View {
                 }
             }
         }
-        if access.canEdit {
-            Section {
-                Button { add(.other) } label: {
-                    Label(Self.addTitle(.other), systemImage: "plus.circle.fill")
-                }
-            } header: {
-                if used.isEmpty { Text(Self.title(.other)) }
-            } footer: {
-                if used.isEmpty {
-                    Text("Protection, safety, tools and anything else. You can add your own categories.")
-                }
+        Section {
+            Button { add(.other) } label: {
+                Label(Self.addTitle(.other), systemImage: "plus.circle.fill")
+            }
+        } header: {
+            if used.isEmpty { Text(Self.title(.other)) }
+        } footer: {
+            if used.isEmpty {
+                Text("Protection, safety, tools and anything else. You can add your own categories.")
             }
         }
     }
@@ -194,7 +188,7 @@ struct GearLockerView: View {
             items = loaded
             dives = try env.dives.allDives()
             loadError = nil
-            GearReminderScheduler.reschedule(items: loaded, certifications: env.diver.profile.certifications, settings: env.preferences.gear)
+            GearReminderScheduler.reschedule(items: maintenance.canEdit ? loaded : [], certifications: env.diver.profile.certifications, settings: env.preferences.gear)
         } catch {
             loadError = error.localizedDescription
         }
@@ -208,7 +202,7 @@ struct GearLockerView: View {
             try env.dives.updateLockerItem(item)
             for other in linked { try env.dives.updateLockerItem(other) }
             reload()
-            Task { await GearReminderScheduler.requestPermissionIfNeeded(for: item) }
+            if maintenance.canEdit { Task { await GearReminderScheduler.requestPermissionIfNeeded(for: item) } }
         } catch {
             loadError = error.localizedDescription
         }
