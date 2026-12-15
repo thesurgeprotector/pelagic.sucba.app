@@ -203,9 +203,25 @@ public enum DiveMediaMatching {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil).trimmingCharacters(in: .whitespaces)
     }
 
-    /// Whole name or any word starts with the query.
+    /// Whole name or any word starts with the query. Hyphens count as
+    /// spaces on both sides, so "blue ringed" and "blue-ringed" both find
+    /// "Greater blue-ringed octopus".
     public static func matches(_ folded: String, _ query: String) -> Bool {
-        folded.hasPrefix(query) || folded.split(whereSeparator: { $0 == " " || $0 == "-" }).contains { $0.hasPrefix(query) }
+        matchRank(folded, query) != nil
+    }
+
+    /// 0 when the name itself starts with the query, 1 when a later word
+    /// does, nil when neither.
+    public static func matchRank(_ folded: String, _ query: String) -> Int? {
+        let name = words(folded), q = words(query).joined(separator: " ")
+        guard !q.isEmpty else { return nil }
+        if name.joined(separator: " ").hasPrefix(q) { return 0 }
+        for start in name.indices.dropFirst() where name[start...].joined(separator: " ").hasPrefix(q) { return 1 }
+        return nil
+    }
+
+    private static func words(_ text: String) -> [Substring] {
+        text.split(whereSeparator: { $0 == " " || $0 == "-" })
     }
 }
 

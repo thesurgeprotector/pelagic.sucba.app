@@ -443,16 +443,17 @@ public struct SpeciesDatabase: Codable, Sendable, Equatable {
     }
 
     /// Species whose common, other or scientific name starts with `text`
-    /// (any word), optionally in one category. Common-name matches first,
-    /// then alphabetical.
+    /// (any word), optionally in one category. Common names first (those
+    /// that start with `text` before those where a later word does), then
+    /// other names, then scientific names; alphabetical within each.
     public func findSpecies(_ text: String, category: String? = nil, limit: Int = 25) -> [SpeciesProfile] {
         let query = DiveMediaMatching.fold(text)
         guard !query.isEmpty else { return [] }
         let pool = species.filter { category == nil || $0.category == category }
         let ranked = pool.compactMap { profile -> (SpeciesProfile, Int)? in
-            if DiveMediaMatching.matches(DiveMediaMatching.fold(profile.commonName), query) { return (profile, 0) }
-            if profile.otherNames.contains(where: { DiveMediaMatching.matches(DiveMediaMatching.fold($0), query) }) { return (profile, 1) }
-            if DiveMediaMatching.matches(DiveMediaMatching.fold(profile.scientificName), query) { return (profile, 2) }
+            if let rank = DiveMediaMatching.matchRank(DiveMediaMatching.fold(profile.commonName), query) { return (profile, rank) }
+            if profile.otherNames.contains(where: { DiveMediaMatching.matches(DiveMediaMatching.fold($0), query) }) { return (profile, 2) }
+            if DiveMediaMatching.matches(DiveMediaMatching.fold(profile.scientificName), query) { return (profile, 3) }
             return nil
         }
         return ranked

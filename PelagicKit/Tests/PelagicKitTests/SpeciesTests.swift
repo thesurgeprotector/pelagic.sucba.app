@@ -70,6 +70,10 @@ struct SpeciesTests {
         let december = SpeciesSiteList.make(area: catalinaArea, category: "cephalopods", month: 12, database: db)
         #expect(december.entries.first?.profile.commonName == "Lesser two-spot octopus")
         #expect(db.findSpecies("blue-ringed").map(\.commonName).contains("Greater blue-ringed octopus"))
+        #expect(db.findSpecies("blue ringed").map(\.commonName).contains("Greater blue-ringed octopus"))
+        // Names that start with the query come before later-word matches.
+        let names = db.findSpecies("l", limit: 500).map(\.commonName)
+        #expect(names.firstIndex(of: "Lemon shark")! < names.firstIndex(of: "Atlantic longarm octopus")!)
         #expect(db.findSpecies("mimic").first?.scientificName == "Thaumoctopus mimicus")
     }
 
