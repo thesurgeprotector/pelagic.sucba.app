@@ -61,6 +61,57 @@ Add Gear, Data & Credits, Badges). What they show, and what we do about it:
   silhouettes). Worth checking each for our own use; all but the icons are
   public domain or CC BY 4.0, per that screen.
 
+## Serge's direction (2026-12-15, after the screenshots)
+
+**Home screen.** The Dive Log opens on a globe: the globe takes the top half
+and the dive list the bottom half. Scrolling the list up grows it to fill the
+screen, and the search bar appears in that full-screen list. Tapping the globe
+opens it full screen with one dive card at the top; the list stays scrollable,
+vertically, one dive at a time (no sideways card carousel like Dyvo's). Light
+or dark follows the system setting. Tab icons in the same spirit as Dyvo's
+(simple SF Symbols: globe, book, chart, person).
+
+**Search.** Every term is searchable: site, place, buddy, notes, species,
+gear, tags.
+
+**Totals and stats.** Keep totals cards (like Dyvo's dives / bottom time /
+deepest). Stats go by year with tabs (All-Time, 2026, 2025, ...) like Flighty's
+Passport and Slopes, split into three groups: **Dive records and stats**,
+**Locations and places**, **Life and environment**. Serge is sending more
+stats screenshots: hold the stats layout until they arrive.
+
+**Stamps.** A stamp for each milestone, shown on one screen, and openable as a
+passport-style logbook graphic with the stamps inked on its pages, which is
+also the share card. Keep the first dive, 10, 25, 50, 100... pattern, and give
+a stamp for every new certification or specialty.
+
+### Proposed stamps (Claude's suggestions, for Serge to edit)
+
+Thresholds are stored in metric and shown in the diver's units. Names are our
+own; none are taken from Dyvo.
+
+- **Milestones:** First Splash (first dive), then 10, 25, 50, 100, 250, 500
+  and 1,000 dives.
+- **Certifications:** one stamp per certification and specialty on the
+  profile, dated by its card. Agency-neutral art, no agency logos.
+- **Depth:** 18 m (60 ft), 30 m (100 ft), 40 m (130 ft) "down" stamps.
+- **Time:** first 60-minute dive; 10, 50 and 100 hours underwater; a full day
+  (24 h) and a full week (168 h) underwater.
+- **Light:** First Light (dawn dive), After Dark (night dive), from the sun tags.
+- **Dive types:** wreck, drift, shore, boat, freshwater, cave/cavern, altitude.
+- **Water:** Cold Blooded (water 10 °C or colder), Bathwater (29 °C or warmer),
+  Against the Current (a strong-current dive).
+- **Gas:** Green Tank (first nitrox), Mixed Bag (first trimix, Pro tech).
+- **Places (the passport):** an entry stamp for every country dived, and one
+  for each registry-list site (Top 100 and the others), plus list progress
+  (5, 10, 25 of a list).
+- **Life:** first species on the life list, then 10, 50, 100, 250 species; a
+  first for each animal group in our species catalog (sharks, rays, turtles,
+  octopus, nudibranchs and so on).
+- **Streaks and people:** dives on 3 and 7 days in a row; diving in every month
+  of a year; first buddy dive; 10 dives with the same buddy; first shared trip.
+- **Logbook care:** notes on 25 dives; photos on 25 dives.
+
 ## Free or Pro
 
 Proposed by Claude, not yet confirmed by Serge. Follow the CLAUDE.md rule:
