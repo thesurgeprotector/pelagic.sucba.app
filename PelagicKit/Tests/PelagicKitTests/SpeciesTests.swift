@@ -15,10 +15,11 @@ struct SpeciesTests {
 
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 208)
+        #expect(loaded.species.count == 322)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
+        #expect(loaded.species.filter { $0.category == "cephalopods" }.count == 114)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
@@ -36,7 +37,7 @@ struct SpeciesTests {
             // Some newly described or renamed rays have no English Wikipedia
             // article or no IUCN status under their current name yet: they
             // show none rather than a guess. Sharks and turtles have both.
-            if profile.category != "rays" {
+            if !["rays", "cephalopods"].contains(profile.category) {
                 #expect(profile.iucn != nil)
                 #expect(!profile.description.isEmpty)
             }
@@ -55,6 +56,21 @@ struct SpeciesTests {
         let rays = db.species.filter { $0.category == "rays" }
         #expect(rays.filter { $0.iucn == nil }.count <= 7)
         #expect(rays.filter { $0.description.isEmpty }.count <= 11)
+    }
+
+    @Test func almostEveryCephalopodHasAStatusAndDescription() {
+        let cephalopods = db.species.filter { $0.category == "cephalopods" }
+        #expect(cephalopods.filter { $0.iucn == nil }.count <= 15)
+        #expect(cephalopods.filter { $0.description.isEmpty }.count <= 17)
+    }
+
+    @Test func cephalopodsAtDiveSites() throws {
+        // Catalina in December: the lesser two-spot octopus is the most reported.
+        let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
+        let december = SpeciesSiteList.make(area: catalinaArea, category: "cephalopods", month: 12, database: db)
+        #expect(december.entries.first?.profile.commonName == "Lesser two-spot octopus")
+        #expect(db.findSpecies("blue-ringed").map(\.commonName).contains("Greater blue-ringed octopus"))
+        #expect(db.findSpecies("mimic").first?.scientificName == "Thaumoctopus mimicus")
     }
 
     @Test func raysAtDiveSites() throws {

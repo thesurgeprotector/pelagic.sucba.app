@@ -58,3 +58,7 @@ The bundled list carries month reports only for its own places: Catalina and eve
 ## Rays (2026-12-14)
 
 111 rays, skates, guitarfish, sawfish and electric rays (iNaturalist Batoidea 448201, WoRMS 368409), pulled with `pull-group.py` for every dive site plus the hand-made Catalina area, then `pull-extra.py` for more photo candidates, descriptions and IUCN statuses. Photos were checked by hand: egg cases, landed, handled and dead animals are left out; 18 rays have no free live photo yet (`needsPhoto`). Renamed species OBIS doesn't know under the new id fall back to WoRMS synonyms (Caliraja inornata, C. rhina). Eleven rays have no English Wikipedia article and seven no IUCN status under their current name; they show none. Myliobatis tenuicaudata has no WoRMS record under that name and is left out.
+
+## Octopus, squid and cuttlefish (2026-12-15)
+
+114 cephalopods (iNaturalist Cephalopoda 47459, WoRMS 11707), category `cephalopods`, same flow as rays. Photos checked by hand; besides dead, landed and handled animals, cuttlebones, empty argonaut, nautilus and Spirula shells and egg masses are left out. 37 have no free live photo yet (mostly deep-water squids, argonauts, blanket octopuses and cuttlefish known mostly from cuttlebones). 17 have no description and 15 no IUCN status under their current name. Left out: Pinnoctopus cuvierii (no WoRMS record under that name) and Octopus hawaiiensis (no OBIS records, so no range). Species with no English common name show their scientific name.

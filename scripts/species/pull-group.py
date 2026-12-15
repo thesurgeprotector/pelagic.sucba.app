@@ -189,7 +189,11 @@ def main():
                  term_id=17, term_value_id=18, order_by='votes', per_page=8)
         p['photos'] = []
         for o in r['results']:
-            ph = o['photos'][0]
+            # The filter matches observations with at least one free photo,
+            # not only the first one: take the first photo that is free.
+            ph = next((x for x in o['photos'] if x.get('license_code') in ('cc0', 'cc-by', 'cc-by-sa')), None)
+            if not ph:
+                continue
             m = re.search(r'photos/(\d+)/square\.(\w+)', ph['url'])
             if m: p['photos'].append([m.group(1), m.group(2), ph.get('license_code'), o['user'].get('name') or o['user']['login']])
         C['species'][name] = p
