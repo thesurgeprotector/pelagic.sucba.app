@@ -66,7 +66,7 @@ Never bury logic that Android or the web will also need inside a view or an Appl
 - **v3:** species catalog for more regions (started early: see `docs/species.md`), "who saw what" on each dive, ID help.
 - **v4:** weather, tides and dive conditions.
 
-Features added to match or beat competing apps (Serge, 2026-12-15): badges, a stats section as deep as Slopes or Flighty, Home Screen widgets, a Lock Screen and Dynamic Island dive timer, Apple Health import (Apple Watch Ultra dives), paper logbook scanning, a dive "divability" score and dive planning. How and when each is built: **`docs/feature-plan.md`**.
+Features added to match or beat competing apps (Serge, 2026-12-15): Stamps (our badges; never call them "badges" in the app), a stats section as deep as Slopes or Flighty, Home Screen widgets, a Lock Screen and Dynamic Island dive timer, Apple Health import (Apple Watch Ultra dives), paper logbook scanning, a dive "divability" score and dive planning. How and when each is built: **`docs/feature-plan.md`**.
 
 ## Repository layout
 

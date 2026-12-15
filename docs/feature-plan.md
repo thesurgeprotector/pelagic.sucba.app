@@ -25,7 +25,7 @@ free features never touch `ProFeature`.
 
 | Feature | Free | Pro |
 | --- | --- | --- |
-| Badges | all badges | 3D/animated badge art (later, if made) |
+| Stamps (badges) | all stamps | 3D/animated stamp art (later, if made) |
 | Stats | lifetime totals, records, this year, map of dives | trends, charts, breakdowns, comparisons (`advancedStats`) |
 | Widgets, Lock Screen dive timer | yes | |
 | Apple Health import | yes (it is file/computer import) | |
@@ -40,14 +40,16 @@ free features never touch `ProFeature`.
 Logic goes in PelagicKit with tests (the spec for Android and the web);
 Apple-only APIs stay in thin app-side adapters.
 
-### 1. Badges
-- `Badges/`: badge rules as data (id, title, rule, tiers), evaluated over the
+### 1. Stamps (our badges)
+- Called **Stamps**, never "badges" (Dyvo's word; Serge, 2026-12-15), after the
+  stamps dive shops put in paper logbooks. Code name `Stamps`.
+- `Stamps/`: stamp rules as data (id, title, rule, tiers), evaluated over the
   whole logbook by a pure function, so they are awarded retroactively and
   recomputed, never stored. Earned date = date of the dive that crossed the line.
 - Rules from what we already log: dive counts, depth, time underwater,
   countries/sites, night dives (sun tags), nitrox, species on the life list,
   registry lists (Top 100 etc.), gear, buddies, trips.
-- Badge art is our own. Never use agency or brand marks.
+- Stamp art is our own. Never use agency or brand marks.
 
 ### 2. Stats (Slopes / Flighty style)
 - `Stats/`: one `LogbookStats` value from dives + gear + sites + species:
@@ -110,7 +112,7 @@ Apple-only APIs stay in thin app-side adapters.
 
 ## Order
 
-1. Badges and stats (pure PelagicKit, testable anywhere).
+1. Stamps and stats (pure PelagicKit, testable anywhere).
 2. Paper logbook scan.
 3. Apple Health import (after the spike).
 4. Widgets, Lock Screen timer, Shortcuts (after the signing check).
