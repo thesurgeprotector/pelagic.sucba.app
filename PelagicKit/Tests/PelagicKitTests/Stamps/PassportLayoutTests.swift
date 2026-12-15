@@ -103,7 +103,7 @@ struct PassportLayoutTests {
         let pages = PassportLayout.pages(for: stamps)
         #expect(!pages.contains { $0.section == .water })
         #expect(pages.filter { $0.section == .milestones }.count > 1)
-        #expect(pages.filter { $0.section == .milestones }.dropFirst().allSatisfy(\.isContinued))
+        #expect(pages.filter { $0.section == .milestones }.dropFirst().allSatisfy { $0.isContinued })
         let section = Dictionary(stamps.map { ($0.id, $0.category) }, uniquingKeysWith: { a, _ in a })
         for page in pages { #expect(page.placements.allSatisfy { section[$0.stampID] == page.section }) }
     }
