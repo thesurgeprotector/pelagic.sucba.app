@@ -71,6 +71,12 @@ vertically, one dive at a time (no sideways card carousel like Dyvo's). Light
 or dark follows the system setting. Tab icons in the same spirit as Dyvo's
 (simple SF Symbols: globe, book, chart, person).
 
+**Tabs.** No Map tab (Serge, 2026-12-15): the globe on the Dive Log replaces
+it, and Stats takes its place. Tabs: Dive Log (globe + list), Stats, Gear
+Locker, Friends. The Map tab's layer settings (My Dives, Top 100, All Dive
+Sites, named lists; PreferencesStore "map.layers") move to the full-screen
+globe's settings button.
+
 **Search.** Every term is searchable: site, place, buddy, notes, species,
 gear, tags.
 
