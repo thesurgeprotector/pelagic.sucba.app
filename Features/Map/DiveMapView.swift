@@ -3,44 +3,42 @@ import MapKit
 import CoreLocation
 import PelagicKit
 
-/// The full-screen globe, opened by tapping the globe on the Dive Log
-/// (Serge, 2026-12-15: it replaces the Map tab). Your dives, your map lists
-/// and dive sites, as chosen in Map Settings (gear at the top left). One dive
-/// card sits at the top, newest first; scroll it up or down, one dive at a
-/// time, and the globe flies to that dive (vertical only, no sideways
-/// carousel). Tap a pin to bring up its dive or site, tap a card to open it.
+/// The globe behind the Dive Log (Serge, 2026-12-15: it replaces the Map
+/// tab). Your dives, your map lists and dive sites, as chosen in Map
+/// Settings. It is still while the dive list covers it and comes alive when
+/// the list is pulled down: then the map settings, map type and location
+/// buttons show, and the dive card at the bottom flies the globe to its dive.
+/// It opens inclined and close in, on your latest dive.
 struct DiveMapView: View {
     @Environment(AppEnvironment.self) private var env
-    @Environment(\.dismiss) private var dismiss
     var registry: DiveSiteRegistry = .bundled
-    /// The dive card the pager is on.
-    @State private var focused: UUID?
-    @State private var dives: [DiveLog]?
-    @State private var loadError: String?
+    let dives: [DiveLog]
+    /// The map can be moved and tapped (the list is pulled down).
+    var interactive = true
+    /// The dive the card at the bottom is on.
+    @Binding var focused: UUID?
+    /// Room the dive list takes at the bottom, so controls stay above it.
+    var bottomInset: CGFloat = 0
+    let openDive: (UUID) -> Void
+    let openSite: (RegistrySite) -> Void
+
     @State private var selected: UUID?
-    @State private var path = NavigationPath()
     @State private var satellite = true
     @State private var position: MapCameraPosition = .automatic
     @State private var showingSettings = false
-    /// The camera is placed once; coming back from a site or dive page,
-    /// or switching tabs, leaves it where the diver left it.
+    /// The camera is placed once; after that it stays where the diver left it.
     @State private var placedCamera = false
     @State private var location = LocationAccess()
 
     private var layers: MapLayers { env.preferences.mapLayers }
     private var sitePins: [RegistrySite] { layers.sites(from: registry) }
-    private var divePins: [MapLayers.DivePin] { layers.divePins(from: dives ?? []) }
+    private var divePins: [MapLayers.DivePin] { layers.divePins(from: dives) }
 
     private struct DiveAnnotation: Identifiable {
         let id: UUID
         let title: String
         let coordinate: CLLocationCoordinate2D
         let color: Color
-    }
-
-    /// Dives for the card pager: those on the map, newest first.
-    private var cardDives: [DiveLog] {
-        divePins.map(\.dive).sorted { $0.startTime > $1.startTime }
     }
 
     private var diveAnnotations: [DiveAnnotation] {
@@ -53,35 +51,16 @@ struct DiveMapView: View {
         }
     }
 
+    /// The opening view: inclined and close in, on the latest dive with a
+    /// pin (Serge, 2026-12-15), else on the Caribbean.
+    static func openingCamera(for dives: [DiveLog]) -> MapCamera {
+        let latest = dives.filter { $0.location.coordinate != nil }.max { $0.startTime < $1.startTime }
+        let c = latest?.location.coordinate ?? Coordinate(latitude: 18, longitude: -80)
+        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: c.latitude - 6, longitude: c.longitude),
+                         distance: 5_500_000, heading: 0, pitch: 55)
+    }
+
     var body: some View {
-        NavigationStack(path: $path) {
-            content
-                .toolbar(.hidden, for: .navigationBar)
-                .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
-                .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: registry) }
-        }
-        .sheet(isPresented: $showingSettings) { MapSettingsView(registry: registry) }
-        .task(id: env.dives.revision) { reload() }
-    }
-
-    @ViewBuilder
-    private var content: some View {
-        if let loadError {
-            ContentUnavailableView {
-                Label("Couldn't load your dives", systemImage: "exclamationmark.triangle")
-            } description: {
-                Text(loadError)
-            } actions: {
-                Button("Try Again") { reload() }
-            }
-        } else if dives == nil {
-            ProgressView()
-        } else {
-            map
-        }
-    }
-
-    private var map: some View {
         Map(position: $position, selection: $selected) {
             UserAnnotation()
             // Inexact sites: the mapped outline of the reef, atoll or island
@@ -105,102 +84,59 @@ struct DiveMapView: View {
                 .annotationTitles(.hidden)
                 .tag(site.id)
             }
-            ForEach(diveAnnotations) { pin in
-                Annotation(pin.title, coordinate: pin.coordinate, anchor: .bottom) {
-                    DivePin(selected: selected == pin.id, color: pin.color)
+            if interactive {
+                ForEach(diveAnnotations) { pin in
+                    Annotation(pin.title, coordinate: pin.coordinate, anchor: .bottom) {
+                        DivePin(selected: selected == pin.id, color: pin.color)
+                    }
+                    .tag(pin.id)
                 }
-                .tag(pin.id)
+            } else {
+                // Still globe: circles, which MapKit never hides when they
+                // overlap at this scale (annotations it does).
+                ForEach(diveAnnotations) { pin in
+                    MapCircle(center: pin.coordinate, radius: 60_000)
+                        .foregroundStyle(.orange)
+                        .stroke(.white, lineWidth: 1.5)
+                }
             }
         }
-        .mapStyle(satellite ? .hybrid(elevation: .realistic) : .standard)
+        .mapStyle(satellite ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic))
+        .mapControls {}
         .onAppear { placeCameraOnce() }
-        .onMapCameraChange(frequency: .onEnd) { context in
-            let camera = context.camera
-            let viewport = MapViewport(latitude: camera.centerCoordinate.latitude, longitude: camera.centerCoordinate.longitude,
-                                       distanceMeters: camera.distance, heading: camera.heading, pitch: camera.pitch)
-            if viewport.isValid { env.preferences.mapViewport = viewport }
-        }
-        .mapControls {
-            MapCompass()
-            MapScaleView()
-        }
-        .safeAreaInset(edge: .top) {
-            VStack(spacing: 10) {
-                HStack {
-                    Button { showingSettings = true } label: {
-                        Image(systemName: "gearshape")
-                            .font(.title3)
-                            .frame(width: 44, height: 44)
-                            .background(.regularMaterial, in: Circle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text("Map Settings"))
-                    Spacer()
-                    Button { dismiss() } label: {
-                        Image(systemName: "xmark")
-                            .font(.title3.weight(.semibold))
-                            .frame(width: 44, height: 44)
-                            .background(.regularMaterial, in: Circle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text("Close"))
+        .overlay(alignment: .topTrailing) {
+            if interactive {
+                VStack(spacing: 14) {
+                    Button("Map Settings", systemImage: "square.3.layers.3d") { showingSettings = true }
+                    Divider().frame(width: 24)
+                    Button(satellite ? "Map" : "Satellite", systemImage: satellite ? "map" : "globe.americas") { satellite.toggle() }
+                    Divider().frame(width: 24)
+                    Button("Current Location", systemImage: location.isDenied ? "location.slash" : "location") { goToCurrentLocation() }
                 }
-                if !cardDives.isEmpty {
-                    DiveCardPager(dives: cardDives, focused: $focused) { path.append($0) }
-                }
-                HStack {
-                    Spacer()
-                    VStack(spacing: 14) {
-                        Button(satellite ? "Map" : "Satellite", systemImage: satellite ? "map" : "globe.americas") { satellite.toggle() }
-                        Divider().frame(width: 24)
-                        Button("Current Location", systemImage: location.isDenied ? "location.slash" : "location") { goToCurrentLocation() }
-                    }
-                    .labelStyle(.iconOnly)
-                    .font(.title3)
-                    .buttonStyle(.plain)
-                    .padding(12)
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                }
-            }
-            .padding(.horizontal)
-        }
-        .onChange(of: focused) { _, id in
-            guard let id, let dive = cardDives.first(where: { $0.id == id }), let c = dive.location.coordinate else { return }
-            if selected != id { selected = id }
-            withAnimation(.easeInOut(duration: 1.2)) {
-                position = .camera(MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude),
-                                             distance: 400_000, heading: 0, pitch: 0))
-            }
-        }
-        .onChange(of: selected) { _, id in
-            if let id, cardDives.contains(where: { $0.id == id }), focused != id { focused = id }
-        }
-        .overlay {
-            if divePins.isEmpty && sitePins.isEmpty {
-                ContentUnavailableView {
-                    Label("Nothing on the map", systemImage: "mappin.slash")
-                } description: {
-                    Text("Turn on My Dives or Dive Sites in Map Settings, or add a map pin to a dive.")
-                } actions: {
-                    Button("Map Settings") { showingSettings = true }
-                }
+                .labelStyle(.iconOnly)
+                .font(.title3)
+                .buttonStyle(.plain)
+                .padding(12)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 .padding()
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-                .padding(40)
+                .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .topTrailing)))
             }
         }
-        .safeAreaInset(edge: .bottom) {
-            if let id = selected, !cardDives.contains(where: { $0.id == id }), let pin = divePins.first(where: { $0.dive.id == id }) {
-                SelectedDiveBar(dive: pin.dive, list: pin.list) { path.append(pin.dive.id) }
+        .overlay(alignment: .bottom) {
+            if interactive, let id = selected, let site = sitePins.first(where: { $0.id == id }) {
+                SelectedSiteBar(site: site) { openSite(site) }
                     .padding()
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-            } else if let id = selected, let site = sitePins.first(where: { $0.id == id }) {
-                SelectedSiteBar(site: site) { path.append(site) }
-                    .padding()
+                    .padding(.bottom, bottomInset)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .animation(.snappy, value: selected)
+        .animation(.snappy, value: interactive)
+        .onChange(of: focused) { _, id in fly(to: id) }
+        .onChange(of: selected) { _, id in
+            if let id, divePins.contains(where: { $0.dive.id == id }), focused != id { focused = id }
+        }
+        .sheet(isPresented: $showingSettings) { MapSettingsView(registry: registry) }
         .alert("Location is off", isPresented: $location.showDeniedAlert) {
             Button("Open Settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
@@ -211,51 +147,26 @@ struct DiveMapView: View {
         }
     }
 
+    /// Flies to a dive, inclined, closer than the opening view.
+    private func fly(to id: UUID?) {
+        guard let id, let dive = dives.first(where: { $0.id == id }), let c = dive.location.coordinate else { return }
+        if interactive, selected != id { selected = id }
+        withAnimation(.easeInOut(duration: 1.4)) {
+            position = .camera(MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: c.latitude - 0.6, longitude: c.longitude),
+                                         distance: 450_000, heading: 0, pitch: 50))
+        }
+    }
+
     private func goToCurrentLocation() {
         location.request {
             withAnimation { position = .userLocation(fallback: position) }
         }
     }
 
-    /// First appearance only: reopen where the diver last left the map,
-    /// or frame their dives the very first time.
     private func placeCameraOnce() {
         guard !placedCamera else { return }
         placedCamera = true
-        if let saved = env.preferences.mapViewport, saved.isValid {
-            position = .camera(MapCamera(
-                centerCoordinate: CLLocationCoordinate2D(latitude: saved.latitude, longitude: saved.longitude),
-                distance: saved.distanceMeters, heading: saved.heading, pitch: saved.pitch))
-        } else {
-            fitDives()
-        }
-    }
-
-    /// Frames every dive pin with room around them (at least ~0.4° across).
-    /// With no dive pins, shows the whole world.
-    private func fitDives() {
-        let coordinates = divePins.compactMap(\.dive.location.coordinate)
-        guard let first = coordinates.first else {
-            withAnimation { position = .automatic }
-            return
-        }
-        var minLat = first.latitude, maxLat = first.latitude, minLon = first.longitude, maxLon = first.longitude
-        for c in coordinates {
-            minLat = min(minLat, c.latitude); maxLat = max(maxLat, c.latitude)
-            minLon = min(minLon, c.longitude); maxLon = max(maxLon, c.longitude)
-        }
-        let center = CLLocationCoordinate2D(latitude: (minLat + maxLat) / 2, longitude: (minLon + maxLon) / 2)
-        let span = MKCoordinateSpan(latitudeDelta: min(170, max(0.4, (maxLat - minLat) * 1.8)), longitudeDelta: min(360, max(0.4, (maxLon - minLon) * 1.8)))
-        withAnimation { position = .region(MKCoordinateRegion(center: center, span: span)) }
-    }
-
-    private func reload() {
-        do {
-            dives = try env.dives.allDives()
-            loadError = nil
-        } catch {
-            loadError = error.localizedDescription
-        }
+        position = .camera(Self.openingCamera(for: dives))
     }
 }
 
@@ -422,7 +333,7 @@ private struct SelectedDiveBar: View {
 }
 
 /// One dive card at a time, scrolled vertically (Serge, 2026-12-15).
-private struct DiveCardPager: View {
+struct DiveCardPager: View {
     @Environment(\.dateTimePreferences) private var dateTime
     @Environment(AppEnvironment.self) private var env
     let dives: [DiveLog]
@@ -457,7 +368,6 @@ private struct DiveCardPager: View {
                     .padding(.bottom, 8)
             }
         }
-        .onAppear { if focused == nil { focused = dives.first?.id } }
         .sensoryFeedback(.selection, trigger: focused)
     }
 
@@ -496,14 +406,13 @@ struct ListTagLabelStyle: LabelStyle {
     }
 }
 
-#Preview("Map") {
-    DiveMapView().environment(AppEnvironment.preview())
+#Preview("Globe, live") {
+    DiveMapView(dives: SampleDives.all, focused: .constant(nil), openDive: { _ in }, openSite: { _ in })
+        .environment(AppEnvironment.preview())
 }
 
-#Preview("Map, no dives, dark") {
-    DiveMapView().environment(AppEnvironment.preview(dives: [])).preferredColorScheme(.dark)
-}
-
-#Preview("Map, nothing shown") {
-    DiveMapView(registry: DiveSiteRegistry(sites: [])).environment(AppEnvironment.preview(dives: []))
+#Preview("Globe, still, dark") {
+    DiveMapView(dives: [], interactive: false, focused: .constant(nil), openDive: { _ in }, openSite: { _ in })
+        .environment(AppEnvironment.preview(dives: []))
+        .preferredColorScheme(.dark)
 }

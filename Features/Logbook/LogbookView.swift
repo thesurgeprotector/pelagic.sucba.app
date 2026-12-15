@@ -1,22 +1,25 @@
 import SwiftUI
-import MapKit
 import PelagicKit
 
-/// Root screen (Serge, 2026-12-15): a globe on the top half with your dives,
-/// the dive list, newest first, on the bottom half. Scrolling the list up
-/// fills the screen and brings up the search bar (any term: site, place,
-/// buddy, notes, species, gear, tags). Tapping the globe opens it full
-/// screen. Light or dark follows the system.
+/// Root screen (Serge, 2026-12-15): the globe behind, the dive list (newest
+/// first) in a panel over it with three stops. Half: the globe on the top
+/// half. Pushed up: the list fills the screen and the search bar comes up
+/// (any term: site, place, buddy, notes, species, gear, tags). Pulled down
+/// (or the globe tapped): the map fills the screen and comes alive, and the
+/// dives stick to the bottom as one card that scrolls a dive at a time.
+/// Light or dark follows the system.
 struct LogbookView: View {
     @Environment(AppEnvironment.self) private var env
-    @State private var showingGlobe = false
-    @State private var expanded = false
+    @State private var stop = PanelStop.half
+    @State private var drag: CGFloat = 0
+    @State private var focused: UUID?
+    private var expanded: Bool { stop == .full }
     @State private var query = ""
     @FocusState private var searchFocused: Bool
     @State private var dives: [DiveLog]?
     @State private var numbers: [UUID: Int] = [:]
     @State private var loadError: String?
-    @State private var path: [UUID] = []
+    @State private var path = NavigationPath()
     @State private var newDive: DiveLog?
     @State private var showingConnect = false
     @State private var showingImport = false
@@ -31,6 +34,7 @@ struct LogbookView: View {
                 // Light title and buttons over the dark globe.
                 .toolbarColorScheme(expanded || dives?.isEmpty != false ? nil : .dark, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
+                .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: .bundled) }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Settings", systemImage: "gearshape") { showingSettings = true }
@@ -70,7 +74,6 @@ struct LogbookView: View {
             }
         }
         .sheet(isPresented: $showingImport) { ImportView() }
-        .fullScreenCover(isPresented: $showingGlobe) { DiveMapView() }
         .sheet(isPresented: $showingSettings) { LogbookSettingsView() }
         .task(id: env.dives.revision) { reload() }
         .onChange(of: env.preferences.logAutomation.diveNumbers) { reload() }
@@ -111,59 +114,113 @@ struct LogbookView: View {
         }
     }
 
-    /// Globe behind, list panel in front. The panel starts halfway down; a
-    /// clear spacer above it shows the globe and opens it when tapped.
+    /// The panel's three stops.
+    enum PanelStop { case peek, half, full }
+
+    /// Height of the panel when pulled down: grabber plus one dive card.
+    private static let peekHeight: CGFloat = 122
+
+    private func panelTop(_ stop: PanelStop, height: CGFloat) -> CGFloat {
+        switch stop {
+        case .full: 0
+        case .half: height * 0.5
+        case .peek: height - Self.peekHeight
+        }
+    }
+
     private func home(_ dives: [DiveLog]) -> some View {
         let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
         let shown = DiveSearch.filter(dives, query: query)
         return GeometryReader { proxy in
-            let globeHeight = proxy.size.height * 0.5
+            let height = proxy.size.height
+            let top = max(0, panelTop(stop, height: height) + drag)
             ZStack(alignment: .top) {
-                HomeGlobe(dives: dives)
-                    .frame(height: globeHeight + proxy.safeAreaInsets.top + 40)
+                DiveMapView(dives: dives, interactive: stop == .peek, focused: $focused, bottomInset: Self.peekHeight,
+                            openDive: { path.append($0) }, openSite: { path.append($0) })
                     .ignoresSafeArea(edges: .top)
-                    .opacity(expanded ? 0 : 1)
-                ScrollView {
-                    LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
-                        Color.clear
-                            .frame(height: globeHeight)
-                            .contentShape(Rectangle())
-                            .onTapGesture { showingGlobe = true }
-                            .accessibilityElement()
-                            .accessibilityLabel(Text("Globe of your dives"))
-                            .accessibilityHint(Text("Opens the globe full screen"))
-                            .accessibilityAddTraits(.isButton)
-                        Section {
-                            if shown.isEmpty {
-                                ContentUnavailableView.search(text: query)
-                                    .padding(.vertical, 40)
-                            }
-                            ForEach(shown) { dive in
-                                NavigationLink(value: dive.id) {
-                                    DiveRow(dive: dive, number: numbers[dive.id], isDuplicateNumber: numbers[dive.id].map(duplicates.contains) ?? false, units: env.preferences.units)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        .padding(.horizontal, 16)
-                                        .padding(.vertical, 10)
-                                        .contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain)
-                                Divider().padding(.leading, 72)
-                            }
-                            Color.clear.frame(height: max(0, proxy.size.height - CGFloat(shown.count) * 76))
-                        } header: {
-                            panelHeader(count: dives.count)
-                        }
-                        .background(Color(.systemBackground))
+                    .allowsHitTesting(stop == .peek)
+                    .opacity(stop == .full && drag == 0 ? 0 : 1)
+                if stop == .half {
+                    // Tapping the globe pulls the list down and lets the map fill.
+                    Color.clear
+                        .frame(height: max(0, top))
+                        .contentShape(Rectangle())
+                        .onTapGesture { move(to: .peek) }
+                        .accessibilityElement()
+                        .accessibilityLabel(Text("Globe of your dives"))
+                        .accessibilityHint(Text("Shows the globe full screen"))
+                        .accessibilityAddTraits(.isButton)
+                }
+                VStack(spacing: 0) {
+                    panelHeader(count: dives.count)
+                        .contentShape(Rectangle())
+                        .gesture(panelDrag(height: height))
+                    if stop == .peek {
+                        DiveCardPager(dives: dives, focused: $focused) { path.append($0) }
+                            .padding(.horizontal, 12)
+                            .transition(.opacity)
+                    } else {
+                        list(shown, duplicates: duplicates, height: height)
                     }
                 }
-                .scrollDismissesKeyboard(.immediately)
-                .onScrollGeometryChange(for: Bool.self) { geometry in
-                    geometry.contentOffset.y + geometry.contentInsets.top > globeHeight - 24
-                } action: { _, isExpanded in
-                    withAnimation(.snappy) { expanded = isExpanded }
-                    if !isExpanded { searchFocused = false }
+                .frame(height: max(Self.peekHeight, height - top), alignment: .top)
+                .background(Color(.systemBackground))
+                .clipShape(UnevenRoundedRectangle(topLeadingRadius: stop == .full ? 0 : 22, topTrailingRadius: stop == .full ? 0 : 22, style: .continuous))
+                .shadow(color: .black.opacity(stop == .full ? 0 : 0.2), radius: 12, y: -2)
+                .offset(y: top)
+            }
+            .onAppear { if focused == nil { focused = dives.first?.id } }
+        }
+    }
+
+    /// The list. Half way up, dragging it moves the panel; at the top it
+    /// scrolls, and pulling down past the top brings it back to half.
+    private func list(_ shown: [DiveLog], duplicates: Set<Int>, height: CGFloat) -> some View {
+        ScrollView {
+            LazyVStack(spacing: 0) {
+                if shown.isEmpty {
+                    ContentUnavailableView.search(text: query).padding(.vertical, 40)
+                }
+                ForEach(shown) { dive in
+                    NavigationLink(value: dive.id) {
+                        DiveRow(dive: dive, number: numbers[dive.id], isDuplicateNumber: numbers[dive.id].map(duplicates.contains) ?? false, units: env.preferences.units)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 10)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    Divider().padding(.leading, 72)
                 }
             }
+        }
+        .scrollDisabled(stop != .full)
+        .scrollDismissesKeyboard(.immediately)
+        .simultaneousGesture(panelDrag(height: height), including: stop == .full ? .subviews : .all)
+        .onScrollGeometryChange(for: Bool.self) { geometry in
+            geometry.contentOffset.y + geometry.contentInsets.top < -70
+        } action: { _, pulledPastTop in
+            if pulledPastTop, stop == .full { move(to: .half) }
+        }
+    }
+
+    /// Follows the finger, then settles on the nearest stop the throw points at.
+    private func panelDrag(height: CGFloat) -> some Gesture {
+        DragGesture(minimumDistance: 8)
+            .onChanged { value in drag = value.translation.height }
+            .onEnded { value in
+                let landing = panelTop(stop, height: height) + value.predictedEndTranslation.height
+                let stops: [PanelStop] = [.full, .half, .peek]
+                let nearest = stops.min { abs(panelTop($0, height: height) - landing) < abs(panelTop($1, height: height) - landing) } ?? .half
+                move(to: nearest)
+            }
+    }
+
+    private func move(to newStop: PanelStop) {
+        if newStop != .full { searchFocused = false }
+        withAnimation(.spring(response: 0.42, dampingFraction: 0.86)) {
+            stop = newStop
+            drag = 0
         }
     }
 
@@ -190,7 +247,7 @@ struct LogbookView: View {
                 .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .padding(.horizontal, 16)
                 .transition(.move(edge: .top).combined(with: .opacity))
-            } else {
+            } else if stop == .half {
                 Text(count == 1 ? String(localized: "1 dive") : String(localized: "\(count) dives"))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
@@ -198,8 +255,9 @@ struct LogbookView: View {
         }
         .padding(.bottom, 8)
         .frame(maxWidth: .infinity)
-        .background(Color(.systemBackground))
-        .clipShape(UnevenRoundedRectangle(topLeadingRadius: expanded ? 0 : 22, topTrailingRadius: expanded ? 0 : 22, style: .continuous))
+        .accessibilityElement(children: .contain)
+        .accessibilityAction(named: Text("Show the list full screen")) { move(to: .full) }
+        .accessibilityAction(named: Text("Show the globe")) { move(to: .peek) }
     }
 
     private func startNewDive() {
@@ -267,38 +325,6 @@ private struct DiveRow: View {
         if let depth = dive.details.maxDepthMeters { parts.append(Formatting.measure(depth, .length, units)) }
         if let duration = dive.details.durationSeconds { parts.append(Formatting.duration(duration)) }
         return parts.joined(separator: " · ")
-    }
-}
-
-/// The home screen's globe: a still, zoomed-out satellite globe with a pin
-/// per dive, centred on your dives. Tapping it opens the full-screen globe.
-private struct HomeGlobe: View {
-    let dives: [DiveLog]
-
-    private var coordinates: [Coordinate] { dives.compactMap(\.location.coordinate) }
-
-    private var camera: MapCamera {
-        let points = coordinates
-        let lat = points.isEmpty ? 15 : points.map(\.latitude).reduce(0, +) / Double(points.count)
-        let lon = points.isEmpty ? -40 : points.map(\.longitude).reduce(0, +) / Double(points.count)
-        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: lat, longitude: lon), distance: 24_000_000, heading: 0, pitch: 0)
-    }
-
-    var body: some View {
-        Map(initialPosition: .camera(camera), interactionModes: []) {
-            // Circles, not annotations: MapKit hides annotations that
-            // overlap at globe scale, but always draws overlays.
-            ForEach(Array(coordinates.enumerated()), id: \.offset) { _, c in
-                MapCircle(center: CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude), radius: 70_000)
-                    .foregroundStyle(.orange)
-                    .stroke(.white, lineWidth: 1.5)
-            }
-        }
-        .mapStyle(.imagery(elevation: .realistic))
-        .mapControls {}
-        .allowsHitTesting(false)
-        .background(Color.black)
-        .accessibilityHidden(true)
     }
 }
 
