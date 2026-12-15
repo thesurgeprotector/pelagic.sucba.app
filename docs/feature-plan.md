@@ -91,6 +91,23 @@ passport-style logbook graphic with the stamps inked on its pages, which is
 also the share card. Keep the first dive, 10, 25, 50, 100... pattern, and give
 a stamp for every new certification or specialty.
 
+**Approved (Serge, 2026-12-15).** The proposed list below is approved.
+
+- **Country stamps:** one for every new country. Claude's call: the stamp
+  shows the country's outline (ink, like a real entry stamp) with its name and
+  the entry date; the flag shows on the small grid tile. Outlines would come
+  from Natural Earth (public domain), simplified and bundled: needs Serge's OK
+  as bundled data.
+- **Registry-list sites (Top 100 etc.):** each gets its own unique design,
+  made later in batches. Until then a shared placeholder stamp.
+- **Sizes in the passport:** certification stamps biggest, specialties next,
+  everything else smaller. On the Stamps screen all tiles are one standard
+  size; tapping a stamp opens its full design.
+- **Hand-stamped look:** in the passport each stamp sits slightly off centre
+  and askew, like stamps pressed by hand. The tilt and offset come from the
+  stamp's id (seeded, in PelagicKit, tested), so a page looks the same every
+  time and on every device, and stamps never fully cover each other.
+
 ### Proposed stamps (Claude's suggestions, for Serge to edit)
 
 Thresholds are stored in metric and shown in the diver's units. Names are our
