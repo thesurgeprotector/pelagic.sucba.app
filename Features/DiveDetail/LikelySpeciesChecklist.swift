@@ -18,7 +18,8 @@ struct LikelySpeciesChecklist: View {
         let entries = entries
         if !entries.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Likely here this month")
+                // Only Possible species (no reports here this month): say so.
+                Text(entries.contains { $0.likelihood == .likely } ? "Likely here this month" : "Possible here this month")
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
                 FlowLayout {
