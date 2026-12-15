@@ -1,0 +1,725 @@
+{
+"Ariosoma anagoides": {
+"photos": []
+},
+"Ariosoma balearicum": {
+"photos": [
+[
+"455264103",
+"jpg",
+"cc-by",
+"Donald Davesne",
+null
+],
+[
+"311834458",
+"jpeg",
+"cc-by",
+"Sarah Faulwetter",
+null
+],
+[
+"305442640",
+"jpeg",
+"cc-by",
+"Chris Taklis",
+null
+],
+[
+"433219420",
+"jpeg",
+"cc-by",
+"Ben Jobson",
+null
+],
+[
+"140206609",
+"jpeg",
+"cc-by",
+"Valentin Moser",
+null
+],
+[
+"163239284",
+"jpeg",
+"cc-by",
+"Valentin Moser",
+null
+],
+[
+"742670651",
+"jpg",
+"cc-by-sa",
+"Tony Gilbert",
+null
+],
+[
+"399652348",
+"jpeg",
+"cc-by",
+"Ben Jobson",
+null
+],
+[
+"540861097",
+"jpg",
+"cc-by",
+"Biray Pinar",
+null
+],
+[
+"690932821",
+"jpg",
+"cc-by",
+"Xavier Mas",
+null
+],
+[
+"149037345",
+"jpeg",
+"cc-by",
+"Julien Renoult",
+null
+],
+[
+"222253771",
+"jpeg",
+"cc-by-sa",
+"vtzanatos",
+null
+]
+]
+},
+"Ariosoma bowersi": {
+"iucn": "LC",
+"iucn_source": "https://en.wikipedia.org/wiki/Large-eye_conger",
+"photos": [
+[
+"463997326",
+"jpg",
+"cc-by",
+"Robin White",
+null
+]
+]
+},
+"Ariosoma fasciatum": {
+"photos": []
+},
+"Ariosoma sanzoi": {
+"photos": [
+[
+"305081960",
+"jpg",
+"cc0",
+"Jean-Paul Boerekamps",
+null
+],
+[
+"305078116",
+"jpg",
+"cc0",
+"Jean-Paul Boerekamps",
+null
+],
+[
+"305135269",
+"jpg",
+"cc0",
+"Jean-Paul Boerekamps",
+null
+],
+[
+"305139195",
+"jpg",
+"cc0",
+"Jean-Paul Boerekamps",
+null
+]
+]
+},
+"Ariosoma scheelei": {
+"photos": []
+},
+"Conger cinereus": {
+"photos": [
+[
+"394307910",
+"jpeg",
+"cc-by-sa",
+"Ewout Knoester",
+null
+],
+[
+"19367377",
+"jpg",
+"cc-by-sa",
+"Ewout Knoester",
+null
+],
+[
+"229199739",
+"jpg",
+"cc-by",
+"Daniel Benák",
+null
+],
+[
+"19605734",
+"jpeg",
+"cc-by-sa",
+"Ewout Knoester",
+null
+],
+[
+"324307962",
+"jpeg",
+"cc-by",
+"Nicola Crockford",
+null
+],
+[
+"109865631",
+"jpg",
+"cc-by-sa",
+"Franca Wermuth",
+null
+],
+[
+"334376828",
+"jpg",
+"cc-by",
+"Daniel Benák",
+null
+]
+]
+},
+"Conger marginatus": {
+"photos": [
+[
+"101805406",
+"jpeg",
+"cc-by",
+"desertnaturalist",
+null
+],
+[
+"462964871",
+"jpg",
+"cc-by",
+"Robin White",
+null
+],
+[
+"181296872",
+"jpeg",
+"cc-by",
+"Cricket Raspet",
+null
+],
+[
+"138617",
+"jpg",
+"cc-by",
+"Ken-ichi Ueda",
+null
+],
+[
+"458998086",
+"jpeg",
+"cc-by",
+"My-Lan Le",
+null
+],
+[
+"181934723",
+"jpg",
+"cc-by",
+"Cricket Raspet",
+null
+],
+[
+"132975379",
+"jpg",
+"cc-by",
+"jeyre",
+null
+],
+[
+"460396293",
+"jpg",
+"cc-by",
+"Robin White",
+null
+],
+[
+"520655453",
+"jpg",
+"cc-by",
+"Robin White",
+null
+],
+[
+"555770204",
+"jpg",
+"cc-by",
+"Robin White",
+null
+]
+]
+},
+"Conger monganius": {
+"photos": [
+[
+"349025745",
+"jpeg",
+"cc-by-sa",
+"Robert Briggs",
+null
+],
+[
+"187021026",
+"jpeg",
+"cc-by",
+"Javier",
+null
+],
+[
+"226578637",
+"jpeg",
+"cc-by",
+"Javier",
+null
+],
+[
+"30583971",
+"jpeg",
+"cc-by",
+"Javier",
+null
+]
+]
+},
+"Conger wilsoni": {
+"photos": []
+},
+"Gorgasia barnesi": {
+"photos": [
+[
+"556402248",
+"jpg",
+"cc-by",
+"Bernard DUPONT",
+null
+],
+[
+"514517507",
+"jpg",
+"cc-by-sa",
+"Georgina Jones",
+null
+],
+[
+"531243178",
+"jpg",
+"cc-by",
+"Bernard DUPONT",
+null
+],
+[
+"597401591",
+"jpg",
+"cc-by",
+"Ben Costamagna",
+null
+],
+[
+"361274787",
+"jpg",
+"cc-by",
+"portioid",
+true
+],
+[
+"431902279",
+"jpg",
+"cc-by",
+"Bernard DUPONT",
+null
+],
+[
+"459048004",
+"jpg",
+"cc-by",
+"Pierre Pericard",
+null
+],
+[
+"746238218",
+"jpg",
+"cc-by",
+"Pierre Pericard",
+null
+],
+[
+"327097954",
+"jpg",
+"cc-by-sa",
+"Georgina Jones",
+null
+]
+]
+},
+"Gorgasia galzini": {
+"photos": []
+},
+"Gorgasia hawaiiensis": {
+"photos": []
+},
+"Gorgasia maculata": {
+"photos": [
+[
+"749903302",
+"jpg",
+"cc-by",
+"Debra Baker",
+null
+],
+[
+"435678000",
+"jpg",
+"cc0",
+"Justin Philbois",
+null
+],
+[
+"728076653",
+"jpg",
+"cc-by",
+"Rachel Crane",
+null
+],
+[
+"416732093",
+"jpg",
+"cc-by",
+"Debra Baker",
+null
+]
+]
+},
+"Gorgasia preclara": {
+"photos": []
+},
+"Gorgasia sillneri": {
+"photos": [
+[
+"62588302",
+"jpg",
+"cc-by-sa",
+"Dr. Guido Bohne",
+true
+],
+[
+"600214104",
+"jpg",
+"cc-by",
+"Melissa Meadows",
+null
+],
+[
+"723939457",
+"jpg",
+"cc0",
+"Andrew Deacon",
+null
+],
+[
+"229198549",
+"jpg",
+"cc-by",
+"Daniel Benák",
+null
+],
+[
+"51105896",
+"jpg",
+"cc-by-sa",
+"Micha Baum",
+null
+],
+[
+"297499371",
+"jpg",
+"cc-by",
+"Julien Renoult",
+null
+],
+[
+"284149995",
+"jpeg",
+"cc-by",
+"Julien Renoult",
+null
+],
+[
+"44918514",
+"jpeg",
+"cc-by-sa",
+"Micha Baum",
+null
+],
+[
+"334377036",
+"jpg",
+"cc-by",
+"Daniel Benák",
+null
+]
+]
+},
+"Heteroconger camelopardalis": {
+"photos": [
+[
+"171031771",
+"jpg",
+"cc-by",
+"João D'Andretta",
+null
+]
+]
+},
+"Heteroconger digueti": {
+"photos": [
+[
+"591424412",
+"jpg",
+"cc-by",
+"tunicatedreamz",
+null
+],
+[
+"662946431",
+"jpg",
+"cc-by",
+"tunicatedreamz",
+null
+],
+[
+"624080041",
+"jpg",
+"cc0",
+"Justin Philbois",
+null
+]
+]
+},
+"Heteroconger enigmaticus": {
+"photos": [
+[
+"8381303",
+"jpg",
+"cc-by-sa",
+"Ian Shaw",
+null
+]
+]
+},
+"Heteroconger guttatus": {
+"photos": []
+},
+"Heteroconger hassi": {
+"photos": [
+[
+"72232935",
+"jpeg",
+"cc-by-sa",
+"B. P. White",
+null
+],
+[
+"728078076",
+"jpg",
+"cc-by",
+"Rachel Crane",
+null
+],
+[
+"527508704",
+"jpg",
+"cc0",
+"Matthew Collette",
+null
+],
+[
+"443967179",
+"jpeg",
+"cc-by",
+"desertnaturalist",
+null
+],
+[
+"358789539",
+"jpeg",
+"cc-by-sa",
+"Ditch Townsend",
+null
+],
+[
+"463479527",
+"jpg",
+"cc-by",
+"Piotr Lukasik",
+null
+],
+[
+"484828986",
+"jpg",
+"cc0",
+"Justin Philbois",
+null
+],
+[
+"353323782",
+"jpeg",
+"cc-by",
+"John Hepburn",
+null
+],
+[
+"607511323",
+"jpg",
+"cc-by",
+"cello caruso-turiello",
+null
+],
+[
+"605667848",
+"jpg",
+"cc-by",
+"Jay Paroline",
+null
+],
+[
+"88893657",
+"png",
+"cc-by",
+"呂一起(Lyu yi-chi)",
+null
+],
+[
+"310256613",
+"png",
+"cc-by",
+"呂一起(Lyu yi-chi)",
+null
+]
+]
+},
+"Heteroconger klausewitzi": {
+"photos": [
+[
+"8328289",
+"jpg",
+"cc-by",
+"Julien Renoult",
+null
+],
+[
+"458002270",
+"png",
+"cc-by",
+"Daniel Z",
+null
+],
+[
+"555331467",
+"jpg",
+"cc-by",
+"Charlotte Kirchner",
+null
+],
+[
+"357549947",
+"jpeg",
+"cc-by",
+"Bill Levine",
+null
+],
+[
+"427054743",
+"jpg",
+"cc-by-sa",
+"Georgina Jones",
+null
+],
+[
+"427058731",
+"jpg",
+"cc-by-sa",
+"Georgina Jones",
+null
+]
+]
+},
+"Heteroconger perissodon": {
+"photos": [
+[
+"472474598",
+"jpg",
+"cc0",
+"Justin Philbois",
+null
+],
+[
+"366585398",
+"jpeg",
+"cc-by-sa",
+"Ditch Townsend",
+null
+],
+[
+"472474784",
+"jpg",
+"cc0",
+"Justin Philbois",
+null
+],
+[
+"367133911",
+"jpeg",
+"cc-by-sa",
+"Ditch Townsend",
+null
+]
+]
+},
+"Heteroconger polyzona": {
+"photos": []
+},
+"Heteroconger taylori": {
+"photos": [
+[
+"112533719",
+"jpeg",
+"cc-by-sa",
+"Franca Wermuth",
+null
+],
+[
+"722888577",
+"jpg",
+"cc-by",
+"Gregor Bailar",
+null
+],
+[
+"157623141",
+"jpg",
+"cc-by",
+"Bernard DUPONT",
+null
+]
+]
+}
+}
