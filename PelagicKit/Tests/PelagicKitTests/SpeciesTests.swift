@@ -15,13 +15,14 @@ struct SpeciesTests {
 
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 482)
+        #expect(loaded.species.count == 631)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
         #expect(loaded.species.filter { $0.category == "cephalopods" }.count == 114)
         #expect(loaded.species.filter { $0.category == "mammals" }.count == 67)
         #expect(loaded.species.filter { $0.category == "jellies" }.count == 93)
+        #expect(loaded.species.filter { $0.category == "eels" }.count == 149)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
@@ -40,7 +41,7 @@ struct SpeciesTests {
             // article or no IUCN status under their current name yet: they
             // show none rather than a guess. Sharks and turtles have both.
             // Jellyfish are rarely assessed by the IUCN, so most have no status.
-            if !["rays", "cephalopods", "mammals", "jellies"].contains(profile.category) {
+            if !["rays", "cephalopods", "mammals", "jellies", "eels"].contains(profile.category) {
                 #expect(profile.iucn != nil)
                 #expect(!profile.description.isEmpty)
             }
@@ -105,6 +106,21 @@ struct SpeciesTests {
         #expect(db.findSpecies("box jelly").count >= 3)
         #expect(db.findSpecies("moon jelly").map(\.scientificName).contains("Aurelia aurita"))
         #expect(db.category(id: "jellies")?.systemImage == "SpeciesJellyfish")
+    }
+
+    @Test func eels() throws {
+        let eels = db.species.filter { $0.category == "eels" }
+        #expect(eels.filter { $0.description.isEmpty }.count <= 6)
+        #expect(eels.filter { $0.iucn == nil }.count <= 5)
+        #expect(db.findSpecies("ribbon eel").first?.scientificName == "Rhinomuraena quaesita")
+        #expect(db.findSpecies("green moray").first?.scientificName == "Gymnothorax funebris")
+        #expect(db.findSpecies("garden eel").count >= 5)
+        #expect(db.findSpecies("snowflake").map(\.scientificName).contains("Echidna nebulosa"))
+        #expect(db.category(id: "eels")?.systemImage == "SpeciesEel")
+        // Catalina: the California moray is the eel divers report there.
+        let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
+        let list = SpeciesSiteList.make(area: catalinaArea, category: "eels", month: 12, database: db)
+        #expect(list.entries.contains { $0.profile.commonName == "California moray" })
     }
 
     @Test func raysAtDiveSites() throws {

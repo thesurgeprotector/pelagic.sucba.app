@@ -70,3 +70,7 @@ The bundled list carries month reports only for its own places: Catalina and eve
 ## Jellyfish (2026-12-15)
 
 93 species in category `jellies` (own icon, asset `SpeciesJellyfish`), from four pulls merged into `site-reports/jellies.json`: `scyphozoa` (true jellies, iNaturalist 48332 / WoRMS 135220), `cubozoa` (box jellies, 68095 / 135219), `siphonophorae` (Portuguese man o' war and other siphonophores, 152823 / 1371) and `porpitidae` (blue button, by-the-wind sailor, 59692 / 20790). Most jellyfish photos online are beached animals; photos were checked by hand and beached, held and container shots left out, so 15 species (mostly deep-water siphonophores) have none. Nearly all jellyfish have no IUCN assessment and show none. Left out: Cyanea mjobergi (no WoRMS record) and Aurelia maldivensis (no OBIS records, so no range).
+
+## Eels (2026-12-15)
+
+149 species in category `eels` (own icon, asset `SpeciesEel`), from three pulls merged into `site-reports/eels.json`: `morays` (Muraenidae, iNaturalist 47313 / WoRMS 125431), `congridae` (conger and garden eels, 85709 / 125427) and `ophichthidae` (snake and worm eels, 49249 / 125434). Photos were checked by hand: fishing catches, held eels, nets, buckets and tanks are left out, so 30 species have no photo yet (a top-up of candidates is pulled for them). Left out: Gymnothorax cinerascens (no WoRMS record). From now on `pull-group.py` pauses 3 hours when iNaturalist answers 429 (Serge, 2026-12-15).
