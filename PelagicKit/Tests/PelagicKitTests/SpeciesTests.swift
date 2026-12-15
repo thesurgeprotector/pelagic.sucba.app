@@ -15,12 +15,13 @@ struct SpeciesTests {
 
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 388)
+        #expect(loaded.species.count == 482)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
         #expect(loaded.species.filter { $0.category == "cephalopods" }.count == 114)
-        #expect(loaded.species.filter { $0.category == "mammals" }.count == 66)
+        #expect(loaded.species.filter { $0.category == "mammals" }.count == 67)
+        #expect(loaded.species.filter { $0.category == "jellies" }.count == 93)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
@@ -38,7 +39,8 @@ struct SpeciesTests {
             // Some newly described or renamed rays have no English Wikipedia
             // article or no IUCN status under their current name yet: they
             // show none rather than a guess. Sharks and turtles have both.
-            if !["rays", "cephalopods", "mammals"].contains(profile.category) {
+            // Jellyfish are rarely assessed by the IUCN, so most have no status.
+            if !["rays", "cephalopods", "mammals", "jellies"].contains(profile.category) {
                 #expect(profile.iucn != nil)
                 #expect(!profile.description.isEmpty)
             }
@@ -93,6 +95,16 @@ struct SpeciesTests {
         #expect(db.findSpecies("dusky").map(\.commonName).contains("Dusky dolphin"))
         #expect(db.findSpecies("white-sided").map(\.commonName).contains("Pacific white-sided dolphin"))
         #expect(db.findSpecies("manatee").first?.commonName == "West Indian manatee")
+        #expect(db.findSpecies("sea otter").first?.scientificName == "Enhydra lutris")
+    }
+
+    @Test func jellyfish() {
+        let jellies = db.species.filter { $0.category == "jellies" }
+        #expect(jellies.filter { $0.description.isEmpty }.count <= 19)
+        #expect(db.findSpecies("man o' war").map(\.scientificName).contains("Physalia physalis"))
+        #expect(db.findSpecies("box jelly").count >= 3)
+        #expect(db.findSpecies("moon jelly").map(\.scientificName).contains("Aurelia aurita"))
+        #expect(db.category(id: "jellies")?.systemImage == "SpeciesJellyfish")
     }
 
     @Test func raysAtDiveSites() throws {

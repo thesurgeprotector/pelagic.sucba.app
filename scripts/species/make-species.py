@@ -40,7 +40,7 @@ CATEGORIES = [
     ('crustaceans', 'Crabs, Lobsters & Shrimp', 'ant.fill', ['Decapoda']),
     ('echinoderms', 'Sea Stars, Urchins & Cucumbers', 'star.fill', ['Echinodermata']),
     ('corals', 'Corals & Anemones', 'sparkles', ['Anthozoa']),
-    ('jellies', 'Jellyfish', 'drop.fill', ['Medusozoa']),
+    ('jellies', 'Jellyfish', 'SpeciesJellyfish', ['Medusozoa']),
     ('sponges', 'Sponges', 'circle.hexagongrid.fill', ['Porifera']),
     ('turtles', 'Sea Turtles', 'tortoise.fill', ['Chelonioidea']),
     ('mammals', 'Marine Mammals', 'pawprint.fill', ['Cetacea', 'Pinnipedia', 'Sirenia']),
