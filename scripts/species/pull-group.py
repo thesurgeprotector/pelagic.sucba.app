@@ -53,9 +53,12 @@ def get(url, tries=5):
             if e.code == 404:
                 return None
             if e.code == 429:
-                # Rate limited: honour Retry-After, else back off for minutes.
-                wait = e.headers.get('Retry-After')
-                time.sleep(int(wait) if wait and wait.isdigit() else 60 * (t + 1))
+                # Rate limited: pause for hours rather than keep knocking (Serge, 2026-12-15).
+                # PELAGIC_429_PAUSE sets the pause in seconds (default 3 hours).
+                pause = int(os.environ.get('PELAGIC_429_PAUSE', 3 * 3600))
+                print(time.strftime('%H:%M'), '429 from', url.split('?')[0][:80],
+                      '- pausing', pause // 60, 'min', flush=True)
+                time.sleep(pause)
                 continue
             time.sleep(5 * (t + 1))
         except Exception:
@@ -64,8 +67,8 @@ def get(url, tries=5):
 
 
 def inat(path, **q):
-    time.sleep(1.1)
-    return get('https://api.inaturalist.org/v1/' + path + '?' + urllib.parse.urlencode(q), tries=8)
+    time.sleep(1.5)
+    return get('https://api.inaturalist.org/v1/' + path + '?' + urllib.parse.urlencode(q), tries=4)
 
 
 def geohash(lat, lon, p):
