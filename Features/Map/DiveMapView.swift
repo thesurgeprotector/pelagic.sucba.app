@@ -56,11 +56,17 @@ struct DiveMapView: View {
     /// your part of the world, looking north. Centred south of your dives so
     /// they sit in the top half, above the list; else on the Caribbean.
     static func openingCamera(for dives: [DiveLog]) -> MapCamera {
-        let points = dives.compactMap(\.location.coordinate)
+        let points = spots(dives.compactMap(\.location.coordinate))
         let lon = points.isEmpty ? -80 : points.map(\.longitude).reduce(0, +) / Double(points.count)
-        let south = points.map(\.latitude).min() ?? 18
-        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, south - 14), longitude: lon),
-                         distance: 11_000_000, heading: 0, pitch: 35)
+        let lat = points.isEmpty ? 18 : points.map(\.latitude).reduce(0, +) / Double(points.count)
+        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 9), longitude: lon),
+                         distance: 13_000_000, heading: 0, pitch: 22)
+    }
+
+    /// Dive spots once each (dives within about 50 km count as one spot).
+    static func spots(_ coordinates: [Coordinate]) -> [Coordinate] {
+        var seen = Set<String>()
+        return coordinates.filter { seen.insert("\(($0.latitude * 2).rounded())|\(($0.longitude * 2).rounded())").inserted }
     }
 
     var body: some View {
@@ -95,12 +101,15 @@ struct DiveMapView: View {
                     .tag(pin.id)
                 }
             } else {
-                // Still globe: circles, which MapKit never hides when they
-                // overlap at this scale (annotations it does).
-                ForEach(diveAnnotations) { pin in
-                    MapCircle(center: pin.coordinate, radius: 70_000)
-                        .foregroundStyle(.orange)
-                        .stroke(.white, lineWidth: 1.5)
+                // Still globe: one round dot per spot (dives at the same
+                // spot share it, so MapKit has nothing to hide).
+                ForEach(Array(Self.spots(divePins.compactMap(\.dive.location.coordinate)).enumerated()), id: \.offset) { _, c in
+                    Annotation("", coordinate: CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude), anchor: .center) {
+                        Circle().fill(.orange).frame(width: 12, height: 12)
+                            .overlay(Circle().stroke(.white, lineWidth: 2))
+                            .shadow(color: .black.opacity(0.4), radius: 2)
+                    }
+                    .annotationTitles(.hidden)
                 }
             }
         }
