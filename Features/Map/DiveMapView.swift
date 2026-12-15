@@ -59,8 +59,8 @@ struct DiveMapView: View {
         let points = spots(dives.compactMap(\.location.coordinate))
         let lon = points.isEmpty ? -80 : points.map(\.longitude).reduce(0, +) / Double(points.count)
         let lat = points.isEmpty ? 18 : points.map(\.latitude).reduce(0, +) / Double(points.count)
-        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 9), longitude: lon),
-                         distance: 13_000_000, heading: 0, pitch: 22)
+        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 15), longitude: lon - 3),
+                         distance: 16_000_000, heading: 0, pitch: 25)
     }
 
     /// Dive spots once each (dives within about 50 km count as one spot).
