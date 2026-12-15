@@ -164,7 +164,7 @@ struct SpeciesTests {
         // Common names starting "l" come before Latin-only matches
         // ("Lamna ditropis" is the salmon shark).
         let names = db.findSpecies("l", limit: 500).map(\.commonName)
-        #expect(Array(names.prefix(3)) == ["Leatherback sea turtle", "Lemon shark", "Leopard catshark"])
+        #expect(Array(names.prefix(3)) == ["Laced moray", "Large-eye conger", "Large-spotted snakemoray"])
         #expect(names.contains("Salmon shark"))
         #expect(names.firstIndex(of: "Salmon shark")! > names.firstIndex(of: "Lemon shark")!)
     }
@@ -177,7 +177,7 @@ struct SpeciesTests {
 
     @Test func databaseIsTheDivePageCatalog() {
         let catalog: any SpeciesCatalog = db
-        #expect(catalog.search("green", limit: 5) == ["Green sea turtle"])
+        #expect(catalog.search("green", limit: 5) == ["Green moray", "Green sea turtle", "Australian green moray"])
     }
 
     // MARK: Areas
