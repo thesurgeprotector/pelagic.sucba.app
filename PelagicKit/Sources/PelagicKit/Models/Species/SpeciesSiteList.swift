@@ -101,6 +101,9 @@ public struct SpeciesSiteList: Sendable, Equatable {
                          rangeLevel: profile.range.level(near: point))
         }
         .sorted { a, b in
+            // Serge (2026-12-15): Likely always first, then Possible, then
+            // Unlikely; most reports first within each.
+            if a.likelihood != b.likelihood { return a.likelihood.order < b.likelihood.order }
             if a.count != b.count { return a.count > b.count }
             if a.yearCount != b.yearCount { return a.yearCount > b.yearCount }
             return a.profile.commonName < b.profile.commonName
@@ -119,6 +122,13 @@ public struct SpeciesSiteList: Sendable, Equatable {
                     return ra != rb ? ra > rb : a.profile.commonName < b.profile.commonName
                 }
             entries += inRange
+            // Range-only species are never Likely; keep them after reported
+            // species of the same or a stronger label.
+            entries = entries.enumerated()
+                .sorted { a, b in
+                    a.element.likelihood != b.element.likelihood ? a.element.likelihood.order < b.element.likelihood.order : a.offset < b.offset
+                }
+                .map(\.element)
         }
         return SpeciesSiteList(area: area, point: point, category: category, month: i + 1, step: chosen, stepTotals: totals, entries: Array(entries.prefix(limit)))
     }
@@ -142,6 +152,15 @@ public enum Likelihood: String, Sendable, Equatable, CaseIterable {
     case unlikely
 
     public static let minimumMonthReports = 3
+
+    /// List order: Likely, then Possible, then Unlikely.
+    public var order: Int {
+        switch self {
+        case .likely: 0
+        case .possible: 1
+        case .unlikely: 2
+        }
+    }
 
     public static func at(_ point: Coordinate, profile: SpeciesProfile, month: Int, reports: AreaSpeciesReports?, ownReports: Int = 0) -> Likelihood {
         guard let level = profile.range.level(near: point) else { return .unlikely }

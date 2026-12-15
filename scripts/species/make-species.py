@@ -35,7 +35,7 @@ CATEGORIES = [
     ('rays', 'Rays & Skates', 'water.waves', ['Batoidea']),
     ('fish', 'Fish', 'fish', ['Actinopterygii']),
     ('eels', 'Eels', 'scribble.variable', ['Anguilliformes']),
-    ('cephalopods', 'Octopus, Squid & Cuttlefish', 'tornado', ['Cephalopoda']),
+    ('cephalopods', 'Octopus, Squid & Cuttlefish', 'SpeciesOctopus', ['Cephalopoda']),
     ('nudibranchs', 'Nudibranchs & Sea Slugs', 'ladybug.fill', ['Nudibranchia', 'Heterobranchia']),
     ('crustaceans', 'Crabs, Lobsters & Shrimp', 'ant.fill', ['Decapoda']),
     ('echinoderms', 'Sea Stars, Urchins & Cucumbers', 'star.fill', ['Echinodermata']),

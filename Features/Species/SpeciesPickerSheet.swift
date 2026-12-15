@@ -85,7 +85,7 @@ struct SpeciesPickerSheet: View {
         } else {
             Section {
                 ContentUnavailableView {
-                    Label(point == nil ? "Add a map pin to see what's here" : "No \(category.name.lowercased()) reported or in range here", systemImage: category.systemImage)
+                    SpeciesSymbolLabel(title: point == nil ? "Add a map pin to see what's here" : "No \(category.name.lowercased()) reported or in range here", symbol: category.systemImage)
                 } description: {
                     Text("Search by name above, or add a species by hand.")
                 }

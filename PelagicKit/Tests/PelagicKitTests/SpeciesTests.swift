@@ -177,11 +177,13 @@ struct SpeciesTests {
         #expect(list.isYearRound)
         #expect(list.stepTotals[.survey] == 1)
         #expect(list.stepTotals[.yearRound] == 30)
-        #expect(list.entries.prefix(4).map(\.count) == [26, 2, 1, 1])
-        #expect(list.entries.first?.profile.id == green)
-        // The rest of the top 5 are turtles whose range covers Catalina.
+        let reported = list.entries.filter { !$0.inRangeOnly }
+        #expect(reported.map(\.count).sorted(by: >) == [26, 2, 1, 1])
+        #expect(reported.first { $0.count == 26 }?.profile.id == green)
+        // The fifth is a turtle whose range covers Catalina.
         #expect(list.entries.count == SpeciesSiteList.limit)
-        #expect(list.entries.dropFirst(4).allSatisfy { $0.inRangeOnly && $0.rangeLevel != nil && $0.likelihood != .likely })
+        #expect(list.entries.filter(\.inRangeOnly).count == 1)
+        #expect(list.entries.filter(\.inRangeOnly).allSatisfy { $0.rangeLevel != nil && $0.likelihood != .likely })
     }
 
     @Test func registrySiteUsesItsOwnReports() throws {
@@ -267,6 +269,20 @@ struct SpeciesTests {
         // unlikely on the Rarely reported edge.
         let turtles = SpeciesSiteList.make(area: area, category: "turtles", month: 12, database: db)
         #expect(turtles.entries.filter(\.inRangeOnly).allSatisfy { $0.likelihood == ($0.rangeLevel == .rare ? .unlikely : .possible) })
+    }
+
+    @Test func likelySpeciesAlwaysComeFirst() throws {
+        // Serge (2026-12-15): Likely, then Possible, then Unlikely, in every
+        // site list, whatever the report counts.
+        let sipadan = try #require(db.areas.first { $0.id == "6bb99db3-821d-56ca-b390-9c56b254f8d5" })
+        for place in [area, sipadan] {
+            for category in ["sharks", "rays", "turtles", "cephalopods"] {
+                for month in [1, 6, 12] {
+                    let order = SpeciesSiteList.make(area: place, category: category, month: month, database: db).entries.map(\.likelihood.order)
+                    #expect(order == order.sorted(), "\(place.id) \(category) \(month)")
+                }
+            }
+        }
     }
 
     @Test func pointInPolygonWithHole() {
