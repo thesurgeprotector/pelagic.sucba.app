@@ -1,0 +1,247 @@
+{
+"pulled": "2026-12-14",
+"sites": {
+"33.564,-118.118": {
+"i": {},
+"o": {
+"Enhydra lutris": [
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+0
+]
+}
+},
+"36.519,-121.939": {
+"i": {
+"Enhydra lutris": [
+[
+154,
+177,
+252,
+228,
+196,
+233,
+277,
+264,
+239,
+198,
+141,
+165
+],
+[
+2,
+0,
+2,
+2,
+3,
+4,
+4,
+3,
+7,
+5,
+4,
+4
+]
+]
+},
+"o": {
+"Enhydra lutris": [
+54,
+63,
+54,
+90,
+176,
+176,
+118,
+49,
+49,
+46,
+125,
+34
+]
+}
+},
+"48.899,-125.274": {
+"i": {
+"Enhydra lutris": [
+[
+0,
+3,
+12,
+6,
+7,
+14,
+25,
+18,
+15,
+6,
+3,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhydra lutris": [
+1,
+0,
+0,
+1,
+1,
+1,
+1,
+6,
+2,
+0,
+0,
+0
+]
+}
+},
+"50.842,-127.644": {
+"i": {
+"Enhydra lutris": [
+[
+0,
+0,
+13,
+19,
+6,
+9,
+7,
+9,
+9,
+9,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhydra lutris": [
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+1,
+0,
+0,
+0,
+0
+]
+}
+}
+},
+"species": {
+"Enhydra lutris": {
+"aphia": 242598,
+"authority": "(Linnaeus, 1758)",
+"common": "Sea Otter",
+"extract": "The sea otter is a marine mammal native to the coasts of the northern and eastern North Pacific Ocean. Adult sea otters typically weigh between 14 and 45 kg (30–100 lb), making them the heaviest members of the weasel family, but among the smallest marine mammals. Unlike most marine mammals, the sea otter's primary form of insulation is an exceptionally thick coat of fur, the densest in the animal kingdom. Although it can walk on land, the sea otter is capable of living exclusively in the ocean.",
+"family": "Mustelidae",
+"grid": "9q9 bd7 c07 bf6 b36 b15 c15 c25 zc5 z94 c44 xp4 ww4 9m3 9r3 b62 9p2 z21 xr1 ew1 z31 us1 td0 t90 b90 b50 b40",
+"inat": 41860,
+"iucn": "endangered",
+"obis_aphia": 242598,
+"obs": 2757,
+"order": "Carnivora",
+"photos": [
+[
+"557544676",
+"jpg",
+"cc-by",
+"Mickey Wu"
+],
+[
+"527996652",
+"jpg",
+"cc-by",
+"Rajan Rao"
+],
+[
+"438127810",
+"jpeg",
+"cc0",
+"Irene"
+],
+[
+"557094204",
+"jpg",
+"cc-by",
+"Emily Turteltaub Nelson"
+],
+[
+"140912299",
+"jpg",
+"cc-by",
+"Doug Suitor"
+],
+[
+"152840589",
+"jpeg",
+"cc-by-sa",
+"Arvel Hernandez"
+],
+[
+"680570253",
+"jpg",
+"cc0",
+"Chris Spain"
+],
+[
+"680570243",
+"jpg",
+"cc0",
+"Chris Spain"
+]
+],
+"precision": 2,
+"sites": 3,
+"status": "accepted",
+"synonyms": [],
+"valid": "Enhydra lutris",
+"wikidata": "Q41407",
+"wikipedia": "Sea_otter",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Enhydra lutris"
+}
+}
+}
