@@ -11,7 +11,8 @@ import Foundation
 ///   included) gives its entries; only Likely and Possible ones are kept,
 ///   never Unlikely.
 /// - Likely comes before Possible; then more reports this month first,
-///   then more this year, then name. Top 10.
+///   then more this year, then species with an English name before
+///   Latin-only ones, then name. Top 10.
 /// - Species already on the dive leave the list, so ticking one off brings
 ///   in the next (Serge, 2026-12-14).
 public enum LikelySpecies {
@@ -38,6 +39,9 @@ public enum LikelySpecies {
         if ra != rb { return ra < rb }
         if a.monthCount != b.monthCount { return a.monthCount > b.monthCount }
         if a.yearCount != b.yearCount { return a.yearCount > b.yearCount }
+        // Species with an English name before Latin-only ones.
+        let la = a.profile.commonName == a.profile.scientificName, lb = b.profile.commonName == b.profile.scientificName
+        if la != lb { return lb }
         return a.profile.commonName < b.profile.commonName
     }
 
