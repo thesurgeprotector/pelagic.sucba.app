@@ -59,6 +59,11 @@ select pg_temp.check(
   and (select count(*) = 0 from public.dive_sites where outline_area is not null and outline is null),
   'a park border used as an outline names the park and credits OpenStreetMap; Yellow Wall has the confirmed spot');
 
+select pg_temp.check(
+  (select outline is not null and outline_area is null and sources->>0 = 'pelagic:editor/2026-12-13'
+     from public.dive_sites where name = 'St Johns'),
+  'an outline drawn around points Serge gave credits the team');
+
 -- Signed out: approved sites only.
 set local role anon;
 select pg_temp.check((select count(*) = 195 from public.dive_sites), 'signed out, the starter sites are readable');

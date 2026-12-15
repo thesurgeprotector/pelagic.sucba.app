@@ -1882,16 +1882,16 @@
     "summary": "A world-class wall on the southern Rainbow Reef, its upper half covered in soft coral, reached through channels and swim-throughs decorated with gorgonians."
    },
    "id": "114afef5-b315-5c77-a949-6ae4a8777b59",
-   "latitude": -16.777,
+   "latitude": -16.79555,
    "lists": [
     "top100",
     "scubadiving100"
    ],
-   "longitude": 179.9322,
+   "longitude": 179.882324,
    "name": "Great White Wall",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Rainbow_Reef_(Fiji)",
+    "pelagic:editor/2026-12-14",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
@@ -2619,15 +2619,15 @@
     "waterTempMinC": 28
    },
    "id": "aa536ac7-188c-5d0c-bf1a-ced32fbafd15",
-   "latitude": 7.1873,
+   "latitude": 7.288017,
    "lists": [
     "top100"
    ],
-   "longitude": 134.368,
+   "longitude": 134.251231,
    "name": "Ulong Channel",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Ulong_Island",
+    "pelagic:editor/2026-12-13",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "",
@@ -2771,16 +2771,16 @@
     "summary": "One of the best dives on Mozambique's Manta Coast, known for its manta ray cleaning stations."
    },
    "id": "3cbb3d30-3b5e-57b5-bb69-5a99dfe9098b",
-   "latitude": -23.8556,
+   "latitude": -23.97653,
    "lists": [
     "top100",
     "scubadiving100"
    ],
-   "longitude": 35.5333,
+   "longitude": 35.52361,
    "name": "Manta Reef",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Tofo",
+    "pelagic:editor/2026-12-13",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
@@ -3106,15 +3106,15 @@
     "summary": "A coral wall at the southern end of Verde Island in the Verde Island Passage, covered in black coral trees, soft corals, gorgonians and barrel sponges."
    },
    "id": "b63a75fe-7211-54a7-ad89-8552f22336fe",
-   "latitude": 13.55,
+   "latitude": 13.60149,
    "lists": [
     "top100"
    ],
-   "longitude": 121.0833,
+   "longitude": 121.116766,
    "name": "Verde Island Drop Off",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Verde_Island",
+    "pelagic:editor/2026-12-13",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Batangas",
@@ -6087,16 +6087,16 @@
     "summary": "Chuuk Lagoon's \"Million Dollar Wreck\": a deep WWII cargo ship with tanks, trucks, mines and shells still in its holds."
    },
    "id": "18dc0e5f-9812-5e76-be8b-5f46b4334089",
-   "latitude": 7.415,
+   "latitude": 7.37387,
    "lists": [
     "top100"
    ],
-   "longitude": 151.735,
+   "longitude": 151.908323,
    "name": "San Francisco Maru",
    "photoSearch": "\"San Francisco Maru\"",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Chuuk_Lagoon",
+    "pelagic:editor/2026-12-13",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Chuuk",
@@ -6138,15 +6138,15 @@
     "summary": "A submerged ridge in Misool (also called Shadow Reef or Karang Bayangan) where mantas often show up within minutes, mixing critters with big animals."
    },
    "id": "846be5a2-a760-5ad5-8893-6f5ebd5c1f74",
-   "latitude": -0.2333,
+   "latitude": -2.3,
    "lists": [
     "top100"
    ],
-   "longitude": 130.5167,
+   "longitude": 130.575,
    "name": "Magic Mountain",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Raja_Ampat_Islands",
+    "pelagic:editor/2026-12-13",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Southwest Papua",
@@ -10326,15 +10326,167 @@
     "waterTempMinC": 23
    },
    "id": "c12592da-4335-522b-9889-33f062a95cf8",
-   "latitude": 23.4878,
+   "latitude": 23.5297,
    "lists": [
     "top100"
    ],
-   "longitude": 35.8439,
+   "longitude": 35.8548,
    "name": "St Johns",
-   "pin": "nearby",
+   "outline": [
+    [
+     [
+      23.6103,
+      35.8226
+     ],
+     [
+      23.6135,
+      35.8204
+     ],
+     [
+      23.6158,
+      35.8145
+     ],
+     [
+      23.6188,
+      35.8108
+     ],
+     [
+      23.6238,
+      35.8084
+     ],
+     [
+      23.6284,
+      35.8085
+     ],
+     [
+      23.6497,
+      35.8192
+     ],
+     [
+      23.6531,
+      35.8245
+     ],
+     [
+      23.6538,
+      35.8279
+     ],
+     [
+      23.6536,
+      35.8316
+     ],
+     [
+      23.6524,
+      35.8351
+     ],
+     [
+      23.6503,
+      35.838
+     ],
+     [
+      23.6474,
+      35.8402
+     ],
+     [
+      23.6442,
+      35.8414
+     ],
+     [
+      23.6385,
+      35.841
+     ],
+     [
+      23.627,
+      35.8355
+     ],
+     [
+      23.6246,
+      35.8352
+     ],
+     [
+      23.4375,
+      35.8804
+     ],
+     [
+      23.4344,
+      35.8826
+     ],
+     [
+      23.4258,
+      35.8974
+     ],
+     [
+      23.4231,
+      35.8997
+     ],
+     [
+      23.4198,
+      35.901
+     ],
+     [
+      23.4155,
+      35.9012
+     ],
+     [
+      23.4112,
+      35.8996
+     ],
+     [
+      23.4083,
+      35.897
+     ],
+     [
+      23.4061,
+      35.8927
+     ],
+     [
+      23.4056,
+      35.8868
+     ],
+     [
+      23.4071,
+      35.8821
+     ],
+     [
+      23.4225,
+      35.8548
+     ],
+     [
+      23.4249,
+      35.8522
+     ],
+     [
+      23.4282,
+      35.8503
+     ],
+     [
+      23.4327,
+      35.8496
+     ],
+     [
+      23.4372,
+      35.8509
+     ],
+     [
+      23.4408,
+      35.854
+     ],
+     [
+      23.4446,
+      35.8603
+     ],
+     [
+      23.4487,
+      35.8616
+     ],
+     [
+      23.6103,
+      35.8226
+     ]
+    ]
+   ],
+   "pin": "area",
    "sources": [
-    "https://www.wikidata.org/wiki/Q66556144",
+    "pelagic:editor/2026-12-13",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Red Sea",
@@ -15687,15 +15839,15 @@
     "visibilityMinMeters": 15
    },
    "id": "32526367-90dc-5a14-9ff8-49b0ce690df8",
-   "latitude": 21.2752,
+   "latitude": 21.261067,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -157.8312,
+   "longitude": -157.837583,
    "name": "YO-257",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Waik%C4%ABk%C4%AB",
+    "pelagic:editor/2026-12-14",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Hawaii",
@@ -16935,20 +17087,21 @@
     "gettingThere": "With the dive centres in Hanga Roa, Easter Island (Rapa Nui).",
     "level": "open_water",
     "sources": [
-     "https://www.divessi.com/es/blog/colossal-visibility-amidst-seawater-with-low-nutrient-content-at-easter-island-506"
+     "https://www.divessi.com/es/blog/colossal-visibility-amidst-seawater-with-low-nutrient-content-at-easter-island-506",
+     "https://www.nationalgeographic.com/photo-of-the-day/photo/fake-moai-olson"
     ],
-    "summary": "A replica moai statue sitting on the bottom off Easter Island among well-preserved hard coral, an easy dive for beginners in the island's famously clear water."
+    "summary": "A replica moai on the bottom off Easter Island: not a real statue, but a film prop made for a 1994 Hollywood movie and sunk offshore. It sits among well-preserved hard coral, an easy dive for beginners in the island's famously clear water."
    },
    "id": "d0de8977-6b91-56f9-8e27-25c6033ebed6",
-   "latitude": -27.12,
+   "latitude": -27.1479,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -109.35,
+   "longitude": -109.434,
    "name": "Sunken Moai",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Easter_Island",
+    "pelagic:editor/2026-12-14",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Valparaíso",
@@ -17920,15 +18073,15 @@
     "yearRound": true
    },
    "id": "fc0677d8-a32b-57c2-9dc6-07bd3ac329ef",
-   "latitude": 16.1,
+   "latitude": 16.1188,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -86.9333,
+   "longitude": -86.9429,
    "name": "Great Wall",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Utila",
+    "pelagic:editor/2026-12-14",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Bay Islands",
@@ -18284,15 +18437,15 @@
     "yearRound": true
    },
    "id": "f3d2ba72-530e-5f73-a19b-2bc3ded923e4",
-   "latitude": 25.1,
+   "latitude": 24.7929,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -76.1333,
+   "longitude": -76.3369,
    "name": "Split Coral Head",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Eleuthera",
+    "pelagic:editor/2026-12-14",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -18335,15 +18488,15 @@
     "visibilityMinMeters": 6
    },
    "id": "7172eefe-ab22-59fa-ab74-308690f2b21d",
-   "latitude": 17.732,
+   "latitude": 17.77388,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -64.748,
+   "longitude": -64.81362,
    "name": "Cane Bay Wall",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://www.wikidata.org/wiki/Q642481",
+    "pelagic:editor/2026-12-14",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -18844,15 +18997,15 @@
     "summary": "Paso del Cedral, a Cozumel drift dive along a reef of small caves, coves and crevices full of big lobsters, green morays, angelfish, snappers and grunts, with turtles, eagle rays and the odd shark passing by."
    },
    "id": "9aeea891-b781-58bd-8d5a-3d0becad5465",
-   "latitude": 20.42,
+   "latitude": 20.374381,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -86.92,
+   "longitude": -87.029481,
    "name": "Cedar Pass",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Cozumel",
+    "pelagic:editor/2026-12-14",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Quintana Roo",
@@ -19297,15 +19450,15 @@
     "summary": "A freighter 61 m long, released by the Port Authority of Nassau and sunk intact by Stuart Cove's in 2003 off southwest New Providence, with open cabins, gangways and a beam-crossed cargo hold to explore."
    },
    "id": "c27188e0-69c1-503a-ac7d-14177755d8f0",
-   "latitude": 25.03,
+   "latitude": 24.9946,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -77.405,
+   "longitude": -77.523903,
    "name": "Ray of Hope",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/New_Providence",
+    "pelagic:editor/2026-12-14",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -25979,15 +26132,15 @@
     "summary": "The reef at Arborek Jetty in Raja Ampat, an easy dive for divers and snorkellers with barracuda, trevally, tuna and sweetlips and, in season, manta rays."
    },
    "id": "7056c8aa-8b2a-59c6-afe9-15ba58a7e5a8",
-   "latitude": -0.2333,
+   "latitude": -0.563427,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 130.5079,
+   "longitude": 130.518807,
    "name": "Arborek Jetty",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Raja_Ampat_Islands",
+    "pelagic:editor/2026-12-13",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Southwest Papua",
@@ -26787,25 +26940,25 @@
      "Red lionfish"
     ],
     "entryNotes": "Average depth about 20 m.",
-    "gettingThere": "Paopao, Moorea, French Polynesia.",
+    "gettingThere": "Moorea, French Polynesia.",
     "sources": [
      "https://tahititourisme.pf/en-pf/activities/points-of-interest/taotoi-moorea-en-en-pf-3359557"
     ],
     "specialties": [
      "boat"
     ],
-    "summary": "An outer-reef slope off Paopao, Moorea, with blacktip reef sharks, Napoleon wrasse, giant morays, triggerfish and lionfish, and shrimp in the reef's cracks."
+    "summary": "An outer-reef slope off Moorea's north-west corner, with blacktip reef sharks, Napoleon wrasse, giant morays, triggerfish and lionfish, and shrimp in the reef's cracks."
    },
    "id": "f48ccd57-944d-5742-810b-e8043f857c42",
-   "latitude": -17.535,
+   "latitude": -17.4817,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -149.835,
+   "longitude": -149.89,
    "name": "Tao Toi",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Moorea",
+    "pelagic:editor/2026-12-13",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",

@@ -26,15 +26,22 @@
 #
 # Writes:
 #   PelagicKit/Sources/PelagicKit/Resources/DiveSites.json   bundled (works offline)
-#   supabase/migrations/20261211000200_dive_site_seed.sql     approved rows in public.dive_sites
+#   supabase/migrations/<name>.sql with --migration <name>: the sites that
+#     changed since origin/main's DiveSites.json, as upserts
+#
+# The seed migration 20261211000200_dive_site_seed.sql is applied (PR 15,
+# 2026-12-12) and is never rewritten: later changes go in a new migration per
+# batch, e.g. --migration 20261214000000_dive_site_updates (Serge's rule: one
+# new file per change, never edit an applied one).
 #
 # Run from the repository root:
-#   python3 -I scripts/dive-sites/make-dive-sites.py
+#   python3 -I scripts/dive-sites/make-dive-sites.py --migration <timestamp>_dive_site_updates
 #
 # Ids are UUID v5 of "site|country_code|name" (lowercased) in NAMESPACE, so
 # the app and the database agree. Renaming a site changes its id, and dives
 # already linked to the old id lose the link: only rename before release.
 import re
+import subprocess
 import csv, json, os, sys, uuid
 from urllib.parse import quote
 
@@ -136,17 +143,24 @@ def load_outlines():
     """outlines.json: "CC|Name" -> {"source": "osm:way/123", "rings": [[[lat, lon], ...], ...]}
     and, for a park or protected-area border used as the fallback, "park": its name.
     Outer rings of the OpenStreetMap shape, simplified to about 50 m."""
-    path = os.path.join(here, "outlines.json")
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding="utf-8") as f:
-        outlines = json.load(f)
+    outlines = {}
+    # outlines.json comes from OpenStreetMap (fetch-outlines.py, rewritten on
+    # each fetch); drawn-outlines.json holds shapes drawn by hand around
+    # points Serge gave, sourced "editor:<date>" (e.g. St Johns, 2026-12-13).
+    for name in ("outlines.json", "drawn-outlines.json"):
+        path = os.path.join(here, name)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                for key, o in json.load(f).items():
+                    if key in outlines: sys.exit(f"{name} {key}: outlined twice")
+                    outlines[key] = o
     for key, o in outlines.items():
         def fail(msg):
             sys.exit(f"outlines.json {key}: {msg}")
         if not {"source", "rings"} <= set(o) <= {"source", "rings", "park"}: fail("needs source and rings, and optionally park")
         if "park" in o and not (isinstance(o["park"], str) and o["park"].strip()): fail("park must be a name")
-        if not o["source"].startswith("osm:"): fail("outlines come from OpenStreetMap")
+        if not o["source"].startswith(("osm:", "editor:")): fail("outlines come from OpenStreetMap or are drawn by the team")
+        if o["source"].startswith("editor:") and "park" in o: fail("a drawn outline is the site's own shape")
         source_url(o["source"])
         if not o["rings"]: fail("no rings")
         for ring in o["rings"]:
@@ -217,7 +231,7 @@ def load():
                 if source_url(o["source"]) not in sites[-1]["sources"]:
                     sites[-1]["sources"].insert(1, source_url(o["source"]))
             else:
-                if source_url(row["pin_source"].strip()) != source_url(o["source"]): fail("pin_source must be the outline's OpenStreetMap object")
+                if source_url(row["pin_source"].strip()) != source_url(o["source"]): fail("pin_source must be the outline's source")
                 # The pin sits at the centre of the outline's bounding box.
                 if abs(lat - (min(lats) + max(lats)) / 2) > 0.0002 or abs(lon - (min(lons) + max(lons)) / 2) > 0.0002:
                     fail("pin must be the centre of the outline")
@@ -238,6 +252,60 @@ def load():
 
 def sql_text(value):
     return "null" if value in (None, "") else "'" + str(value).replace("'", "''") + "'"
+
+
+def site_row(s):
+    return "  (" + ", ".join([
+        sql_text(s["id"]), sql_text(s["name"]),
+        f"'SRID=4326;POINT({s['longitude']} {s['latitude']})'",
+        ("'SRID=4326;MULTIPOLYGON(" + ",".join("((" + ",".join(f"{p[1]} {p[0]}" for p in ring) + "))" for ring in s["outline"]) + ")'") if "outline" in s else "null",
+        sql_text(s.get("outlineArea")),
+        sql_text(s["countryCode"]), sql_text(s["area"]), sql_text(s["state"]),
+        sql_text(s["pin"]), "array[" + ", ".join(sql_text(t) for t in s["types"]) + "]::text[]",
+        "array[" + ", ".join(sql_text(t) for t in s["lists"]) + "]::text[]",
+        sql_text(s.get("photoSearch")),
+        (sql_text(json.dumps(s["details"], ensure_ascii=False, sort_keys=True)) + "::jsonb") if "details" in s else "null",
+        str(s["details"]["depthMaxMeters"]) if "details" in s and "depthMaxMeters" in s["details"] else "null",
+        sql_text(json.dumps(s["sources"])) + "::jsonb", sql_text(CHECKED_ON),
+        "'approved'", "null",
+    ]) + ")"
+
+
+COLUMNS = ["id", "name", "location", "outline", "outline_area", "country_code", "region", "state_region", "pin_precision",
+           "site_types", "lists", "photo_search", "details", "max_depth_m", "sources", "verified_on", "status", "submitted_by"]
+
+
+def write_update_sql(sites, bundled, path):
+    """Upsert the sites that differ from origin/main's bundled list."""
+    rel = "PelagicKit/Sources/PelagicKit/Resources/DiveSites.json"
+    try:
+        base = json.loads(subprocess.run(["git", "show", f"origin/main:{rel}"], cwd=root, check=True,
+                                         capture_output=True, text=True).stdout)["sites"]
+    except (subprocess.CalledProcessError, OSError) as e:
+        sys.exit(f"needs git and a fetched origin/main to compare against: {e}")
+    before = {b["id"]: b for b in base}
+    gone = set(before) - {b["id"] for b in bundled}
+    if gone: sys.exit(f"sites removed since main ({sorted(gone)}): write that migration by hand")
+    changed = [s for s, b in zip(sites, bundled) if before.get(b["id"]) != b]
+    if not changed:
+        print("no site changed since origin/main: no migration written")
+        return
+    keep = {"id", "status", "submitted_by"}
+    lines = [
+        "-- Generated by scripts/dive-sites/make-dive-sites.py --migration: dive sites changed since",
+        "-- the previous batch (confirmed pins, outlines, details). Do not edit by hand.",
+        f"-- {len(changed)} sites: " + ", ".join(s["name"] for s in changed),
+        "",
+        "insert into public.dive_sites",
+        "  (" + ", ".join(COLUMNS) + ")",
+        "values",
+        ",\n".join(site_row(s) for s in changed),
+        "on conflict (id) do update set",
+        "  " + ",\n  ".join(f"{c} = excluded.{c}" for c in COLUMNS if c not in keep) + ";",
+    ]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"{len(changed)} changed sites in {os.path.relpath(path, root)}")
 
 
 def write_sql(sites, path):
@@ -282,7 +350,15 @@ def main():
                    "lists": LISTS, "sites": bundled},
                   f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
-    write_sql(sites, os.path.join(root, "supabase/migrations/20261211000200_dive_site_seed.sql"))
+    args = sys.argv[1:]
+    if args[:1] == ["--migration"] and len(args) == 2 and re.fullmatch(r"\d{14}_[a-z0-9_]+", args[1]):
+        path = os.path.join(root, "supabase/migrations", args[1] + ".sql")
+        if os.path.exists(path) and subprocess.run(["git", "cat-file", "-e", f"origin/main:{os.path.relpath(path, root)}"],
+                                                   cwd=root, capture_output=True).returncode == 0:
+            sys.exit(f"{args[1]} is already on main: pick a new timestamp")
+        write_update_sql(sites, bundled, path)
+    elif args:
+        sys.exit("usage: make-dive-sites.py [--migration <yyyymmddhhmmss>_dive_site_updates]")
     print(f"{len(sites)} sites")
 
 
