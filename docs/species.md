@@ -74,3 +74,7 @@ The bundled list carries month reports only for its own places: Catalina and eve
 ## Eels (2026-12-15)
 
 149 species in category `eels` (own icon, asset `SpeciesEel`), from three pulls merged into `site-reports/eels.json`: `morays` (Muraenidae, iNaturalist 47313 / WoRMS 125431), `congridae` (conger and garden eels, 85709 / 125427) and `ophichthidae` (snake and worm eels, 49249 / 125434). Photos were checked by hand: fishing catches, held eels, nets, buckets and tanks are left out, so 30 species have no photo yet (a top-up of candidates is pulled for them). Left out: Gymnothorax cinerascens (no WoRMS record). From now on `pull-group.py` pauses 3 hours when iNaturalist answers 429 (Serge, 2026-12-15).
+
+## Nudibranchs and sea slugs (2026-12-18)
+
+1,272 species in category `nudibranchs` (own icon, asset `SpeciesNudibranch`), from five pulls merged into `site-reports/nudibranchs.json`: `nudibranchia` (iNaturalist 47113 / WoRMS 1762), `cephalaspidea` (headshield and bubble snails, 49784 / 154), `sacoglossa` (sap-sucking slugs, 47801 / 167), `aplysiida` (sea hares, 775804 / 1058953) and `pleurobranchida` (side-gilled slugs, 775833 / 1059020). Photos were checked by hand from contact sheets (up to 5 candidates each): empty shells, specimen and microscope shots, slugs in hands, dishes or tanks, and beached animals are left out, so 214 have no photo (the blue dragon among them: nearly every free photo is stranded). About half have no English common name and show their Latin name. None has an IUCN status. 30 were skipped (no WoRMS record or no range).

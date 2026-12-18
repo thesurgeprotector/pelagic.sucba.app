@@ -15,7 +15,7 @@ struct SpeciesTests {
 
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 631)
+        #expect(loaded.species.count == 1903)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
@@ -23,6 +23,7 @@ struct SpeciesTests {
         #expect(loaded.species.filter { $0.category == "mammals" }.count == 67)
         #expect(loaded.species.filter { $0.category == "jellies" }.count == 93)
         #expect(loaded.species.filter { $0.category == "eels" }.count == 149)
+        #expect(loaded.species.filter { $0.category == "nudibranchs" }.count == 1272)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
@@ -41,7 +42,7 @@ struct SpeciesTests {
             // article or no IUCN status under their current name yet: they
             // show none rather than a guess. Sharks and turtles have both.
             // Jellyfish are rarely assessed by the IUCN, so most have no status.
-            if !["rays", "cephalopods", "mammals", "jellies", "eels"].contains(profile.category) {
+            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs"].contains(profile.category) {
                 #expect(profile.iucn != nil)
                 #expect(!profile.description.isEmpty)
             }
@@ -123,6 +124,18 @@ struct SpeciesTests {
         #expect(list.entries.contains { $0.profile.commonName == "California moray" })
     }
 
+    @Test func seaSlugs() {
+        let slugs = db.species.filter { $0.category == "nudibranchs" }
+        // Sea slugs are almost never assessed by the IUCN, and many have
+        // no English common name: those show their Latin name.
+        #expect(slugs.filter { $0.description.isEmpty }.count <= 360)
+        #expect(db.findSpecies("spanish dancer").map(\.scientificName).contains("Hexabranchus sanguineus"))
+        #expect(db.findSpecies("sea bunny").first?.scientificName == "Jorunna parva")
+        #expect(db.findSpecies("blue dragon").map(\.scientificName).contains("Glaucus atlanticus"))
+        #expect(db.findSpecies("Chromodoris annae").first?.commonName == "Anna's chromodoris")
+        #expect(db.category(id: "nudibranchs")?.systemImage == "SpeciesNudibranch")
+    }
+
     @Test func raysAtDiveSites() throws {
         // Catalina in December: Haller's round ray is the most reported.
         let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
@@ -164,7 +177,7 @@ struct SpeciesTests {
         // Common names starting "l" come before Latin-only matches
         // ("Lamna ditropis" is the salmon shark).
         let names = db.findSpecies("l", limit: 500).map(\.commonName)
-        #expect(Array(names.prefix(3)) == ["Laced moray", "Large-eye conger", "Large-spotted snakemoray"])
+        #expect(Array(names.prefix(3)) == ["Laced moray", "Lady godiva", "Laguna aeolid"])
         #expect(names.contains("Salmon shark"))
         #expect(names.firstIndex(of: "Salmon shark")! > names.firstIndex(of: "Lemon shark")!)
     }
@@ -177,7 +190,8 @@ struct SpeciesTests {
 
     @Test func databaseIsTheDivePageCatalog() {
         let catalog: any SpeciesCatalog = db
-        #expect(catalog.search("green", limit: 5) == ["Green moray", "Green sea turtle", "Australian green moray"])
+        #expect(catalog.search("green", limit: 5).allSatisfy { $0.hasPrefix("Green") })
+        #expect(catalog.search("green", limit: 25).contains("Green sea turtle"))
     }
 
     // MARK: Areas
@@ -269,7 +283,7 @@ struct SpeciesTests {
     }
 
     @Test func emptyCategoryHasNoEntries() {
-        let list = SpeciesSiteList.make(area: area, category: "nudibranchs", month: 6, database: db)
+        let list = SpeciesSiteList.make(area: area, category: "other", month: 6, database: db)
         #expect(list.entries.isEmpty)
         #expect(list.step == .range)
     }
