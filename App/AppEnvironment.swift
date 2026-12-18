@@ -65,6 +65,10 @@ final class AppEnvironment {
 
     /// Restores the saved sign-in. Sync follows `auth.account` (see `PelagicApp`).
     func start() async {
+        // The species list is a large bundled file (about 1 s to decode on a
+        // Mac, longer on a phone). Load it off the main thread at launch so
+        // the first dive page or species picker doesn't freeze waiting for it.
+        Task.detached(priority: .utility) { _ = SpeciesDatabase.bundled }
         timeZones.checkAll()
         await auth.start()
     }
