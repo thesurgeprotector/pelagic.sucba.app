@@ -15,7 +15,7 @@ struct SpeciesTests {
 
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 1903)
+        #expect(loaded.species.count == 3122)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
@@ -24,6 +24,7 @@ struct SpeciesTests {
         #expect(loaded.species.filter { $0.category == "jellies" }.count == 93)
         #expect(loaded.species.filter { $0.category == "eels" }.count == 149)
         #expect(loaded.species.filter { $0.category == "nudibranchs" }.count == 1272)
+        #expect(loaded.species.filter { $0.category == "crustaceans" }.count == 1219)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
@@ -42,7 +43,7 @@ struct SpeciesTests {
             // article or no IUCN status under their current name yet: they
             // show none rather than a guess. Sharks and turtles have both.
             // Jellyfish are rarely assessed by the IUCN, so most have no status.
-            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs"].contains(profile.category) {
+            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans"].contains(profile.category) {
                 #expect(profile.iucn != nil)
                 #expect(!profile.description.isEmpty)
             }
@@ -135,6 +136,25 @@ struct SpeciesTests {
         #expect(db.findSpecies("blue dragon").map(\.scientificName).contains("Pteraeolidia semperi"))
         #expect(db.findSpecies("Chromodoris annae").first?.commonName == "Anna's chromodoris")
         #expect(db.category(id: "nudibranchs")?.systemImage == "SpeciesNudibranch")
+    }
+
+    @Test func crabsLobstersAndShrimp() throws {
+        let crustaceans = db.species.filter { $0.category == "crustaceans" }
+        // Few crabs and shrimp are assessed by the IUCN or have an English
+        // Wikipedia article; those show no status or description.
+        #expect(crustaceans.filter { $0.description.isEmpty }.count <= 770)
+        #expect(crustaceans.filter { !$0.photos.isEmpty }.count >= 870)
+        #expect(db.findSpecies("peacock mantis").first?.scientificName == "Odontodactylus scyllarus")
+        #expect(db.findSpecies("harlequin shrimp").first?.scientificName == "Hymenocera picta")
+        #expect(db.findSpecies("coconut crab").first?.scientificName == "Birgus latro")
+        #expect(db.findSpecies("sally lightfoot").first?.scientificName == "Grapsus grapsus")
+        #expect(db.findSpecies("cleaner shrimp").count >= 4)
+        #expect(db.findSpecies("spiny lobster").count >= 10)
+        #expect(db.category(id: "crustaceans")?.systemImage == "SpeciesCrab")
+        // Catalina: the California spiny lobster is the most reported.
+        let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
+        let list = SpeciesSiteList.make(area: catalinaArea, category: "crustaceans", month: 12, database: db)
+        #expect(list.entries.first?.profile.commonName == "California spiny lobster")
     }
 
     @Test func raysAtDiveSites() throws {
