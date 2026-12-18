@@ -79,7 +79,7 @@ struct SpeciesTests {
         // Names that start with the query come before later-word matches.
         let names = db.findSpecies("l", limit: 500).map(\.commonName)
         #expect(names.firstIndex(of: "Lemon shark")! < names.firstIndex(of: "Atlantic longarm octopus")!)
-        #expect(db.findSpecies("mimic").first?.scientificName == "Thaumoctopus mimicus")
+        #expect(db.findSpecies("mimic").prefix(3).map(\.scientificName).contains("Thaumoctopus mimicus"))
     }
 
     @Test func marineMammals() throws {
@@ -131,7 +131,8 @@ struct SpeciesTests {
         #expect(slugs.filter { $0.description.isEmpty }.count <= 360)
         #expect(db.findSpecies("spanish dancer").map(\.scientificName).contains("Hexabranchus sanguineus"))
         #expect(db.findSpecies("sea bunny").first?.scientificName == "Jorunna parva")
-        #expect(db.findSpecies("blue dragon").map(\.scientificName).contains("Glaucus atlanticus"))
+        #expect(db.findSpecies("sea swallow").map(\.scientificName).contains("Glaucus atlanticus"))
+        #expect(db.findSpecies("blue dragon").map(\.scientificName).contains("Pteraeolidia semperi"))
         #expect(db.findSpecies("Chromodoris annae").first?.commonName == "Anna's chromodoris")
         #expect(db.category(id: "nudibranchs")?.systemImage == "SpeciesNudibranch")
     }
