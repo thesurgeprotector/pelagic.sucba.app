@@ -151,10 +151,13 @@ struct SpeciesTests {
         #expect(db.findSpecies("cleaner shrimp").count >= 4)
         #expect(db.findSpecies("spiny lobster").count >= 10)
         #expect(db.category(id: "crustaceans")?.systemImage == "SpeciesCrab")
-        // Catalina: the California spiny lobster is the most reported.
+        // Catalina in December: striped shore crabs (13 confirmed reports)
+        // edge out California spiny lobsters (12); both make the list.
         let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
         let list = SpeciesSiteList.make(area: catalinaArea, category: "crustaceans", month: 12, database: db)
-        #expect(list.entries.first?.profile.commonName == "California spiny lobster")
+        let names = list.entries.map(\.profile.commonName)
+        #expect(names.first == "Striped shore crab")
+        #expect(names.contains("California spiny lobster"))
     }
 
     @Test func raysAtDiveSites() throws {
