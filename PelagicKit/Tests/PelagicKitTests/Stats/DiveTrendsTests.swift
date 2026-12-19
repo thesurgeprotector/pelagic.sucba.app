@@ -119,8 +119,8 @@ struct DiveTrendsTests {
         let made = [false, false, true, true, true, true]
         let dives = made.enumerated().map { Self.dive(day: $0.offset, stop: $0.element) }
         let trend = try #require(DiveTrends.trend(.safetyStops, dives: dives))
-        #expect(trend.early == 0)
-        #expect(trend.recent == 1)
+        #expect(trend.early < 0.3)
+        #expect(trend.recent > 0.7)
         #expect(trend.isImprovement)
         #expect(trend.points.map(\.value) == [0, 0, 1, 1, 1, 1])
     }

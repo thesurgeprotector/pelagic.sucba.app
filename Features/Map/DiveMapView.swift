@@ -58,15 +58,17 @@ struct DiveMapView: View {
     /// by default, or a continent or ocean). Aimed south of the target so it
     /// sits in the top half, above the list. `fullScreen`: the list is pulled
     /// down, so the globe moves down into the whole screen, a little closer.
-    static func openingCamera(for dives: [DiveLog], start: GlobeStart = .latestDive, fullScreen: Bool = false) -> MapCamera {
+    static func openingCamera(for dives: [DiveLog], start: GlobeStart = .latestDive, fullScreen: Bool = false, day: Bool = false) -> MapCamera {
         let target = start.target(dives: dives)
         let lat = target.latitude, lon = target.longitude
+        // The plain (day) map only turns into a globe from further out.
+        let far = day ? 1.7 : 1.0
         if fullScreen {
             return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 5), longitude: lon),
-                             distance: 12_500_000, heading: 0, pitch: 28)
+                             distance: 12_500_000 * far, heading: 0, pitch: 28)
         }
         return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 12), longitude: lon),
-                         distance: 14_500_000, heading: 0, pitch: 22)
+                         distance: 14_500_000 * far, heading: 0, pitch: 22)
     }
 
     /// Dive spots once each (dives within about 50 km count as one spot).
@@ -156,14 +158,20 @@ struct DiveMapView: View {
             if live {
                 // Pulled down: the globe glides into the full screen; the
                 // dive cards fly it to a dive once swiped.
-                withAnimation(.easeInOut(duration: 0.9)) { position = .camera(Self.openingCamera(for: dives, start: layers.start, fullScreen: true)) }
+                withAnimation(.easeInOut(duration: 0.9)) { position = .camera(Self.openingCamera(for: dives, start: layers.start, fullScreen: true, day: !isSatellite)) }
             } else {
                 selected = nil
-                withAnimation(.easeInOut(duration: 1.0)) { position = .camera(Self.openingCamera(for: dives, start: layers.start)) }
+                withAnimation(.easeInOut(duration: 1.0)) { position = .camera(Self.openingCamera(for: dives, start: layers.start, day: layers.appearance == .day)) }
+            }
+        }
+        .onChange(of: layers.appearance) { _, _ in
+            satellite = nil
+            if !interactive {
+                withAnimation(.easeInOut(duration: 1.0)) { position = .camera(Self.openingCamera(for: dives, start: layers.start, day: layers.appearance == .day)) }
             }
         }
         .onChange(of: layers.start) { _, start in
-            withAnimation(.easeInOut(duration: 1.2)) { position = .camera(Self.openingCamera(for: dives, start: start, fullScreen: interactive)) }
+            withAnimation(.easeInOut(duration: 1.2)) { position = .camera(Self.openingCamera(for: dives, start: start, fullScreen: interactive, day: interactive ? !isSatellite : layers.appearance == .day)) }
         }
         .onChange(of: selected) { _, id in
             if let id, divePins.contains(where: { $0.dive.id == id }), focused != id { focused = id }
@@ -209,13 +217,13 @@ struct DiveMapView: View {
     private func placeCameraOnce() {
         guard !placedCamera else { return }
         placedCamera = true
-        position = .camera(Self.openingCamera(for: dives, start: layers.start))
+        position = .camera(Self.openingCamera(for: dives, start: layers.start, day: layers.appearance == .day))
         // MapKit sometimes skips annotations placed before its first frame;
         // setting the camera again once it has drawn brings them in.
         Task {
             try? await Task.sleep(for: .milliseconds(700))
             guard !interactive else { return }
-            var camera = Self.openingCamera(for: dives, start: layers.start)
+            var camera = Self.openingCamera(for: dives, start: layers.start, day: layers.appearance == .day)
             camera.distance += 1 // a real change, so MapKit redraws
             position = .camera(camera)
         }

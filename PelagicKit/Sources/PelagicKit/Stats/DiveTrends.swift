@@ -5,8 +5,8 @@ import Foundation
 /// stops, dive by dive. Weight is left out (Serge, 2026-12-18: it follows
 /// the suit and gear, not skill). Pure and tested; all values metric.
 ///
-/// A trend compares the average of the earliest third of the dives that have
-/// the measure with the latest third. It needs at least `minimumDives`.
+/// A trend compares the start and the end of the smoothed line through the
+/// dives that have the measure. It needs at least `minimumDives`.
 public enum DiveTrends {
     public enum Metric: String, Sendable, CaseIterable, Identifiable {
         /// Surface air consumption, bar/min. Lower is better.
@@ -30,7 +30,8 @@ public enum DiveTrends {
         public var metric: Metric
         /// One value per dive that has the measure, oldest first.
         public var points: [StatPoint]
-        /// Average of the earliest third and the latest third.
+        /// Where the smoothed trend line starts and ends (`smoothed`), so the
+        /// numbers match the chart.
         public var early: Double
         public var recent: Double
         /// Recent against early, as a fraction: -0.12 is 12 % lower.
@@ -62,18 +63,9 @@ public enum DiveTrends {
             points = sorted.compactMap { dive in value(metric, for: dive).map { StatPoint(date: dive.startTime, value: $0, diveID: dive.id) } }
         }
         guard points.count >= minimumDives else { return nil }
-        let third = max(1, points.count / 3)
-        let early: Double
-        let recent: Double
-        if metric == .safetyStops {
-            // Share of stops among the earliest and latest dives themselves.
-            let first = sorted.prefix(third), last = sorted.suffix(third)
-            early = Double(first.filter(hasSafetyStop).count) / Double(first.count)
-            recent = Double(last.filter(hasSafetyStop).count) / Double(last.count)
-        } else {
-            early = average(points.prefix(third).map(\.value))
-            recent = average(points.suffix(third).map(\.value))
-        }
+        let line = smoothed(points)
+        let early = line.first?.value ?? 0
+        let recent = line.last?.value ?? 0
         let change: Double = early == 0 ? (recent == 0 ? 0 : 1) : (recent - early) / abs(early)
         let better = metric.lowerIsBetter ? change < -steadyBand : change > steadyBand
         return Trend(metric: metric, points: points, early: early, recent: recent, change: change, isImprovement: better)

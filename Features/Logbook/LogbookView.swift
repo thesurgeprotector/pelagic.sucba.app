@@ -32,8 +32,8 @@ struct LogbookView: View {
                 .toolbarBackground(expanded || dives?.isEmpty != false ? .visible : .hidden, for: .navigationBar)
                 // Plain light (or dark) bar over the full list, so the title reads.
                 .toolbarBackground(Color(.systemBackground), for: .navigationBar)
-                // Light title and buttons over the dark globe.
-                .toolbarColorScheme(expanded || dives?.isEmpty != false ? nil : .dark, for: .navigationBar)
+                // Light title and buttons over the night globe.
+                .toolbarColorScheme(expanded || dives?.isEmpty != false || env.preferences.mapLayers.appearance == .day ? nil : .dark, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: .bundled) }
                 .toolbar {

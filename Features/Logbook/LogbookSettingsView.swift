@@ -17,7 +17,7 @@ struct LogbookSettingsView: View {
                     Picker(selection: $preferences.mapLayers.appearance) {
                         ForEach(GlobeAppearance.allCases, id: \.self) { Text($0.title).tag($0) }
                     } label: {
-                        Label("Globe Look", systemImage: "sun.max")
+                        Label("Globe Look", systemImage: preferences.mapLayers.appearance == .night ? "moon.stars" : "sun.max")
                     }
                     Picker(selection: $preferences.mapLayers.start) {
                         ForEach(GlobeStart.allCases, id: \.self) { Text($0.title).tag($0) }
