@@ -255,7 +255,7 @@ struct DivePanel<Header: View, Content: View>: View {
     @ViewBuilder let header: Header
     @ViewBuilder let content: Content
     @State private var drag: CGFloat = 0
-    private static let radius: CGFloat = 24
+    private var radius: CGFloat { 24 }
 
     private func top(_ stop: LogbookView.PanelStop) -> CGFloat {
         switch stop {
@@ -284,8 +284,8 @@ struct DivePanel<Header: View, Content: View>: View {
                 .gesture(dragGesture, including: stop == .full ? .subviews : .all)
         }
         .frame(height: height + bottomInset, alignment: .top)
-        .background(Color(.systemBackground), in: UnevenRoundedRectangle(topLeadingRadius: Self.radius, topTrailingRadius: Self.radius, style: .continuous))
-        .clipShape(UnevenRoundedRectangle(topLeadingRadius: Self.radius, topTrailingRadius: Self.radius, style: .continuous))
+        .background(Color(.systemBackground), in: UnevenRoundedRectangle(topLeadingRadius: radius, topTrailingRadius: radius, style: .continuous))
+        .clipShape(UnevenRoundedRectangle(topLeadingRadius: radius, topTrailingRadius: radius, style: .continuous))
         .shadow(color: .black.opacity(0.15), radius: 14, y: -1)
         .offset(y: offset)
         .sensoryFeedback(.impact(weight: .light), trigger: stop)

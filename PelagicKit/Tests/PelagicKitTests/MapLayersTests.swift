@@ -239,13 +239,13 @@ struct MapViewportTests {
     }
 
     @Test func latestDiveStartUsesTheNewestPastDiveWithAPin() {
-        var old = reef
+        var old = SampleDives.all[0]
         old.startTime = Date(timeIntervalSince1970: 1_000_000)
         old.location.coordinate = Coordinate(latitude: 10, longitude: 20)
-        var newer = jetty
+        var newer = SampleDives.all[2]
         newer.startTime = Date(timeIntervalSince1970: 2_000_000)
         newer.location.coordinate = Coordinate(latitude: -5, longitude: 30)
-        var planned = reefAgain
+        var planned = SampleDives.all[1]
         planned.startTime = Date().addingTimeInterval(86_400 * 30)
         planned.location.coordinate = Coordinate(latitude: 60, longitude: 60)
         #expect(GlobeStart.latestDive.target(dives: [old, planned, newer]) == Coordinate(latitude: -5, longitude: 30))
@@ -256,10 +256,10 @@ struct MapViewportTests {
 
     @Test func pinKindsColourLogbookListAndPlannedDives() {
         let list = MapList(name: "Night", tags: ["x"], color: .indigo)
-        var future = reef
+        var future = SampleDives.all[0]
         future.startTime = Date().addingTimeInterval(3_600)
-        #expect(MapLayers.DivePin(dive: jetty, list: nil).kind() == .logbook)
-        #expect(MapLayers.DivePin(dive: jetty, list: list).kind() == .list(.indigo))
+        #expect(MapLayers.DivePin(dive: SampleDives.all[2], list: nil).kind() == .logbook)
+        #expect(MapLayers.DivePin(dive: SampleDives.all[2], list: list).kind() == .list(.indigo))
         #expect(MapLayers.DivePin(dive: future, list: list).kind() == .planned)
     }
 }
