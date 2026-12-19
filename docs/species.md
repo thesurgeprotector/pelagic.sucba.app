@@ -82,3 +82,7 @@ The bundled list carries month reports only for its own places: Catalina and eve
 ## Crabs, lobsters and shrimp (2026-12-18)
 
 1,219 species in category `crustaceans` (own icon, asset `SpeciesCrab`), from two pulls merged into `site-reports/crustaceans.json`: `decapoda` (crabs, lobsters, shrimp, hermit crabs) and `stomatopoda` (mantis shrimp). Photos were checked by hand from contact sheets (up to 5 candidates each): animals in hands, nets, traps, buckets, dishes and tanks, market and catch shots, molts, dead and beached animals, and specimen shots are left out, so 343 have no photo yet (the American lobster among them: every candidate was held or caught). 767 have no English Wikipedia description and 1,170 have no IUCN status. `Species.json` is now about 43 MB; it loads in the background at launch.
+
+## Sea stars, urchins and sea cucumbers (2026-12-19)
+
+555 species in category `echinoderms` (own icon, asset `SpeciesStar`), from one pull (`echinodermata`: sea stars, brittle and basket stars, feather stars, urchins, sand dollars, sea cucumbers) in `site-reports/echinoderms.json`. Photos were checked by hand from contact sheets: animals in hands, tanks and dishes, empty tests (bare sand dollar and urchin skeletons), beached and dead animals, and specimen shots are left out, so 119 have no photo yet (most are sand dollars and heart urchins, whose free photos are nearly all empty tests). 221 have no description. Common names that iNaturalist lower-cases were fixed by hand where they hold a place name (Red Sea, Western Indian Ocean, Galápagos).

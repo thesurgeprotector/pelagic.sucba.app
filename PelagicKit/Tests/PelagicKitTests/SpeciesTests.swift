@@ -15,7 +15,7 @@ struct SpeciesTests {
 
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 3122)
+        #expect(loaded.species.count == 3677)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
@@ -25,6 +25,7 @@ struct SpeciesTests {
         #expect(loaded.species.filter { $0.category == "eels" }.count == 149)
         #expect(loaded.species.filter { $0.category == "nudibranchs" }.count == 1272)
         #expect(loaded.species.filter { $0.category == "crustaceans" }.count == 1219)
+        #expect(loaded.species.filter { $0.category == "echinoderms" }.count == 555)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
@@ -43,7 +44,7 @@ struct SpeciesTests {
             // article or no IUCN status under their current name yet: they
             // show none rather than a guess. Sharks and turtles have both.
             // Jellyfish are rarely assessed by the IUCN, so most have no status.
-            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans"].contains(profile.category) {
+            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans", "echinoderms"].contains(profile.category) {
                 #expect(profile.iucn != nil)
                 #expect(!profile.description.isEmpty)
             }
@@ -160,6 +161,18 @@ struct SpeciesTests {
         #expect(names.contains("California spiny lobster"))
     }
 
+    @Test func seaStarsUrchinsAndCucumbers() {
+        let echinoderms = db.species.filter { $0.category == "echinoderms" }
+        #expect(echinoderms.filter { $0.description.isEmpty }.count <= 225)
+        #expect(echinoderms.filter { !$0.photos.isEmpty }.count >= 430)
+        #expect(db.findSpecies("bat star").first?.scientificName == "Patiria miniata")
+        #expect(db.findSpecies("sunflower sea star").first?.scientificName == "Pycnopodia helianthoides")
+        #expect(db.findSpecies("crown-of-thorns").count >= 4)
+        #expect(db.findSpecies("sand dollar").count >= 4)
+        #expect(db.findSpecies("Red Sea fire urchin").first?.scientificName == "Asthenosoma marisrubri")
+        #expect(db.category(id: "echinoderms")?.systemImage == "SpeciesStar")
+    }
+
     @Test func raysAtDiveSites() throws {
         // Catalina in December: Haller's round ray is the most reported.
         let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
@@ -201,7 +214,7 @@ struct SpeciesTests {
         // Common names starting "l" come before Latin-only matches
         // ("Lamna ditropis" is the salmon shark).
         let names = db.findSpecies("l", limit: 500).map(\.commonName)
-        #expect(Array(names.prefix(3)) == ["Laced moray", "Lady godiva", "Laguna aeolid"])
+        #expect(Array(names.prefix(3)) == ["Laced moray", "Lady godiva", "Lagoon brittle star"])
         #expect(names.contains("Salmon shark"))
         #expect(names.firstIndex(of: "Salmon shark")! > names.firstIndex(of: "Lemon shark")!)
     }
