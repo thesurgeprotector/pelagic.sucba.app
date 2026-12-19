@@ -133,6 +133,12 @@ struct ShopSearchSheet: View {
                     }
                 }
                 if !typed.isEmpty {
+                    // First, so it's reachable with the keyboard up.
+                    Section {
+                        Button("Use “\(typed)”", systemImage: "character.cursor.ibeam") { pick(DiveShop(name: typed)) }
+                    } footer: {
+                        Text("Saves the name without a map pin.")
+                    }
                     Section {
                         if results.isEmpty {
                             if isSearching {
@@ -145,11 +151,6 @@ struct ShopSearchSheet: View {
                         ForEach(results) { shop in row(shop) }
                     } header: {
                         Text("On the Map")
-                    }
-                    Section {
-                        Button("Use “\(typed)”", systemImage: "character.cursor.ibeam") { pick(DiveShop(name: typed)) }
-                    } footer: {
-                        Text("Saves the name without a map pin.")
                     }
                 }
             }

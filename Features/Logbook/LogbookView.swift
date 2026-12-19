@@ -150,7 +150,7 @@ struct LogbookView: View {
             ZStack(alignment: .top) {
                 // Movable whenever it shows (Serge, 2026-12-18). It never
                 // depends on the drag, so dragging doesn't redraw it.
-                DiveMapView(dives: dives, interactive: stop != .full, focused: $focused, bottomInset: bottom,
+                DiveMapView(dives: dives, interactive: stop != .full, focused: $focused, bottomInset: bottom, topInset: status,
                             openDive: { path.append($0) }, openSite: { path.append($0) },
                             openSettings: { showingSettings = true },
                             siteSelectionChanged: siteSelectionChanged)
@@ -420,7 +420,9 @@ struct PanelReveal: ViewModifier, Animatable {
         let shown = min(1, max(0, 1 - y / half))
         switch effect {
         case .fade:
-            content.opacity(shown)
+            // Grows down from under the title as the list makes room, so
+            // the first dive never overlaps it on the way.
+            content.opacity(shown).scaleEffect(x: 1, y: max(0.001, shown), anchor: .top)
         case .lift(let slot):
             content.offset(y: -(1 - shown) * slot)
         case .fadeOutBelowPeek:

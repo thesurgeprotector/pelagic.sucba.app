@@ -123,7 +123,8 @@ private struct StatsPage: View {
             PeriodPicker(periods: DiveStats.periods(for: allDives), selection: $period)
                 .contentMargins(.horizontal, 16, for: .scrollContent)
                 .padding(.vertical, 8)
-                .background(.bar)
+                // Only behind the tabs themselves, never over the big title.
+                .background(.bar, ignoresSafeAreaEdges: [])
                 .overlay(alignment: .bottom) { Divider() }
         }
         .background(Color(.systemGroupedBackground))

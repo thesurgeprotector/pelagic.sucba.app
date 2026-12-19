@@ -19,6 +19,8 @@ struct DiveMapView: View {
     @Binding var focused: UUID?
     /// The tab bar's height, so the site card stays above it.
     var bottomInset: CGFloat = 0
+    /// The status bar's height, when the map is laid out under it.
+    var topInset: CGFloat = 0
     let openDive: (UUID) -> Void
     let openSite: (RegistrySite) -> Void
     /// Opens the Dive Log settings from the gear in the top-left corner.
@@ -139,6 +141,7 @@ struct DiveMapView: View {
                 // A rounded pill in Liquid Glass (Serge, 2026-12-19).
                 .glassPill()
                 .padding()
+                .padding(.top, topInset)
                 .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .topTrailing)))
             }
         }
@@ -152,6 +155,7 @@ struct DiveMapView: View {
                     .frame(width: 48, height: 48)
                     .glassPill()
                     .padding()
+                    .padding(.top, topInset)
                     .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .topLeading)))
             }
         }
