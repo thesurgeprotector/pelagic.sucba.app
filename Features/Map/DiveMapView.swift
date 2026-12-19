@@ -21,6 +21,11 @@ struct DiveMapView: View {
     var bottomInset: CGFloat = 0
     let openDive: (UUID) -> Void
     let openSite: (RegistrySite) -> Void
+    /// Opens the Dive Log settings from the gear in the top-left corner.
+    var openSettings: (() -> Void)? = nil
+    /// A dive site was tapped (true) or let go (false), so the Dive Log
+    /// can slide away while its card shows (Serge, 2026-12-19).
+    var siteSelectionChanged: (Bool) -> Void = { _ in }
 
     @State private var selected: UUID?
     /// Satellite (true, the default) or the plain map.
@@ -29,7 +34,6 @@ struct DiveMapView: View {
     @State private var showingSettings = false
     /// The camera is placed once; after that it stays where the diver left it.
     @State private var placedCamera = false
-    @State private var location = LocationAccess()
 
     private var layers: MapLayers { env.preferences.mapLayers }
     /// Dive sites show only on the live globe; the still one shows your dives.
@@ -126,8 +130,6 @@ struct DiveMapView: View {
                     Button("Map Settings", systemImage: "square.3.layers.3d") { showingSettings = true }
                     Divider().frame(width: 24)
                     Button(isSatellite ? "Map" : "Satellite", systemImage: isSatellite ? "map" : "globe.americas") { satellite = !isSatellite }
-                    Divider().frame(width: 24)
-                    Button("Current Location", systemImage: location.isDenied ? "location.slash" : "location") { goToCurrentLocation() }
                 }
                 .labelStyle(.iconOnly)
                 .font(.title3)
@@ -140,13 +142,30 @@ struct DiveMapView: View {
                 .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .topTrailing)))
             }
         }
+        // Settings on its own round glass button, top left (Serge, 2026-12-19).
+        .overlay(alignment: .topLeading) {
+            if interactive, let openSettings {
+                Button("Settings", systemImage: "gearshape", action: openSettings)
+                    .labelStyle(.iconOnly)
+                    .font(.title3)
+                    .buttonStyle(.plain)
+                    .frame(width: 48, height: 48)
+                    .glassPill()
+                    .padding()
+                    .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .topLeading)))
+            }
+        }
+        // The tapped site's card sits in the bottom third; the Dive Log has
+        // slid out of the way for it.
         .overlay(alignment: .bottom) {
-            if interactive, let id = selected, let site = sitePins.first(where: { $0.id == id }) {
+            if interactive, let site = selectedSite {
                 SelectedSiteBar(site: site) { openSite(site) }
                     .padding()
-                    .padding(.bottom, bottomInset)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
+        }
+        .onChange(of: selectedSite?.id) { old, new in
+            if (old == nil) != (new == nil) { siteSelectionChanged(new != nil) }
         }
         .animation(.snappy, value: selected)
         .animation(.snappy, value: interactive)
@@ -163,14 +182,6 @@ struct DiveMapView: View {
             if let id, divePins.contains(where: { $0.dive.id == id }), focused != id { focused = id }
         }
         .sheet(isPresented: $showingSettings) { MapSettingsView(registry: registry) }
-        .alert("Location is off", isPresented: $location.showDeniedAlert) {
-            Button("Open Settings") {
-                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("To see where you are on the map, allow location access in Settings.")
-        }
     }
 
     /// Flies to a dive, inclined, closer than the opening view.
@@ -183,13 +194,12 @@ struct DiveMapView: View {
         }
     }
 
-    private func goToCurrentLocation() {
-        location.request {
-            withAnimation { position = .userLocation(fallback: position) }
-        }
-    }
-
     private var isSatellite: Bool { satellite ?? true }
+
+    private var selectedSite: RegistrySite? {
+        guard interactive, let selected else { return nil }
+        return sitePins.first { $0.id == selected }
+    }
 
     /// The satellite globe (Serge, 2026-12-19: back to the globe). Covered
     /// by the full list it's plain imagery; otherwise satellite with labels,

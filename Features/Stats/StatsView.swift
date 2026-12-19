@@ -19,6 +19,10 @@ struct StatsView: View {
         NavigationStack(path: $path) {
             content
                 .navigationTitle("Stats")
+                // Locked while scrolling (Serge, 2026-12-19): a fixed bar
+                // with the profile button, the year tabs pinned under it.
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbarBackground(.visible, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .toolbar { ToolbarItem(placement: .topBarTrailing) { ProfileButton() } }
         }
@@ -77,7 +81,6 @@ private struct StatsPage: View {
         let stats = DiveStats(dives: allDives, period: period)
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                PeriodPicker(periods: DiveStats.periods(for: allDives), selection: $period)
                 PassportHeroCard(stats: stats, diverName: diverName, units: units)
                 StatsStampsCard(stamps: stamps)
                 if stats.diveCount == 0 {
@@ -116,6 +119,13 @@ private struct StatsPage: View {
                 }
             }
             .padding()
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            PeriodPicker(periods: DiveStats.periods(for: allDives), selection: $period)
+                .contentMargins(.horizontal, 16, for: .scrollContent)
+                .padding(.vertical, 8)
+                .background(.bar)
+                .overlay(alignment: .bottom) { Divider() }
         }
         .background(Color(.systemGroupedBackground))
     }

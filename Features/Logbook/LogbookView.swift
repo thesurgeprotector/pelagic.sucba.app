@@ -23,6 +23,8 @@ struct LogbookView: View {
     @State private var showingConnect = false
     @State private var showingImport = false
     @State private var showingSettings = false
+    @State private var tabBarInset: CGFloat = 0
+    @State private var stopBeforeSite = PanelStop.half
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -109,31 +111,59 @@ struct LogbookView: View {
         }
     }
 
-    /// The panel's three stops.
-    enum PanelStop { case peek, half, full }
+    /// The panel's three stops, plus hidden: slid right off the screen
+    /// while a tapped dive site's card shows (Serge, 2026-12-19).
+    enum PanelStop { case hidden, peek, half, full }
     /// Share of the screen the sheet keeps when pulled down: Flighty's
     /// bottom third, the same list pushed down (Serge, 2026-12-19).
     static let peekShare: CGFloat = 0.3
-    static let settle = Animation.interpolatingSpring(duration: 0.55, bounce: 0)
+    /// Water, not a click: a long, bounce-free settle (Serge, 2026-12-19).
+    static let settle = Animation.interpolatingSpring(duration: 0.6, bounce: 0)
 
     private func home(_ dives: [DiveLog]) -> some View {
         let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
         let shown = DiveSearch.filter(dives, query: query)
         return GeometryReader { proxy in
+            // Measured down to the screen's bottom edge and with the tab
+            // bar's height held steady, so the tab bar hiding on a dive page
+            // and coming back on the way out never resizes the globe or the
+            // sheet mid-slide (the lag on Back, 2026-12-19).
+            let bottom = max(proxy.safeAreaInsets.bottom, tabBarInset)
+            let height = proxy.size.height - bottom
             ZStack(alignment: .top) {
-                // Movable whenever it shows, half or full (Serge, 2026-12-18).
-                // It never depends on the drag, so dragging doesn't redraw it.
-                DiveMapView(dives: dives, interactive: stop != .full, focused: $focused, bottomInset: proxy.size.height * Self.peekShare,
-                            openDive: { path.append($0) }, openSite: { path.append($0) })
+                // Movable whenever it shows (Serge, 2026-12-18). It never
+                // depends on the drag, so dragging doesn't redraw it.
+                DiveMapView(dives: dives, interactive: stop != .full, focused: $focused,
+                            openDive: { path.append($0) }, openSite: { path.append($0) },
+                            openSettings: { showingSettings = true },
+                            siteSelectionChanged: siteSelectionChanged)
+                    .padding(.bottom, bottom)
                     .allowsHitTesting(stop != .full)
-                DivePanel(stop: $stop, height: proxy.size.height, bottomInset: proxy.safeAreaInsets.bottom,
+                DivePanel(stop: $stop, height: height, bottomInset: bottom,
                           onStopChange: { if $0 != .full { searchFocused = false } }) {
                     panelHeader(count: dives.count)
                 } content: {
                     // The same list at every stop, just pushed down (Serge,
                     // 2026-12-19): nothing hides or changes shape.
-                    list(shown, duplicates: duplicates, bottomInset: proxy.safeAreaInsets.bottom)
+                    list(shown, duplicates: duplicates, bottomInset: bottom)
                 }
+            }
+            .onChange(of: proxy.safeAreaInsets.bottom, initial: true) { _, inset in
+                if inset > tabBarInset { tabBarInset = inset }
+            }
+        }
+        .ignoresSafeArea(.container, edges: .bottom)
+    }
+
+    /// Tapping a dive site slides the Dive Log off the bottom so the site's
+    /// card has the lower third; letting it go brings the log back.
+    private func siteSelectionChanged(_ selected: Bool) {
+        withAnimation(Self.settle) {
+            if selected {
+                if stop != .hidden { stopBeforeSite = stop }
+                stop = .hidden
+            } else if stop == .hidden {
+                stop = stopBeforeSite
             }
         }
     }
@@ -151,12 +181,12 @@ struct LogbookView: View {
                     NavigationLink(value: dive.id) {
                         DiveRow(dive: dive, number: numbers[dive.id], isDuplicateNumber: numbers[dive.id].map(duplicates.contains) ?? false, units: env.preferences.units)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.horizontal, 16)
+                            .padding(.horizontal, 24)
                             .padding(.vertical, 10)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    Divider().padding(.leading, 72)
+                    Divider().padding(.leading, 80)
                 }
             }
         }
@@ -196,11 +226,16 @@ struct LogbookView: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                Button { showingSettings = true } label: {
-                    Image(systemName: "gearshape").sheetCircle()
+                // Over the globe the gear has its own glass button in the
+                // map's top-left corner; with the list full screen it's here.
+                if expanded {
+                    Button { showingSettings = true } label: {
+                        Image(systemName: "gearshape").sheetCircle()
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text("Settings"))
+                    .transition(.opacity)
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text("Settings"))
                 Menu { addMenu } label: {
                     Image(systemName: "plus").sheetCircle()
                 }
@@ -226,7 +261,7 @@ struct LogbookView: View {
                 .transition(.opacity)
             }
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal, 24)
         .padding(.top, 22)
         .padding(.bottom, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -264,28 +299,25 @@ struct DivePanel<Header: View, Content: View>: View {
     var onStopChange: (LogbookView.PanelStop) -> Void = { _ in }
     @ViewBuilder let header: Header
     @ViewBuilder let content: Content
-    @State private var drag: CGFloat = 0
-    /// Flighty's big round corners.
-    private var radius: CGFloat { 38 }
+    /// The finger's pull lives outside this view's state: only the small
+    /// offset modifier reads it, so a drag frame moves one layer and
+    /// never re-evaluates the header or the list.
+    @State private var pull = PanelPull()
 
     private func top(_ stop: LogbookView.PanelStop) -> CGFloat {
         switch stop {
         case .full: 0
         case .half: height * 0.5
         case .peek: height * (1 - LogbookView.peekShare)
+        case .hidden: height + bottomInset + 40
         }
     }
 
-    /// Past the first or last stop the sheet resists, like a scroll view.
-    private var offset: CGFloat {
-        let raw = top(stop) + drag
-        let lowest = top(.peek)
-        if raw < 0 { return raw / 3 }
-        if raw > lowest { return lowest + (raw - lowest) / 3 }
-        return raw
-    }
-
     var body: some View {
+        // Over the globe the sheet floats a little in from the edges; full
+        // screen it runs edge to edge. The inset is drawn by the shape, not
+        // by padding, so going full screen never lays the list out again.
+        let shape = PanelShape(inset: stop == .full ? 0 : 10, radius: 38)
         VStack(spacing: 0) {
             header
                 .contentShape(Rectangle())
@@ -295,40 +327,78 @@ struct DivePanel<Header: View, Content: View>: View {
                 .gesture(dragGesture, including: stop == .full ? .subviews : .all)
         }
         .frame(height: height + bottomInset, alignment: .top)
-        // Over the globe the sheet floats a little in from the edges; full
-        // screen it runs edge to edge.
-        .background(Color(.systemBackground), in: UnevenRoundedRectangle(topLeadingRadius: radius, topTrailingRadius: radius, style: .continuous))
-        .clipShape(UnevenRoundedRectangle(topLeadingRadius: radius, topTrailingRadius: radius, style: .continuous))
-        .shadow(color: .black.opacity(0.15), radius: 14, y: -1)
-        .padding(.horizontal, stop == .full ? 0 : 10)
-        .offset(y: offset)
+        .clipShape(shape)
+        // The shadow belongs to the sheet's shape alone, so it is drawn
+        // once rather than traced around every row each frame.
+        .background {
+            shape.fill(Color(.systemBackground))
+                .shadow(color: .black.opacity(0.15), radius: 14, y: -1)
+        }
+        .modifier(PanelOffset(pull: pull, base: top(stop), lowest: top(.peek)))
     }
 
     private var dragGesture: some Gesture {
-        DragGesture(minimumDistance: 6, coordinateSpace: .global)
+        DragGesture(minimumDistance: 4, coordinateSpace: .global)
             .onChanged { value in
-                drag = value.translation.height
+                pull.y = value.translation.height
             }
             .onEnded { value in
                 // Where the finger's momentum would carry the sheet, then
-                // the stop nearest that point: a gentle push settles back,
-                // a real throw sails past the middle (Serge 12-19: less
-                // eager to snap to half).
+                // the stop nearest that point: a gentle push drifts back, a
+                // real throw sails on past the middle.
                 let velocity = value.velocity.height
-                let thrown = top(stop) + value.translation.height + velocity * 0.18
+                let here = top(stop) + value.translation.height
+                let thrown = here + velocity * 0.2
                 let next = [LogbookView.PanelStop.full, .half, .peek].min {
                     abs(top($0) - thrown) < abs(top($1) - thrown)
                 } ?? stop
-                // Carry the finger's speed into a spring with no bounce, so
-                // the sheet glides to rest instead of clicking into place.
-                let distance = top(next) - offset
+                // Hand the finger's speed to a bounce-free spring, so the
+                // sheet keeps moving as it was and eases to rest.
+                let distance = top(next) - here
                 let relative = abs(distance) > 1 ? velocity / distance : 0
-                withAnimation(.interpolatingSpring(duration: 0.55, bounce: 0, initialVelocity: max(-8, min(8, relative)))) {
+                withAnimation(.interpolatingSpring(duration: 0.6, bounce: 0, initialVelocity: max(-20, min(20, relative)))) {
                     stop = next
-                    drag = 0
+                    pull.y = 0
                 }
                 onStopChange(next)
             }
+    }
+}
+
+/// The live drag distance, observed only by `PanelOffset`.
+@MainActor @Observable
+final class PanelPull {
+    var y: CGFloat = 0
+}
+
+/// Moves the sheet: its stop plus the finger's pull, resisting like a
+/// scroll view past the top and bottom stops.
+private struct PanelOffset: ViewModifier {
+    let pull: PanelPull
+    let base: CGFloat
+    let lowest: CGFloat
+
+    func body(content: Content) -> some View {
+        let raw = base + pull.y
+        let y = raw < 0 ? raw / 3 : (raw > lowest && base <= lowest ? lowest + (raw - lowest) / 3 : raw)
+        content.offset(y: y)
+    }
+}
+
+/// The sheet's outline: big round top corners, inset from the sides over
+/// the globe. Animatable, so the inset slides instead of re-laying out.
+private struct PanelShape: Shape {
+    var inset: CGFloat
+    var radius: CGFloat
+
+    var animatableData: CGFloat {
+        get { inset }
+        set { inset = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        UnevenRoundedRectangle(topLeadingRadius: radius, topTrailingRadius: radius, style: .continuous)
+            .path(in: rect.insetBy(dx: inset, dy: 0))
     }
 }
 
