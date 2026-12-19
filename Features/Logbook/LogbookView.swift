@@ -23,7 +23,6 @@ struct LogbookView: View {
     @State private var showingConnect = false
     @State private var showingImport = false
     @State private var showingSettings = false
-    @State private var tabBarInset: CGFloat = 0
     @State private var stopBeforeSite = PanelStop.half
 
     var body: some View {
@@ -124,12 +123,10 @@ struct LogbookView: View {
         let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
         let shown = DiveSearch.filter(dives, query: query)
         return GeometryReader { proxy in
-            // Measured down to the screen's bottom edge and with the tab
-            // bar's height held steady, so the tab bar hiding on a dive page
-            // and coming back on the way out never resizes the globe or the
-            // sheet mid-slide (the lag on Back, 2026-12-19).
-            let bottom = max(proxy.safeAreaInsets.bottom, tabBarInset)
-            let height = proxy.size.height - bottom
+            // The tab bar stays up on dive pages, so this never changes
+            // size while a page slides in or out (the lag on Back, 2026-12-19).
+            let bottom = proxy.safeAreaInsets.bottom
+            let height = proxy.size.height
             ZStack(alignment: .top) {
                 // Movable whenever it shows (Serge, 2026-12-18). It never
                 // depends on the drag, so dragging doesn't redraw it.
@@ -137,7 +134,6 @@ struct LogbookView: View {
                             openDive: { path.append($0) }, openSite: { path.append($0) },
                             openSettings: { showingSettings = true },
                             siteSelectionChanged: siteSelectionChanged)
-                    .padding(.bottom, bottom)
                     .allowsHitTesting(stop != .full)
                 DivePanel(stop: $stop, height: height, bottomInset: bottom,
                           onStopChange: { if $0 != .full { searchFocused = false } }) {
@@ -148,11 +144,7 @@ struct LogbookView: View {
                     list(shown, duplicates: duplicates, bottomInset: bottom)
                 }
             }
-            .onChange(of: proxy.safeAreaInsets.bottom, initial: true) { _, inset in
-                if inset > tabBarInset { tabBarInset = inset }
-            }
         }
-        .ignoresSafeArea(.container, edges: .bottom)
     }
 
     /// Tapping a dive site slides the Dive Log off the bottom so the site's
@@ -303,6 +295,9 @@ struct DivePanel<Header: View, Content: View>: View {
     /// offset modifier reads it, so a drag frame moves one layer and
     /// never re-evaluates the header or the list.
     @State private var pull = PanelPull()
+    /// True while the sheet glides to a stop: a touch on the list then
+    /// catches or flicks the sheet and never opens a dive by accident.
+    @State private var settling = false
 
     private func top(_ stop: LogbookView.PanelStop) -> CGFloat {
         switch stop {
@@ -325,6 +320,11 @@ struct DivePanel<Header: View, Content: View>: View {
             content
                 .frame(maxHeight: .infinity, alignment: .top)
                 .gesture(dragGesture, including: stop == .full ? .subviews : .all)
+                .overlay {
+                    if settling {
+                        Color.clear.contentShape(Rectangle()).gesture(dragGesture)
+                    }
+                }
         }
         .frame(height: height + bottomInset, alignment: .top)
         .clipShape(shape)
@@ -356,9 +356,12 @@ struct DivePanel<Header: View, Content: View>: View {
                 // sheet keeps moving as it was and eases to rest.
                 let distance = top(next) - here
                 let relative = abs(distance) > 1 ? velocity / distance : 0
+                settling = true
                 withAnimation(.interpolatingSpring(duration: 0.6, bounce: 0, initialVelocity: max(-20, min(20, relative)))) {
                     stop = next
                     pull.y = 0
+                } completion: {
+                    settling = false
                 }
                 onStopChange(next)
             }

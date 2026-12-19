@@ -129,7 +129,8 @@ private struct DivePage: View {
             showsAllCards = true
         }
         .scrollDismissesKeyboard(.interactively)
-        .toolbar(.hidden, for: .tabBar)
+        // The tab bar stays, so going back never re-lays out the Dive Log
+        // under the slide (Serge, 2026-12-19: Back must be immediate).
         .background(Color(.systemGroupedBackground))
         .ignoresSafeArea(edges: .top)
         // Its own state, so passing the hero redraws only the bar, not
