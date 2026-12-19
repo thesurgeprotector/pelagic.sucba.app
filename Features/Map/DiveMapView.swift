@@ -158,17 +158,20 @@ struct DiveMapView: View {
         // The tapped site's card sits in the bottom third; the Dive Log has
         // slid out of the way for it.
         .overlay(alignment: .bottom) {
-            if interactive, let site = selectedSite {
-                SelectedSiteBar(site: site) { openSite(site) }
-                    .padding()
-                    // The map runs under the tab bar; keep the card above it.
-                    .padding(.bottom, bottomInset)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            Group {
+                if let site = selectedSite {
+                    SelectedSiteBar(site: site) { openSite(site) }
+                } else if let pin = selectedDivePin {
+                    SelectedDiveBar(dive: pin.dive, list: pin.list) { openDive(pin.dive.id) }
+                }
             }
+            .padding()
+            // The map runs under the tab bar, and the Dive Log rests just
+            // behind it; the card sits right above both.
+            .padding(.bottom, bottomInset)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
         }
-        .onChange(of: selectedSite?.id) { old, new in
-            if (old == nil) != (new == nil) { siteSelectionChanged(new != nil) }
-        }
+        .onChange(of: hasSelectionCard) { _, shown in siteSelectionChanged(shown) }
         .animation(.snappy, value: selected)
         .animation(.snappy, value: interactive)
         // The globe only flies while it is live (list pulled down); the
@@ -197,6 +200,13 @@ struct DiveMapView: View {
     }
 
     private var isSatellite: Bool { satellite ?? true }
+
+    private var selectedDivePin: MapLayers.DivePin? {
+        guard interactive, let selected else { return nil }
+        return divePins.first { $0.dive.id == selected }
+    }
+
+    private var hasSelectionCard: Bool { selectedSite != nil || selectedDivePin != nil }
 
     private var selectedSite: RegistrySite? {
         guard interactive, let selected else { return nil }

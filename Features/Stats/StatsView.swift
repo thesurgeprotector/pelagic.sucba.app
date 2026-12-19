@@ -19,9 +19,8 @@ struct StatsView: View {
         NavigationStack(path: $path) {
             content
                 .navigationTitle("Stats")
-                // Locked while scrolling (Serge, 2026-12-19): a fixed bar
-                // with the profile button, the year tabs pinned under it.
-                .navigationBarTitleDisplayMode(.inline)
+                // The big title stays (Serge, 2026-12-19); the year tabs are
+                // pinned under the bar while the cards scroll.
                 .toolbarBackground(.visible, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .toolbar { ToolbarItem(placement: .topBarTrailing) { ProfileButton() } }
