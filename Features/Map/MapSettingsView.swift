@@ -34,11 +34,6 @@ struct MapSettingsView: View {
                 }
 
                 Section {
-                    Picker(selection: layers.appearance) {
-                        ForEach(GlobeAppearance.allCases, id: \.self) { Text($0.title).tag($0) }
-                    } label: {
-                        Label("Look", systemImage: "sun.max")
-                    }
                     Picker(selection: layers.start) {
                         ForEach(GlobeStart.allCases, id: \.self) { Text($0.title).tag($0) }
                     } label: {

@@ -111,8 +111,8 @@ struct LogbookView: View {
 
     /// The panel's three stops.
     enum PanelStop { case peek, half, full }
-    /// Share of the screen the sheet keeps when pulled down: the title and
-    /// one dive card, Flighty's bottom third (Serge, 2026-12-19).
+    /// Share of the screen the sheet keeps when pulled down: Flighty's
+    /// bottom third, the same list pushed down (Serge, 2026-12-19).
     static let peekShare: CGFloat = 0.3
     static let settle = Animation.interpolatingSpring(duration: 0.42, bounce: 0.12)
 
@@ -123,29 +123,18 @@ struct LogbookView: View {
             ZStack(alignment: .top) {
                 // Movable whenever it shows, half or full (Serge, 2026-12-18).
                 // It never depends on the drag, so dragging doesn't redraw it.
-                DiveMapView(dives: dives, interactive: stop == .peek, focused: $focused, bottomInset: proxy.size.height * Self.peekShare,
+                DiveMapView(dives: dives, interactive: stop != .full, focused: $focused, bottomInset: proxy.size.height * Self.peekShare,
                             openDive: { path.append($0) }, openSite: { path.append($0) })
                     .allowsHitTesting(stop != .full)
                 DivePanel(stop: $stop, height: proxy.size.height, bottomInset: proxy.safeAreaInsets.bottom,
                           onStopChange: { if $0 != .full { searchFocused = false } }) {
                     panelHeader(count: dives.count)
                 } content: {
-                    ZStack(alignment: .top) {
-                        // The list stays laid out under the card, so nothing
-                        // rebuilds mid-slide.
-                        list(shown, duplicates: duplicates, bottomInset: proxy.safeAreaInsets.bottom)
-                            .opacity(stop == .peek ? 0 : 1)
-                            .allowsHitTesting(stop != .peek)
-                        if stop == .peek {
-                            DiveCardPager(dives: dives, focused: $focused) { path.append($0) }
-                                .padding(.horizontal, 16)
-                                .padding(.top, 4)
-                                .transition(.opacity)
-                        }
-                    }
+                    // The same list at every stop, just pushed down (Serge,
+                    // 2026-12-19): nothing hides or changes shape.
+                    list(shown, duplicates: duplicates, bottomInset: proxy.safeAreaInsets.bottom)
                 }
             }
-            .onAppear { if focused == nil { focused = dives.first?.id } }
         }
     }
 

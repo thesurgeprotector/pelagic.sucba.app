@@ -23,7 +23,7 @@ struct DiveMapView: View {
     let openSite: (RegistrySite) -> Void
 
     @State private var selected: UUID?
-    /// Satellite (true) or the plain map; starts from the Globe Look.
+    /// Satellite (true, the default) or the plain map.
     @State private var satellite: Bool?
     @State private var position: MapCameraPosition = .automatic
     @State private var showingSettings = false
@@ -58,12 +58,10 @@ struct DiveMapView: View {
     /// by default, or a continent or ocean). Aimed south of the target so it
     /// sits in the top half, above the list. `fullScreen`: the list is pulled
     /// down, so the globe moves down into the whole screen, a little closer.
-    static func openingCamera(for dives: [DiveLog], start: GlobeStart = .latestDive, fullScreen: Bool = false, day: Bool = false) -> MapCamera {
+    static func openingCamera(for dives: [DiveLog], start: GlobeStart = .latestDive, fullScreen: Bool = false) -> MapCamera {
         let target = start.target(dives: dives)
         let lat = target.latitude, lon = target.longitude
-        // MapKit draws the plain (day) map flat at every zoom, so it can
-        // come in closer than the globe.
-        let far = day ? 0.8 : 1.0
+        let far = 1.0
         if fullScreen {
             return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 5), longitude: lon),
                              distance: 12_500_000 * far, heading: 0, pitch: 28)
@@ -119,8 +117,6 @@ struct DiveMapView: View {
         // imagery, which MapKit lights with the real day and night.
         .mapStyle(style)
         .mapControls {}
-        // Day by default, or the night look (Map Settings).
-        .environment(\.colorScheme, layers.appearance == .night ? .dark : .light)
         // The globe runs up under the bar; the buttons stay below it.
         .ignoresSafeArea(edges: .top)
         .onAppear { placeCameraOnce() }
@@ -155,24 +151,11 @@ struct DiveMapView: View {
         // The globe only flies while it is live (list pulled down); the
         // still globe keeps the wide, inclined opening view.
         .onChange(of: focused) { _, id in if interactive { fly(to: id) } }
-        .onChange(of: interactive) { _, live in
-            if live {
-                // Pulled down: the globe glides into the full screen; the
-                // dive cards fly it to a dive once swiped.
-                withAnimation(.easeInOut(duration: 0.9)) { position = .camera(Self.openingCamera(for: dives, start: layers.start, fullScreen: true, day: !isSatellite)) }
-            } else {
-                selected = nil
-                withAnimation(.easeInOut(duration: 1.0)) { position = .camera(Self.openingCamera(for: dives, start: layers.start, day: layers.appearance == .day)) }
-            }
-        }
-        .onChange(of: layers.appearance) { _, _ in
-            satellite = nil
-            if !interactive {
-                withAnimation(.easeInOut(duration: 1.0)) { position = .camera(Self.openingCamera(for: dives, start: layers.start, day: layers.appearance == .day)) }
-            }
-        }
+        // The globe stays where the diver left it as the sheet moves
+        // (Serge, 2026-12-19: adjustable at every stop).
+        .onChange(of: interactive) { _, live in if !live { selected = nil } }
         .onChange(of: layers.start) { _, start in
-            withAnimation(.easeInOut(duration: 1.2)) { position = .camera(Self.openingCamera(for: dives, start: start, fullScreen: interactive, day: interactive ? !isSatellite : layers.appearance == .day)) }
+            withAnimation(.easeInOut(duration: 1.2)) { position = .camera(Self.openingCamera(for: dives, start: start)) }
         }
         .onChange(of: selected) { _, id in
             if let id, divePins.contains(where: { $0.dive.id == id }), focused != id { focused = id }
@@ -204,27 +187,25 @@ struct DiveMapView: View {
         }
     }
 
-    private var isSatellite: Bool { satellite ?? (layers.appearance == .night) }
+    private var isSatellite: Bool { satellite ?? true }
 
+    /// The satellite globe (Serge, 2026-12-19: back to the globe). Covered
+    /// by the full list it's plain imagery; otherwise satellite with labels,
+    /// or the plain map from the map button.
     private var style: MapStyle {
-        if !interactive {
-            return layers.appearance == .night
-                ? .imagery(elevation: .realistic)
-                : .standard(elevation: .realistic, pointsOfInterest: .excludingAll, showsTraffic: false)
-        }
+        if !interactive { return .imagery(elevation: .realistic) }
         return isSatellite ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic)
     }
 
     private func placeCameraOnce() {
         guard !placedCamera else { return }
         placedCamera = true
-        position = .camera(Self.openingCamera(for: dives, start: layers.start, day: layers.appearance == .day))
+        position = .camera(Self.openingCamera(for: dives, start: layers.start))
         // MapKit sometimes skips annotations placed before its first frame;
         // setting the camera again once it has drawn brings them in.
         Task {
             try? await Task.sleep(for: .milliseconds(700))
-            guard !interactive else { return }
-            var camera = Self.openingCamera(for: dives, start: layers.start, day: layers.appearance == .day)
+            var camera = Self.openingCamera(for: dives, start: layers.start)
             camera.distance += 1 // a real change, so MapKit redraws
             position = .camera(camera)
         }

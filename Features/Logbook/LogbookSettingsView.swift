@@ -14,11 +14,6 @@ struct LogbookSettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker(selection: $preferences.mapLayers.appearance) {
-                        ForEach(GlobeAppearance.allCases, id: \.self) { Text($0.title).tag($0) }
-                    } label: {
-                        Label("Globe Look", systemImage: preferences.mapLayers.appearance == .night ? "moon.stars" : "sun.max")
-                    }
                     Picker(selection: $preferences.mapLayers.start) {
                         ForEach(GlobeStart.allCases, id: \.self) { Text($0.title).tag($0) }
                     } label: {
@@ -27,7 +22,7 @@ struct LogbookSettingsView: View {
                 } header: {
                     Text("Globe")
                 } footer: {
-                    Text("Day shows the map in daylight everywhere. Night shows satellite imagery with the real day and night.")
+                    Text("Where the globe opens. You can turn and zoom it at any time.")
                 }
 
                 Section {
