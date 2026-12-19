@@ -31,7 +31,12 @@ struct GearLockerView: View {
                     }
                     ToolbarItem(placement: .topBarTrailing) { ProfileButton() }
                     ToolbarItem(placement: .primaryAction) {
-                        Button("Add Gear", systemImage: "plus") { add(.computer) }
+                        // The one place to add gear (Serge, 2026-12-18).
+                        Menu("Add Gear", systemImage: "plus") {
+                            ForEach(GearKind.allCases, id: \.self) { kind in
+                                Button(Self.addTitle(kind)) { add(kind) }
+                            }
+                        }
                     }
                 }
                 .sheet(isPresented: $showingSettings) { GearSettingsView() }
@@ -93,15 +98,13 @@ struct GearLockerView: View {
                 let group = items.filter { $0.kind == kind }
                 if kind == .other {
                     otherSections(group)
-                } else {
+                } else if !group.isEmpty {
+                    // Just the items; the + at the top adds (Serge, 2026-12-18).
                     Section(Self.title(kind)) {
                         ForEach(group) { item in
                             NavigationLink(value: item.id) {
                                 GearRow(item: item, dives: usage[item.id] ?? 0)
                             }
-                        }
-                        Button { add(kind) } label: {
-                            Label(Self.addTitle(kind), systemImage: "plus.circle.fill")
                         }
                     }
                 }
@@ -113,7 +116,7 @@ struct GearLockerView: View {
     }
 
     /// Other gear, one section per sub-category in use (Protection, Safety,
-    /// Tools, the diver's own, then Other), with the add button last.
+    /// Tools, the diver's own, then Other).
     @ViewBuilder
     private func otherSections(_ group: [GearLockerItem]) -> some View {
         let known = OtherGearCategory.all(in: items ?? [])
@@ -125,17 +128,6 @@ struct GearLockerView: View {
                         GearRow(item: item, dives: usage[item.id] ?? 0)
                     }
                 }
-            }
-        }
-        Section {
-            Button { add(.other) } label: {
-                Label(Self.addTitle(.other), systemImage: "plus.circle.fill")
-            }
-        } header: {
-            if used.isEmpty { Text(Self.title(.other)) }
-        } footer: {
-            if used.isEmpty {
-                Text("Protection, safety, tools and anything else. You can add your own categories.")
             }
         }
     }

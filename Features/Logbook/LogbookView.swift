@@ -1,13 +1,24 @@
 import SwiftUI
 import PelagicKit
 
-/// Root screen: the list of logged dives, newest first.
+/// Root screen (Serge, 2026-12-15): the globe behind, the dive list (newest
+/// first) in a panel over it with three stops. Half: the globe on the top
+/// half. Pushed up: the list fills the screen and the search bar comes up
+/// (any term: site, place, buddy, notes, species, gear, tags). Pulled down
+/// (or the globe tapped): the map fills the screen and comes alive, and the
+/// dives stick to the bottom as one card that scrolls a dive at a time.
+/// Light or dark follows the system.
 struct LogbookView: View {
     @Environment(AppEnvironment.self) private var env
+    @State private var stop = PanelStop.half
+    @State private var focused: UUID?
+    private var expanded: Bool { stop == .full }
+    @State private var query = ""
+    @FocusState private var searchFocused: Bool
     @State private var dives: [DiveLog]?
     @State private var numbers: [UUID: Int] = [:]
     @State private var loadError: String?
-    @State private var path: [UUID] = []
+    @State private var path = NavigationPath()
     @State private var newDive: DiveLog?
     @State private var showingConnect = false
     @State private var showingImport = false
@@ -17,18 +28,19 @@ struct LogbookView: View {
         NavigationStack(path: $path) {
             content
                 .navigationTitle("Dive Log")
+                .navigationBarTitleDisplayMode(.inline)
+                // With dives, the title and buttons live in the sheet, like
+                // Flighty (Serge, 2026-12-19); the bar shows only without them.
+                .toolbar(dives?.isEmpty == false && loadError == nil ? .hidden : .visible, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
+                .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: .bundled) }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Settings", systemImage: "gearshape") { showingSettings = true }
                     }
                     ToolbarItem(placement: .topBarTrailing) { ProfileButton() }
                     ToolbarItem(placement: .primaryAction) {
-                        Menu("Add", systemImage: "plus") {
-                            Button("Log a Dive", systemImage: "square.and.pencil") { startNewDive() }
-                            Button("Import from File", systemImage: "square.and.arrow.down") { showingImport = true }
-                            Button("Connect Dive Computer", systemImage: "antenna.radiowaves.left.and.right") { showingConnect = true }
-                        }
+                        Menu("Add", systemImage: "plus") { addMenu }
                     }
                 }
                 .safeAreaInset(edge: .top) {
@@ -90,16 +102,137 @@ struct LogbookView: View {
                     #endif
                 }
             } else {
-                let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
-                List(dives) { dive in
-                    NavigationLink(value: dive.id) {
-                        DiveRow(dive: dive, number: numbers[dive.id], isDuplicateNumber: numbers[dive.id].map(duplicates.contains) ?? false, units: env.preferences.units)
-                    }
-                }
+                home(dives)
             }
         } else {
             ProgressView("Loading dives…")
         }
+    }
+
+    /// The panel's three stops.
+    enum PanelStop { case peek, half, full }
+    /// Share of the screen the sheet keeps when pulled down: Flighty's
+    /// bottom third, the same list pushed down (Serge, 2026-12-19).
+    static let peekShare: CGFloat = 0.3
+    static let settle = Animation.interpolatingSpring(duration: 0.42, bounce: 0.12)
+
+    private func home(_ dives: [DiveLog]) -> some View {
+        let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
+        let shown = DiveSearch.filter(dives, query: query)
+        return GeometryReader { proxy in
+            ZStack(alignment: .top) {
+                // Movable whenever it shows, half or full (Serge, 2026-12-18).
+                // It never depends on the drag, so dragging doesn't redraw it.
+                DiveMapView(dives: dives, interactive: stop != .full, focused: $focused, bottomInset: proxy.size.height * Self.peekShare,
+                            openDive: { path.append($0) }, openSite: { path.append($0) })
+                    .allowsHitTesting(stop != .full)
+                DivePanel(stop: $stop, height: proxy.size.height, bottomInset: proxy.safeAreaInsets.bottom,
+                          onStopChange: { if $0 != .full { searchFocused = false } }) {
+                    panelHeader(count: dives.count)
+                } content: {
+                    // The same list at every stop, just pushed down (Serge,
+                    // 2026-12-19): nothing hides or changes shape.
+                    list(shown, duplicates: duplicates, bottomInset: proxy.safeAreaInsets.bottom)
+                }
+            }
+        }
+    }
+
+    /// The list. Below full it doesn't scroll, so a drag anywhere moves the
+    /// panel; at the top it scrolls, and pulling down past the top brings
+    /// the panel back to half.
+    private func list(_ shown: [DiveLog], duplicates: Set<Int>, bottomInset: CGFloat) -> some View {
+        ScrollView {
+            LazyVStack(spacing: 0) {
+                if shown.isEmpty {
+                    ContentUnavailableView.search(text: query).padding(.vertical, 40)
+                }
+                ForEach(shown) { dive in
+                    NavigationLink(value: dive.id) {
+                        DiveRow(dive: dive, number: numbers[dive.id], isDuplicateNumber: numbers[dive.id].map(duplicates.contains) ?? false, units: env.preferences.units)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 10)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    Divider().padding(.leading, 72)
+                }
+            }
+        }
+        // The sheet runs on under the tab bar; keep the last dive clear of it.
+        .contentMargins(.bottom, bottomInset + 16, for: .scrollContent)
+        .scrollDisabled(stop != .full)
+        .scrollDismissesKeyboard(.immediately)
+        .onScrollGeometryChange(for: Bool.self) { geometry in
+            geometry.contentOffset.y + geometry.contentInsets.top < -70
+        } action: { _, pulledPastTop in
+            if pulledPastTop, stop == .full {
+                searchFocused = false
+                withAnimation(Self.settle) { stop = .half }
+            }
+        }
+    }
+
+    private var addMenu: some View {
+        Group {
+            Button("Log a Dive", systemImage: "square.and.pencil") { startNewDive() }
+            Button("Import from File", systemImage: "square.and.arrow.down") { showingImport = true }
+            Button("Connect Dive Computer", systemImage: "antenna.radiowaves.left.and.right") { showingConnect = true }
+        }
+    }
+
+    /// The sheet's head, like Flighty's: a big title with round buttons, the
+    /// dive count under it, then the search bar once the list fills the screen.
+    private func panelHeader(count: Int) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center, spacing: 10) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Dive Log")
+                        .font(.system(size: 34, weight: .bold))
+                        .accessibilityAddTraits(.isHeader)
+                    Text(count == 1 ? String(localized: "1 dive") : String(localized: "\(count) dives"))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Button { showingSettings = true } label: {
+                    Image(systemName: "gearshape").sheetCircle()
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Settings"))
+                Menu { addMenu } label: {
+                    Image(systemName: "plus").sheetCircle()
+                }
+                .accessibilityLabel(Text("Add"))
+                ProfileButton(size: 46)
+            }
+            if expanded {
+                HStack {
+                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                    TextField("Search sites, places, buddies, species, gear…", text: $query)
+                        .focused($searchFocused)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .submitLabel(.search)
+                    if !query.isEmpty {
+                        Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text("Clear search"))
+                    }
+                }
+                .padding(10)
+                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .transition(.opacity)
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 22)
+        .padding(.bottom, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityAction(named: Text("Show the list full screen")) { withAnimation(Self.settle) { stop = .full } }
+        .accessibilityAction(named: Text("Show the globe")) { withAnimation(Self.settle) { stop = .peek } }
     }
 
     private func startNewDive() {
@@ -116,6 +249,102 @@ struct LogbookView: View {
         } catch {
             loadError = error.localizedDescription
         }
+    }
+}
+
+/// The white sheet over the globe (Serge, 2026-12-18: white like Flighty's,
+/// running on under the tab bar so it always fills the bottom of the
+/// screen). It has a fixed size and only slides, so a drag moves one
+/// layer and nothing is laid out again; the drag is measured on the
+/// screen, not on the moving sheet, so it tracks the finger exactly.
+struct DivePanel<Header: View, Content: View>: View {
+    @Binding var stop: LogbookView.PanelStop
+    let height: CGFloat
+    let bottomInset: CGFloat
+    var onStopChange: (LogbookView.PanelStop) -> Void = { _ in }
+    @ViewBuilder let header: Header
+    @ViewBuilder let content: Content
+    @State private var drag: CGFloat = 0
+    /// Flighty's big round corners.
+    private var radius: CGFloat { 38 }
+
+    private func top(_ stop: LogbookView.PanelStop) -> CGFloat {
+        switch stop {
+        case .full: 0
+        case .half: height * 0.5
+        case .peek: height * (1 - LogbookView.peekShare)
+        }
+    }
+
+    /// Past the first or last stop the sheet resists, like a scroll view.
+    private var offset: CGFloat {
+        let raw = top(stop) + drag
+        let lowest = top(.peek)
+        if raw < 0 { return raw / 3 }
+        if raw > lowest { return lowest + (raw - lowest) / 3 }
+        return raw
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+                .contentShape(Rectangle())
+                .gesture(dragGesture)
+            content
+                .frame(maxHeight: .infinity, alignment: .top)
+                .gesture(dragGesture, including: stop == .full ? .subviews : .all)
+        }
+        .frame(height: height + bottomInset, alignment: .top)
+        // Over the globe the sheet floats a little in from the edges; full
+        // screen it runs edge to edge.
+        .background(Color(.systemBackground), in: UnevenRoundedRectangle(topLeadingRadius: radius, topTrailingRadius: radius, style: .continuous))
+        .clipShape(UnevenRoundedRectangle(topLeadingRadius: radius, topTrailingRadius: radius, style: .continuous))
+        .shadow(color: .black.opacity(0.15), radius: 14, y: -1)
+        .padding(.horizontal, stop == .full ? 0 : 10)
+        .offset(y: offset)
+        .sensoryFeedback(.impact(weight: .light), trigger: stop)
+    }
+
+    private var dragGesture: some Gesture {
+        DragGesture(minimumDistance: 6, coordinateSpace: .global)
+            .onChanged { value in
+                drag = value.translation.height
+            }
+            .onEnded { value in
+                let order: [LogbookView.PanelStop] = [.full, .half, .peek]
+                let index = order.firstIndex(of: stop) ?? 1
+                let velocity = value.velocity.height
+                let next: LogbookView.PanelStop
+                if abs(velocity) > 500 {
+                    // A flick goes one stop that way, two if it is hard.
+                    let steps = abs(velocity) > 2_200 ? 2 : 1
+                    next = order[max(0, min(order.count - 1, index + (velocity > 0 ? steps : -steps)))]
+                } else {
+                    let landing = top(stop) + value.translation.height
+                    next = order.min { abs(top($0) - landing) < abs(top($1) - landing) } ?? stop
+                }
+                // Carry the finger's speed into the spring.
+                let distance = top(next) - offset
+                let relative = abs(distance) > 1 ? velocity / distance : 0
+                withAnimation(.interpolatingSpring(duration: 0.42, bounce: 0.12, initialVelocity: max(-12, min(12, relative)))) {
+                    stop = next
+                    drag = 0
+                }
+                onStopChange(next)
+            }
+    }
+}
+
+private extension Image {
+    /// A round button on the sheet, like Flighty's share button.
+    func sheetCircle() -> some View {
+        self.font(.system(size: 19, weight: .medium))
+            .foregroundStyle(.primary)
+            .frame(width: 46, height: 46)
+            .background(Color(.systemBackground), in: Circle())
+            .overlay(Circle().strokeBorder(Color(.separator), lineWidth: 0.5))
+            .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
+            .contentShape(Circle())
     }
 }
 

@@ -39,7 +39,8 @@ Add Gear, Data & Credits, Badges). What they show, and what we do about it:
   and lean on what only we have: registry lists (Top 100 and the others),
   confirmed sites, life list families, measured conditions (cold water,
   current), tech dives, gear service kept up. Thresholds are stored in metric
-  and shown in the diver's units, so they are round in both (e.g. 30 m, not 130 ft).
+  and shown in the diver's units; imperial depths round to the nearest 5 ft
+  (30 m shows as 100 ft).
 - **Pro paywall:** dive planning (slack, current, tides, daylight, divability),
   unlimited import, every stat, and "good stuff" (3D medals, clean Year in
   Review, card styles, 10 photos a dive). 7-day trial, then $39.99/year.
@@ -122,6 +123,15 @@ Cards by group:
 4. **Gear** (like Flighty's aircraft stats): most-used computer, regulator,
    BCD and suit, with dives and hours each.
 
+**Built (2026-12-15, Serge: Stats together with the globe home):**
+`PelagicKit/Stats/DiveStats.swift` (all numbers, per period, tested),
+`DiveSearch.swift` (search any term), `WorldMap.json` from
+`scripts/stats/make-world-map.py` (Natural Earth land + continents). Screens:
+Stats tab (`Features/Stats`), Dive Log home with the globe (`LogbookView`),
+full-screen globe with the vertical dive-card pager (`DiveMapView`, map
+layer settings kept there). The Map tab is gone. Not yet: tapping a ranked
+row to see its dives, tide at dive time.
+
 Free vs Pro: every year tab, the hero card, totals, records and ranked lists
 are free. Pro (`advancedStats`): the Compare charts, per-month/weekday charts,
 SAC trend and the depth and temperature charts.
@@ -138,6 +148,28 @@ a stamp for every new certification or specialty.
   the entry date; the flag shows on the small grid tile. Outlines would come
   from Natural Earth (public domain), simplified and bundled (Serge approved,
   2026-12-15).
+- **Built (2026-12-15):** rules in `PelagicKit/Stamps/StampBook.swift` (computed
+  from dives, certifications, the site registry and the life list; nothing
+  stored), passport placement in `PassportLayout.swift` (seeded by stamp id,
+  so pages look the same on every device), outlines in
+  `Resources/CountryOutlines.json` made by `scripts/stamps/make-country-outlines.py`
+  from Natural Earth 10m Admin 0 Countries (public domain, credit:
+  "Made with Natural Earth"). Screens: Profile > Stamps (grid, detail sheet,
+  Open Passport with Share). Stamps are free.
+- **Serge's notes on the first build (2026-12-15):** list-site stamps hidden
+  until designed (`includeListStamps`); round stamps curve the name over the
+  top and the date under; dive counts show a tank; certifications show the
+  agency in big letters with the course above; country outlines fill the
+  stamp, faint, under curved text (US shows the lower 48), flag beside the
+  name; every count stamp has its own picture; country counts are Tourist 5,
+  Explorer 10, Adventurer 25; site counts Casual Diver, Reef Roamer, Ocean
+  Explorer; boat = motor boat, wreck = shipwreck, cave = cave drawing; tiles
+  always show the name with the date under it, art level across a row; outer
+  rings worn on one seeded side. Passport (after Flighty's): cover, page-curl
+  pages, hologram view, a header per page and the app's name punched at the
+  foot with the diver's name under it; first page "Certification Stamps" (big
+  then small), then one group per page, empty groups skipped. Background is a
+  passport sequence for now; our own passport style comes later.
 - **Registry-list sites (Top 100 etc.):** each gets its own unique design,
   made later in batches. Until then a shared placeholder stamp.
 - **Sizes in the passport:** certification stamps biggest, specialties next,
@@ -216,6 +248,28 @@ Apple-only APIs stay in thin app-side adapters.
 - A Stats tab with a hero card, then sections; every number taps through to the
   dives behind it. Year in Review reuses the same value.
 - No dependency: Swift Charts and MapKit.
+- **Trends** (Serge, 2026-12-15: "how much better the air consumption gets, how
+  much better the buoyancy is"): `Stats/DiveTrends.swift` compares the earliest
+  third of the dives that have a measure with the latest third (at least 4
+  dives; changes under 3 % count as steady). Measures: SAC and RMV (lower is
+  better), buoyancy = depth wobble (RMS distance, m, between the depth and its
+  own centred two-minute average, deeper than 3 m, needs 5 min of samples;
+  slow planned level changes barely count, yo-yoing does), fastest ascent over
+  30 s, share of dives with a safety stop (logged, or 3+ min at 3–6 m after the
+  deepest point), and lead carried. The verdicts are free; the charts are Pro
+  (`advancedStats`).
+- Serge's notes 2026-12-18: weight dropped from Trends (it follows the suit
+  and gear); safety stops count only dives of 30 ft (9.1 m) or deeper; trend
+  lines are a Gaussian-smoothed curve (`DiveTrends.smoothed`), single dives
+  as faint dots. Depth stats by dives or by time at depth (`DepthBand.seconds`
+  from each dive's profile). Month labels three letters; newest year on the
+  left. No water temperature chart (the numbers stay). Passport: two short
+  groups may share a page; the hologram follows the phone's tilt (Core Motion).
+  Globe: movable at half and full; Day (default) or Night; opens on the latest
+  dive or a chosen continent or ocean (`GlobeStart`); glowing dots, logbook
+  green, map lists their colour (orange first), site lists orange, planned blue.
+- Stamps & Passport sit on the Stats page under the hero card (one button to
+  the stamps, where the passport opens).
 
 ### 3. Widgets and the Lock Screen dive timer
 - New widget extension target (WidgetKit + ActivityKit). Adding a target means
