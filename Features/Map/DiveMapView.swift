@@ -39,7 +39,8 @@ struct DiveMapView: View {
 
     private var layers: MapLayers { env.preferences.mapLayers }
     /// Dive sites show only on the live globe; the still one shows your dives.
-    private var sitePins: [RegistrySite] { interactive ? layers.sites(from: registry) : [] }
+    /// Always drawn, so coming down from full screen adds nothing.
+    private var sitePins: [RegistrySite] { layers.sites(from: registry) }
     private var divePins: [MapLayers.DivePin] { layers.divePins(from: dives) }
 
     private struct DiveAnnotation: Identifiable {
@@ -221,8 +222,9 @@ struct DiveMapView: View {
     /// by the full list it's plain imagery; otherwise satellite with labels,
     /// or the plain map from the map button.
     private var style: MapStyle {
-        if !interactive { return .imagery(elevation: .realistic) }
-        return isSatellite ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic)
+        // One style at every stop: switching it as the sheet came down from
+        // full screen reloaded every label, a visible twitch (2026-12-19).
+        isSatellite ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic)
     }
 
     private func placeCameraOnce() {

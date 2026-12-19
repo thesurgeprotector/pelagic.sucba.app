@@ -52,6 +52,16 @@ struct LogbookView: View {
                     if env.storageError != nil { StorageWarning() }
                 }
         }
+        // The stack's own top inset is the status bar alone (its navigation
+        // bar sits inside it), measured here by SwiftUI and kept for the
+        // home screen, which lays itself out under the status bar.
+        .background {
+            GeometryReader { proxy in
+                Color.clear.onChange(of: proxy.safeAreaInsets.top, initial: true) { _, top in
+                    if top > 0 { statusBarInset = top }
+                }
+            }
+        }
         .sheet(item: $newDive) { dive in
             LogDiveView(dive: dive, mode: .new) { saved in
                 do {
@@ -170,22 +180,6 @@ struct LogbookView: View {
             }
         }
         .ignoresSafeArea(.container, edges: .top)
-        // The window has no insets yet on the very first pass at launch,
-        // so read them again once it is on screen.
-        .onAppear { readStatusBarInset() }
-        .task {
-            for delay in [50, 250, 800] {
-                try? await Task.sleep(for: .milliseconds(delay))
-                readStatusBarInset()
-            }
-        }
-    }
-
-    /// The status bar's height, which no navigation bar changes.
-    private func readStatusBarInset() {
-        let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
-        let inset = (windows.first(where: \.isKeyWindow) ?? windows.first)?.safeAreaInsets.top ?? 0
-        if inset > 0, inset != statusBarInset { statusBarInset = inset }
     }
 
     /// Tapping a dive site slides the Dive Log off the bottom so the site's

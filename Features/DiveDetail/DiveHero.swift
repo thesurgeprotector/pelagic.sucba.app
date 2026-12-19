@@ -34,39 +34,21 @@ struct DiveHero: View {
         .clipped()
     }
 
-    /// The satellite map is the costliest thing on the page, so it fades
-    /// in over the ocean once the page has slid in.
-    @State private var showsMap = false
-
+    /// The site from above, as a still satellite picture made off the main
+    /// thread (Serge, 2026-12-19: a live map stalled the page while it
+    /// loaded). It fades in over the ocean; the page scrolls meanwhile.
     @ViewBuilder
     private var backdrop: some View {
         if let coordinate = dive.location.coordinate {
-            let point = CLLocationCoordinate2D(latitude: coordinate.latitude, longitude: coordinate.longitude)
             ZStack {
                 ocean
-                if showsMap { map(at: point).transition(.opacity) }
+                HeroSnapshot(coordinate: coordinate)
             }
-            .task {
-                try? await Task.sleep(for: .milliseconds(350))
-                withAnimation(.easeOut(duration: 0.3)) { showsMap = true }
-            }
+            .contentShape(Rectangle())
+            .onTapGesture(perform: openMap)
         } else {
             ocean
         }
-    }
-
-    private func map(at point: CLLocationCoordinate2D) -> some View {
-        Map(initialPosition: .camera(MapCamera(centerCoordinate: point, distance: 9_000, heading: 0, pitch: 40)), interactionModes: []) {
-            Annotation("", coordinate: point, anchor: .bottom) {
-                Image(systemName: "mappin.circle.fill")
-                    .font(.title)
-                    .symbolRenderingMode(.palette)
-                    .foregroundStyle(.white, Color.accentColor)
-                    .shadow(radius: 4)
-            }
-        }
-        .mapStyle(.imagery(elevation: .realistic))
-        .onTapGesture(perform: openMap)
     }
 
     private var ocean: some View {
@@ -222,4 +204,82 @@ extension DiveMapSheet {
 
 #Preview("Map sheet") {
     DiveMapSheet(location: SampleDives.morningReef.location)
+}
+
+/// A still, tilted satellite picture of a dive site with its pin, drawn
+/// by MapKit's snapshotter in the background and kept for the session, so
+/// opening the dive again shows it at once.
+private struct HeroSnapshot: View {
+    let coordinate: Coordinate
+    @Environment(\.displayScale) private var scale
+    @State private var shot: HeroSnapshotCache.Shot?
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .topLeading) {
+                if let shot {
+                    Image(uiImage: shot.image)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: proxy.size.width, height: proxy.size.height)
+                        .clipped()
+                    Image(systemName: "mappin.circle.fill")
+                        .font(.title)
+                        .symbolRenderingMode(.palette)
+                        .foregroundStyle(.white, Color.accentColor)
+                        .shadow(radius: 4)
+                        .position(x: shot.pin.x, y: shot.pin.y - 14)
+                }
+            }
+            .transition(.opacity)
+            .task(id: HeroSnapshotCache.key(coordinate, proxy.size)) {
+                let size = proxy.size
+                guard size.width > 0, size.height > 0 else { return }
+                if let cached = HeroSnapshotCache.shared.shot(for: coordinate, size: size) {
+                    shot = cached
+                    return
+                }
+                guard let made = await HeroSnapshotCache.shared.make(for: coordinate, size: size, scale: scale) else { return }
+                withAnimation(.easeOut(duration: 0.35)) { shot = made }
+            }
+        }
+    }
+}
+
+@MainActor
+final class HeroSnapshotCache {
+    static let shared = HeroSnapshotCache()
+
+    struct Shot {
+        let image: UIImage
+        let pin: CGPoint
+    }
+
+    private var shots: [String: Shot] = [:]
+
+    static func key(_ c: Coordinate, _ size: CGSize) -> String {
+        "\(c.latitude),\(c.longitude),\(Int(size.width))x\(Int(size.height))"
+    }
+
+    func shot(for c: Coordinate, size: CGSize) -> Shot? { shots[Self.key(c, size)] }
+
+    func make(for c: Coordinate, size: CGSize, scale: CGFloat) async -> Shot? {
+        let point = CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude)
+        let options = MKMapSnapshotter.Options()
+        options.camera = MKMapCamera(lookingAtCenter: point, fromDistance: 9_000, pitch: 40, heading: 0)
+        options.preferredConfiguration = MKImageryMapConfiguration(elevationStyle: .realistic)
+        options.size = size
+        options.scale = scale
+        let snapshotter = MKMapSnapshotter(options: options)
+        let made: (UIImage, CGPoint)? = await withCheckedContinuation { done in
+            snapshotter.start(with: .main) { snapshot, _ in
+                done.resume(returning: snapshot.map { ($0.image, $0.point(for: point)) })
+            }
+        }
+        guard let (image, pin) = made else { return nil }
+        let shot = Shot(image: image, pin: pin)
+        if shots.count > 40 { shots.removeAll() }
+        shots[Self.key(c, size)] = shot
+        return shot
+    }
 }

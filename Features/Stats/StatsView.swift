@@ -269,7 +269,7 @@ private struct DepthCard: View {
     var body: some View {
         StatsCard(title: "Depth", systemImage: "arrow.down.to.line") {
             HStack {
-                BigNumber(value: stats.deepestMeters.map { Formatting.measure($0, .length, units) } ?? "–", caption: "deepest")
+                BigNumber(value: stats.deepestMeters.map { Formatting.depth($0, units) } ?? "–", caption: "deepest")
                 BigNumber(value: stats.averageMaxDepthMeters.map { Formatting.measure($0, .length, units) } ?? "–", caption: "average max", size: .title3.weight(.semibold))
             }
             ProLocked(access: access, what: String(localized: "Depth charts")) {
@@ -337,7 +337,7 @@ private struct RecordsCard: View {
 
     private func tile(_ record: StatRecord) -> some View {
         switch record.kind {
-        case .deepest: RecordTile(title: "Deepest", systemImage: "arrow.down.to.line", value: Formatting.measure(record.value, .length, units), date: record.date)
+        case .deepest: RecordTile(title: "Deepest", systemImage: "arrow.down.to.line", value: Formatting.depth(record.value, units), date: record.date)
         case .longestDive: RecordTile(title: "Longest Dive", systemImage: "timer", value: Formatting.duration(record.value), date: record.date)
         case .coldestWater: RecordTile(title: "Coldest Water", systemImage: "thermometer.snowflake", value: Formatting.measure(record.value, .temperature, units), date: record.date)
         case .warmestWater: RecordTile(title: "Warmest Water", systemImage: "thermometer.sun", value: Formatting.measure(record.value, .temperature, units), date: record.date)

@@ -106,7 +106,7 @@ enum StampText {
         guard let p = stamp.progress else { return nil }
         switch stamp.requirement {
         case .depth:
-            return String(localized: "Deepest so far: \(Formatting.measure(p.current, .length, units))")
+            return String(localized: "Deepest so far: \(Formatting.depth(p.current, units))")
         case .hoursUnderwater:
             return String(localized: "\(p.current.formatted(.number.precision(.fractionLength(0...1)))) of \(Int(p.target)) hours")
         default:

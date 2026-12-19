@@ -58,7 +58,7 @@ struct PassportHeroCard: View {
                     heroNumber(StatsFormat.daysHours(stats.totalSeconds), "UNDERWATER")
                 }
                 GridRow {
-                    heroNumber(stats.deepestMeters.map { Formatting.measure($0, .length, units) } ?? "–", "DEEPEST")
+                    heroNumber(stats.deepestMeters.map { Formatting.depth($0, units) } ?? "–", "DEEPEST")
                     HStack(spacing: 16) {
                         heroNumber("\(stats.siteCount)", "SITES")
                         heroNumber("\(stats.countryCodes.count)", "COUNTRIES")
