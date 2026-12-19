@@ -5,10 +5,10 @@ import Testing
 /// Trends: is the diver getting better? (docs/feature-plan.md, "Trends").
 /// Other platforms follow these tests.
 struct DiveTrendsTests {
-    static func dive(day: Int, sacStart: Double? = nil, weight: Double? = nil, samples: [DiveSample] = [], stop: Bool = false) -> DiveLog {
+    static func dive(day: Int, sacStart: Double? = nil, weight: Double? = nil, samples: [DiveSample] = [], stop: Bool = false, depth: Double = 20) -> DiveLog {
         let date = Date(timeIntervalSince1970: 1_767_225_600 + Double(day) * 86_400)
         var dive = DiveLog(startTime: date, timeZoneIdentifier: "UTC",
-                           details: DiveDetails(durationSeconds: 50 * 60, maxDepthMeters: 20, averageDepthMeters: 10))
+                           details: DiveDetails(durationSeconds: 50 * 60, maxDepthMeters: depth, averageDepthMeters: min(10, depth / 2)))
         if let sacStart {
             dive.gas = DiveGas(tanks: [TankUse(tank: TankSpec(waterCapacityLiters: 11.1), startPressureBar: sacStart, endPressureBar: 50)])
         }
@@ -47,10 +47,44 @@ struct DiveTrendsTests {
     }
 
     @Test func smallChangeIsNotAnImprovement() throws {
-        let dives = (0..<6).map { Self.dive(day: $0, weight: $0 < 3 ? 8 : 7.9) }
-        let trend = try #require(DiveTrends.trend(.weight, dives: dives))
+        // 150 bar used early, 147 later: 2 % less, inside the steady band.
+        let dives = (0..<6).map { Self.dive(day: $0, sacStart: $0 < 3 ? 200 : 197) }
+        let trend = try #require(DiveTrends.trend(.sac, dives: dives))
         #expect(trend.change < 0)
         #expect(!trend.isImprovement)
+    }
+
+    @Test func weightIsNotATrend() {
+        // Lead follows the suit and gear, not skill (Serge, 2026-12-18).
+        let dives = (0..<6).map { Self.dive(day: $0, weight: Double(10 - $0)) }
+        #expect(!DiveTrends.trends(for: dives).map(\.metric.rawValue).contains("weight"))
+    }
+
+    @Test func shallowDivesDontCountForSafetyStops() throws {
+        // Four shallow dives without stops, then four deeper ones with stops.
+        let shallow = (0..<4).map { Self.dive(day: $0, depth: 8) }
+        let deep = (4..<8).map { Self.dive(day: $0, stop: true, depth: 18) }
+        let trend = try #require(DiveTrends.trend(.safetyStops, dives: shallow + deep))
+        #expect(trend.points.count == 4)
+        #expect(trend.early == 1 && trend.recent == 1)
+        #expect(!DiveTrends.needsSafetyStop(shallow[0]))
+        #expect(DiveTrends.needsSafetyStop(deep[0]))
+        // Too few deep dives: no trend at all.
+        #expect(DiveTrends.trend(.safetyStops, dives: shallow) == nil)
+    }
+
+    @Test func smoothedLineFollowsTheTrendNotEveryDive() {
+        // A zig-zag around a falling line: the smooth line falls steadily.
+        let points = (0..<20).map { i in
+            StatPoint(date: Date(timeIntervalSince1970: Double(i) * 86_400), value: 20 - Double(i) * 0.5 + (i.isMultiple(of: 2) ? 2 : -2), diveID: nil)
+        }
+        let smooth = DiveTrends.smoothed(points, count: 30)
+        #expect(smooth.count == 30)
+        #expect(smooth.first?.date == points.first?.date)
+        #expect(smooth.last?.date == points.last?.date)
+        // Never zig-zags: each step goes down.
+        #expect(zip(smooth, smooth.dropFirst()).allSatisfy { a, b in b.value < a.value })
+        #expect(DiveTrends.smoothed(Array(points.prefix(1))).count == 1)
     }
 
     @Test func steadyDepthHasLessWobble() throws {

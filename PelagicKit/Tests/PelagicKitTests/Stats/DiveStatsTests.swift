@@ -89,6 +89,22 @@ struct DiveStatsTests {
         #expect(s.depthBands.last?.upper == nil)
     }
 
+    @Test func timeAtDepthFromTheProfile() {
+        // 10 minutes at 15 m, logged by a computer: all of it in 10–18 m,
+        // apart from the minute going down from and up to the surface.
+        let samples = [DiveSample(timeSeconds: 0, depthMeters: 0), DiveSample(timeSeconds: 60, depthMeters: 15),
+                       DiveSample(timeSeconds: 660, depthMeters: 15), DiveSample(timeSeconds: 720, depthMeters: 0)]
+        let dive = Self.dive("2026-01-01T10:00:00Z", minutes: 12, depth: 15) { $0.samples = samples }
+        let bands = Self.stats([dive]).depthBands
+        #expect(bands[1].seconds == 600)
+        #expect(bands[0].seconds == 120) // the 0–15 m legs average 7.5 m
+        #expect(bands.map(\.seconds).reduce(0, +) == 720)
+        // A hand-logged dive uses its estimated shape: its time still adds up.
+        let manual = Self.dive("2026-01-02T10:00:00Z", minutes: 40, depth: 20)
+        let total = Self.stats([manual]).depthBands.map(\.seconds).reduce(0, +)
+        #expect(total > 0)
+    }
+
     @Test func recordsPointAtTheirDives() {
         let cold = Self.dive("2026-03-01T09:00:00Z", depth: 20) { $0.environment.bottomTemperatureCelsius = 8 }
         let warm = Self.dive("2026-03-02T09:00:00Z", depth: 15) { $0.environment.surfaceTemperatureCelsius = 30 }

@@ -1,8 +1,9 @@
 import Foundation
 
 /// How the diver is getting better (Serge, 2026-12-15): air consumption,
-/// buoyancy (a steadier depth, less up and down), ascent speed, safety stops
-/// and weighting, dive by dive. Pure and tested; all values metric.
+/// buoyancy (a steadier depth, less up and down), ascent speed and safety
+/// stops, dive by dive. Weight is left out (Serge, 2026-12-18: it follows
+/// the suit and gear, not skill). Pure and tested; all values metric.
 ///
 /// A trend compares the average of the earliest third of the dives that have
 /// the measure with the latest third. It needs at least `minimumDives`.
@@ -17,10 +18,9 @@ public enum DiveTrends {
         case buoyancy
         /// Fastest ascent, m/min over 30 s. Lower is better.
         case ascentRate
-        /// Share of dives with a safety stop, 0...1. Higher is better.
+        /// Share of dives with a safety stop, 0...1, counting only dives
+        /// deep enough to call for one. Higher is better.
         case safetyStops
-        /// Lead carried, kg. Lower usually means better trim and buoyancy.
-        case weight
 
         public var id: String { rawValue }
         public var lowerIsBetter: Bool { self != .safetyStops }
@@ -40,6 +40,8 @@ public enum DiveTrends {
     }
 
     public static let minimumDives = 4
+    /// Dives shallower than this (30 ft) don't call for a safety stop.
+    public static let safetyStopDepthMeters = 9.1
     /// Changes smaller than this (as a fraction) count as no change.
     public static let steadyBand = 0.03
 
@@ -50,7 +52,8 @@ public enum DiveTrends {
     }
 
     public static func trend(_ metric: Metric, dives: [DiveLog]) -> Trend? {
-        let sorted = dives.sorted { $0.startTime < $1.startTime }
+        var sorted = dives.sorted { $0.startTime < $1.startTime }
+        if metric == .safetyStops { sorted = sorted.filter(needsSafetyStop) }
         let points: [StatPoint]
         if metric == .safetyStops {
             // A running share, so the line shows the habit forming.
@@ -80,6 +83,29 @@ public enum DiveTrends {
         return Trend(metric: metric, points: points, early: early, recent: recent, change: change, isImprovement: better)
     }
 
+    /// A smooth trend line through the points (Serge, 2026-12-18: a trend,
+    /// not a line through every dive): a Gaussian-weighted average over
+    /// time, `bandwidth` as a share of the whole span, sampled at `count`
+    /// even steps from the first dive to the last.
+    public static func smoothed(_ points: [StatPoint], count: Int = 40, bandwidth: Double = 0.22) -> [StatPoint] {
+        guard let first = points.first?.date, let last = points.last?.date, points.count > 1 else { return points }
+        let start = first.timeIntervalSinceReferenceDate
+        let span = last.timeIntervalSinceReferenceDate - start
+        guard span > 0 else { return [StatPoint(date: first, value: average(points.map(\.value)), diveID: nil)] }
+        let sigma = span * bandwidth
+        return (0..<max(2, count)).map { step in
+            let t = start + span * Double(step) / Double(max(2, count) - 1)
+            var weighted = 0.0, total = 0.0
+            for point in points {
+                let d = (point.date.timeIntervalSinceReferenceDate - t) / sigma
+                let w = exp(-0.5 * d * d)
+                weighted += w * point.value
+                total += w
+            }
+            return StatPoint(date: Date(timeIntervalSinceReferenceDate: t), value: total > 0 ? weighted / total : 0, diveID: nil)
+        }
+    }
+
     /// A rolling average for the chart's trend line.
     public static func rolling(_ points: [StatPoint], window: Int = 5) -> [StatPoint] {
         guard window > 1 else { return points }
@@ -97,8 +123,7 @@ public enum DiveTrends {
         case .rmv: GasConsumption.forDive(dive)?.rmvLitersPerMinute
         case .buoyancy: depthWobble(dive.samples)
         case .ascentRate: DiveProfile.measured(dive.samples).map { $0.maxAscentRate() }.flatMap { $0 > 0 ? $0 : nil }
-        case .safetyStops: hasSafetyStop(dive) ? 1 : 0
-        case .weight: dive.gear.weightKilograms.flatMap { $0 > 0 ? $0 : nil }
+        case .safetyStops: needsSafetyStop(dive) ? (hasSafetyStop(dive) ? 1 : 0) : nil
         }
     }
 
@@ -126,6 +151,13 @@ public enum DiveTrends {
             sumSquares += pow(sample.depthMeters - mean, 2)
         }
         return (sumSquares / Double(deep.count)).squareRoot()
+    }
+
+    /// True when the dive went deep enough (30 ft / 9.1 m) to call for a
+    /// safety stop. Max depth as logged, else from the samples.
+    public static func needsSafetyStop(_ dive: DiveLog) -> Bool {
+        let deepest = dive.details.maxDepthMeters ?? dive.samples.map(\.depthMeters).max() ?? 0
+        return deepest >= safetyStopDepthMeters
     }
 
     /// Logged by hand, or seen in the profile: three minutes or more between

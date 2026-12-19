@@ -34,6 +34,23 @@ struct MapSettingsView: View {
                 }
 
                 Section {
+                    Picker(selection: layers.appearance) {
+                        ForEach(GlobeAppearance.allCases, id: \.self) { Text($0.title).tag($0) }
+                    } label: {
+                        Label("Look", systemImage: "sun.max")
+                    }
+                    Picker(selection: layers.start) {
+                        ForEach(GlobeStart.allCases, id: \.self) { Text($0.title).tag($0) }
+                    } label: {
+                        Label("Start On", systemImage: "globe")
+                    }
+                } header: {
+                    Text("Globe")
+                } footer: {
+                    Text("Your dives glow green, your map lists in their own colour, dive site lists orange, and planned dives blue.")
+                }
+
+                Section {
                     Toggle(isOn: layers.showMyDives) {
                         Label("My Dives", systemImage: "fish.fill")
                     }
@@ -174,4 +191,31 @@ private struct MapListRow: View {
     let env = AppEnvironment.preview(dives: [])
     env.preferences.mapLayers = MapLayers()
     return MapSettingsView().environment(env).preferredColorScheme(.dark)
+}
+
+extension GlobeAppearance {
+    var title: String {
+        switch self {
+        case .day: String(localized: "Day")
+        case .night: String(localized: "Night")
+        }
+    }
+}
+
+extension GlobeStart {
+    var title: String {
+        switch self {
+        case .latestDive: String(localized: "Latest Dive")
+        case .northAmerica: String(localized: "North America")
+        case .southAmerica: String(localized: "South America")
+        case .europe: String(localized: "Europe")
+        case .africa: String(localized: "Africa")
+        case .asia: String(localized: "Asia")
+        case .australia: String(localized: "Australia & Oceania")
+        case .northPacific: String(localized: "North Pacific (Guam)")
+        case .southPacific: String(localized: "South Pacific (Fiji)")
+        case .indianOcean: String(localized: "Indian Ocean (Maldives)")
+        case .atlantic: String(localized: "North Atlantic")
+        }
+    }
 }

@@ -185,8 +185,9 @@ enum StatsFormat {
         return (Double(part) / Double(whole)).formatted(.percent.precision(.fractionLength(0)))
     }
 
+    /// "Jan", "Feb"… (Serge, 2026-12-18: three letters).
     static func month(_ index: Int) -> String {
-        Calendar(identifier: .gregorian).veryShortMonthSymbols[index]
+        Calendar(identifier: .gregorian).shortMonthSymbols[index]
     }
 
     /// Monday first.

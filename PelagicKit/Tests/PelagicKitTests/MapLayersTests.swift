@@ -222,4 +222,44 @@ struct MapViewportTests {
         let reopened = PreferencesStore(defaults: defaults)
         #expect(reopened.mapViewport == MapViewport(latitude: -16.5, longitude: 145.8, distanceMeters: 120_000, heading: 10, pitch: 30))
     }
+
+    // MARK: Globe settings (Serge, 2026-12-18)
+
+    @Test func globeDefaultsToDaytimeOnTheLatestDive() throws {
+        let layers = MapLayers()
+        #expect(layers.appearance == .day)
+        #expect(layers.start == .latestDive)
+        // Settings saved before these existed decode to the defaults.
+        let old = try JSONDecoder().decode(MapLayers.self, from: Data(#"{"showMyDives":true,"hiddenSiteLists":[],"showAllSites":false,"lists":[]}"#.utf8))
+        #expect(old.appearance == .day && old.start == .latestDive)
+        var night = MapLayers(appearance: .night, start: .indianOcean)
+        night.showMyDives = false
+        let round = try JSONDecoder().decode(MapLayers.self, from: JSONEncoder().encode(night))
+        #expect(round == night)
+    }
+
+    @Test func latestDiveStartUsesTheNewestPastDiveWithAPin() {
+        var old = reef
+        old.startTime = Date(timeIntervalSince1970: 1_000_000)
+        old.location.coordinate = Coordinate(latitude: 10, longitude: 20)
+        var newer = jetty
+        newer.startTime = Date(timeIntervalSince1970: 2_000_000)
+        newer.location.coordinate = Coordinate(latitude: -5, longitude: 30)
+        var planned = reefAgain
+        planned.startTime = Date().addingTimeInterval(86_400 * 30)
+        planned.location.coordinate = Coordinate(latitude: 60, longitude: 60)
+        #expect(GlobeStart.latestDive.target(dives: [old, planned, newer]) == Coordinate(latitude: -5, longitude: 30))
+        #expect(GlobeStart.indianOcean.target(dives: [old]) == GlobeStart.indianOcean.center)
+        // Every start but the latest dive has a fixed centre; ten of them.
+        #expect(GlobeStart.allCases.filter { $0.center != nil }.count == 10)
+    }
+
+    @Test func pinKindsColourLogbookListAndPlannedDives() {
+        let list = MapList(name: "Night", tags: ["x"], color: .indigo)
+        var future = reef
+        future.startTime = Date().addingTimeInterval(3_600)
+        #expect(MapLayers.DivePin(dive: jetty, list: nil).kind() == .logbook)
+        #expect(MapLayers.DivePin(dive: jetty, list: list).kind() == .list(.indigo))
+        #expect(MapLayers.DivePin(dive: future, list: list).kind() == .planned)
+    }
 }

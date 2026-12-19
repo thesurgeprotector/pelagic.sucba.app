@@ -258,6 +258,16 @@ Apple-only APIs stay in thin app-side adapters.
   30 s, share of dives with a safety stop (logged, or 3+ min at 3–6 m after the
   deepest point), and lead carried. The verdicts are free; the charts are Pro
   (`advancedStats`).
+- Serge's notes 2026-12-18: weight dropped from Trends (it follows the suit
+  and gear); safety stops count only dives of 30 ft (9.1 m) or deeper; trend
+  lines are a Gaussian-smoothed curve (`DiveTrends.smoothed`), single dives
+  as faint dots. Depth stats by dives or by time at depth (`DepthBand.seconds`
+  from each dive's profile). Month labels three letters; newest year on the
+  left. No water temperature chart (the numbers stay). Passport: two short
+  groups may share a page; the hologram follows the phone's tilt (Core Motion).
+  Globe: movable at half and full; Day (default) or Night; opens on the latest
+  dive or a chosen continent or ocean (`GlobeStart`); glowing dots, logbook
+  green, map lists their colour (orange first), site lists orange, planned blue.
 - Stamps & Passport sit on the Stats page under the hero card (one button to
   the stamps, where the passport opens).
 

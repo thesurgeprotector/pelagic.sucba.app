@@ -57,6 +57,9 @@ public struct DepthBand: Sendable, Equatable, Identifiable {
     /// Nil for the open-ended deepest band.
     public var upper: Double?
     public var dives: Int
+    /// Time spent in the band, from each dive's profile (measured, or the
+    /// estimated shape for a hand-logged dive) (Serge, 2026-12-18).
+    public var seconds: TimeInterval = 0
     public var id: Double { lower }
 }
 
@@ -108,7 +111,7 @@ public struct DiveStats: Sendable {
     public let byWeekday: [Int]
     /// Dives per year, oldest first (all-time view).
     public let byYear: [(year: Int, dives: Int)]
-    public let depthBands: [DepthBand]
+    public private(set) var depthBands: [DepthBand]
     public let records: [StatRecord]
     public let airDives: Int
     public let nitroxDives: Int
@@ -197,6 +200,7 @@ public struct DiveStats: Sendable {
             let count = depths.filter { d in d >= lower && (upper.map { d < $0 } ?? true) }.count
             return DepthBand(lower: lower, upper: upper, dives: count)
         }
+        for (i, seconds) in Self.secondsByBand(dives, edges: edges).enumerated() { depthBands[i].seconds = seconds }
 
         // Records.
         var records: [StatRecord] = []
@@ -321,6 +325,23 @@ public struct DiveStats: Sendable {
     // MARK: - Periods
 
     /// All-Time, then each year with dives, newest first.
+    /// Seconds spent in each depth band (`edges` as for `depthBands`), each
+    /// stretch of the profile counted in the band of its middle depth.
+    static func secondsByBand(_ dives: [DiveLog], edges: [Double]) -> [TimeInterval] {
+        var seconds = Array(repeating: 0.0, count: edges.count)
+        for dive in dives {
+            guard let points = DiveProfile.make(for: dive)?.points else { continue }
+            for (a, b) in zip(points, points.dropFirst()) {
+                let dt = b.timeSeconds - a.timeSeconds
+                guard dt > 0 else { continue }
+                let middle = (a.depthMeters + b.depthMeters) / 2
+                let band = edges.lastIndex { middle >= $0 } ?? 0
+                seconds[band] += dt
+            }
+        }
+        return seconds
+    }
+
     public static func periods(for dives: [DiveLog]) -> [StatsPeriod] {
         let years = Set(dives.map(year(of:))).sorted(by: >)
         return [.allTime] + years.map { .year($0) }

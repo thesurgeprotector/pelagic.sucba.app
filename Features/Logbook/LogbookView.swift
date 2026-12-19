@@ -11,7 +11,6 @@ import PelagicKit
 struct LogbookView: View {
     @Environment(AppEnvironment.self) private var env
     @State private var stop = PanelStop.half
-    @State private var drag: CGFloat = 0
     @State private var focused: UUID?
     private var expanded: Bool { stop == .full }
     @State private var query = ""
@@ -118,71 +117,46 @@ struct LogbookView: View {
 
     /// The panel's three stops.
     enum PanelStop { case peek, half, full }
-
-    /// Height of the panel when pulled down: grabber plus one dive card.
-    private static let peekHeight: CGFloat = 122
-
-    private func panelTop(_ stop: PanelStop, height: CGFloat) -> CGFloat {
-        switch stop {
-        case .full: 0
-        case .half: height * 0.5
-        case .peek: height - Self.peekHeight
-        }
-    }
-
-    /// Rounded glass corners, square once the list fills the screen.
-    private var panelRadius: CGFloat { stop == .full && drag <= 0 ? 0 : 28 }
+    /// Height showing when pulled down: grabber plus one dive card.
+    static let peekHeight: CGFloat = 122
+    static let settle = Animation.interpolatingSpring(duration: 0.42, bounce: 0.12)
 
     private func home(_ dives: [DiveLog]) -> some View {
         let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
         let shown = DiveSearch.filter(dives, query: query)
         return GeometryReader { proxy in
-            let height = proxy.size.height
-            let top = max(0, panelTop(stop, height: height) + drag)
             ZStack(alignment: .top) {
+                // Movable whenever it shows, half or full (Serge, 2026-12-18).
+                // It never depends on the drag, so dragging doesn't redraw it.
                 DiveMapView(dives: dives, interactive: stop == .peek, focused: $focused, bottomInset: Self.peekHeight,
                             openDive: { path.append($0) }, openSite: { path.append($0) })
-                    .allowsHitTesting(stop == .peek)
-                if stop == .half {
-                    // Tapping the globe pulls the list down and lets the map fill.
-                    Color.clear
-                        .frame(height: max(0, top))
-                        .contentShape(Rectangle())
-                        .onTapGesture { move(to: .peek) }
-                        .accessibilityElement()
-                        .accessibilityLabel(Text("Globe of your dives"))
-                        .accessibilityHint(Text("Shows the globe full screen"))
-                        .accessibilityAddTraits(.isButton)
-                }
-                VStack(spacing: 0) {
+                    .allowsHitTesting(stop != .full)
+                DivePanel(stop: $stop, height: proxy.size.height, bottomInset: proxy.safeAreaInsets.bottom,
+                          onStopChange: { if $0 != .full { searchFocused = false } }) {
                     panelHeader(count: dives.count)
-                        .contentShape(Rectangle())
-                        .gesture(panelDrag(height: height))
-                    if stop == .peek {
-                        DiveCardPager(dives: dives, focused: $focused) { path.append($0) }
-                            .padding(.horizontal, 12)
-                            .transition(.opacity)
-                    } else {
-                        list(shown, duplicates: duplicates, height: height)
+                } content: {
+                    ZStack(alignment: .top) {
+                        // The list stays laid out under the card, so nothing
+                        // rebuilds mid-slide.
+                        list(shown, duplicates: duplicates, bottomInset: proxy.safeAreaInsets.bottom)
+                            .opacity(stop == .peek ? 0 : 1)
+                            .allowsHitTesting(stop != .peek)
+                        if stop == .peek {
+                            DiveCardPager(dives: dives, focused: $focused) { path.append($0) }
+                                .padding(.horizontal, 12)
+                                .transition(.opacity)
+                        }
                     }
                 }
-                .frame(height: max(Self.peekHeight, height - top), alignment: .top)
-                .background { FrostedPanel() }
-                .clipShape(UnevenRoundedRectangle(topLeadingRadius: panelRadius, topTrailingRadius: panelRadius, style: .continuous))
-                .overlay {
-                    UnevenRoundedRectangle(topLeadingRadius: panelRadius, topTrailingRadius: panelRadius, style: .continuous)
-                        .strokeBorder(.white.opacity(stop == .full ? 0 : 0.55), lineWidth: 0.75)
-                }
-                .shadow(color: .black.opacity(stop == .full ? 0 : 0.18), radius: 16, y: -2)
-                .offset(y: top)
             }
             .onAppear { if focused == nil { focused = dives.first?.id } }
         }
     }
 
-    /// The list. Half way up, dragging it moves the panel; at the top it
-    /// scrolls, and pulling down past the top brings it back to half.
-    private func list(_ shown: [DiveLog], duplicates: Set<Int>, height: CGFloat) -> some View {
+    /// The list. Below full it doesn't scroll, so a drag anywhere moves the
+    /// panel; at the top it scrolls, and pulling down past the top brings
+    /// the panel back to half.
+    private func list(_ shown: [DiveLog], duplicates: Set<Int>, bottomInset: CGFloat) -> some View {
         ScrollView {
             LazyVStack(spacing: 0) {
                 if shown.isEmpty {
@@ -201,33 +175,17 @@ struct LogbookView: View {
                 }
             }
         }
+        // The sheet runs on under the tab bar; keep the last dive clear of it.
+        .contentMargins(.bottom, bottomInset + 16, for: .scrollContent)
         .scrollDisabled(stop != .full)
         .scrollDismissesKeyboard(.immediately)
-        .simultaneousGesture(panelDrag(height: height), including: stop == .full ? .subviews : .all)
         .onScrollGeometryChange(for: Bool.self) { geometry in
             geometry.contentOffset.y + geometry.contentInsets.top < -70
         } action: { _, pulledPastTop in
-            if pulledPastTop, stop == .full { move(to: .half) }
-        }
-    }
-
-    /// Follows the finger, then settles on the nearest stop the throw points at.
-    private func panelDrag(height: CGFloat) -> some Gesture {
-        DragGesture(minimumDistance: 8)
-            .onChanged { value in drag = value.translation.height }
-            .onEnded { value in
-                let landing = panelTop(stop, height: height) + value.predictedEndTranslation.height
-                let stops: [PanelStop] = [.full, .half, .peek]
-                let nearest = stops.min { abs(panelTop($0, height: height) - landing) < abs(panelTop($1, height: height) - landing) } ?? .half
-                move(to: nearest)
+            if pulledPastTop, stop == .full {
+                searchFocused = false
+                withAnimation(Self.settle) { stop = .half }
             }
-    }
-
-    private func move(to newStop: PanelStop) {
-        if newStop != .full { searchFocused = false }
-        withAnimation(.spring(response: 0.42, dampingFraction: 0.86)) {
-            stop = newStop
-            drag = 0
         }
     }
 
@@ -253,7 +211,7 @@ struct LogbookView: View {
                 .padding(10)
                 .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .padding(.horizontal, 16)
-                .transition(.move(edge: .top).combined(with: .opacity))
+                .transition(.opacity)
             } else if stop == .half {
                 Text(count == 1 ? String(localized: "1 dive") : String(localized: "\(count) dives"))
                     .font(.subheadline.weight(.semibold))
@@ -263,8 +221,8 @@ struct LogbookView: View {
         .padding(.bottom, 8)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .contain)
-        .accessibilityAction(named: Text("Show the list full screen")) { move(to: .full) }
-        .accessibilityAction(named: Text("Show the globe")) { move(to: .peek) }
+        .accessibilityAction(named: Text("Show the list full screen")) { withAnimation(Self.settle) { stop = .full } }
+        .accessibilityAction(named: Text("Show the globe")) { withAnimation(Self.settle) { stop = .peek } }
     }
 
     private func startNewDive() {
@@ -284,16 +242,82 @@ struct LogbookView: View {
     }
 }
 
-/// The dive list's frosted glass: white (or black in dark mode), half see
-/// through, over a blur of the globe (Serge, 2026-12-15).
-private struct FrostedPanel: View {
-    @Environment(\.colorScheme) private var colorScheme
+/// The white sheet over the globe (Serge, 2026-12-18: white like Flighty's,
+/// running on under the tab bar so it always fills the bottom of the
+/// screen). It has a fixed size and only slides, so a drag moves one
+/// layer and nothing is laid out again; the drag is measured on the
+/// screen, not on the moving sheet, so it tracks the finger exactly.
+struct DivePanel<Header: View, Content: View>: View {
+    @Binding var stop: LogbookView.PanelStop
+    let height: CGFloat
+    let bottomInset: CGFloat
+    var onStopChange: (LogbookView.PanelStop) -> Void = { _ in }
+    @ViewBuilder let header: Header
+    @ViewBuilder let content: Content
+    @State private var drag: CGFloat = 0
+    private static let radius: CGFloat = 24
+
+    private func top(_ stop: LogbookView.PanelStop) -> CGFloat {
+        switch stop {
+        case .full: 0
+        case .half: height * 0.5
+        case .peek: height - LogbookView.peekHeight
+        }
+    }
+
+    /// Past the first or last stop the sheet resists, like a scroll view.
+    private var offset: CGFloat {
+        let raw = top(stop) + drag
+        let lowest = top(.peek)
+        if raw < 0 { return raw / 3 }
+        if raw > lowest { return lowest + (raw - lowest) / 3 }
+        return raw
+    }
 
     var body: some View {
-        ZStack {
-            Rectangle().fill(.ultraThinMaterial)
-            Color(.systemBackground).opacity(colorScheme == .dark ? 0.45 : 0.55)
+        VStack(spacing: 0) {
+            header
+                .contentShape(Rectangle())
+                .gesture(dragGesture)
+            content
+                .frame(maxHeight: .infinity, alignment: .top)
+                .gesture(dragGesture, including: stop == .full ? .subviews : .all)
         }
+        .frame(height: height + bottomInset, alignment: .top)
+        .background(Color(.systemBackground), in: UnevenRoundedRectangle(topLeadingRadius: Self.radius, topTrailingRadius: Self.radius, style: .continuous))
+        .clipShape(UnevenRoundedRectangle(topLeadingRadius: Self.radius, topTrailingRadius: Self.radius, style: .continuous))
+        .shadow(color: .black.opacity(0.15), radius: 14, y: -1)
+        .offset(y: offset)
+        .sensoryFeedback(.impact(weight: .light), trigger: stop)
+    }
+
+    private var dragGesture: some Gesture {
+        DragGesture(minimumDistance: 6, coordinateSpace: .global)
+            .onChanged { value in
+                drag = value.translation.height
+            }
+            .onEnded { value in
+                let order: [LogbookView.PanelStop] = [.full, .half, .peek]
+                let index = order.firstIndex(of: stop) ?? 1
+                let velocity = value.velocity.height
+                let next: LogbookView.PanelStop
+                if abs(velocity) > 500 {
+                    // A flick goes one stop that way, two if it is hard.
+                    let steps = abs(velocity) > 2_200 ? 2 : 1
+                    next = order[max(0, min(order.count - 1, index + (velocity > 0 ? steps : -steps)))]
+                } else {
+                    let landing = top(stop) + value.translation.height
+                    next = order.min { abs(top($0) - landing) < abs(top($1) - landing) } ?? stop
+                }
+                // Carry the finger's speed into the spring.
+                let distance = top(next) - offset
+                let relative = abs(distance) > 1 ? velocity / distance : 0
+                withAnimation(.interpolatingSpring(duration: 0.42, bounce: 0.12, initialVelocity: max(-12, min(12, relative)))) {
+                    stop = next
+                    drag = 0
+                }
+                onStopChange(next)
+            }
     }
 }
 

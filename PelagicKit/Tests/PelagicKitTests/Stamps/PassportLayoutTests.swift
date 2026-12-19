@@ -89,8 +89,9 @@ struct PassportLayoutTests {
         let stamps = [Self.stamp("dives.1", .milestones), Self.stamp("cert.special", .certifications, size: .medium),
                       Self.stamp("cert.core", .certifications, size: .large, day: 5), Self.stamp("country.MX", .countries)]
         let pages = PassportLayout.pages(for: stamps)
-        #expect(pages.map(\.section) == [.certifications, .milestones, .countries])
-        #expect(pages[0].placements.map(\.stampID) == ["cert.core", "cert.special"])
+        // Short groups share a page, two at most (Serge, 2026-12-18).
+        #expect(pages.map(\.sections) == [[.certifications, .milestones], [.countries]])
+        #expect(pages[0].placements.map(\.stampID) == ["cert.core", "cert.special", "dives.1"])
         #expect(pages.allSatisfy { !$0.isContinued })
     }
 
@@ -105,7 +106,22 @@ struct PassportLayoutTests {
         #expect(pages.filter { $0.section == .milestones }.count > 1)
         #expect(pages.filter { $0.section == .milestones }.dropFirst().allSatisfy { $0.isContinued })
         let section = Dictionary(stamps.map { ($0.id, $0.category) }, uniquingKeysWith: { a, _ in a })
-        for page in pages { #expect(page.placements.allSatisfy { section[$0.stampID] == page.section }) }
+        for page in pages { #expect(page.placements.allSatisfy { section[$0.stampID].map(page.sections.contains) == true }) }
+        // Depth and gas are short: they share a page; the long milestones don't.
+        #expect(pages.contains { $0.sections == [.depth, .gas] })
+        #expect(pages.filter { $0.section == .milestones }.allSatisfy { $0.secondSection == nil })
+    }
+
+    @Test func secondGroupSitsBelowItsHeader() throws {
+        let stamps = [Self.stamp("depth.18", .depth), Self.stamp("gas.nitrox", .gas), Self.stamp("time.1h", .time)]
+        let pages = PassportLayout.pages(for: stamps)
+        #expect(pages.allSatisfy { $0.sections.count <= 2 })
+        let shared = try #require(pages.first { $0.secondSection != nil })
+        let headerY = try #require(shared.secondHeaderY)
+        let first = shared.placements.filter { $0.stampID.hasPrefix(shared.section == .depth ? "depth" : "gas") }
+        let second = shared.placements.filter { !first.contains($0) }
+        #expect(first.allSatisfy { $0.y + $0.height / 2 <= headerY + 1e-9 })
+        #expect(second.allSatisfy { $0.y - $0.height / 2 >= headerY + PassportLayout.subHeaderHeight - PassportLayout.maxNudge - 1e-9 })
     }
 
     @Test func stampsLeaveRoomForHeaderAndFooter() {

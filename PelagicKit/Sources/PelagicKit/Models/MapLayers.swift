@@ -51,7 +51,49 @@ public struct MapList: Codable, Sendable, Equatable, Identifiable, Hashable {
 
 /// Pin colors a map list can use. Named so every platform can pick its own shade.
 public enum MapListColor: String, Codable, Sendable, CaseIterable {
-    case purple, pink, red, yellow, green, blue, indigo
+    case orange, purple, pink, red, yellow, green, blue, indigo
+}
+
+/// How the globe is lit (Serge, 2026-12-18): daytime colours by default,
+/// or the night look. Not tied to the phone's light or dark mode.
+public enum GlobeAppearance: String, Codable, Sendable, CaseIterable {
+    case day, night
+}
+
+/// Where the globe opens (Serge, 2026-12-18): on the latest dive, on a
+/// continent (Antarctica left out), or on an ocean, each marked by a place
+/// divers know (Guam, Fiji, the Maldives).
+public enum GlobeStart: String, Codable, Sendable, CaseIterable {
+    case latestDive
+    case northAmerica, southAmerica, europe, africa, asia, australia
+    case northPacific, southPacific, indianOcean, atlantic
+
+    /// The point the globe centres on. Nil for `latestDive`, which follows
+    /// the dives. Rough centres for framing only, not places of record.
+    public var center: Coordinate? {
+        switch self {
+        case .latestDive: nil
+        case .northAmerica: Coordinate(latitude: 40, longitude: -100)
+        case .southAmerica: Coordinate(latitude: -15, longitude: -60)
+        case .europe: Coordinate(latitude: 50, longitude: 12)
+        case .africa: Coordinate(latitude: 2, longitude: 20)
+        case .asia: Coordinate(latitude: 30, longitude: 100)
+        case .australia: Coordinate(latitude: -25, longitude: 134)
+        case .northPacific: Coordinate(latitude: 13.4, longitude: 144.8)   // Guam
+        case .southPacific: Coordinate(latitude: -17.7, longitude: 178.1)  // Fiji
+        case .indianOcean: Coordinate(latitude: 3.2, longitude: 73.2)      // Maldives
+        case .atlantic: Coordinate(latitude: 35, longitude: -40)           // North Atlantic
+        }
+    }
+
+    /// Where the globe opens: the start's centre, or the newest dive with a
+    /// pin; with no such dive, the Caribbean.
+    public func target(dives: [DiveLog]) -> Coordinate {
+        if let center { return center }
+        let latest = dives.filter { $0.location.coordinate != nil && $0.startTime <= Date() }
+            .max { $0.startTime < $1.startTime }
+        return latest?.location.coordinate ?? Coordinate(latitude: 18, longitude: -75)
+    }
 }
 
 /// What the map shows. Stored per device (PreferencesStore).
@@ -64,12 +106,17 @@ public struct MapLayers: Codable, Sendable, Equatable {
     /// Every registry site, whatever list it is in.
     public var showAllSites: Bool
     public var lists: [MapList]
+    public var appearance: GlobeAppearance
+    public var start: GlobeStart
 
-    public init(showMyDives: Bool = true, hiddenSiteLists: Set<String> = [], showAllSites: Bool = false, lists: [MapList] = []) {
+    public init(showMyDives: Bool = true, hiddenSiteLists: Set<String> = [], showAllSites: Bool = false, lists: [MapList] = [],
+                appearance: GlobeAppearance = .day, start: GlobeStart = .latestDive) {
         self.showMyDives = showMyDives
         self.hiddenSiteLists = hiddenSiteLists
         self.showAllSites = showAllSites
         self.lists = lists
+        self.appearance = appearance
+        self.start = start
     }
 
     public func showsSiteList(_ id: String) -> Bool { !hiddenSiteLists.contains(id) }
@@ -88,6 +135,16 @@ public struct MapLayers: Codable, Sendable, Equatable {
     public struct DivePin: Sendable, Equatable {
         public var dive: DiveLog
         public var list: MapList?
+
+        /// What colours the pin (Serge, 2026-12-18): logbook dives green,
+        /// a map list's dives its own colour, planned (future) dives blue.
+        public enum Kind: Sendable, Equatable { case logbook, list(MapListColor), planned }
+
+        public func kind(now: Date = Date()) -> Kind {
+            if dive.startTime > now { return .planned }
+            if let list { return .list(list.color) }
+            return .logbook
+        }
     }
 
     /// Dives to draw, once each. A dive in a shown list takes that list's
@@ -102,7 +159,7 @@ public struct MapLayers: Codable, Sendable, Equatable {
         }
     }
 
-    private enum CodingKeys: String, CodingKey { case showMyDives, hiddenSiteLists, showAllSites, lists }
+    private enum CodingKeys: String, CodingKey { case showMyDives, hiddenSiteLists, showAllSites, lists, appearance, start }
     /// Before 2026-12-12 there was one list, switched by `showTop100`.
     private enum LegacyKeys: String, CodingKey { case showTop100 }
 
@@ -112,6 +169,8 @@ public struct MapLayers: Codable, Sendable, Equatable {
         try c.encode(hiddenSiteLists.sorted(), forKey: .hiddenSiteLists)
         try c.encode(showAllSites, forKey: .showAllSites)
         try c.encode(lists, forKey: .lists)
+        try c.encode(appearance, forKey: .appearance)
+        try c.encode(start, forKey: .start)
     }
 
     public init(from decoder: any Decoder) throws {
@@ -126,6 +185,8 @@ public struct MapLayers: Codable, Sendable, Equatable {
         }
         showAllSites = try c.decodeIfPresent(Bool.self, forKey: .showAllSites) ?? false
         lists = try c.decodeIfPresent([MapList].self, forKey: .lists) ?? []
+        appearance = (try? c.decodeIfPresent(GlobeAppearance.self, forKey: .appearance)) ?? .day
+        start = (try? c.decodeIfPresent(GlobeStart.self, forKey: .start)) ?? .latestDive
     }
 }
 

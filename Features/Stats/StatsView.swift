@@ -201,7 +201,7 @@ private struct DivesCard: View {
                         AxisMarks { value in
                             AxisValueLabel {
                                 if !byWeekday, let raw = value.as(String.self), let i = Int(raw) {
-                                    Text(StatsFormat.month(i))
+                                    Text(StatsFormat.month(i)).font(.system(size: 9))
                                 } else if let raw = value.as(String.self) {
                                     Text(raw)
                                 }
@@ -212,9 +212,11 @@ private struct DivesCard: View {
                 }
             }
             if stats.period == .allTime, stats.byYear.count > 1 {
+                // Newest year on the left (Serge, 2026-12-18).
+                let years = stats.byYear.sorted { $0.year > $1.year }
                 Chart {
-                    ForEach(stats.byYear.indices, id: \.self) { i in
-                        BarMark(x: .value("Year", String(stats.byYear[i].year)), y: .value("Dives", stats.byYear[i].dives))
+                    ForEach(years.indices, id: \.self) { i in
+                        BarMark(x: .value("Year", String(years[i].year)), y: .value("Dives", years[i].dives))
                             .foregroundStyle(.teal)
                     }
                 }
@@ -251,6 +253,8 @@ private struct DepthCard: View {
     let stats: DiveStats
     let units: UnitPreferences
     let access: FeatureAccess
+    /// Dives per band, or hours spent in each (Serge, 2026-12-18).
+    @State private var byTime = false
 
     var body: some View {
         StatsCard(title: "Depth", systemImage: "arrow.down.to.line") {
@@ -259,8 +263,13 @@ private struct DepthCard: View {
                 BigNumber(value: stats.averageMaxDepthMeters.map { Formatting.measure($0, .length, units) } ?? "–", caption: "average max", size: .title3.weight(.semibold))
             }
             ProLocked(access: access, what: String(localized: "Depth charts")) {
+                Picker("Depth by", selection: $byTime) {
+                    Text("By Dives").tag(false)
+                    Text("By Time").tag(true)
+                }
+                .pickerStyle(.segmented)
                 // Plain rows rather than a chart, so each label sits on its own bar.
-                let most = max(1, stats.depthBands.map(\.dives).max() ?? 1)
+                let most = max(1, stats.depthBands.map(value).max() ?? 1)
                 VStack(spacing: 8) {
                     ForEach(stats.depthBands, id: \.lower) { band in
                         HStack(spacing: 8) {
@@ -270,20 +279,24 @@ private struct DepthCard: View {
                                 .frame(width: 78, alignment: .leading)
                             GeometryReader { geo in
                                 RoundedRectangle(cornerRadius: 4, style: .continuous)
-                                    .fill(.blue.gradient)
-                                    .frame(width: max(band.dives > 0 ? 4 : 0, geo.size.width * CGFloat(band.dives) / CGFloat(most)))
+                                    .fill(byTime ? AnyShapeStyle(Color.indigo.gradient) : AnyShapeStyle(Color.blue.gradient))
+                                    .frame(width: max(value(band) > 0 ? 4 : 0, geo.size.width * CGFloat(value(band) / most)))
                             }
                             .frame(height: 18)
-                            Text("\(band.dives)")
+                            Text(byTime ? StatsFormat.daysHours(band.seconds) : "\(band.dives)")
                                 .font(.caption2.monospacedDigit())
                                 .foregroundStyle(.secondary)
-                                .frame(width: 28, alignment: .trailing)
+                                .frame(width: byTime ? 52 : 28, alignment: .trailing)
                         }
                         .accessibilityElement(children: .combine)
                     }
                 }
             }
         }
+    }
+
+    private func value(_ band: DepthBand) -> Double {
+        byTime ? band.seconds : Double(band.dives)
     }
 
     private func label(_ band: DepthBand) -> String {
@@ -339,12 +352,20 @@ private struct StatsGasCard: View {
             }
             if stats.sacTrend.count > 1 {
                 ProLocked(access: access, what: String(localized: "SAC trends")) {
-                    Chart(stats.sacTrend) { point in
-                        LineMark(x: .value("Date", point.date), y: .value("SAC", units.displayPressure(point.value)))
-                            .interpolationMethod(.catmullRom)
-                        PointMark(x: .value("Date", point.date), y: .value("SAC", units.displayPressure(point.value)))
-                            .symbolSize(20)
+                    Chart {
+                        ForEach(stats.sacTrend) { point in
+                            PointMark(x: .value("Date", point.date), y: .value("SAC", units.displayPressure(point.value)))
+                                .symbolSize(14)
+                                .foregroundStyle(.secondary.opacity(0.35))
+                        }
+                        // The trend, smoothed (Serge, 2026-12-18).
+                        ForEach(DiveTrends.smoothed(stats.sacTrend)) { point in
+                            LineMark(x: .value("Date", point.date), y: .value("Trend", units.displayPressure(point.value)))
+                                .interpolationMethod(.monotone)
+                                .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round))
+                        }
                     }
+                    .chartYScale(domain: .automatic(includesZero: false))
                     .chartYAxisLabel("\(units.pressureSymbol)/min")
                     .frame(height: 130)
                 }
@@ -497,16 +518,6 @@ private struct WaterCard: View {
                 BigNumber(value: "\(stats.freshDives)", caption: "fresh", size: .title3.weight(.semibold))
                 BigNumber(value: "\(stats.dayDives)", caption: "day", size: .title3.weight(.semibold))
                 BigNumber(value: "\(stats.nightDives)", caption: "night", size: .title3.weight(.semibold))
-            }
-            if stats.waterTemperatures.count > 1 {
-                ProLocked(access: access, what: String(localized: "Temperature charts")) {
-                    Chart(stats.waterTemperatures) { point in
-                        PointMark(x: .value("Date", point.date), y: .value("Temperature", units.displayTemperature(point.value)))
-                            .foregroundStyle(.cyan)
-                    }
-                    .chartYAxisLabel(units.temperatureSymbol)
-                    .frame(height: 120)
-                }
             }
         }
     }

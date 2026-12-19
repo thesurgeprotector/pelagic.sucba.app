@@ -6,7 +6,8 @@ import PelagicKit
 /// The passport logbook (Serge, 2026-12-15, after Flighty's passport): a
 /// cover, then pages that turn like paper. The first page holds the
 /// certification stamps, big ones first; then each group of stamps gets its
-/// own page, and groups with no stamps get none. Every page has a header and
+/// own page (two short groups share one, Serge 2026-12-18), and groups with
+/// no stamps get none. Every page has a header and
 /// a punched-out footer with the app's name and the diver's name. A
 /// hologram view redraws the pages in iridescent foil. Any page can be
 /// shared as an image.
@@ -17,6 +18,7 @@ struct PassportView: View {
     let diverName: String
     @State private var index = 0
     @State private var hologram = false
+    @State private var tilt = DeviceTilt()
 
     private var earned: [Stamp] { stamps.filter(\.isEarned) }
     private var pages: [PassportLayout.Page] { PassportLayout.pages(for: earned) }
@@ -51,6 +53,9 @@ struct PassportView: View {
         .background { background.ignoresSafeArea() }
         .animation(.easeInOut(duration: 0.35), value: hologram)
         .sensoryFeedback(.selection, trigger: index)
+        // The foil follows the phone's motion while the hologram is on.
+        .onChange(of: hologram, initial: true) { _, on in on ? tilt.start() : tilt.stop() }
+        .onDisappear { tilt.stop() }
     }
 
     private var topBar: some View {
@@ -107,10 +112,10 @@ struct PassportView: View {
     }
 
     private var pageViews: [AnyView] {
-        [AnyView(PassportCover(appName: Brand.appName, hologram: hologram))]
+        [AnyView(PassportCover(appName: Brand.appName, hologram: hologram, tilt: tilt))]
             + pages.enumerated().map { number, page in
                 AnyView(PassportPageView(page: page, stamps: byID, number: number + 1, appName: Brand.appName,
-                                         diverName: ownerName, sequence: sequence, hologram: hologram))
+                                         diverName: ownerName, sequence: sequence, hologram: hologram, tilt: tilt))
             }
     }
 
@@ -185,6 +190,7 @@ private struct PageSegments: View {
 struct PassportCover: View {
     let appName: String
     var hologram = false
+    var tilt: DeviceTilt?
 
     var body: some View {
         GeometryReader { proxy in
@@ -203,7 +209,7 @@ struct PassportCover: View {
                                    : AnyShapeStyle(PassportStyle.navy.gradient))
                     .overlay { CoverTexture().opacity(hologram ? 0.25 : 0.12) }
                     .overlay {
-                        if hologram { HologramSheen().blendMode(.screen).opacity(0.55) }
+                        if hologram { HologramSheen(tilt: tilt).blendMode(.screen).opacity(0.55) }
                     }
                     .clipShape(UnevenRoundedRectangle(topLeadingRadius: 4, bottomLeadingRadius: 4, bottomTrailingRadius: 24, topTrailingRadius: 24))
                     .shadow(color: .black.opacity(0.3), radius: 10, y: 6)
@@ -300,6 +306,7 @@ struct PassportPageView: View {
     let diverName: String
     let sequence: String
     var hologram = false
+    var tilt: DeviceTilt?
 
     var body: some View {
         GeometryReader { proxy in
@@ -307,6 +314,10 @@ struct PassportPageView: View {
             ZStack(alignment: .topLeading) {
                 PassportPaper(sequence: sequence, hologram: hologram)
                 header(side: side)
+                if let second = page.secondSection, let y = page.secondHeaderY {
+                    subHeader(StampText.category(second), side: side)
+                        .offset(y: y * side)
+                }
                 ForEach(page.placements, id: \.stampID) { placement in
                     if let stamp = stamps[placement.stampID] {
                         StampArtwork(stamp: stamp, width: placement.width * side, inkOverride: hologram ? .white : nil)
@@ -315,7 +326,7 @@ struct PassportPageView: View {
                     }
                 }
                 if hologram {
-                    HologramSheen().blendMode(.overlay).allowsHitTesting(false)
+                    HologramSheen(tilt: tilt).blendMode(.overlay).allowsHitTesting(false)
                         .clipShape(PassportPaper.shape)
                 }
                 footer(side: side)
@@ -325,11 +336,30 @@ struct PassportPageView: View {
         }
         .aspectRatio(1 / PassportLayout.pageAspect, contentMode: .fit)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(Text("Passport page \(number): \(title)"))
+        .accessibilityLabel(Text("Passport page \(number): \(page.sections.map(Self.title).joined(separator: ", "))"))
     }
 
-    private var title: String {
-        page.section == .certifications ? String(localized: "Certification Stamps") : StampText.category(page.section)
+    private var title: String { Self.title(page.section) }
+
+    static func title(_ section: Stamp.Category) -> String {
+        section == .certifications ? String(localized: "Certification Stamps") : StampText.category(section)
+    }
+
+    /// The second group's header, mid-page: smaller than the page header.
+    private func subHeader(_ text: String, side: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: side * 0.006) {
+            Text(text.uppercased())
+                .font(.system(size: side * 0.042, weight: .bold))
+                .foregroundStyle(hologram ? AnyShapeStyle(.white) : AnyShapeStyle(PassportStyle.ink))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            Rectangle()
+                .fill(hologram ? Color.white.opacity(0.35) : PassportStyle.lines.opacity(0.5))
+                .frame(height: 1)
+        }
+        .padding(.horizontal, side * 0.07)
+        .padding(.top, side * 0.012)
+        .frame(width: side, alignment: .leading)
     }
 
     private func header(side: CGFloat) -> some View {
@@ -418,21 +448,28 @@ struct PassportPaper: View {
 
 /// Moving iridescent foil for the hologram view.
 struct HologramSheen: View {
+    /// The phone's tilt; the foil and the light band follow it. Without a
+    /// motion sensor they drift slowly on their own.
+    var tilt: DeviceTilt?
+
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 30)) { timeline in
+        TimelineView(.animation(minimumInterval: 1 / 60)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
+            let live = tilt?.isLive == true
+            let x = live ? tilt?.x ?? 0 : sin(t * 0.6)
+            let y = live ? tilt?.y ?? 0 : cos(t * 0.45) * 0.5
             GeometryReader { proxy in
                 let size = proxy.size
                 ZStack {
                     PassportStyle.foil
-                        .rotationEffect(.degrees(t * 12))
+                        .rotationEffect(.degrees(live ? x * 70 + y * 40 : t * 12))
                         .scaleEffect(2.2)
                         .blur(radius: 30)
                         .opacity(0.7)
-                    LinearGradient(colors: [.clear, .white.opacity(0.45), .clear], startPoint: .topLeading, endPoint: .bottomTrailing)
+                    LinearGradient(colors: [.clear, .white.opacity(0.5), .clear], startPoint: .topLeading, endPoint: .bottomTrailing)
                         .frame(width: size.width * 0.5)
                         .rotationEffect(.degrees(25))
-                        .offset(x: CGFloat(sin(t * 0.6)) * size.width * 0.7)
+                        .offset(x: CGFloat(x) * size.width * 0.7, y: CGFloat(y) * size.height * 0.3)
                 }
                 .frame(width: size.width, height: size.height)
                 .clipped()

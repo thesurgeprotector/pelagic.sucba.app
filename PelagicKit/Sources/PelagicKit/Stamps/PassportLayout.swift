@@ -21,11 +21,27 @@ public enum PassportLayout {
     }
 
     public struct Page: Sendable, Equatable, Hashable {
-        /// The group this page holds. Every page holds one group only.
+        /// The group this page holds (the first, when it holds two).
         public var section: Stamp.Category
         /// True on the second and later pages of a group.
         public var isContinued: Bool
+        /// Every stamp on the page, both groups'.
         public var placements: [Placement]
+        /// A second short group sharing the page (Serge, 2026-12-18: up to
+        /// two groups on a page to save room), headed at `secondHeaderY`.
+        public var secondSection: Stamp.Category?
+        public var secondHeaderY: Double?
+
+        public init(section: Stamp.Category, isContinued: Bool, placements: [Placement], secondSection: Stamp.Category? = nil, secondHeaderY: Double? = nil) {
+            self.section = section
+            self.isContinued = isContinued
+            self.placements = placements
+            self.secondSection = secondSection
+            self.secondHeaderY = secondHeaderY
+        }
+
+        /// The groups on the page, in order.
+        public var sections: [Stamp.Category] { [section] + (secondSection.map { [$0] } ?? []) }
     }
 
     /// Height over width of a passport page.
@@ -36,6 +52,8 @@ public enum PassportLayout {
     public static let headerHeight = 0.13
     /// Room at the bottom for the punched app name and the diver's name.
     public static let footerHeight = 0.24
+    /// Room for the second group's smaller header, mid-page.
+    public static let subHeaderHeight = 0.08
     public static let maxTiltDegrees = 9.0
     static let maxNudge = 0.018
 
@@ -53,24 +71,43 @@ public enum PassportLayout {
     public static let sectionOrder: [Stamp.Category] =
         [.certifications] + Stamp.Category.allCases.filter { $0 != .certifications }
 
-    /// Lays out earned stamps, one group per page (a group that overflows
-    /// takes more pages). Groups with no earned stamp get no page.
+    /// Lays out earned stamps, a group per page (a group that overflows
+    /// takes more pages), except that a group that fits on one page shares
+    /// it with the next group when that one fits in the room left. Never
+    /// more than two groups on a page. Groups with no earned stamp get no page.
     /// Certifications go biggest first; otherwise the order given is kept
     /// (pass `StampBook` order: oldest first).
     public static func pages(for stamps: [Stamp]) -> [Page] {
         let earned = stamps.filter(\.isEarned)
-        var pages: [Page] = []
-        for section in sectionOrder {
+        let groups: [(section: Stamp.Category, stamps: [Stamp])] = sectionOrder.compactMap { section in
             var group = earned.filter { $0.category == section }
-            guard !group.isEmpty else { continue }
+            guard !group.isEmpty else { return nil }
             if section == .certifications {
                 // Stable: biggest first, earlier ones first within a size.
                 group = group.enumerated().sorted { a, b in
                     a.element.size != b.element.size ? a.element.size > b.element.size : a.offset < b.offset
                 }.map(\.element)
             }
-            for (index, placements) in layOut(group).enumerated() {
-                pages.append(Page(section: section, isContinued: index > 0, placements: placements))
+            return (section, group)
+        }
+        var pages: [Page] = []
+        var index = 0
+        while index < groups.count {
+            let (section, group) = groups[index]
+            let laid = layOut(group)
+            for (n, placements) in laid.enumerated() {
+                pages.append(Page(section: section, isContinued: n > 0, placements: placements))
+            }
+            index += 1
+            // A one-page group takes the next group on the same page if it fits.
+            guard laid.count == 1, index < groups.count, let last = pages.last else { continue }
+            let used = last.placements.map { $0.y + $0.height / 2 }.max() ?? (margin + headerHeight)
+            let headerY = used + gap
+            let next = layOut(groups[index].stamps, top: headerY + subHeaderHeight)
+            if next.count == 1, next[0].count == groups[index].stamps.count {
+                pages[pages.count - 1] = Page(section: section, isContinued: false, placements: last.placements + next[0],
+                                              secondSection: groups[index].section, secondHeaderY: headerY)
+                index += 1
             }
         }
         return pages
@@ -78,13 +115,13 @@ public enum PassportLayout {
 
     /// Shelf rows, left to right and top to bottom, between the header and
     /// the footer; a new page when the next row doesn't fit.
-    static func layOut(_ stamps: [Stamp]) -> [[Placement]] {
+    static func layOut(_ stamps: [Stamp], top firstTop: Double? = nil) -> [[Placement]] {
         let top = margin + headerHeight
         let bottom = pageAspect - footerHeight
         var pages: [[Placement]] = []
         var current: [Placement] = []
         var row: [(stamp: Stamp, width: Double, height: Double)] = []
-        var y = top
+        var y = firstTop ?? top
 
         func flushRow() {
             guard !row.isEmpty else { return }

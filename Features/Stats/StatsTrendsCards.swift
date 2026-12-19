@@ -80,8 +80,8 @@ struct TrendsCard: View {
                     ProLocked(access: access, what: String(localized: "Trend charts")) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(TrendText.title(trend.metric)).font(.subheadline.weight(.semibold))
-                            Text(trend.metric == .safetyStops ? String(localized: "Share of your dives with a stop, so far. Tap a row to chart it.")
-                                                              : String(localized: "Each dot is a dive; the line is the average of the last 5. Tap a row to chart it."))
+                            Text(trend.metric == .safetyStops ? String(localized: "Share of your dives deeper than 30 ft with a stop, so far. Tap a row to chart it.")
+                                                              : String(localized: "The line shows the trend; faint dots are single dives. Tap a row to chart it."))
                                 .font(.caption).foregroundStyle(.secondary)
                             TrendChart(trend: trend, units: units)
                         }
@@ -143,20 +143,25 @@ private struct TrendChart: View {
     let units: UnitPreferences
 
     var body: some View {
-        let smooth = DiveTrends.rolling(trend.points)
+        // A smooth trend, not a line through every dive (Serge, 2026-12-18).
+        let smooth = DiveTrends.smoothed(trend.points)
         Chart {
             ForEach(trend.points) { point in
                 PointMark(x: .value("Date", point.date), y: .value("Value", TrendText.display(point.value, trend.metric, units)))
-                    .symbolSize(18)
-                    .foregroundStyle(.secondary)
+                    .symbolSize(14)
+                    .foregroundStyle(.secondary.opacity(0.35))
             }
             ForEach(smooth) { point in
-                LineMark(x: .value("Date", point.date), y: .value("Average", TrendText.display(point.value, trend.metric, units)))
-                    .interpolationMethod(.catmullRom)
-                    .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round))
+                AreaMark(x: .value("Date", point.date), y: .value("Trend", TrendText.display(point.value, trend.metric, units)))
+                    .interpolationMethod(.monotone)
+                    .foregroundStyle(LinearGradient(colors: [Color.accentColor.opacity(0.25), Color.accentColor.opacity(0)], startPoint: .top, endPoint: .bottom))
+                LineMark(x: .value("Date", point.date), y: .value("Trend", TrendText.display(point.value, trend.metric, units)))
+                    .interpolationMethod(.monotone)
+                    .lineStyle(StrokeStyle(lineWidth: 3.5, lineCap: .round))
                     .foregroundStyle(Color.accentColor)
             }
         }
+        .chartYScale(domain: .automatic(includesZero: false))
         .chartYAxisLabel(TrendText.unit(trend.metric, units))
         .frame(height: 150)
         .accessibilityLabel(Text("\(TrendText.title(trend.metric)) over time"))
@@ -171,7 +176,6 @@ enum TrendText {
         case .buoyancy: String(localized: "Buoyancy")
         case .ascentRate: String(localized: "Ascent speed")
         case .safetyStops: String(localized: "Safety stops")
-        case .weight: String(localized: "Weight carried")
         }
     }
 
@@ -182,7 +186,6 @@ enum TrendText {
         case .buoyancy: "water.waves"
         case .ascentRate: "arrow.up.to.line"
         case .safetyStops: "timer"
-        case .weight: "scalemass"
         }
     }
 
@@ -201,9 +204,6 @@ enum TrendText {
         case .safetyStops:
             if steady { return String(localized: "Stops made as often as before") }
             return trend.isImprovement ? String(localized: "Making more safety stops") : String(localized: "Fewer safety stops lately")
-        case .weight:
-            if steady { return String(localized: "Same weight as before") }
-            return trend.isImprovement ? String(localized: "Carrying less lead") : String(localized: "Carrying more lead lately")
         }
     }
 
@@ -224,7 +224,6 @@ enum TrendText {
         case .rmv: units.displayVolume(value)
         case .buoyancy, .ascentRate: units.displayLength(value)
         case .safetyStops: value * 100
-        case .weight: units.display(value, as: .weight)
         }
     }
 
@@ -235,7 +234,6 @@ enum TrendText {
         case .buoyancy: "± \(units.lengthSymbol)"
         case .ascentRate: "\(units.lengthSymbol)/min"
         case .safetyStops: "%"
-        case .weight: units.weightSymbol
         }
     }
 
@@ -250,8 +248,6 @@ enum TrendText {
             return shown.formatted(.number.precision(.fractionLength(units.volume == .liters ? 0 : 2))) + " " + unit(metric, units)
         case .buoyancy:
             return "± " + shown.formatted(.number.precision(.fractionLength(1))) + " " + units.lengthSymbol
-        case .weight:
-            return shown.formatted(.number.precision(.fractionLength(0...1))) + " " + unit(metric, units)
         }
     }
 }

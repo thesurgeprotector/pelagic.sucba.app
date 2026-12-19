@@ -47,25 +47,24 @@ struct DiveMapView: View {
             pin.dive.location.coordinate.map {
                 DiveAnnotation(id: pin.dive.id, title: pin.dive.displayTitle ?? String(localized: "Dive"),
                                coordinate: CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude),
-                               color: pin.list?.color.color ?? .teal)
+                               color: GlowColor.color(for: pin.kind()))
             }
         }
     }
 
-    /// The opening view (Serge, 2026-12-15): inclined, close enough to see
-    /// your part of the world, looking north. Centred south of your dives so
-    /// they sit in the top half, above the list; else on the Caribbean.
-    /// `fullScreen`: the list is pulled down, so the globe moves down into
-    /// the whole screen, a little closer (Serge, 2026-12-15).
-    static func openingCamera(for dives: [DiveLog], fullScreen: Bool = false) -> MapCamera {
-        let points = spots(dives.compactMap(\.location.coordinate))
-        let lon = points.isEmpty ? -80 : points.map(\.longitude).reduce(0, +) / Double(points.count)
-        let lat = points.isEmpty ? 22 : points.map(\.latitude).reduce(0, +) / Double(points.count)
+    /// The opening view (Serge, 2026-12-15): inclined, looking north, on
+    /// the start chosen in Map Settings (Serge, 2026-12-18: the latest dive
+    /// by default, or a continent or ocean). Aimed south of the target so it
+    /// sits in the top half, above the list. `fullScreen`: the list is pulled
+    /// down, so the globe moves down into the whole screen, a little closer.
+    static func openingCamera(for dives: [DiveLog], start: GlobeStart = .latestDive, fullScreen: Bool = false) -> MapCamera {
+        let target = start.target(dives: dives)
+        let lat = target.latitude, lon = target.longitude
         if fullScreen {
-            return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 5), longitude: lon + 4),
+            return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 5), longitude: lon),
                              distance: 12_500_000, heading: 0, pitch: 28)
         }
-        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 12), longitude: lon + 2),
+        return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 12), longitude: lon),
                          distance: 14_500_000, heading: 0, pitch: 22)
     }
 
@@ -94,32 +93,28 @@ struct DiveMapView: View {
             }
             ForEach(sitePins) { site in
                 Annotation(site.name, coordinate: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude), anchor: .center) {
-                    SitePin(selected: selected == site.id, exact: site.pin.isExact)
+                    GlowDot(color: GlowColor.siteList, selected: selected == site.id, size: 7)
+                        .accessibilityLabel(site.pin.isExact ? Text("Dive site") : Text("Dive site, exact spot not published"))
                 }
                 .annotationTitles(.hidden)
                 .tag(site.id)
             }
-            if interactive {
-                ForEach(diveAnnotations) { pin in
-                    Annotation(pin.title, coordinate: pin.coordinate, anchor: .bottom) {
-                        DivePin(selected: selected == pin.id, color: pin.color)
-                    }
-                    .tag(pin.id)
+            // Glowing dots, no icons (Serge, 2026-12-18): logbook dives
+            // green, map lists their colour, planned dives blue.
+            ForEach(diveAnnotations) { pin in
+                Annotation(pin.title, coordinate: pin.coordinate, anchor: .center) {
+                    GlowDot(color: pin.color, selected: selected == pin.id)
+                        .accessibilityLabel(Text(pin.title))
                 }
-            } else {
-                // Still globe: one round dot per spot, drawn as map circles
-                // (about 120 km across) so MapKit never leaves one out and
-                // each sits exactly on its spot, tilt and curve included.
-                ForEach(Array(Self.spots(divePins.compactMap(\.dive.location.coordinate)).enumerated()), id: \.offset) { _, c in
-                    MapCircle(center: CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude), radius: 60_000)
-                        .foregroundStyle(.orange)
-                        .stroke(.white, lineWidth: 2)
-                }
+                .annotationTitles(.hidden)
+                .tag(pin.id)
             }
         }
         // The still globe is pure imagery: no labels on top of the dive dots.
         .mapStyle(!interactive ? .imagery(elevation: .realistic) : satellite ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic))
         .mapControls {}
+        // Day by default, or the night look (Map Settings).
+        .environment(\.colorScheme, layers.appearance == .night ? .dark : .light)
         // The globe runs up under the bar; the buttons stay below it.
         .ignoresSafeArea(edges: .top)
         .onAppear { placeCameraOnce() }
@@ -158,11 +153,14 @@ struct DiveMapView: View {
             if live {
                 // Pulled down: the globe glides into the full screen; the
                 // dive cards fly it to a dive once swiped.
-                withAnimation(.easeInOut(duration: 0.9)) { position = .camera(Self.openingCamera(for: dives, fullScreen: true)) }
+                withAnimation(.easeInOut(duration: 0.9)) { position = .camera(Self.openingCamera(for: dives, start: layers.start, fullScreen: true)) }
             } else {
                 selected = nil
-                withAnimation(.easeInOut(duration: 1.0)) { position = .camera(Self.openingCamera(for: dives)) }
+                withAnimation(.easeInOut(duration: 1.0)) { position = .camera(Self.openingCamera(for: dives, start: layers.start)) }
             }
+        }
+        .onChange(of: layers.start) { _, start in
+            withAnimation(.easeInOut(duration: 1.2)) { position = .camera(Self.openingCamera(for: dives, start: start, fullScreen: interactive)) }
         }
         .onChange(of: selected) { _, id in
             if let id, divePins.contains(where: { $0.dive.id == id }), focused != id { focused = id }
@@ -197,7 +195,7 @@ struct DiveMapView: View {
     private func placeCameraOnce() {
         guard !placedCamera else { return }
         placedCamera = true
-        position = .camera(Self.openingCamera(for: dives))
+        position = .camera(Self.openingCamera(for: dives, start: layers.start))
     }
 }
 
@@ -231,6 +229,7 @@ final class LocationAccess {
 extension MapListColor {
     var color: Color {
         switch self {
+        case .orange: .orange
         case .purple: .purple
         case .pink: .pink
         case .red: .red
@@ -243,6 +242,7 @@ extension MapListColor {
 
     var title: String {
         switch self {
+        case .orange: String(localized: "Orange")
         case .purple: String(localized: "Purple")
         case .pink: String(localized: "Pink")
         case .red: String(localized: "Red")
@@ -254,24 +254,42 @@ extension MapListColor {
     }
 }
 
-/// A dive pin that always draws, whatever the zoom. Teal for My Dives,
-/// the list's color for a dive shown by a map list.
-private struct DivePin: View {
-    let selected: Bool
-    var color: Color = .teal
+/// Pin colours (Serge, 2026-12-18).
+enum GlowColor {
+    static let logbook = Color.green
+    static let planned = Color.blue
+    static let siteList = Color.orange
+
+    static func color(for kind: MapLayers.DivePin.Kind) -> Color {
+        switch kind {
+        case .logbook: logbook
+        case .planned: planned
+        case .list(let color): color.color
+        }
+    }
+}
+
+/// A glowing dot instead of an icon: a bright core in a soft halo.
+struct GlowDot: View {
+    let color: Color
+    var selected = false
+    var size: CGFloat = 10
 
     var body: some View {
-        Image(systemName: "fish.fill")
-            .resizable()
-            .scaledToFit()
-            .frame(width: selected ? 22 : 16, height: selected ? 22 : 16)
-            .foregroundStyle(.white)
-            .accessibilityLabel(Text("Dive"))
-            .frame(width: selected ? 38 : 28, height: selected ? 38 : 28)
-            .background(color, in: Circle())
-            .overlay(Circle().stroke(.white, lineWidth: 2))
-            .shadow(radius: 3)
-            .animation(.snappy, value: selected)
+        let core = selected ? size * 1.5 : size
+        let halo = core * 3
+        ZStack {
+            // A gradient halo, not a blur, so hundreds of sites stay smooth.
+            Circle()
+                .fill(RadialGradient(colors: [color.opacity(0.75), color.opacity(0.25), color.opacity(0)],
+                                     center: .center, startRadius: core * 0.3, endRadius: halo / 2))
+                .frame(width: halo, height: halo)
+            Circle().fill(color).frame(width: core, height: core)
+            Circle().fill(.white.opacity(0.9)).frame(width: core * 0.4, height: core * 0.4)
+        }
+        .frame(width: max(30, halo), height: max(30, halo))
+        .contentShape(Circle())
+        .animation(.snappy, value: selected)
     }
 }
 
@@ -287,25 +305,6 @@ struct SiteOutlineRing: Identifiable {
                                 coordinates: ring.map { CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude) })
             }
         }
-    }
-}
-
-/// A registry site: smaller than a dive pin, so your own dives stand out.
-/// An inexact site is a hollow marker in the middle of its shaded area.
-private struct SitePin: View {
-    let selected: Bool
-    var exact = true
-
-    var body: some View {
-        Image(systemName: "water.waves")
-            .font(.system(size: selected ? 13 : 9, weight: .bold))
-            .foregroundStyle(exact ? Color.white : Color.orange)
-            .accessibilityLabel(exact ? Text("Dive site") : Text("Dive site, exact spot not published"))
-            .frame(width: selected ? 30 : 20, height: selected ? 30 : 20)
-            .background(exact ? AnyShapeStyle(Color.orange) : AnyShapeStyle(.regularMaterial), in: Circle())
-            .overlay(Circle().stroke(exact ? Color.white : Color.orange, lineWidth: 1.5))
-            .shadow(radius: 2)
-            .animation(.snappy, value: selected)
     }
 }
 
@@ -387,7 +386,7 @@ struct DiveCardPager: View {
         .scrollTargetBehavior(.paging)
         .scrollPosition(id: $focused)
         .frame(height: Self.height)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(alignment: .trailing) {
             if let index = dives.firstIndex(where: { $0.id == (focused ?? dives.first?.id) }) {
