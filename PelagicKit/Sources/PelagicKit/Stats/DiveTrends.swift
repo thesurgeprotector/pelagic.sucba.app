@@ -56,12 +56,8 @@ public enum DiveTrends {
         if metric == .safetyStops { sorted = sorted.filter(needsSafetyStop) }
         let points: [StatPoint]
         if metric == .safetyStops {
-            // A running share, so the line shows the habit forming.
-            var made = 0
-            points = sorted.enumerated().map { index, dive in
-                if hasSafetyStop(dive) { made += 1 }
-                return StatPoint(date: dive.startTime, value: Double(made) / Double(index + 1), diveID: dive.id)
-            }
+            // 1 for a stop, 0 for none: the smoothed line is the share at the time.
+            points = sorted.map { StatPoint(date: $0.startTime, value: hasSafetyStop($0) ? 1 : 0, diveID: $0.id) }
         } else {
             points = sorted.compactMap { dive in value(metric, for: dive).map { StatPoint(date: dive.startTime, value: $0, diveID: dive.id) } }
         }

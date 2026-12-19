@@ -187,12 +187,16 @@ enum StatsFormat {
 
     /// "Jan", "Feb"… (Serge, 2026-12-18: three letters).
     static func month(_ index: Int) -> String {
-        Calendar(identifier: .gregorian).shortMonthSymbols[index]
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = .current
+        return calendar.shortMonthSymbols[index]
     }
 
     /// Monday first.
     static func weekday(_ index: Int) -> String {
-        let symbols = Calendar(identifier: .gregorian).shortWeekdaySymbols
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = .current
+        let symbols = calendar.shortWeekdaySymbols
         return symbols[(index + 1) % 7]
     }
 

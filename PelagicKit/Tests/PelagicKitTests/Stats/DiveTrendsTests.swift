@@ -122,7 +122,7 @@ struct DiveTrendsTests {
         #expect(trend.early == 0)
         #expect(trend.recent == 1)
         #expect(trend.isImprovement)
-        #expect(trend.points.last?.value == 4.0 / 6.0)
+        #expect(trend.points.map(\.value) == [0, 0, 1, 1, 1, 1])
     }
 
     @Test func safetyStopSeenInTheProfile() {

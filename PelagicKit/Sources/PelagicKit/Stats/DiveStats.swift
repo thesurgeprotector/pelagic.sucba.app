@@ -288,7 +288,9 @@ public struct DiveStats: Sendable {
         // Environment.
         let temps = dives.compactMap { dive in Self.waterTemperature(dive).map { StatPoint(date: dive.startTime, value: $0, diveID: dive.id) } }
         waterTemperatures = temps
-        if let low = temps.map(\.value).min(), let high = temps.map(\.value).max() { waterTemperatureRange = low...high } else { waterTemperatureRange = nil }
+        // Coldest (bottom) to warmest (surface), matching the records.
+        let lows = dives.compactMap(Self.coldWater), highs = dives.compactMap(Self.warmWater)
+        if let low = lows.min(), let high = highs.max() { waterTemperatureRange = low...high } else { waterTemperatureRange = nil }
         let visibility = dives.compactMap(\.environment.visibilityMeters)
         averageVisibilityMeters = visibility.isEmpty ? nil : visibility.reduce(0, +) / Double(visibility.count)
         bestVisibilityMeters = visibility.max()

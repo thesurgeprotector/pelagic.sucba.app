@@ -14,6 +14,23 @@ struct LogbookSettingsView: View {
         NavigationStack {
             Form {
                 Section {
+                    Picker(selection: $preferences.mapLayers.appearance) {
+                        ForEach(GlobeAppearance.allCases, id: \.self) { Text($0.title).tag($0) }
+                    } label: {
+                        Label("Globe Look", systemImage: "sun.max")
+                    }
+                    Picker(selection: $preferences.mapLayers.start) {
+                        ForEach(GlobeStart.allCases, id: \.self) { Text($0.title).tag($0) }
+                    } label: {
+                        Label("Globe Starts On", systemImage: "globe")
+                    }
+                } header: {
+                    Text("Globe")
+                } footer: {
+                    Text("Day shows the map in daylight everywhere. Night shows satellite imagery with the real day and night.")
+                }
+
+                Section {
                     Stepper(value: $startingNumber, in: 0...99_999) {
                         LabeledContent("First dive number") {
                             TextField("1", value: $startingNumber, format: .number.grouping(.never))

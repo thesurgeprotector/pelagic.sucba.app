@@ -80,7 +80,7 @@ struct TrendsCard: View {
                     ProLocked(access: access, what: String(localized: "Trend charts")) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(TrendText.title(trend.metric)).font(.subheadline.weight(.semibold))
-                            Text(trend.metric == .safetyStops ? String(localized: "Share of your dives deeper than 30 ft with a stop, so far. Tap a row to chart it.")
+                            Text(trend.metric == .safetyStops ? String(localized: "How often you make a stop on dives deeper than 30 ft. Tap a row to chart it.")
                                                               : String(localized: "The line shows the trend; faint dots are single dives. Tap a row to chart it."))
                                 .font(.caption).foregroundStyle(.secondary)
                             TrendChart(trend: trend, units: units)
@@ -162,6 +162,7 @@ private struct TrendChart: View {
             }
         }
         .chartYScale(domain: .automatic(includesZero: false))
+        .chartXScale(domain: (trend.points.map(\.date).min() ?? .now)...(trend.points.map(\.date).max() ?? .now))
         .chartYAxisLabel(TrendText.unit(trend.metric, units))
         .frame(height: 150)
         .accessibilityLabel(Text("\(TrendText.title(trend.metric)) over time"))

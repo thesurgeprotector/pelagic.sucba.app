@@ -23,7 +23,8 @@ struct DiveMapView: View {
     let openSite: (RegistrySite) -> Void
 
     @State private var selected: UUID?
-    @State private var satellite = true
+    /// Satellite (true) or the plain map; starts from the Globe Look.
+    @State private var satellite: Bool?
     @State private var position: MapCameraPosition = .automatic
     @State private var showingSettings = false
     /// The camera is placed once; after that it stays where the diver left it.
@@ -111,7 +112,9 @@ struct DiveMapView: View {
             }
         }
         // The still globe is pure imagery: no labels on top of the dive dots.
-        .mapStyle(!interactive ? .imagery(elevation: .realistic) : satellite ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic))
+        // Day (default): the plain map, lit everywhere. Night: satellite
+        // imagery, which MapKit lights with the real day and night.
+        .mapStyle(style)
         .mapControls {}
         // Day by default, or the night look (Map Settings).
         .environment(\.colorScheme, layers.appearance == .night ? .dark : .light)
@@ -123,7 +126,7 @@ struct DiveMapView: View {
                 VStack(spacing: 14) {
                     Button("Map Settings", systemImage: "square.3.layers.3d") { showingSettings = true }
                     Divider().frame(width: 24)
-                    Button(satellite ? "Map" : "Satellite", systemImage: satellite ? "map" : "globe.americas") { satellite.toggle() }
+                    Button(isSatellite ? "Map" : "Satellite", systemImage: isSatellite ? "map" : "globe.americas") { satellite = !isSatellite }
                     Divider().frame(width: 24)
                     Button("Current Location", systemImage: location.isDenied ? "location.slash" : "location") { goToCurrentLocation() }
                 }
@@ -192,10 +195,30 @@ struct DiveMapView: View {
         }
     }
 
+    private var isSatellite: Bool { satellite ?? (layers.appearance == .night) }
+
+    private var style: MapStyle {
+        if !interactive {
+            return layers.appearance == .night
+                ? .imagery(elevation: .realistic)
+                : .standard(elevation: .realistic, pointsOfInterest: .excludingAll, showsTraffic: false)
+        }
+        return isSatellite ? .hybrid(elevation: .realistic) : .standard(elevation: .realistic)
+    }
+
     private func placeCameraOnce() {
         guard !placedCamera else { return }
         placedCamera = true
         position = .camera(Self.openingCamera(for: dives, start: layers.start))
+        // MapKit sometimes skips annotations placed before its first frame;
+        // setting the camera again once it has drawn brings them in.
+        Task {
+            try? await Task.sleep(for: .milliseconds(700))
+            guard !interactive else { return }
+            var camera = Self.openingCamera(for: dives, start: layers.start)
+            camera.distance += 1 // a real change, so MapKit redraws
+            position = .camera(camera)
+        }
     }
 }
 

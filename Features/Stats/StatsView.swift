@@ -366,6 +366,7 @@ private struct StatsGasCard: View {
                         }
                     }
                     .chartYScale(domain: .automatic(includesZero: false))
+                    .chartXScale(domain: (stats.sacTrend.map(\.date).min() ?? .now)...(stats.sacTrend.map(\.date).max() ?? .now))
                     .chartYAxisLabel("\(units.pressureSymbol)/min")
                     .frame(height: 130)
                 }

@@ -168,6 +168,9 @@ struct DiveStatsTests {
         ]
         let s = Self.stats(dives)
         #expect(s.waterTemperatureRange == 22...27)
+        // The range runs to the warmest surface reading, like the records.
+        let both = Self.dive("2026-01-03T10:00:00Z") { $0.environment.bottomTemperatureCelsius = 20; $0.environment.surfaceTemperatureCelsius = 29 }
+        #expect(Self.stats([both]).waterTemperatureRange == 20...29)
         #expect(s.waterTemperatures.count == 2)
         #expect(s.averageVisibilityMeters == 20)
         #expect(s.bestVisibilityMeters == 30)
