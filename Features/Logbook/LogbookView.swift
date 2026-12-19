@@ -114,7 +114,7 @@ struct LogbookView: View {
     /// Share of the screen the sheet keeps when pulled down: Flighty's
     /// bottom third, the same list pushed down (Serge, 2026-12-19).
     static let peekShare: CGFloat = 0.3
-    static let settle = Animation.interpolatingSpring(duration: 0.42, bounce: 0.12)
+    static let settle = Animation.interpolatingSpring(duration: 0.55, bounce: 0)
 
     private func home(_ dives: [DiveLog]) -> some View {
         let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
@@ -302,7 +302,6 @@ struct DivePanel<Header: View, Content: View>: View {
         .shadow(color: .black.opacity(0.15), radius: 14, y: -1)
         .padding(.horizontal, stop == .full ? 0 : 10)
         .offset(y: offset)
-        .sensoryFeedback(.impact(weight: .light), trigger: stop)
     }
 
     private var dragGesture: some Gesture {
@@ -311,22 +310,20 @@ struct DivePanel<Header: View, Content: View>: View {
                 drag = value.translation.height
             }
             .onEnded { value in
-                let order: [LogbookView.PanelStop] = [.full, .half, .peek]
-                let index = order.firstIndex(of: stop) ?? 1
+                // Where the finger's momentum would carry the sheet, then
+                // the stop nearest that point: a gentle push settles back,
+                // a real throw sails past the middle (Serge 12-19: less
+                // eager to snap to half).
                 let velocity = value.velocity.height
-                let next: LogbookView.PanelStop
-                if abs(velocity) > 500 {
-                    // A flick goes one stop that way, two if it is hard.
-                    let steps = abs(velocity) > 2_200 ? 2 : 1
-                    next = order[max(0, min(order.count - 1, index + (velocity > 0 ? steps : -steps)))]
-                } else {
-                    let landing = top(stop) + value.translation.height
-                    next = order.min { abs(top($0) - landing) < abs(top($1) - landing) } ?? stop
-                }
-                // Carry the finger's speed into the spring.
+                let thrown = top(stop) + value.translation.height + velocity * 0.18
+                let next = [LogbookView.PanelStop.full, .half, .peek].min {
+                    abs(top($0) - thrown) < abs(top($1) - thrown)
+                } ?? stop
+                // Carry the finger's speed into a spring with no bounce, so
+                // the sheet glides to rest instead of clicking into place.
                 let distance = top(next) - offset
                 let relative = abs(distance) > 1 ? velocity / distance : 0
-                withAnimation(.interpolatingSpring(duration: 0.42, bounce: 0.12, initialVelocity: max(-12, min(12, relative)))) {
+                withAnimation(.interpolatingSpring(duration: 0.55, bounce: 0, initialVelocity: max(-8, min(8, relative)))) {
                     stop = next
                     drag = 0
                 }

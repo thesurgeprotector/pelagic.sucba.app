@@ -42,10 +42,18 @@ struct DiveDetailView: View {
                 }
             }
         }
-        .task(id: env.dives.revision) { if !pinned { load() } }
+        // Loaded before the first frame, so the push slides in the page
+        // itself rather than a spinner that is then swapped out mid-slide.
+        .onAppear { if !pinned, case .loading = phase { load() } }
+        .task(id: env.dives.revision) {
+            if !pinned, loadedRevision != env.dives.revision { load() }
+        }
     }
 
+    @State private var loadedRevision: Int?
+
     private func load() {
+        loadedRevision = env.dives.revision
         do {
             guard let dive = try env.dives.dive(id: diveID) else {
                 phase = .missing
@@ -71,6 +79,7 @@ private struct DivePage: View {
     @State private var confirmingDelete = false
     @State private var showingMap = false
     @State private var saveError: String?
+    @State private var showsAllCards = false
 
     private var units: UnitPreferences { env.preferences.units }
     private var otherDives: [DiveLog] { allDives.filter { $0.id != dive.id } }
@@ -107,12 +116,17 @@ private struct DivePage: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     cards
-                    deleteButton
+                    if showsAllCards { deleteButton }
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 16)
                 .padding(.bottom, 32)
             }
+        }
+        .task {
+            guard !showsAllCards else { return }
+            try? await Task.sleep(for: .milliseconds(380))
+            showsAllCards = true
         }
         .scrollDismissesKeyboard(.interactively)
         .toolbar(.hidden, for: .tabBar)
@@ -144,7 +158,10 @@ private struct DivePage: View {
 
     /// Cards in the order chosen in Settings (Dive Page).
     private var cards: some View {
-        ForEach(env.preferences.divePage.visibleCards) { card in
+        // The first two cards come with the page; the rest are built just
+        // after the push, below the fold, so opening a dive doesn't stall.
+        let visible = env.preferences.divePage.visibleCards
+        return ForEach(showsAllCards ? visible : Array(visible.prefix(2))) { card in
             // Species' search suggestions float over the cards below it.
             self.card(card).zIndex(card == .species ? 1 : 0)
         }

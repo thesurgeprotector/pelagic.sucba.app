@@ -34,29 +34,48 @@ struct DiveHero: View {
         .clipped()
     }
 
+    /// The satellite map is the costliest thing on the page, so it fades
+    /// in over the ocean once the page has slid in.
+    @State private var showsMap = false
+
     @ViewBuilder
     private var backdrop: some View {
         if let coordinate = dive.location.coordinate {
             let point = CLLocationCoordinate2D(latitude: coordinate.latitude, longitude: coordinate.longitude)
-            Map(initialPosition: .camera(MapCamera(centerCoordinate: point, distance: 9_000, heading: 0, pitch: 40)), interactionModes: []) {
-                Annotation("", coordinate: point, anchor: .bottom) {
-                    Image(systemName: "mappin.circle.fill")
-                        .font(.title)
-                        .symbolRenderingMode(.palette)
-                        .foregroundStyle(.white, Color.accentColor)
-                        .shadow(radius: 4)
-                }
-            }
-            .mapStyle(.imagery(elevation: .realistic))
-            .onTapGesture(perform: openMap)
-        } else {
             ZStack {
-                LinearGradient(colors: [Color(red: 0.02, green: 0.35, blue: 0.55), Color(red: 0.01, green: 0.12, blue: 0.28)], startPoint: .top, endPoint: .bottom)
-                Image(systemName: "water.waves")
-                    .font(.system(size: 120, weight: .ultraLight))
-                    .foregroundStyle(.white.opacity(0.12))
-                    .offset(x: 90, y: -30)
+                ocean
+                if showsMap { map(at: point).transition(.opacity) }
             }
+            .task {
+                try? await Task.sleep(for: .milliseconds(350))
+                withAnimation(.easeOut(duration: 0.3)) { showsMap = true }
+            }
+        } else {
+            ocean
+        }
+    }
+
+    private func map(at point: CLLocationCoordinate2D) -> some View {
+        Map(initialPosition: .camera(MapCamera(centerCoordinate: point, distance: 9_000, heading: 0, pitch: 40)), interactionModes: []) {
+            Annotation("", coordinate: point, anchor: .bottom) {
+                Image(systemName: "mappin.circle.fill")
+                    .font(.title)
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(.white, Color.accentColor)
+                    .shadow(radius: 4)
+            }
+        }
+        .mapStyle(.imagery(elevation: .realistic))
+        .onTapGesture(perform: openMap)
+    }
+
+    private var ocean: some View {
+        ZStack {
+            LinearGradient(colors: [Color(red: 0.02, green: 0.35, blue: 0.55), Color(red: 0.01, green: 0.12, blue: 0.28)], startPoint: .top, endPoint: .bottom)
+            Image(systemName: "water.waves")
+                .font(.system(size: 120, weight: .ultraLight))
+                .foregroundStyle(.white.opacity(0.12))
+                .offset(x: 90, y: -30)
         }
     }
 
