@@ -71,9 +71,6 @@ private struct DivePage: View {
     @State private var confirmingDelete = false
     @State private var showingMap = false
     @State private var saveError: String?
-    /// True once the hero has scrolled under the navigation bar: the bar
-    /// then gets its background and title, so it no longer floats over cards.
-    @State private var pastHero = false
 
     private var units: UnitPreferences { env.preferences.units }
     private var otherDives: [DiveLog] { allDives.filter { $0.id != dive.id } }
@@ -121,14 +118,9 @@ private struct DivePage: View {
         .toolbar(.hidden, for: .tabBar)
         .background(Color(.systemGroupedBackground))
         .ignoresSafeArea(edges: .top)
-        .onScrollGeometryChange(for: Bool.self) { geometry in
-            geometry.contentOffset.y + geometry.contentInsets.top > DiveHero.height - 100
-        } action: { _, past in
-            withAnimation(.easeInOut(duration: 0.2)) { pastHero = past }
-        }
-        .toolbarBackground(pastHero ? .visible : .hidden, for: .navigationBar)
-        .navigationTitle(pastHero ? (dive.displayTitle ?? String(localized: "Dive")) : "")
-        .navigationBarTitleDisplayMode(.inline)
+        // Its own state, so passing the hero redraws only the bar, not
+        // every card (that redraw was the stall while scrolling, 2026-12-19).
+        .modifier(HeroTitleBar(title: dive.displayTitle ?? String(localized: "Dive")))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("Edit") { editRequest = EditRequest(section: nil) }
@@ -251,19 +243,39 @@ private struct EditRequest: Identifiable {
     var id: String { section?.rawValue ?? "all" }
 }
 
+/// The navigation bar over the dive page: clear over the hero, then with
+/// its background and the dive's title once the hero has scrolled under it.
+private struct HeroTitleBar: ViewModifier {
+    let title: String
+    @State private var pastHero = false
+
+    func body(content: Content) -> some View {
+        content
+            .onScrollGeometryChange(for: Bool.self) { geometry in
+                geometry.contentOffset.y + geometry.contentInsets.top > DiveHero.height - 100
+            } action: { _, past in
+                withAnimation(.easeInOut(duration: 0.2)) { pastHero = past }
+            }
+            .toolbarBackground(pastHero ? .visible : .hidden, for: .navigationBar)
+            .navigationTitle(pastHero ? title : "")
+            .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
 /// A header that stretches when the page is pulled down, Slopes-style.
+/// Done as a visual effect, so scrolling never rebuilds the hero's map.
 private struct StretchyHeader<Content: View>: View {
     let height: CGFloat
     @ViewBuilder let content: Content
 
     var body: some View {
-        GeometryReader { geo in
-            let pull = max(0, geo.frame(in: .scrollView).minY)
-            content
-                .frame(width: geo.size.width, height: height + pull)
-                .offset(y: -pull)
-        }
-        .frame(height: height)
+        content
+            .frame(height: height)
+            .frame(maxWidth: .infinity)
+            .visualEffect { view, proxy in
+                let pull = max(0, proxy.frame(in: .scrollView).minY)
+                return view.scaleEffect(1 + pull / height, anchor: .bottom)
+            }
     }
 }
 
