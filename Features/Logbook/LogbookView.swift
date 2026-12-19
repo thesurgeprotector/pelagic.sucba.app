@@ -409,7 +409,7 @@ struct PanelReveal: ViewModifier, Animatable {
     let height: CGFloat
     let effect: Effect
 
-    var animatableData: CGFloat {
+    nonisolated var animatableData: CGFloat {
         get { base }
         set { base = newValue }
     }
