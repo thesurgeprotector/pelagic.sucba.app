@@ -61,8 +61,9 @@ struct DiveMapView: View {
     static func openingCamera(for dives: [DiveLog], start: GlobeStart = .latestDive, fullScreen: Bool = false, day: Bool = false) -> MapCamera {
         let target = start.target(dives: dives)
         let lat = target.latitude, lon = target.longitude
-        // The plain (day) map only turns into a globe from further out.
-        let far = day ? 1.7 : 1.0
+        // MapKit draws the plain (day) map flat at every zoom, so it can
+        // come in closer than the globe.
+        let far = day ? 0.8 : 1.0
         if fullScreen {
             return MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-70, lat - 5), longitude: lon),
                              distance: 12_500_000 * far, heading: 0, pitch: 28)
