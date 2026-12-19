@@ -29,11 +29,9 @@ struct LogbookView: View {
             content
                 .navigationTitle("Dive Log")
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbarBackground(expanded || dives?.isEmpty != false ? .visible : .hidden, for: .navigationBar)
-                // Plain light (or dark) bar over the full list, so the title reads.
-                .toolbarBackground(Color(.systemBackground), for: .navigationBar)
-                // Light title and buttons over the night globe.
-                .toolbarColorScheme(expanded || dives?.isEmpty != false || env.preferences.mapLayers.appearance == .day ? nil : .dark, for: .navigationBar)
+                // With dives, the title and buttons live in the sheet, like
+                // Flighty (Serge, 2026-12-19); the bar shows only without them.
+                .toolbar(dives?.isEmpty == false && loadError == nil ? .hidden : .visible, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: .bundled) }
                 .toolbar {
@@ -42,11 +40,7 @@ struct LogbookView: View {
                     }
                     ToolbarItem(placement: .topBarTrailing) { ProfileButton() }
                     ToolbarItem(placement: .primaryAction) {
-                        Menu("Add", systemImage: "plus") {
-                            Button("Log a Dive", systemImage: "square.and.pencil") { startNewDive() }
-                            Button("Import from File", systemImage: "square.and.arrow.down") { showingImport = true }
-                            Button("Connect Dive Computer", systemImage: "antenna.radiowaves.left.and.right") { showingConnect = true }
-                        }
+                        Menu("Add", systemImage: "plus") { addMenu }
                     }
                 }
                 .safeAreaInset(edge: .top) {
@@ -117,8 +111,9 @@ struct LogbookView: View {
 
     /// The panel's three stops.
     enum PanelStop { case peek, half, full }
-    /// Height showing when pulled down: grabber plus one dive card.
-    static let peekHeight: CGFloat = 122
+    /// Share of the screen the sheet keeps when pulled down: the title and
+    /// one dive card, Flighty's bottom third (Serge, 2026-12-19).
+    static let peekShare: CGFloat = 0.3
     static let settle = Animation.interpolatingSpring(duration: 0.42, bounce: 0.12)
 
     private func home(_ dives: [DiveLog]) -> some View {
@@ -128,7 +123,7 @@ struct LogbookView: View {
             ZStack(alignment: .top) {
                 // Movable whenever it shows, half or full (Serge, 2026-12-18).
                 // It never depends on the drag, so dragging doesn't redraw it.
-                DiveMapView(dives: dives, interactive: stop == .peek, focused: $focused, bottomInset: Self.peekHeight,
+                DiveMapView(dives: dives, interactive: stop == .peek, focused: $focused, bottomInset: proxy.size.height * Self.peekShare,
                             openDive: { path.append($0) }, openSite: { path.append($0) })
                     .allowsHitTesting(stop != .full)
                 DivePanel(stop: $stop, height: proxy.size.height, bottomInset: proxy.safeAreaInsets.bottom,
@@ -143,7 +138,8 @@ struct LogbookView: View {
                             .allowsHitTesting(stop != .peek)
                         if stop == .peek {
                             DiveCardPager(dives: dives, focused: $focused) { path.append($0) }
-                                .padding(.horizontal, 12)
+                                .padding(.horizontal, 16)
+                                .padding(.top, 4)
                                 .transition(.opacity)
                         }
                     }
@@ -189,11 +185,39 @@ struct LogbookView: View {
         }
     }
 
-    /// The panel's top edge: a grabber, then the search bar once the list
-    /// fills the screen.
+    private var addMenu: some View {
+        Group {
+            Button("Log a Dive", systemImage: "square.and.pencil") { startNewDive() }
+            Button("Import from File", systemImage: "square.and.arrow.down") { showingImport = true }
+            Button("Connect Dive Computer", systemImage: "antenna.radiowaves.left.and.right") { showingConnect = true }
+        }
+    }
+
+    /// The sheet's head, like Flighty's: a big title with round buttons, the
+    /// dive count under it, then the search bar once the list fills the screen.
     private func panelHeader(count: Int) -> some View {
-        VStack(spacing: 8) {
-            Capsule().fill(.secondary.opacity(0.5)).frame(width: 36, height: 5).padding(.top, 8)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center, spacing: 10) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Dive Log")
+                        .font(.system(size: 34, weight: .bold))
+                        .accessibilityAddTraits(.isHeader)
+                    Text(count == 1 ? String(localized: "1 dive") : String(localized: "\(count) dives"))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Button { showingSettings = true } label: {
+                    Image(systemName: "gearshape").sheetCircle()
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Settings"))
+                Menu { addMenu } label: {
+                    Image(systemName: "plus").sheetCircle()
+                }
+                .accessibilityLabel(Text("Add"))
+                ProfileButton(size: 46)
+            }
             if expanded {
                 HStack {
                     Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
@@ -210,16 +234,13 @@ struct LogbookView: View {
                 }
                 .padding(10)
                 .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .padding(.horizontal, 16)
                 .transition(.opacity)
-            } else if stop == .half {
-                Text(count == 1 ? String(localized: "1 dive") : String(localized: "\(count) dives"))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
             }
         }
+        .padding(.horizontal, 20)
+        .padding(.top, 22)
         .padding(.bottom, 8)
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
         .accessibilityAction(named: Text("Show the list full screen")) { withAnimation(Self.settle) { stop = .full } }
         .accessibilityAction(named: Text("Show the globe")) { withAnimation(Self.settle) { stop = .peek } }
@@ -255,13 +276,14 @@ struct DivePanel<Header: View, Content: View>: View {
     @ViewBuilder let header: Header
     @ViewBuilder let content: Content
     @State private var drag: CGFloat = 0
-    private var radius: CGFloat { 24 }
+    /// Flighty's big round corners.
+    private var radius: CGFloat { 38 }
 
     private func top(_ stop: LogbookView.PanelStop) -> CGFloat {
         switch stop {
         case .full: 0
         case .half: height * 0.5
-        case .peek: height - LogbookView.peekHeight
+        case .peek: height * (1 - LogbookView.peekShare)
         }
     }
 
@@ -284,9 +306,12 @@ struct DivePanel<Header: View, Content: View>: View {
                 .gesture(dragGesture, including: stop == .full ? .subviews : .all)
         }
         .frame(height: height + bottomInset, alignment: .top)
+        // Over the globe the sheet floats a little in from the edges; full
+        // screen it runs edge to edge.
         .background(Color(.systemBackground), in: UnevenRoundedRectangle(topLeadingRadius: radius, topTrailingRadius: radius, style: .continuous))
         .clipShape(UnevenRoundedRectangle(topLeadingRadius: radius, topTrailingRadius: radius, style: .continuous))
         .shadow(color: .black.opacity(0.15), radius: 14, y: -1)
+        .padding(.horizontal, stop == .full ? 0 : 10)
         .offset(y: offset)
         .sensoryFeedback(.impact(weight: .light), trigger: stop)
     }
@@ -318,6 +343,19 @@ struct DivePanel<Header: View, Content: View>: View {
                 }
                 onStopChange(next)
             }
+    }
+}
+
+private extension Image {
+    /// A round button on the sheet, like Flighty's share button.
+    func sheetCircle() -> some View {
+        self.font(.system(size: 19, weight: .medium))
+            .foregroundStyle(.primary)
+            .frame(width: 46, height: 46)
+            .background(Color(.systemBackground), in: Circle())
+            .overlay(Circle().strokeBorder(Color(.separator), lineWidth: 0.5))
+            .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
+            .contentShape(Circle())
     }
 }
 
