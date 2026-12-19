@@ -132,8 +132,10 @@ struct DiveMapView: View {
                 .labelStyle(.iconOnly)
                 .font(.title3)
                 .buttonStyle(.plain)
-                .padding(12)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 16)
+                // A rounded pill in Liquid Glass (Serge, 2026-12-19).
+                .glassPill()
                 .padding()
                 .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .topTrailing)))
             }
