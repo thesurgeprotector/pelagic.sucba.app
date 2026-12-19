@@ -17,7 +17,7 @@ struct DiveMapView: View {
     var interactive = true
     /// The dive the card at the bottom is on.
     @Binding var focused: UUID?
-    /// Room the dive list takes at the bottom, so controls stay above it.
+    /// The tab bar's height, so the site card stays above it.
     var bottomInset: CGFloat = 0
     let openDive: (UUID) -> Void
     let openSite: (RegistrySite) -> Void
@@ -161,6 +161,8 @@ struct DiveMapView: View {
             if interactive, let site = selectedSite {
                 SelectedSiteBar(site: site) { openSite(site) }
                     .padding()
+                    // The map runs under the tab bar; keep the card above it.
+                    .padding(.bottom, bottomInset)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }

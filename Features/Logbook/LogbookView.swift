@@ -130,7 +130,7 @@ struct LogbookView: View {
             ZStack(alignment: .top) {
                 // Movable whenever it shows (Serge, 2026-12-18). It never
                 // depends on the drag, so dragging doesn't redraw it.
-                DiveMapView(dives: dives, interactive: stop != .full, focused: $focused,
+                DiveMapView(dives: dives, interactive: stop != .full, focused: $focused, bottomInset: bottom,
                             openDive: { path.append($0) }, openSite: { path.append($0) },
                             openSettings: { showingSettings = true },
                             siteSelectionChanged: siteSelectionChanged)
