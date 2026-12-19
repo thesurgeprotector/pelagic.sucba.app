@@ -27,6 +27,7 @@ struct LogbookView: View {
     /// The finger's live pull on the sheet, shared with the bits that
     /// follow it (the search bar's fade) without redrawing the rest.
     @State private var pull = PanelPull()
+    @State private var statusBarInset: CGFloat = 0
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -144,7 +145,7 @@ struct LogbookView: View {
             // apart, so the navigation bar hiding again on the way back from
             // a dive never resizes the globe or the sheet mid-slide; the tab
             // bar stays up on dive pages for the same reason (2026-12-19).
-            let status = Self.statusBarInset
+            let status = statusBarInset
             let bottom = proxy.safeAreaInsets.bottom
             let height = proxy.size.height - status
             ZStack(alignment: .top) {
@@ -169,12 +170,22 @@ struct LogbookView: View {
             }
         }
         .ignoresSafeArea(.container, edges: .top)
+        // The window has no insets yet on the very first pass at launch,
+        // so read them again once it is on screen.
+        .onAppear { readStatusBarInset() }
+        .task {
+            for delay in [50, 250, 800] {
+                try? await Task.sleep(for: .milliseconds(delay))
+                readStatusBarInset()
+            }
+        }
     }
 
     /// The status bar's height, which no navigation bar changes.
-    private static var statusBarInset: CGFloat {
-        let scene = UIApplication.shared.connectedScenes.first { $0.activationState == .foregroundActive } as? UIWindowScene
-        return scene?.keyWindow?.safeAreaInsets.top ?? 0
+    private func readStatusBarInset() {
+        let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
+        let inset = (windows.first(where: \.isKeyWindow) ?? windows.first)?.safeAreaInsets.top ?? 0
+        if inset > 0, inset != statusBarInset { statusBarInset = inset }
     }
 
     /// Tapping a dive site slides the Dive Log off the bottom so the site's
