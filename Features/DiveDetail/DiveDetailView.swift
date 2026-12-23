@@ -206,7 +206,7 @@ private struct DivePage: View {
             if dive.people == DivePeople() {
                 AddCard(title: "Add buddies", systemImage: "person.2") { edit(.people) }
             } else {
-                BuddiesCard(people: dive.people) { edit(.people) }
+                BuddiesCard(people: dive.people, certifications: env.diver.profile.certifications) { edit(.people) }
             }
         case .notes:
             if dive.notes == DiveNotes() {

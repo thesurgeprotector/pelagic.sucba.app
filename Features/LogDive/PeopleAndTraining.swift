@@ -38,6 +38,14 @@ struct PeopleFields: View {
             )
         }
         if !people.guide.trimmingCharacters(in: .whitespaces).isEmpty {
+            Picker("Role", selection: role) {
+                Text("Guide").tag(DivePeople.GuideRole.guide)
+                Text("Instructor").tag(DivePeople.GuideRole.instructor)
+            }
+            .pickerStyle(.segmented)
+            if people.guideRole == .instructor {
+                certificationRow
+            }
             // Picked from My Shops and Dive Centers first, else the map,
             // else as typed (Serge, 2026-12-23).
             HStack(spacing: 10) {
@@ -71,17 +79,45 @@ struct PeopleFields: View {
                     Text(agency == .other ? String(localized: "Other") : agency.shortName).tag(Optional(agency))
                 }
             }
-            TextField(numberTitle, text: optional(\.guideNumber))
-                .textInputAutocapitalization(.characters)
-                .autocorrectionDisabled()
+            // Labelled, so a filled-in number still says what it is.
+            LabeledContent(numberTitle) {
+                TextField(numberTitle, text: optional(\.guideNumber), prompt: Text("Number"))
+                    .multilineTextAlignment(.trailing)
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
+            }
+        }
+    }
+
+    /// Older dives have no role: they count as guided.
+    private var role: Binding<DivePeople.GuideRole> {
+        Binding(get: { people.guideRole ?? .guide }, set: { people.guideRole = $0 })
+    }
+
+    /// The certification in the diver's profile this instructor taught
+    /// (Serge, 2026-12-23).
+    @ViewBuilder
+    private var certificationRow: some View {
+        let cards = env.diver.profile.certifications
+        if cards.isEmpty {
+            LabeledContent("Certification") {
+                Text("Add one in your profile").foregroundStyle(.secondary)
+            }
+        } else {
+            Picker("Certification", selection: $people.certificationID) {
+                Text("None").tag(UUID?.none)
+                ForEach(cards) { card in
+                    Text(card.course.displayName).tag(Optional(card.id))
+                }
+            }
         }
     }
 
     private var numberTitle: LocalizedStringKey {
         if let agency = people.guideAgency, agency != .other {
-            return "\(agency.shortName) instructor number"
+            return "\(agency.shortName) number"
         }
-        return "Instructor number"
+        return "Instructor #"
     }
 
     /// Typing or picking a guide fills their center, agency and number from past dives.

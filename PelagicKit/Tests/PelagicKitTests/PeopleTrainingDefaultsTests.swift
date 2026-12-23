@@ -118,6 +118,26 @@ struct PastPeopleTests {
         #expect(people.guideNumber == "999")
     }
 
+    @Test func pickingAPastGuideFillsTheirRoleButNotACertification() {
+        var taught = DivePeople(guide: "Kai (sample)", guideRole: .instructor, certificationID: UUID())
+        taught.guideNumber = "1"
+        var earlier = DiveLog(startTime: Date(timeIntervalSince1970: 86_400))
+        earlier.people = taught
+        var people = DivePeople()
+        people.setGuide("Kai (sample)", from: PastPeople(dives: [earlier]))
+        #expect(people.guideRole == .instructor)
+        #expect(people.certificationID == nil)
+    }
+
+    @Test func certificationLinksOnlyForInstructors() {
+        let card = Certification(course: TrainingCourse(agency: .padi, name: "Open Water Diver"))
+        var people = DivePeople(guide: "Kai (sample)", guideRole: .instructor, certificationID: card.id)
+        #expect(people.certification(in: [card]) == card)
+        #expect(people.certification(in: []) == nil)
+        people.guideRole = .guide
+        #expect(people.certification(in: [card]) == nil)
+    }
+
     @Test func olderPeoplePayloadDecodes() throws {
         let people = try JSONDecoder().decode(DivePeople.self, from: Data(#"{"buddies":["A"],"guide":"B"}"#.utf8))
         #expect(people == DivePeople(buddies: ["A"], guide: "B"))
