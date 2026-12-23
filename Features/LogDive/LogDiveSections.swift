@@ -312,6 +312,8 @@ struct LocationFields: View {
     let sites: PastDiveSites
     @State private var pickingPin = false
     @State private var pickingSite = false
+    @State private var pickingShop = false
+    @Environment(AppEnvironment.self) private var env
     @State private var autofill = PlaceAutofill()
     /// A pin the diver just dropped, waiting for its country and state.
     @State private var droppedPin: Coordinate?
@@ -336,7 +338,23 @@ struct LocationFields: View {
         StatePicker(location: $location)
         TextField("City / town", text: optional(\.city))
         TextField("Area (island, bay, reef…)", text: $location.region)
-        TextField("Dive shop or boat", text: $location.operatorName)
+        // Searched on Apple Maps as you type (Serge, 2026-12-19); a boat
+        // or anything not on the map can still be used as typed.
+        Button {
+            pickingShop = true
+        } label: {
+            LabeledContent("Dive shop or boat") {
+                Text(location.operatorName.isEmpty ? String(localized: "Search") : location.operatorName)
+                    .foregroundStyle(location.operatorName.isEmpty ? .secondary : .primary)
+            }
+        }
+        .foregroundStyle(.primary)
+        .sheet(isPresented: $pickingShop) {
+            ShopSearchSheet(savedShops: env.diver.profile.shops, title: "Dive Shop or Boat",
+                            prompt: "Search dive shops, centers and boats", near: location.coordinate) {
+                location.operatorName = $0.name
+            }
+        }
         if location.operatorName.isEmpty, let name = suggestions.operatorName {
             SuggestionChip(label: Text(name)) { location.operatorName = name }
         }

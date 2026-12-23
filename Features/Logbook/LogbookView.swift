@@ -1,39 +1,66 @@
 import SwiftUI
 import PelagicKit
 
-/// Root screen: the list of logged dives, newest first.
+/// Root screen (Serge, 2026-12-15): the globe behind, the dive list (newest
+/// first) in a panel over it with three stops. Half: the globe on the top
+/// half. Pushed up: the list fills the screen and the search bar comes up
+/// (any term: site, place, buddy, notes, species, gear, tags). Pulled down
+/// (or the globe tapped): the map fills the screen and comes alive, and the
+/// dives stick to the bottom as one card that scrolls a dive at a time.
+/// Light or dark follows the system.
 struct LogbookView: View {
     @Environment(AppEnvironment.self) private var env
+    @State private var stop = PanelStop.half
+    @State private var focused: UUID?
+    private var expanded: Bool { stop == .full }
+    @State private var query = ""
+    @FocusState private var searchFocused: Bool
     @State private var dives: [DiveLog]?
     @State private var numbers: [UUID: Int] = [:]
     @State private var loadError: String?
-    @State private var path: [UUID] = []
+    @State private var path = NavigationPath()
     @State private var newDive: DiveLog?
     @State private var showingConnect = false
     @State private var showingImport = false
     @State private var showingSettings = false
+    @State private var stopBeforeSite = PanelStop.half
+    /// The finger's live pull on the sheet, shared with the bits that
+    /// follow it (the search bar's fade) without redrawing the rest.
+    @State private var pull = PanelPull()
+    @State private var statusBarInset: CGFloat = 0
 
     var body: some View {
         NavigationStack(path: $path) {
             content
                 .navigationTitle("Dive Log")
+                .navigationBarTitleDisplayMode(.inline)
+                // With dives, the title and buttons live in the sheet, like
+                // Flighty (Serge, 2026-12-19); the bar shows only without them.
+                .toolbar(dives?.isEmpty == false && loadError == nil ? .hidden : .visible, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
+                .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: .bundled) }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Settings", systemImage: "gearshape") { showingSettings = true }
                     }
                     ToolbarItem(placement: .topBarTrailing) { ProfileButton() }
                     ToolbarItem(placement: .primaryAction) {
-                        Menu("Add", systemImage: "plus") {
-                            Button("Log a Dive", systemImage: "square.and.pencil") { startNewDive() }
-                            Button("Import from File", systemImage: "square.and.arrow.down") { showingImport = true }
-                            Button("Connect Dive Computer", systemImage: "antenna.radiowaves.left.and.right") { showingConnect = true }
-                        }
+                        Menu("Add", systemImage: "plus") { addMenu }
                     }
                 }
                 .safeAreaInset(edge: .top) {
                     if env.storageError != nil { StorageWarning() }
                 }
+        }
+        // The stack's own top inset is the status bar alone (its navigation
+        // bar sits inside it), measured here by SwiftUI and kept for the
+        // home screen, which lays itself out under the status bar.
+        .background {
+            GeometryReader { proxy in
+                Color.clear.onChange(of: proxy.safeAreaInsets.top, initial: true) { _, top in
+                    if top > 0 { statusBarInset = top }
+                }
+            }
         }
         .sheet(item: $newDive) { dive in
             LogDiveView(dive: dive, mode: .new) { saved in
@@ -90,16 +117,180 @@ struct LogbookView: View {
                     #endif
                 }
             } else {
-                let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
-                List(dives) { dive in
-                    NavigationLink(value: dive.id) {
-                        DiveRow(dive: dive, number: numbers[dive.id], isDuplicateNumber: numbers[dive.id].map(duplicates.contains) ?? false, units: env.preferences.units)
-                    }
-                }
+                home(dives)
             }
         } else {
             ProgressView("Loading dives…")
         }
+    }
+
+    /// The panel's three stops, plus hidden: slid right off the screen
+    /// while a tapped dive site's card shows (Serge, 2026-12-19).
+    enum PanelStop { case hidden, peek, half, full }
+    /// Share of the screen the sheet keeps when pulled down: Flighty's
+    /// bottom third, the same list pushed down (Serge, 2026-12-19).
+    static let peekShare: CGFloat = 0.3
+    /// Water, not a click: a long, bounce-free settle (Serge, 2026-12-19).
+    static let settle = Animation.interpolatingSpring(duration: 0.6, bounce: 0)
+    /// Room the search bar takes under the title once the list is full.
+    static let searchSlot: CGFloat = 52
+
+    /// Where the sheet's top edge rests at each stop, from the top of the
+    /// area under the status bar. Hidden rests just behind the tab bar,
+    /// a plain white edge under the tapped place's card (Serge, 2026-12-19).
+    static func panelTop(_ stop: PanelStop, height: CGFloat) -> CGFloat {
+        switch stop {
+        case .full: 0
+        case .half: height * 0.5
+        case .peek: height * (1 - peekShare)
+        case .hidden: height + 8
+        }
+    }
+
+    private func home(_ dives: [DiveLog]) -> some View {
+        let duplicates = Set(DiveNumbering.duplicates(in: numbers).keys)
+        let shown = DiveSearch.filter(dives, query: query)
+        return GeometryReader { proxy in
+            // Measured from the top of the screen with the status bar held
+            // apart, so the navigation bar hiding again on the way back from
+            // a dive never resizes the globe or the sheet mid-slide; the tab
+            // bar stays up on dive pages for the same reason (2026-12-19).
+            let status = statusBarInset
+            let bottom = proxy.safeAreaInsets.bottom
+            let height = proxy.size.height - status
+            ZStack(alignment: .top) {
+                // Movable whenever it shows (Serge, 2026-12-18). It never
+                // depends on the drag, so dragging doesn't redraw it.
+                DiveMapView(dives: dives, interactive: stop != .full, focused: $focused, bottomInset: bottom, topInset: status,
+                            openDive: { path.append($0) }, openSite: { path.append($0) },
+                            openSettings: { showingSettings = true },
+                            siteSelectionChanged: siteSelectionChanged)
+                    .allowsHitTesting(stop != .full)
+                DivePanel(stop: $stop, pull: pull, height: height, bottomInset: bottom,
+                          onStopChange: { if $0 != .full { searchFocused = false } }) {
+                    panelHeader(count: dives.count, height: height)
+                } content: {
+                    // The same list at every stop, just pushed down (Serge,
+                    // 2026-12-19): nothing hides or changes shape. It rises
+                    // into the search bar's room until the list is full.
+                    list(shown, duplicates: duplicates, bottomInset: bottom)
+                        .modifier(PanelReveal(base: Self.panelTop(stop, height: height), pull: pull, height: height, effect: .lift(Self.searchSlot)))
+                }
+                .padding(.top, status)
+            }
+        }
+        .ignoresSafeArea(.container, edges: .top)
+    }
+
+    /// Tapping a dive site slides the Dive Log off the bottom so the site's
+    /// card has the lower third; letting it go brings the log back.
+    private func siteSelectionChanged(_ selected: Bool) {
+        withAnimation(Self.settle) {
+            if selected {
+                if stop != .hidden { stopBeforeSite = stop }
+                stop = .hidden
+            } else if stop == .hidden {
+                stop = stopBeforeSite
+            }
+        }
+    }
+
+    /// The list. Below full it doesn't scroll, so a drag anywhere moves the
+    /// panel; at the top it scrolls, and pulling down past the top brings
+    /// the panel back to half.
+    private func list(_ shown: [DiveLog], duplicates: Set<Int>, bottomInset: CGFloat) -> some View {
+        ScrollView {
+            LazyVStack(spacing: 0) {
+                if shown.isEmpty {
+                    ContentUnavailableView.search(text: query).padding(.vertical, 40)
+                }
+                ForEach(shown) { dive in
+                    NavigationLink(value: dive.id) {
+                        DiveRow(dive: dive, number: numbers[dive.id], isDuplicateNumber: numbers[dive.id].map(duplicates.contains) ?? false, units: env.preferences.units)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 24)
+                            .padding(.vertical, 10)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    Divider().padding(.leading, 80)
+                }
+            }
+        }
+        // The sheet runs on under the tab bar; keep the last dive clear of it.
+        .contentMargins(.bottom, bottomInset + 16, for: .scrollContent)
+        .scrollDisabled(stop != .full)
+        .scrollDismissesKeyboard(.immediately)
+        .onScrollGeometryChange(for: Bool.self) { geometry in
+            geometry.contentOffset.y + geometry.contentInsets.top < -70
+        } action: { _, pulledPastTop in
+            if pulledPastTop, stop == .full {
+                searchFocused = false
+                withAnimation(Self.settle) { stop = .half }
+            }
+        }
+    }
+
+    private var addMenu: some View {
+        Group {
+            Button("Log a Dive", systemImage: "square.and.pencil") { startNewDive() }
+            Button("Import from File", systemImage: "square.and.arrow.down") { showingImport = true }
+            Button("Connect Dive Computer", systemImage: "antenna.radiowaves.left.and.right") { showingConnect = true }
+        }
+    }
+
+    /// The sheet's head, like Flighty's: a big title with round buttons, the
+    /// dive count under it, then the search bar once the list fills the screen.
+    private func panelHeader(count: Int, height: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center, spacing: 10) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Dive Log")
+                        .font(.system(size: 34, weight: .bold))
+                        .accessibilityAddTraits(.isHeader)
+                    Text(count == 1 ? String(localized: "1 dive") : String(localized: "\(count) dives"))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                // Settings is the glass gear on the map (Serge, 2026-12-19:
+                // hidden with the list full screen).
+                Menu { addMenu } label: {
+                    Image(systemName: "plus").sheetCircle()
+                }
+                .accessibilityLabel(Text("Add"))
+                ProfileButton(size: 46)
+            }
+            Group {
+                HStack {
+                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                    TextField("Search sites, places, buddies, species, gear…", text: $query)
+                        .focused($searchFocused)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .submitLabel(.search)
+                    if !query.isEmpty {
+                        Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text("Clear search"))
+                    }
+                }
+                .padding(10)
+                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                // Fades in step with the sheet: slowly on a slow pull
+                // (Serge, 2026-12-19). Usable once it's (nearly) all there.
+                .modifier(PanelReveal(base: Self.panelTop(stop, height: height), pull: pull, height: height, effect: .fade))
+                .allowsHitTesting(expanded)
+                .accessibilityHidden(!expanded)
+            }
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 22)
+        .padding(.bottom, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityAction(named: Text("Show the list full screen")) { withAnimation(Self.settle) { stop = .full } }
+        .accessibilityAction(named: Text("Show the globe")) { withAnimation(Self.settle) { stop = .peek } }
     }
 
     private func startNewDive() {
@@ -116,6 +307,184 @@ struct LogbookView: View {
         } catch {
             loadError = error.localizedDescription
         }
+    }
+}
+
+/// The white sheet over the globe (Serge, 2026-12-18: white like Flighty's,
+/// running on under the tab bar so it always fills the bottom of the
+/// screen). It has a fixed size and only slides, so a drag moves one
+/// layer and nothing is laid out again; the drag is measured on the
+/// screen, not on the moving sheet, so it tracks the finger exactly.
+struct DivePanel<Header: View, Content: View>: View {
+    @Binding var stop: LogbookView.PanelStop
+    let pull: PanelPull
+    let height: CGFloat
+    let bottomInset: CGFloat
+    var onStopChange: (LogbookView.PanelStop) -> Void = { _ in }
+    @ViewBuilder let header: Header
+    @ViewBuilder let content: Content
+    /// The finger's pull lives outside this view's state: only the small
+    /// offset modifier reads it, so a drag frame moves one layer and
+    /// never re-evaluates the header or the list.
+    /// True while the sheet glides to a stop: a touch on the list then
+    /// catches or flicks the sheet and never opens a dive by accident.
+    @State private var settling = false
+
+    private func top(_ stop: LogbookView.PanelStop) -> CGFloat {
+        LogbookView.panelTop(stop, height: height)
+    }
+
+    var body: some View {
+        // Over the globe the sheet floats a little in from the edges; full
+        // screen it runs edge to edge. The inset is drawn by the shape, not
+        // by padding, so going full screen never lays the list out again.
+        let shape = PanelShape(inset: stop == .full ? 0 : 10, radius: 38)
+        VStack(spacing: 0) {
+            header
+                .contentShape(Rectangle())
+                .gesture(dragGesture)
+            content
+                .frame(maxHeight: .infinity, alignment: .top)
+                .gesture(dragGesture, including: stop == .full ? .subviews : .all)
+                .overlay {
+                    if settling {
+                        Color.clear.contentShape(Rectangle()).gesture(dragGesture)
+                    }
+                }
+        }
+        // Sliding down behind the tab bar it fades to plain white: no
+        // title, no icons (Serge, 2026-12-19).
+        .modifier(PanelReveal(base: top(stop), pull: pull, height: height, effect: .fadeOutBelowPeek))
+        .frame(height: height + bottomInset, alignment: .top)
+        .clipShape(shape)
+        // The shadow belongs to the sheet's shape alone, so it is drawn
+        // once rather than traced around every row each frame.
+        .background {
+            shape.fill(Color(.systemBackground))
+                .shadow(color: .black.opacity(0.15), radius: 14, y: -1)
+        }
+        .modifier(PanelOffset(pull: pull, base: top(stop), lowest: top(.peek)))
+    }
+
+    private var dragGesture: some Gesture {
+        DragGesture(minimumDistance: 4, coordinateSpace: .global)
+            .onChanged { value in
+                pull.y = value.translation.height
+            }
+            .onEnded { value in
+                // Where the finger's momentum would carry the sheet, then
+                // the stop nearest that point: a gentle push drifts back, a
+                // real throw sails on past the middle.
+                let velocity = value.velocity.height
+                let here = top(stop) + value.translation.height
+                let thrown = here + velocity * 0.2
+                let next = [LogbookView.PanelStop.full, .half, .peek].min {
+                    abs(top($0) - thrown) < abs(top($1) - thrown)
+                } ?? stop
+                // Hand the finger's speed to a bounce-free spring, so the
+                // sheet keeps moving as it was and eases to rest.
+                let distance = top(next) - here
+                let relative = abs(distance) > 1 ? velocity / distance : 0
+                settling = true
+                withAnimation(.interpolatingSpring(duration: 0.6, bounce: 0, initialVelocity: max(-20, min(20, relative)))) {
+                    stop = next
+                    pull.y = 0
+                } completion: {
+                    settling = false
+                }
+                onStopChange(next)
+            }
+    }
+}
+
+/// Something that follows the sheet's position frame by frame, finger or
+/// spring: animatable on the stop, reading the live pull itself.
+struct PanelReveal: ViewModifier, Animatable {
+    enum Effect {
+        /// Fades in from half (none) to full (all there).
+        case fade
+        /// Sits this far up, over the search bar's room, until full.
+        case lift(CGFloat)
+        /// Fades out between the bottom stop and resting behind the tab bar.
+        case fadeOutBelowPeek
+    }
+
+    var base: CGFloat
+    let pull: PanelPull
+    let height: CGFloat
+    let effect: Effect
+
+    nonisolated var animatableData: CGFloat {
+        get { base }
+        set { base = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        let y = base + pull.y
+        let half = LogbookView.panelTop(.half, height: height)
+        let shown = min(1, max(0, 1 - y / half))
+        switch effect {
+        case .fade:
+            // Grows down from under the title as the list makes room, so
+            // the first dive never overlaps it on the way.
+            content.opacity(shown).scaleEffect(x: 1, y: max(0.001, shown), anchor: .top)
+        case .lift(let slot):
+            content.offset(y: -(1 - shown) * slot)
+        case .fadeOutBelowPeek:
+            let peek = LogbookView.panelTop(.peek, height: height)
+            let hidden = LogbookView.panelTop(.hidden, height: height)
+            content.opacity(min(1, max(0, (hidden - y) / (hidden - peek))))
+        }
+    }
+}
+
+/// The live drag distance, observed only by what follows the sheet.
+@MainActor @Observable
+final class PanelPull {
+    var y: CGFloat = 0
+}
+
+/// Moves the sheet: its stop plus the finger's pull, resisting like a
+/// scroll view past the top and bottom stops.
+private struct PanelOffset: ViewModifier {
+    let pull: PanelPull
+    let base: CGFloat
+    let lowest: CGFloat
+
+    func body(content: Content) -> some View {
+        let raw = base + pull.y
+        let y = raw < 0 ? raw / 3 : (raw > lowest && base <= lowest ? lowest + (raw - lowest) / 3 : raw)
+        content.offset(y: y)
+    }
+}
+
+/// The sheet's outline: big round top corners, inset from the sides over
+/// the globe. Animatable, so the inset slides instead of re-laying out.
+private struct PanelShape: Shape {
+    var inset: CGFloat
+    var radius: CGFloat
+
+    var animatableData: CGFloat {
+        get { inset }
+        set { inset = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        UnevenRoundedRectangle(topLeadingRadius: radius, topTrailingRadius: radius, style: .continuous)
+            .path(in: rect.insetBy(dx: inset, dy: 0))
+    }
+}
+
+private extension Image {
+    /// A round button on the sheet, like Flighty's share button.
+    func sheetCircle() -> some View {
+        self.font(.system(size: 19, weight: .medium))
+            .foregroundStyle(.primary)
+            .frame(width: 46, height: 46)
+            .background(Color(.systemBackground), in: Circle())
+            .overlay(Circle().strokeBorder(Color(.separator), lineWidth: 0.5))
+            .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
+            .contentShape(Circle())
     }
 }
 

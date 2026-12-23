@@ -6,12 +6,17 @@ import PelagicKit
 /// nothing and the diver can still type a name.
 @MainActor
 enum ShopSearch {
-    static func places(matching text: String) async -> [DiveShop] {
+    static func places(matching text: String, near: Coordinate? = nil) async -> [DiveShop] {
         let query = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard query.count >= 2 else { return [] }
         let request = MKLocalSearch.Request()
         request.naturalLanguageQuery = query
         request.resultTypes = .pointOfInterest
+        // Near the dive's pin first, when there is one.
+        if let near {
+            request.region = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: near.latitude, longitude: near.longitude),
+                                                latitudinalMeters: 80_000, longitudinalMeters: 80_000)
+        }
         guard let response = try? await MKLocalSearch(request: request).start() else { return [] }
         return response.mapItems.prefix(15).map { item in
             let mark = item.placemark
@@ -99,6 +104,10 @@ struct ShopSummary: View {
 /// places, then the typed name as is.
 struct ShopSearchSheet: View {
     let savedShops: [DiveShop]
+    var title: LocalizedStringKey = "Purchased From"
+    var prompt: LocalizedStringKey = "Search shops and dive centers"
+    /// Search near here first (a dive's pin).
+    var near: Coordinate? = nil
     let onPick: (DiveShop) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var text = ""
@@ -113,7 +122,7 @@ struct ShopSearchSheet: View {
         NavigationStack {
             List {
                 Section {
-                    TextField("Search shops and dive centers", text: $text)
+                    TextField(prompt, text: $text)
                         .focused($focused)
                         .autocorrectionDisabled()
                         .submitLabel(.search)
@@ -124,6 +133,12 @@ struct ShopSearchSheet: View {
                     }
                 }
                 if !typed.isEmpty {
+                    // First, so it's reachable with the keyboard up.
+                    Section {
+                        Button("Use “\(typed)”", systemImage: "character.cursor.ibeam") { pick(DiveShop(name: typed)) }
+                    } footer: {
+                        Text("Saves the name without a map pin.")
+                    }
                     Section {
                         if results.isEmpty {
                             if isSearching {
@@ -137,14 +152,9 @@ struct ShopSearchSheet: View {
                     } header: {
                         Text("On the Map")
                     }
-                    Section {
-                        Button("Use “\(typed)”", systemImage: "character.cursor.ibeam") { pick(DiveShop(name: typed)) }
-                    } footer: {
-                        Text("Saves the name without a map pin.")
-                    }
                 }
             }
-            .navigationTitle("Purchased From")
+            .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
@@ -156,7 +166,7 @@ struct ShopSearchSheet: View {
                 isSearching = true
                 try? await Task.sleep(for: .milliseconds(350))
                 guard !Task.isCancelled else { return }
-                let found = await ShopSearch.places(matching: typed)
+                let found = await ShopSearch.places(matching: typed, near: near)
                 guard !Task.isCancelled else { return }
                 results = found
                 isSearching = false

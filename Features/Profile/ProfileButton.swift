@@ -7,11 +7,19 @@ import PelagicKit
 struct ProfileButton: View {
     @Environment(AppEnvironment.self) private var env
     @State private var showing = false
+    /// 30 in a toolbar; bigger on the Dive Log sheet.
+    var size: CGFloat = 30
 
     var body: some View {
         Button { showing = true } label: {
             if env.diver.profile.hasPhoto {
-                DiverAvatar(size: 30)
+                DiverAvatar(size: size)
+            } else if size > 30 {
+                Image(systemName: "person.fill")
+                    .font(.system(size: size * 0.42))
+                    .foregroundStyle(.secondary)
+                    .frame(width: size, height: size)
+                    .background(Color(.secondarySystemBackground), in: Circle())
             } else {
                 Image(systemName: "person.crop.circle")
             }

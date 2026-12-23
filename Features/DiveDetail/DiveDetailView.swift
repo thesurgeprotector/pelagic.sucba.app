@@ -42,10 +42,18 @@ struct DiveDetailView: View {
                 }
             }
         }
-        .task(id: env.dives.revision) { if !pinned { load() } }
+        // Loaded before the first frame, so the push slides in the page
+        // itself rather than a spinner that is then swapped out mid-slide.
+        .onAppear { if !pinned, case .loading = phase { load() } }
+        .task(id: env.dives.revision) {
+            if !pinned, loadedRevision != env.dives.revision { load() }
+        }
     }
 
+    @State private var loadedRevision: Int?
+
     private func load() {
+        loadedRevision = env.dives.revision
         do {
             guard let dive = try env.dives.dive(id: diveID) else {
                 phase = .missing
@@ -71,9 +79,7 @@ private struct DivePage: View {
     @State private var confirmingDelete = false
     @State private var showingMap = false
     @State private var saveError: String?
-    /// True once the hero has scrolled under the navigation bar: the bar
-    /// then gets its background and title, so it no longer floats over cards.
-    @State private var pastHero = false
+    @State private var showsAllCards = false
 
     private var units: UnitPreferences { env.preferences.units }
     private var otherDives: [DiveLog] { allDives.filter { $0.id != dive.id } }
@@ -110,25 +116,26 @@ private struct DivePage: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     cards
-                    deleteButton
+                    if showsAllCards { deleteButton }
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 16)
                 .padding(.bottom, 32)
             }
         }
+        .task {
+            guard !showsAllCards else { return }
+            try? await Task.sleep(for: .milliseconds(380))
+            showsAllCards = true
+        }
         .scrollDismissesKeyboard(.interactively)
-        .toolbar(.hidden, for: .tabBar)
+        // The tab bar stays, so going back never re-lays out the Dive Log
+        // under the slide (Serge, 2026-12-19: Back must be immediate).
         .background(Color(.systemGroupedBackground))
         .ignoresSafeArea(edges: .top)
-        .onScrollGeometryChange(for: Bool.self) { geometry in
-            geometry.contentOffset.y + geometry.contentInsets.top > DiveHero.height - 100
-        } action: { _, past in
-            withAnimation(.easeInOut(duration: 0.2)) { pastHero = past }
-        }
-        .toolbarBackground(pastHero ? .visible : .hidden, for: .navigationBar)
-        .navigationTitle(pastHero ? (dive.displayTitle ?? String(localized: "Dive")) : "")
-        .navigationBarTitleDisplayMode(.inline)
+        // Its own state, so passing the hero redraws only the bar, not
+        // every card (that redraw was the stall while scrolling, 2026-12-19).
+        .modifier(HeroTitleBar(title: dive.displayTitle ?? String(localized: "Dive")))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("Edit") { editRequest = EditRequest(section: nil) }
@@ -152,7 +159,10 @@ private struct DivePage: View {
 
     /// Cards in the order chosen in Settings (Dive Page).
     private var cards: some View {
-        ForEach(env.preferences.divePage.visibleCards) { card in
+        // The first two cards come with the page; the rest are built just
+        // after the push, below the fold, so opening a dive doesn't stall.
+        let visible = env.preferences.divePage.visibleCards
+        return ForEach(showsAllCards ? visible : Array(visible.prefix(2))) { card in
             // Species' search suggestions float over the cards below it.
             self.card(card).zIndex(card == .species ? 1 : 0)
         }
@@ -251,19 +261,39 @@ private struct EditRequest: Identifiable {
     var id: String { section?.rawValue ?? "all" }
 }
 
+/// The navigation bar over the dive page: clear over the hero, then with
+/// its background and the dive's title once the hero has scrolled under it.
+private struct HeroTitleBar: ViewModifier {
+    let title: String
+    @State private var pastHero = false
+
+    func body(content: Content) -> some View {
+        content
+            .onScrollGeometryChange(for: Bool.self) { geometry in
+                geometry.contentOffset.y + geometry.contentInsets.top > DiveHero.height - 100
+            } action: { _, past in
+                withAnimation(.easeInOut(duration: 0.2)) { pastHero = past }
+            }
+            .toolbarBackground(pastHero ? .visible : .hidden, for: .navigationBar)
+            .navigationTitle(pastHero ? title : "")
+            .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
 /// A header that stretches when the page is pulled down, Slopes-style.
+/// Done as a visual effect, so scrolling never rebuilds the hero's map.
 private struct StretchyHeader<Content: View>: View {
     let height: CGFloat
     @ViewBuilder let content: Content
 
     var body: some View {
-        GeometryReader { geo in
-            let pull = max(0, geo.frame(in: .scrollView).minY)
-            content
-                .frame(width: geo.size.width, height: height + pull)
-                .offset(y: -pull)
-        }
-        .frame(height: height)
+        content
+            .frame(height: height)
+            .frame(maxWidth: .infinity)
+            .visualEffect { view, proxy in
+                let pull = max(0, proxy.frame(in: .scrollView).minY)
+                return view.scaleEffect(1 + pull / height, anchor: .bottom)
+            }
     }
 }
 

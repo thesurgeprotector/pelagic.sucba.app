@@ -14,6 +14,13 @@ enum Formatting {
         return value.formatted(.number.precision(.fractionLength(0...digits))) + " " + units.symbol(for: kind)
     }
 
+    /// A record depth (Serge, 2026-12-19): whole feet, or meters to a tenth.
+    static func depth(_ meters: Double, _ units: UnitPreferences) -> String {
+        let value = units.display(meters, as: .length)
+        let digits = units.depth == .metric ? 1 : 0
+        return value.formatted(.number.precision(.fractionLength(0...digits))) + " " + units.symbol(for: .length)
+    }
+
     /// A tank's rated pressure, e.g. "3,000 psi" or "207 bar".
     static func ratedPressure(_ bar: Double, _ units: UnitPreferences) -> String {
         units.displayRatedPressure(bar).formatted(.number.precision(.fractionLength(0))) + " " + units.pressureSymbol

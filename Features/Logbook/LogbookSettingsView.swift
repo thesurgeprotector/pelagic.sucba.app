@@ -14,6 +14,18 @@ struct LogbookSettingsView: View {
         NavigationStack {
             Form {
                 Section {
+                    Picker(selection: $preferences.mapLayers.start) {
+                        ForEach(GlobeStart.allCases, id: \.self) { Text($0.title).tag($0) }
+                    } label: {
+                        Label("Globe Starts On", systemImage: "globe")
+                    }
+                } header: {
+                    Text("Globe")
+                } footer: {
+                    Text("Where the globe opens. You can turn and zoom it at any time.")
+                }
+
+                Section {
                     Stepper(value: $startingNumber, in: 0...99_999) {
                         LabeledContent("First dive number") {
                             TextField("1", value: $startingNumber, format: .number.grouping(.never))
