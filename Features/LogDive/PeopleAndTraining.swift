@@ -38,6 +38,14 @@ struct PeopleFields: View {
             )
         }
         if !people.guide.trimmingCharacters(in: .whitespaces).isEmpty {
+            Picker("Role", selection: role) {
+                Text("Guide").tag(DivePeople.GuideRole.guide)
+                Text("Instructor").tag(DivePeople.GuideRole.instructor)
+            }
+            .pickerStyle(.segmented)
+            if people.guideRole == .instructor {
+                certificationRow
+            }
             // Picked from My Shops and Dive Centers first, else the map,
             // else as typed (Serge, 2026-12-23).
             HStack(spacing: 10) {
@@ -74,6 +82,30 @@ struct PeopleFields: View {
             TextField(numberTitle, text: optional(\.guideNumber))
                 .textInputAutocapitalization(.characters)
                 .autocorrectionDisabled()
+        }
+    }
+
+    /// Older dives have no role: they count as guided.
+    private var role: Binding<DivePeople.GuideRole> {
+        Binding(get: { people.guideRole ?? .guide }, set: { people.guideRole = $0 })
+    }
+
+    /// The certification in the diver's profile this instructor taught
+    /// (Serge, 2026-12-23).
+    @ViewBuilder
+    private var certificationRow: some View {
+        let cards = env.diver.profile.certifications
+        if cards.isEmpty {
+            LabeledContent("Certification") {
+                Text("Add one in your profile").foregroundStyle(.secondary)
+            }
+        } else {
+            Picker("Certification", selection: $people.certificationID) {
+                Text("None").tag(UUID?.none)
+                ForEach(cards) { card in
+                    Text(card.course.displayName).tag(Optional(card.id))
+                }
+            }
         }
     }
 

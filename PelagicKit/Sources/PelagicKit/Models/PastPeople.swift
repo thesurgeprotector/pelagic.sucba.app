@@ -7,6 +7,8 @@ public struct PastGuide: Sendable, Equatable, Identifiable {
     public let center: String?
     public let agency: TrainingAgency?
     public let number: String?
+    /// Guide or instructor, as last logged.
+    public var role: DivePeople.GuideRole? = nil
     public var id: String { name.lowercased() }
 }
 
@@ -26,7 +28,8 @@ public struct PastPeople: Sendable, Equatable {
                 name: name,
                 center: theirs.lazy.compactMap { Self.nonEmpty($0.guideCenter) }.first,
                 agency: theirs.lazy.compactMap(\.guideAgency).first,
-                number: theirs.lazy.compactMap { Self.nonEmpty($0.guideNumber) }.first
+                number: theirs.lazy.compactMap { Self.nonEmpty($0.guideNumber) }.first,
+                role: theirs.lazy.compactMap(\.guideRole).first
             )
         }
     }
@@ -56,10 +59,13 @@ public extension DivePeople {
             guideCenter = nil
             guideAgency = nil
             guideNumber = nil
+            guideRole = nil
+            certificationID = nil
         }
         guard let record = past.guides.first(where: { $0.name.caseInsensitiveCompare(name) == .orderedSame }) else { return }
         if (guideCenter ?? "").isEmpty { guideCenter = record.center }
         if guideAgency == nil { guideAgency = record.agency }
         if (guideNumber ?? "").isEmpty { guideNumber = record.number }
+        if guideRole == nil { guideRole = record.role }
     }
 }
