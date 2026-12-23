@@ -117,7 +117,7 @@ struct PeopleFields: View {
         if let agency = people.guideAgency, agency != .other {
             return "\(agency.shortName) number"
         }
-        return "Pro number"
+        return "Instructor #"
     }
 
     /// Typing or picking a guide fills their center, agency and number from past dives.
