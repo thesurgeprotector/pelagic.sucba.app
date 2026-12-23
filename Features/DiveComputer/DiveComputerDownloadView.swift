@@ -225,7 +225,7 @@ private struct DownloadFailed: View {
 private let sampleComputer = NearbyDiveComputer(id: "sample", vendor: "Sample", model: "Computer (placeholder)")
 
 @MainActor
-private func preview(_ phase: DiveComputerDownload.Phase) -> some View {
+private func downloadPreview(_ phase: DiveComputerDownload.Phase) -> some View {
     ConnectComputerView(download: .preview(phase), importInstead: {}).environment(AppEnvironment.preview())
 }
 
@@ -234,13 +234,13 @@ private func sampleReview(new: [DiveLog], duplicates: Int = 0, interruption: Div
     .review(.init(computer: sampleComputer, info: DiveComputerInfo(vendor: "Sample", model: "Computer (placeholder)"), new: new, duplicates: duplicates, interruption: interruption))
 }
 
-#Preview("Searching") { preview(.searching([])) }
-#Preview("Found, dark") { preview(.searching([sampleComputer])).preferredColorScheme(.dark) }
-#Preview("Connecting") { preview(.connecting(sampleComputer)) }
-#Preview("Downloading, dark") { preview(.downloading(sampleComputer, progress: 0.4, dives: 6)).preferredColorScheme(.dark) }
-#Preview("Review") { preview(sampleReview(new: Array(SampleDives.all.prefix(3)), duplicates: 2)) }
-#Preview("Interrupted, dark") { preview(sampleReview(new: Array(SampleDives.all.prefix(1)), interruption: .connectionLost)).preferredColorScheme(.dark) }
-#Preview("Up to date") { preview(sampleReview(new: [], duplicates: 4)) }
-#Preview("Bluetooth off, dark") { preview(.failed(.bluetoothOff)).preferredColorScheme(.dark) }
-#Preview("Not allowed") { preview(.failed(.bluetoothNotAllowed)) }
-#Preview("Saved") { preview(.saved(3)) }
+#Preview("Searching") { downloadPreview(.searching([])) }
+#Preview("Found, dark") { downloadPreview(.searching([sampleComputer])).preferredColorScheme(.dark) }
+#Preview("Connecting") { downloadPreview(.connecting(sampleComputer)) }
+#Preview("Downloading, dark") { downloadPreview(.downloading(sampleComputer, progress: 0.4, dives: 6)).preferredColorScheme(.dark) }
+#Preview("Review") { downloadPreview(sampleReview(new: Array(SampleDives.all.prefix(3)), duplicates: 2)) }
+#Preview("Interrupted, dark") { downloadPreview(sampleReview(new: Array(SampleDives.all.prefix(1)), interruption: .connectionLost)).preferredColorScheme(.dark) }
+#Preview("Up to date") { downloadPreview(sampleReview(new: [], duplicates: 4)) }
+#Preview("Bluetooth off, dark") { downloadPreview(.failed(.bluetoothOff)).preferredColorScheme(.dark) }
+#Preview("Not allowed") { downloadPreview(.failed(.bluetoothNotAllowed)) }
+#Preview("Saved") { downloadPreview(.saved(3)) }
