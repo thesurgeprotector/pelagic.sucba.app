@@ -79,9 +79,13 @@ struct PeopleFields: View {
                     Text(agency == .other ? String(localized: "Other") : agency.shortName).tag(Optional(agency))
                 }
             }
-            TextField(numberTitle, text: optional(\.guideNumber))
-                .textInputAutocapitalization(.characters)
-                .autocorrectionDisabled()
+            // Labelled, so a filled-in number still says what it is.
+            LabeledContent(numberTitle) {
+                TextField(numberTitle, text: optional(\.guideNumber), prompt: Text("Number"))
+                    .multilineTextAlignment(.trailing)
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
+            }
         }
     }
 
