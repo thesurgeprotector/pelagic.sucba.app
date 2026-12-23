@@ -28,6 +28,7 @@ struct LogbookView: View {
     /// follow it (the search bar's fade) without redrawing the rest.
     @State private var pull = PanelPull()
     @State private var statusBarInset: CGFloat = 0
+    @Environment(\.displayScale) private var displayScale
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -177,6 +178,13 @@ struct LogbookView: View {
                         .modifier(PanelReveal(base: Self.panelTop(stop, height: height), pull: pull, height: height, effect: .lift(Self.searchSlot)))
                 }
                 .padding(.top, status)
+            }
+            // Each dive's site picture is made ahead of time, newest first,
+            // so a dive page shows its place the moment it opens.
+            .task(id: dives.count) {
+                try? await Task.sleep(for: .seconds(1.5))
+                let pins = dives.compactMap(\.location.coordinate)
+                await HeroSnapshotCache.shared.prefetch(pins, size: CGSize(width: proxy.size.width, height: DiveHero.height), scale: displayScale)
             }
         }
         .ignoresSafeArea(.container, edges: .top)
@@ -386,7 +394,13 @@ struct DivePanel<Header: View, Content: View>: View {
                 let distance = top(next) - here
                 let relative = abs(distance) > 1 ? velocity / distance : 0
                 settling = true
-                withAnimation(.interpolatingSpring(duration: 0.6, bounce: 0, initialVelocity: max(-20, min(20, relative)))) {
+                // A fast throw down lands with one soft bounce, a little
+                // slower (Serge, 2026-12-23: it rattled at the bottom).
+                let downward = next == .peek && velocity > 1_200
+                let spring: Animation = downward
+                    ? .interpolatingSpring(duration: 0.75, bounce: 0.12, initialVelocity: max(-6, min(6, relative)))
+                    : .interpolatingSpring(duration: 0.6, bounce: 0, initialVelocity: max(-12, min(12, relative)))
+                withAnimation(spring) {
                     stop = next
                     pull.y = 0
                 } completion: {

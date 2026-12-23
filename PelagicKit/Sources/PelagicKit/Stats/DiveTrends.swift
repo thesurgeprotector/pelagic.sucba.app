@@ -94,6 +94,19 @@ public enum DiveTrends {
         }
     }
 
+    /// One point per dive day: the average of that day's dives, placed at
+    /// their average time (Serge, 2026-12-23: the chart line, between a
+    /// line through every dive and the very smooth trend).
+    public static func dailyAverages(_ points: [StatPoint], calendar: Calendar = .current) -> [StatPoint] {
+        let days = Dictionary(grouping: points) { calendar.startOfDay(for: $0.date) }
+        return days.values.map { day in
+            let time = average(day.map(\.date.timeIntervalSinceReferenceDate))
+            return StatPoint(date: Date(timeIntervalSinceReferenceDate: time), value: average(day.map(\.value)),
+                             diveID: day.count == 1 ? day[0].diveID : nil)
+        }
+        .sorted { $0.date < $1.date }
+    }
+
     /// A rolling average for the chart's trend line.
     public static func rolling(_ points: [StatPoint], window: Int = 5) -> [StatPoint] {
         guard window > 1 else { return points }

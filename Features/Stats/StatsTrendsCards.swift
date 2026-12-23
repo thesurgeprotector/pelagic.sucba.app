@@ -53,6 +53,8 @@ struct TrendsCard: View {
     let dives: [DiveLog]
     let units: UnitPreferences
     let access: FeatureAccess
+    /// Air, nitrox and trimix counts, part of Trends (Serge, 2026-12-23).
+    var gas: (air: Int, nitrox: Int, trimix: Int)? = nil
     @State private var selected: DiveTrends.Metric?
 
     var body: some View {
@@ -81,10 +83,22 @@ struct TrendsCard: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(TrendText.title(trend.metric)).font(.subheadline.weight(.semibold))
                             Text(trend.metric == .safetyStops ? String(localized: "How often you make a stop on dives deeper than 30 ft. Tap a row to chart it.")
-                                                              : String(localized: "The line shows the trend; faint dots are single dives. Tap a row to chart it."))
+                                                              : String(localized: "The line is each dive day's average; faint dots are single dives. Tap a row to chart it."))
                                 .font(.caption).foregroundStyle(.secondary)
                             TrendChart(trend: trend, units: units)
                         }
+                    }
+                }
+            }
+            if let gas, gas.air + gas.nitrox + gas.trimix > 0 {
+                Divider()
+                VStack(alignment: .leading, spacing: 6) {
+                    Label("Gas", systemImage: "circle.hexagongrid")
+                        .font(.subheadline.weight(.semibold))
+                    HStack {
+                        BigNumber(value: "\(gas.air)", caption: "air")
+                        BigNumber(value: "\(gas.nitrox)", caption: "nitrox")
+                        BigNumber(value: "\(gas.trimix)", caption: "trimix")
                     }
                 }
             }
@@ -143,8 +157,10 @@ private struct TrendChart: View {
     let units: UnitPreferences
 
     var body: some View {
-        // A smooth trend, not a line through every dive (Serge, 2026-12-18).
-        let smooth = DiveTrends.smoothed(trend.points)
+        // One point per dive day, the day's average (Serge, 2026-12-23: the
+        // very smooth line showed too little). Safety stops are a share,
+        // so they keep the smooth line.
+        let smooth = trend.metric == .safetyStops ? DiveTrends.smoothed(trend.points) : DiveTrends.dailyAverages(trend.points)
         Chart {
             ForEach(trend.points) { point in
                 PointMark(x: .value("Date", point.date), y: .value("Value", TrendText.display(point.value, trend.metric, units)))

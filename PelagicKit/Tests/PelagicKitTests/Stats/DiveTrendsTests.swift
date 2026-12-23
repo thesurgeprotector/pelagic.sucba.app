@@ -139,6 +139,19 @@ struct DiveTrendsTests {
         #expect(DiveTrends.rolling(points, window: 2).map(\.value) == [1, 2, 4, 6])
     }
 
+    @Test func dailyAveragesGiveOnePointPerDiveDay() {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        let day = 1_767_225_600.0 // 2026-01-01 00:00 UTC
+        let points = [(day + 9 * 3600, 20.0), (day + 13 * 3600, 30.0), (day + 86_400 + 10 * 3600, 25.0)]
+            .map { StatPoint(date: Date(timeIntervalSince1970: $0.0), value: $0.1, diveID: UUID()) }
+        let daily = DiveTrends.dailyAverages(points, calendar: utc)
+        #expect(daily.map(\.value) == [25, 25])
+        #expect(daily[0].date == Date(timeIntervalSince1970: day + 11 * 3600))
+        #expect(daily[0].diveID == nil)
+        #expect(daily[1].diveID == points[2].diveID)
+    }
+
     @Test func diveWithoutDataIsSkipped() {
         let dives = (0..<6).map { Self.dive(day: $0) }
         #expect(DiveTrends.trend(.sac, dives: dives) == nil)

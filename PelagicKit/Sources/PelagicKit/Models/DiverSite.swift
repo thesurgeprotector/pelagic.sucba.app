@@ -300,6 +300,34 @@ public extension DiverSite {
 }
 
 public enum MyDiveSites {
+    /// The logbook dives at one of the diver's sites: linked to it, or
+    /// (for a site made from logged dives) unlinked with the same name.
+    public static func dives(at site: DiverSite, in dives: [DiveLog]) -> [DiveLog] {
+        let name = DiveSites.key(site.name)
+        return dives.filter { dive in
+            if let id = dive.location.siteID { return id == site.id }
+            return !name.isEmpty && DiveSites.key(dive.location.siteName) == name
+        }
+    }
+
+    /// Dives assigned to a site from My Dive Sites (Serge, 2026-12-23) take
+    /// its name, pin and place, keeping their own dive shop; dives taken off
+    /// it keep their place but lose the link. Returns only the dives that
+    /// change, ready to save. Also carries an edited site onto its dives.
+    public static func applying(_ site: DiverSite, assigned: Set<UUID>, to dives: [DiveLog]) -> [DiveLog] {
+        dives.compactMap { dive in
+            var copy = dive
+            if assigned.contains(dive.id) {
+                var location = site.diveLocation
+                location.operatorName = dive.location.operatorName
+                copy.location = location
+            } else if dive.location.siteID == site.id {
+                copy.location.siteID = nil
+            }
+            return copy == dive ? nil : copy
+        }
+    }
+
     /// Sites from the diver's dives that they could add to My Dive Sites:
     /// not linked to a public site, and not already one of theirs (by link
     /// or by name). Most recently dived first.

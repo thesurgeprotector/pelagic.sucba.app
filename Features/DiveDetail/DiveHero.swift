@@ -239,23 +239,28 @@ private struct HeroSnapshot: View {
                     shot = cached
                     return
                 }
-                guard let made = await HeroSnapshotCache.shared.make(for: coordinate, size: size, scale: scale) else { return }
-                withAnimation(.easeOut(duration: 0.35)) { shot = made }
+                guard let made = await HeroSnapshotCache.shared.load(for: coordinate, size: size, scale: scale) else { return }
+                withAnimation(.easeOut(duration: 0.25)) { shot = made }
             }
         }
     }
 }
 
+/// The site pictures, kept in memory and saved on the device (Serge,
+/// 2026-12-23: a dive's place shouldn't load from the map every time it
+/// opens). Pictures are made once, in the background, for every dive with
+/// a pin, so even a dive's first open shows its picture at once.
 @MainActor
 final class HeroSnapshotCache {
     static let shared = HeroSnapshotCache()
 
-    struct Shot {
+    struct Shot: Sendable {
         let image: UIImage
         let pin: CGPoint
     }
 
     private var shots: [String: Shot] = [:]
+    private var prefetching = false
 
     static func key(_ c: Coordinate, _ size: CGSize) -> String {
         "\(c.latitude),\(c.longitude),\(Int(size.width))x\(Int(size.height))"
@@ -263,7 +268,42 @@ final class HeroSnapshotCache {
 
     func shot(for c: Coordinate, size: CGSize) -> Shot? { shots[Self.key(c, size)] }
 
-    func make(for c: Coordinate, size: CGSize, scale: CGFloat) async -> Shot? {
+    /// From memory, then the device, then MapKit (and saved for next time).
+    func load(for c: Coordinate, size: CGSize, scale: CGFloat) async -> Shot? {
+        let key = Self.key(c, size)
+        if let shot = shots[key] { return shot }
+        if let saved = await Task.detached(priority: .userInitiated, operation: { SavedPicture.read(key) }).value {
+            remember(saved, key)
+            return saved
+        }
+        guard let made = await make(for: c, size: size, scale: scale) else { return nil }
+        remember(made, key)
+        Task.detached(priority: .utility) { SavedPicture.write(made, key) }
+        return made
+    }
+
+    /// Makes the pictures that aren't saved yet, one at a time, quietly.
+    func prefetch(_ coordinates: [Coordinate], size: CGSize, scale: CGFloat) async {
+        guard !prefetching, size.width > 0 else { return }
+        prefetching = true
+        defer { prefetching = false }
+        for c in coordinates {
+            let key = Self.key(c, size)
+            if shots[key] != nil { continue }
+            let exists = await Task.detached(priority: .utility, operation: { SavedPicture.exists(key) }).value
+            if exists { continue }
+            guard let made = await make(for: c, size: size, scale: scale) else { continue }
+            await Task.detached(priority: .utility) { SavedPicture.write(made, key) }.value
+            try? await Task.sleep(for: .milliseconds(150))
+        }
+    }
+
+    private func remember(_ shot: Shot, _ key: String) {
+        if shots.count > 60 { shots.removeAll() }
+        shots[key] = shot
+    }
+
+    private func make(for c: Coordinate, size: CGSize, scale: CGFloat) async -> Shot? {
         let point = CLLocationCoordinate2D(latitude: c.latitude, longitude: c.longitude)
         let options = MKMapSnapshotter.Options()
         options.camera = MKMapCamera(lookingAtCenter: point, fromDistance: 9_000, pitch: 40, heading: 0)
@@ -272,14 +312,44 @@ final class HeroSnapshotCache {
         options.scale = scale
         let snapshotter = MKMapSnapshotter(options: options)
         let made: (UIImage, CGPoint)? = await withCheckedContinuation { done in
-            snapshotter.start(with: .main) { snapshot, _ in
+            snapshotter.start(with: .global(qos: .utility)) { snapshot, _ in
                 done.resume(returning: snapshot.map { ($0.image, $0.point(for: point)) })
             }
         }
         guard let (image, pin) = made else { return nil }
-        let shot = Shot(image: image, pin: pin)
-        if shots.count > 40 { shots.removeAll() }
-        shots[Self.key(c, size)] = shot
-        return shot
+        return Shot(image: image, pin: pin)
+    }
+}
+
+/// One picture on the device: a JPEG plus its pin, in Caches (the system
+/// may clear them; they're made again when needed).
+private enum SavedPicture {
+    private static var folder: URL {
+        URL.cachesDirectory.appending(path: "DiveSitePictures", directoryHint: .isDirectory)
+    }
+
+    private static func file(_ key: String, _ ext: String) -> URL {
+        let name = key.map { $0.isLetter || $0.isNumber || $0 == "." || $0 == "-" ? $0 : "_" }
+        return folder.appending(path: String(name) + "." + ext)
+    }
+
+    static func exists(_ key: String) -> Bool {
+        FileManager.default.fileExists(atPath: file(key, "jpg").path)
+    }
+
+    static func read(_ key: String) -> HeroSnapshotCache.Shot? {
+        guard let data = try? Data(contentsOf: file(key, "jpg")),
+              let pinText = try? String(contentsOf: file(key, "pin"), encoding: .utf8) else { return nil }
+        let parts = pinText.split(separator: ",").compactMap { Double($0) }
+        guard parts.count == 3, let image = UIImage(data: data, scale: parts[2]) else { return nil }
+        // Decoded here, off the main thread, so showing it costs nothing.
+        return HeroSnapshotCache.Shot(image: image.preparingForDisplay() ?? image, pin: CGPoint(x: parts[0], y: parts[1]))
+    }
+
+    static func write(_ shot: HeroSnapshotCache.Shot, _ key: String) {
+        guard let data = shot.image.jpegData(compressionQuality: 0.82) else { return }
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try? data.write(to: file(key, "jpg"), options: .atomic)
+        try? "\(shot.pin.x),\(shot.pin.y),\(shot.image.scale)".write(to: file(key, "pin"), atomically: true, encoding: .utf8)
     }
 }
