@@ -152,6 +152,27 @@ struct DiveTrendsTests {
         #expect(daily[1].diveID == points[2].diveID)
     }
 
+    @Test func trendLineSitsBetweenDailyPointsAndTheBroadCurve() {
+        // A rising trend with day-to-day noise: 20 dive days, a week apart.
+        let points = (0..<20).map { i in
+            StatPoint(date: Date(timeIntervalSince1970: 1_767_225_600 + Double(i) * 7 * 86_400 + 36_000),
+                      value: Double(i) + (i.isMultiple(of: 2) ? 3 : -3), diveID: nil)
+        }
+        func wiggle(_ line: [StatPoint]) -> Double {
+            zip(line.dropFirst(), line).map { abs($0.value - $1.value) }.reduce(0, +)
+        }
+        func reach(_ line: [StatPoint]) -> Double { (line.last?.value ?? 0) - (line.first?.value ?? 0) }
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        let daily = DiveTrends.dailyAverages(points, calendar: utc)
+        let middle = DiveTrends.trendLine(points, calendar: utc)
+        let broad = DiveTrends.smoothed(points)
+        // Calmer than the raw daily points…
+        #expect(wiggle(middle) < wiggle(daily) / 2)
+        // …but it follows the rise further than the broad curve does.
+        #expect(reach(middle) > reach(broad))
+    }
+
     @Test func diveWithoutDataIsSkipped() {
         let dives = (0..<6).map { Self.dive(day: $0) }
         #expect(DiveTrends.trend(.sac, dives: dives) == nil)

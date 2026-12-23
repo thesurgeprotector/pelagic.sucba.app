@@ -63,7 +63,7 @@ public enum DiveTrends {
             points = sorted.compactMap { dive in value(metric, for: dive).map { StatPoint(date: dive.startTime, value: $0, diveID: dive.id) } }
         }
         guard points.count >= minimumDives else { return nil }
-        let line = smoothed(points)
+        let line = trendLine(points)
         let early = line.first?.value ?? 0
         let recent = line.last?.value ?? 0
         let change: Double = early == 0 ? (recent == 0 ? 0 : 1) : (recent - early) / abs(early)
@@ -93,6 +93,17 @@ public enum DiveTrends {
             return StatPoint(date: Date(timeIntervalSinceReferenceDate: t), value: total > 0 ? weighted / total : 0, diveID: nil)
         }
     }
+
+    /// The chart's trend line (Serge, 2026-12-23: find the middle): each
+    /// dive day's average, then lightly smoothed over time, between the
+    /// broad 12-18 curve (bandwidth 0.22 of the span over single dives) and
+    /// a line straight through the daily points.
+    public static func trendLine(_ points: [StatPoint], calendar: Calendar = .current) -> [StatPoint] {
+        smoothed(dailyAverages(points, calendar: calendar), count: 60, bandwidth: middleBandwidth)
+    }
+
+    /// The share of the whole span the trend line's smoothing reaches.
+    public static let middleBandwidth = 0.09
 
     /// One point per dive day: the average of that day's dives, placed at
     /// their average time (Serge, 2026-12-23: the chart line, between a
