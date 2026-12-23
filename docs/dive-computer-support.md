@@ -65,6 +65,7 @@ Android also has BLE (and Classic SPP without MFi), so the same protocol layer s
 **Decision (Serge, 2026-12-23): we write our own protocol code, Shearwater first, and do not use libdivecomputer.** It is LGPL, so never copy or port from it, and don't read its source while writing ours.
 
 - **Source for Shearwater:** the [Dive Computer Protocols specification](https://github.com/michidk/divecomputer-rs) (MIT or Apache-2.0, commit `867ad00`), a written description, not code. It uses libdivecomputer as a factual reference and states that it copies nothing from it. It covers about 40 protocol families, so it is the place to start for the next brand. Record any future source here the same way.
+- **Provenance note:** before the decision, while weighing the library, the Claude session that later wrote this code had read libdivecomputer's Shearwater download files (`shearwater_common.c`, `shearwater_petrel.c`), not its dive parser. The code was then written from the specification with that copy deleted, and nothing was copied. If a strict clean-room record is ever needed, mention this to the lawyer.
 - `DiveComputers/Shearwater/`: framing, decompression, the download and the log reader, tested against the specification's worked examples and a pretend computer. Models: every Shearwater with Bluetooth LE except the Perdix 3.
 - `App/BluetoothDiveComputers.swift`: the Core Bluetooth side. It only carries packets.
 - `DiveComputerConnector`: what a platform supplies (find computers, download newer dives).
