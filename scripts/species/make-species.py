@@ -41,7 +41,7 @@ CATEGORIES = [
     ('echinoderms', 'Sea Stars, Urchins & Cucumbers', 'SpeciesStar', ['Echinodermata']),
     ('corals', 'Corals & Anemones', 'SpeciesCoral', ['Anthozoa']),
     ('jellies', 'Jellyfish', 'SpeciesJellyfish', ['Medusozoa']),
-    ('sponges', 'Sponges', 'circle.hexagongrid.fill', ['Porifera']),
+    ('sponges', 'Sponges', 'SpeciesSponge', ['Porifera']),
     ('turtles', 'Sea Turtles', 'tortoise.fill', ['Chelonioidea']),
     ('mammals', 'Marine Mammals', 'pawprint.fill', ['Cetacea', 'Pinnipedia', 'Sirenia']),
     ('algae', 'Kelp, Seaweed & Seagrass', 'leaf.fill', ['Phaeophyceae', 'Rhodophyta', 'Chlorophyta', 'Zosteraceae']),

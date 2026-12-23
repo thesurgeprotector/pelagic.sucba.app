@@ -90,3 +90,7 @@ The bundled list carries month reports only for its own places: Catalina and eve
 ## Corals and anemones (2026-12-23)
 
 859 species in category `corals` (own icon, asset `SpeciesCoral`), from one pull (`anthozoa`: hard and soft corals, sea fans and whips, black corals, sea pens, anemones, tube anemones, corallimorphs and zoanthids) in `site-reports/corals.json`. Photos were checked by hand from contact sheets: colonies held in hands, tanks and dishes, beached sea pens and sea pansies, bare or bleached skeletons, specimen shots and frames with colour charts are left out, so 187 have no photo yet. 478 have no description. Common names that iNaturalist lower-cases were fixed by hand where they hold a place name (San Francisco, Fiji, Indo-Pacific, Hana, McPeak).
+
+## Sponges (2026-12-23)
+
+558 species in category `sponges` (own icon, asset `SpeciesSponge`), from one pull (`porifera`) in `site-reports/sponges.json`. Photos were checked by hand from contact sheets: sponges held in hands or dishes, washed-up pieces, dried bath sponges and specimen shots are left out, so 121 have no photo yet. 425 have no description, since few sponges have an English Wikipedia article.

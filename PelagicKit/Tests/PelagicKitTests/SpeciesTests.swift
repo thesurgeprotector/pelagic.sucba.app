@@ -15,7 +15,7 @@ struct SpeciesTests {
 
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 4536)
+        #expect(loaded.species.count == 5094)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
@@ -27,6 +27,7 @@ struct SpeciesTests {
         #expect(loaded.species.filter { $0.category == "crustaceans" }.count == 1219)
         #expect(loaded.species.filter { $0.category == "echinoderms" }.count == 555)
         #expect(loaded.species.filter { $0.category == "corals" }.count == 859)
+        #expect(loaded.species.filter { $0.category == "sponges" }.count == 558)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
@@ -45,7 +46,7 @@ struct SpeciesTests {
             // article or no IUCN status under their current name yet: they
             // show none rather than a guess. Sharks and turtles have both.
             // Jellyfish are rarely assessed by the IUCN, so most have no status.
-            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans", "echinoderms", "corals"].contains(profile.category) {
+            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans", "echinoderms", "corals", "sponges"].contains(profile.category) {
                 #expect(profile.iucn != nil)
                 #expect(!profile.description.isEmpty)
             }
@@ -184,6 +185,17 @@ struct SpeciesTests {
         #expect(db.findSpecies("bubble-tip anemone").first?.scientificName == "Entacmaea quadricolor")
         #expect(db.findSpecies("brain coral").count >= 4)
         #expect(db.category(id: "corals")?.systemImage == "SpeciesCoral")
+    }
+
+    @Test func sponges() {
+        let sponges = db.species.filter { $0.category == "sponges" }
+        #expect(sponges.filter { $0.description.isEmpty }.count <= 430)
+        #expect(sponges.filter { !$0.photos.isEmpty }.count >= 430)
+        #expect(db.findSpecies("giant barrel sponge").first?.scientificName == "Xestospongia muta")
+        #expect(db.findSpecies("yellow tube sponge").first?.scientificName == "Aplysina fistularis")
+        #expect(db.findSpecies("orange puffball").first?.scientificName == "Tethya citrina")
+        #expect(db.findSpecies("barrel sponge").count >= 3)
+        #expect(db.category(id: "sponges")?.systemImage == "SpeciesSponge")
     }
 
     @Test func raysAtDiveSites() throws {
