@@ -39,7 +39,7 @@ CATEGORIES = [
     ('nudibranchs', 'Nudibranchs & Sea Slugs', 'SpeciesNudibranch', ['Nudibranchia', 'Heterobranchia']),
     ('crustaceans', 'Crabs, Lobsters & Shrimp', 'SpeciesCrab', ['Decapoda']),
     ('echinoderms', 'Sea Stars, Urchins & Cucumbers', 'SpeciesStar', ['Echinodermata']),
-    ('corals', 'Corals & Anemones', 'sparkles', ['Anthozoa']),
+    ('corals', 'Corals & Anemones', 'SpeciesCoral', ['Anthozoa']),
     ('jellies', 'Jellyfish', 'SpeciesJellyfish', ['Medusozoa']),
     ('sponges', 'Sponges', 'circle.hexagongrid.fill', ['Porifera']),
     ('turtles', 'Sea Turtles', 'tortoise.fill', ['Chelonioidea']),

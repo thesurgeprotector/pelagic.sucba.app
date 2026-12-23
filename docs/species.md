@@ -86,3 +86,7 @@ The bundled list carries month reports only for its own places: Catalina and eve
 ## Sea stars, urchins and sea cucumbers (2026-12-19)
 
 555 species in category `echinoderms` (own icon, asset `SpeciesStar`), from one pull (`echinodermata`: sea stars, brittle and basket stars, feather stars, urchins, sand dollars, sea cucumbers) in `site-reports/echinoderms.json`. Photos were checked by hand from contact sheets: animals in hands, tanks and dishes, empty tests (bare sand dollar and urchin skeletons), beached and dead animals, and specimen shots are left out, so 119 have no photo yet (most are sand dollars and heart urchins, whose free photos are nearly all empty tests). 221 have no description. Common names that iNaturalist lower-cases were fixed by hand where they hold a place name (Red Sea, Western Indian Ocean, Galápagos).
+
+## Corals and anemones (2026-12-23)
+
+859 species in category `corals` (own icon, asset `SpeciesCoral`), from one pull (`anthozoa`: hard and soft corals, sea fans and whips, black corals, sea pens, anemones, tube anemones, corallimorphs and zoanthids) in `site-reports/corals.json`. Photos were checked by hand from contact sheets: colonies held in hands, tanks and dishes, beached sea pens and sea pansies, bare or bleached skeletons, specimen shots and frames with colour charts are left out, so 187 have no photo yet. 478 have no description. Common names that iNaturalist lower-cases were fixed by hand where they hold a place name (San Francisco, Fiji, Indo-Pacific, Hana, McPeak).

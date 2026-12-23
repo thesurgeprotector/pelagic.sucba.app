@@ -15,7 +15,7 @@ struct SpeciesTests {
 
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 3677)
+        #expect(loaded.species.count == 4536)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
@@ -26,6 +26,7 @@ struct SpeciesTests {
         #expect(loaded.species.filter { $0.category == "nudibranchs" }.count == 1272)
         #expect(loaded.species.filter { $0.category == "crustaceans" }.count == 1219)
         #expect(loaded.species.filter { $0.category == "echinoderms" }.count == 555)
+        #expect(loaded.species.filter { $0.category == "corals" }.count == 859)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
@@ -44,7 +45,7 @@ struct SpeciesTests {
             // article or no IUCN status under their current name yet: they
             // show none rather than a guess. Sharks and turtles have both.
             // Jellyfish are rarely assessed by the IUCN, so most have no status.
-            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans", "echinoderms"].contains(profile.category) {
+            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans", "echinoderms", "corals"].contains(profile.category) {
                 #expect(profile.iucn != nil)
                 #expect(!profile.description.isEmpty)
             }
@@ -79,7 +80,7 @@ struct SpeciesTests {
         #expect(db.findSpecies("blue-ringed").map(\.commonName).contains("Greater blue-ringed octopus"))
         #expect(db.findSpecies("blue ringed").map(\.commonName).contains("Greater blue-ringed octopus"))
         // Names that start with the query come before later-word matches.
-        let names = db.findSpecies("l", limit: 500).map(\.commonName)
+        let names = db.findSpecies("l", limit: 1000).map(\.commonName)
         #expect(names.firstIndex(of: "Lemon shark")! < names.firstIndex(of: "Atlantic longarm octopus")!)
         #expect(db.findSpecies("mimic").prefix(3).map(\.scientificName).contains("Thaumoctopus mimicus"))
     }
@@ -173,6 +174,18 @@ struct SpeciesTests {
         #expect(db.category(id: "echinoderms")?.systemImage == "SpeciesStar")
     }
 
+    @Test func coralsAndAnemones() {
+        let corals = db.species.filter { $0.category == "corals" }
+        #expect(corals.filter { $0.description.isEmpty }.count <= 480)
+        #expect(corals.filter { !$0.photos.isEmpty }.count >= 670)
+        #expect(db.findSpecies("elkhorn coral").first?.scientificName == "Acropora palmata")
+        #expect(db.findSpecies("staghorn coral").first?.scientificName == "Acropora cervicornis")
+        #expect(db.findSpecies("giant green anemone").first?.scientificName == "Anthopleura xanthogrammica")
+        #expect(db.findSpecies("bubble-tip anemone").first?.scientificName == "Entacmaea quadricolor")
+        #expect(db.findSpecies("brain coral").count >= 4)
+        #expect(db.category(id: "corals")?.systemImage == "SpeciesCoral")
+    }
+
     @Test func raysAtDiveSites() throws {
         // Catalina in December: Haller's round ray is the most reported.
         let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
@@ -213,8 +226,8 @@ struct SpeciesTests {
     @Test func commonNameMatchesComeFirst() {
         // Common names starting "l" come before Latin-only matches
         // ("Lamna ditropis" is the salmon shark).
-        let names = db.findSpecies("l", limit: 500).map(\.commonName)
-        #expect(Array(names.prefix(3)) == ["Laced moray", "Lady godiva", "Lagoon brittle star"])
+        let names = db.findSpecies("l", limit: 1000).map(\.commonName)
+        #expect(Array(names.prefix(3)) == ["Lace coral", "Laced moray", "Lady godiva"])
         #expect(names.contains("Salmon shark"))
         #expect(names.firstIndex(of: "Salmon shark")! > names.firstIndex(of: "Lemon shark")!)
     }
