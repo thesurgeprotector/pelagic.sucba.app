@@ -107,11 +107,7 @@ struct ImportView: View {
 
     private func save(_ dives: [DiveLog]) {
         do {
-            var logged = DiveImport.forLogging(dives)
-            if env.preferences.logAutomation.sunTags {
-                logged = logged.map { SunTags.applying(to: $0, previous: nil) }
-            }
-            try env.dives.save(logged)
+            try env.saveImported(DiveImport.forLogging(dives))
             phase = .done(dives.count)
         } catch {
             phase = .failed(error.localizedDescription)
@@ -128,7 +124,6 @@ struct ImportView: View {
 }
 
 private struct ImportPreview: View {
-    @Environment(\.dateTimePreferences) private var dateTime
     let fileName: String
     let result: ImportResult
     let new: [DiveLog]
@@ -156,12 +151,7 @@ private struct ImportPreview: View {
             }
             if !new.isEmpty {
                 Section("New dives") {
-                    ForEach(new) { dive in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(dive.displayTitle ?? String(localized: "Untitled dive")).font(.headline)
-                            Text(summary(dive)).font(.subheadline).foregroundStyle(.secondary)
-                        }
-                    }
+                    ForEach(new) { ImportedDiveRow(dive: $0, units: units) }
                 }
             }
         }
@@ -176,13 +166,6 @@ private struct ImportPreview: View {
             .padding()
             .background(.bar)
         }
-    }
-
-    private func summary(_ dive: DiveLog) -> String {
-        var parts = [dateTime.dateAndTime(dive.startTime, timeZone: dive.timeZone)]
-        if let depth = dive.details.maxDepthMeters { parts.append(Formatting.measure(depth, .length, units)) }
-        if let duration = dive.details.durationSeconds { parts.append(Formatting.duration(duration)) }
-        return parts.joined(separator: " · ")
     }
 }
 
