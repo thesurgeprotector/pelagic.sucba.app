@@ -6,6 +6,10 @@ import PelagicKit
 struct PeopleFields: View {
     @Binding var people: DivePeople
     let past: PastPeople
+    /// Where the dive was, so map results for the center start nearby.
+    var near: Coordinate? = nil
+    @Environment(AppEnvironment.self) private var env
+    @State private var pickingCenter = false
 
     var body: some View {
         NameMenuRow(
@@ -34,7 +38,33 @@ struct PeopleFields: View {
             )
         }
         if !people.guide.trimmingCharacters(in: .whitespaces).isEmpty {
-            TextField("Dive center or company", text: optional(\.guideCenter))
+            // Picked from My Shops and Dive Centers first, else the map,
+            // else as typed (Serge, 2026-12-23).
+            HStack {
+                Button {
+                    pickingCenter = true
+                } label: {
+                    LabeledContent("Dive center") {
+                        Text(people.guideCenter ?? String(localized: "Choose"))
+                            .foregroundStyle(people.guideCenter == nil ? .secondary : .primary)
+                            .lineLimit(1)
+                    }
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.primary)
+                if people.guideCenter != nil {
+                    Button("Clear", systemImage: "xmark.circle.fill") { people.guideCenter = nil }
+                        .labelStyle(.iconOnly)
+                        .foregroundStyle(.secondary)
+                        .buttonStyle(.borderless)
+                }
+            }
+            .sheet(isPresented: $pickingCenter) {
+                ShopSearchSheet(savedShops: env.diver.profile.shops, title: "Dive Center",
+                                prompt: "Search your dive centers or the map", near: near) {
+                    people.guideCenter = $0.name
+                }
+            }
             Picker("Agency", selection: $people.guideAgency) {
                 Text("None").tag(TrainingAgency?.none)
                 ForEach(TrainingAgency.allCases, id: \.self) { agency in
@@ -323,11 +353,13 @@ struct CourseListSheet: View {
 #Preview("People") {
     @Previewable @State var people = SampleDives.morningReef.people
     Form { PeopleFields(people: $people, past: PastPeople(dives: SampleDives.all)) }
+        .environment(AppEnvironment.preview())
 }
 
 #Preview("People, first dive, dark") {
     @Previewable @State var people = DivePeople()
     Form { PeopleFields(people: $people, past: PastPeople(dives: [])) }
+        .environment(AppEnvironment.preview())
         .preferredColorScheme(.dark)
 }
 
