@@ -40,7 +40,7 @@ struct PeopleFields: View {
         if !people.guide.trimmingCharacters(in: .whitespaces).isEmpty {
             // Picked from My Shops and Dive Centers first, else the map,
             // else as typed (Serge, 2026-12-23).
-            HStack {
+            HStack(spacing: 10) {
                 Button {
                     pickingCenter = true
                 } label: {
