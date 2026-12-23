@@ -82,7 +82,7 @@ struct TrendsCard: View {
                     ProLocked(access: access, what: String(localized: "Trend charts")) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(TrendText.title(trend.metric)).font(.subheadline.weight(.semibold))
-                            Text(trend.metric == .safetyStops ? String(localized: "How often you make a stop on dives deeper than 30 ft. Tap a row to chart it.")
+                            Text(trend.metric == .safetyStops ? String(localized: "Share of each dive day's dives deeper than 30 ft with a stop. Tap a row to chart it.")
                                                               : String(localized: "The line is each dive day's average; faint dots are single dives. Tap a row to chart it."))
                                 .font(.caption).foregroundStyle(.secondary)
                             TrendChart(trend: trend, units: units)
@@ -158,9 +158,9 @@ private struct TrendChart: View {
 
     var body: some View {
         // One point per dive day, the day's average (Serge, 2026-12-23: the
-        // very smooth line showed too little). Safety stops are a share,
-        // so they keep the smooth line.
-        let smooth = trend.metric == .safetyStops ? DiveTrends.smoothed(trend.points) : DiveTrends.dailyAverages(trend.points)
+        // very smooth line showed too little). For safety stops that is the
+        // share of the day's dives with a stop.
+        let smooth = DiveTrends.dailyAverages(trend.points)
         Chart {
             ForEach(trend.points) { point in
                 PointMark(x: .value("Date", point.date), y: .value("Value", TrendText.display(point.value, trend.metric, units)))
