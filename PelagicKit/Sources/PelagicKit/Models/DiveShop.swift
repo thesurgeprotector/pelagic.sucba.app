@@ -91,6 +91,20 @@ public enum DiveShops {
         return result
     }
 
+    /// Dives that name a shop under its old name, with the new name, after
+    /// the diver edits the shop (Serge, 2026-12-23). Only changed dives are
+    /// returned; matching ignores case and spaces, like the shop list.
+    public static func renaming(_ oldName: String, to newName: String, in dives: [DiveLog]) -> [DiveLog] {
+        let new = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !new.isEmpty else { return [] }
+        return dives.compactMap { dive in
+            guard DiveShop.key(dive.location.operatorName) == DiveShop.key(oldName), dive.location.operatorName != new else { return nil }
+            var copy = dive
+            copy.location.operatorName = new
+            return copy
+        }
+    }
+
     /// Saved shops matching typed text (name or address, any word order),
     /// alphabetical. Empty text lists them all.
     public static func matching(_ text: String, in shops: [DiveShop]) -> [DiveShop] {

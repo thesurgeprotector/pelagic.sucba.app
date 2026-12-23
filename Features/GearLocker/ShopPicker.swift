@@ -217,7 +217,19 @@ struct MyShopsView: View {
                 }
             } else {
                 Section {
-                    ForEach(shops) { shop in ShopSummary(shop: shop) }
+                    // Each opens its page, with Edit (Serge, 2026-12-23).
+                    ForEach(shops) { shop in
+                        NavigationLink {
+                            ShopDetailView(shopID: shop.id)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(shop.name)
+                                if !shop.address.isEmpty {
+                                    Text(shop.address).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                }
+                            }
+                        }
+                    }
                         .onDelete { offsets in
                             let gone = Set(offsets.map { shops[$0].id })
                             env.diver.update { $0.shops.removeAll { gone.contains($0.id) } }
@@ -253,6 +265,131 @@ struct MyShopsView: View {
             loadError = error.localizedDescription
         }
     }
+}
+
+/// One shop or dive center: its details and map, with Edit.
+struct ShopDetailView: View {
+    let shopID: UUID
+    @Environment(AppEnvironment.self) private var env
+    @State private var editing = false
+
+    private var shop: DiveShop? { env.diver.profile.shops.first { $0.id == shopID } }
+
+    var body: some View {
+        Group {
+            if let shop {
+                List {
+                    Section { ShopSummary(shop: shop) }
+                }
+                .navigationTitle(shop.name)
+                .toolbar {
+                    ToolbarItem(placement: .primaryAction) { Button("Edit") { editing = true } }
+                }
+                .sheet(isPresented: $editing) { ShopEditor(shop: shop) }
+            } else {
+                ContentUnavailableView("Shop not found", systemImage: "storefront", description: Text("It may have been removed."))
+            }
+        }
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// Edit a shop's name, address, phone and website, or look it up on the
+/// map again. A new name carries onto the dives that named the old one.
+struct ShopEditor: View {
+    @Environment(AppEnvironment.self) private var env
+    @Environment(\.dismiss) private var dismiss
+    private let original: DiveShop
+    @State private var shop: DiveShop
+    @State private var website: String
+    @State private var searching = false
+    @State private var saveError: String?
+
+    init(shop: DiveShop) {
+        original = shop
+        _shop = State(initialValue: shop)
+        _website = State(initialValue: shop.website?.absoluteString ?? "")
+    }
+
+    private var trimmedName: String { shop.name.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if let saveError {
+                    Section { Label(saveError, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
+                }
+                Section("Name") {
+                    TextField("Shop, dive center or boat", text: $shop.name)
+                        .textInputAutocapitalization(.words)
+                }
+                Section {
+                    TextField("Address", text: $shop.address, axis: .vertical)
+                    TextField("Phone", text: $shop.phone)
+                        .keyboardType(.phonePad)
+                    TextField("Website", text: $website)
+                        .keyboardType(.URL)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                } header: {
+                    Text("Details")
+                }
+                Section {
+                    Button(shop.coordinate == nil ? "Find on the Map" : "Find Again on the Map", systemImage: "map") { searching = true }
+                        .sheet(isPresented: $searching) {
+                            ShopSearchSheet(savedShops: [], title: "Find on the Map", near: shop.coordinate) { found in
+                                // Keeps this shop (its id); takes the map's details.
+                                shop.address = found.address
+                                shop.coordinate = found.coordinate
+                                if !found.phone.isEmpty { shop.phone = found.phone }
+                                if let site = found.website { website = site.absoluteString }
+                                if trimmedName.isEmpty { shop.name = found.name }
+                            }
+                        }
+                    if shop.coordinate != nil {
+                        Button("Remove Map Pin", role: .destructive) { shop.coordinate = nil }
+                    }
+                } footer: {
+                    Text("A new name is used on the dives that named this one too.")
+                }
+            }
+            .navigationTitle("Edit Shop")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Save", action: save).disabled(trimmedName.isEmpty) }
+            }
+        }
+    }
+
+    private func save() {
+        var saved = shop
+        saved.name = trimmedName
+        let typed = website.trimmingCharacters(in: .whitespacesAndNewlines)
+        saved.website = typed.isEmpty ? nil : URL(string: typed.contains("://") ? typed : "https://" + typed)
+        do {
+            let renamed = DiveShops.renaming(original.name, to: saved.name, in: try env.dives.allDives())
+            if !renamed.isEmpty { try env.dives.save(renamed) }
+            env.diver.update { profile in
+                if let index = profile.shops.firstIndex(where: { $0.id == saved.id }) { profile.shops[index] = saved }
+            }
+            dismiss()
+        } catch {
+            saveError = error.localizedDescription
+        }
+    }
+}
+
+#Preview("Shop page") {
+    let shop = DiveShop(name: "Sample Dive Shop (placeholder)", address: "1 Harbor Road (placeholder)", coordinate: Coordinate(latitude: 25.0, longitude: -80.4))
+    NavigationStack { ShopDetailView(shopID: shop.id) }
+        .environment(AppEnvironment.preview(diver: DiverProfile(shops: [shop])))
+}
+
+#Preview("Shop editor, dark") {
+    ShopEditor(shop: DiveShop(name: "Sample Dive Shop (placeholder)"))
+        .environment(AppEnvironment.preview())
+        .preferredColorScheme(.dark)
 }
 
 #Preview("Purchased from") {
