@@ -149,7 +149,7 @@ struct MyDiveSitesTests {
     // MARK: Dives at a site (Serge, 2026-12-23)
 
     @Test func divesAtASiteAreLinkedOrUnlinkedWithItsName() {
-        let site = Self.site()
+        let site = DiverSiteTests.site()
         let linked = DiveLog(startTime: .now, location: DiveLocation(siteName: "Other name", siteID: site.id))
         let named = DiveLog(startTime: .now, location: DiveLocation(siteName: "sample wall (placeholder)"))
         let elsewhere = DiveLog(startTime: .now, location: DiveLocation(siteName: "Sample Reef (placeholder)", siteID: UUID()))
@@ -157,24 +157,24 @@ struct MyDiveSitesTests {
     }
 
     @Test func assigningDivesGivesThemTheSiteAndKeepsTheirShop() {
-        let site = Self.site()
+        let site = DiverSiteTests.site()
         let dive = DiveLog(startTime: .now, location: DiveLocation(siteName: "Typo Wall", operatorName: "Sample Dive Shop (placeholder)"))
         let changed = MyDiveSites.applying(site, assigned: [dive.id], to: [dive])
         #expect(changed.count == 1)
         #expect(changed[0].location.siteID == site.id)
         #expect(changed[0].location.siteName == site.name)
-        #expect(changed[0].location.coordinate == Self.pin)
+        #expect(changed[0].location.coordinate == DiverSiteTests.pin)
         #expect(changed[0].location.operatorName == "Sample Dive Shop (placeholder)")
         // Already matching: nothing to save.
         #expect(MyDiveSites.applying(site, assigned: [dive.id], to: changed).isEmpty)
     }
 
     @Test func unassignedDivesKeepTheirPlaceButLoseTheLink() {
-        let site = Self.site()
+        let site = DiverSiteTests.site()
         let dive = DiveLog(startTime: .now, location: site.diveLocation)
         let changed = MyDiveSites.applying(site, assigned: [], to: [dive])
         #expect(changed.first?.location.siteID == nil)
         #expect(changed.first?.location.siteName == site.name)
-        #expect(changed.first?.location.coordinate == Self.pin)
+        #expect(changed.first?.location.coordinate == DiverSiteTests.pin)
     }
 }
