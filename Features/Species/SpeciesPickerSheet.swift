@@ -22,10 +22,19 @@ struct SpeciesPickerSheet: View {
     /// The dive's pin, else its reports area's centre.
     private var point: Coordinate? { dive.location.coordinate ?? area?.center }
 
-    private var siteList: SpeciesSiteList? {
-        guard let point else { return nil }
-        let own = area.map { a in LifeList.ownSightings(in: a, dives: otherDives.filter { $0.id != dive.id } + [dive], database: database) } ?? [:]
-        return SpeciesSiteList.make(area: area, point: point, category: category.id, month: month, database: database, ownSightings: own)
+    /// Worked out once, off the main thread, when the sheet opens
+    /// (2026-12-23: in `body` it ran on every keystroke).
+    @State private var siteList: SpeciesSiteList?
+
+    private func makeSiteList() async {
+        guard let point, siteList == nil else { return }
+        let area = area, dives = otherDives.filter { $0.id != dive.id } + [dive]
+        let category = category.id, month = month, database = database
+        let made = await Task.detached(priority: .userInitiated) {
+            let own = area.map { LifeList.ownSightings(in: $0, dives: dives, database: database) } ?? [:]
+            return SpeciesSiteList.make(area: area, point: point, category: category, month: month, database: database, ownSightings: own)
+        }.value
+        withAnimation(.easeOut(duration: 0.2)) { siteList = made }
     }
 
     private var results: [SpeciesProfile] {
@@ -46,6 +55,7 @@ struct SpeciesPickerSheet: View {
             }
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search \(category.name.lowercased())"))
             .autocorrectionDisabled()
+            .task { await makeSiteList() }
             .navigationTitle(category.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -81,6 +91,13 @@ struct SpeciesPickerSheet: View {
                 }
             } footer: {
                 Text(footer(for: siteList))
+            }
+        } else if point != nil, siteList == nil {
+            Section {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("Finding what's here…").foregroundStyle(.secondary)
+                }
             }
         } else {
             Section {

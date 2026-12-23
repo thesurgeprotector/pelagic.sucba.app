@@ -2,16 +2,22 @@ import SwiftUI
 import PelagicKit
 
 /// "Likely here this month": the top 10 species likely (then possible) at
-/// the dive's place in its month, across every group. Tap one to add it to
-/// the dive's species; the next one moves up. Hidden when the place has no list.
+/// the dive's place in its month, across every group. Tap a name to open
+/// the species (with "Add to Dive"), or its + to add it straight away
+/// (Serge, 2026-12-23: look first, then add); the next one moves up.
+/// Hidden when the place has no list.
 struct LikelySpeciesChecklist: View {
     let dive: DiveLog
     let otherDives: [DiveLog]
     var database: SpeciesDatabase = .bundled
     let save: (DiveLog) -> Void
 
+    /// Worked out ahead, off the main thread, by `LikelySpeciesLoader`.
+    var precomputed: [SpeciesSiteList.Entry]? = nil
+    @State private var opened: SpeciesProfile?
+
     private var entries: [SpeciesSiteList.Entry] {
-        LikelySpecies.list(for: dive, otherDives: otherDives, database: database)
+        precomputed ?? LikelySpecies.list(for: dive, otherDives: otherDives, database: database)
     }
 
     var body: some View {
@@ -23,30 +29,53 @@ struct LikelySpeciesChecklist: View {
                     .foregroundStyle(.secondary)
                 FlowLayout {
                     ForEach(entries) { entry in
-                        Button {
-                            withAnimation(.snappy) { save(LikelySpecies.toggling(entry.profile, on: dive)) }
-                        } label: {
-                            HStack(spacing: 5) {
+                        HStack(spacing: 0) {
+                            Button { add(entry.profile) } label: {
                                 Image(systemName: "plus.circle")
                                     .foregroundStyle(.tint)
-                                Text(entry.profile.commonName)
-                                if entry.likelihood == .possible {
-                                    Text("Possible")
-                                        .font(.caption2)
-                                        .foregroundStyle(.secondary)
-                                }
+                                    .padding(.leading, 10)
+                                    .padding(.trailing, 5)
+                                    .padding(.vertical, 6)
+                                    .contentShape(Rectangle())
                             }
-                            .font(.subheadline)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 6)
-                            .background(Color(.tertiarySystemFill), in: Capsule())
+                            .accessibilityLabel(Text("Add \(entry.profile.commonName)"))
+                            Button { opened = entry.profile } label: {
+                                HStack(spacing: 5) {
+                                    Text(entry.profile.commonName)
+                                    if entry.likelihood == .possible {
+                                        Text("Possible")
+                                            .font(.caption2)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+                                .padding(.trailing, 10)
+                                .padding(.vertical, 6)
+                                .contentShape(Rectangle())
+                            }
+                            .accessibilityHint(Text("Shows the species"))
                         }
                         .buttonStyle(.plain)
-                        .accessibilityHint(Text("Adds it to the species you saw"))
+                        .font(.subheadline)
+                        .background(Color(.tertiarySystemFill), in: Capsule())
+                    }
+                }
+            }
+            .sheet(item: $opened) { profile in
+                NavigationStack {
+                    SpeciesDetailView(profile: profile, place: dive.location.coordinate, area: database.area(for: dive.location), placeName: dive.location.siteName, month: dive.localMonth, database: database) {
+                        add(profile)
+                        opened = nil
+                    }
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) { Button("Close") { opened = nil } }
                     }
                 }
             }
         }
+    }
+
+    private func add(_ profile: SpeciesProfile) {
+        withAnimation(.snappy) { save(LikelySpecies.toggling(profile, on: dive)) }
     }
 }
 
@@ -72,4 +101,48 @@ struct LikelySpeciesChecklist: View {
     }
     .background(Color(.systemGroupedBackground))
     .preferredColorScheme(.dark)
+}
+
+/// Works out the likely species in the background and keeps them for the
+/// session, then shows the checklist (2026-12-23: worked out in the view
+/// on the main thread, it froze a dive page for 3 s on the phone).
+struct LikelySpeciesLoader: View {
+    let dive: DiveLog
+    let otherDives: [DiveLog]
+    var database: SpeciesDatabase = .bundled
+    let save: (DiveLog) -> Void
+    @State private var loaded: (key: String, entries: [SpeciesSiteList.Entry])?
+
+    private var key: String {
+        let pin = dive.location.coordinate.map { "\($0.latitude),\($0.longitude)" } ?? dive.location.placeDescription
+        return "\(pin)|\(dive.localMonth)|\(dive.species.map(\.id.uuidString).sorted().joined(separator: ","))|\(otherDives.count)"
+    }
+
+    var body: some View {
+        let key = key
+        let ready = LikelySpeciesCache.shared.entries[key] ?? loaded?.entries
+        Group {
+            if let ready {
+                LikelySpeciesChecklist(dive: dive, otherDives: otherDives, database: database, save: save, precomputed: ready)
+            }
+        }
+        .task(id: key) {
+            if let cached = LikelySpeciesCache.shared.entries[key] {
+                loaded = (key, cached)
+                return
+            }
+            let dive = dive, others = otherDives, database = database
+            let entries = await Task.detached(priority: .userInitiated) {
+                LikelySpecies.list(for: dive, otherDives: others, database: database)
+            }.value
+            LikelySpeciesCache.shared.entries[key] = entries
+            withAnimation(.easeOut(duration: 0.2)) { loaded = (key, entries) }
+        }
+    }
+}
+
+@MainActor
+final class LikelySpeciesCache {
+    static let shared = LikelySpeciesCache()
+    var entries: [String: [SpeciesSiteList.Entry]] = [:]
 }

@@ -45,11 +45,22 @@ public final class DiveStore {
 
     // MARK: Reading
 
-    /// Every dive, newest first.
+    /// Every dive, newest first. Read from the store once per change and
+    /// kept: after a save the logbook, stats, tab badge and the open dive
+    /// all ask at once, and decoding every dive for each of them made a
+    /// save take over a second on the phone (2026-12-23).
     public func allDives() throws -> [DiveLog] {
+        if let cachedDives { return cachedDives }
         let descriptor = FetchDescriptor<DiveRecord>(sortBy: [SortDescriptor(\.startTime, order: .reverse)])
-        return try context.fetch(descriptor).map(\.log)
+        let dives = try context.fetch(descriptor).map(\.log)
+        cachedDives = dives
+        return dives
     }
+
+    @ObservationIgnored private var cachedDives: [DiveLog]?
+
+    /// Forgets the kept dives; every save to the context calls it.
+    func invalidateDives() { cachedDives = nil }
 
     public func dive(id: UUID) throws -> DiveLog? {
         try record(id: id)?.log
@@ -253,6 +264,7 @@ public final class DiveStore {
 
     /// Saves. `local` is false for changes sync brings in.
     func commit(local: Bool = true) throws {
+        invalidateDives()
         try context.save()
         revision += 1
         if local { onLocalChange?() }

@@ -67,6 +67,7 @@ extension DiveStore {
                 break
             }
         }
+        invalidateDives()
         try context.save()
     }
 
@@ -103,6 +104,7 @@ extension DiveStore {
         for record in try context.fetch(FetchDescriptor<DiverSiteRecord>()) { record.syncedAt = nil }
         for row in try context.fetch(FetchDescriptor<LogbookSettings>()) { row.syncedAt = nil }
         for tombstone in try context.fetch(FetchDescriptor<SyncTombstone>()) { context.delete(tombstone) }
+        invalidateDives()
         try context.save()
     }
 

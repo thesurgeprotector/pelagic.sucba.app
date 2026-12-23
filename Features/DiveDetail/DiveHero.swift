@@ -221,6 +221,9 @@ private struct HeroSnapshot: View {
                     Image(uiImage: shot.image)
                         .resizable()
                         .scaledToFill()
+                        // A point of overscan each side, so a picture made
+                        // a hair narrower never leaves a line at the edge.
+                        .frame(width: proxy.size.width + 2, height: proxy.size.height + 2)
                         .frame(width: proxy.size.width, height: proxy.size.height)
                         .clipped()
                     Image(systemName: "mappin.circle.fill")
