@@ -62,7 +62,7 @@ Never bury logic that Android or the web will also need inside a view or an Appl
 ## Release plan
 
 - **v1:** manual logging, dive detail with profile chart, file import, site registry, gear locker, photos, basic species tags, friends, shared trips, share cards, free tier + Pelagic Pro.
-- **v2:** Bluetooth sync from dive computers. Which brands and models can be downloaded directly (BLE via libdivecomputer) and which need a file export or partner API is recorded in **`docs/dive-computer-support.md`**. Work from it, and re-check its sources before relying on a row.
+- **v2:** Bluetooth sync from dive computers. Which brands and models can be downloaded directly over BLE and which need a file export or partner API is recorded in **`docs/dive-computer-support.md`**. Work from it, and re-check its sources before relying on a row.
 - **v3:** species catalog for more regions (started early: see `docs/species.md`), "who saw what" on each dive, ID help.
 - **v4:** weather, tides and dive conditions.
 
@@ -119,6 +119,6 @@ PelagicKit folders are organisation inside one module. Split into separate modul
 - **Supabase SDK.** `supabase-swift` 2.x was approved by Serge (2026-12-06) and is PelagicKit's only dependency. Only `Sync/SupabaseBackend.swift` and `Sync/SupabaseAuthProvider.swift` import it; everything else goes through `SyncRemote` and `AuthProvider` so tests run without a network.
 - **Bundle ID** `com.example.pelagic` is a placeholder (guess).
 - **App icon and accent color** are empty placeholders.
-- **Dive computer download library.** libdivecomputer (LGPL-2.1) is the likely base for v2 Bluetooth sync, but it is a third-party dependency and has not been approved, and the LGPL plan for the App Store needs a legal check. See `docs/dive-computer-support.md`.
+- **Dive computer download.** Serge chose our own protocol code, Shearwater first, over libdivecomputer (2026-12-23). libdivecomputer is LGPL: never copy or port from it. The allowed source and what is still unconfirmed are in `docs/dive-computer-support.md`.
 - **Weather and sea conditions** come from Open-Meteo (approved "for now", 2026-12-14). Its free API is non-commercial only: a paid launch needs its commercial plan. See `docs/conditions.md`.
 - **Supported orientations:** portrait only on iPhone for now (guess; revisit for iPad).

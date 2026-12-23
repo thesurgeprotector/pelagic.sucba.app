@@ -95,7 +95,7 @@ private struct NearbyComputersList: View {
             Section {
                 Button("Import from File Instead", systemImage: "square.and.arrow.down", action: importInstead)
             } footer: {
-                Text("Garmin and some Suunto computers can't send dives this way. Export a FIT file from their app and import it.")
+                Text("Shearwater computers work here for now, except the Perdix 3. For any other computer, export a file from its app and import it.")
             }
         }
     }
@@ -206,6 +206,7 @@ private struct DownloadFailed: View {
         case .bluetoothUnsupported: "No Bluetooth here"
         case .connectionLost: "The connection dropped"
         case .protocolProblem: "The computer didn't answer"
+        case .firmwareTooOld: "The computer needs an update"
         }
     }
 
@@ -216,6 +217,7 @@ private struct DownloadFailed: View {
         case .bluetoothUnsupported: "This device can't connect to dive computers. You can still import a file."
         case .connectionLost: "Make sure the computer's Bluetooth screen is still open, move it closer and try again."
         case .protocolProblem: "Close Bluetooth on the computer, open it again and try once more. Close other dive apps that may be connected to it."
+        case .firmwareTooOld: "Its software is too old to download from. Update it with the maker's app, then try again."
         }
     }
 }

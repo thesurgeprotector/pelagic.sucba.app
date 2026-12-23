@@ -29,14 +29,13 @@ final class AppEnvironment {
     let conditions: ConditionsService
     /// Puts dives in their place's time zone.
     let timeZones: PlaceTimeZoneService
-    /// Reads dives from dive computers over Bluetooth. Nil until the app has
-    /// a connector; the Connect screen then points to file import.
-    let diveComputers: (any DiveComputerConnector)?
+    /// Reads dives from dive computers over Bluetooth.
+    let diveComputers: any DiveComputerConnector
     /// Set when the on-disk store could not open and dives are kept in
     /// memory for this session. The logbook shows an error state.
     let storageError: (any Error)?
 
-    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, storageError: (any Error)? = nil) {
+    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: any DiveComputerConnector = OfflineDiveComputers(), storageError: (any Error)? = nil) {
         self.entitlements = entitlements
         self.backend = backend
         self.dives = dives
@@ -113,6 +112,7 @@ final class AppEnvironment {
             sync: sync,
             conditionsProvider: OpenMeteoProvider(),
             timeZoneLookup: GeocoderTimeZoneLookup(),
+            diveComputers: BluetoothDiveComputers(),
             storageError: storageError
         )
     }
