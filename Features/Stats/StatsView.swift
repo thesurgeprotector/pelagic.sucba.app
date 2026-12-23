@@ -90,12 +90,13 @@ private struct StatsPage: View {
                     TimeCard(stats: stats)
                     DepthCard(stats: stats, units: units, access: access)
                     RecordsCard(stats: stats, units: units)
-                    StatsGasCard(stats: stats, units: units, access: access)
                     if let year = period.year {
                         CompareCard(allDives: allDives, year: year, access: access)
                     }
                     GroupHeader(title: "Trends")
-                    TrendsCard(dives: DiveStats.filter(allDives, to: period), units: units, access: access)
+                    // Gas lives in Trends now (Serge, 2026-12-23).
+                    TrendsCard(dives: DiveStats.filter(allDives, to: period), units: units, access: access,
+                               gas: (stats.airDives, stats.nitroxDives, stats.trimixDives))
                     GroupHeader(title: "Locations & Places")
                     PlacesCard(stats: stats)
                     if !stats.topSites.isEmpty {
@@ -344,43 +345,6 @@ private struct RecordsCard: View {
         case .mostDivesInADay: RecordTile(title: "Most in a Day", systemImage: "calendar", value: String(localized: "\(Int(record.value)) dives"), date: record.date)
         case .longestDayUnderwater: RecordTile(title: "Longest Day", systemImage: "sun.max", value: Formatting.duration(record.value), date: record.date)
         case .bestSAC: RecordTile(title: "Best SAC", systemImage: "lungs", value: StatsFormat.sac(record.value, units), date: record.date)
-        }
-    }
-}
-
-private struct StatsGasCard: View {
-    let stats: DiveStats
-    let units: UnitPreferences
-    let access: FeatureAccess
-
-    var body: some View {
-        StatsCard(title: "Gas", systemImage: "circle.hexagongrid") {
-            HStack {
-                BigNumber(value: "\(stats.airDives)", caption: "air")
-                BigNumber(value: "\(stats.nitroxDives)", caption: "nitrox")
-                BigNumber(value: "\(stats.trimixDives)", caption: "trimix")
-            }
-            if stats.sacTrend.count > 1 {
-                ProLocked(access: access, what: String(localized: "SAC trends")) {
-                    Chart {
-                        ForEach(stats.sacTrend) { point in
-                            PointMark(x: .value("Date", point.date), y: .value("SAC", units.displayPressure(point.value)))
-                                .symbolSize(14)
-                                .foregroundStyle(.secondary.opacity(0.35))
-                        }
-                        // The trend, smoothed (Serge, 2026-12-18).
-                        ForEach(DiveTrends.smoothed(stats.sacTrend)) { point in
-                            LineMark(x: .value("Date", point.date), y: .value("Trend", units.displayPressure(point.value)))
-                                .interpolationMethod(.monotone)
-                                .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round))
-                        }
-                    }
-                    .chartYScale(domain: .automatic(includesZero: false))
-                    .chartXScale(domain: (stats.sacTrend.map(\.date).min() ?? .now)...(stats.sacTrend.map(\.date).max() ?? .now))
-                    .chartYAxisLabel("\(units.pressureSymbol)/min")
-                    .frame(height: 130)
-                }
-            }
         }
     }
 }

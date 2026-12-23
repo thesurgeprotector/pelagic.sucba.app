@@ -123,6 +123,14 @@ struct GearLinksAndBackupTests {
         #expect(DiveShops.adding(DiveShop(name: "  "), to: shops).count == 2)
     }
 
+    @Test func renamingAShopRenamesItOnItsDives() {
+        let dives = [dive(1, operatorName: "Boat Co (placeholder)"), dive(2, operatorName: " boat co (placeholder) "), dive(3, operatorName: "Other Shop (placeholder)")]
+        let changed = DiveShops.renaming("Boat Co (placeholder)", to: "Boat Company (placeholder)", in: dives)
+        #expect(changed.count == 2)
+        #expect(changed.allSatisfy { $0.location.operatorName == "Boat Company (placeholder)" })
+        #expect(DiveShops.renaming("Boat Co (placeholder)", to: "  ", in: dives).isEmpty)
+    }
+
     @Test func operatorsAndPurchasePlacesAreCollected() {
         var mask = GearLockerItem(kind: .mask, name: "Mask")
         mask.specs.purchasedFrom = DiveShop(name: "Gear Store (placeholder)")

@@ -37,6 +37,18 @@ struct PelagicApp: App {
                 .environment(\.calendar, environment.preferences.firstWeekday.calendar(adjusting: .current))
                 .preferredColorScheme(colorScheme)
                 .task { await environment.start() }
+                // The big bundled lists (species, sites, outlines) load in
+                // the background at launch, not on the first screen that
+                // needs them (a first dive page stalled on them, 2026-12-23).
+                .task {
+                    await Task.detached(priority: .utility) {
+                        _ = SpeciesDatabase.bundled
+                        _ = DiveSiteRegistry.bundled
+                        _ = CountryOutlines.bundled
+                        _ = WorldMap.bundled
+                        _ = GearCatalog.bundled
+                    }.value
+                }
                 // Sync runs while signed in, and catches up when the app opens.
                 .onChange(of: environment.auth.account, initial: true) { _, account in
                     environment.sync.accountChanged(account)

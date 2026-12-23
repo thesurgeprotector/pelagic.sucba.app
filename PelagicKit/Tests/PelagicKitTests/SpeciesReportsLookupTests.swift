@@ -188,3 +188,33 @@ private actor FakeFetcher: SpeciesReportsFetching {
         return Data(#"{"results":[{"month":3,"datasetName":"Survey"}]}"#.utf8)
     }
 }
+
+@Suite struct RangePolygonBoundsTests {
+    let square = RangePolygon(outer: [.init(latitude: 0, longitude: 0), .init(latitude: 10, longitude: 0), .init(latitude: 10, longitude: 10), .init(latitude: 0, longitude: 10)],
+                              holes: [[.init(latitude: 4, longitude: 4), .init(latitude: 6, longitude: 4), .init(latitude: 6, longitude: 6), .init(latitude: 4, longitude: 6)]])
+
+    @Test func pointsOutsideTheBoxAreOutside() {
+        #expect(!square.contains(.init(latitude: 20, longitude: 5)))
+        #expect(!square.contains(.init(latitude: 5, longitude: -1)))
+    }
+
+    @Test func boxCheckKeepsInsideAndHoles() {
+        #expect(square.contains(.init(latitude: 2, longitude: 2)))
+        #expect(!square.contains(.init(latitude: 5, longitude: 5)))
+    }
+
+    @Test func boxFollowsAnEditedRing() {
+        var moved = square
+        moved.outer = moved.outer.map { .init(latitude: $0.latitude + 50, longitude: $0.longitude) }
+        moved.holes = []
+        #expect(moved.contains(.init(latitude: 52, longitude: 2)))
+        #expect(!moved.contains(.init(latitude: 2, longitude: 2)))
+    }
+
+    @Test func decodedPolygonsGetTheirBox() throws {
+        let data = Data(#"{"outer":[[0,0],[10,0],[10,10],[0,10]]}"#.utf8)
+        let decoded = try JSONDecoder().decode(RangePolygon.self, from: data)
+        #expect(decoded.contains(.init(latitude: 5, longitude: 5)))
+        #expect(!decoded.contains(.init(latitude: 15, longitude: 5)))
+    }
+}

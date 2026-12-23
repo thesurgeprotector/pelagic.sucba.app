@@ -36,7 +36,7 @@ struct DiveSpeciesCard: View {
                 }
             }
             if showsLikely {
-                LikelySpeciesChecklist(dive: dive, otherDives: otherDives, database: database, save: save)
+                LikelySpeciesLoader(dive: dive, otherDives: otherDives, database: database, save: save)
             }
             categoryChips
             addField

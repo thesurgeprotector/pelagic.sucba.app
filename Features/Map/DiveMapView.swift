@@ -40,7 +40,7 @@ struct DiveMapView: View {
     private var layers: MapLayers { env.preferences.mapLayers }
     /// Dive sites show only on the live globe; the still one shows your dives.
     /// Always drawn, so coming down from full screen adds nothing.
-    private var sitePins: [RegistrySite] { layers.sites(from: registry) }
+    private var sitePins: [RegistrySite] { SitePinCache.shared.pins(layers, registry).all }
     private var divePins: [MapLayers.DivePin] { layers.divePins(from: dives) }
 
     private struct DiveAnnotation: Identifiable {
@@ -89,13 +89,13 @@ struct DiveMapView: View {
             // Inexact sites: the mapped outline of the reef, atoll or island
             // when there is one (Serge, 2026-12-12), else a shaded circle;
             // never a pin that can land on an island.
-            ForEach(sitePins.filter { !$0.pin.isExact && $0.outline == nil }) { site in
+            ForEach(SitePinCache.shared.pins(layers, registry).circles) { site in
                 MapCircle(center: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude),
                           radius: site.pin.areaRadiusMeters ?? 3_000)
                     .foregroundStyle(.orange.opacity(0.18))
                     .stroke(.orange.opacity(0.8), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round, dash: [5, 4]))
             }
-            ForEach(SiteOutlineRing.rings(of: sitePins)) { ring in
+            ForEach(SitePinCache.shared.pins(layers, registry).rings) { ring in
                 MapPolygon(coordinates: ring.coordinates)
                     .foregroundStyle(.orange.opacity(0.18))
                     .stroke(.orange.opacity(0.9), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round, dash: [5, 4]))
@@ -488,4 +488,33 @@ struct ListTagLabelStyle: LabelStyle {
     DiveMapView(dives: [], interactive: false, focused: .constant(nil), openDive: { _ in }, openSite: { _ in })
         .environment(AppEnvironment.preview(dives: []))
         .preferredColorScheme(.dark)
+}
+
+/// The site dots, circles and outlines, worked out once per layer setting
+/// and handed back as the same arrays every time. The map is redrawn on
+/// every move of the Dive Log sheet; fresh arrays there made SwiftUI
+/// compare every dive site field by field, about 100 ms each time on the
+/// phone (2026-12-23).
+@MainActor
+final class SitePinCache {
+    static let shared = SitePinCache()
+
+    struct Pins {
+        var all: [RegistrySite]
+        var circles: [RegistrySite]
+        var rings: [SiteOutlineRing]
+    }
+
+    private var key: (layers: MapLayers, count: Int)?
+    private var cached = Pins(all: [], circles: [], rings: [])
+
+    func pins(_ layers: MapLayers, _ registry: DiveSiteRegistry) -> Pins {
+        if let key, key.layers == layers, key.count == registry.sites.count { return cached }
+        let all = layers.sites(from: registry)
+        cached = Pins(all: all,
+                      circles: all.filter { !$0.pin.isExact && $0.outline == nil },
+                      rings: SiteOutlineRing.rings(of: all))
+        key = (layers, registry.sites.count)
+        return cached
+    }
 }

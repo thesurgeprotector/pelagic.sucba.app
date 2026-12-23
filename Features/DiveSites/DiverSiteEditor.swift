@@ -15,6 +15,11 @@ struct DiverSiteEditor: View {
     @State private var lookingUp = false
     @State private var saveError: String?
     @State private var confirmingDiscard = false
+    /// Logbook dives and the ones assigned to this site (Serge, 2026-12-23).
+    @State private var allDives: [DiveLog] = []
+    @State private var assigned: Set<UUID> = []
+    @State private var originalAssigned: Set<UUID> = []
+    @State private var choosingDives = false
     /// Called with the saved site, e.g. to use it on the dive being logged.
     private let onSave: ((DiverSite) -> Void)?
 
@@ -51,6 +56,7 @@ struct DiverSiteEditor: View {
                     .padding(.vertical, 4)
                 }
                 DiverSiteDetailsFields(details: $site.details, units: units)
+                divesSection
                 PublicSubmissionSection(site: $site, registry: .bundled)
             }
             .navigationTitle(isNew ? "New Dive Site" : "Edit Dive Site")
@@ -58,7 +64,7 @@ struct DiverSiteEditor: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") {
-                        if site != original { confirmingDiscard = true } else { dismiss() }
+                        if hasChanges { confirmingDiscard = true } else { dismiss() }
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
@@ -69,7 +75,17 @@ struct DiverSiteEditor: View {
                 Button("Discard Changes", role: .destructive) { dismiss() }
                 Button("Keep Editing", role: .cancel) {}
             }
-            .interactiveDismissDisabled(site != original)
+            .interactiveDismissDisabled(hasChanges)
+            .sheet(isPresented: $choosingDives) {
+                AssignDivesSheet(dives: allDives, assigned: $assigned, siteName: site.name)
+            }
+            .task {
+                guard allDives.isEmpty, let dives = try? env.dives.allDives() else { return }
+                allDives = dives.sorted { $0.startTime > $1.startTime }
+                let here = Set(MyDiveSites.dives(at: original, in: dives).map(\.id))
+                assigned = here
+                originalAssigned = here
+            }
             .sheet(isPresented: $pickingPin) {
                 PinPickerView(coordinate: Binding(
                     get: { site.location.coordinate },
@@ -81,6 +97,31 @@ struct DiverSiteEditor: View {
                 ))
             }
             .task(id: droppedPin) { await fillFromPin() }
+        }
+    }
+
+    private var hasChanges: Bool { site != original || assigned != originalAssigned }
+
+    /// The logbook dives at this site, and a way to assign more.
+    private var divesSection: some View {
+        Section {
+            let here = allDives.filter { assigned.contains($0.id) }
+            ForEach(here.prefix(5)) { dive in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(dive.displayTitle ?? String(localized: "Untitled dive"))
+                    Text(dive.startTime.formatted(date: .abbreviated, time: .omitted))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            if here.count > 5 {
+                Text("and \(here.count - 5) more").font(.caption).foregroundStyle(.secondary)
+            }
+            Button(here.isEmpty ? "Assign Dives" : "Change Dives", systemImage: "checklist") { choosingDives = true }
+                .disabled(allDives.isEmpty)
+        } header: {
+            Text("Dives Here")
+        } footer: {
+            Text("Assigned dives take this site's name, pin and place; their dive shop stays.")
         }
     }
 
@@ -127,6 +168,9 @@ struct DiverSiteEditor: View {
         do {
             site.name = site.name.trimmingCharacters(in: .whitespacesAndNewlines)
             try env.dives.saveDiverSite(site)
+            // Assigned dives, and edits to the site, carry onto the logbook.
+            let changed = MyDiveSites.applying(site, assigned: assigned, to: allDives)
+            if !changed.isEmpty { try env.dives.save(changed) }
             onSave?(site)
             dismiss()
         } catch {
@@ -170,4 +214,60 @@ struct SelectChip: View {
 #Preview("Not accepted") {
     DiverSiteEditor(site: DiverSite.samples[3])
         .environment(AppEnvironment.preview())
+}
+
+/// Pick logbook dives for a site: newest first, searchable, with ticks.
+struct AssignDivesSheet: View {
+    let dives: [DiveLog]
+    @Binding var assigned: Set<UUID>
+    let siteName: String
+    @Environment(\.dismiss) private var dismiss
+    @State private var query = ""
+
+    var body: some View {
+        NavigationStack {
+            List {
+                let shown = DiveSearch.filter(dives, query: query)
+                if shown.isEmpty {
+                    ContentUnavailableView.search(text: query)
+                }
+                ForEach(shown) { dive in
+                    Button {
+                        if assigned.contains(dive.id) { assigned.remove(dive.id) } else { assigned.insert(dive.id) }
+                    } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(dive.displayTitle ?? String(localized: "Untitled dive")).foregroundStyle(.primary)
+                                Text([dive.startTime.formatted(date: .abbreviated, time: .omitted), dive.location.siteName]
+                                        .filter { !$0.isEmpty }.joined(separator: " · "))
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: assigned.contains(dive.id) ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(assigned.contains(dive.id) ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
+                                .font(.title3)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(assigned.contains(dive.id) ? .isSelected : [])
+                }
+            }
+            .searchable(text: $query, prompt: "Search your dives")
+            .navigationTitle(siteName.isEmpty ? String(localized: "Choose Dives") : siteName)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+        }
+    }
+}
+
+#Preview("Assign dives") {
+    AssignDivesSheet(dives: SampleDives.all, assigned: .constant([SampleDives.all[0].id]), siteName: "Sample Wall (placeholder)")
+}
+
+#Preview("Assign dives, empty, dark") {
+    AssignDivesSheet(dives: [], assigned: .constant([]), siteName: "")
+        .preferredColorScheme(.dark)
 }

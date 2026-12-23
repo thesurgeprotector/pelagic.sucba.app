@@ -28,6 +28,7 @@ struct LogbookView: View {
     /// follow it (the search bar's fade) without redrawing the rest.
     @State private var pull = PanelPull()
     @State private var statusBarInset: CGFloat = 0
+    @Environment(\.displayScale) private var displayScale
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -177,6 +178,13 @@ struct LogbookView: View {
                         .modifier(PanelReveal(base: Self.panelTop(stop, height: height), pull: pull, height: height, effect: .lift(Self.searchSlot)))
                 }
                 .padding(.top, status)
+            }
+            // Each dive's site picture is made ahead of time, newest first,
+            // so a dive page shows its place the moment it opens.
+            .task(id: dives.count) {
+                try? await Task.sleep(for: .seconds(1.5))
+                let pins = dives.compactMap(\.location.coordinate)
+                await HeroSnapshotCache.shared.prefetch(pins, size: CGSize(width: proxy.size.width, height: DiveHero.height), scale: displayScale)
             }
         }
         .ignoresSafeArea(.container, edges: .top)
@@ -364,6 +372,12 @@ struct DivePanel<Header: View, Content: View>: View {
                 .shadow(color: .black.opacity(0.15), radius: 14, y: -1)
         }
         .modifier(PanelOffset(pull: pull, base: top(stop), lowest: top(.peek)))
+        // Stops set elsewhere (a tapped site, pulling the list past its top)
+        // arrive inside their own animation; carry them into the pull.
+        .onChange(of: stop) { _, new in
+            if pull.base != top(new) { withAnimation(LogbookView.settle) { pull.base = top(new) } }
+        }
+        .onChange(of: height) { pull.base = top(stop) }
     }
 
     private var dragGesture: some Gesture {
@@ -386,8 +400,13 @@ struct DivePanel<Header: View, Content: View>: View {
                 let distance = top(next) - here
                 let relative = abs(distance) > 1 ? velocity / distance : 0
                 settling = true
-                withAnimation(.interpolatingSpring(duration: 0.6, bounce: 0, initialVelocity: max(-20, min(20, relative)))) {
+                // No bounce at all: the throw's speed is handed over only
+                // partly, so the sheet can't overshoot its stop and spring
+                // back (Serge, 2026-12-23: still too bouncy).
+                let spring: Animation = .interpolatingSpring(duration: 0.65, bounce: 0, initialVelocity: max(-5, min(5, relative)))
+                withAnimation(spring) {
                     stop = next
+                    pull.base = top(next)
                     pull.y = 0
                 } completion: {
                     settling = false
@@ -399,7 +418,7 @@ struct DivePanel<Header: View, Content: View>: View {
 
 /// Something that follows the sheet's position frame by frame, finger or
 /// spring: animatable on the stop, reading the live pull itself.
-struct PanelReveal: ViewModifier, Animatable {
+struct PanelReveal: ViewModifier {
     enum Effect {
         /// Fades in from half (none) to full (all there).
         case fade
@@ -414,13 +433,8 @@ struct PanelReveal: ViewModifier, Animatable {
     let height: CGFloat
     let effect: Effect
 
-    nonisolated var animatableData: CGFloat {
-        get { base }
-        set { base = newValue }
-    }
-
     func body(content: Content) -> some View {
-        let y = base + pull.y
+        let y = (pull.base ?? base) + pull.y
         let half = LogbookView.panelTop(.half, height: height)
         let shown = min(1, max(0, 1 - y / half))
         switch effect {
@@ -442,6 +456,11 @@ struct PanelReveal: ViewModifier, Animatable {
 @MainActor @Observable
 final class PanelPull {
     var y: CGFloat = 0
+    /// The stop's top edge, kept here beside the pull so a release changes
+    /// both in one update. Split across two updates (the stop in the view,
+    /// the pull here), the sheet first sprang back toward the old stop and
+    /// then turned for the new one: the bounce on release (2026-12-23).
+    var base: CGFloat?
 }
 
 /// Moves the sheet: its stop plus the finger's pull, resisting like a
@@ -452,7 +471,7 @@ private struct PanelOffset: ViewModifier {
     let lowest: CGFloat
 
     func body(content: Content) -> some View {
-        let raw = base + pull.y
+        let raw = (pull.base ?? base) + pull.y
         let y = raw < 0 ? raw / 3 : (raw > lowest && base <= lowest ? lowest + (raw - lowest) / 3 : raw)
         content.offset(y: y)
     }
