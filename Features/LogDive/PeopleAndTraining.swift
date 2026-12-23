@@ -115,9 +115,9 @@ struct PeopleFields: View {
 
     private var numberTitle: LocalizedStringKey {
         if let agency = people.guideAgency, agency != .other {
-            return "\(agency.shortName) instructor number"
+            return "\(agency.shortName) number"
         }
-        return "Instructor number"
+        return "Pro number"
     }
 
     /// Typing or picking a guide fills their center, agency and number from past dives.
