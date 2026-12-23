@@ -141,8 +141,10 @@ struct SpeciesPickerSheet: View {
     }
 
     private func row(_ profile: SpeciesProfile, count: Int?, likelihood: Likelihood?, inRangeOnly: Bool = false) -> some View {
+        // Tapping the row opens the species, with "Add to Dive"; the +
+        // adds it straight away (Serge, 2026-12-23: look before adding).
         HStack(spacing: 12) {
-            Button { pick(profile) } label: {
+            NavigationLink(value: profile) {
                 HStack(spacing: 12) {
                     SpeciesThumbnail(profile: profile, systemImage: category.systemImage)
                     VStack(alignment: .leading, spacing: 3) {
@@ -158,18 +160,18 @@ struct SpeciesPickerSheet: View {
                         }
                     }
                     Spacer(minLength: 0)
-                    Image(systemName: alreadyLogged.contains(profile.id) ? "checkmark.circle.fill" : "plus.circle.fill")
-                        .font(.title2)
-                        .foregroundStyle(.tint)
                 }
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.borderless)
-            NavigationLink(value: profile) {
-                Image(systemName: "info.circle").foregroundStyle(.secondary)
+            .accessibilityHint(Text("Shows the species"))
+            Button { pick(profile) } label: {
+                Image(systemName: alreadyLogged.contains(profile.id) ? "checkmark.circle.fill" : "plus.circle.fill")
+                    .font(.title2)
+                    .foregroundStyle(.tint)
             }
+            .buttonStyle(.borderless)
             .fixedSize()
-            .accessibilityLabel(Text("About \(profile.commonName)"))
+            .accessibilityLabel(Text("Add \(profile.commonName)"))
         }
     }
 
