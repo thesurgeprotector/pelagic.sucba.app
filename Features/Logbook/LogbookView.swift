@@ -394,12 +394,10 @@ struct DivePanel<Header: View, Content: View>: View {
                 let distance = top(next) - here
                 let relative = abs(distance) > 1 ? velocity / distance : 0
                 settling = true
-                // A fast throw down lands with one soft bounce, a little
-                // slower (Serge, 2026-12-23: it rattled at the bottom).
-                let downward = next == .peek && velocity > 1_200
-                let spring: Animation = downward
-                    ? .interpolatingSpring(duration: 0.75, bounce: 0.12, initialVelocity: max(-6, min(6, relative)))
-                    : .interpolatingSpring(duration: 0.6, bounce: 0, initialVelocity: max(-12, min(12, relative)))
+                // No bounce at all: the throw's speed is handed over only
+                // partly, so the sheet can't overshoot its stop and spring
+                // back (Serge, 2026-12-23: still too bouncy).
+                let spring: Animation = .interpolatingSpring(duration: 0.65, bounce: 0, initialVelocity: max(-3, min(3, relative)))
                 withAnimation(spring) {
                     stop = next
                     pull.y = 0
