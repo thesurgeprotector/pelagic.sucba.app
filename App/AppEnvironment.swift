@@ -29,11 +29,14 @@ final class AppEnvironment {
     let conditions: ConditionsService
     /// Puts dives in their place's time zone.
     let timeZones: PlaceTimeZoneService
+    /// Reads dives from dive computers over Bluetooth. Nil until the app has
+    /// a connector; the Connect screen then points to file import.
+    let diveComputers: (any DiveComputerConnector)?
     /// Set when the on-disk store could not open and dives are kept in
     /// memory for this session. The logbook shows an error state.
     let storageError: (any Error)?
 
-    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), storageError: (any Error)? = nil) {
+    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, storageError: (any Error)? = nil) {
         self.entitlements = entitlements
         self.backend = backend
         self.dives = dives
@@ -42,6 +45,7 @@ final class AppEnvironment {
         self.diver = diver
         self.auth = auth ?? AuthService(provider: nil)
         self.sync = sync ?? SyncEngine(dives: dives, diver: diver, photos: photos, stateURL: nil, makeRemote: nil)
+        self.diveComputers = diveComputers
         self.storageError = storageError
         let conditions = ConditionsService(provider: conditionsProvider, store: dives)
         self.conditions = conditions
@@ -61,6 +65,15 @@ final class AppEnvironment {
             timeZones.divesSaved(waiting)
             conditions?.divesSaved(saved.filter { !timeZones.needsCheck($0) })
         }
+    }
+
+    /// Saves dives from a file or a dive computer, tagged like any new dive.
+    func saveImported(_ imported: [DiveLog]) throws {
+        var logged = imported
+        if preferences.logAutomation.sunTags {
+            logged = logged.map { SunTags.applying(to: $0, previous: nil) }
+        }
+        try dives.save(logged)
     }
 
     /// Restores the saved sign-in. Sync follows `auth.account` (see `PelagicApp`).

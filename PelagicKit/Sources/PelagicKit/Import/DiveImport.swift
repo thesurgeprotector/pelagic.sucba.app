@@ -86,22 +86,40 @@ public enum DiveImport {
 /// Finds imported dives that are already in the log, so importing the same
 /// file twice doesn't double up.
 ///
-/// Two dives match when the dive computer fingerprint matches, or when they
+/// Two dives match when their dive computer fingerprints match, or when they
 /// start within 2 minutes of each other and (when both are known) their max
 /// depths are within 1 m.
+///
+/// Different fingerprints rule a match out only between two downloads from
+/// the same computer: each file format writes its own kind of fingerprint,
+/// so the same dive can carry two.
+///
+/// Starts are compared as moments and, when either dive only has clock time
+/// (zone "UTC"), also by the clock. A dive already moved to its place's time
+/// zone (`DiveTimeZone`) must still match its copy fresh from the computer.
 public enum ImportDeduplication {
     public static let startTolerance: TimeInterval = 120
     public static let depthTolerance = 1.0
 
     public static func isDuplicate(_ a: DiveLog, _ b: DiveLog) -> Bool {
         if let fa = a.source.computer?.fingerprint, let fb = b.source.computer?.fingerprint, !fa.isEmpty {
-            return fa == fb
+            if fa == fb { return true }
+            if case .diveComputer(let ca) = a.source, case .diveComputer(let cb) = b.source,
+               let serial = ca.serialNumber, serial == cb.serialNumber { return false }
         }
-        guard abs(a.startTime.timeIntervalSince(b.startTime)) <= startTolerance else { return false }
+        guard startTogether(a, b) else { return false }
         if let da = a.details.maxDepthMeters, let db = b.details.maxDepthMeters {
             return abs(da - db) <= depthTolerance
         }
         return true
+    }
+
+    static func startTogether(_ a: DiveLog, _ b: DiveLog) -> Bool {
+        if abs(a.startTime.timeIntervalSince(b.startTime)) <= startTolerance { return true }
+        guard let za = a.timeZoneIdentifier, let zb = b.timeZoneIdentifier, za == "UTC" || zb == "UTC",
+              let from = TimeZone(identifier: za), let to = TimeZone(identifier: zb) else { return false }
+        let clock = DiveTimeZone.sameClockTime(a.startTime, from: from, to: to)
+        return abs(clock.timeIntervalSince(b.startTime)) <= startTolerance
     }
 
     /// Splits imported dives into new ones and ones already logged.
