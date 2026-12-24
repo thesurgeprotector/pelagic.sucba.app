@@ -1,0 +1,1180 @@
+{
+"pulled": "2026-12-23",
+"sites": {
+"-28.611,153.629": {
+"i": {
+"Zostera muelleri": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+]
+]
+},
+"o": {}
+},
+"-45.317,166.983": {
+"i": {},
+"o": {
+"Zostera muelleri": [
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"21.201,-86.725": {
+"i": {
+"Zostera noltii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"28.923,-13.649": {
+"i": {
+"Zostera noltii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+},
+"o": {}
+},
+"29.035,-118.293": {
+"i": {
+"Phyllospadix scouleri": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Phyllospadix torreyi": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"33.39,-118.42": {
+"i": {
+"Phyllospadix scouleri": [
+[
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Phyllospadix torreyi": [
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+2,
+1,
+0
+],
+[
+2,
+0,
+2,
+1,
+0,
+2,
+2,
+1,
+0,
+0,
+0,
+0
+]
+],
+"Zostera marina": [
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Phyllospadix torreyi": [
+0,
+1,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"33.564,-118.118": {
+"i": {
+"Phyllospadix torreyi": [
+[
+4,
+2,
+3,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+],
+[
+1,
+0,
+0,
+5,
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+2
+]
+],
+"Zostera marina": [
+[
+2,
+4,
+1,
+3,
+1,
+2,
+5,
+6,
+5,
+2,
+4,
+4
+],
+[
+4,
+1,
+0,
+0,
+2,
+1,
+4,
+1,
+1,
+0,
+3,
+1
+]
+]
+},
+"o": {}
+},
+"34.607,-76.314": {
+"i": {},
+"o": {
+"Zostera marina": [
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"36.519,-121.939": {
+"i": {
+"Phyllospadix scouleri": [
+[
+16,
+17,
+5,
+34,
+11,
+21,
+12,
+2,
+6,
+11,
+7,
+6
+],
+[
+21,
+20,
+16,
+34,
+15,
+25,
+15,
+6,
+8,
+9,
+7,
+17
+]
+],
+"Phyllospadix torreyi": [
+[
+10,
+9,
+7,
+15,
+6,
+4,
+4,
+3,
+8,
+6,
+9,
+17
+],
+[
+13,
+12,
+17,
+12,
+11,
+9,
+3,
+4,
+6,
+10,
+10,
+11
+]
+],
+"Zostera marina": [
+[
+3,
+1,
+5,
+2,
+3,
+0,
+2,
+5,
+7,
+1,
+4,
+6
+],
+[
+0,
+1,
+2,
+1,
+2,
+3,
+0,
+0,
+2,
+4,
+2,
+1
+]
+]
+},
+"o": {
+"Phyllospadix scouleri": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+4
+],
+"Phyllospadix torreyi": [
+1,
+0,
+3,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+2,
+1
+],
+"Zostera marina": [
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"47.588,-52.968": {
+"i": {
+"Zostera marina": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"48.899,-125.274": {
+"i": {
+"Phyllospadix scouleri": [
+[
+1,
+2,
+0,
+1,
+1,
+2,
+3,
+1,
+0,
+0,
+0,
+0
+],
+[
+2,
+4,
+6,
+8,
+19,
+7,
+22,
+14,
+2,
+0,
+3,
+0
+]
+],
+"Phyllospadix torreyi": [
+[
+0,
+0,
+0,
+0,
+3,
+1,
+0,
+2,
+1,
+0,
+0,
+0
+],
+[
+0,
+3,
+2,
+0,
+7,
+6,
+2,
+2,
+1,
+3,
+1,
+0
+]
+],
+"Zostera japonica": [
+[
+0,
+0,
+0,
+0,
+1,
+1,
+0,
+3,
+1,
+0,
+0,
+0
+],
+[
+1,
+0,
+0,
+0,
+0,
+3,
+1,
+1,
+2,
+0,
+0,
+0
+]
+],
+"Zostera marina": [
+[
+0,
+3,
+2,
+2,
+4,
+20,
+14,
+7,
+2,
+0,
+1,
+0
+],
+[
+1,
+3,
+3,
+1,
+3,
+7,
+8,
+2,
+6,
+2,
+1,
+0
+]
+]
+},
+"o": {
+"Zostera marina": [
+0,
+0,
+4,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"50.118,-5.478": {
+"i": {
+"Zostera marina": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Zostera marina": [
+3,
+0,
+4,
+2,
+2,
+3,
+6,
+4,
+2,
+1,
+0,
+2
+]
+}
+},
+"50.842,-127.644": {
+"i": {
+"Phyllospadix scouleri": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0
+],
+[
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Phyllospadix torreyi": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Zostera marina": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+4,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"55.304,-7.591": {
+"i": {
+"Zostera marina": [
+[
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+5,
+0,
+0,
+3,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Zostera marina": [
+1,
+1,
+0,
+0,
+0,
+0,
+4,
+1,
+2,
+0,
+0,
+1
+]
+}
+},
+"58.887,-3.069": {
+"i": {
+"Zostera marina": [
+[
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Zostera marina": [
+4,
+2,
+4,
+2,
+9,
+6,
+55,
+17,
+20,
+3,
+5,
+0
+],
+"Zostera noltii": [
+0,
+0,
+0,
+4,
+1,
+0,
+2,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"58.894,-3.163": {
+"i": {
+"Zostera marina": [
+[
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Zostera marina": [
+2,
+2,
+1,
+2,
+9,
+4,
+31,
+12,
+9,
+2,
+3,
+0
+],
+"Zostera noltii": [
+0,
+0,
+0,
+4,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+}
+},
+"species": {
+"Phyllospadix scouleri": {
+"aphia": 374707,
+"authority": "W.J.Hooker, 1838",
+"common": "Scouler's Surfgrass",
+"extract": "Phyllospadix scouleri, or Scouler's surfgrass, is a flowering marine plant in the family Zosteraceae. It is native to the coastline of western North America from the Alaskan panhandle to Baja California.",
+"family": "Zosteraceae",
+"grid": "9q89 9q98 c166 9qb6 9q36 c286 c0x5 c0w5 c194 9mu4 9pz4 9pr4 9mg4 c134 9px4 9pp4 9q63 c1h3 9nz3 9mt3 9ky3 9s32 9s22 9q52 c0p2 c141 bfp1 9q41 qqg0 c1k0 c0r0 9m50",
+"inat": 78561,
+"iucn": "least concern",
+"obis_aphia": 374707,
+"obs": 445,
+"order": "Alismatales",
+"photos": [],
+"precision": 3,
+"sites": 5,
+"status": "accepted",
+"synonyms": [
+"Phyllospadix ruprechtii"
+],
+"valid": "Phyllospadix scouleri",
+"wikidata": "Q7189358",
+"wikipedia": "Phyllospadix_scouleri",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Phyllospadix scouleri"
+},
+"Phyllospadix torreyi": {
+"aphia": 374709,
+"authority": "S.Watson, 1879",
+"common": "Torrey's Surfgrass",
+"extract": "Phyllospadix torreyi, Torrey's surfgrass, is a plant species found along the Pacific Coasts of British Columbia, Washington, Oregon, California and Baja California. It grows in salt marshes in the intertidal zones.",
+"family": "Zosteraceae",
+"grid": "9mu9 9q97 9q87 9q57 9mg6 9q46 9qb6 9q35 9pz5 9q65 9mt4 c0p4 9pr4 c0x4 9pp4 c0w3 9ms3 9ky3 9mm3 c282 c1h2 9px2 c131 c191 9nz1 c220 c1j0 c160 c0r0 9s30 9mn0 9kx0",
+"inat": 78562,
+"iucn": "least concern",
+"obis_aphia": 374709,
+"obs": 290,
+"order": "Alismatales",
+"photos": [],
+"precision": 3,
+"sites": 6,
+"status": "accepted",
+"synonyms": [],
+"valid": "Phyllospadix torreyi",
+"wikidata": "Q15562221",
+"wikipedia": "Phyllospadix_torreyi",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Phyllospadix torreyi"
+},
+"Zostera japonica": {
+"aphia": 495080,
+"authority": "Ascherson & Graebner, 1907",
+"common": "Japanese Eelgrass",
+"extract": "Zostera japonica is a species of aquatic plant in the Zosteraceae family.\nIt is referred to by the common names dwarf eelgrass or Japanese eelgrass, and is native to the seacoast of eastern Asia from Russia to Vietnam, and introduced to the western coast of North America. It is found in the intertidal zone and the shallow subtidal, and grows on sandy, muddy and silty substrates.",
+"family": "Zosteraceae",
+"grid": "xpx9 xn79 wu28 c288 wyn7 c0z6 c0r5 wsm5 wsk4 c0w3 c223 c0p3 9pz3 c0y2 wsj2 9mu2 wec2 c2b2 c0x2 9px2 xpk1 xn91 wzw1 wzt1 wy51 wy41 xn10 wwm0 w7s0 c230",
+"inat": 79558,
+"iucn": "least concern",
+"obis_aphia": 495080,
+"obs": 14,
+"order": "Alismatales",
+"photos": [],
+"precision": 3,
+"sites": 1,
+"status": "accepted",
+"synonyms": [
+"Nanozostera americana",
+"Nanozostera japonica",
+"Zostera americana",
+"Zostera americana",
+"Zostera japonica",
+"Zostera japonica subsp. austroasiatica"
+],
+"valid": "Zostera japonica",
+"wikidata": "Q5784515",
+"wikipedia": "Zostera_japonica",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Zostera japonica"
+},
+"Zostera marina": {
+"aphia": 495077,
+"authority": "Linnaeus, 1753",
+"common": "Eelgrass",
+"extract": "Zostera marina is a flowering vascular plant species as one of many kinds of seagrass, with this species known primarily by the English name of common eelgrass or eelgrass, with seawrack much less used, and refers to the plant after breaking loose from the submerged wetland soil, and drifting free with ocean current and waves to a coast seashore. It is a saline soft-sediment submerged plant native to marine environments on the coastlines of northern latitudes from subtropical to subpolar regions of North America and Eurasia.",
+"family": "Zosteraceae",
+"grid": "gb9 gc8 u68 fb8 u38 xn8 wy8 xp8 gf7 f87 u16 wv6 sx6 ud6 dr6 f25 u45 ez5 c25 bd5 c15 c04 9q4 dx3 u83 dq3 ey3 9m3 u53 sp3 sy2 sr2 bf2 9s2 ub2 u72 sw2 u22 g92 9p2 sz2 sn1 b31 ww1 us1 uk1 g71 9k1 xj0 td0 f90 eh0 dh0 9u0 9n0",
+"inat": 52614,
+"iucn": "least concern",
+"obis_aphia": 495077,
+"obs": 237,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 10,
+"status": "accepted",
+"synonyms": [
+"Zostera angustifolia",
+"Zostera hornemanniana",
+"Zostera marina",
+"Zostera marina var. angustifolia"
+],
+"valid": "Zostera marina",
+"wikidata": "Q21128",
+"wikipedia": "Zostera_marina",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Zostera marina"
+},
+"Zostera muelleri": {
+"aphia": 495081,
+"authority": "Irmisch ex Ascherson, 1867",
+"common": "Dwarf Grass-wrack",
+"extract": "Zostera muelleri  is a southern hemisphere temperate species of seagrass native to the seacoasts of South Australia, Victoria and Tasmania and New Zealand. Today, Zostera muelleri can be found in regions of Australia, New Zealand, and Papua New Guinea, as well as areas of the eastern Indian Ocean, and the southwest and western central Pacific Ocean. Zostera muelleri is a marine angiosperm, and is commonly referred to as eelgrass or garweed. It is a fast growing and readily colonizing species that serves as a feeding ground for wading birds and aquatic animals, and a breeding ground for juvenile fish and shrimp species.",
+"family": "Zosteraceae",
+"grid": "r7j9 r7h7 rce6 rbe6 r7k5 rck5 rbf5 r3g5 r1p5 r1n4 r7s4 rbv4 rc54 rcm4 r7g4 rb64 pxx3 rbs3 r233 pzc3 rk43 rcn3 r223 r1f3 rmh2 rcs2 rb42 rk32 r332 r1r2 rd32 r3d2 r302 rcj2 rb72 r6v2 rcg1 rbt1 qd61 rjr1 rch1 rb31 r7e1 r651 r2c1 r291 r0x1 pxz1 pxy1 rbu0 rbg0 rbd0 r360 r1q0 r1j0 r1h0 r1e0 r1d0 qf70 pz10",
+"inat": 353619,
+"iucn": "least concern",
+"obis_aphia": 495081,
+"obs": 3,
+"order": "Alismatales",
+"photos": [],
+"precision": 3,
+"sites": 1,
+"status": "accepted",
+"synonyms": [
+"Nanozostera muelleri",
+"Zostera muelleri"
+],
+"valid": "Zostera muelleri",
+"wikidata": "Q15612717",
+"wikipedia": "Zostera_muelleri",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Zostera muelleri"
+},
+"Zostera noltii": {
+"aphia": 145796,
+"authority": "Hornemann, 1832",
+"common": "dwarf eelgrass",
+"extract": "Zostera noltii is a species of seagrass known by the common name dwarf eelgrass. It is found in shallow coastal waters in north western Europe, the Mediterranean Sea, Black Sea, Caspian Sea and Aral Sea and on islands in the Atlantic off the coast of northwest Africa. It is an important part of the intertidal and shallow subtidal ecosystems of estuaries, bays and lagoons.",
+"family": "Zosteraceae",
+"grid": "gb9 gc9 ez8 u17 gf7 r36 sp5 sx5 ey5 r65 ee5 u84 sn3 u23 sz3 ub3 r23 qm1 ev1 es1 u61 u31 qk1 q61 q31 sr1 qd1 et1 dh1 ue0 u40 rc0 r10 ed0",
+"inat": 1613714,
+"iucn": "least concern",
+"obis_aphia": 145796,
+"obs": 6,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 2,
+"status": "misspelling - incorrect original spelling",
+"synonyms": [
+"Nanozostera noltei",
+"Nanozostera noltii",
+"Zostera nana",
+"Zostera noltii"
+],
+"valid": "Zostera noltei",
+"wikidata": "Q3576134",
+"wikipedia": "Zostera_noltii",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Zostera noltii"
+}
+}
+}

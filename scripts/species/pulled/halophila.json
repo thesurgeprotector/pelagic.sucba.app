@@ -1,0 +1,2552 @@
+{
+"pulled": "2026-12-23",
+"sites": {
+"-0.507,130.737": {
+"i": {
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"-14.664,145.664": {
+"i": {},
+"o": {
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+]
+}
+},
+"-14.93,145.675": {
+"i": {},
+"o": {
+"Halophila decipiens": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+1,
+0
+],
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+6,
+0,
+0
+]
+}
+},
+"-17.535,-149.835": {
+"i": {
+"Halophila decipiens": [
+[
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+5,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+1,
+2,
+0
+]
+],
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila decipiens": [
+0,
+0,
+0,
+2,
+0,
+0,
+4,
+0,
+6,
+0,
+0,
+0
+]
+}
+},
+"-19.307,147.625": {
+"i": {},
+"o": {
+"Halophila decipiens": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+10,
+0
+],
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+6,
+0
+]
+}
+},
+"-21.817,114.192": {
+"i": {},
+"o": {
+"Halophila ovalis": [
+0,
+20,
+6,
+0,
+10,
+1,
+0,
+20,
+0,
+0,
+19,
+0
+]
+}
+},
+"-22.562,113.81": {
+"i": {},
+"o": {
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"-23.856,35.533": {
+"i": {
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"-23.865,35.383": {
+"i": {
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"-5.7,124.0": {
+"i": {},
+"o": {
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+4
+]
+}
+},
+"-5.819,39.384": {
+"i": {
+"Halophila stipulacea": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"-8.274,115.593": {
+"i": {
+"Halophila ovalis": [
+[
+1,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+2,
+1,
+0,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+1,
+0
+]
+]
+},
+"o": {}
+},
+"-8.429,119.563": {
+"i": {
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+]
+]
+},
+"o": {
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+12,
+0,
+0,
+0
+]
+}
+},
+"-8.537,119.614": {
+"i": {
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+]
+]
+},
+"o": {
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+4,
+12,
+0,
+0,
+0
+]
+}
+},
+"1.45,125.222": {
+"i": {
+"Halophila minor": [
+[
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Halophila ovalis": [
+[
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+0
+]
+]
+},
+"o": {
+"Halophila minor": [
+1,
+0,
+16,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Halophila ovalis": [
+0,
+0,
+4,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"1.614,124.759": {
+"i": {
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+1,
+1,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila ovalis": [
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+5,
+0,
+0,
+0
+]
+}
+},
+"12.052,-68.272": {
+"i": {
+"Halophila stipulacea": [
+[
+1,
+3,
+2,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila stipulacea": [
+0,
+0,
+6,
+0,
+4,
+0,
+4,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"12.053,-61.759": {
+"i": {
+"Halophila stipulacea": [
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"12.069,-68.862": {
+"i": {
+"Halophila stipulacea": [
+[
+0,
+1,
+0,
+7,
+0,
+0,
+1,
+3,
+0,
+0,
+0,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila stipulacea": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0
+]
+}
+},
+"12.083,-68.283": {
+"i": {
+"Halophila stipulacea": [
+[
+1,
+3,
+2,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila stipulacea": [
+0,
+0,
+6,
+0,
+4,
+0,
+4,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"12.104,-68.29": {
+"i": {
+"Halophila stipulacea": [
+[
+1,
+3,
+2,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila stipulacea": [
+0,
+0,
+6,
+0,
+4,
+0,
+4,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"12.172,-68.294": {
+"i": {
+"Halophila stipulacea": [
+[
+1,
+3,
+2,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila stipulacea": [
+0,
+0,
+6,
+0,
+4,
+0,
+4,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"13.18,-59.642": {
+"i": {
+"Halophila decipiens": [
+[
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"13.5,120.954": {
+"i": {
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+1,
+0,
+0
+]
+}
+},
+"13.55,121.083": {
+"i": {
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+1,
+0,
+0
+]
+}
+},
+"15.417,-61.333": {
+"i": {
+"Halophila stipulacea": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"17.495,-62.974": {
+"i": {
+"Halophila decipiens": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Halophila stipulacea": [
+[
+1,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila stipulacea": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0
+]
+}
+},
+"17.632,-63.237": {
+"i": {
+"Halophila stipulacea": [
+[
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+]
+},
+"o": {}
+},
+"17.732,-64.748": {
+"i": {},
+"o": {
+"Halophila decipiens": [
+1,
+1,
+3,
+0,
+0,
+0,
+0,
+3,
+0,
+7,
+0,
+0
+],
+"Halophila stipulacea": [
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"18.369,-64.535": {
+"i": {
+"Halophila stipulacea": [
+[
+1,
+1,
+2,
+1,
+1,
+2,
+9,
+2,
+0,
+0,
+0,
+0
+],
+[
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila decipiens": [
+0,
+0,
+0,
+0,
+0,
+0,
+20,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"19.702,-80.08": {
+"i": {
+"Halophila engelmannii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"2.086,118.399": {
+"i": {},
+"o": {
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+3,
+0,
+0
+]
+}
+},
+"20.817,-78.917": {
+"i": {
+"Halophila decipiens": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"21.275,-157.831": {
+"i": {
+"Halophila decipiens": [
+[
+2,
+2,
+7,
+1,
+0,
+3,
+0,
+1,
+1,
+0,
+2,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+],
+"Halophila hawaiiana": [
+[
+0,
+0,
+1,
+1,
+2,
+0,
+0,
+0,
+1,
+0,
+0,
+2
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila hawaiiana": [
+0,
+0,
+0,
+0,
+0,
+20,
+20,
+10,
+0,
+0,
+0,
+0
+]
+}
+},
+"25.067,-80.311": {
+"i": {
+"Halophila engelmannii": [
+[
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"25.12,-80.405": {
+"i": {
+"Halophila engelmannii": [
+[
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"25.309,34.861": {
+"i": {
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+0,
+0,
+1
+]
+],
+"Halophila stipulacea": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+],
+[
+1,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+1,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila decipiens": [
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+4,
+0,
+0
+],
+"Halophila minor": [
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+],
+"Halophila stipulacea": [
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+2,
+4,
+0
+]
+}
+},
+"26.479,-80.037": {
+"i": {
+"Halophila decipiens": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Halophila stipulacea": [
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"26.605,-78.402": {
+"i": {
+"Halophila stipulacea": [
+[
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"26.783,-80.045": {
+"i": {
+"Halophila decipiens": [
+[
+1,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+1,
+1,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+1,
+0,
+1,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Halophila stipulacea": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"27.725,34.259": {
+"i": {
+"Halophila stipulacea": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila stipulacea": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0
+]
+}
+},
+"27.769,34.21": {
+"i": {
+"Halophila stipulacea": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila stipulacea": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0
+]
+}
+},
+"27.993,34.46": {
+"i": {},
+"o": {
+"Halophila stipulacea": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"27.998,34.463": {
+"i": {},
+"o": {
+"Halophila stipulacea": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"28.009,34.473": {
+"i": {},
+"o": {
+"Halophila stipulacea": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"28.442,-16.495": {
+"i": {
+"Halophila decipiens": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"28.572,34.537": {
+"i": {
+"Halophila stipulacea": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+1,
+0,
+0
+],
+[
+2,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila stipulacea": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+4,
+0
+]
+}
+},
+"4.115,118.629": {
+"i": {
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila ovalis": [
+0,
+12,
+0,
+0,
+0,
+6,
+0,
+0,
+0,
+2,
+0,
+3
+]
+}
+},
+"5.133,72.95": {
+"i": {},
+"o": {
+"Halophila ovalis": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"7.187,134.368": {
+"i": {
+"Halophila ovalis": [
+[
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila ovalis": [
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"7.341,134.451": {
+"i": {
+"Halophila ovalis": [
+[
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halophila ovalis": [
+0,
+0,
+0,
+1,
+0,
+2,
+1,
+0,
+3,
+0,
+0,
+0
+]
+}
+},
+"9.2,123.27": {
+"i": {
+"Halophila minor": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+]
+],
+"Halophila ovalis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+1
+],
+[
+2,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+1,
+1
+]
+]
+},
+"o": {
+"Halophila ovalis": [
+1,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+]
+}
+}
+},
+"species": {
+"Halophila decipiens": {
+"aphia": 145713,
+"authority": "Ostenfeld, 1902",
+"common": "Caribbean Seagrass",
+"extract": "Halophila decipiens, commonly known as paddle grass, is a seagrass species found in tropical waters of the Atlantic Ocean, Indo-Pacific, and other parts of the world. It has oval-shaped leaves and grows in short patches on the seafloor that contain extensive root systems underneath. Although its distribution is well-known, its role in marine ecosystems and its modern implications remain understudied.",
+"family": "Hydrocharitaceae",
+"grid": "rk9 rh9 r79 rj8 de7 rn7 dh6 rs4 d14 9s4 7h4 d63 873 rm3 2s3 et3 9g3 w23 su3 wc2 re2 qs2 ws2 w92 tc2 qv2 w32 dj2 d72 w51 w41 qd1 dd1 xj1 wy1 we1 w71 sr1 qw1 qe1 q91 d51 9v1 9u1 9e1 w60 w10 rq0 rp0 r30 dt0 9f0 8e0 7n0 750 2u0",
+"inat": 163512,
+"iucn": "least concern",
+"obis_aphia": 145713,
+"obs": 42,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 8,
+"status": "accepted",
+"synonyms": [
+"Halophila decipiens var. pubescens"
+],
+"valid": "Halophila decipiens",
+"wikidata": "Q5643436",
+"wikipedia": "Halophila_decipiens",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Halophila decipiens"
+},
+"Halophila engelmannii": {
+"aphia": 374722,
+"authority": "Ascherson, 1875",
+"common": "Engelmann's Seagrass",
+"extract": "Halophila engelmannii is a species of seagrass in the Hydrocharitaceae family. It is referred to by the common names star grass and Engelmann's seagrass and grows underwater on shallow sandy or muddy sea floors. It is native to the Bahamas, the Cayman Islands, Costa Rica, Cuba, the Gulf Coast of the United States, the Gulf Coast of Mexico, Puerto Rico, and Trinidad and Tobago.",
+"family": "Hydrocharitaceae",
+"grid": "djn9 9gf9 9uf8 dhy7 dhw5 dhv5 dj74 dj64 dht4 djj3 dhu3 dhj3 d5c3 9vn3 9gm3 djk0 dhx0 dhm0 dh00 d6e0 9vm0 9vh0 9ug0 9ue0 9gj0",
+"inat": 163513,
+"iucn": null,
+"obis_aphia": 374722,
+"obs": 3,
+"order": "Alismatales",
+"photos": [],
+"precision": 3,
+"sites": 3,
+"status": "accepted",
+"synonyms": [],
+"valid": "Halophila engelmannii",
+"wikidata": "Q5643432",
+"wikipedia": "Halophila_engelmannii",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Halophila engelmannii"
+},
+"Halophila hawaiiana": {
+"aphia": 374723,
+"authority": "Doty & B.C.Stone, 1966",
+"common": "Hawaiian Seagrass",
+"family": "Hydrocharitaceae",
+"grid": "87z9 8e82 8j10 8hf0",
+"inat": 163514,
+"iucn": "vulnerable",
+"obis_aphia": 374723,
+"obs": 7,
+"order": "Alismatales",
+"photos": [],
+"precision": 3,
+"sites": 1,
+"status": "accepted",
+"synonyms": [
+"Halophila ovalis subsp. hawaiiana"
+],
+"valid": "Halophila hawaiiana",
+"wikidata": "Q15574700",
+"wikipedia_url": null
+},
+"Halophila minor": {
+"aphia": 208926,
+"authority": "(Zollinger) Hartog, 1957",
+"common": null,
+"family": "Hydrocharitaceae",
+"grid": "rk9 rj9 wb6 r76 rn5 wc5 rh4 w64 w24 kz4 x44 w84 w33 w92 w11 su1 rs1 qw1 ku1 x30 ws0 rq0 rp0 mj0",
+"inat": 427781,
+"iucn": "least concern",
+"obis_aphia": 208926,
+"obs": 2,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 2,
+"status": "accepted",
+"synonyms": [
+"Halophila ovalis var. minor",
+"Lemnopsis minor"
+],
+"valid": "Halophila minor",
+"wikidata": "Q10958439",
+"wikipedia_url": null
+},
+"Halophila ovalis": {
+"aphia": 208930,
+"authority": "(R.Brown) J.D.Hooker, 1858",
+"common": "Sea Wrack",
+"extract": "Halophila ovalis, commonly known as paddle weed, spoon grass or dugong grass, is a seagrass in the family Hydrocharitaceae. It is a small herbaceous plant that naturally occurs in sea beds and other saltwater environments in the Indo-Pacific. It was introduced as isolated populations in Florida, Cuba and Antigua.",
+"family": "Hydrocharitaceae",
+"grid": "r79 rn9 rj9 rh9 rk8 wu7 w16 qs6 w26 w95 wb5 qw5 kz5 rs4 ws4 qy4 qx4 r34 w84 qv4 qd4 su4 wy4 wc4 qe3 qz3 wd3 we3 rp3 r63 tc3 th3 w63 te3 qr3 tg3 k93 rd3 ru3 rq3 rm3 w42 t92 t82 r12 re2 2j2 w32 mk2 w02 mj2 tf2 t72 rw2 qt2 qq2 ke2 tk1 q91 xj1 w71 sf1 rv1 kg1 dh1 wf1 w51 t41 sv1 sg1 r21 qp1 mp1 kd1 2h1 x40 wg0 st0 rt0 rr0 r40 mh0 ky0 9q0 2u0",
+"inat": 50371,
+"iucn": "least concern",
+"obis_aphia": 208930,
+"obs": 63,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 18,
+"status": "accepted",
+"synonyms": [
+"Caulinia ovalis",
+"Halophila madagascarensis",
+"Halophila ovalis var. ovata",
+"Halophila ovata"
+],
+"valid": "Halophila ovalis",
+"wikidata": "Q3024170",
+"wikipedia": "Halophila_ovalis",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Halophila ovalis"
+},
+"Halophila stipulacea": {
+"aphia": 145714,
+"authority": "(Forsskål) Ascherson, 1867",
+"common": "halophila seagrass",
+"extract": "Halophila stipulacea is a species of seagrass in the Hydrocharitaceae family. It is native to the Indian Ocean that spread into the Mediterranean after the opening of the Suez Canal. This seagrass is widespread through the Gulf of Aqaba. Recently it has arrived in the Caribbean where it is also spreading.",
+"family": "Hydrocharitaceae",
+"grid": "sw9 de8 dd8 su8 sq8 kz7 d67 sv5 ky5 th5 dh5 sr4 sp4 sn4 mk2 sg2 sf2 u21 mj1 dk1 d91 d71 d31 tc0 sz0 sm0 ke0",
+"inat": 131137,
+"iucn": "least concern",
+"obis_aphia": 145714,
+"obs": 101,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 18,
+"status": "accepted",
+"synonyms": [
+"Thalassia stipulacea",
+"Zostera bullata",
+"Zostera stipulacea"
+],
+"valid": "Halophila stipulacea",
+"wikidata": "Q3782768",
+"wikipedia": "Halophila_stipulacea",
+"wikipedia_url": "http://en.wikipedia.org/wiki/Halophila_stipulacea"
+}
+}
+}

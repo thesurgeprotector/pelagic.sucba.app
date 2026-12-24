@@ -1,0 +1,4315 @@
+{
+"pulled": "2026-12-23",
+"sites": {
+"-0.233,130.508": {
+"i": {},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+}
+},
+"-0.233,130.517": {
+"i": {},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+}
+},
+"-0.507,130.737": {
+"i": {
+"Cymodocea rotundata": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Cymodocea rotundata": [
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"-15.524,167.235": {
+"i": {},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"-18.4,178.133": {
+"i": {
+"Cymodocea rotundata": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"-18.651,-173.984": {
+"i": {
+"Halodule uninervis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"-21.817,114.192": {
+"i": {},
+"o": {
+"Halodule uninervis": [
+0,
+6,
+1,
+0,
+8,
+0,
+0,
+7,
+0,
+0,
+3,
+0
+]
+}
+},
+"-23.856,35.533": {
+"i": {
+"Thalassodendron ciliatum": [
+[
+0,
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halodule uninervis": [
+0,
+0,
+0,
+0,
+4,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Thalassodendron ciliatum": [
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"-23.865,35.383": {
+"i": {
+"Thalassodendron ciliatum": [
+[
+0,
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halodule uninervis": [
+0,
+0,
+0,
+0,
+4,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Thalassodendron ciliatum": [
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"-27.533,32.683": {
+"i": {
+"Thalassodendron leptocaule": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+1
+]
+]
+},
+"o": {}
+},
+"-5.7,124.0": {
+"i": {},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+4
+],
+"Halodule pinifolia": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+3
+],
+"Halodule uninervis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2
+],
+"Thalassodendron ciliatum": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2
+]
+}
+},
+"-5.819,39.384": {
+"i": {
+"Thalassodendron ciliatum": [
+[
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+3,
+0,
+0,
+0,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+]
+},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+38,
+0,
+0
+],
+"Halodule uninervis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+60,
+0,
+0
+],
+"Oceana serrulata": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0
+],
+"Thalassodendron ciliatum": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+16,
+0,
+0
+]
+}
+},
+"-8.429,119.563": {
+"i": {},
+"o": {
+"Halodule uninervis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+4,
+0,
+0,
+0
+],
+"Oceana serrulata": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+4,
+0,
+0,
+0
+]
+}
+},
+"-8.537,119.614": {
+"i": {
+"Cymodocea rotundata": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0
+],
+"Halodule uninervis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+4,
+0,
+0,
+0
+],
+"Oceana serrulata": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+4,
+0,
+0,
+0
+]
+}
+},
+"-9.43,46.362": {
+"i": {
+"Thalassodendron ciliatum": [
+[
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"1.45,125.222": {
+"i": {},
+"o": {
+"Cymodocea rotundata": [
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Oceana serrulata": [
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"1.614,124.759": {
+"i": {
+"Thalassodendron ciliatum": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Cymodocea rotundata": [
+8,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0
+],
+"Halodule uninervis": [
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Thalassodendron ciliatum": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+]
+}
+},
+"12.052,-68.272": {
+"i": {},
+"o": {
+"Halodule wrightii": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0
+],
+"Syringodium filiforme": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"12.053,-61.759": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"12.069,-68.862": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halodule wrightii": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0
+],
+"Syringodium filiforme": [
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"12.083,-68.283": {
+"i": {},
+"o": {
+"Halodule wrightii": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0
+],
+"Syringodium filiforme": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"12.104,-68.29": {
+"i": {},
+"o": {
+"Halodule wrightii": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0
+],
+"Syringodium filiforme": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"12.172,-68.294": {
+"i": {},
+"o": {
+"Halodule wrightii": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0
+],
+"Syringodium filiforme": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"13.5,120.954": {
+"i": {},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+1,
+0,
+0
+],
+"Halodule uninervis": [
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+1,
+0,
+0
+],
+"Oceana serrulata": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+]
+}
+},
+"13.55,121.083": {
+"i": {},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+1,
+0,
+0
+],
+"Halodule uninervis": [
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+1,
+0,
+0
+],
+"Oceana serrulata": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+]
+}
+},
+"16.1,-86.933": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"16.328,-86.579": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+],
+[
+2,
+0,
+1,
+0,
+0,
+0,
+0,
+2,
+1,
+0,
+0,
+1
+]
+]
+},
+"o": {}
+},
+"17.208,-87.536": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"17.316,-87.535": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"17.732,-64.748": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+1,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0
+],
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halodule wrightii": [
+6,
+0,
+23,
+8,
+0,
+0,
+0,
+1,
+0,
+27,
+3,
+0
+],
+"Syringodium filiforme": [
+31,
+26,
+130,
+36,
+0,
+0,
+0,
+21,
+0,
+254,
+37,
+0
+]
+}
+},
+"18.369,-64.535": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+1,
+0,
+0,
+0,
+6,
+1,
+0,
+0,
+0,
+0
+]
+],
+"Syringodium filiforme": [
+[
+3,
+2,
+2,
+0,
+1,
+0,
+5,
+1,
+0,
+0,
+0,
+0
+],
+[
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halodule wrightii": [
+0,
+0,
+0,
+0,
+0,
+0,
+6,
+0,
+0,
+0,
+0,
+0
+],
+"Syringodium filiforme": [
+0,
+0,
+0,
+0,
+0,
+0,
+61,
+2,
+0,
+0,
+0,
+0
+]
+}
+},
+"19.33,-81.24": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2
+]
+],
+"Syringodium filiforme": [
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+1,
+0,
+3,
+0,
+5
+]
+]
+},
+"o": {}
+},
+"19.362,-81.401": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2
+]
+],
+"Syringodium filiforme": [
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+1,
+0,
+1,
+0,
+4
+]
+]
+},
+"o": {}
+},
+"19.376,-81.305": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2
+]
+],
+"Syringodium filiforme": [
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+1,
+0,
+1,
+0,
+4
+]
+]
+},
+"o": {}
+},
+"19.694,-79.888": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+]
+},
+"o": {}
+},
+"19.702,-80.08": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+]
+},
+"o": {}
+},
+"2.086,118.399": {
+"i": {
+"Cymodocea rotundata": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+3,
+0,
+0
+],
+"Halodule uninervis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+]
+}
+},
+"20.247,-87.464": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"20.306,-87.026": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+2,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Syringodium filiforme": [
+4,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"20.325,-87.392": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0
+],
+[
+0,
+1,
+0,
+5,
+0,
+1,
+1,
+0,
+1,
+0,
+1,
+1
+]
+]
+},
+"o": {
+"Syringodium filiforme": [
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"20.344,-87.026": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+2,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Syringodium filiforme": [
+4,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"20.42,-86.92": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+2,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Syringodium filiforme": [
+4,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"20.513,-87.247": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+]
+],
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+5,
+0,
+1,
+0,
+1,
+0,
+0,
+1,
+2
+]
+]
+},
+"o": {
+"Syringodium filiforme": [
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"20.817,-78.917": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"21.201,-86.725": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+1,
+1,
+0,
+0,
+0,
+1
+]
+],
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+1,
+0,
+1,
+2,
+1,
+1,
+1,
+0
+],
+[
+3,
+1,
+4,
+5,
+1,
+0,
+3,
+1,
+0,
+10,
+4,
+10
+]
+]
+},
+"o": {
+"Syringodium filiforme": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+}
+},
+"21.506,-86.798": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"25.03,-77.405": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Syringodium filiforme": [
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2
+]
+}
+},
+"25.067,-80.311": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+1,
+1,
+2,
+1,
+3,
+2,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+1,
+8,
+1,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Syringodium filiforme": [
+[
+1,
+1,
+0,
+5,
+2,
+1,
+2,
+2,
+0,
+0,
+0,
+0
+],
+[
+2,
+1,
+0,
+2,
+1,
+0,
+5,
+2,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halodule wrightii": [
+0,
+0,
+0,
+0,
+131,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Syringodium filiforme": [
+0,
+0,
+0,
+0,
+12,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"25.1,-76.133": {
+"i": {},
+"o": {
+"Halodule wrightii": [
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Syringodium filiforme": [
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0
+]
+}
+},
+"25.12,-80.405": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+1,
+1,
+2,
+1,
+3,
+2,
+0,
+1,
+0,
+0
+],
+[
+0,
+0,
+1,
+8,
+1,
+0,
+1,
+1,
+0,
+1,
+0,
+0
+]
+],
+"Syringodium filiforme": [
+[
+1,
+1,
+0,
+5,
+3,
+1,
+2,
+2,
+0,
+0,
+0,
+0
+],
+[
+2,
+1,
+0,
+2,
+1,
+0,
+6,
+2,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halodule wrightii": [
+0,
+0,
+0,
+0,
+511,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Syringodium filiforme": [
+0,
+0,
+0,
+0,
+38,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"25.309,34.861": {
+"i": {
+"Cymodocea nodosa": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+]
+],
+"Halodule uninervis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+1,
+0
+]
+],
+"Oceana serrulata": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"26.173,127.238": {
+"i": {},
+"o": {
+"Halodule uninervis": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+6
+]
+}
+},
+"26.479,-80.037": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+2,
+2,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+]
+]
+},
+"o": {}
+},
+"26.605,-78.402": {
+"i": {
+"Syringodium filiforme": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"26.783,-80.045": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+1,
+1,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0
+],
+[
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+1,
+1,
+1,
+0,
+0
+]
+],
+"Syringodium filiforme": [
+[
+1,
+1,
+0,
+2,
+0,
+0,
+1,
+0,
+3,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+4,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"27.725,34.259": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Oceana serrulata": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+]
+]
+},
+"o": {
+"Thalassodendron ciliatum": [
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+1,
+0,
+0,
+0,
+0
+]
+}
+},
+"27.769,34.21": {
+"i": {
+"Halodule wrightii": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Oceana serrulata": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0
+]
+]
+},
+"o": {
+"Thalassodendron ciliatum": [
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+1,
+0,
+0,
+0,
+0
+]
+}
+},
+"27.993,34.46": {
+"i": {
+"Halodule uninervis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+]
+],
+"Thalassodendron ciliatum": [
+[
+0,
+0,
+2,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halodule pinifolia": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"27.998,34.463": {
+"i": {
+"Halodule uninervis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+]
+],
+"Thalassodendron ciliatum": [
+[
+0,
+0,
+2,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halodule pinifolia": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"28.009,34.473": {
+"i": {
+"Halodule uninervis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+]
+],
+"Thalassodendron ciliatum": [
+[
+0,
+0,
+2,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Halodule pinifolia": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"28.572,34.537": {
+"i": {
+"Cymodocea nodosa": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+]
+],
+"Oceana serrulata": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+3,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Oceana serrulata": [
+0,
+0,
+0,
+0,
+0,
+6,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Thalassodendron ciliatum": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0
+]
+}
+},
+"28.923,-13.649": {
+"i": {
+"Cymodocea nodosa": [
+[
+0,
+1,
+3,
+2,
+1,
+4,
+2,
+3,
+3,
+3,
+0,
+1
+],
+[
+0,
+0,
+0,
+0,
+1,
+1,
+1,
+1,
+0,
+1,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"3.559,72.923": {
+"i": {
+"Thalassodendron ciliatum": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Cymodocea rotundata": [
+12,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+],
+"Oceana serrulata": [
+4,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"34.607,-76.314": {
+"i": {},
+"o": {
+"Halodule wrightii": [
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"35.987,14.327": {
+"i": {
+"Cymodocea nodosa": [
+[
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Cymodocea nodosa": [
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0
+]
+}
+},
+"4.007,72.811": {
+"i": {},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2
+]
+}
+},
+"4.091,72.862": {
+"i": {},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0
+]
+}
+},
+"4.115,118.629": {
+"i": {
+"Cymodocea rotundata": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Halodule pinifolia": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Halodule uninervis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Oceana serrulata": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Cymodocea rotundata": [
+0,
+2,
+1,
+0,
+0,
+4,
+0,
+0,
+0,
+2,
+0,
+1
+],
+"Halodule pinifolia": [
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+2,
+0,
+0,
+0,
+1
+],
+"Halodule uninervis": [
+0,
+2,
+1,
+0,
+0,
+2,
+0,
+0,
+0,
+2,
+0,
+2
+]
+}
+},
+"43.038,16.268": {
+"i": {
+"Cymodocea nodosa": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Cymodocea nodosa": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+]
+}
+},
+"5.133,72.95": {
+"i": {},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+0,
+4,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Halodule pinifolia": [
+0,
+0,
+0,
+0,
+4,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"7.187,134.368": {
+"i": {},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Halodule uninervis": [
+0,
+0,
+0,
+0,
+1,
+2,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Oceana serrulata": [
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"7.341,134.451": {
+"i": {},
+"o": {
+"Cymodocea rotundata": [
+0,
+0,
+0,
+1,
+1,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Halodule uninervis": [
+0,
+0,
+0,
+1,
+1,
+2,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Oceana serrulata": [
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"9.2,123.27": {
+"i": {
+"Cymodocea rotundata": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Halodule pinifolia": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+]
+],
+"Halodule uninervis": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+],
+"Oceana serrulata": [
+[
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Cymodocea rotundata": [
+3,
+12,
+6,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Halodule pinifolia": [
+1,
+2,
+6,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Halodule uninervis": [
+3,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"Oceana serrulata": [
+1,
+2,
+4,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+}
+},
+"species": {
+"Cymodocea nodosa": {
+"aphia": 145793,
+"authority": "(Ucria) Ascherson, 1870",
+"common": "little Neptune grass",
+"extract": "Cymodocea nodosa is a species of seagrass in the family Cymodoceaceae and is sometimes known as little Neptune grass. As a seagrass, it is restricted to growing underwater and is found in shallow parts of the Mediterranean Sea and certain adjoining areas of the Atlantic Ocean.",
+"family": "Cymodoceaceae",
+"grid": "sp9 u28 ey8 sr8 ee7 sq7 sw7 ed7 et6 sx6 sn6 es6 ev2 sz1 t90 sm0 kg0 ez0 dj0",
+"inat": 131135,
+"iucn": "least concern",
+"obis_aphia": 145793,
+"obs": 35,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 5,
+"status": "accepted",
+"synonyms": [
+"Cymodocea aequorea",
+"Cymodocea major",
+"Cymodocea preauxiana",
+"Cymodocea webbiana",
+"Zostera nodosa"
+],
+"valid": "Cymodocea nodosa",
+"wikidata": "Q2294077",
+"wikipedia": "Cymodocea_nodosa",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Cymodocea nodosa"
+},
+"Cymodocea rotundata": {
+"aphia": 208921,
+"authority": "Ascherson & Schweinfurth, 1870",
+"common": "Round-leafed ribbon grass",
+"family": "Cymodoceaceae",
+"grid": "rn9 wu7 rj7 w96 w26 wc5 qw5 w15 wb5 qx5 kz5 rk4 wd4 t84 ru4 qy4 ky4 su4 qz4 rh3 rp3 w83 qp3 rw3 qq3 rs3 qr3 rq3 t92 w42 tc2 mx2 r72 w62 qd2 w02 rt2 we2 x91 wf1 w31 sg1 mj1 xc1 x81 w51 mp1 ku1 ke1 xj0 x30 ws0 kg0",
+"inat": 50379,
+"iucn": "least concern",
+"obis_aphia": 208921,
+"obs": 8,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 6,
+"status": "accepted",
+"synonyms": [],
+"valid": "Cymodocea rotundata",
+"wikidata": "Q10871325",
+"wikipedia_url": null
+},
+"Halodule pinifolia": {
+"aphia": 626404,
+"authority": "(Miki) Hartog",
+"common": null,
+"extract": "Halodule pinifolia is a species of seagrass in the genus Halodule. It is found in shallow sea waters in the western Pacific ocean.",
+"family": "Cymodoceaceae",
+"grid": "wu9 w96 wb6 rk6 w25 rh5 rj5 qy5 qw5 w15 su5 t84 tc4 wd4 wc4 qx4 ru4 w83 t93 qz3 w32 w42 r72 qp2 w62 tg2 rs2 rn2 we1 2j1 ws0 w50 w00 rp0 qt0 qr0 2h0",
+"inat": 427782,
+"iucn": "least concern",
+"obis_aphia": 626404,
+"obs": 2,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 2,
+"status": "accepted",
+"synonyms": [
+"Diplanthera pinifolia"
+],
+"valid": "Halodule pinifolia",
+"wikidata": "Q15236195",
+"wikipedia": "Halodule_pinifolia",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Halodule pinifolia"
+},
+"Halodule uninervis": {
+"aphia": 208924,
+"authority": "(Forsskål) Ascherson, 1882",
+"common": "Narrowleaf Seagrass",
+"extract": "Halodule uninervis is a species of seagrass in the family Cymodoceaceae. It is native to the western Pacific and Indian Oceans. Common names include narrowleaf seagrass in English and a'shab bahriya in Arabic.",
+"family": "Cymodoceaceae",
+"grid": "rn9 rj9 rk9 rh9 r78 wu6 qs5 w25 w95 wc5 ky4 qw4 wb4 rs4 kz4 su4 qx4 w14 th4 w83 qy3 qe3 wd3 rp3 t83 ke3 wf3 qz3 qr3 qq3 mk3 x43 we2 ru2 qp2 ws2 w02 rq2 w62 tc2 t72 mj2 w32 te2 t92 r32 kg2 sf2 qv2 tj1 tg1 sv1 ku1 tk1 rv1 mp1 w51 w41 t41 sg1 rw1 qt1 qd1 xj0 x30 td0 rm0 kd0 ey0 2h0",
+"inat": 416176,
+"iucn": "least concern",
+"obis_aphia": 208924,
+"obs": 8,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 7,
+"status": "accepted",
+"synonyms": [
+"Diplanthera tridentata",
+"Diplanthera uninervis",
+"Halodule australis",
+"Halodule minervis",
+"Halodule tridentata",
+"Zostera uninervis"
+],
+"valid": "Halodule uninervis",
+"wikidata": "Q10880391",
+"wikipedia": "Halodule_uninervis",
+"wikipedia_url": "http://en.wikipedia.org/wiki/Halodule_uninervis"
+},
+"Halodule wrightii": {
+"aphia": 208925,
+"authority": "Ascherson, 1868",
+"common": "Shoalgrass",
+"extract": "Halodule wrightii is an aquatic plant in the Cymodoceaceae family. It is referred to by the common names shoal grass or shoalweed, and is a plant species native to seacoasts of some of the warmer oceans of the world.",
+"family": "Cymodoceaceae",
+"grid": "dh9 de5 d74 7n4 kz4 dj4 d63 9g3 ee3 dq3 d53 ed2 9s2 7j2 ky2 6g2 7h2 9f1 dk1 ke1 mj1 9u1 wd0 mp0 kq0 dd0 d40 c20 9v0 7p0 740",
+"inat": 133336,
+"iucn": "least concern",
+"obis_aphia": 208925,
+"obs": 84,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 16,
+"status": "accepted",
+"synonyms": [
+"Diplanthera beaudettei",
+"Halodule beaudettei",
+"Halodule brasiliensis"
+],
+"valid": "Halodule wrightii",
+"wikidata": "Q5643366",
+"wikipedia": "Halodule_wrightii",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Halodule wrightii"
+},
+"Oceana serrulata": {
+"aphia": 1473917,
+"authority": "(R.Brown) Byng & Christenh.",
+"common": "Clump Seagrass",
+"extract": "Oceana serrulata, commonly known as serrated ribbon seagrass, is a species of flowering plant in the family Cymodoceaceae. It is the sole species in genus Oceana. It is a marine rhizomatous hydrogeophyte native to the western and central Indo-Pacific region, ranging from the Red Sea and East African coast to Madagascar, tropical Asia, northern Australia, and the western Pacific.",
+"family": "Cymodoceaceae",
+"grid": "rn9 rk8 rj7 r77 rh6 w96 wu6 w25 su5 wb5 kz5 w14 qs4 rs4 wd4 qw4 tc4 ky4 wc3 qr3 qq3 t83 qz3 qx3 qp3 ke2 rq2 sv2 we2 w52 w42 w02 t91 rw1 rp1 qy1 w81 w61 w31 th1 t71 mx1 mj1 ku1",
+"inat": 904027,
+"iucn": null,
+"obis_aphia": 1473917,
+"obs": 10,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 6,
+"status": "accepted",
+"synonyms": [
+"Caulinia serrulata",
+"Cymodocea asiatica",
+"Cymodocea serrulata",
+"Posidonia serrulata"
+],
+"valid": "Oceana serrulata",
+"wikidata": "Q95987589",
+"wikipedia": "Oceana_serrulata",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Oceana serrulata"
+},
+"Syringodium filiforme": {
+"aphia": 374715,
+"authority": "Kützing, 1860",
+"common": "Manatee Grass",
+"extract": "Syringodium filiforme, commonly known as manatee grass, is a species of marine seagrass. It forms meadows in shallow sandy or muddy locations in the Caribbean Sea and the Gulf of Mexico, and is also found in the Bahamas and Bermuda. It occurs to a depth of about 20 m (66 ft), and even deeper where water is very clear.",
+"family": "Cymodoceaceae",
+"grid": "dh9 de7 d46 d75 d55 d65 d34 9u3 dk3 dj3 dd3 d13 9g3 dt2 9v2 kz1 9e1 wc0",
+"inat": 133337,
+"iucn": "least concern",
+"obis_aphia": 374715,
+"obs": 249,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 28,
+"status": "accepted",
+"synonyms": [
+"Cymodocea filiformis",
+"Cymodocea manatorum"
+],
+"valid": "Syringodium filiforme",
+"wikidata": "Q12955964",
+"wikipedia": "Syringodium_filiforme",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Syringodium filiforme"
+},
+"Thalassodendron ciliatum": {
+"aphia": 220228,
+"authority": "(Forsskål) Hartog, 1970",
+"common": "sickle-leaved cymodocea",
+"extract": "Thalassodendron ciliatum, the sickle-leaved cymodocea, is a species of plant in the Thalassodendron genus of seagrasses in the family Cymodoceaceae.",
+"family": "Cymodoceaceae",
+"grid": "rn9 w97 qy6 kz6 ky6 t85 qs5 qw4 w24 su4 wb3 mk3 qx3 mw3 mx3 kg3 ke3 sv2 qr2 sf2 rk2 mj2 xb1 x31 rw1 qz1 mp1 wf1 wc1 te1 t01 rq1 qt1 qd1 ku1 w80 st0 rj0 qv0 qj0 mn0 mh0",
+"inat": 437063,
+"iucn": "least concern",
+"obis_aphia": 220228,
+"obs": 23,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 9,
+"status": "accepted",
+"synonyms": [
+"Cymodocea ciliata",
+"Thalassia ciliata",
+"Zostera ciliata"
+],
+"valid": "Thalassodendron ciliatum",
+"wikidata": "Q15301624",
+"wikipedia": "Thalassodendron_ciliatum",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Thalassodendron ciliatum"
+},
+"Thalassodendron leptocaule": {
+"aphia": 1356626,
+"authority": "Maria C.Duarte, Bandeira & Romeiras, 2012",
+"common": null,
+"family": "Cymodoceaceae",
+"grid": "ke0 kd0",
+"inat": 714495,
+"iucn": "near threatened",
+"obis_aphia": 1356626,
+"obs": 5,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 1,
+"status": "accepted",
+"synonyms": [],
+"valid": "Thalassodendron leptocaule",
+"wikidata": "Q69730310",
+"wikipedia_url": null
+}
+}
+}

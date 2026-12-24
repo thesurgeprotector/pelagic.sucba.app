@@ -1,0 +1,282 @@
+{
+"pulled": "2026-12-23",
+"sites": {
+"34.645,33.033": {
+"i": {
+"Posidonia oceanica": [
+[
+1,
+2,
+2,
+0,
+5,
+0,
+2,
+0,
+0,
+0,
+1,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Posidonia oceanica": [
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"34.897,33.658": {
+"i": {
+"Posidonia oceanica": [
+[
+1,
+1,
+1,
+1,
+0,
+3,
+0,
+0,
+1,
+1,
+1,
+2
+],
+[
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Posidonia oceanica": [
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"35.987,14.327": {
+"i": {
+"Posidonia oceanica": [
+[
+2,
+2,
+14,
+6,
+1,
+0,
+3,
+5,
+3,
+4,
+1,
+1
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Posidonia oceanica": [
+0,
+0,
+0,
+5,
+0,
+2,
+6,
+12,
+4,
+0,
+4,
+0
+]
+}
+},
+"43.038,16.268": {
+"i": {
+"Posidonia oceanica": [
+[
+0,
+0,
+0,
+0,
+1,
+1,
+1,
+0,
+2,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Posidonia oceanica": [
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+4,
+3,
+0,
+0,
+0
+]
+}
+},
+"44.299,9.218": {
+"i": {
+"Posidonia oceanica": [
+[
+0,
+0,
+0,
+0,
+9,
+4,
+2,
+2,
+0,
+2,
+3,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Posidonia oceanica": [
+0,
+0,
+0,
+2,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0
+]
+}
+}
+},
+"species": {
+"Posidonia oceanica": {
+"aphia": 145794,
+"authority": "(Linnaeus) Delile, 1813",
+"common": "Neptune Grass",
+"extract": "Posidonia oceanica, commonly known as Neptune grass or Mediterranean tapeweed, is a seagrass species that is endemic to the Mediterranean Sea. The mapping of submerged seagrass meadows in the Mediterranean has recently benefited from advanced artificial intelligence techniques. It forms large underwater meadows that are an important part of the ecosystem. The fruit is free floating and known in Italy as \"the olive of the sea\". Balls of fibrous material from its foliage, known as egagropili or Neptune balls, wash up to nearby shorelines.",
+"family": "Posidoniaceae",
+"grid": "sp9 sr7 sq7 sw6 ey6 sn6 r35 sx5 qd3 ez3 u23 sy2 st2 r62 sz1 sj0 gb0",
+"inat": 118943,
+"iucn": "least concern",
+"obis_aphia": 145794,
+"obs": 97,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 5,
+"status": "accepted",
+"synonyms": [
+"Posidonia caulinii",
+"Zostera oceanica"
+],
+"valid": "Posidonia oceanica",
+"wikidata": "Q544137",
+"wikipedia": "Posidonia_oceanica",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Posidonia oceanica"
+}
+}
+}

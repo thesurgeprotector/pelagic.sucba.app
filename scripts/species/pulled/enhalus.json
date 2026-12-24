@@ -1,0 +1,759 @@
+{
+"pulled": "2026-12-23",
+"sites": {
+"-0.507,130.737": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+2,
+0,
+1,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhalus acoroides": [
+0,
+2,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"-23.865,35.383": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhalus acoroides": [
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"-5.7,124.0": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhalus acoroides": [
+0,
+0,
+0,
+0,
+0,
+2,
+2,
+0,
+2,
+0,
+0,
+2
+]
+}
+},
+"-8.429,119.563": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhalus acoroides": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+10,
+1,
+0,
+0
+]
+}
+},
+"-8.537,119.614": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+0,
+0,
+1,
+1,
+1,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhalus acoroides": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+10,
+1,
+0,
+0
+]
+}
+},
+"-9.101,160.147": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+1
+]
+]
+},
+"o": {}
+},
+"1.45,125.222": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhalus acoroides": [
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"1.614,124.759": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhalus acoroides": [
+10,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+5,
+0,
+2,
+0
+]
+}
+},
+"13.5,120.954": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhalus acoroides": [
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+0
+]
+}
+},
+"13.55,121.083": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhalus acoroides": [
+0,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+0
+]
+}
+},
+"25.309,34.861": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {}
+},
+"4.115,118.629": {
+"i": {},
+"o": {
+"Enhalus acoroides": [
+0,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"7.012,134.249": {
+"i": {},
+"o": {
+"Enhalus acoroides": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"7.134,134.22": {
+"i": {},
+"o": {
+"Enhalus acoroides": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"7.187,134.368": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhalus acoroides": [
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"7.341,134.451": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+1,
+0,
+0,
+1
+],
+[
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhalus acoroides": [
+0,
+0,
+0,
+2,
+0,
+1,
+1,
+0,
+0,
+0,
+0,
+0
+]
+}
+},
+"9.2,123.27": {
+"i": {
+"Enhalus acoroides": [
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+2,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+]
+},
+"o": {
+"Enhalus acoroides": [
+1,
+8,
+2,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+}
+},
+"species": {
+"Enhalus acoroides": {
+"aphia": 208932,
+"authority": "(Linnaeus f.) Royle, 1839",
+"common": "Tape seagrass",
+"extract": "Enhalus is a monotypic genus of marine flowering plants. The sole species is Enhalus acoroides. Enhalus is a large seagrass native to coastal waters of the tropical Indian and Western Pacific Oceans. It is the only species of seagrass that does aerial surface pollination in which the pollen and the styles remain dry. Enhalus is surface pollinated with male flowers that detach from the plant to float on the surface until they reach a female flower where pollination can occur. Enhalus acoroides is considered a slow-growing, \"climax\" species.",
+"family": "Hydrocharitaceae",
+"grid": "rn9 rj9 wu7 w97 wb7 w16 qy6 qx6 qw6 w26 wd5 rh5 wc4 qz4 tc4 qq3 kz3 w03 rp3 qr3 rs3 w83 w63 x43 w33 rw3 rq2 wf2 qp2 qt2 x91 we1 qv1 w41 mp1 x81 ws1 w71 th1 sf1 rk1 r31 ky1 kg1 x30 w50 tf0 t90",
+"inat": 50360,
+"iucn": "least concern",
+"obis_aphia": 208932,
+"obs": 30,
+"order": "Alismatales",
+"photos": [],
+"precision": 2,
+"sites": 14,
+"status": "accepted",
+"synonyms": [
+"Enhalus koenigii",
+"Stratiotes acoroides"
+],
+"valid": "Enhalus acoroides",
+"wikidata": "Q2697339",
+"wikipedia": "Enhalus",
+"wikipedia_url": "https://en.wikipedia.org/wiki/Enhalus acoroides"
+}
+}
+}
