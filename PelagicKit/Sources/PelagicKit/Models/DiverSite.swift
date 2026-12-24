@@ -149,6 +149,19 @@ public struct DiverSite: Codable, Sendable, Equatable, Identifiable {
     /// published site stay on the diver's copy.
     public var isPublished: Bool { submission?.status == .approved }
 
+    /// The public page as it would look once published, for the reviewer's
+    /// preview: the same fields `review_site_submission` copies. Nil while
+    /// the pin or country is missing.
+    public func publicPreview(on date: Date = .now) -> RegistrySite? {
+        guard let pin = location.coordinate, let country = location.countryCode, country.count == 2 else { return nil }
+        return RegistrySite(
+            id: id, name: name, area: location.region, state: location.stateOrRegion ?? "", countryCode: country.uppercased(),
+            latitude: pin.latitude, longitude: pin.longitude, types: types,
+            sources: [PinSource.diverPrefix + String(SyncCoding.format(date).prefix(10))],
+            details: details, credit: submission?.credit ?? .anonymous
+        )
+    }
+
     // MARK: Submitting
 
     /// What stops a submission from being sent. The team needs a name, an

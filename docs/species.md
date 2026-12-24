@@ -42,7 +42,7 @@ Only CC0, CC BY, CC BY-SA and public domain. Non-commercial (NC) licences are ex
 
 ## Review queue
 
-`supabase/migrations/20261212200000_species_review.sql` adds the `species_submission_queue` view (team only) over dives' hand-entered sightings with `submitForReview = true`. Publishing approved names as public sightings comes later.
+`supabase/migrations/20261212200000_species_review.sql` adds the `species_submission_queue` view (team only) over dives' hand-entered sightings with `submitForReview = true`. Reviewer accounts can go through it in the app (Profile > Review Submissions, 2026-12-24); decisions are kept in `species_reviews`, and a sighting that is renamed is queued again. Publishing accepted names as public sightings comes later.
 
 ## Later
 
