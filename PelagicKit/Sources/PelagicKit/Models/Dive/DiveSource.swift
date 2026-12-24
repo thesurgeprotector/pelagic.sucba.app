@@ -50,6 +50,8 @@ public enum ImportFormat: String, Codable, Sendable, CaseIterable {
     case garminFIT
     case macDive
     case csv
+    /// Read from photos of a paper logbook.
+    case paperLog
 }
 
 /// The dive computer that recorded a dive. Bluetooth download (v2) and

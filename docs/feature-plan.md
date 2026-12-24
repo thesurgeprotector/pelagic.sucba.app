@@ -297,7 +297,9 @@ Apple-only APIs stay in thin app-side adapters.
 - PelagicKit `Import/PaperLogParser`: recognised text lines -> draft dives
   (date, site, depth, time, tank pressures, buddy, notes), with units detected
   and converted to metric. The diver reviews every draft before saving.
-- Tests use typed-out text from real log pages (Serge can supply photos).
+- Tests use typed-out pages with placeholder data. Real log pages still to try
+  (Serge can supply photos).
+- Built 2026-12-24: how it works and its limits are in docs/paper-logbook-scan.md.
 
 ### 6. Divability score and marine warnings
 - `Conditions/Divability`: a 0-100 score from waves, swell period, wind,

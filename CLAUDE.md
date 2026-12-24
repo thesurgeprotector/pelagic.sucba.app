@@ -83,7 +83,7 @@ PelagicKit/               Local Swift package: all non-view code
     Models/               Domain types (SwiftData models go here)
     Services/             Entitlements, and later auth, photos, sharing
     Calculations/         Unit conversion, SAC/RMV, maintenance due dates
-    Import/               File and dive computer parsers
+    Import/               File, dive computer and paper logbook parsers
     Sync/                 Supabase config and client, sync engine
   Tests/PelagicKitTests/  Package test target: the cross-platform spec
 docs/                     Research and decision records (dive-computer-support.md)

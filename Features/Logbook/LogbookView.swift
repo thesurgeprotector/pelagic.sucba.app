@@ -22,6 +22,7 @@ struct LogbookView: View {
     @State private var newDive: DiveLog?
     @State private var showingConnect = false
     @State private var showingImport = false
+    @State private var showingPaperScan = false
     @State private var showingSettings = false
     @State private var stopBeforeSite = PanelStop.half
     /// The finger's live pull on the sheet, shared with the bits that
@@ -85,6 +86,7 @@ struct LogbookView: View {
             }
         }
         .sheet(isPresented: $showingImport) { ImportView() }
+        .sheet(isPresented: $showingPaperScan) { ScanLogbookView() }
         .sheet(isPresented: $showingSettings) { LogbookSettingsView() }
         .task(id: env.dives.revision) { reload() }
         .onChange(of: env.preferences.logAutomation.diveNumbers) { reload() }
@@ -110,6 +112,7 @@ struct LogbookView: View {
                     Button("Log a Dive") { startNewDive() }
                         .buttonStyle(.borderedProminent)
                     Button("Import from Another App") { showingImport = true }
+                    Button("Scan Paper Logbook") { showingPaperScan = true }
                     #if DEBUG
                     Button("Load Sample Dives (debug)") {
                         try? env.dives.save(SampleDives.all + [SampleDives.computerLogged])
@@ -243,6 +246,7 @@ struct LogbookView: View {
         Group {
             Button("Log a Dive", systemImage: "square.and.pencil") { startNewDive() }
             Button("Import from File", systemImage: "square.and.arrow.down") { showingImport = true }
+            Button("Scan Paper Logbook", systemImage: "doc.viewfinder") { showingPaperScan = true }
             Button("Connect Dive Computer", systemImage: "antenna.radiowaves.left.and.right") { showingConnect = true }
         }
     }
