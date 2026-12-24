@@ -13,8 +13,22 @@ struct SpeciesTests {
 
     // MARK: Bundled data
 
+    @Test func speciesLoadFromSeparateFiles() throws {
+        let main = #"{"version":1,"pulled":"x","categories":[],"species":[],"areas":[],"parts":["Species-a","Species-b"]}"#
+        let files = ["Species": main, "Species-a": #"{"species":[]}"#, "Species-b": #"{"species":[]}"#]
+        var read: [String] = []
+        let db = try SpeciesDatabase.load { name in
+            read.append(name)
+            return Data(try #require(files[name]).utf8)
+        }
+        #expect(read == ["Species", "Species-a", "Species-b"])
+        #expect(db.parts == nil)
+        #expect(throws: (any Error).self) { try SpeciesDatabase.load { _ in throw SpeciesDatabase.LoadError.missing } }
+    }
+
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
+        #expect(loaded.parts == nil)
         #expect(loaded.species.count == 5842)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)

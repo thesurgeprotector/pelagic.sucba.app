@@ -394,13 +394,23 @@ public struct SpeciesDatabase: Codable, Sendable, Equatable {
     public var categories: [SpeciesCategory]
     public var species: [SpeciesProfile]
     public var areas: [SpeciesArea]
+    /// The bundled file keeps its species in separate files, listed here in
+    /// load order (Species-<category>.json, so no file passes GitHub's
+    /// 100 MB limit). Nil once loaded or when the species are inline.
+    public var parts: [String]?
 
-    public init(version: Int = 1, pulled: String = "", categories: [SpeciesCategory] = [], species: [SpeciesProfile] = [], areas: [SpeciesArea] = []) {
+    public init(version: Int = 1, pulled: String = "", categories: [SpeciesCategory] = [], species: [SpeciesProfile] = [], areas: [SpeciesArea] = [], parts: [String]? = nil) {
         self.version = version
         self.pulled = pulled
         self.categories = categories
         self.species = species
         self.areas = areas
+        self.parts = parts
+    }
+
+    /// One species file: `{"species": [...]}`.
+    struct Part: Codable {
+        var species: [SpeciesProfile]
     }
 
     public enum LoadError: Error { case missing, unreadable }
@@ -410,9 +420,22 @@ public struct SpeciesDatabase: Codable, Sendable, Equatable {
     }
 
     public static func loadBundled() throws -> SpeciesDatabase {
-        guard let url = Bundle.module.url(forResource: "Species", withExtension: "json") else { throw LoadError.missing }
-        guard let data = try? Data(contentsOf: url) else { throw LoadError.unreadable }
-        return try decode(data)
+        try load { name in
+            guard let url = Bundle.module.url(forResource: name, withExtension: "json") else { throw LoadError.missing }
+            guard let data = try? Data(contentsOf: url) else { throw LoadError.unreadable }
+            return data
+        }
+    }
+
+    /// Reads Species.json and then each species file it lists, through
+    /// `read` (a file name without ".json" to its bytes).
+    public static func load(_ read: (String) throws -> Data) throws -> SpeciesDatabase {
+        var db = try decode(read("Species"))
+        for name in db.parts ?? [] {
+            db.species += try JSONDecoder().decode(Part.self, from: read(name)).species
+        }
+        db.parts = nil
+        return db
     }
 
     /// The bundled database, loaded once. Empty if the file can't be read.

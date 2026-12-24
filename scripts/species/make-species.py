@@ -220,9 +220,47 @@ def main():
     db = {'version': 1, 'pulled': src['pulled'],
           'categories': [{'id': i, 'name': n, 'systemImage': img, 'taxa': t} for i, n, img, t in CATEGORIES],
           'species': species, 'areas': areas}
+    write_split(db)
+
+
+# GitHub refuses files over 100 MB, so the species go in parts of at most
+# PART_BYTES each: Species-<category>.json, or Species-<category>-<n>.json
+# when one category is bigger. Species.json lists them in load order.
+PART_BYTES = 40_000_000
+
+
+def write_split(db):
+    folder = os.path.dirname(OUT)
+    for name in os.listdir(folder):
+        if name.startswith('Species-') and name.endswith('.json'):
+            os.remove(os.path.join(folder, name))
+    parts, chunks = [], {}
+    for s in db['species']:
+        chunks.setdefault(s['category'], []).append(s)
+    for cat in [c[0] for c in CATEGORIES] + sorted(set(chunks) - {c[0] for c in CATEGORIES}):
+        rows = chunks.get(cat, [])
+        groups, size = [[]], 0
+        for s in rows:
+            n = len(json.dumps(s, ensure_ascii=False, separators=(',', ':')).encode())
+            if groups[-1] and size + n > PART_BYTES:
+                groups.append([]); size = 0
+            groups[-1].append(s); size += n
+        for i, group in enumerate(g for g in groups if g):
+            name = f'Species-{cat}' if len(groups) == 1 else f'Species-{cat}-{i + 1}'
+            path = os.path.join(folder, name + '.json')
+            with open(path, 'w') as f:
+                json.dump({'species': group}, f, ensure_ascii=False, separators=(',', ':'))
+            parts.append(name)
+            print('wrote', path, os.path.getsize(path), 'bytes')
+    main_db = dict(db, species=[], parts=parts)
     with open(OUT, 'w') as f:
-        json.dump(db, f, ensure_ascii=False, separators=(',', ':'))
+        json.dump(main_db, f, ensure_ascii=False, separators=(',', ':'))
     print('wrote', OUT, os.path.getsize(OUT), 'bytes')
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:] == ['--split']:
+        db = json.load(open(OUT))
+        assert db['species'], 'Species.json is already split'
+        write_split(db)
+    else:
+        main()
