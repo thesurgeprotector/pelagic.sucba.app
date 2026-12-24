@@ -15,7 +15,7 @@ struct SpeciesTests {
 
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 5094)
+        #expect(loaded.species.count == 5842)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
@@ -46,7 +46,7 @@ struct SpeciesTests {
             // article or no IUCN status under their current name yet: they
             // show none rather than a guess. Sharks and turtles have both.
             // Jellyfish are rarely assessed by the IUCN, so most have no status.
-            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans", "echinoderms", "corals", "sponges"].contains(profile.category) {
+            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans", "echinoderms", "corals", "sponges", "algae"].contains(profile.category) {
                 #expect(profile.iucn != nil)
                 #expect(!profile.description.isEmpty)
             }
@@ -196,6 +196,19 @@ struct SpeciesTests {
         #expect(db.findSpecies("orange puffball").first?.scientificName == "Tethya citrina")
         #expect(db.findSpecies("barrel sponge").count >= 3)
         #expect(db.category(id: "sponges")?.systemImage == "SpeciesSponge")
+    }
+
+    @Test func kelpSeaweedAndSeagrass() {
+        let algae = db.species.filter { $0.category == "algae" }
+        #expect(algae.count == 748)
+        #expect(algae.filter { $0.description.isEmpty }.count <= 530)
+        #expect(algae.filter { !$0.photos.isEmpty }.count >= 470)
+        #expect(db.findSpecies("giant kelp").first?.scientificName == "Macrocystis pyrifera")
+        #expect(db.findSpecies("bull kelp").first?.scientificName == "Nereocystis luetkeana")
+        #expect(db.findSpecies("eelgrass").first?.scientificName == "Zostera marina")
+        #expect(db.findSpecies("neptune grass").first?.scientificName == "Posidonia oceanica")
+        #expect(db.findSpecies("kelp").count >= 5)
+        #expect(db.category(id: "algae")?.systemImage == "SpeciesKelp")
     }
 
     @Test func raysAtDiveSites() throws {

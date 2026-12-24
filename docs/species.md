@@ -94,3 +94,7 @@ The bundled list carries month reports only for its own places: Catalina and eve
 ## Sponges (2026-12-23)
 
 558 species in category `sponges` (own icon, asset `SpeciesSponge`), from one pull (`porifera`) in `site-reports/sponges.json`. Photos were checked by hand from contact sheets: sponges held in hands or dishes, washed-up pieces, dried bath sponges and specimen shots are left out, so 121 have no photo yet. 425 have no description, since few sponges have an English Wikipedia article.
+
+## Kelp, seaweed and seagrass (2026-12-24)
+
+748 species in category `algae` (own icon, asset `SpeciesKelp`), from nine pulls merged into `site-reports/algae.json`: brown algae (`phaeophyceae`), seagrasses (`zosteraceae`, `posidoniaceae`, `cymodoceaceae`, `thalassia`, `halophila`, `enhalus`), green algae (`chlorophyta`) and red algae (`rhodophyta`). Four species that iNaturalist lists under two names were merged into one entry. Photos were checked by hand from contact sheets: seaweed held in hands, washed-up beach wrack, herbarium sheets, specimens on white or with rulers, microscope shots and dead (white) coralline algae are left out, so 269 have no photo yet. 526 have no description, since few seaweeds have an English Wikipedia article.

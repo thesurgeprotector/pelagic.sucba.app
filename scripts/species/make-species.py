@@ -44,7 +44,7 @@ CATEGORIES = [
     ('sponges', 'Sponges', 'SpeciesSponge', ['Porifera']),
     ('turtles', 'Sea Turtles', 'tortoise.fill', ['Chelonioidea']),
     ('mammals', 'Marine Mammals', 'pawprint.fill', ['Cetacea', 'Pinnipedia', 'Sirenia']),
-    ('algae', 'Kelp, Seaweed & Seagrass', 'leaf.fill', ['Phaeophyceae', 'Rhodophyta', 'Chlorophyta', 'Zosteraceae']),
+    ('algae', 'Kelp, Seaweed & Seagrass', 'SpeciesKelp', ['Phaeophyceae', 'Rhodophyta', 'Chlorophyta', 'Zosteraceae']),
     ('other', 'Other', 'questionmark.circle', []),
 ]
 LICENSES = {
