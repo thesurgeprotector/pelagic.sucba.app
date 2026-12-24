@@ -27,6 +27,8 @@ final class AppEnvironment {
     let sync: SyncEngine
     /// Looks up weather and sea conditions for dives (Pro).
     let conditions: ConditionsService
+    /// Forecasts and official warnings ahead, for divability and plans.
+    let forecasts: ForecastService
     /// Puts dives in their place's time zone.
     let timeZones: PlaceTimeZoneService
     /// Reads dives from dive computers over Bluetooth. Nil until the app has
@@ -36,7 +38,7 @@ final class AppEnvironment {
     /// memory for this session. The logbook shows an error state.
     let storageError: (any Error)?
 
-    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, storageError: (any Error)? = nil) {
+    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), forecasts: ForecastService? = nil, timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, storageError: (any Error)? = nil) {
         self.entitlements = entitlements
         self.backend = backend
         self.dives = dives
@@ -49,6 +51,7 @@ final class AppEnvironment {
         self.storageError = storageError
         let conditions = ConditionsService(provider: conditionsProvider, store: dives)
         self.conditions = conditions
+        self.forecasts = forecasts ?? ForecastService(provider: PreviewForecasts(mode: .offline), alerts: PreviewForecasts(mode: .offline))
         conditions.lookupsAllowed = { [entitlements] in entitlements.access(to: .conditions).canEdit }
         conditions.autoFillEnabled = { [entitlements, preferences] in
             entitlements.access(to: .conditions).canEdit && preferences.autoFillConditions
@@ -112,23 +115,27 @@ final class AppEnvironment {
             auth: auth,
             sync: sync,
             conditionsProvider: OpenMeteoProvider(),
+            forecasts: ForecastService(provider: OpenMeteoProvider(), alerts: NationalWeatherServiceProvider(), folder: ForecastService.defaultFolder()),
             timeZoneLookup: GeocoderTimeZoneLookup(),
             storageError: storageError
         )
     }
 
     /// For Xcode Previews and tests: Pro on (unless `tier` says otherwise), no backend, in-memory dives.
-    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver, auth: AuthService.State = .signedOut, sync: SyncEngine.Status = .signedOut) -> AppEnvironment {
+    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver, auth: AuthService.State = .signedOut, sync: SyncEngine.Status = .signedOut, forecasts: PreviewForecasts.Mode = .sample, plans: [DivePlan] = []) -> AppEnvironment {
         let preferences = PreferencesStore(defaults: UserDefaults(suiteName: "preview")!)
         preferences.units = units
+        let store = DiveStore.inMemory(seed: seed)
+        for plan in plans { try? store.savePlan(plan) }
         return AppEnvironment(
             entitlements: EntitlementsService(source: StubEntitlementSource(tier: tier), initialTier: tier),
             backend: .unavailable(.fileMissing),
-            dives: DiveStore.inMemory(seed: seed),
+            dives: store,
             preferences: preferences,
             diver: .temporary(diver),
             auth: AuthService(previewState: auth),
-            sync: .preview(sync, lastSyncedAt: sync == .idle ? .now.addingTimeInterval(-300) : nil)
+            sync: .preview(sync, lastSyncedAt: sync == .idle ? .now.addingTimeInterval(-300) : nil),
+            forecasts: ForecastService(provider: PreviewForecasts(mode: forecasts), alerts: PreviewForecasts(mode: forecasts))
         )
     }
 
@@ -176,4 +183,22 @@ struct OfflineConditionsProvider: ConditionsProvider {
     func conditions(at coordinate: Coordinate, hour: Date, includeSea: Bool) async throws -> MeasuredConditions {
         throw URLError(.notConnectedToInternet)
     }
+}
+
+/// For previews and tests: never touches the network.
+struct PreviewForecasts: ForecastProvider, MarineAlertsProvider {
+    enum Mode { case sample, warning, empty, loading, offline }
+    var mode: Mode
+
+    func forecast(at coordinate: Coordinate, includeSea: Bool) async throws -> SiteForecast {
+        switch mode {
+        case .sample, .warning: return SampleForecast.forecast(at: coordinate, includesSea: includeSea)
+        case .empty: return SiteForecast(coordinate: coordinate, includesSea: includeSea, hours: [])
+        case .loading: try await Task.sleep(for: .seconds(3600)); throw URLError(.timedOut)
+        case .offline: throw URLError(.notConnectedToInternet)
+        }
+    }
+
+    func covers(countryCode: String?) -> Bool { mode == .warning }
+    func alerts(at coordinate: Coordinate) async throws -> [MarineAlert] { [SampleForecast.alert()] }
 }

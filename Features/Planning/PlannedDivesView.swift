@@ -1,0 +1,177 @@
+import SwiftUI
+import PelagicKit
+
+/// Links to planning screens inside the Dive Log's stack.
+enum PlanLink: Hashable, Identifiable {
+    case all
+    case plan(UUID)
+    var id: Self { self }
+
+    @ViewBuilder var destination: some View {
+        switch self {
+        case .all: PlannedDivesView()
+        case .plan(let id): PlanView(planID: id)
+        }
+    }
+}
+
+/// Every planned dive: coming up, then past and logged ones.
+struct PlannedDivesView: View {
+    @Environment(AppEnvironment.self) private var env
+    @State private var plans: [DivePlan]?
+    @State private var loadError: String?
+    @State private var newPlan: DivePlan?
+    @State private var opened: PlanLink?
+
+    private var canEdit: Bool { env.entitlements.access(to: .divePlanning).canEdit }
+
+    var body: some View {
+        Group {
+            if let loadError {
+                ContentUnavailableView {
+                    Label("Couldn't load your plans", systemImage: "exclamationmark.triangle")
+                } description: {
+                    Text(loadError)
+                } actions: {
+                    Button("Try Again") { reload() }
+                }
+            } else if let plans {
+                if plans.isEmpty { empty } else { list(plans) }
+            } else {
+                ProgressView("Loading plans…")
+            }
+        }
+        .navigationTitle("Planned Dives")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button("Plan a Dive", systemImage: "plus") { newPlan = env.newPlan() }.disabled(!canEdit)
+            }
+        }
+        .task(id: env.dives.revision) { reload() }
+        .planEditor($newPlan) { opened = .plan($0) }
+        .navigationDestination(item: $opened) { $0.destination }
+    }
+
+    private var empty: some View {
+        ContentUnavailableView {
+            Label("No planned dives", systemImage: "calendar.badge.plus")
+        } description: {
+            if canEdit {
+                Text("Plan a dive to see its forecast, tide, gas and packing list.")
+            } else {
+                Text("Planning dives is part of \(Brand.proName).")
+            }
+        } actions: {
+            if canEdit { Button("Plan a Dive") { newPlan = env.newPlan() }.buttonStyle(.borderedProminent) }
+        }
+    }
+
+    private func list(_ plans: [DivePlan]) -> some View {
+        List {
+            if !canEdit {
+                ProBadge(text: String(localized: "Planning dives is part of \(Brand.proName). Your plans stay here to read."))
+            }
+            section("Coming Up", DivePlan.upcoming(plans))
+            section("Past", DivePlan.past(plans))
+        }
+    }
+
+    @ViewBuilder
+    private func section(_ title: LocalizedStringKey, _ plans: [DivePlan]) -> some View {
+        if !plans.isEmpty {
+            Section(title) {
+                ForEach(plans) { plan in
+                    NavigationLink { PlanView(planID: plan.id) } label: { PlanRow(plan: plan) }
+                }
+            }
+        }
+    }
+
+    private func reload() {
+        do {
+            plans = try env.dives.divePlans()
+            loadError = nil
+        } catch {
+            loadError = error.localizedDescription
+        }
+    }
+}
+
+struct PlanRow: View {
+    let plan: DivePlan
+    @Environment(\.dateTimePreferences) private var dateTime
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: plan.isLogged ? "checkmark.circle.fill" : "calendar")
+                .font(.title3)
+                .foregroundStyle(.tint)
+                .frame(minWidth: 32)
+                .accessibilityLabel(plan.isLogged ? Text("Logged") : Text("Planned"))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(plan.title ?? String(localized: "Planned dive")).font(.headline)
+                Text(dateTime.dateAndTime(plan.startTime, timeZone: plan.timeZone)).font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+extension AppEnvironment {
+    /// A new plan with the diver's usual setup and the gear a new dive
+    /// would start with.
+    func newPlan(at location: DiveLocation = DiveLocation(), water: WaterType? = nil) -> DivePlan {
+        let history = (try? dives.allDives()) ?? []
+        let gear = GearDefaults.startingGear(on: .now, history: history, settings: preferences.gear, locker: try? dives.lockerItems())?.gear
+        var plan = DivePlan.new(at: location, history: history, gear: gear)
+        if let water { plan.water = water }
+        return plan
+    }
+}
+
+extension View {
+    /// The editor for a new plan. `saved` gets its id once it is stored.
+    func planEditor(_ plan: Binding<DivePlan?>, saved: @escaping (UUID) -> Void) -> some View {
+        modifier(NewPlanSheet(plan: plan, saved: saved))
+    }
+}
+
+private struct NewPlanSheet: ViewModifier {
+    @Binding var plan: DivePlan?
+    let saved: (UUID) -> Void
+    @Environment(AppEnvironment.self) private var env
+    @State private var saveError: String?
+
+    func body(content: Content) -> some View {
+        content
+            .sheet(item: $plan) { plan in
+                PlanEditor(plan: plan, mode: .new) { made in
+                    do {
+                        try env.dives.savePlan(made)
+                        saved(made.id)
+                    } catch {
+                        saveError = error.localizedDescription
+                    }
+                }
+            }
+            .alert("Couldn't save the plan", isPresented: Binding(get: { saveError != nil }, set: { if !$0 { saveError = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(saveError ?? "")
+            }
+    }
+}
+
+#Preview("Plans") {
+    NavigationStack { PlannedDivesView() }.environment(AppEnvironment.preview(plans: SampleForecast.plans()))
+}
+#Preview("Empty, dark") {
+    NavigationStack { PlannedDivesView() }.environment(AppEnvironment.preview()).preferredColorScheme(.dark)
+}
+#Preview("Empty, free") {
+    NavigationStack { PlannedDivesView() }.environment(AppEnvironment.preview(tier: .free))
+}
+#Preview("Pro lapsed") {
+    NavigationStack { PlannedDivesView() }.environment(AppEnvironment.preview(tier: .free, plans: SampleForecast.plans()))
+}

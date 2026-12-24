@@ -100,19 +100,7 @@ struct GasFields: View {
             }
         }
         TankPicker(spec: tank.tank, units: units)
-        if tank.wrappedValue.mix.isRecreational {
-            Picker("Gas", selection: isNitrox) {
-                Text("Air").tag(false)
-                Text("Nitrox (EAN)").tag(true)
-            }
-            .pickerStyle(.segmented)
-            if isNitrox.wrappedValue {
-                NumberField(title: "Oxygen", value: oxygenPercent, suffix: "%", placeholder: "32", fractionDigits: 0)
-            }
-        } else {
-            LabeledContent("Gas", value: Formatting.gas(tank.wrappedValue.mix))
-            Text("Trimix is edited under Tech Diving.").font(.footnote).foregroundStyle(.secondary)
-        }
+        MixFields(mix: tank.mix)
         MeasureField(title: "Start pressure", value: tank.startPressureBar, kind: .pressure, units: units, suggestion: suggestions.startPressureBar)
         MeasureField(title: "End pressure", value: tank.endPressureBar, kind: .pressure, units: units)
         if showsConsumption {
@@ -124,16 +112,35 @@ struct GasFields: View {
     private var tank: Binding<TankUse> {
         Binding(get: { dive.gas.primary ?? TankUse() }, set: { dive.gas.primary = $0 })
     }
+}
+
+/// Air or nitrox, and the oxygen share. Trimix shows but is edited under
+/// Tech Diving.
+struct MixFields: View {
+    @Binding var mix: GasMix
+
+    var body: some View {
+        if mix.isRecreational {
+            Picker("Gas", selection: isNitrox) {
+                Text("Air").tag(false)
+                Text("Nitrox (EAN)").tag(true)
+            }
+            .pickerStyle(.segmented)
+            if isNitrox.wrappedValue {
+                NumberField(title: "Oxygen", value: oxygenPercent, suffix: "%", placeholder: "32", fractionDigits: 0)
+            }
+        } else {
+            LabeledContent("Gas", value: Formatting.gas(mix))
+            Text("Trimix is edited under Tech Diving.").font(.footnote).foregroundStyle(.secondary)
+        }
+    }
 
     private var isNitrox: Binding<Bool> {
-        Binding(
-            get: { tank.wrappedValue.mix.kind != .air },
-            set: { tank.wrappedValue.mix = $0 ? .nitrox(32) : .air }
-        )
+        Binding(get: { mix.kind != .air }, set: { mix = $0 ? .nitrox(32) : .air })
     }
 
     private var oxygenPercent: Binding<Double?> {
-        Binding(get: { tank.wrappedValue.mix.oxygen * 100 }, set: { if let v = $0 { tank.wrappedValue.mix.oxygen = min(100, max(0, v)) / 100 } })
+        Binding(get: { mix.oxygen * 100 }, set: { if let v = $0 { mix.oxygen = min(100, max(0, v)) / 100 } })
     }
 }
 

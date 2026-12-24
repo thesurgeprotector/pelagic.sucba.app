@@ -1,0 +1,54 @@
+import Foundation
+
+/// A made-up forecast for previews and tests: calm mornings, a sea breeze
+/// after noon, one rough day. Never shown as a real place's forecast.
+public enum SampleForecast {
+    public static func forecast(at coordinate: Coordinate, timeZone: TimeZone = .current, includesSea: Bool = true, now: Date = .now) -> SiteForecast {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        let start = calendar.startOfDay(for: now).addingTimeInterval(-86_400)
+        let hours = (0..<(24 * (PlanOutlook.forecastDays + 1))).map { i -> MeasuredConditions in
+            let time = start.addingTimeInterval(Double(i) * 3_600)
+            let day = i / 24, clock = i % 24
+            let rough = day == 4
+            let breeze = clock >= 12 && clock <= 18 ? 4.0 : 0
+            return MeasuredConditions(
+                time: time, coordinate: coordinate, source: "sample", fetchedAt: now,
+                airTemperatureCelsius: 25 + (breeze > 0 ? 3 : 0),
+                weatherCode: rough ? 63 : (clock > 14 ? 2 : 1),
+                cloudCoverPercent: rough ? 90 : 25,
+                precipitationMillimeters: rough ? 2 : 0,
+                windSpeedMetersPerSecond: (rough ? 11 : 3 + Double(day % 3)) + breeze,
+                windDirectionDegrees: 60,
+                seaSurfaceTemperatureCelsius: includesSea ? 26 : nil,
+                waveHeightMeters: includesSea ? (rough ? 2.1 : 0.4 + Double(day % 3) * 0.3) : nil,
+                wavePeriodSeconds: includesSea ? 6 : nil,
+                currentSpeedMetersPerSecond: includesSea ? 0.2 + 0.2 * abs(sin(Double(i) / 12.42 * 2 * .pi)) : nil,
+                seaLevelMeters: includesSea ? 0.6 * sin(Double(i) / 12.42 * 2 * .pi) : nil
+            )
+        }
+        return SiteForecast(coordinate: coordinate, fetchedAt: now, timeZoneIdentifier: timeZone.identifier, includesSea: includesSea, hours: hours)
+    }
+
+    /// A clearly labelled sample warning.
+    public static func alert(now: Date = .now) -> MarineAlert {
+        MarineAlert(id: "sample", event: "Small Craft Advisory", headline: "Sample advisory (placeholder)", level: .advisory, starts: now, ends: now.addingTimeInterval(6 * 3_600))
+    }
+
+    /// Two plans at made-up places.
+    public static func plans(now: Date = .now) -> [DivePlan] {
+        let gear = DiveGear(weightKilograms: 4, suit: ExposureSuit(kind: .wetsuit, thicknessMillimeters: 5), bcd: "Sample BCD", regulator: "Sample Regulator", computers: ["Sample Computer"])
+        var soon = DivePlan.new(at: DiveLocation(siteName: "Sample Reef (placeholder)", coordinate: Coordinate(latitude: 9.5, longitude: 123.25)), history: [], gear: gear, now: now)
+        soon.maxDepthMeters = 18
+        soon.averageDepthMeters = 11
+        soon.durationSeconds = 2_700
+        soon.tank = TankUse(tank: TankPreset.all.first?.spec ?? TankSpec(waterCapacityLiters: 11.1), mix: .nitrox(32), startPressureBar: 200)
+        soon.rmvLitersPerMinute = 15
+        soon.buddies = ["Sample Buddy"]
+        soon.extraItems = ["Sunscreen"]
+        soon.packed = ["tank"]
+        var later = DivePlan.new(at: DiveLocation(siteName: "Sample Wall (placeholder)"), history: [], gear: nil, now: now)
+        later.startTime = later.startTime.addingTimeInterval(20 * 86_400)
+        return [soon, later]
+    }
+}

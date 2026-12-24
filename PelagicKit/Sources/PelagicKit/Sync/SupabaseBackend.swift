@@ -58,19 +58,24 @@ struct SupabaseSyncRemote: SyncRemote {
                 payload: try JSONDecoder().decode(AnyJSON.self, from: row.payload)
             )
         }
-        try await client.from(table.rawValue)
-            .upsert(wire, onConflict: "id", returning: .minimal)
-            .execute()
+        _ = try await missingTableMapped {
+            try await client.from(table.rawValue)
+                .upsert(wire, onConflict: "id", returning: .minimal)
+                .execute()
+        }
     }
 
     func pull(_ table: SyncTable, after cursor: String?, limit: Int) async throws -> [SyncRow] {
         var query = client.from(table.rawValue).select("id,modified_at,deleted,payload,updated_at")
         if let cursor { query = query.gt("updated_at", value: Self.urlSafe(cursor)) }
-        let wire: [Wire] = try await query
-            .order("updated_at", ascending: true)
-            .limit(limit)
-            .execute()
-            .value
+        let page = query
+        let wire: [Wire] = try await missingTableMapped {
+            try await page
+                .order("updated_at", ascending: true)
+                .limit(limit)
+                .execute()
+                .value
+        }
         return try wire.map { row in
             guard let modified = SyncCoding.parse(row.modified_at) else {
                 throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "Bad modified_at \(row.modified_at)"))
@@ -82,6 +87,15 @@ struct SupabaseSyncRemote: SyncRemote {
                 payload: try JSONEncoder().encode(row.payload),
                 serverUpdatedAt: row.updated_at
             )
+        }
+    }
+
+    /// PostgREST's and Postgres' own codes for a table that isn't there.
+    private func missingTableMapped<Value>(_ work: () async throws -> Value) async throws -> Value {
+        do {
+            return try await work()
+        } catch let error as PostgrestError where error.code == "PGRST205" || error.code == "42P01" {
+            throw SyncRemoteError.missingTable
         }
     }
 
