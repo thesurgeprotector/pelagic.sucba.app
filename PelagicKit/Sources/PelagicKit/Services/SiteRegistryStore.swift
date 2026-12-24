@@ -66,7 +66,7 @@ public final class SiteRegistryStore {
         var sites: [RegistrySite]
     }
 
-    static let pageSize = 500
+    nonisolated static let pageSize = 500
     /// How often opening the app asks the server for changes.
     static let checkEvery: TimeInterval = 3600
 
