@@ -16,11 +16,11 @@ struct PlanOutlookCard: View {
             forecast
             Divider()
             if let water { CardRow("Water", water) }
-            CardRow("Slack around", slack)
+            CardRow("Slack", slack)
             CardRow("Sunrise", outlook.sun?.sunrise.map { dateTime.time($0, timeZone: plan.timeZone) })
             CardRow("Sunset", outlook.sun?.sunset.map { dateTime.time($0, timeZone: plan.timeZone) })
             CardRow("Entry", outlook.period.map(DiveSkyRows.periodLabel))
-            CardRow("Moon", "\(DiveSkyRows.moonLabel(outlook.moon.name)), \(Int((outlook.moon.illumination * 100).rounded())) % lit")
+            CardRow("Moon", "\(DiveSkyRows.moonLabel(outlook.moon.name)), \(Int((outlook.moon.illumination * 100).rounded()))% lit")
             if !outlook.slacks.isEmpty {
                 Text("Slack is shown half an hour either side of high and low tide. At some sites the current turns much earlier or later: ask locally.")
                     .font(.caption)
@@ -28,7 +28,7 @@ struct PlanOutlookCard: View {
             }
             if let report {
                 Divider()
-                MarineAlertRows(alerts: outlook.alerts, warnings: report.warnings, timeZone: plan.timeZone)
+                MarineAlertRows(alerts: outlook.alerts, warnings: report.warnings, timeZone: plan.timeZone, forPlan: true)
                 ForecastFootnote(report: report, timeZone: plan.timeZone)
             }
         }
@@ -43,7 +43,7 @@ struct PlanOutlookCard: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(DivabilityStyle.title(score.band)).font(.title3.weight(.bold))
                     if let best = outlook.day?.best {
-                        Text("Best that day: \(dateTime.time(best.start, timeZone: plan.timeZone)) to \(dateTime.time(best.end, timeZone: plan.timeZone)) (\(best.divability.score))")
+                        Text("Best that day: \(dateTime.time(best.start, timeZone: plan.timeZone)) to \(dateTime.time(best.end, timeZone: plan.timeZone))")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -81,7 +81,7 @@ struct PlanOutlookCard: View {
 
     private var slack: String? {
         let lines = outlook.slacks.map { slack in
-            let time = dateTime.time(slack.turn.time, timeZone: plan.timeZone)
+            let time = String(localized: "\(dateTime.time(slack.start, timeZone: plan.timeZone)) to \(dateTime.time(slack.end, timeZone: plan.timeZone))")
             return slack.turn.kind == .high ? String(localized: "\(time) (high)") : String(localized: "\(time) (low)")
         }
         return lines.isEmpty ? nil : lines.joined(separator: "\n")
@@ -132,7 +132,7 @@ struct GasPlanCard: View {
     }
 
     private var depthAndTime: String? {
-        let parts = [plan.maxDepthMeters.map { Formatting.measure($0, .length, units) }, plan.durationSeconds.map(Formatting.duration)].compactMap { $0 }
+        let parts = [plan.maxDepthMeters.map { Formatting.depth($0, units) }, plan.durationSeconds.map(Formatting.duration)].compactMap { $0 }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 

@@ -3,7 +3,9 @@ import Foundation
 /// A made-up forecast for previews and tests: calm mornings, a sea breeze
 /// after noon, one rough day. Never shown as a real place's forecast.
 public enum SampleForecast {
-    public static func forecast(at coordinate: Coordinate, timeZone: TimeZone = .current, includesSea: Bool = true, now: Date = .now) -> SiteForecast {
+    public static func forecast(at coordinate: Coordinate, timeZone: TimeZone? = nil, includesSea: Bool = true, now: Date = .now) -> SiteForecast {
+        // The place's rough zone, so its sun and hours make sense.
+        let timeZone = timeZone ?? SiteForecast(coordinate: coordinate, hours: []).timeZone
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
         let start = calendar.startOfDay(for: now).addingTimeInterval(-86_400)
@@ -32,7 +34,7 @@ public enum SampleForecast {
 
     /// A clearly labelled sample warning.
     public static func alert(now: Date = .now) -> MarineAlert {
-        MarineAlert(id: "sample", event: "Small Craft Advisory", headline: "Sample advisory (placeholder)", level: .advisory, starts: now, ends: now.addingTimeInterval(6 * 3_600))
+        MarineAlert(id: "sample", event: "Small Craft Advisory", headline: "Sample advisory (placeholder)", level: .advisory, starts: now, ends: now.addingTimeInterval(3 * 86_400))
     }
 
     /// Two plans at made-up places.
@@ -42,7 +44,7 @@ public enum SampleForecast {
         soon.maxDepthMeters = 18
         soon.averageDepthMeters = 11
         soon.durationSeconds = 2_700
-        soon.tank = TankUse(tank: TankPreset.all.first?.spec ?? TankSpec(waterCapacityLiters: 11.1), mix: .nitrox(32), startPressureBar: 200)
+        soon.tank = TankUse(tank: TankPreset.preset(id: "al80")?.spec ?? TankSpec(waterCapacityLiters: 11.1), mix: .nitrox(32), startPressureBar: 200)
         soon.rmvLitersPerMinute = 15
         soon.buddies = ["Sample Buddy"]
         soon.extraItems = ["Sunscreen"]

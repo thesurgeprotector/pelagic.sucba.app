@@ -12,11 +12,14 @@ struct PlanEditor: View {
     @State private var draft: DivePlan
     @State private var history: [DiveLog] = []
     @State private var locker: [GearLockerItem] = []
+    /// The suggested start, until the diver picks their own.
+    @State private var suggestedStart: Date?
 
     init(plan: DivePlan, mode: Mode, onSave: @escaping (DivePlan) -> Void) {
         self.mode = mode
         self.onSave = onSave
         _draft = State(initialValue: plan)
+        _suggestedStart = State(initialValue: mode == .new ? plan.startTime : nil)
     }
 
     private var units: UnitPreferences { env.preferences.units }
@@ -79,6 +82,11 @@ struct PlanEditor: View {
                     }
                     .bold()
                 }
+            }
+            .onChange(of: draft.location.coordinate) {
+                let untouched = draft.startTime == suggestedStart
+                draft = draft.movedToPlace(untouchedStart: untouched)
+                if untouched { suggestedStart = draft.startTime }
             }
             .task {
                 history = (try? env.dives.allDives()) ?? []

@@ -52,20 +52,23 @@ public enum NationalWeatherService {
             .sorted { rank($0.level) < rank($1.level) }
     }
 
-    /// Wind, sea, surf, storm and fog alerts. Heat, floods, fire weather and
+    /// Wind, sea, surf, storm, coastal flood and fog alerts. Heat, river floods, fire weather and
     /// the like are left out.
     static func isRelevant(_ event: String) -> Bool {
         let words = ["marine", "small craft", "gale", "storm", "hurricane", "tropical", "typhoon", "tsunami", "surf", "rip current",
-                     "beach hazard", "hazardous seas", "wind", "fog", "tornado", "freezing spray"]
+                     "beach hazard", "hazardous seas", "wind", "fog", "tornado", "freezing spray",
+                     "coastal flood", "surge"]
         let name = event.lowercased()
-        // Wind chill and winter storms are about land; a storm surge floods it.
-        let landOnly = ["wind chill", "winter", "ice storm", "snow", "dust", "surge"]
+        // Wind chill and winter storms are about land.
+        let landOnly = ["wind chill", "winter", "ice storm", "snow", "dust"]
         return words.contains { name.contains($0) } && !landOnly.contains { name.contains($0) }
     }
 
     static func level(of event: String) -> MarineAlert.Level {
         let name = event.lowercased()
         if name.hasSuffix("warning") || name.hasSuffix("emergency") { return .warning }
+        // Often only a very high tide with a calm sea: shown, but no cap.
+        if name.contains("coastal flood") { return .watch }
         if name.hasSuffix("advisory") { return .advisory }
         return .watch
     }

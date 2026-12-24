@@ -33,6 +33,26 @@ struct DivePlanTests {
         #expect(moved.placed(in: moved.timeZone) == nil)
     }
 
+    /// Evening in California is already tomorrow in the Philippines.
+    @Test func aNewPlanAcrossTheWorldIsNeverInThePast() throws {
+        let zone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+        let now = Self.date("2026-12-24T04:00:00Z") // Dec 23 20:00 there, Dec 24 12:00 in Bohol
+        let bohol = DiveLocation(siteName: "Sample Reef (placeholder)", coordinate: Coordinate(latitude: 9.5, longitude: 123.25))
+        let nineThere = Self.date("2026-12-25T01:00:00Z")
+        #expect(DivePlan.new(at: bohol, history: [], gear: nil, now: now, timeZone: zone).startTime == nineThere)
+
+        // The place picked in the editor afterwards.
+        var plan = DivePlan.new(history: [], gear: nil, now: now, timeZone: zone)
+        #expect(plan.movedToPlace(untouchedStart: true, now: now) == plan) // no place yet
+        plan.location = bohol
+        #expect(plan.movedToPlace(untouchedStart: true, now: now).startTime == nineThere)
+        plan.startTime = Self.date("2026-12-28T22:30:00Z") // the diver chose Dec 28, 14:30
+        #expect(plan.movedToPlace(untouchedStart: false, now: now).startTime == Self.date("2026-12-28T06:30:00Z"))
+        // Close by, the phone's own zone is the better guess.
+        plan.location.coordinate = Coordinate(latitude: 33.4, longitude: -118.4)
+        #expect(plan.movedToPlace(untouchedStart: true, now: now) == plan)
+    }
+
     @Test func theDraftLogCarriesThePlanButNotWhatHasntHappened() {
         var plan = Self.plan()
         plan.buddies = ["Sample Buddy"]

@@ -120,11 +120,12 @@ private struct DayStrip: View {
                 ForEach(days) { day in
                     Button { choose(day.date) } label: {
                         VStack(spacing: 6) {
-                            Text(weekday(day.date)).font(.caption.weight(.semibold))
+                            Text(label(day.date)).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
                             ScoreRing(score: day.best?.divability.score, size: 38)
                         }
-                        .padding(.horizontal, 7)
                         .padding(.vertical, 8)
+                        // Five and a half days fit, so it's clear there are more.
+                        .containerRelativeFrame(.horizontal, count: 11, span: 2, spacing: 6)
                         .background(day.date == chosen ? Color(.tertiarySystemFill) : .clear, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         .contentShape(Rectangle())
                     }
@@ -136,8 +137,8 @@ private struct DayStrip: View {
         .scrollIndicators(.hidden)
     }
 
-    private func weekday(_ date: Date) -> String {
-        var style = Date.FormatStyle.dateTime.weekday(.abbreviated)
+    private func label(_ date: Date) -> String {
+        var style = Date.FormatStyle.dateTime.weekday(.abbreviated).day()
         style.timeZone = zone
         return date.formatted(style)
     }

@@ -42,7 +42,9 @@ bands below are ours and easy to change in one place.
   times estimates.
 - **US National Weather Service** alerts (api.weather.gov): open data, no key.
   Covers the US and its territories. Elsewhere the app says warnings aren't
-  covered; if a check fails it says so. It never shows that as "no warnings".
+  covered; if a check fails it says so. Shown: wind, sea, surf, storm,
+  coastal flood and fog alerts; coastal flood statements and advisories never cap
+  the score. It never shows that as "no warnings".
 - A forecast is reused for 30 minutes and saved for 3 days, for boats with no signal.
 
 ## Plans
@@ -50,6 +52,8 @@ bands below are ours and easy to change in one place.
 - A `DivePlan` is separate from logged dives, so it never counts in numbers,
   stats or stamps. "Log This Dive" opens a draft with the place, time, gear,
   gas, buddies and notes; depth, dive time and end pressure stay empty.
+- A new plan starts tomorrow at 9:00 at the place (rough zone from the longitude
+  when it is far from the phone's).
 - The plan moves into the place's time zone when a forecast gives it, keeping
   the clock time.
 - Gas plan (`Calculations/GasPlan.swift`): gas at the average depth, or the max

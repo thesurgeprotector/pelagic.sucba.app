@@ -580,14 +580,14 @@ private struct UpcomingPlans: View {
     var body: some View {
         ForEach(plans.prefix(Self.shown)) { plan in
             NavigationLink(value: PlanLink.plan(plan.id)) {
-                PlanRow(plan: plan)
+                PlanRow(plan: plan, amongDives: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 24)
                     .padding(.vertical, 10)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            Divider().padding(.leading, 68)
+            Divider().padding(.leading, 80)
         }
         if plans.count > Self.shown {
             NavigationLink("All Planned Dives (\(plans.count))", value: PlanLink.all)

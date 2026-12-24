@@ -79,10 +79,16 @@ struct ForecastTests {
         #expect(throws: ConditionsError.badResponse) { try NationalWeatherService.alerts(in: Data("{}".utf8)) }
     }
 
-    @Test(arguments: [("Special Marine Warning", true), ("Rip Current Statement", true), ("Dense Fog Advisory", true), ("Severe Thunderstorm Warning", true),
+    @Test(arguments: [("Special Marine Warning", true), ("Rip Current Statement", true), ("Dense Fog Advisory", true), ("Severe Thunderstorm Warning", true), ("Coastal Flood Statement", true), ("Storm Surge Warning", true),
                       ("Winter Storm Warning", false), ("Wind Chill Advisory", false), ("Flood Watch", false), ("Red Flag Warning", false)])
     func picksEventsByName(event: String, relevant: Bool) {
         #expect(NationalWeatherService.isRelevant(event) == relevant)
+    }
+
+    @Test func coastalFloodsShowWithoutCappingUnlessAWarning() {
+        #expect(NationalWeatherService.level(of: "Coastal Flood Statement") == .watch)
+        #expect(NationalWeatherService.level(of: "Coastal Flood Advisory") == .watch)
+        #expect(NationalWeatherService.level(of: "Coastal Flood Warning") == .warning)
     }
 
     @Test func onlyUSPlacesAreCovered() {

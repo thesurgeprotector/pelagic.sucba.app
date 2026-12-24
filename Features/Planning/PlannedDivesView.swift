@@ -100,6 +100,8 @@ struct PlannedDivesView: View {
 
 struct PlanRow: View {
     let plan: DivePlan
+    /// In the dive list: lines up with logged dives and says it's a plan.
+    var amongDives = false
     @Environment(\.dateTimePreferences) private var dateTime
 
     var body: some View {
@@ -107,15 +109,17 @@ struct PlanRow: View {
             Image(systemName: plan.isLogged ? "checkmark.circle.fill" : "calendar")
                 .font(.title3)
                 .foregroundStyle(.tint)
-                .frame(minWidth: 32)
+                .frame(minWidth: amongDives ? 44 : 32, alignment: amongDives ? .leading : .center)
                 .accessibilityLabel(plan.isLogged ? Text("Logged") : Text("Planned"))
             VStack(alignment: .leading, spacing: 2) {
                 Text(plan.title ?? String(localized: "Planned dive")).font(.headline)
-                Text(dateTime.dateAndTime(plan.startTime, timeZone: plan.timeZone)).font(.subheadline).foregroundStyle(.secondary)
+                Text(amongDives ? String(localized: "Planned · \(when)") : when).font(.subheadline).foregroundStyle(.secondary)
             }
         }
         .accessibilityElement(children: .combine)
     }
+
+    private var when: String { dateTime.dateAndTime(plan.startTime, timeZone: plan.timeZone) }
 }
 
 extension AppEnvironment {

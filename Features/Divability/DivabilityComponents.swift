@@ -19,6 +19,7 @@ struct ScoreRing: View {
                 .font(.system(size: size * 0.36, weight: .bold, design: .rounded))
                 .monospacedDigit()
         }
+        .padding(size * 0.055) // half the line, so it stays inside its frame
         .frame(width: size, height: size)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Divability"))
@@ -70,13 +71,18 @@ enum DivabilityStyle {
     }
 
     /// What the forecast says about a factor, e.g. "1.2 m" or "14 kn, gusts 20 kn".
-    static func detail(_ factor: Divability.Factor, _ hour: MeasuredConditions, _ units: UnitPreferences) -> String {
-        switch factor {
+    static func detail(_ part: Divability.Part, _ hour: MeasuredConditions, _ units: UnitPreferences) -> String {
+        let penalty = part.penalty
+        switch part.factor {
         case .waves:
             return hour.waveHeightMeters.map { Formatting.measure($0, .length, units) } ?? ""
         case .surge:
-            let depth = Formatting.measure(Divability.surgeDepthMeters, .length, units)
-            return String(localized: "Felt at \(depth)")
+            let depth = Formatting.depth(Divability.surgeDepthMeters, units)
+            return switch penalty {
+            case ..<15: String(localized: "Light at \(depth)")
+            case ..<45: String(localized: "Moderate at \(depth)")
+            default: String(localized: "Strong at \(depth)")
+            }
         case .wind:
             guard let speed = hour.windSpeedMetersPerSecond else { return "" }
             guard let gust = hour.windGustMetersPerSecond, gust > speed else { return knots(speed) }
@@ -132,7 +138,7 @@ struct DivabilityReasons: View {
                     Label(DivabilityStyle.title(part.factor), systemImage: DivabilityStyle.symbol(part.factor))
                         .foregroundStyle(.secondary)
                     Spacer(minLength: 12)
-                    Text(DivabilityStyle.detail(part.factor, conditions, units)).multilineTextAlignment(.trailing)
+                    Text(DivabilityStyle.detail(part, conditions, units)).multilineTextAlignment(.trailing)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -146,6 +152,8 @@ struct MarineAlertRows: View {
     let alerts: [MarineAlert]
     let warnings: ForecastService.Report.Warnings
     let timeZone: TimeZone
+    /// The alerts are the ones in force during a planned dive.
+    var forPlan = false
     @Environment(\.dateTimePreferences) private var dateTime
 
     var body: some View {
@@ -164,7 +172,11 @@ struct MarineAlertRows: View {
             Group {
                 switch warnings {
                 case .checked:
-                    if alerts.isEmpty { Text("No US National Weather Service warnings in force here.") }
+                    if forPlan {
+                        if alerts.isEmpty { Text("No wind, sea or storm warnings issued yet for the time of this dive. They come out only shortly ahead, so check again before you go.") }
+                    } else if alerts.isEmpty {
+                        Text("No wind, sea or storm warnings from the US National Weather Service here.")
+                    }
                 case .notChecked:
                     Text("Official warnings couldn't be checked. Look at the local marine forecast.")
                 case .notCovered:

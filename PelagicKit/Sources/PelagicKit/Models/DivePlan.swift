@@ -68,21 +68,43 @@ public struct DivePlan: Codable, Sendable, Equatable, Identifiable {
     /// A new plan at a place: tomorrow at 9:00, with the diver's usual tank,
     /// water, and the gear a new dive would start with.
     public static func new(at location: DiveLocation = DiveLocation(), history: [DiveLog], gear: DiveGear?, now: Date = .now, timeZone: TimeZone = .current) -> DivePlan {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = timeZone
-        let tomorrow = calendar.date(byAdding: .day, value: 1, to: now) ?? now
-        let start = calendar.date(bySettingHour: 9, minute: 0, second: 0, of: tomorrow) ?? tomorrow
+        let zone = location.coordinate.flatMap { roughZone(at: $0, unlessNear: timeZone, now: now) } ?? timeZone
         let usual = DiveAutofill.suggestions(from: history)
         let setup = usual.tankSetup
         return DivePlan(
             location: location,
-            startTime: start,
-            timeZoneIdentifier: timeZone.identifier,
+            startTime: defaultStart(now: now, timeZone: zone),
+            timeZoneIdentifier: zone.identifier,
             tank: TankUse(tank: setup?.tank ?? TankSpec(), mix: setup?.mix ?? .air, startPressureBar: usual.startPressureBar ?? setup?.tank.workingPressureBar),
             water: usual.water ?? .salt,
             gear: gear ?? DiveGear(),
             createdAt: now
         )
+    }
+
+    /// Tomorrow at 9:00 on that zone's clock.
+    public static func defaultStart(now: Date, timeZone: TimeZone) -> Date {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        let tomorrow = calendar.date(byAdding: .day, value: 1, to: now) ?? now
+        return calendar.date(bySettingHour: 9, minute: 0, second: 0, of: tomorrow) ?? tomorrow
+    }
+
+    /// Whole hours from the longitude, until a forecast gives the real zone.
+    /// Nil when that is within two hours of `zone`, which is then the better
+    /// guess. Keeps "tomorrow" from being yesterday across the world.
+    static func roughZone(at coordinate: Coordinate, unlessNear zone: TimeZone, now: Date) -> TimeZone? {
+        let rough = SiteForecast(coordinate: coordinate, hours: []).timeZone
+        return abs(rough.secondsFromGMT(for: now) - zone.secondsFromGMT(for: now)) <= 7_200 ? nil : rough
+    }
+
+    /// After the place changed: a start the diver hasn't touched becomes
+    /// tomorrow at 9:00 there; one they chose keeps its clock time.
+    public func movedToPlace(untouchedStart: Bool, now: Date = .now) -> DivePlan {
+        guard let coordinate = location.coordinate, let zone = Self.roughZone(at: coordinate, unlessNear: timeZone, now: now) else { return self }
+        var result = placed(in: zone) ?? self
+        if untouchedStart { result.startTime = Self.defaultStart(now: now, timeZone: zone) }
+        return result
     }
 
     /// The plan in its place's zone, keeping the clock time the diver chose
