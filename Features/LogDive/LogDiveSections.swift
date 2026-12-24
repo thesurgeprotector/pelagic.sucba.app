@@ -100,7 +100,7 @@ struct GasFields: View {
             }
         }
         TankPicker(spec: tank.tank, units: units)
-        MixFields(mix: tank.mix)
+        AirNitroxFields(mix: tank.mix)
         MeasureField(title: "Start pressure", value: tank.startPressureBar, kind: .pressure, units: units, suggestion: suggestions.startPressureBar)
         MeasureField(title: "End pressure", value: tank.endPressureBar, kind: .pressure, units: units)
         if showsConsumption {
@@ -116,7 +116,7 @@ struct GasFields: View {
 
 /// Air or nitrox, and the oxygen share. Trimix shows but is edited under
 /// Tech Diving.
-struct MixFields: View {
+struct AirNitroxFields: View {
     @Binding var mix: GasMix
 
     var body: some View {

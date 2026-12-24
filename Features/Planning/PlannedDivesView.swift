@@ -7,7 +7,7 @@ enum PlanLink: Hashable, Identifiable {
     case plan(UUID)
     var id: Self { self }
 
-    @ViewBuilder var destination: some View {
+    @MainActor @ViewBuilder var destination: some View {
         switch self {
         case .all: PlannedDivesView()
         case .plan(let id): PlanView(planID: id)
