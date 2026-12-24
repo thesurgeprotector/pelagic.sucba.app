@@ -57,7 +57,7 @@ struct DiverSiteEditor: View {
                 }
                 DiverSiteDetailsFields(details: $site.details, units: units)
                 divesSection
-                PublicSubmissionSection(site: $site, registry: .bundled)
+                PublicSubmissionSection(site: $site, registry: env.sites.registry)
             }
             .navigationTitle(isNew ? "New Dive Site" : "Edit Dive Site")
             .navigationBarTitleDisplayMode(.inline)

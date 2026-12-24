@@ -41,7 +41,7 @@ struct LogbookView: View {
                 // Flighty (Serge, 2026-12-19); the bar shows only without them.
                 .toolbar(dives?.isEmpty == false && loadError == nil ? .hidden : .visible, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
-                .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: .bundled) }
+                .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: env.sites.registry) }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Settings", systemImage: "gearshape") { showingSettings = true }
