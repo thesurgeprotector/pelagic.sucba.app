@@ -251,15 +251,28 @@ public struct DiveSiteRegistry: DiveSiteSource {
     public let lists: [SiteList]
     /// When the pins and sources were last checked (yyyy-MM-dd).
     public let checkedOn: String?
+    /// Goes up each time downloaded sites are added, so caches notice a
+    /// change that keeps the number of sites. 0 for the bundled list.
+    public let revision: Int
     private let byID: [UUID: RegistrySite]
 
-    public init(sites: [RegistrySite], list: ListSource? = nil, lists: [SiteList] = [], checkedOn: String? = nil) {
+    public init(sites: [RegistrySite], list: ListSource? = nil, lists: [SiteList] = [], checkedOn: String? = nil, revision: Int = 0) {
+        self.revision = revision
         self.sites = sites
         self.list = list
         self.lists = lists
         self.checkedOn = checkedOn
         self.byID = Dictionary(sites.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
+
+    /// This registry with divers' published sites added (`SiteRegistryStore`).
+    /// A site already here is kept as it is.
+    public func adding(_ published: [RegistrySite], revision: Int) -> DiveSiteRegistry {
+        DiveSiteRegistry(sites: sites + published.filter { byID[$0.id] == nil }, list: list, lists: lists, checkedOn: checkedOn, revision: revision)
+    }
+
+    /// Sites divers submitted.
+    public var submittedSites: [RegistrySite] { sites.filter { $0.credit != nil } }
 
     // MARK: Loading
 
