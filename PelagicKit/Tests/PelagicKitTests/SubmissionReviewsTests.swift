@@ -101,8 +101,8 @@ struct SubmissionReviewsTests {
         let sites = """
         [{"id":"20000000-0000-0000-0000-000000000001","version":"2026-12-24T01:40:00.123456+00:00","submitted_at":"2026-12-20T09:00:00+00:00","republishing":true,
           "nearby":[{"id":"20000000-0000-0000-0000-000000000009","name":"Sample Reef (placeholder)","meters":556}],
-          "payload":{"id":"20000000-0000-0000-0000-000000000001","name":"Sample Wall (placeholder)","types":["wall"],
-            "location":{"siteName":"Sample Wall (placeholder)","countryCode":"PH","coordinate":{"latitude":9.5,"longitude":123.25}},
+          "payload":{"id":"20000000-0000-0000-0000-000000000001","name":"Sample Wall (placeholder)","types":["wall"],"details":{},"createdAt":"2026-12-20T09:00:00.000Z",
+            "location":{"siteName":"Sample Wall (placeholder)","region":"","operatorName":"","countryCode":"PH","coordinate":{"latitude":9.5,"longitude":123.25}},
             "submission":{"credit":{"name":"Diver A"},"submittedAt":"2026-12-20T09:00:00.000Z","review":null}}},
          {"id":"20000000-0000-0000-0000-000000000002","version":"x","republishing":false,"nearby":[],"payload":{"name":5}}]
         """
