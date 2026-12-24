@@ -87,7 +87,7 @@ enum PaperLogValues {
 
     static func weight(_ raw: String) -> Measure<WeightUnit>? {
         // "lbs" by hand is often read as "Ibs", "1bs" or "lOs".
-        let text = raw.replacingOccurrences(of: #"(?<=\d)\s*[lI1|][bO06]s\b"#, with: " lbs", options: .regularExpression)
+        let text = raw.replacingOccurrences(of: #"(?<=\d)\s*[lLI1|][bO06]s\b"#, with: " lbs", options: .regularExpression)
         guard let g = measure(text, units: #"(kgs?|kilos?|lbs?|pounds?|#)"#, others: #"min|bar|psi|m\b|ft|[°º%]|l\b"#), let value = number(g[1]) else { return nil }
         return Measure(value: value, unit: g[2].map { $0.lowercased().hasPrefix("k") ? .kilograms : .pounds })
     }

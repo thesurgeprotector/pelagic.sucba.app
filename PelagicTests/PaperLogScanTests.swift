@@ -14,13 +14,16 @@ struct PaperLogScanTests {
     private func close(_ a: Double?, _ b: Double) -> Bool { a.map { abs($0 - b) < 0.1 } ?? false }
 
     @Test func readsBoxesWithValuesUnderLabels() async throws {
-        let dive = try #require(try await drafts(SamplePaperPages.boxes).first).dive
+        let draft = try #require(try await drafts(SamplePaperPages.boxes).first)
+        let dive = draft.dive
         #expect(dive.startTime == ISO8601DateFormatter().date(from: "2015-06-14T09:40:00Z"))
         #expect(dive.location.siteName == "Sample Wall")
         #expect(dive.details.durationSeconds == 2700)
         #expect(close(dive.details.maxDepthMeters, 21.9))
         #expect(close(dive.gas.primary?.startPressureBar, 206.8))
         #expect(close(dive.gas.primary?.endPressureBar, 48.3))
+        #expect(close(dive.gear.weightKilograms, 6.35))
+        #expect(draft.doubts[.weight] == nil)
         #expect(dive.people.buddies == ["Alex Sample"])
         #expect(dive.notes.text.contains("turtles"))
     }

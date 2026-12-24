@@ -313,6 +313,7 @@ struct PaperLogFormTests {
         #expect(V.bestReading("Alex van Sample", alternatives: ["Alex van sample"], currentYear: 2026) == "Alex van Sample")
         #expect(V.bestReading("18 m", alternatives: ["16 m"], currentYear: 2026) == "18 m")
         #expect(V.weight("14 lOs") == .init(value: 14, unit: .pounds))
+        #expect(V.weight("14 LOs") == .init(value: 14, unit: .pounds))
     }
 
     @Test func readsHandwritingWithoutLabels() throws {
