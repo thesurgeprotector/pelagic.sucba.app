@@ -122,7 +122,7 @@ final class AppEnvironment {
     }
 
     /// For Xcode Previews and tests: Pro on (unless `tier` says otherwise), no backend, in-memory dives.
-    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver, auth: AuthService.State = .signedOut, sync: SyncEngine.Status = .signedOut, forecasts: PreviewForecasts.Mode = .sample, plans: [DivePlan] = []) -> AppEnvironment {
+    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver, auth: AuthService.State = .signedOut, sync: SyncEngine.Status = .signedOut, forecasts: PreviewForecasts.Mode = .sample, plans: [DivePlan] = [], forecastService: ForecastService? = nil) -> AppEnvironment {
         let preferences = PreferencesStore(defaults: UserDefaults(suiteName: "preview")!)
         preferences.units = units
         let store = DiveStore.inMemory(seed: seed)
@@ -135,7 +135,7 @@ final class AppEnvironment {
             diver: .temporary(diver),
             auth: AuthService(previewState: auth),
             sync: .preview(sync, lastSyncedAt: sync == .idle ? .now.addingTimeInterval(-300) : nil),
-            forecasts: ForecastService(provider: PreviewForecasts(mode: forecasts), alerts: PreviewForecasts(mode: forecasts))
+            forecasts: forecastService ?? ForecastService(provider: PreviewForecasts(mode: forecasts), alerts: PreviewForecasts(mode: forecasts))
         )
     }
 

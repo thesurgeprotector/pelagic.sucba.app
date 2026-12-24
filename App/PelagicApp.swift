@@ -14,10 +14,17 @@ struct PelagicApp: App {
         }
     }
 
+    #if DEBUG
+    /// Kept, so its in-memory plans survive redraws.
+    @State private var planningProbe = PlanningDebugProbe.fromLaunchArguments()
+    #endif
+
     @ViewBuilder
     private var root: some View {
         #if DEBUG
         if let probe = SpeciesDebugProbe.fromLaunchArguments() {
+            probe
+        } else if let probe = planningProbe {
             probe
         } else {
             MainTabView()
