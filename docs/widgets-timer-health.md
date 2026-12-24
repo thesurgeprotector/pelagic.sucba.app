@@ -50,3 +50,18 @@ Shortcuts are App Intents that run in the app.
 - App Shortcuts fail in unsigned simulator builds ("Unable to run App Shortcut");
   signed with a team they work.
 - For someone on the surface. It is never dive guidance.
+
+## Signing for a real iPhone
+
+Checked on 2026-12-24 with a free Apple account (Xcode's Personal Team):
+
+- The app, the widget extension, Health and the App Group all sign and install.
+- `xcodebuild -allowProvisioningUpdates` registers the app IDs and Health, but
+  left the App Group list in the profiles empty. The group had to be ticked once
+  in Xcode, under Signing & Capabilities, for both the app and the widget
+  target. Xcode then adds the literal group name to both entitlements files:
+  undo that, because `group.$(PELAGIC_BUNDLE_ID)` already covers it.
+- Name the iPhone in the build destination. Building for any iPhone failed with
+  "Your team has no devices".
+- Free profiles last 7 days. Reinstall over the app and never delete it, because
+  the dives are stored inside it.
