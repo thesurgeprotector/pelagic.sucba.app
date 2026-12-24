@@ -45,6 +45,7 @@ struct SpeciesReviewView: View {
             Section {
                 Button("Accept", systemImage: "checkmark.circle") { decide(true) }
                 Button("Dismiss", systemImage: "xmark.circle", role: .destructive) { decide(false) }
+                    .tint(.red)
             } footer: {
                 Text("This clears it from the queue and keeps your decision. Accepted names aren't public yet, and the diver's log stays as it is.")
             }

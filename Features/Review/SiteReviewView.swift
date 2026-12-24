@@ -59,11 +59,6 @@ struct SiteReviewView: View {
         .navigationTitle(site.name)
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) { buttons }
-        .confirmationDialog("Publish \(site.name)?", isPresented: $confirmingPublish, titleVisibility: .visible) {
-            Button("Publish") { Task { if await env.reviews.decide(submission, approve: true) { dismiss() } } }
-        } message: {
-            Text("Every diver will be able to find it. You can't take it down from the app.")
-        }
         .sheet(isPresented: $declining) {
             DeclineSiteSheet(submission: submission) { dismiss() }
         }
@@ -76,7 +71,7 @@ struct SiteReviewView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(verbatim: listed.name)
                     Spacer(minLength: 16)
-                    Text(Measurement(value: listed.meters, unit: UnitLength.meters).formatted(.measurement(width: .abbreviated, usage: .road)))
+                    Text(Formatting.measure(listed.meters, .length, env.preferences.units))
                         .foregroundStyle(.secondary)
                 }
                 .font(.subheadline)
@@ -89,9 +84,15 @@ struct SiteReviewView: View {
         HStack(spacing: 12) {
             Button(role: .destructive) { declining = true } label: { Text("Decline").frame(maxWidth: .infinity) }
                 .buttonStyle(.bordered)
+                .tint(.red)
             Button { confirmingPublish = true } label: { Text("Publish").frame(maxWidth: .infinity) }
                 .buttonStyle(.borderedProminent)
                 .disabled(!site.canSubmit)
+                .confirmationDialog("Publish \(site.name)?", isPresented: $confirmingPublish, titleVisibility: .visible) {
+                    Button("Publish") { Task { if await env.reviews.decide(submission, approve: true) { dismiss() } } }
+                } message: {
+                    Text("Every diver will be able to find it. You can't take it down from the app.")
+                }
         }
         .controlSize(.large)
         .disabled(env.reviews.isDeciding)
@@ -118,7 +119,7 @@ private struct ReviewPinMap: View {
         } label: {
             // Still, with the pin as an overlay: annotations in a scrolling
             // page don't draw until touched (see DiveSiteDetailView).
-            Map(initialPosition: .region(MKCoordinateRegion(center: center, latitudinalMeters: 6_000, longitudinalMeters: 6_000)), interactionModes: [])
+            Map(initialPosition: .region(MKCoordinateRegion(center: center, latitudinalMeters: 20_000, longitudinalMeters: 20_000)), interactionModes: [])
                 .mapStyle(.hybrid)
                 .allowsHitTesting(false)
                 .overlay {
