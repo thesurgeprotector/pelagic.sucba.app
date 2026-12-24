@@ -32,11 +32,17 @@ final class AppEnvironment {
     /// Reads dives from dive computers over Bluetooth. Nil until the app has
     /// a connector; the Connect screen then points to file import.
     let diveComputers: (any DiveComputerConnector)?
+    /// The dive timer, also on the Lock Screen.
+    let timer: DiveTimerStore
+    /// Dives an Apple Watch saved in Apple Health.
+    let health: any HealthDiveSource
+    /// Where a widget or shortcut asked to go.
+    let router = AppRouter()
     /// Set when the on-disk store could not open and dives are kept in
     /// memory for this session. The logbook shows an error state.
     let storageError: (any Error)?
 
-    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, storageError: (any Error)? = nil) {
+    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, timer: DiveTimerStore = .scratch(), health: any HealthDiveSource = PreviewHealthDives(), storageError: (any Error)? = nil) {
         self.entitlements = entitlements
         self.backend = backend
         self.dives = dives
@@ -46,6 +52,8 @@ final class AppEnvironment {
         self.auth = auth ?? AuthService(provider: nil)
         self.sync = sync ?? SyncEngine(dives: dives, diver: diver, photos: photos, stateURL: nil, makeRemote: nil)
         self.diveComputers = diveComputers
+        self.timer = timer
+        self.health = health
         self.storageError = storageError
         let conditions = ConditionsService(provider: conditionsProvider, store: dives)
         self.conditions = conditions
@@ -113,12 +121,14 @@ final class AppEnvironment {
             sync: sync,
             conditionsProvider: OpenMeteoProvider(),
             timeZoneLookup: GeocoderTimeZoneLookup(),
+            timer: DiveTimerStore(display: DiveTimerActivity()),
+            health: HealthDiveReader(),
             storageError: storageError
         )
     }
 
     /// For Xcode Previews and tests: Pro on (unless `tier` says otherwise), no backend, in-memory dives.
-    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver, auth: AuthService.State = .signedOut, sync: SyncEngine.Status = .signedOut) -> AppEnvironment {
+    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver, auth: AuthService.State = .signedOut, sync: SyncEngine.Status = .signedOut, timer: DiveTimer = .init()) -> AppEnvironment {
         let preferences = PreferencesStore(defaults: UserDefaults(suiteName: "preview")!)
         preferences.units = units
         return AppEnvironment(
@@ -128,7 +138,8 @@ final class AppEnvironment {
             preferences: preferences,
             diver: .temporary(diver),
             auth: AuthService(previewState: auth),
-            sync: .preview(sync, lastSyncedAt: sync == .idle ? .now.addingTimeInterval(-300) : nil)
+            sync: .preview(sync, lastSyncedAt: sync == .idle ? .now.addingTimeInterval(-300) : nil),
+            timer: .scratch(timer)
         )
     }
 
@@ -149,6 +160,13 @@ extension PhotoStore {
     /// Application Support cannot be opened.
     static func temporary() -> PhotoStore {
         PhotoStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent("DivePhotos", isDirectory: true))
+    }
+}
+
+extension DiveTimerStore {
+    /// Kept nowhere and shown nowhere else, for previews and tests.
+    static func scratch(_ timer: DiveTimer = .init()) -> DiveTimerStore {
+        DiveTimerStore(timer: timer, defaults: UserDefaults(suiteName: "preview.timer")!)
     }
 }
 

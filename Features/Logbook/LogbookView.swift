@@ -22,6 +22,8 @@ struct LogbookView: View {
     @State private var newDive: DiveLog?
     @State private var showingConnect = false
     @State private var showingImport = false
+    @State private var showingHealth = false
+    @State private var showingTimer = false
     @State private var showingSettings = false
     @State private var stopBeforeSite = PanelStop.half
     /// The finger's live pull on the sheet, shared with the bits that
@@ -85,6 +87,9 @@ struct LogbookView: View {
             }
         }
         .sheet(isPresented: $showingImport) { ImportView() }
+        .sheet(isPresented: $showingHealth) { HealthImportView() }
+        .sheet(isPresented: $showingTimer) { DiveTimerView() }
+        .onChange(of: env.router.link, initial: true) { _, link in follow(link) }
         .sheet(isPresented: $showingSettings) { LogbookSettingsView() }
         .task(id: env.dives.revision) { reload() }
         .onChange(of: env.preferences.logAutomation.diveNumbers) { reload() }
@@ -110,6 +115,7 @@ struct LogbookView: View {
                     Button("Log a Dive") { startNewDive() }
                         .buttonStyle(.borderedProminent)
                     Button("Import from Another App") { showingImport = true }
+                    Button("Import from Apple Health") { showingHealth = true }
                     #if DEBUG
                     Button("Load Sample Dives (debug)") {
                         try? env.dives.save(SampleDives.all + [SampleDives.computerLogged])
@@ -242,7 +248,9 @@ struct LogbookView: View {
     private var addMenu: some View {
         Group {
             Button("Log a Dive", systemImage: "square.and.pencil") { startNewDive() }
+            Button("Start Dive Timer", systemImage: "stopwatch") { showingTimer = true }
             Button("Import from File", systemImage: "square.and.arrow.down") { showingImport = true }
+            Button("Import from Apple Health", systemImage: "applewatch") { showingHealth = true }
             Button("Connect Dive Computer", systemImage: "antenna.radiowaves.left.and.right") { showingConnect = true }
         }
     }
@@ -299,6 +307,19 @@ struct LogbookView: View {
         .accessibilityElement(children: .contain)
         .accessibilityAction(named: Text("Show the list full screen")) { withAnimation(Self.settle) { stop = .full } }
         .accessibilityAction(named: Text("Show the globe")) { withAnimation(Self.settle) { stop = .peek } }
+    }
+
+    /// Goes where a widget, shortcut or the Lock Screen timer asked.
+    private func follow(_ link: AppLink?) {
+        guard let link, link != .gear else { return }
+        env.router.link = nil
+        if dives == nil { reload() } // the app may have just launched
+        switch link {
+        case .dive(let id): path = dives?.contains { $0.id == id } == true ? NavigationPath([id]) : NavigationPath()
+        case .newDive: startNewDive()
+        case .diveTimer: showingTimer = true
+        case .log, .gear: path = NavigationPath()
+        }
     }
 
     private func startNewDive() {
