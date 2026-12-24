@@ -208,6 +208,9 @@ struct SpeciesTests {
         #expect(db.findSpecies("eelgrass").first?.scientificName == "Zostera marina")
         #expect(db.findSpecies("neptune grass").first?.scientificName == "Posidonia oceanica")
         #expect(db.findSpecies("kelp").count >= 5)
+        // A one-word search lists species that are one first: kelps before kelp crabs.
+        #expect(db.findSpecies("kelp").first?.category == "algae")
+        #expect(db.findSpecies("manatee").last?.commonName == "Manatee grass")
         #expect(db.category(id: "algae")?.systemImage == "SpeciesKelp")
     }
 

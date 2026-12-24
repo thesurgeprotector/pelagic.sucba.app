@@ -443,9 +443,12 @@ public struct SpeciesDatabase: Codable, Sendable, Equatable {
     }
 
     /// Species whose common, other or scientific name starts with `text`
-    /// (any word), optionally in one category. Common names first (those
-    /// that start with `text` before those where a later word does), then
-    /// other names, then scientific names; alphabetical within each.
+    /// (any word), optionally in one category. Common names first: an exact
+    /// name, then names whose last word is a one-word `text` (so "manatee"
+    /// lists West Indian manatee before Manatee grass, and "kelp" lists
+    /// kelps before kelp crabs), then names that start with `text`, then
+    /// those where a later word does. Then other names, then scientific
+    /// names; alphabetical within each.
     public func findSpecies(_ text: String, category: String? = nil, limit: Int = 25) -> [SpeciesProfile] {
         let query = DiveMediaMatching.fold(text)
         guard !query.isEmpty else { return [] }
@@ -453,8 +456,15 @@ public struct SpeciesDatabase: Codable, Sendable, Equatable {
         let ranked = pool.compactMap { profile -> (SpeciesProfile, Int)? in
             // A species with no English name shows its Latin one as its
             // common name; it ranks with the Latin matches.
-            if profile.commonName != profile.scientificName,
-               let rank = DiveMediaMatching.matchRank(DiveMediaMatching.fold(profile.commonName), query) { return (profile, rank) }
+            if profile.commonName != profile.scientificName {
+                let name = DiveMediaMatching.fold(profile.commonName)
+                if let rank = DiveMediaMatching.matchRank(name, query) {
+                    let nameWords = Self.searchWords(name), queryWords = Self.searchWords(query)
+                    if nameWords == queryWords { return (profile, -2) }
+                    if queryWords.count == 1, nameWords.last == queryWords[0] { return (profile, -1) }
+                    return (profile, rank)
+                }
+            }
             if profile.otherNames.contains(where: { DiveMediaMatching.matches(DiveMediaMatching.fold($0), query) }) { return (profile, 2) }
             if DiveMediaMatching.matches(DiveMediaMatching.fold(profile.scientificName), query) { return (profile, 3) }
             return nil
@@ -463,6 +473,10 @@ public struct SpeciesDatabase: Codable, Sendable, Equatable {
             .sorted { a, b in a.1 != b.1 ? a.1 < b.1 : a.0.commonName.localizedStandardCompare(b.0.commonName) == .orderedAscending }
             .prefix(limit)
             .map(\.0)
+    }
+
+    private static func searchWords(_ text: String) -> [Substring] {
+        text.split(whereSeparator: { $0 == " " || $0 == "-" })
     }
 
     /// The area a dive location falls in: within the area's radius of its
