@@ -113,6 +113,7 @@ private struct DayStrip: View {
     let zone: TimeZone
     let chosen: Date
     let choose: (Date) -> Void
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         ScrollView(.horizontal) {
@@ -124,8 +125,9 @@ private struct DayStrip: View {
                             ScoreRing(score: day.best?.divability.score, size: 38)
                         }
                         .padding(.vertical, 8)
-                        // Five and a half days fit, so it's clear there are more.
-                        .containerRelativeFrame(.horizontal, count: 11, span: 2, spacing: 6)
+                        // Five and a half days fit (two and a half at the
+                        // largest text sizes), so it's clear there are more.
+                        .containerRelativeFrame(.horizontal, count: textSize.isAccessibilitySize ? 5 : 11, span: 2, spacing: 6)
                         .background(day.date == chosen ? Color(.tertiarySystemFill) : .clear, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         .contentShape(Rectangle())
                     }
