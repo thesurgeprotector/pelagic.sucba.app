@@ -117,6 +117,7 @@ private struct PlanPage: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
         .task(id: lookup) { await loadForecast() }
+        .onChange(of: plan.timeZoneIdentifier) { moveToPlaceZone() }
         .sheet(isPresented: $editing) { PlanEditor(plan: plan, mode: .edit, onSave: save) }
         .sheet(isPresented: $logging) { LogDiveView(dive: plan.draftLog(), mode: .new, onSave: log) }
         .confirmationDialog("Delete this plan?", isPresented: $confirmingDelete, titleVisibility: .visible) {
@@ -160,8 +161,15 @@ private struct PlanPage: View {
         isLoading = true
         guard let found = try? await env.forecasts.report(at: coordinate, includeSea: plan.water != .fresh, countryCode: lookup.country), !Task.isCancelled else { return }
         report = found
-        // The forecast knows the place's time zone: 9:00 means 9:00 there.
-        if canEdit, logged == nil, found.forecast.timeZoneIdentifier != nil, let placed = plan.placed(in: found.forecast.timeZone) { save(placed) }
+        moveToPlaceZone()
+    }
+
+    /// The forecast knows the place's time zone: 9:00 means 9:00 there.
+    /// Works from the stored plan, which may have changed while loading.
+    private func moveToPlaceZone() {
+        guard canEdit, logged == nil, let forecast = report?.forecast, forecast.timeZoneIdentifier != nil,
+              let stored = try? env.dives.divePlan(id: plan.id), let placed = stored.placed(in: forecast.timeZone) else { return }
+        save(placed)
     }
 
     private func save(_ plan: DivePlan) {
