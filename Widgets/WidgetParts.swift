@@ -126,6 +126,6 @@ enum WidgetText {
     }
 
     static func title(_ dive: WidgetSnapshot.LastDive) -> String {
-        dive.title ?? dive.number.map { String(localized: "Dive \($0)") } ?? String(localized: "Untitled dive")
+        dive.title ?? String(localized: "Untitled dive")
     }
 }

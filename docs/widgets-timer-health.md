@@ -34,6 +34,10 @@ each midnight.
   (about 5 MB). Splitting PelagicKit would avoid that; ask Serge first.
 - Next planned dive: add a `nextPlan` field once dive plans are on main.
 
+- Dives never live in the shared container. `DiveStore.liveConfiguration` pins the
+  store to the app's own folder, because SwiftData otherwise moves it into the App
+  Group as soon as the app has one (seen 2026-12-24).
+
 ## Dive timer
 
 `DiveTimer` (rules) and `DiveTimerStore` (saving) are in PelagicKit;
@@ -43,4 +47,6 @@ Shortcuts are App Intents that run in the app.
 - Dive time, then surface interval. Ending a dive keeps it under "Ready to log";
   the app offers it the next time it opens. Nothing enters the log by itself.
 - iOS takes a Live Activity off after 8 to 12 hours. The timer runs on in the app.
+- App Shortcuts fail in unsigned simulator builds ("Unable to run App Shortcut");
+  signed with a team they work.
 - For someone on the surface. It is never dive guidance.
