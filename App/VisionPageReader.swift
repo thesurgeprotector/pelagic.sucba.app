@@ -17,9 +17,9 @@ struct VisionPageReader: PaperPageReader {
         }
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
-        // Logbooks are mostly numbers, units and names, which correction
-        // turns into dictionary words.
-        request.usesLanguageCorrection = false
+        // Without correction Vision gives a single reading per line, and the
+        // second guess is what fixes its slips (`bestReading` in PelagicKit).
+        request.usesLanguageCorrection = true
         request.automaticallyDetectsLanguage = true
         try VNImageRequestHandler(data: image, options: [:]).perform([request])
 
