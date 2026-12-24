@@ -75,7 +75,7 @@ struct MyDiveSitesView: View {
         do {
             let saved = try env.dives.diverSites()
             sites = saved
-            fromDives = MyDiveSites.unsavedSites(dives: try env.dives.allDives(), saved: saved)
+            fromDives = MyDiveSites.unsavedSites(dives: try env.dives.allDives(), saved: saved, registry: env.sites.registry)
             loadError = nil
         } catch {
             loadError = error.localizedDescription

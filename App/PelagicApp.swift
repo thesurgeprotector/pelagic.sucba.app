@@ -44,6 +44,7 @@ struct PelagicApp: App {
                 .environment(\.calendar, environment.preferences.firstWeekday.calendar(adjusting: .current))
                 .preferredColorScheme(colorScheme)
                 .task { await environment.start() }
+                .task { await environment.sites.refresh() }
                 // The big bundled lists (species, sites, outlines) load in
                 // the background at launch, not on the first screen that
                 // needs them (a first dive page stalled on them, 2026-12-23).
@@ -59,9 +60,12 @@ struct PelagicApp: App {
                 // Sync runs while signed in, and catches up when the app opens.
                 .onChange(of: environment.auth.account, initial: true) { _, account in
                     environment.sync.accountChanged(account)
+                    Task { await environment.reviews.accountChanged(account) }
                 }
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { environment.sync.requestSync() }
+                    guard phase == .active else { return }
+                    environment.sync.requestSync()
+                    Task { await environment.sites.refresh() }
                 }
         }
     }

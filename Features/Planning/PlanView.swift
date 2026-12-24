@@ -81,8 +81,8 @@ private struct PlanPage: View {
     }
 
     private var lookup: Lookup {
-        Lookup(coordinate: plan.coordinate(registry: .bundled), water: plan.water,
-               country: plan.location.countryCode ?? DiveSiteRegistry.bundled.site(for: plan.location)?.countryCode, attempt: attempt)
+        Lookup(coordinate: plan.coordinate(registry: env.sites.registry), water: plan.water,
+               country: plan.location.countryCode ?? env.sites.registry.site(for: plan.location)?.countryCode, attempt: attempt)
     }
 
     var body: some View {
@@ -101,7 +101,7 @@ private struct PlanPage: View {
                 if !canEdit {
                     ProBadge(text: String(localized: "Planning dives is part of \(Brand.proName). Your plans stay here to read."))
                 }
-                PlanOutlookCard(plan: plan, outlook: PlanOutlook.make(for: plan, forecast: report?.forecast, alerts: report?.alerts ?? []),
+                PlanOutlookCard(plan: plan, outlook: PlanOutlook.make(for: plan, forecast: report?.forecast, alerts: report?.alerts ?? [], registry: env.sites.registry),
                                 report: report, isLoading: isLoading, units: units, retry: { attempt += 1 })
                 GasPlanCard(plan: plan, usualRMV: GasPlan.usualRMV(in: history), units: units, edit: canEdit ? { editing = true } : nil)
                 PackingCard(plan: plan, locker: locker, units: units, canEdit: canEdit, save: save)
