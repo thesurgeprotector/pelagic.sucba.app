@@ -1,0 +1,274 @@
+import Foundation
+import Observation
+
+/// A submitted site as a reviewer sees it (`pending_site_submissions`).
+public struct SiteForReview: Sendable, Equatable, Identifiable, Hashable {
+    /// A public site within 2 km: maybe the same one.
+    public struct Nearby: Codable, Sendable, Equatable, Hashable, Identifiable {
+        public var id: UUID
+        public var name: String
+        public var meters: Double
+
+        public init(id: UUID, name: String, meters: Double) {
+            self.id = id
+            self.name = name
+            self.meters = meters
+        }
+    }
+
+    public var site: DiverSite
+    /// The server's version of the row, sent back with the decision so
+    /// nobody publishes edits they haven't seen. Postgres text, kept as is.
+    public var version: String
+    /// It was published before; publishing again updates the public page.
+    public var republishing: Bool
+    public var nearby: [Nearby]
+
+    public var id: UUID { site.id }
+
+    public init(site: DiverSite, version: String, republishing: Bool = false, nearby: [Nearby] = []) {
+        self.site = site
+        self.version = version
+        self.republishing = republishing
+        self.nearby = nearby
+    }
+
+    public static func == (a: Self, b: Self) -> Bool {
+        a.site == b.site && a.version == b.version && a.republishing == b.republishing && a.nearby == b.nearby
+    }
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(site.id)
+        hasher.combine(version)
+    }
+}
+
+/// A species name a diver typed by hand and sent for review
+/// (`pending_species_sightings`).
+public struct SpeciesForReview: Sendable, Equatable, Identifiable, Hashable {
+    public var diveID: UUID
+    public var sightingID: UUID
+    public var name: String
+    public var count: Int?
+    public var note: String?
+    public var startTime: Date?
+    public var siteName: String?
+    public var countryCode: String?
+    public var coordinate: Coordinate?
+
+    public struct ID: Hashable, Sendable {
+        var dive: UUID
+        var sighting: UUID
+    }
+    public var id: ID { ID(dive: diveID, sighting: sightingID) }
+
+    public init(diveID: UUID, sightingID: UUID, name: String, count: Int? = nil, note: String? = nil, startTime: Date? = nil, siteName: String? = nil, countryCode: String? = nil, coordinate: Coordinate? = nil) {
+        self.diveID = diveID
+        self.sightingID = sightingID
+        self.name = name
+        self.count = count
+        self.note = note
+        self.startTime = startTime
+        self.siteName = siteName
+        self.countryCode = countryCode
+        self.coordinate = coordinate
+    }
+}
+
+/// Everything waiting for review.
+public struct ReviewQueue: Sendable, Equatable {
+    public var sites: [SiteForReview]
+    public var species: [SpeciesForReview]
+    /// Rows this version of the app can't read.
+    public var unreadable: Int
+
+    public init(sites: [SiteForReview] = [], species: [SpeciesForReview] = [], unreadable: Int = 0) {
+        self.sites = sites
+        self.species = species
+        self.unreadable = unreadable
+    }
+
+    public var count: Int { sites.count + species.count + unreadable }
+    public var isEmpty: Bool { count == 0 }
+
+    /// Reads the JSON rows of the two queue functions.
+    public static func decode(sites: Data, species: Data) throws -> ReviewQueue {
+        let siteRows = try SyncCoding.decoder.decode([Lossy<SiteRow>].self, from: sites)
+        let speciesRows = try SyncCoding.decoder.decode([Lossy<SpeciesRow>].self, from: species)
+        var queue = ReviewQueue()
+        queue.sites = siteRows.compactMap(\.value).map {
+            SiteForReview(site: $0.payload, version: $0.version, republishing: $0.republishing, nearby: $0.nearby)
+        }
+        queue.species = speciesRows.compactMap(\.value).map { row in
+            var pin: Coordinate?
+            if let latitude = row.latitude, let longitude = row.longitude { pin = Coordinate(latitude: latitude, longitude: longitude) }
+            return SpeciesForReview(diveID: row.dive_id, sightingID: row.sighting_id, name: row.name, count: row.count, note: row.note,
+                                    startTime: row.start_time, siteName: row.site_name, countryCode: row.country_code, coordinate: pin)
+        }
+        queue.unreadable = siteRows.count + speciesRows.count - queue.sites.count - queue.species.count
+        return queue
+    }
+
+    private struct SiteRow: Decodable {
+        var payload: DiverSite
+        var version: String
+        var republishing: Bool
+        var nearby: [SiteForReview.Nearby]
+    }
+
+    private struct SpeciesRow: Decodable {
+        var dive_id: UUID
+        var sighting_id: UUID
+        var name: String
+        var count: Int?
+        var note: String?
+        var start_time: Date?
+        var site_name: String?
+        var country_code: String?
+        var latitude: Double?
+        var longitude: Double?
+    }
+}
+
+public enum ReviewError: Error, Equatable, Sendable {
+    /// Edited, withdrawn or already reviewed since the queue was loaded.
+    case changed
+    /// The account may not review (any more).
+    case notReviewer
+}
+
+/// The server side of reviewing, for the signed-in account.
+public protocol ReviewRemote: Sendable {
+    func isReviewer() async throws -> Bool
+    func queue() async throws -> ReviewQueue
+    func decide(site: UUID, version: String, approve: Bool, note: String?) async throws
+    func decide(species: SpeciesForReview, accept: Bool) async throws
+}
+
+/// The team's review queue: submitted dive sites and hand-entered species.
+/// Only for accounts the server lists as reviewers; the server checks every
+/// call, this only decides what to show.
+@MainActor
+@Observable
+public final class SubmissionReviews {
+    public enum State: Equatable, Sendable {
+        case loading
+        case loaded
+        /// Couldn't load; anything loaded before stays.
+        case failed(String)
+    }
+
+    public private(set) var isReviewer = false
+    public private(set) var state: State = .loading
+    public private(set) var queue = ReviewQueue()
+    /// A decision is being sent.
+    public private(set) var isDeciding = false
+    /// Why the last decision didn't go through.
+    public var decisionError: String?
+    /// Called after a site is published.
+    public var onPublished: (() -> Void)?
+
+    private let remote: (any ReviewRemote)?
+    private var account: Account?
+
+    public init(remote: (any ReviewRemote)?) {
+        self.remote = remote
+    }
+
+    /// A fixed state, for previews.
+    public init(previewQueue: ReviewQueue, state: State = .loaded) {
+        self.remote = nil
+        self.isReviewer = true
+        self.queue = previewQueue
+        self.state = state
+    }
+
+    /// Follows sign-in: asks whether this account reviews, and loads the queue.
+    public func accountChanged(_ account: Account?) async {
+        guard remote != nil, account != self.account else { return }
+        self.account = account
+        isReviewer = false
+        queue = ReviewQueue()
+        state = .loading
+        decisionError = nil
+        await reload()
+    }
+
+    public func reload() async {
+        guard let remote, let asking = account else { return }
+        do {
+            let reviewer = try await remote.isReviewer()
+            guard account == asking else { return }
+            isReviewer = reviewer
+            guard reviewer else { return }
+            let latest = try await remote.queue()
+            guard account == asking else { return }
+            queue = latest
+            state = .loaded
+        } catch {
+            guard account == asking, !(error is CancellationError) else { return }
+            state = .failed(Self.message(for: error))
+        }
+    }
+
+    /// Publishes a site, or declines it with a note its diver sees.
+    /// - Returns: whether the decision was saved.
+    @discardableResult
+    public func decide(_ submission: SiteForReview, approve: Bool, note: String? = nil) async -> Bool {
+        let done = await send { try await $0.decide(site: submission.id, version: submission.version, approve: approve, note: note) }
+        if done {
+            queue.sites.removeAll { $0.id == submission.id }
+            if approve { onPublished?() }
+        }
+        return done
+    }
+
+    /// Accepts or dismisses a species name.
+    @discardableResult
+    public func decide(_ sighting: SpeciesForReview, accept: Bool) async -> Bool {
+        let done = await send { try await $0.decide(species: sighting, accept: accept) }
+        if done { queue.species.removeAll { $0.id == sighting.id } }
+        return done
+    }
+
+    private func send(_ work: (any ReviewRemote) async throws -> Void) async -> Bool {
+        guard let remote, !isDeciding else { return false }
+        isDeciding = true
+        decisionError = nil
+        defer { isDeciding = false }
+        do {
+            try await work(remote)
+            return true
+        } catch {
+            decisionError = Self.message(for: error)
+            if error is ReviewError { await reload() }
+            return false
+        }
+    }
+
+    static func message(for error: any Error) -> String {
+        switch error {
+        case ReviewError.changed:
+            String(localized: "This one was changed, withdrawn or already reviewed. The list is up to date now.")
+        case ReviewError.notReviewer:
+            String(localized: "This account can't review submissions.")
+        case is URLError:
+            String(localized: "No connection. Try again when you're online.")
+        default:
+            error.localizedDescription
+        }
+    }
+}
+
+public extension ReviewQueue {
+    /// Placeholder submissions for previews. Not real sites or species.
+    static let sample = ReviewQueue(
+        sites: DiverSite.samples.filter { $0.submission?.status == .pending }.map {
+            SiteForReview(site: $0, version: "1", nearby: [.init(id: DiverSite.samples[2].id, name: "Sample Pinnacle (placeholder)", meters: 640)])
+        },
+        species: [
+            SpeciesForReview(diveID: UUID(uuidString: "5A3E0000-0000-4000-8000-0000000000D1")!, sightingID: UUID(uuidString: "5A3E0000-0000-4000-8000-0000000000E1")!,
+                             name: "Sample fish (placeholder)", count: 2, note: "Under a ledge (placeholder)", startTime: Date(timeIntervalSince1970: 1_796_000_000),
+                             siteName: "Sample Cove (placeholder)", countryCode: "PH", coordinate: Coordinate(latitude: 9.5, longitude: 123.25)),
+        ]
+    )
+}

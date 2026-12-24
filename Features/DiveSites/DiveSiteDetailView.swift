@@ -216,7 +216,7 @@ struct DiveSiteDetailView: View {
             if site.pinSource == .openStreetMap {
                 Text(verbatim: PinSource.openStreetMapAttribution + ", ODbL").font(.caption).foregroundStyle(.secondary)
             }
-            if let checked = registry.checkedOn {
+            if site.credit == nil, let checked = registry.checkedOn {
                 Text("Checked \(checked).").font(.caption).foregroundStyle(.secondary)
             }
         }
@@ -252,8 +252,8 @@ struct DiveSiteDetailView: View {
 }
 
 /// The researched part of a site page: about, diving it, conditions,
-/// know before you go and getting there. Each card hides when empty.
-private struct SiteDetailsCards: View {
+/// know before you go and getting there. Also used when reviewing a site. Each card hides when empty.
+struct SiteDetailsCards: View {
     let details: SiteDetails?
     @Environment(AppEnvironment.self) private var env
 
