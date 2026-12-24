@@ -77,7 +77,7 @@ struct DiveTimerTests {
         #expect(draft.id == timed.id)
         #expect(draft.startTime == start)
         #expect(draft.timeZoneIdentifier == "Asia/Manila")
-        #expect(draft.details.durationSeconds == 47 * 60)
+        #expect(draft.details.durationSeconds == TimeInterval(47 * 60))
         #expect(draft.details.diveTypes == [.boat])
         #expect(draft.source == .manual)
     }

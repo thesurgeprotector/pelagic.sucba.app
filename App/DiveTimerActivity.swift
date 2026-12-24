@@ -5,17 +5,23 @@ import PelagicKit
 /// Without Live Activities (off in Settings) the timer still runs in the app.
 @MainActor
 final class DiveTimerActivity: DiveTimerDisplay {
-    func show(_ timer: DiveTimer) async {
-        var running = Activity<DiveTimerAttributes>.activities.filter { $0.activityState == .active || $0.activityState == .stale }
-        if timer.phase != .idle {
-            let content = ActivityContent(state: timer.phase, staleDate: nil)
-            if running.isEmpty {
-                guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
-                _ = try? Activity.request(attributes: DiveTimerAttributes(), content: content)
+    func show(_ timer: DiveTimer) async { await Self.show(timer.phase) }
+
+    /// Off the main actor, because `Activity` can't be passed between actors.
+    private nonisolated static func show(_ phase: DiveTimer.Phase) async {
+        var isShown = phase == .idle
+        let content = ActivityContent(state: phase, staleDate: nil)
+        for activity in Activity<DiveTimerAttributes>.activities {
+            let isRunning = activity.activityState == .active || activity.activityState == .stale
+            if !isShown, isRunning {
+                isShown = true
+                await activity.update(content)
             } else {
-                await running.removeFirst().update(content)
+                await activity.end(nil, dismissalPolicy: .immediate)
             }
         }
-        for activity in running { await activity.end(nil, dismissalPolicy: .immediate) }
+        if !isShown, ActivityAuthorizationInfo().areActivitiesEnabled {
+            _ = try? Activity.request(attributes: DiveTimerAttributes(), content: content)
+        }
     }
 }

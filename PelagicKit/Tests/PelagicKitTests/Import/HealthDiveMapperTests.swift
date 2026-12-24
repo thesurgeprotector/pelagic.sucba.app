@@ -43,7 +43,7 @@ struct HealthDiveMapperTests {
         #expect(session.start == at(3) && session.end == at(48))
         let dive = HealthDiveMapper.diveLog(from: session, waterTemperatures: [reading(10, 22), reading(20, 19), reading(70, 4)], importedAt: nine)
         #expect(dive.samples.isEmpty)
-        #expect(dive.details.durationSeconds == 45 * 60)
+        #expect(dive.details.durationSeconds == TimeInterval(45 * 60))
         #expect(dive.details.maxDepthMeters == nil)
         #expect(dive.environment.bottomTemperatureCelsius == 19)
     }
@@ -80,7 +80,7 @@ struct HealthDiveMapperTests {
         #expect(dive.startTime == at(5))
         #expect(dive.timeZoneIdentifier == "Asia/Manila")
         #expect(dive.details.maxDepthMeters == 18)
-        #expect(dive.details.durationSeconds == 40 * 60)
+        #expect(dive.details.durationSeconds == TimeInterval(40 * 60))
         #expect(dive.environment.bottomTemperatureCelsius == 26)
         #expect(dive.location.coordinate == Coordinate(latitude: 1, longitude: 2))
         #expect(dive.gear.computer == "Apple Watch")
