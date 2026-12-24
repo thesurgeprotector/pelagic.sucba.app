@@ -20,7 +20,8 @@ struct DocumentCamera: UIViewControllerRepresentable {
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
-    final class Coordinator: NSObject, VNDocumentCameraViewControllerDelegate {
+    @MainActor
+    final class Coordinator: NSObject, @preconcurrency VNDocumentCameraViewControllerDelegate {
         private let parent: DocumentCamera
 
         init(_ parent: DocumentCamera) { self.parent = parent }

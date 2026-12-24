@@ -10,9 +10,12 @@ public struct PaperText: Codable, Sendable, Equatable {
     public var height: Double
     /// How sure the reader is, 0 to 1.
     public var confidence: Double
+    /// The reader's next best guesses, best first.
+    public var alternatives: [String]
 
-    public init(_ text: String, x: Double, y: Double, width: Double, height: Double, confidence: Double = 1) {
+    public init(_ text: String, x: Double, y: Double, width: Double, height: Double, confidence: Double = 1, alternatives: [String] = []) {
         self.text = text
+        self.alternatives = alternatives
         self.x = x
         self.y = y
         self.width = width
@@ -47,9 +50,12 @@ public extension PaperPage {
         public var topLeft: Point
         public var topRight: Point
         public var bottomLeft: Point
+        /// The reader's next best guesses, best first.
+        public var alternatives: [String]
 
-        public init(text: String, confidence: Double, topLeft: Point, topRight: Point, bottomLeft: Point) {
+        public init(text: String, confidence: Double, topLeft: Point, topRight: Point, bottomLeft: Point, alternatives: [String] = []) {
             self.text = text
+            self.alternatives = alternatives
             self.confidence = confidence
             self.topLeft = topLeft
             self.topRight = topRight
@@ -83,7 +89,7 @@ public extension PaperPage {
         self.init(texts: lines.map { line in
             let a = upright(line.topLeft), b = upright(line.topRight), c = upright(line.bottomLeft)
             let top = (a.y + b.y) / 2
-            return PaperText(line.text, x: min(a.x, c.x), y: top, width: max(0, b.x - a.x), height: max(0, c.y - a.y), confidence: line.confidence)
+            return PaperText(line.text, x: min(a.x, c.x), y: top, width: max(0, b.x - a.x), height: max(0, c.y - a.y), confidence: line.confidence, alternatives: line.alternatives)
         }, aspect: aspect)
     }
 }

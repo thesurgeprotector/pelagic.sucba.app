@@ -140,6 +140,9 @@ private struct PaperDraftFields: View {
             checked(.time) { DatePicker("Entry time", selection: $dive.startTime, displayedComponents: .hourAndMinute) }
             checked(.maxDepth) { MeasureField(title: "Max depth", value: $dive.details.maxDepthMeters, kind: .length, units: units) }
             checked(.duration) { MinutesField(title: "Dive time", seconds: $dive.details.durationSeconds) }
+            if dive.details.bottomTimeSeconds != nil {
+                MinutesField(title: "Bottom time", seconds: $dive.details.bottomTimeSeconds)
+            }
             if dive.details.averageDepthMeters != nil {
                 checked(.averageDepth) { MeasureField(title: "Average depth", value: $dive.details.averageDepthMeters, kind: .length, units: units) }
             }
@@ -171,6 +174,7 @@ private struct PaperDraftFields: View {
             content()
             PaperDoubtNote(doubt: doubts[field])
         }
+        .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
     }
 
     private func tank(_ value: WritableKeyPath<TankUse, Double?>) -> Binding<Double?> {
@@ -198,9 +202,13 @@ private struct PaperDoubtNote: View {
 
     var body: some View {
         if let doubt {
-            Label(text(doubt), systemImage: "exclamationmark.circle")
-                .font(.caption)
-                .foregroundStyle(.orange)
+            // Not a Label: forms indent those and space out the icon.
+            HStack(spacing: 4) {
+                Image(systemName: "exclamationmark.circle").accessibilityHidden(true)
+                Text(text(doubt))
+            }
+            .font(.caption)
+            .foregroundStyle(.orange)
         }
     }
 

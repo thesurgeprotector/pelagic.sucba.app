@@ -85,7 +85,9 @@ enum PaperLogValues {
         return Measure(value: value, unit: (g.count > 2 ? g[2] : nil).map { $0.lowercased() == "c" ? .celsius : .fahrenheit })
     }
 
-    static func weight(_ text: String) -> Measure<WeightUnit>? {
+    static func weight(_ raw: String) -> Measure<WeightUnit>? {
+        // "lbs" by hand is often read as "Ibs", "1bs" or "lOs".
+        let text = raw.replacingOccurrences(of: #"(?<=\d)\s*[lI1|][bO06]s\b"#, with: " lbs", options: .regularExpression)
         guard let g = measure(text, units: #"(kgs?|kilos?|lbs?|pounds?|#)"#, others: #"min|bar|psi|m\b|ft|[°º%]|l\b"#), let value = number(g[1]) else { return nil }
         return Measure(value: value, unit: g[2].map { $0.lowercased().hasPrefix("k") ? .kilograms : .pounds })
     }
@@ -246,6 +248,26 @@ enum PaperLogValues {
             }
         }
         return nil
+    }
+
+    // MARK: Choosing between readings
+
+    /// The reader's best guess, or a runner-up that fixes one of two common
+    /// slips: a handwritten capital read as a small letter ("sample Reef"),
+    /// and a dive number run into the date ("2620/7/2021").
+    static func bestReading(_ text: String, alternatives: [String], currentYear: Int) -> String {
+        func hasDate(_ text: String) -> Bool { date(text, labelled: false, currentYear: currentYear) != nil }
+        var best = text
+        if match(#"\d{3}\s?[/.\-]\s?\d{1,2}\s?[/.\-]\s?\d{2}"#, in: text) != nil, !hasDate(text), let fixed = alternatives.first(where: hasDate) {
+            best = fixed
+        }
+        func capitals(_ text: String) -> Int { text.split(separator: " ").count { $0.first?.isUppercase ?? false } }
+        /// The same but for the first letter of each word.
+        func isSame(_ other: String) -> Bool {
+            let a = best.split(separator: " "), b = other.split(separator: " ")
+            return a.count == b.count && zip(a, b).allSatisfy { $0.dropFirst() == $1.dropFirst() && $0.prefix(1).lowercased() == $1.prefix(1).lowercased() }
+        }
+        return alternatives.first { isSame($0) && capitals($0) > capitals(best) } ?? best
     }
 
     // MARK: Words

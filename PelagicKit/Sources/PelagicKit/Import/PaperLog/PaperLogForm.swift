@@ -95,15 +95,19 @@ struct PaperLogEntry {
 /// Rules (the spec other platforms follow):
 /// - Pages are read by position. A value sits to the right of its label, or
 ///   below it, or (last choice) above it, and must be the right kind of value.
-/// - A header row with two or more dated rows under it is a table, one dive
-///   per row.
+/// - A header row with two or more rows of values under it is a table, one
+///   dive per row. A row whose date can't be read still counts.
 /// - When the "Date" (or "Dive No.") label repeats, each repeat is a dive,
 ///   and the page is cut at the same distance the labels repeat.
 /// - Without labels, each written date starts a dive, and values are told
 ///   apart by their units only.
 enum PaperLogForm {
     static func entries(on page: PaperPage, currentYear: Int) -> [PaperLogEntry] {
-        let texts = page.texts.filter { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }
+        let texts = page.texts.filter { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }.map { item in
+            var item = item
+            item.text = PaperLogValues.bestReading(item.text, alternatives: item.alternatives, currentYear: currentYear)
+            return item
+        }
         var hits: [PaperLogLabelHit] = []
         var free: [PaperText] = []
         for item in texts {
@@ -194,17 +198,27 @@ enum PaperLogForm {
         }
         func joined(_ cells: [Cell]) -> String { cells.sorted { $0.text.x < $1.text.x }.map(\.text.text).joined(separator: " ") }
 
-        // A row starts at each line that has a date in the date column.
+        // A row starts at each line with a date in the date column, or with
+        // two or more numbers where they belong (its date may be unreadable).
+        // Other lines carry on the row above.
+        func isDated(_ line: [Cell]) -> Bool {
+            PaperLogValues.date(joined(line.filter { $0.column == position }), labelled: true, currentYear: currentYear) != nil
+        }
+        func numbers(in line: [Cell]) -> Int {
+            header.indices.count { c in
+                let text = joined(line.filter { $0.column == c })
+                return !header[c].label.takesWords && !text.isEmpty && header[c].label.values(in: text, hint: header[c].hint, currentYear: currentYear) != nil
+            }
+        }
         var lines: [[Cell]] = []
         for cell in cells.sorted(by: { $0.text.midY < $1.text.midY }) {
             if let y = lines.last?.first?.text.midY, cell.text.midY - y < cell.text.height * 0.6 { lines[lines.count - 1].append(cell) } else { lines.append([cell]) }
         }
         var rows: [[[Cell]]] = []
         for line in lines {
-            let isStart = PaperLogValues.date(joined(line.filter { $0.column == position }), labelled: true, currentYear: currentYear) != nil
-            if isStart { rows.append([line]) } else if !rows.isEmpty { rows[rows.count - 1].append(line) }
+            if isDated(line) || numbers(in: line) >= 2 { rows.append([line]) } else if !rows.isEmpty { rows[rows.count - 1].append(line) }
         }
-        guard rows.count >= 2 else { return nil }
+        guard rows.count >= 2, rows.contains(where: { $0.contains(where: isDated) }) else { return nil }
 
         return rows.map { row in
             var entry = PaperLogEntry()
@@ -330,6 +344,9 @@ enum PaperLogForm {
         return (next.x - item.right) * aspect <= 1.5 * item.height && !labels.contains { abs($0.midY - item.midY) < item.height && $0.midX > item.right && $0.midX < next.midX }
     }
 
+    /// Printed headings that say nothing about a dive.
+    private static let titles: Set<String> = ["dive log", "divelog", "dive logbook", "logbook", "log book", "dive record", "dive details", "conditions"]
+
     /// A value with no label next to it, told by its unit ("18 m", "45 min").
     private static func takeUnlabelled(_ item: PaperText, guessSite: Bool, into entry: inout PaperLogEntry, currentYear: Int) {
         typealias V = PaperLogValues
@@ -361,7 +378,7 @@ enum PaperLogForm {
         guard let words = V.words(rest), words.contains(where: \.isLetter) || !found else { return }
         if found, !hadDate, entry.date != nil, guessSite, entry.site == nil, words.count > 2 {
             entry.take(.site(words), confidence: item.confidence, inferred: true)
-        } else if !PaperLogLabelHit.unitWords.contains(words.lowercased()) {
+        } else if !PaperLogLabelHit.unitWords.contains(words.lowercased()), !titles.contains(words.lowercased()) {
             entry.leftover.append(words)
         }
     }

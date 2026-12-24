@@ -33,6 +33,21 @@ struct PaperLogScanTests {
         #expect(dives.map(\.gas.primary?.endPressureBar) == [60, 50])
     }
 
+    /// Pages in, checked dives in the log.
+    @MainActor
+    @Test func addsCheckedDivesToTheLog() async throws {
+        let env = AppEnvironment.preview(dives: [])
+        let scan = PaperLogScan(reader: VisionPageReader(), units: .imperial, dayFirst: false,
+                                existingDives: { try env.dives.allDives() }, saveDives: { try env.saveImported($0) })
+        scan.read(SamplePaperPages.all)
+        while case .reading = scan.phase { try await Task.sleep(for: .milliseconds(100)) }
+        #expect(scan.drafts.count == 6)
+        scan.drafts.map(\.id).forEach(scan.markChecked)
+        scan.save()
+        #expect(scan.phase == .saved(6))
+        #expect(try env.dives.allDives().count == 6)
+    }
+
     @Test func readsATable() async throws {
         let dives = try await drafts(SamplePaperPages.table).map(\.dive)
         #expect(dives.map(\.details.maxDepthMeters) == [18, 12, 31])

@@ -280,6 +280,41 @@ struct PaperLogFormTests {
         #expect(drafts.allSatisfy { $0.doubts == [.time: .missing] })
     }
 
+    /// The dive must show up even when its date can't be read.
+    @Test func aTableRowWithAnUnreadableDateIsKept() throws {
+        let drafts = read("""
+        No    Date          Site                    Depth (m)    Time    Start    End
+        2620/7/2021         Sample North            18           45      200      50
+        27    21/7/2021     Sample South            12           52      210      70
+                            (placeholder)
+        """)
+        #expect(drafts.count == 2)
+        let first = try #require(drafts.first)
+        #expect(first.needsDate)
+        #expect(first.dive.details.maxDepthMeters == 18)
+        #expect(drafts.last?.dive.location.siteName == "Sample South (placeholder)")
+    }
+
+    @Test func usesTheReadersSecondGuess() throws {
+        var table = page("""
+        No    Date          Site                    Depth (m)    Time    Start    End
+        2620/7/2021 sample North                    18           45      200      50
+        27    21/7/2021     Sample South            12           52      210      70
+        """)
+        let row = try #require(table.texts.firstIndex { $0.text.hasPrefix("2620") })
+        table.texts[row].alternatives = ["26 20/7/2021 Sample North"]
+        let first = try #require(PaperLogParser.drafts(from: [table], units: .metric, dayFirst: true, now: now).first)
+        #expect(first.dive.manualNumber == 26)
+        #expect(first.dive.startTime == utc("2021-07-20T12:00:00Z"))
+        #expect(first.dive.location.siteName == "Sample North")
+
+        typealias V = PaperLogValues
+        #expect(V.bestReading("sample Reef", alternatives: ["sample Reel", "Sample Reef"], currentYear: 2026) == "Sample Reef")
+        #expect(V.bestReading("Alex van Sample", alternatives: ["Alex van sample"], currentYear: 2026) == "Alex van Sample")
+        #expect(V.bestReading("18 m", alternatives: ["16 m"], currentYear: 2026) == "18 m")
+        #expect(V.weight("14 lOs") == .init(value: 14, unit: .pounds))
+    }
+
     @Test func readsHandwritingWithoutLabels() throws {
         let drafts = read("""
         #7 Sample Cove 3 Aug 2016
