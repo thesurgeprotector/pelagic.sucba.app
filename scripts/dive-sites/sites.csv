@@ -49,7 +49,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 48,Puerto Galera,Mindoro,Oriental Mindoro,PH,13.5000,120.9542,area,Puerto Galera,reef,,
 49,Mnemba Island,Zanzibar,,TZ,-5.8193,39.3837,nearby,osm:way/5218697,reef,,
 50,Punta Sur (Devil's Throat),Cozumel,Quintana Roo,MX,20.3060,-87.0257,site,https://www.padi.com/dive-site/mexico/punta-sur/,wall;cave,,
-51,Scotts Head Pinnacle,Soufrière-Scotts Head Marine Reserve,,DM,15.2125,-61.3667,nearby,"Scotts Head, Dominica",pinnacle,,
+51,Scotts Head Pinnacle,Soufrière-Scotts Head Marine Reserve,,DM,15.214444,-61.371667,site,editor:2026-12-24,pinnacle,,
 52,Fish Rock Cave,South West Rocks,New South Wales,AU,-30.9318,153.1012,site,Q21942326,cave,,
 53,The Boiler,"San Benedicto Island, Revillagigedo Islands",Colima,MX,19.3167,-110.8053,nearby,osm:relation/3937919,pinnacle;pelagics,,
 54,Garuae Pass,Fakarava,Tuamotus,PF,-16.0821,-145.7165,site,osm:node/4079423490,pass;drift,,
