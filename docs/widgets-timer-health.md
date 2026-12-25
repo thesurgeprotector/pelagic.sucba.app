@@ -28,14 +28,17 @@ The 4 m and 5 minute lines for that last rule are the app's own choice.
 The app writes `WidgetSnapshot` to the shared App Group container whenever dives,
 gear or display settings change (`App/WidgetUpdates`). Widgets only read that
 file. What depends on today is worked out when drawing, and widgets redraw at
-each midnight.
+each midnight and when the next planned dive changes.
 
-- Last Dive, Dive Count, Days Since Last Dive, Gear Due.
+- Next Dive, Last Dive, Dive Count, Days Since Last Dive, Gear Due.
 - Gear reminders are Pro, so without Pro the snapshot has no gear and Gear Due
   says so.
 - The extension links PelagicKit, so it carries its own copy of the bundled lists
   (about 5 MB). Splitting PelagicKit would avoid that; ask Serge first.
-- Next planned dive: add a `nextPlan` field once dive plans are on main.
+- Next Dive shows the first planned dive that isn't over, and opens its plan. The
+  rules are in `WidgetSnapshot+Plans`. A dive planned past its gas's depth says
+  so and shows no dive time. Plans stay readable without Pro, so the widget is
+  free; making a plan is Pro.
 
 - Dives never live in the shared container. `DiveStore.liveConfiguration` pins the
   store to the app's own folder, because SwiftData otherwise moves it into the App

@@ -7,7 +7,8 @@ struct SnapshotEntry: TimelineEntry {
     let snapshot: WidgetSnapshot?
 }
 
-/// Every widget draws the app's latest snapshot, again at each midnight.
+/// Every widget draws the app's latest snapshot, again at each midnight
+/// and when the next planned dive changes.
 struct SnapshotProvider: TimelineProvider {
     func placeholder(in context: Context) -> SnapshotEntry {
         SnapshotEntry(date: .now, snapshot: .sample())
@@ -20,7 +21,8 @@ struct SnapshotProvider: TimelineProvider {
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<SnapshotEntry>) -> Void) {
         let snapshot = read()
-        let entries = WidgetSnapshot.refreshDates(from: .now).map { SnapshotEntry(date: $0, snapshot: snapshot) }
+        let dates = snapshot?.refreshDates(from: .now) ?? WidgetSnapshot.refreshDates(from: .now)
+        let entries = dates.map { SnapshotEntry(date: $0, snapshot: snapshot) }
         completion(Timeline(entries: entries, policy: .atEnd))
     }
 

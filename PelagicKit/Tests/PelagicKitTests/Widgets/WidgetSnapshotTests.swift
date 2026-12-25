@@ -114,7 +114,7 @@ struct WidgetSnapshotTests {
 
 struct AppLinkTests {
     @Test func linksSurviveTheTripThroughAURL() {
-        for link in [AppLink.log, .dive(UUID()), .newDive, .diveTimer, .gear] {
+        for link in [AppLink.log, .dive(UUID()), .newDive, .diveTimer, .gear, .plan(UUID()), .plans] {
             #expect(AppLink(url: link.url) == link)
         }
     }
@@ -123,5 +123,6 @@ struct AppLinkTests {
         #expect(AppLink(url: URL(string: "https://example.com/dive")!) == nil)
         #expect(AppLink(url: URL(string: "divelog://dive/not-an-id")!) == nil)
         #expect(AppLink(url: URL(string: "divelog://elsewhere")!) == nil)
+        #expect(AppLink(url: URL(string: "divelog://plan")!) == nil)
     }
 }

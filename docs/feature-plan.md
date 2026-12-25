@@ -283,8 +283,8 @@ Apple-only APIs stay in thin app-side adapters.
   reference/supported-capabilities-ios) allows App Groups and HealthKit on a free
   account. Live Activities and App Shortcuts need no capability. Push updates and
   the Siri capability do need a paid account; we use neither.
-- Built 2026-12-24, except the next planned dive widget, which needs dive plans
-  (section 7) merged first. How it works: docs/widgets-timer-health.md.
+- Built 2026-12-24, with the next planned dive widget added on 2026-12-25 UTC.
+  How it works: docs/widgets-timer-health.md.
 
 ### 4. Apple Health import (Apple Watch Ultra)
 - HealthKit underwater depth and water temperature samples, grouped by the

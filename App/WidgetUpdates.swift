@@ -39,6 +39,7 @@ struct WidgetUpdates: ViewModifier {
             numbers: (try? env.dives.numbers(automatic: inputs.diveNumbers)) ?? [:],
             gearItems: inputs.gearReminders ? (try? env.dives.lockerItems()) ?? [] : nil,
             gearSettings: inputs.gear,
+            plans: (try? env.dives.divePlans()) ?? [],
             units: inputs.units,
             dateTime: inputs.dateTime
         )

@@ -361,6 +361,8 @@ struct LogbookView: View {
         case .dive(let id): path = dives?.contains { $0.id == id } == true ? NavigationPath([id]) : NavigationPath()
         case .newDive: startNewDive()
         case .diveTimer: showingTimer = true
+        case .plan(let id): path = NavigationPath([(try? env.dives.divePlan(id: id)) != nil ? PlanLink.plan(id) : .all])
+        case .plans: path = NavigationPath([PlanLink.all])
         case .log, .gear: path = NavigationPath()
         }
     }
