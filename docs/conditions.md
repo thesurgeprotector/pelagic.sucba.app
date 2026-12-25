@@ -45,6 +45,8 @@ change without touching the app.
 - These are model estimates on a 5 to 25 km grid, not observations; currents
   and tides near shore are the roughest. The dive page says so.
 
+The forecast ahead uses the same source: see `docs/divability-and-planning.md`.
+
 ## If we leave Open-Meteo
 
 The cheap path is an on-demand lookup: a small worker that reads one point

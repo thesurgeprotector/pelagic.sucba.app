@@ -20,6 +20,8 @@ struct LogbookView: View {
     @State private var loadError: String?
     @State private var path = NavigationPath()
     @State private var newDive: DiveLog?
+    @State private var plans: [DivePlan] = []
+    @State private var newPlan: DivePlan?
     @State private var showingConnect = false
     @State private var showingImport = false
     @State private var showingHealth = false
@@ -29,6 +31,7 @@ struct LogbookView: View {
     /// The dive swiped open to show Delete, and the one waiting for a yes.
     @State private var swipe = RowSwipe()
     @State private var deleting: DiveLog?
+    @State private var deletingPlan: DivePlan?
     @State private var deleteError: String?
     /// The finger's live pull on the sheet, shared with the bits that
     /// follow it (the search bar's fade) without redrawing the rest.
@@ -46,6 +49,7 @@ struct LogbookView: View {
                 .toolbar(dives?.isEmpty == false && loadError == nil ? .hidden : .visible, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: env.sites.registry) }
+                .navigationDestination(for: PlanLink.self) { $0.destination }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Settings", systemImage: "gearshape") { showingSettings = true }
@@ -80,6 +84,8 @@ struct LogbookView: View {
                 }
             }
         }
+        .planEditor($newPlan) { path.append(PlanLink.plan($0)) }
+        .deletingPlan($deletingPlan)
         .sheet(isPresented: $showingConnect) {
             ConnectComputerView {
                 showingConnect = false
@@ -131,6 +137,9 @@ struct LogbookView: View {
                     Button("Log a Dive") { startNewDive() }
                         .buttonStyle(.borderedProminent)
                     Button("Import from Another App") { showingImport = true }
+                    if !plans.isEmpty {
+                        Button("Planned Dives (\(plans.count))") { path.append(PlanLink.all) }
+                    }
                     Button("Import from Apple Health") { showingHealth = true }
                     #if DEBUG
                     Button("Load Sample Dives (debug)") {
@@ -234,6 +243,7 @@ struct LogbookView: View {
     private func list(_ shown: [DiveLog], duplicates: Set<Int>, bottomInset: CGFloat) -> some View {
         ScrollView {
             LazyVStack(spacing: 0) {
+                if query.isEmpty { UpcomingPlans(plans: DivePlan.upcoming(plans), swipe: swipe, open: { path.append($0) }, delete: { deletingPlan = $0 }) }
                 if shown.isEmpty {
                     ContentUnavailableView.search(text: query).padding(.vertical, 40)
                 }
@@ -280,6 +290,11 @@ struct LogbookView: View {
             Button("Import from File", systemImage: "square.and.arrow.down") { showingImport = true }
             Button("Import from Apple Health", systemImage: "applewatch") { showingHealth = true }
             Button("Connect Dive Computer", systemImage: "antenna.radiowaves.left.and.right") { showingConnect = true }
+            Divider()
+            if env.entitlements.access(to: .divePlanning).canEdit {
+                Button("Plan a Dive", systemImage: "calendar.badge.plus") { newPlan = env.newPlan() }
+            }
+            Button("Planned Dives", systemImage: "calendar") { path.append(PlanLink.all) }
         }
     }
 
@@ -367,6 +382,7 @@ struct LogbookView: View {
     private func reload() {
         do {
             dives = try env.dives.allDives()
+            plans = try env.dives.divePlans()
             numbers = try env.dives.numbers(automatic: env.preferences.logAutomation.diveNumbers)
             loadError = nil
         } catch {
@@ -624,6 +640,41 @@ private struct DiveRow: View {
         if let depth = dive.details.maxDepthMeters { parts.append(Formatting.measure(depth, .length, units)) }
         if let duration = dive.details.durationSeconds { parts.append(Formatting.duration(duration)) }
         return parts.joined(separator: " · ")
+    }
+}
+
+/// The next two planned dives above the logged ones.
+private struct UpcomingPlans: View {
+    let plans: [DivePlan]
+    let swipe: RowSwipe
+    let open: (PlanLink) -> Void
+    let delete: (DivePlan) -> Void
+    private static let shown = 2
+
+    var body: some View {
+        ForEach(plans.prefix(Self.shown)) { plan in
+            Button {
+                // With a row swiped open, a tap only closes it.
+                if swipe.row == nil { open(.plan(plan.id)) } else { swipe.close() }
+            } label: {
+                PlanRow(plan: plan, amongDives: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 10)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .swipeToDelete(id: plan.id, swipe: swipe) { delete(plan) }
+            Divider().padding(.leading, 80)
+        }
+        if plans.count > Self.shown {
+            NavigationLink("All Planned Dives (\(plans.count))", value: PlanLink.all)
+                .font(.subheadline)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 24)
+                .padding(.vertical, 10)
+            Divider()
+        }
     }
 }
 

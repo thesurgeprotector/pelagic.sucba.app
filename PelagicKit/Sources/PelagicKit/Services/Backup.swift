@@ -14,14 +14,17 @@ public struct Backup: Codable, Sendable, Equatable {
     public var profilePhoto: Data?
     public var dives: [DiveLog]
     public var gear: [GearLockerItem]
+    /// Planned dives. Nil in backups from before planning.
+    public var plans: [DivePlan]?
 
-    public init(exportedAt: Date = .now, profile: DiverProfile, profilePhoto: Data? = nil, dives: [DiveLog], gear: [GearLockerItem]) {
+    public init(exportedAt: Date = .now, profile: DiverProfile, profilePhoto: Data? = nil, dives: [DiveLog], gear: [GearLockerItem], plans: [DivePlan]? = nil) {
         self.version = Self.currentVersion
         self.exportedAt = exportedAt
         self.profile = profile
         self.profilePhoto = profilePhoto
         self.dives = dives
         self.gear = gear
+        self.plans = plans
     }
 
     public enum ReadError: Error, Equatable {
