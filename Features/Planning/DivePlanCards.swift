@@ -213,12 +213,15 @@ struct MaxTimesCard: View {
         Text(isRepeat ? "\(Formatting.gas(stage.dive.tank.mix)), after the dives before it" : "\(Formatting.gas(stage.dive.tank.mix)), first dive")
             .font(.subheadline)
             .foregroundStyle(.secondary)
-        Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 0) {
-            GridRow {
+        VStack(spacing: 0) {
+            MaxTimeColumns {
                 Text("Depth")
-                Text("No-stop time")
-                Text("Minutes").gridColumnAlignment(.trailing)
-                Text("ppO2").gridColumnAlignment(.trailing)
+            } bar: {
+                Color.clear.frame(height: 1)
+            } minutes: {
+                Text("Minutes")
+            } oxygen: {
+                Text("ppO2")
             }
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -248,6 +251,35 @@ struct MaxTimesCard: View {
     }
 }
 
+/// One line of the chart. Column widths grow with the text size.
+private struct MaxTimeColumns<Depth: View, Bar: View, Minutes: View, Oxygen: View>: View {
+    let depth: Depth
+    let bar: Bar
+    let minutes: Minutes
+    let oxygen: Oxygen
+    @ScaledMetric(relativeTo: .subheadline) private var depthWidth = 56.0
+    @ScaledMetric(relativeTo: .subheadline) private var minutesWidth = 52.0
+    @ScaledMetric(relativeTo: .subheadline) private var oxygenWidth = 40.0
+
+    init(@ViewBuilder depth: () -> Depth, @ViewBuilder bar: () -> Bar, @ViewBuilder minutes: () -> Minutes, @ViewBuilder oxygen: () -> Oxygen) {
+        self.depth = depth()
+        self.bar = bar()
+        self.minutes = minutes()
+        self.oxygen = oxygen()
+    }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            depth.frame(width: depthWidth, alignment: .leading)
+            bar.frame(maxWidth: .infinity)
+            minutes.frame(width: minutesWidth, alignment: .trailing)
+            oxygen.frame(width: oxygenWidth, alignment: .trailing)
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+    }
+}
+
 private struct MaxTimeRow: View {
     let row: NoStopChart.Row
     let isPlanned: Bool
@@ -257,22 +289,25 @@ private struct MaxTimeRow: View {
     private static let scale = 120.0
 
     var body: some View {
-        GridRow {
+        MaxTimeColumns {
             Text(Formatting.depth(row.depthMeters, units)).monospacedDigit()
+        } bar: {
             GeometryReader { space in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(.tint.opacity(0.2)).frame(width: width(row.restedMinutes, in: space.size.width))
+                    Capsule().fill(Color.accentColor.opacity(0.2)).frame(width: width(row.restedMinutes, in: space.size.width))
                     Capsule().fill(.tint).frame(width: width(row.minutes, in: space.size.width))
                 }
             }
             .frame(height: 8)
             .accessibilityHidden(true)
+        } minutes: {
             Text(row.minutes.map { $0.formatted() } ?? "300+").monospacedDigit()
+        } oxygen: {
             Text(row.ppO2.formatted(.number.precision(.fractionLength(2)))).monospacedDigit().foregroundStyle(.secondary)
         }
         .font(.subheadline.weight(isPlanned ? .bold : .regular))
         .padding(.vertical, 5)
-        .background { if isPlanned { RoundedRectangle(cornerRadius: 6).fill(.tint.opacity(0.12)).padding(.horizontal, -6) } }
+        .background { if isPlanned { RoundedRectangle(cornerRadius: 6).fill(Color.accentColor.opacity(0.12)).padding(.horizontal, -6) } }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isPlanned ? .isSelected : [])
     }

@@ -87,28 +87,36 @@ private struct PlanPage: View {
 
     var body: some View {
         let usualRMV = GasPlan.usualRMV(in: history)
-        let schedule = DiveSchedule.make(for: plan, history: history, otherPlans: otherPlans, usualRMV: usualRMV)
-        let next = schedule.stages.first { !$0.isLogged }
-        ScrollView {
+        page(DiveSchedule.make(for: plan, history: history, otherPlans: otherPlans, usualRMV: usualRMV), usualRMV: usualRMV)
+    }
+
+    @ViewBuilder
+    private func cards(_ schedule: DiveSchedule, next: DiveSchedule.Stage?, usualRMV: Double?) -> some View {
+        header
+        if schedule.stages.count == 1, let next, next.start <= .now {
+            Button { logging = next } label: { Label("Log This Dive", systemImage: "square.and.pencil").frame(maxWidth: .infinity) }
+                .buttonStyle(.borderedProminent)
+        }
+        if !canEdit {
+            ProBadge(text: String(localized: "Planning dives is part of \(Brand.proName). Your plans stay here to read."))
+        }
+        PlannedDivesCard(plan: plan, schedule: schedule, units: units, edit: canEdit ? { editing = true } : nil, addDive: canEdit && next != nil ? addDive : nil, log: { logging = $0 })
+        MaxTimesCard(plan: plan, schedule: schedule, units: units, selected: $selectedDive)
+        GasPlanCard(plan: plan, schedule: schedule, usualRMV: usualRMV, units: units, selected: $selectedDive, edit: canEdit ? { editing = true } : nil)
+        PlanOutlookCard(plan: plan, outlook: PlanOutlook.make(for: plan, forecast: report?.forecast, alerts: report?.alerts ?? [], registry: env.sites.registry),
+                        report: report, isLoading: isLoading, units: units, retry: { attempt += 1 })
+        PackingCard(plan: plan, locker: locker, units: units, canEdit: canEdit, save: save)
+        PlanSpeciesCard(plan: plan, history: history)
+        if !plan.notes.isEmpty {
+            Card(title: "Notes", systemImage: "note.text") { Text(verbatim: plan.notes).font(.subheadline) }
+        }
+    }
+
+    private func page(_ schedule: DiveSchedule, usualRMV: Double?) -> some View {
+        let next = schedule.stages.first(where: { !$0.isLogged })
+        return ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: 16) {
-                header
-                if schedule.stages.count == 1, let next, next.start <= .now {
-                    Button { logging = next } label: { Label("Log This Dive", systemImage: "square.and.pencil").frame(maxWidth: .infinity) }
-                        .buttonStyle(.borderedProminent)
-                }
-                if !canEdit {
-                    ProBadge(text: String(localized: "Planning dives is part of \(Brand.proName). Your plans stay here to read."))
-                }
-                PlannedDivesCard(plan: plan, schedule: schedule, units: units, edit: canEdit ? { editing = true } : nil, addDive: canEdit && next != nil ? addDive : nil, log: { logging = $0 })
-                MaxTimesCard(plan: plan, schedule: schedule, units: units, selected: $selectedDive)
-                GasPlanCard(plan: plan, schedule: schedule, usualRMV: usualRMV, units: units, selected: $selectedDive, edit: canEdit ? { editing = true } : nil)
-                PlanOutlookCard(plan: plan, outlook: PlanOutlook.make(for: plan, forecast: report?.forecast, alerts: report?.alerts ?? [], registry: env.sites.registry),
-                                report: report, isLoading: isLoading, units: units, retry: { attempt += 1 })
-                PackingCard(plan: plan, locker: locker, units: units, canEdit: canEdit, save: save)
-                PlanSpeciesCard(plan: plan, history: history)
-                if !plan.notes.isEmpty {
-                    Card(title: "Notes", systemImage: "note.text") { Text(verbatim: plan.notes).font(.subheadline) }
-                }
+                cards(schedule, next: next, usualRMV: usualRMV)
             }
             .padding()
         }
