@@ -39,7 +39,11 @@ struct NextDiveView: View {
         let time = snapshot.dateTime.time(dive.start, timeZone: dive.timeZone)
         switch family {
         case .accessoryInline:
-            Label("\(days), \(title)", systemImage: "calendar")
+            if let warning = NextDiveText.shortWarning(dive) {
+                Label("\(days): \(warning)", systemImage: "exclamationmark.triangle.fill")
+            } else {
+                Label("\(days), \(title)", systemImage: "calendar")
+            }
         case .accessoryRectangular:
             VStack(alignment: .leading) {
                 Label("\(days), \(time)", systemImage: "calendar").font(.caption2).widgetAccentable()
@@ -72,7 +76,7 @@ struct NextDiveView: View {
 
     @ViewBuilder
     private func detail(_ dive: WidgetSnapshot.NextDive, _ units: UnitPreferences) -> some View {
-        if let warning = NextDiveText.warning(dive) {
+        if let warning = family == .accessoryRectangular ? NextDiveText.shortWarning(dive) : NextDiveText.warning(dive) {
             Label(warning, systemImage: "exclamationmark.triangle.fill")
         } else {
             let summary = NextDiveText.summary(dive, units)
@@ -94,6 +98,15 @@ private enum NextDiveText {
         switch dive.warning {
         case .pastSafeDepth: String(localized: "Exceeds safe depth for \(Formatting.gas(dive.mix))")
         case .checkPlan: String(localized: "Past its limits: check the plan")
+        case nil: nil
+        }
+    }
+
+    /// For the Lock Screen's single lines.
+    static func shortWarning(_ dive: WidgetSnapshot.NextDive) -> String? {
+        switch dive.warning {
+        case .pastSafeDepth: String(localized: "Too deep for \(Formatting.gas(dive.mix))")
+        case .checkPlan: String(localized: "Check the plan")
         case nil: nil
         }
     }
@@ -131,6 +144,11 @@ private extension WidgetSnapshot {
 }
 
 #Preview("Next dive, Lock Screen", as: .accessoryRectangular) { NextDiveWidget() } timeline: {
+    SnapshotEntry(date: .now, snapshot: .sample())
+    SnapshotEntry(date: .now, snapshot: .tooDeep)
+}
+
+#Preview("Next dive, inline", as: .accessoryInline) { NextDiveWidget() } timeline: {
     SnapshotEntry(date: .now, snapshot: .sample())
     SnapshotEntry(date: .now, snapshot: .tooDeep)
 }
