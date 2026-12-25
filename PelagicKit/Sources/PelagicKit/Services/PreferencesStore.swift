@@ -106,8 +106,8 @@ public final class PreferencesStore {
         didSet { defaults.set(try? JSONEncoder().encode(logAutomation), forKey: Key.logAutomation) }
     }
 
-    /// Ask before deleting a dive swiped open in the Dive Log. On by default.
-    /// The dive page always asks, since its Delete is a single tap.
+    /// Ask before deleting a dive or a plan swiped open in a list. On by default.
+    /// The dive and plan pages always ask, since their Delete is a single tap.
     public var confirmSwipeDelete: Bool {
         didSet { defaults.set(confirmSwipeDelete, forKey: Key.confirmSwipeDelete) }
     }

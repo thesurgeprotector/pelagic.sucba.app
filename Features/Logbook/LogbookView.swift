@@ -31,6 +31,7 @@ struct LogbookView: View {
     /// The dive swiped open to show Delete, and the one waiting for a yes.
     @State private var swipe = RowSwipe()
     @State private var deleting: DiveLog?
+    @State private var deletingPlan: DivePlan?
     @State private var deleteError: String?
     /// The finger's live pull on the sheet, shared with the bits that
     /// follow it (the search bar's fade) without redrawing the rest.
@@ -84,6 +85,7 @@ struct LogbookView: View {
             }
         }
         .planEditor($newPlan) { path.append(PlanLink.plan($0)) }
+        .deletingPlan($deletingPlan)
         .sheet(isPresented: $showingConnect) {
             ConnectComputerView {
                 showingConnect = false
@@ -241,7 +243,7 @@ struct LogbookView: View {
     private func list(_ shown: [DiveLog], duplicates: Set<Int>, bottomInset: CGFloat) -> some View {
         ScrollView {
             LazyVStack(spacing: 0) {
-                if query.isEmpty { UpcomingPlans(plans: DivePlan.upcoming(plans)) }
+                if query.isEmpty { UpcomingPlans(plans: DivePlan.upcoming(plans), swipe: swipe, open: { path.append($0) }, delete: { deletingPlan = $0 }) }
                 if shown.isEmpty {
                     ContentUnavailableView.search(text: query).padding(.vertical, 40)
                 }
@@ -644,11 +646,17 @@ private struct DiveRow: View {
 /// The next two planned dives above the logged ones.
 private struct UpcomingPlans: View {
     let plans: [DivePlan]
+    let swipe: RowSwipe
+    let open: (PlanLink) -> Void
+    let delete: (DivePlan) -> Void
     private static let shown = 2
 
     var body: some View {
         ForEach(plans.prefix(Self.shown)) { plan in
-            NavigationLink(value: PlanLink.plan(plan.id)) {
+            Button {
+                // With a row swiped open, a tap only closes it.
+                if swipe.row == nil { open(.plan(plan.id)) } else { swipe.close() }
+            } label: {
                 PlanRow(plan: plan, amongDives: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 24)
@@ -656,6 +664,7 @@ private struct UpcomingPlans: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .swipeToDelete(id: plan.id, swipe: swipe) { delete(plan) }
             Divider().padding(.leading, 80)
         }
         if plans.count > Self.shown {

@@ -22,6 +22,8 @@ struct PlannedDivesView: View {
     @State private var loadError: String?
     @State private var newPlan: DivePlan?
     @State private var opened: PlanLink?
+    /// The plan swiped to delete.
+    @State private var deleting: DivePlan?
 
     private var canEdit: Bool { env.entitlements.access(to: .divePlanning).canEdit }
 
@@ -51,6 +53,7 @@ struct PlannedDivesView: View {
         .task(id: env.dives.revision) { reload() }
         .planEditor($newPlan) { opened = .plan($0) }
         .navigationDestination(item: $opened) { $0.destination }
+        .deletingPlan($deleting)
     }
 
     private var empty: some View {
@@ -83,6 +86,11 @@ struct PlannedDivesView: View {
             Section(title) {
                 ForEach(plans) { plan in
                     NavigationLink { PlanView(planID: plan.id) } label: { PlanRow(plan: plan) }
+                        .swipeActions(allowsFullSwipe: false) {
+                            // No destructive role: it would take the row away
+                            // before the diver has answered.
+                            Button("Delete", systemImage: "trash") { deleting = plan }.tint(.red)
+                        }
                 }
             }
         }
@@ -135,9 +143,52 @@ extension AppEnvironment {
 }
 
 extension View {
+    /// Deletes the plan set here, after asking if the diver wants to be
+    /// asked. For rows swiped to delete; the plan page always asks.
+    func deletingPlan(_ plan: Binding<DivePlan?>) -> some View {
+        modifier(PlanDeletion(plan: plan))
+    }
+
     /// The editor for a new plan. `saved` gets its id once it is stored.
     func planEditor(_ plan: Binding<DivePlan?>, saved: @escaping (UUID) -> Void) -> some View {
         modifier(NewPlanSheet(plan: plan, saved: saved))
+    }
+}
+
+private struct PlanDeletion: ViewModifier {
+    @Binding var plan: DivePlan?
+    @Environment(AppEnvironment.self) private var env
+    @State private var asking = false
+    @State private var deleteError: String?
+
+    func body(content: Content) -> some View {
+        content
+            .onChange(of: plan?.id) {
+                guard let plan else { return }
+                if env.preferences.confirmSwipeDelete { asking = true } else { delete(plan) }
+            }
+            .onChange(of: asking) { if !asking { plan = nil } }
+            .confirmationDialog("Delete this plan?", isPresented: $asking, titleVisibility: .visible, presenting: plan) { plan in
+                Button("Delete", role: .destructive) { delete(plan) }
+                Button("Delete and Don't Remind Me Again", role: .destructive) {
+                    env.preferences.confirmSwipeDelete = false
+                    delete(plan)
+                }
+            } message: { plan in
+                Text("\(plan.title ?? String(localized: "Planned dive")), \(env.preferences.dateTime.date(plan.startTime, timeZone: plan.timeZone)). Dives you logged from it stay in your log.")
+            }
+            .alert("Couldn't delete the plan", isPresented: Binding(get: { deleteError != nil }, set: { if !$0 { deleteError = nil } }), presenting: deleteError) { _ in
+                Button("OK", role: .cancel) {}
+            } message: { Text($0) }
+    }
+
+    private func delete(_ deleted: DivePlan) {
+        do {
+            try env.dives.deletePlan(id: deleted.id)
+        } catch {
+            deleteError = error.localizedDescription
+        }
+        plan = nil
     }
 }
 

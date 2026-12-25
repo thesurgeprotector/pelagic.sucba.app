@@ -124,7 +124,7 @@ struct LogbookSettingsView: View {
                 Section {
                     Toggle("Ask Before Deleting a Dive", isOn: $preferences.confirmSwipeDelete)
                 } footer: {
-                    Text("When you swipe left on a dive and tap Delete. Deleting from a dive's own page always asks.")
+                    Text("When you swipe left on a dive or a planned dive and tap Delete. Deleting from its own page always asks.")
                 }
 
                 Section {
