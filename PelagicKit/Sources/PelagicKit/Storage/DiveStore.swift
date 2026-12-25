@@ -27,9 +27,16 @@ public final class DiveStore {
         self.container = container
     }
 
+    /// Where the app's dives are kept: always its own folder. Left to choose,
+    /// SwiftData moves the store into the App Group shared with the widgets,
+    /// and a build without the group would then open an older copy.
+    public static var liveConfiguration: ModelConfiguration {
+        ModelConfiguration(schema: schema, groupContainer: .none)
+    }
+
     /// On-disk store for the app.
     public static func live() throws -> DiveStore {
-        DiveStore(container: try ModelContainer(for: schema))
+        DiveStore(container: try ModelContainer(for: schema, configurations: liveConfiguration))
     }
 
     /// In-memory store, optionally seeded. For previews and tests.

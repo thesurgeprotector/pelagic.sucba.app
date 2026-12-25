@@ -76,6 +76,8 @@ App/                      App entry point and wiring (PelagicApp, AppEnvironment
 Features/                 One folder per feature; small SwiftUI views only
 DesignSystem/             Brand, colors, typography, reusable components
 Resources/                Assets.xcassets; SupabaseConfig.plist (gitignored)
+Widgets/                  Widget extension: widgets and the dive timer's Live Activity
+WidgetShared/             Compiled into both the app and the widget extension
 PelagicTests/             App test target (wiring, not logic)
 Config/                   xcconfigs (Brand = display name + bundle ID) and the Supabase example plist
 PelagicKit/               Local Swift package: all non-view code
@@ -89,7 +91,7 @@ PelagicKit/               Local Swift package: all non-view code
 docs/                     Research and decision records (dive-computer-support.md)
 ```
 
-The project uses **folder-synced groups**: any file you add under `App/`, `Features/`, `DesignSystem/`, `Resources/` or `PelagicTests/` is picked up by its target automatically. Do not hand-edit `project.pbxproj` to add files. Anything placed in `Resources/` is bundled into the app.
+The project uses **folder-synced groups**: any file you add under `App/`, `Features/`, `DesignSystem/`, `Resources/`, `Widgets/`, `WidgetShared/` or `PelagicTests/` is picked up by its target automatically. Do not hand-edit `project.pbxproj` to add files. Anything placed in `Resources/` is bundled into the app.
 
 PelagicKit folders are organisation inside one module. Split into separate modules only if build times or boundaries call for it, and ask first.
 
@@ -98,7 +100,7 @@ PelagicKit folders are organisation inside one module. Split into separate modul
 - Supabase URL and key are read from `Resources/SupabaseConfig.plist`, which is **gitignored**. Copy `Config/SupabaseConfig.example.plist` there and fill in `SUPABASE_URL` and `SUPABASE_ANON_KEY` (Supabase dashboard, Project Settings > API).
 - Only the anon (publishable) key goes in the app. **Never the service role key.** Security comes from Row Level Security policies in Postgres.
 - If the file is missing or still holds `REPLACE_ME`, the app runs offline (`AppEnvironment.Backend.unavailable`) rather than crashing.
-- Bundle ID is set in `Config/Brand.xcconfig` (`PELAGIC_BUNDLE_ID`).
+- Bundle ID is set in `Config/Brand.xcconfig` (`PELAGIC_BUNDLE_ID`). To sign with another ID on the command line, override `PELAGIC_BUNDLE_ID`, never `PRODUCT_BUNDLE_IDENTIFIER`: the widget extension and the App Group are named from it.
 
 ## How to build and test
 

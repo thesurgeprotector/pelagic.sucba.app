@@ -279,17 +279,23 @@ Apple-only APIs stay in thin app-side adapters.
 - Dive timer: a Live Activity (Lock Screen and Dynamic Island) started from the
   app or a Shortcut, counting surface interval or dive time; ends into a draft log.
 - Siri and Shortcuts through App Intents ("Log a dive", "Start dive timer").
-- Check first: whether App Groups and Live Activities work with Serge's free
-  Personal Team signing. If not, this waits for a paid developer account.
+- Checked 2026-12-24: Apple's capability table (developer.apple.com/help/account/
+  reference/supported-capabilities-ios) allows App Groups and HealthKit on a free
+  account. Live Activities and App Shortcuts need no capability. Push updates and
+  the Siri capability do need a paid account; we use neither.
+- Built 2026-12-24, except the next planned dive widget, which needs dive plans
+  (section 7) merged first. How it works: docs/widgets-timer-health.md.
 
 ### 4. Apple Health import (Apple Watch Ultra)
 - HealthKit underwater depth and water temperature samples, grouped by the
   underwater diving workouts, mapped into `DiveLog` with a profile.
 - Mapping and grouping live in PelagicKit (`Import/HealthDiveMapper`), tested
   with recorded sample data; the HealthKit reader is app-side.
-- Check first (short spike): which types a third-party iPhone app may read,
-  whether an Apple entitlement is needed, and whether it works on a free
-  Personal Team. Sources found so far are inconclusive.
+- Checked 2026-12-24: any iPhone app may read `underwaterDepth` and
+  `waterTemperature` (iOS 16+) once the diver allows it. Only the ordinary
+  HealthKit capability is needed, which a free account has. The special depth
+  entitlement is for apps that measure depth live on the watch.
+- Built 2026-12-24: docs/widgets-timer-health.md.
 
 ### 5. Paper logbook scan
 - VisionKit document camera + Vision text recognition (on device, offline, no

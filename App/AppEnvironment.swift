@@ -38,11 +38,17 @@ final class AppEnvironment {
     /// Reads dives from dive computers over Bluetooth. Nil until the app has
     /// a connector; the Connect screen then points to file import.
     let diveComputers: (any DiveComputerConnector)?
+    /// The dive timer, also on the Lock Screen.
+    let timer: DiveTimerStore
+    /// Dives an Apple Watch saved in Apple Health.
+    let health: any HealthDiveSource
+    /// Where a widget or shortcut asked to go.
+    let router = AppRouter()
     /// Set when the on-disk store could not open and dives are kept in
     /// memory for this session. The logbook shows an error state.
     let storageError: (any Error)?
 
-    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, sites: SiteRegistryStore = SiteRegistryStore(remote: nil), reviews: SubmissionReviews = SubmissionReviews(remote: nil), conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), forecasts: ForecastService? = nil, timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, storageError: (any Error)? = nil) {
+    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, sites: SiteRegistryStore = SiteRegistryStore(remote: nil), reviews: SubmissionReviews = SubmissionReviews(remote: nil), conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), forecasts: ForecastService? = nil, timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, timer: DiveTimerStore = .scratch(), health: any HealthDiveSource = PreviewHealthDives(), storageError: (any Error)? = nil) {
         self.entitlements = entitlements
         self.backend = backend
         self.dives = dives
@@ -54,6 +60,8 @@ final class AppEnvironment {
         self.sites = sites
         self.reviews = reviews
         self.diveComputers = diveComputers
+        self.timer = timer
+        self.health = health
         self.storageError = storageError
         let conditions = ConditionsService(provider: conditionsProvider, store: dives)
         self.conditions = conditions
@@ -135,12 +143,14 @@ final class AppEnvironment {
             conditionsProvider: OpenMeteoProvider(),
             forecasts: ForecastService(provider: OpenMeteoProvider(), alerts: NationalWeatherServiceProvider(), folder: ForecastService.defaultFolder()),
             timeZoneLookup: GeocoderTimeZoneLookup(),
+            timer: DiveTimerStore(display: DiveTimerActivity()),
+            health: HealthDiveReader(),
             storageError: storageError
         )
     }
 
     /// For Xcode Previews and tests: Pro on (unless `tier` says otherwise), no backend, in-memory dives.
-    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver, auth: AuthService.State = .signedOut, sync: SyncEngine.Status = .signedOut, reviews: SubmissionReviews = SubmissionReviews(remote: nil), forecasts: PreviewForecasts.Mode = .sample, plans: [DivePlan] = [], forecastService: ForecastService? = nil) -> AppEnvironment {
+    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver, auth: AuthService.State = .signedOut, sync: SyncEngine.Status = .signedOut, reviews: SubmissionReviews = SubmissionReviews(remote: nil), forecasts: PreviewForecasts.Mode = .sample, plans: [DivePlan] = [], forecastService: ForecastService? = nil, timer: DiveTimer = .init()) -> AppEnvironment {
         let preferences = PreferencesStore(defaults: UserDefaults(suiteName: "preview")!)
         preferences.units = units
         let store = DiveStore.inMemory(seed: seed)
@@ -154,7 +164,8 @@ final class AppEnvironment {
             auth: AuthService(previewState: auth),
             sync: .preview(sync, lastSyncedAt: sync == .idle ? .now.addingTimeInterval(-300) : nil),
             reviews: reviews,
-            forecasts: forecastService ?? ForecastService(provider: PreviewForecasts(mode: forecasts), alerts: PreviewForecasts(mode: forecasts))
+            forecasts: forecastService ?? ForecastService(provider: PreviewForecasts(mode: forecasts), alerts: PreviewForecasts(mode: forecasts)),
+            timer: .scratch(timer)
         )
     }
 
@@ -175,6 +186,13 @@ extension PhotoStore {
     /// Application Support cannot be opened.
     static func temporary() -> PhotoStore {
         PhotoStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent("DivePhotos", isDirectory: true))
+    }
+}
+
+extension DiveTimerStore {
+    /// Kept nowhere and shown nowhere else, for previews and tests.
+    static func scratch(_ timer: DiveTimer = .init()) -> DiveTimerStore {
+        DiveTimerStore(timer: timer, defaults: UserDefaults(suiteName: "preview.timer")!)
     }
 }
 
