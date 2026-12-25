@@ -67,15 +67,19 @@ public struct WidgetSnapshot: Codable, Sendable, Equatable {
     /// The next gear tasks, soonest first. Nil when gear reminders are not
     /// part of the diver's plan.
     public var gear: [GearTask]?
+    /// Planned dives still to do, soonest first. Nil in a file from before
+    /// there were plans.
+    public var nextDives: [NextDive]?
     public var units: UnitPreferences
     public var dateTime: DateTimePreferences
 
-    public init(diveCount: Int = 0, totalTimeSeconds: TimeInterval = 0, divesByYear: [Int: Int] = [:], lastDive: LastDive? = nil, gear: [GearTask]? = nil, units: UnitPreferences = .metric, dateTime: DateTimePreferences = .init()) {
+    public init(diveCount: Int = 0, totalTimeSeconds: TimeInterval = 0, divesByYear: [Int: Int] = [:], lastDive: LastDive? = nil, gear: [GearTask]? = nil, nextDives: [NextDive]? = nil, units: UnitPreferences = .metric, dateTime: DateTimePreferences = .init()) {
         self.diveCount = diveCount
         self.totalTimeSeconds = totalTimeSeconds
         self.divesByYear = divesByYear
         self.lastDive = lastDive
         self.gear = gear
+        self.nextDives = nextDives
         self.units = units
         self.dateTime = dateTime
     }
@@ -85,7 +89,7 @@ public struct WidgetSnapshot: Codable, Sendable, Equatable {
     static let maxGearTasks = 8
 
     /// `gearItems` is nil when gear reminders are not in the diver's plan.
-    public init(dives: [DiveLog], numbers: [UUID: Int] = [:], gearItems: [GearLockerItem]?, gearSettings: GearAutomationSettings = .init(), units: UnitPreferences, dateTime: DateTimePreferences = .init(), now: Date = .now, calendar: Calendar = .current) {
+    public init(dives: [DiveLog], numbers: [UUID: Int] = [:], gearItems: [GearLockerItem]?, gearSettings: GearAutomationSettings = .init(), plans: [DivePlan] = [], units: UnitPreferences, dateTime: DateTimePreferences = .init(), now: Date = .now, calendar: Calendar = .current) {
         var years: [Int: Int] = [:]
         for dive in dives {
             var local = Calendar(identifier: .gregorian)
@@ -106,6 +110,7 @@ public struct WidgetSnapshot: Codable, Sendable, Equatable {
                 )
             },
             gear: gearItems.map { Self.gearTasks(items: $0, dives: dives, settings: gearSettings, now: now, calendar: calendar) },
+            nextDives: Self.nextDives(plans: plans, history: dives, now: now),
             units: units,
             dateTime: dateTime
         )
@@ -166,6 +171,9 @@ public extension WidgetSnapshot {
                 GearTask(id: "1", itemName: "Sample Regulator", title: "Service", dueDate: now.addingTimeInterval(-3 * 86_400)),
                 GearTask(id: "2", itemName: "Sample BCD", title: "Check o-rings", divesLeft: 3),
                 GearTask(id: "3", itemName: "Sample Tank", title: "Visual inspection", dueDate: now.addingTimeInterval(90 * 86_400)),
+            ],
+            nextDives: [
+                NextDive(planID: UUID(), title: "Sample Reef", start: now.addingTimeInterval(3 * 86_400), number: 1, divesInPlan: 2, maxDepthMeters: 18, durationSeconds: 45 * 60, mix: .nitrox(32), shownUntil: now.addingTimeInterval(4 * 86_400)),
             ],
             units: units
         )

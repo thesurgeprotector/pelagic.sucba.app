@@ -8,6 +8,8 @@ public enum AppLink: Sendable, Equatable {
     case newDive
     case diveTimer
     case gear
+    case plan(UUID)
+    case plans
 
     /// Not the display name, which may change; this is never shown.
     public static let scheme = "divelog"
@@ -19,6 +21,8 @@ public enum AppLink: Sendable, Equatable {
         case .newDive: "new-dive"
         case .diveTimer: "dive-timer"
         case .gear: "gear"
+        case .plan(let id): "plan/\(id.uuidString)"
+        case .plans: "plans"
         }
         return URL(string: "\(Self.scheme)://\(path)")!
     }
@@ -33,6 +37,10 @@ public enum AppLink: Sendable, Equatable {
         case ("new-dive", nil): self = .newDive
         case ("dive-timer", nil): self = .diveTimer
         case ("gear", nil): self = .gear
+        case ("plan", let id?):
+            guard let id = UUID(uuidString: id) else { return nil }
+            self = .plan(id)
+        case ("plans", nil): self = .plans
         default: return nil
         }
     }
