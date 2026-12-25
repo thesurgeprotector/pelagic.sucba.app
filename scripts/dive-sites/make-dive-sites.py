@@ -24,6 +24,9 @@
 # values follow SiteDetails in PelagicKit (SiteDetails.swift); every site's
 # details need at least one URL in "sources". Metric: meters and °C.
 #
+# towns.json (from nearest-towns.py) holds the nearest town, and the state
+# where sites.csv leaves it empty. A site without an entry has no city.
+#
 # Writes:
 #   PelagicKit/Sources/PelagicKit/Resources/DiveSites.json   bundled (works offline)
 #   supabase/migrations/<name>.sql with --migration <name>: the sites that
@@ -172,6 +175,8 @@ def load_outlines():
 def load():
     details = load_details()
     outlines = load_outlines()
+    with open(os.path.join(here, "towns.json"), encoding="utf-8") as f:
+        towns = json.load(f)
     used, used_outlines = set(), set()
     with open(os.path.join(here, "sites.csv"), encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -217,6 +222,9 @@ def load():
         if photo_search:
             sites[-1]["photoSearch"] = photo_search
         key = f"{country}|{name}"
+        town = towns.get(key, {})
+        if town.get("city"): sites[-1]["city"] = town["city"]
+        sites[-1]["state"] = sites[-1]["state"] or town.get("state", "")
         if key in outlines:
             o = outlines[key]
             if row["pin"] == "site": fail("a site pin needs no outline")
@@ -260,7 +268,7 @@ def site_row(s):
         f"'SRID=4326;POINT({s['longitude']} {s['latitude']})'",
         ("'SRID=4326;MULTIPOLYGON(" + ",".join("((" + ",".join(f"{p[1]} {p[0]}" for p in ring) + "))" for ring in s["outline"]) + ")'") if "outline" in s else "null",
         sql_text(s.get("outlineArea")),
-        sql_text(s["countryCode"]), sql_text(s["area"]), sql_text(s["state"]),
+        sql_text(s["countryCode"]), sql_text(s["area"]), sql_text(s["state"]), sql_text(s.get("city")),
         sql_text(s["pin"]), "array[" + ", ".join(sql_text(t) for t in s["types"]) + "]::text[]",
         "array[" + ", ".join(sql_text(t) for t in s["lists"]) + "]::text[]",
         sql_text(s.get("photoSearch")),
@@ -271,7 +279,7 @@ def site_row(s):
     ]) + ")"
 
 
-COLUMNS = ["id", "name", "location", "outline", "outline_area", "country_code", "region", "state_region", "pin_precision",
+COLUMNS = ["id", "name", "location", "outline", "outline_area", "country_code", "region", "state_region", "city", "pin_precision",
            "site_types", "lists", "photo_search", "details", "max_depth_m", "sources", "verified_on", "status", "submitted_by"]
 
 

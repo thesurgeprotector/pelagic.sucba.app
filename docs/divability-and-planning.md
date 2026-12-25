@@ -60,7 +60,61 @@ bands below are ours and easy to change in one place.
   depth without one; breathing rate typed, or the middle of the last ten dives
   (needs three). Reserve: two divers from the deepest point, twice the usual
   rate, 1 minute at depth, 9 m/min up, 3 minutes at 5 m, never under 50 bar.
-  **No no-stop or decompression times**: those come from the dive computer.
 - Synced through `dive_plans` (migration `20261224100000`). Until the live
   database has it, dives keep syncing and plans wait on the device.
 - Backups include plans.
+
+## No-stop limits and dive time
+
+Asked for by Serge 2026-12-25; he chose the Bühlmann model. Code:
+`Calculations/NoStopModel.swift` and `Models/DiveSchedule.swift`. Their header
+comments are the rules; the tests are the spec.
+
+**Model.** Bühlmann ZH-L16C (16 tissues, nitrogen only) with gradient factors.
+Air and nitrox, sea level, no-stop dives only. No decompression stops, helium,
+altitude or oxygen exposure over a day (CNS, OTU).
+
+**Source and licence.** A. A. Bühlmann, *Decompression – Decompression Sickness*
+(1984) and *Tauchmedizin*; gradient factors from Erik Baker. The constants were
+read on 2026-12-25 from the table on
+[Wikipedia](https://en.wikipedia.org/wiki/B%C3%BChlmann_decompression_algorithm);
+the book itself was not checked. The formulas and constants are published science,
+and copyright doesn't cover facts, systems or methods
+([US Copyright Office](https://www.copyright.gov/help/faq/faq-protect.html)). The
+code is our own: nothing was copied from Subsurface, dipplanner or any other
+planner, and no agency table (PADI and others) is reproduced. This is our reading,
+not legal advice.
+
+**Checks** (2026-12-25), minutes on air:
+
+| Depth | Ours, medium | [dive-tables.com](https://dive-tables.com/ndl-calculator-en) at 85% |
+| --- | --- | --- |
+| 18 m | 43 | 43 |
+| 20 m | 32 | 32 |
+| 25 m | 18 | 18 |
+| 30 m | 12 | 12 |
+| 40 m | 6 | 6 |
+
+[DiveCalc](https://www.divecalc.app/tools/bottom-time) also gives 12 min at 30 m
+with 40/85. Medium is never longer than the US Navy's revision 7 no-stop limits
+from 40 to 130 ft. Repeat dives were checked against a separate second-by-second
+calculation, not against another planner.
+
+**Caution setting**, per plan: the three recreational settings of Shearwater's
+computers, 45/95, 40/85 (our default) and 35/75. Only the second number matters
+without decompression stops.
+
+**Dive time from max and average depth.** The first third of the dive counts at the
+max depth and the rest at the depth that gives the average. The shape is our own
+assumption, so the card says what it counted and also shows the limit at the max
+depth. Dive time left empty = the shorter of 90% of the no-stop limit and the time
+the gas lasts before the reserve. A typed time is kept and checked.
+
+**Several dives.** The first dive stays in the plan's own fields, so older saved
+plans still open; later ones are in `moreDives`. Each carries the nitrogen of the
+dives before it, including dives in the log and other plans in the 48 hours before.
+Dives that can't be counted (no depth or time, helium) are reported on the card.
+A plan edited by an app build from before 2026-12-25 loses its later dives.
+
+**Max time chart.** Every meter from 9 to 40 m, or every 5 ft from 30 to 130 ft,
+for the dive's gas, stopping at its ppO2 1.4 depth.

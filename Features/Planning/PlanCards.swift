@@ -88,52 +88,53 @@ struct PlanOutlookCard: View {
     }
 }
 
-/// Will the tank last? Gas only, never no-stop or decompression times.
+/// Will the tank last? One dive at a time.
 struct GasPlanCard: View {
     let plan: DivePlan
+    let schedule: DiveSchedule
     let usualRMV: Double?
     let units: UnitPreferences
+    @Binding var selected: UUID?
     /// Nil when the plan can't be edited.
     let edit: (() -> Void)?
 
+    private var stage: DiveSchedule.Stage? { schedule.stages.first { $0.id == selected && !$0.isLogged } ?? schedule.stages.first { !$0.isLogged } }
+
     var body: some View {
-        Card(title: "Gas Plan", systemImage: "aqi.medium", actionTitle: edit == nil ? nil : "Edit", action: edit) {
-            CardRow("Tank", plan.tank.hasData ? "\(Formatting.tank(plan.tank.tank, units)), \(Formatting.gas(plan.tank.mix))" : nil)
-            CardRow("Depth and time", depthAndTime)
-            if plan.isTooDeepForGas, let limit = GasPlan.maxOperatingDepthMeters(for: plan.tank.mix) {
-                Label("Too deep for \(Formatting.gas(plan.tank.mix)): its limit is \(Formatting.depth(limit, units)) at a ppO2 of 1.4.", systemImage: "exclamationmark.triangle.fill")
-                    .font(.subheadline)
-                    .foregroundStyle(.red)
+        if let stage {
+            Card(title: "Gas Plan", systemImage: "aqi.medium", actionTitle: edit == nil ? nil : "Edit", action: edit) {
+                DivePickerRow(stages: schedule.stages.filter { !$0.isLogged }, selected: $selected)
+                content(stage)
             }
-            if let gas = plan.gasPlan(usualRMV: usualRMV) {
-                Divider()
-                Label(gas.isEnough ? "Enough gas, with the reserve left." : "Not enough gas for this plan.",
-                      systemImage: gas.isEnough ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(gas.isEnough ? .green : .red)
-                CardRow("Expected use", pressure(gas.usedBar))
-                CardRow("Expected end", gas.endPressureBar > 0 ? pressure(gas.endPressureBar) : String(localized: "Tank empty before the end"))
-                CardRow("Keep in reserve", pressure(gas.reserveBar))
-                CardRow("Turn at", gas.turnPressureBar.map(pressure))
-                CardRow("Gas lasts", gas.longestDurationSeconds >= 60 ? Formatting.duration((gas.longestDurationSeconds / 60).rounded(.down) * 60) : String(localized: "Tank starts below the reserve"))
-                CardRow("Breathing rate", rate)
-                Text("The reserve brings two divers up from the deepest point on one tank, breathing hard, and is never under \(pressure(GasPlan.minimumReserveBar)). Turning point is for out-and-back dives.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            } else {
-                Text("To work out the gas, add: \(ListFormatter.localizedString(byJoining: plan.missingForGasPlan(usualRMV: usualRMV).map(Self.name))).")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-            Text("Gas only. No-stop and decompression limits come from your dive computer. Check this plan against your training.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
         }
     }
 
-    private var depthAndTime: String? {
-        let parts = [plan.maxDepthMeters.map { Formatting.depth($0, units) }, plan.durationSeconds.map(Formatting.duration)].compactMap { $0 }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    @ViewBuilder
+    private func content(_ stage: DiveSchedule.Stage) -> some View {
+        let tank = stage.dive.tank
+        CardRow("Tank", tank.hasData ? "\(Formatting.tank(tank.tank, units)), \(Formatting.gas(tank.mix))" : nil)
+        CardRow("Start pressure", tank.startPressureBar.map(pressure))
+        if let gas = stage.gas {
+            Label(gas.isEnough ? "Enough gas, with the reserve left." : "Not enough gas for this plan.",
+                  systemImage: gas.isEnough ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(gas.isEnough ? .green : .red)
+            CardRow("Expected use", pressure(gas.usedBar))
+            CardRow("Expected end", gas.endPressureBar > 0 ? pressure(gas.endPressureBar) : String(localized: "Tank empty before the end"))
+            CardRow("Keep in reserve", pressure(gas.reserveBar))
+            CardRow("Turn at", gas.turnPressureBar.map(pressure))
+            CardRow("Gas lasts", gas.longestDurationSeconds >= 60 ? Formatting.duration((gas.longestDurationSeconds / 60).rounded(.down) * 60) : String(localized: "Tank starts below the reserve"))
+            CardRow("Breathing rate", rate)
+            Text("The reserve brings two divers up from the deepest point on one tank, breathing hard, and is never under \(pressure(GasPlan.minimumReserveBar)). Turning point is for out-and-back dives.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        } else {
+            let missing = stage.dive.missingForGasPlan(rmvLitersPerMinute: plan.rmvLitersPerMinute ?? usualRMV)
+            Text(missing.isEmpty ? String(localized: "The gas plan needs a dive time. See the dive above.")
+                 : String(localized: "To work out the gas, add: \(ListFormatter.localizedString(byJoining: missing.map(Self.name)))."))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
     }
 
     private var rate: String? {
@@ -145,10 +146,9 @@ struct GasPlanCard: View {
 
     private func pressure(_ bar: Double) -> String { Formatting.measure(bar, .pressure, units) }
 
-    private static func name(_ need: DivePlan.GasPlanNeed) -> String {
+    private static func name(_ need: PlannedDive.GasPlanNeed) -> String {
         switch need {
         case .depth: String(localized: "max depth")
-        case .time: String(localized: "dive time")
         case .tankSize: String(localized: "tank size")
         case .startPressure: String(localized: "start pressure")
         case .breathingRate: String(localized: "breathing rate")

@@ -318,7 +318,11 @@ Built: see `docs/divability-and-planning.md`.
   slack windows, sun and moon, water temperature, likely species, the default
   gear kit as a checklist, and a gas plan from the diver's own SAC history.
 - A planned dive turns into a pre-filled draft log afterwards.
-- No decompression or no-stop planning: that is left to dive computers.
+- No-stop planning for air and nitrox (Serge, 2026-12-25, replacing the earlier
+  rule against it): Bühlmann ZH-L16C, his choice of model. Dive time worked out
+  from max and average depth, no-stop limits, ppO2, surface intervals, several
+  dives per plan, and a max time chart in 1 m or 5 ft steps.
+- Still not planned: decompression stops, helium, rebreathers, altitude.
 
 ### 8. Bluetooth download (v2)
 - Plan and per-brand status: docs/dive-computer-support.md.

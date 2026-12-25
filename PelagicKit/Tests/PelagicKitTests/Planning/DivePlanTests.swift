@@ -81,9 +81,33 @@ struct DivePlanTests {
         plan.createdAt = Self.date("2026-12-23T00:00:00Z")
         plan.packed = ["suit", "tank"]
         plan.gear.suit = ExposureSuit(kind: .wetsuit, thicknessMillimeters: 5)
+        plan.caution = .high
+        plan.addDive()
+        plan.moreDives[0].location = DiveLocation(siteName: "Sample Wall (placeholder)")
+        plan.moreDives[0].surfaceIntervalSeconds = 5_400
         #expect(try SyncCoding.decoder.decode(DivePlan.self, from: SyncCoding.encoder.encode(plan)) == plan)
         let bare = #"{"id":"5A3E0000-0000-4000-8000-000000000001","startTime":"2026-12-24T19:00:00Z","water":"lava"}"#
         #expect(try SyncCoding.decoder.decode(DivePlan.self, from: Data(bare.utf8)).water == .salt)
+        // A plan saved before a plan could hold several dives.
+        let old = try SyncCoding.decoder.decode(DivePlan.self, from: Data(bare.utf8))
+        #expect(old.dives.count == 1 && old.dives[0].id == old.id && old.caution == .medium)
+    }
+
+    @Test func aLaterDiveIsLoggedWithItsOwnPlaceTimeAndTank() {
+        var plan = Self.plan()
+        plan.addDive()
+        plan.moreDives[0].tank.mix = .air
+        let start = plan.startTime.addingTimeInterval(6_000)
+        let same = plan.draftLog(of: plan.moreDives[0], start: start)
+        #expect(same.location == plan.location && same.startTime == start && same.gas.primary?.mix == .air)
+        plan.moreDives[0].location = DiveLocation(siteName: "Sample Wall (placeholder)")
+        #expect(plan.draftLog(of: plan.moreDives[0], start: start).location.siteName == "Sample Wall (placeholder)")
+    }
+
+    @Test func eachDivesTankIsPacked() {
+        var plan = Self.plan()
+        plan.addDive()
+        #expect(PackingItem.list(for: plan).map(\.id) == ["tank", "tank:" + plan.moreDives[0].id.uuidString])
     }
 
     // MARK: Packing list
@@ -116,16 +140,12 @@ struct DivePlanTests {
     // MARK: Gas
 
     @Test func theGasPlanSaysWhatItNeeds() throws {
-        #expect(DivePlan(startTime: .now).missingForGasPlan(usualRMV: nil) == [.depth, .time, .tankSize, .startPressure, .breathingRate])
-        var plan = Self.plan()
-        #expect(plan.gasPlan(usualRMV: nil) == nil)
-        #expect(plan.missingForGasPlan(usualRMV: nil) == [.breathingRate])
-        let usual = try #require(plan.gasPlan(usualRMV: 15))
-        plan.rmvLitersPerMinute = 20 // a typed rate wins over the logbook's
-        #expect(try #require(plan.gasPlan(usualRMV: 15)).usedBar > usual.usedBar)
-        #expect(!plan.isTooDeepForGas)
-        plan.maxDepthMeters = 36
-        #expect(plan.isTooDeepForGas)
+        #expect(PlannedDive().missingForGasPlan(rmvLitersPerMinute: nil) == [.depth, .tankSize, .startPressure, .breathingRate])
+        let dive = Self.plan().dives[0]
+        #expect(dive.missingForGasPlan(rmvLitersPerMinute: nil) == [.breathingRate])
+        #expect(dive.gasPlan(durationSeconds: 2_700, rmvLitersPerMinute: nil, water: .salt) == nil)
+        let usual = try #require(dive.gasPlan(durationSeconds: 2_700, rmvLitersPerMinute: 15, water: .salt))
+        #expect(try #require(dive.gasPlan(durationSeconds: 2_700, rmvLitersPerMinute: 20, water: .salt)).usedBar > usual.usedBar)
     }
 
     // MARK: Outlook

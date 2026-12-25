@@ -24,7 +24,8 @@ public enum ProFeature: String, CaseIterable, Sendable {
     /// Weather and sea lookups for logged dives, and the forecast beyond
     /// today. Today's divability score is free.
     case conditions
-    /// Planning dives ahead: outlook, gas plan and packing list.
+    /// Planning dives ahead: dive times and limits, outlook, gas plan and
+    /// packing list.
     case divePlanning
     /// Tech diving section: trimix, doubles, stage/deco tanks, deco stops.
     case techDiving

@@ -43,9 +43,11 @@ public enum SampleForecast {
         var soon = DivePlan.new(at: DiveLocation(siteName: "Sample Reef (placeholder)", coordinate: Coordinate(latitude: 9.5, longitude: 123.25)), history: [], gear: gear, now: now)
         soon.maxDepthMeters = 18
         soon.averageDepthMeters = 11
-        soon.durationSeconds = 2_700
         soon.tank = TankUse(tank: TankPreset.preset(id: "al80")?.spec ?? TankSpec(waterCapacityLiters: 11.1), mix: .nitrox(32), startPressureBar: 200)
         soon.rmvLitersPerMinute = 15
+        soon.addDive()
+        soon.moreDives[0].maxDepthMeters = 14
+        soon.moreDives[0].averageDepthMeters = 9
         soon.buddies = ["Sample Buddy"]
         soon.extraItems = ["Sunscreen"]
         soon.packed = ["tank"]

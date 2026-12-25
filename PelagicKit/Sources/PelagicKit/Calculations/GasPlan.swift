@@ -1,8 +1,8 @@
 import Foundation
 
 /// Whether a tank holds enough gas for a planned dive, from the diver's own
-/// breathing rate. Gas only: no no-stop times and no decompression, which
-/// are left to the dive computer.
+/// breathing rate. Gas only: no-stop limits are in `TissueState`, and
+/// `DiveSchedule` puts the two together.
 ///
 /// Rules (the spec other platforms follow):
 /// - Gas is counted at the planned average depth, or at the maximum depth

@@ -58,7 +58,7 @@ struct PlannedDivesView: View {
             Label("No planned dives", systemImage: "calendar.badge.plus")
         } description: {
             if canEdit {
-                Text("Plan a dive to see its forecast, tide, gas and packing list.")
+                Text("Plan a dive to see its dive time and limits, forecast, gas and packing list.")
             } else {
                 Text("Planning dives is part of \(Brand.proName).")
             }

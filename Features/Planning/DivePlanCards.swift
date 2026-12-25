@@ -1,0 +1,318 @@
+import SwiftUI
+import PelagicKit
+
+/// The dives of a plan one after the other: time, depth, no-stop limit and
+/// oxygen of each, with the breaks between them.
+struct PlannedDivesCard: View {
+    let plan: DivePlan
+    let schedule: DiveSchedule
+    let units: UnitPreferences
+    /// Nil when the plan can't be edited.
+    let edit: (() -> Void)?
+    let addDive: (() -> Void)?
+    let log: (DiveSchedule.Stage) -> Void
+
+    var body: some View {
+        Card(title: schedule.stages.count > 1 ? "Dives" : "Dive", systemImage: "arrow.down.to.line", actionTitle: edit == nil ? nil : "Edit", action: edit) {
+            ForEach(schedule.stages) { stage in
+                if stage.number > 1 { SurfaceBreak(seconds: stage.surfaceIntervalSeconds) }
+                StageRows(stage: stage, plan: plan, isOnly: schedule.stages.count == 1, units: units, log: { log(stage) })
+            }
+            if let addDive {
+                Button("Add Another Dive", systemImage: "plus.circle", action: addDive).font(.subheadline.weight(.medium))
+            }
+            if schedule.uncountedDives > 0 {
+                Label("\(schedule.uncountedDives) dives in the two days before have no depth or time, or used helium. They aren't counted, so the real limits are shorter.", systemImage: "exclamationmark.triangle.fill")
+                    .font(.subheadline)
+                    .foregroundStyle(.orange)
+            }
+            Text("A planning aid for no-stop dives at sea level, not for altitude: Bühlmann ZH-L16C, \(PlanText.caution(plan.caution)). Dives logged in the two days before count too. Your dive computer and training come first.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
+private struct SurfaceBreak: View {
+    let seconds: TimeInterval?
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "sun.max").foregroundStyle(.orange)
+            Text("\(Formatting.duration(seconds ?? 0)) surface interval").foregroundStyle(.secondary)
+        }
+        .font(.subheadline)
+        .padding(.vertical, 2)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct StageRows: View {
+    let stage: DiveSchedule.Stage
+    let plan: DivePlan
+    let isOnly: Bool
+    let units: UnitPreferences
+    let log: () -> Void
+    @Environment(\.dateTimePreferences) private var dateTime
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if !isOnly { title }
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: 12) { figures }
+                VStack(alignment: .leading, spacing: 8) { figures }
+            }
+            if stage.isLogged {
+                if let id = stage.dive.loggedDiveID {
+                    NavigationLink { DiveDetailView(diveID: id) } label: { Label("Logged. Open the dive", systemImage: "checkmark.circle.fill") }
+                        .font(.subheadline.weight(.medium))
+                }
+            } else {
+                details
+                ForEach(Array(stage.problems.enumerated()), id: \.offset) { _, problem in
+                    Label(PlanText.problem(problem, stage: stage, units: units), systemImage: "exclamationmark.triangle.fill")
+                        .font(.subheadline)
+                        .foregroundStyle(problem == .pastRecreationalDepth || problem == .earlierDiveUnknown || problem == .helium ? .orange : .red)
+                }
+                if !isOnly, stage.start <= .now { Button("Log This Dive", systemImage: "square.and.pencil", action: log).font(.subheadline.weight(.medium)) }
+            }
+        }
+    }
+
+    private var title: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack {
+                Text("Dive \(stage.number)").font(.headline)
+                Spacer()
+                Text(dateTime.time(stage.start, timeZone: plan.timeZone)).font(.subheadline).foregroundStyle(.secondary)
+            }
+            if let site = stage.dive.location?.siteName, !site.isEmpty {
+                Text(verbatim: site).font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var figures: some View {
+        Figure(label: "Dive time", value: stage.durationSeconds.map(Formatting.duration))
+        Figure(label: "Max depth", value: stage.dive.maxDepthMeters.map { Formatting.depth($0, units) })
+        if !stage.isLogged {
+            Figure(label: "No-stop limit", value: stage.noStopMinutes.map { Formatting.duration(Double($0) * 60) } ?? (stage.hasNoLimit ? PlanText.noLimit : nil))
+        }
+    }
+
+    @ViewBuilder
+    private var details: some View {
+        if let text = PlanText.timeReason(stage) { Text(text).font(.subheadline).foregroundStyle(.secondary) }
+        if let shape = PlanText.shape(stage, units: units) { CardRow("Counted as", shape) }
+        CardRow("Average depth", stage.dive.averageDepthMeters.map { Formatting.depth($0, units) })
+        CardRow("No-stop at max depth", stage.noStopMinutesAtMaxDepth.map { Formatting.duration(Double($0) * 60) })
+        CardRow("Gas", stage.dive.maxDepthMeters == nil ? nil : Formatting.gas(stage.dive.tank.mix))
+        CardRow("ppO2 at max depth", stage.ppO2.map { $0.formatted(.number.precision(.fractionLength(2))) + " bar" })
+        CardRow("Gas limit (ppO2 1.4)", stage.ppO2 == nil ? nil : stage.maxOperatingDepthMeters.map { Formatting.depth($0, units) })
+        CardRow("Equivalent air depth", stage.equivalentAirDepthMeters.map { Formatting.depth($0, units) })
+    }
+}
+
+private struct Figure: View {
+    let label: LocalizedStringKey
+    let value: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(value ?? "–").font(.title2.weight(.bold)).lineLimit(1)
+            Text(label).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+        }
+        .fixedSize()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Words shared by the plan page and the editor.
+enum PlanText {
+    static var noLimit: String { String(localized: "Over 5 h") }
+
+    static func caution(_ caution: DiveCaution) -> String {
+        let factor = Int((caution.gradientFactor * 100).rounded())
+        return switch caution {
+        case .low: String(localized: "less cautious (gradient factor \(factor))")
+        case .medium: String(localized: "medium caution (gradient factor \(factor))")
+        case .high: String(localized: "more cautious (gradient factor \(factor))")
+        }
+    }
+
+    /// Why the dive is as long as it is, or what is missing to say.
+    static func timeReason(_ stage: DiveSchedule.Stage) -> String? {
+        guard stage.isAutomatic else { return nil }
+        if stage.dive.maxDepthMeters == nil { return String(localized: "Add a max depth, and an average if you know it, to work out the dive time.") }
+        switch stage.limitedBy {
+        case .noStop: return String(localized: "Time set by the no-stop limit, with a tenth kept in hand.")
+        case .gas: return String(localized: "Time set by your gas, with the reserve kept.")
+        case nil: return stage.hasNoLimit ? String(localized: "The no-stop limit won't end this dive. Add the tank, start pressure and breathing rate to get a time from your gas.") : nil
+        }
+    }
+
+    /// "11 min at 30 m, then around 12 m".
+    static func shape(_ stage: DiveSchedule.Stage, units: UnitPreferences) -> String? {
+        guard let deep = stage.dive.maxDepthMeters, let seconds = stage.durationSeconds else { return nil }
+        let levels = DiveShape(maxDepthMeters: deep, averageDepthMeters: stage.dive.averageDepthMeters).levels
+        guard levels.count == 2 else { return String(localized: "The whole dive at \(Formatting.depth(deep, units))") }
+        let minutes = Formatting.duration((seconds * levels[0].share / 60).rounded() * 60)
+        return String(localized: "\(minutes) at \(Formatting.depth(deep, units)), then around \(Formatting.depth(levels[1].depthMeters, units))")
+    }
+
+    static func problem(_ problem: DiveSchedule.Problem, stage: DiveSchedule.Stage, units: UnitPreferences) -> String {
+        let gas = Formatting.gas(stage.dive.tank.mix)
+        switch problem {
+        case .tooDeepForGas(let limit): return String(localized: "Too deep for \(gas): its limit is \(Formatting.depth(limit, units)) at a ppO2 of 1.4.")
+        case .pastRecreationalDepth: return String(localized: "Deeper than \(Formatting.depth(units.depth == .metric ? 40 : UnitConversion.meters(fromFeet: 130), units)), the usual limit for recreational diving.")
+        case .helium: return String(localized: "These limits cover air and nitrox only, not \(gas).")
+        case .pastNoStopLimit:
+            guard let needed = stage.neededSurfaceIntervalSeconds else { return String(localized: "Longer than the no-stop limit. Plan a shorter or shallower dive.") }
+            return String(localized: "Longer than the no-stop limit. It would fit after a surface interval of \(Formatting.duration(needed)).")
+        case .notEnoughGas: return String(localized: "Not enough gas to keep the reserve.")
+        case .noTimeLeft: return String(localized: "No time left at this depth. Plan a longer surface interval or a shallower dive.")
+        case .earlierDiveUnknown: return String(localized: "Fill in the dive before this one to work out its limits.")
+        }
+    }
+}
+
+/// The longest no-stop time at every meter or every 5 ft, like a dive table,
+/// for one dive's gas and what the dives before it left over.
+struct MaxTimesCard: View {
+    let plan: DivePlan
+    let schedule: DiveSchedule
+    let units: UnitPreferences
+    @Binding var selected: UUID?
+    @State private var showsAll = false
+
+    private var stage: DiveSchedule.Stage? { schedule.stages.first { $0.id == selected && !$0.isLogged } ?? schedule.stages.first { !$0.isLogged } }
+
+    var body: some View {
+        if let stage {
+            Card(title: "Max Time by Depth", systemImage: "tablecells") {
+                DivePickerRow(stages: schedule.stages.filter { !$0.isLogged }, selected: $selected)
+                if let tissues = stage.tissues, let chart = NoStopChart.make(for: stage.dive.tank.mix, after: tissues, water: plan.water, caution: plan.caution, in: units.depth), !chart.rows.isEmpty {
+                    content(chart, stage: stage)
+                } else {
+                    Text(stage.tissues == nil ? "Fill in the dive before this one to see its times." : "There is no chart for this gas.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func content(_ chart: NoStopChart, stage: DiveSchedule.Stage) -> some View {
+        // The planned depth reads its times from the next deeper row, as on a dive table.
+        let planned = stage.dive.maxDepthMeters.flatMap { depth in chart.rows.first { $0.depthMeters >= depth - 0.05 }?.id }
+        let isRepeat = chart.rows.contains { $0.minutes != $0.restedMinutes }
+        let shortened = rows(chart, around: planned)
+        Text(isRepeat ? "\(Formatting.gas(stage.dive.tank.mix)), after the dives before it" : "\(Formatting.gas(stage.dive.tank.mix)), first dive")
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+        Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 0) {
+            GridRow {
+                Text("Depth")
+                Text("No-stop time")
+                Text("Minutes").gridColumnAlignment(.trailing)
+                Text("ppO2").gridColumnAlignment(.trailing)
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .padding(.bottom, 4)
+            ForEach(showsAll ? chart.rows : shortened) { row in
+                MaxTimeRow(row: row, isPlanned: row.id == planned, units: units)
+            }
+        }
+        if shortened.count < chart.rows.count {
+            Button(showsAll ? "Show Less" : "Show All Depths") { withAnimation { showsAll.toggle() } }.font(.subheadline.weight(.medium))
+        }
+        if let limit = chart.gasLimitMeters {
+            Text("Stops at \(Formatting.depth(limit, units)), the limit for \(Formatting.gas(stage.dive.tank.mix)) at a ppO2 of 1.4.").font(.caption).foregroundStyle(.secondary)
+        }
+        Text("Minutes for a dive spent entirely at that depth, from leaving the surface to starting up.\(isRepeat ? String(localized: " The pale bar is a first dive's time.") : "")")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+    }
+
+    /// Seven rows around the planned depth, or the first seven.
+    private func rows(_ chart: NoStopChart, around planned: Double?) -> [NoStopChart.Row] {
+        let count = 7
+        guard chart.rows.count > count else { return chart.rows }
+        let middle = planned.flatMap { id in chart.rows.firstIndex { $0.id == id } } ?? 0
+        let first = min(max(0, middle - count / 2), chart.rows.count - count)
+        return Array(chart.rows[first..<(first + count)])
+    }
+}
+
+private struct MaxTimeRow: View {
+    let row: NoStopChart.Row
+    let isPlanned: Bool
+    let units: UnitPreferences
+
+    /// The bars' full width. Longer times fill it.
+    private static let scale = 120.0
+
+    var body: some View {
+        GridRow {
+            Text(Formatting.depth(row.depthMeters, units)).monospacedDigit()
+            GeometryReader { space in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(.tint.opacity(0.2)).frame(width: width(row.restedMinutes, in: space.size.width))
+                    Capsule().fill(.tint).frame(width: width(row.minutes, in: space.size.width))
+                }
+            }
+            .frame(height: 8)
+            .accessibilityHidden(true)
+            Text(row.minutes.map { $0.formatted() } ?? "300+").monospacedDigit()
+            Text(row.ppO2.formatted(.number.precision(.fractionLength(2)))).monospacedDigit().foregroundStyle(.secondary)
+        }
+        .font(.subheadline.weight(isPlanned ? .bold : .regular))
+        .padding(.vertical, 5)
+        .background { if isPlanned { RoundedRectangle(cornerRadius: 6).fill(.tint.opacity(0.12)).padding(.horizontal, -6) } }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isPlanned ? .isSelected : [])
+    }
+
+    private func width(_ minutes: Int?, in full: CGFloat) -> CGFloat {
+        full * min(1, Double(minutes ?? Int(Self.scale)) / Self.scale)
+    }
+}
+
+/// Which dive a card is about. Nothing for a single dive.
+struct DivePickerRow: View {
+    let stages: [DiveSchedule.Stage]
+    @Binding var selected: UUID?
+
+    var body: some View {
+        if stages.count > 1 {
+            Picker("Dive", selection: Binding(get: { stages.contains { $0.id == selected } ? selected : stages.first?.id }, set: { selected = $0 })) {
+                ForEach(stages) { Text("Dive \($0.number)").tag(Optional($0.id)) }
+            }
+            .pickerStyle(.segmented)
+        }
+    }
+}
+
+private struct DiveCardsPreview: View {
+    let plan: DivePlan
+    var units = UnitPreferences.metric
+    @State private var selected: UUID?
+    var body: some View {
+        let schedule = DiveSchedule.make(for: plan)
+        NavigationStack {
+            ScrollView {
+                PlannedDivesCard(plan: plan, schedule: schedule, units: units, edit: {}, addDive: {}, log: { _ in })
+                MaxTimesCard(plan: plan, schedule: schedule, units: units, selected: $selected)
+            }
+            .padding()
+        }
+    }
+}
+
+#Preview("Two dives") { DiveCardsPreview(plan: SampleForecast.plans()[0]) }
+#Preview("Two dives, imperial, dark") { DiveCardsPreview(plan: SampleForecast.plans()[0], units: .imperial).preferredColorScheme(.dark) }
+#Preview("No depth yet") { DiveCardsPreview(plan: SampleForecast.plans()[1]) }

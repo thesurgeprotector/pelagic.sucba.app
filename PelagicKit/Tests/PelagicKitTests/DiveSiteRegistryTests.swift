@@ -147,13 +147,27 @@ struct DiveSiteRegistryTests {
         #expect(location.countryCode == "AU")
         #expect(location.stateOrRegion == "Queensland")
         #expect(location.region == "Cape Bowling Green")
+        #expect(location.city == "Ayr")
         #expect(location.operatorName.isEmpty)
         #expect(registry.site(for: location) == site)
     }
 
+    /// Nearest towns from GeoNames; atolls and whole regions have none.
+    @Test func mostSitesHaveATown() throws {
+        #expect(registry.sites.filter { $0.city != nil }.count >= 145)
+        #expect(try #require(registry.sites.first { $0.name == "Bikini Atoll" }).city == nil)
+        let site = try #require(registry.sites.first { $0.name == "Spiegel Grove" })
+        #expect(site.city == "Key Largo")
+        #expect(try JSONDecoder().decode(RegistrySite.self, from: JSONEncoder().encode(site)) == site)
+        // A state is always one the state picker offers.
+        for site in registry.sites where !site.state.isEmpty && !Subdivisions.list(for: site.countryCode).isEmpty && ["MV", "PW", "BQ", "CY", "BS"].contains(site.countryCode) {
+            #expect(Subdivisions.match(site.state, in: site.countryCode) != nil, "\(site.name): \(site.state)")
+        }
+    }
+
     @Test func areaThatRepeatsTheNameIsLeftOut() throws {
         let site = try #require(registry.searchSites("bikini atoll", locale: english).first { $0.name == "Bikini Atoll" })
-        #expect(site.placeDescription(locale: english) == "Marshall Islands")
+        #expect(site.placeDescription(locale: english) == "Ralik Chain, Marshall Islands")
         #expect(site.location(locale: english).region.isEmpty)
     }
 

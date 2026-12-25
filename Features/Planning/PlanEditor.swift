@@ -12,6 +12,7 @@ struct PlanEditor: View {
     @State private var draft: DivePlan
     @State private var history: [DiveLog] = []
     @State private var locker: [GearLockerItem] = []
+    @State private var otherPlans: [DivePlan] = []
     /// The suggested start, until the diver picks their own.
     @State private var suggestedStart: Date?
 
@@ -26,10 +27,13 @@ struct PlanEditor: View {
 
     var body: some View {
         let suggestions = DiveAutofill.suggestions(from: history)
+        let sites = PastDiveSites(dives: history)
+        let usualRMV = GasPlan.usualRMV(in: history)
+        let schedule = DiveSchedule.make(for: draft, history: history, otherPlans: otherPlans, usualRMV: usualRMV)
         NavigationStack {
             Form {
                 Section("Where") {
-                    LocationFields(location: $draft.location, suggestions: suggestions, sites: PastDiveSites(dives: history))
+                    LocationFields(location: $draft.location, suggestions: suggestions, sites: sites, fillsOnAppear: mode == .new)
                 }
                 Section {
                     DatePicker("Entry time", selection: $draft.startTime)
@@ -40,27 +44,31 @@ struct PlanEditor: View {
                     Text("In the dive site's local time.")
                 }
                 Section {
-                    MeasureField(title: "Max depth", value: $draft.maxDepthMeters, kind: .length, units: units)
-                    MeasureField(title: "Average depth", value: $draft.averageDepthMeters, kind: .length, units: units)
-                    MinutesField(title: "Dive time", seconds: $draft.durationSeconds)
+                    PlannedDepthFields(maxDepthMeters: $draft.maxDepthMeters, averageDepthMeters: $draft.averageDepthMeters, durationSeconds: $draft.durationSeconds, stage: schedule.stages.first, units: units)
                     Picker("Water", selection: $draft.water) {
                         ForEach(WaterType.allCases, id: \.self) { Text(Labels.water($0)).tag($0) }
                     }
+                    Picker("No-stop limits", selection: $draft.caution) {
+                        Text("Less cautious").tag(DiveCaution.low)
+                        Text("Medium").tag(DiveCaution.medium)
+                        Text("More cautious").tag(DiveCaution.high)
+                    }
                 } header: {
-                    Text("Dive")
+                    Text(draft.moreDives.isEmpty ? "Dive" : "Dive 1")
                 } footer: {
-                    Text("Without an average depth, gas is counted at the max depth, which is the cautious choice.")
+                    Text("Leave the dive time empty to have it worked out from both depths, your gas and the no-stop limit. Without an average depth the whole dive counts at the max depth, which is the cautious choice.")
                 }
                 Section {
                     TankPicker(spec: $draft.tank.tank, units: units)
                     AirNitroxFields(mix: $draft.tank.mix)
                     MeasureField(title: "Start pressure", value: $draft.tank.startPressureBar, kind: .pressure, units: units, suggestion: suggestions.startPressureBar)
-                    BreathingRateField(value: $draft.rmvLitersPerMinute, usual: GasPlan.usualRMV(in: history), units: units)
+                    BreathingRateField(value: $draft.rmvLitersPerMinute, usual: usualRMV, units: units)
                 } header: {
                     Text("Gas")
                 } footer: {
                     Text("Leave the breathing rate empty to use the usual one from your logged dives.")
                 }
+                MoreDivesSection(draft: $draft, schedule: schedule, suggestions: suggestions, sites: sites, units: units)
                 Section("Gear") {
                     GearFields(gear: $draft.gear, units: units, suggestions: suggestions, locker: lockerContext)
                 }
@@ -91,6 +99,7 @@ struct PlanEditor: View {
             .task {
                 history = (try? env.dives.allDives()) ?? []
                 locker = (try? env.dives.lockerItems()) ?? []
+                otherPlans = (try? env.dives.divePlans()) ?? []
             }
         }
     }

@@ -1,0 +1,491 @@
+{
+ "AU|Fish Rock Cave": {
+  "city": "South West Rocks"
+ },
+ "AU|Hopkins Island": {
+  "city": "Port Lincoln"
+ },
+ "AU|Julian Rocks": {
+  "city": "Byron Bay"
+ },
+ "AU|Navy Pier": {
+  "city": "Exmouth"
+ },
+ "AU|SS Yongala": {
+  "city": "Ayr"
+ },
+ "BB|SS Stavronikita": {
+  "city": "Holetown",
+  "state": "Saint James"
+ },
+ "BQ|Blue Bead Hole": {
+  "city": "Oranjestad",
+  "state": "Sint Eustatius"
+ },
+ "BQ|Bonaire National Marine Park": {
+  "city": "Kralendijk",
+  "state": "Bonaire"
+ },
+ "BQ|Eye of the Needle": {
+  "city": "The Bottom",
+  "state": "Saba"
+ },
+ "BQ|Hilma Hooker": {
+  "city": "Kralendijk",
+  "state": "Bonaire"
+ },
+ "BQ|Margate Bay": {
+  "city": "Kralendijk",
+  "state": "Bonaire"
+ },
+ "BQ|Salt Pier": {
+  "city": "Kralendijk",
+  "state": "Bonaire"
+ },
+ "BR|Pedras Secas": {
+  "city": "Vila dos Remédios"
+ },
+ "BS|Ben's Cave": {
+  "city": "High Rock",
+  "state": "East Grand Bahama"
+ },
+ "BS|Ray of Hope": {
+  "city": "Killarney",
+  "state": "New Providence"
+ },
+ "BS|Split Coral Head": {
+  "city": "Freetown",
+  "state": "South Eleuthera"
+ },
+ "BS|Tiger Beach": {
+  "city": "West End",
+  "state": "West Grand Bahama"
+ },
+ "BZ|Great Blue Hole": {
+  "state": "Belize"
+ },
+ "BZ|Half Moon Wall": {
+  "state": "Belize"
+ },
+ "CA|Barkley Sound": {
+  "city": "Ucluelet"
+ },
+ "CA|Hussar Point, Browning Pass": {
+  "city": "Port Hardy"
+ },
+ "CA|Jana's Wreck": {
+  "city": "Port Stanley"
+ },
+ "CA|SS Lord Strathcona": {
+  "city": "Wabana"
+ },
+ "CL|Sunken Moai": {
+  "city": "Hanga Roa"
+ },
+ "CW|Tugboat": {
+  "city": "Willemstad"
+ },
+ "CX|Perpendicular Wall": {
+  "city": "Flying Fish Cove"
+ },
+ "CY|Constandis": {
+  "city": "Limassol",
+  "state": "Limassol"
+ },
+ "CY|Zenobia": {
+  "city": "Larnaca",
+  "state": "Larnaca"
+ },
+ "DM|Scotts Head Pinnacle": {
+  "city": "Soufrière",
+  "state": "Saint Mark"
+ },
+ "EC|Gordon Rocks": {
+  "city": "Puerto Ayora"
+ },
+ "EG|Big Brother": {
+  "city": "Al Quşayr"
+ },
+ "EG|Blue Hole (Dahab)": {
+  "city": "Dahab"
+ },
+ "EG|Elphinstone Reef": {
+  "city": "Marsa Alam"
+ },
+ "EG|Ghiannis D": {
+  "city": "El Gouna"
+ },
+ "EG|Jackson Reef": {
+  "city": "Sharm el-Sheikh"
+ },
+ "EG|Little Brother": {
+  "city": "Al Quşayr"
+ },
+ "EG|Ras Mohammed": {
+  "city": "Sharm el-Sheikh"
+ },
+ "EG|SS Carnatic": {
+  "city": "El Gouna",
+  "state": "Red Sea"
+ },
+ "EG|SS Thistlegorm": {
+  "city": "Sharm el-Sheikh"
+ },
+ "EG|Shark and Yolanda Reef": {
+  "city": "Sharm el-Sheikh"
+ },
+ "EG|St Johns": {
+  "city": "Shalātīn"
+ },
+ "EG|Straits of Tiran": {
+  "city": "Sharm el-Sheikh"
+ },
+ "EG|The Canyon (Thomas Reef)": {
+  "city": "Sharm el-Sheikh"
+ },
+ "ES|Playa Chica": {
+  "city": "Puerto del Carmen"
+ },
+ "ES|The Rapadura": {
+  "city": "Santa Úrsula"
+ },
+ "FJ|Cathedral": {
+  "city": "Navua",
+  "state": "Central"
+ },
+ "FJ|Great White Wall": {
+  "city": "Savusavu"
+ },
+ "FJ|Rainbow Reef": {
+  "city": "Savusavu"
+ },
+ "FM|Fujikawa Maru": {
+  "city": "Weno"
+ },
+ "FM|San Francisco Maru": {
+  "city": "Weno"
+ },
+ "GB|SMS Kronprinz Wilhelm": {
+  "city": "Stromness"
+ },
+ "GB|St Michael's Mount": {
+  "city": "Marazion"
+ },
+ "GB|Tabarka": {
+  "city": "Kirkwall"
+ },
+ "GD|Bianca C": {
+  "city": "Saint George's",
+  "state": "Saint George"
+ },
+ "GL|Tasiilaq Fjord": {
+  "city": "Tasiilaq",
+  "state": "Sermersooq"
+ },
+ "HN|El Aguila": {
+  "city": "Sandy Bay"
+ },
+ "HR|Tulsamerican": {
+  "city": "Vis"
+ },
+ "ID|Arborek Jetty": {
+  "city": "Saonek"
+ },
+ "ID|Batu Bolong": {
+  "city": "Komodo"
+ },
+ "ID|Blue Magic": {
+  "city": "Saonek"
+ },
+ "ID|Bunaken": {
+  "city": "Wori"
+ },
+ "ID|Cannibal Rock": {
+  "city": "Komodo"
+ },
+ "ID|Castle Rock": {
+  "city": "Komodo"
+ },
+ "ID|Hairball": {
+  "city": "Bitung"
+ },
+ "ID|Two Tree Rock": {
+  "city": "Waisai"
+ },
+ "ID|USAT Liberty": {
+  "city": "Kubu"
+ },
+ "ID|Wakatobi": {
+  "city": "Wanci"
+ },
+ "ID|Yellow Wall": {
+  "city": "Komodo"
+ },
+ "IE|SS Laurentic": {
+  "city": "Buncrana"
+ },
+ "IS|Silfra": {
+  "city": "Hveragerði",
+  "state": "Southern"
+ },
+ "IT|Portofino Lighthouse": {
+  "city": "Portofino"
+ },
+ "KY|Bloody Bay Wall": {
+  "city": "Little Cayman"
+ },
+ "KY|Shark Alley": {
+  "city": "East End"
+ },
+ "KY|USS Kittiwake": {
+  "city": "West Bay"
+ },
+ "MH|Bikini Atoll": {
+  "state": "Ralik Chain"
+ },
+ "MH|USS Saratoga": {
+  "state": "Ralik Chain"
+ },
+ "MT|Ċirkewwa": {
+  "city": "Mellieħa"
+ },
+ "MV|Kakani": {
+  "city": "Eydhafushi",
+  "state": "Baa"
+ },
+ "MV|Kuda Rah Thila": {
+  "city": "Mahibadhoo",
+  "state": "Alif Dhaal"
+ },
+ "MV|Maaya Thila": {
+  "city": "Mahibadhoo",
+  "state": "Alif Alif"
+ },
+ "MV|Manta Night Dive (Fesdhoo)": {
+  "city": "Mahibadhoo",
+  "state": "Alif Alif"
+ },
+ "MV|Rangali Madivaru": {
+  "city": "Mahibadhoo",
+  "state": "Alif Dhaal"
+ },
+ "MX|Cedar Pass": {
+  "city": "Cozumel"
+ },
+ "MX|Chac Mool Cenote": {
+  "city": "Puerto Aventuras"
+ },
+ "MX|Dos Ojos": {
+  "city": "Akumal"
+ },
+ "MX|Gran Cenote": {
+  "city": "Tulum"
+ },
+ "MX|Los Morros": {
+  "city": "La Ribera"
+ },
+ "MX|MUSA Underwater Museum": {
+  "city": "Isla Mujeres"
+ },
+ "MX|Palancar Bricks": {
+  "city": "Cozumel"
+ },
+ "MX|Punta Sur (Devil's Throat)": {
+  "city": "Cozumel"
+ },
+ "MX|Sailfish Safari": {
+  "city": "Isla Mujeres"
+ },
+ "MY|Barracuda Point": {
+  "city": "Semporna"
+ },
+ "MY|Sipadan Drop Off": {
+  "city": "Semporna"
+ },
+ "MY|South Point": {
+  "city": "Semporna"
+ },
+ "MZ|Barra Reef": {
+  "city": "Inhambane"
+ },
+ "MZ|Manta Reef": {
+  "city": "Inhambane"
+ },
+ "MZ|Neptune's Arm": {
+  "city": "Mocímboa da Praia"
+ },
+ "NC|La Cathédrale": {
+  "city": "Hienghène"
+ },
+ "NO|Andenes Fjord": {
+  "city": "Andenes"
+ },
+ "NZ|Doubtful Sound": {
+  "city": "Te Anau"
+ },
+ "NZ|Poor Knights Islands": {
+  "city": "Ngunguru"
+ },
+ "NZ|Tie-Dye Arch": {
+  "city": "Ngunguru",
+  "state": "Northland"
+ },
+ "PF|Tao Toi": {
+  "city": "Papetoai"
+ },
+ "PG|Deacon's Reef": {
+  "city": "Alotau"
+ },
+ "PG|Lama Shoals": {
+  "city": "Kimbe"
+ },
+ "PG|Paradise Point": {
+  "city": "Alotau"
+ },
+ "PH|Apo Reef": {
+  "city": "Batasan"
+ },
+ "PH|Dauin North": {
+  "city": "Dauin"
+ },
+ "PH|Puerto Galera": {
+  "city": "Puerto Galera"
+ },
+ "PH|Verde Island Drop Off": {
+  "city": "Ilihan"
+ },
+ "PR|Las Pezones": {
+  "city": "Rincón"
+ },
+ "PW|Blue Corner": {
+  "city": "Kloulklubed",
+  "state": "Koror"
+ },
+ "PW|Chandelier Cave": {
+  "city": "Koror",
+  "state": "Koror"
+ },
+ "PW|Peleliu Express": {
+  "city": "Kloulklubed",
+  "state": "Peleliu"
+ },
+ "PW|Ulong Channel": {
+  "city": "Koror",
+  "state": "Koror"
+ },
+ "RU|Orda Cave": {
+  "city": "Orda"
+ },
+ "SB|Grand Central Station": {
+  "city": "Gizo"
+ },
+ "SB|PBY-5A Catalina": {
+  "city": "Tulagi"
+ },
+ "SD|Sha'ab Rumi South": {
+  "city": "Port Sudan"
+ },
+ "SK|Slovak Opal Mine": {
+  "city": "Strekov",
+  "state": "Nitra"
+ },
+ "TC|Gorgonia Wall": {
+  "city": "Providenciales"
+ },
+ "TH|East of Eden": {
+  "city": "Ban Khao Lak"
+ },
+ "TH|Fantasy Reef": {
+  "city": "Ban Khao Lak"
+ },
+ "TH|Hin Muang": {
+  "city": "Ko Lanta"
+ },
+ "TH|Richelieu Rock": {
+  "city": "Khura Buri"
+ },
+ "TO|Humpback Whales": {
+  "city": "Neiafu",
+  "state": "Vavaʻu"
+ },
+ "TZ|Mnemba Island": {
+  "city": "Kijini",
+  "state": "Zanzibar North"
+ },
+ "US|Blue Heron Bridge": {
+  "city": "Riviera Beach"
+ },
+ "US|Bonne Terre Mine": {
+  "city": "Bonne Terre"
+ },
+ "US|Caribsea": {
+  "city": "Harkers Island"
+ },
+ "US|Devil's Eye": {
+  "city": "High Springs"
+ },
+ "US|Eureka Oil Platform": {
+  "city": "Huntington Beach"
+ },
+ "US|First Cathedral": {
+  "city": "Lanai City"
+ },
+ "US|John Pennekamp Coral Reef State Park": {
+  "city": "Key Largo"
+ },
+ "US|M/V Castor": {
+  "city": "Boynton Beach"
+ },
+ "US|Manta Ray Night Dive (Kona)": {
+  "city": "Kailua-Kona"
+ },
+ "US|Molokini Crater": {
+  "city": "Wailea-Makena"
+ },
+ "US|Norman": {
+  "city": "Alpena"
+ },
+ "US|Point Lobos": {
+  "city": "Carmel-by-the-Sea"
+ },
+ "US|SS Cedarville": {
+  "city": "Saint Ignace"
+ },
+ "US|Spiegel Grove": {
+  "city": "Key Largo"
+ },
+ "US|YO-257": {
+  "city": "Waikīkī"
+ },
+ "VE|Los Roques": {
+  "city": "Los Roques",
+  "state": "Federal Dependencies"
+ },
+ "VG|RMS Rhone": {
+  "city": "Road Town"
+ },
+ "VI|Cane Bay Wall": {
+  "city": "Christiansted"
+ },
+ "VU|SS President Coolidge": {
+  "city": "Luganville"
+ },
+ "ZA|Aliwal Shoal": {
+  "city": "eMkhomazi"
+ },
+ "ZA|Miller's Point": {
+  "city": "Simon's Town"
+ },
+ "ZA|Protea Banks": {
+  "city": "Margate"
+ },
+ "ZA|Seven Mile Reef": {
+  "city": "Hlalanathi"
+ },
+ "ZA|Sodwana Bay": {
+  "city": "Hlalanathi"
+ },
+ "ZA|The Sardine Run": {
+  "city": "Port Saint John’s"
+ }
+}

@@ -207,7 +207,8 @@ enum PlaceGeocoder {
         let geocoder = CLGeocoder()
         let point = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
         guard let mark = try? await geocoder.reverseGeocodeLocation(point).first else { return nil }
-        return GeocodedPlace(countryCode: mark.isoCountryCode, country: mark.country, stateOrRegion: mark.administrativeArea, city: mark.locality)
+        return GeocodedPlace(countryCode: mark.isoCountryCode, country: mark.country, stateOrRegion: mark.administrativeArea, city: mark.locality,
+                             area: mark.areasOfInterest?.first ?? mark.inlandWater ?? mark.subLocality)
     }
 
     /// The first query, most precise first, that the geocoder can place.

@@ -12,12 +12,19 @@ public struct DivePlan: Codable, Sendable, Equatable, Identifiable {
     public var timeZoneIdentifier: String?
     public var maxDepthMeters: Double?
     public var averageDepthMeters: Double?
+    /// Typed by the diver. Nil: worked out by `DiveSchedule`.
     public var durationSeconds: TimeInterval?
     /// The main tank, its gas and the pressure it should start with.
     public var tank: TankUse
     /// A breathing rate the diver typed (L/min at the surface). Nil: use the logbook's.
     public var rmvLitersPerMinute: Double?
     public var water: WaterType
+    /// How cautious the no-stop limits are.
+    public var caution: DiveCaution
+    /// The dives after the first, in order. The first dive is this plan's
+    /// own depth, time, tank and `loggedDiveID`, as it was before a plan
+    /// could hold several.
+    public var moreDives: [PlannedDive]
     public var gear: DiveGear
     public var buddies: [String]
     public var notes: String
@@ -26,10 +33,10 @@ public struct DivePlan: Codable, Sendable, Equatable, Identifiable {
     /// `PackingItem.id`s ticked off.
     public var packed: Set<String>
     public var createdAt: Date
-    /// The logged dive this plan became.
+    /// The logged dive the first dive became.
     public var loggedDiveID: UUID?
 
-    public init(id: UUID = UUID(), location: DiveLocation = DiveLocation(), startTime: Date, timeZoneIdentifier: String? = nil, maxDepthMeters: Double? = nil, averageDepthMeters: Double? = nil, durationSeconds: TimeInterval? = nil, tank: TankUse = TankUse(), rmvLitersPerMinute: Double? = nil, water: WaterType = .salt, gear: DiveGear = DiveGear(), buddies: [String] = [], notes: String = "", extraItems: [String] = [], packed: Set<String> = [], createdAt: Date = .now, loggedDiveID: UUID? = nil) {
+    public init(id: UUID = UUID(), location: DiveLocation = DiveLocation(), startTime: Date, timeZoneIdentifier: String? = nil, maxDepthMeters: Double? = nil, averageDepthMeters: Double? = nil, durationSeconds: TimeInterval? = nil, tank: TankUse = TankUse(), rmvLitersPerMinute: Double? = nil, water: WaterType = .salt, caution: DiveCaution = .medium, moreDives: [PlannedDive] = [], gear: DiveGear = DiveGear(), buddies: [String] = [], notes: String = "", extraItems: [String] = [], packed: Set<String> = [], createdAt: Date = .now, loggedDiveID: UUID? = nil) {
         self.id = id
         self.location = location
         self.startTime = startTime
@@ -40,6 +47,8 @@ public struct DivePlan: Codable, Sendable, Equatable, Identifiable {
         self.tank = tank
         self.rmvLitersPerMinute = rmvLitersPerMinute
         self.water = water
+        self.caution = caution
+        self.moreDives = moreDives
         self.gear = gear
         self.buddies = buddies
         self.notes = notes
@@ -117,23 +126,45 @@ public struct DivePlan: Codable, Sendable, Equatable, Identifiable {
         return result
     }
 
-    /// The dive to log afterwards. Place, time, gear, gas, buddies and notes
-    /// come from the plan. Depth, dive time and end pressure stay empty: a
-    /// plan isn't what happened.
-    public func draftLog() -> DiveLog {
-        var dive = DiveLog(startTime: startTime, timeZoneIdentifier: timeZoneIdentifier)
-        dive.location = location
+    /// The dive to log afterwards: the first one, or a later one with its
+    /// planned start. Place, time, gear, gas, buddies and notes come from the
+    /// plan. Depth, dive time and end pressure stay empty: a plan isn't what
+    /// happened.
+    public func draftLog(of planned: PlannedDive? = nil, start: Date? = nil) -> DiveLog {
+        var dive = DiveLog(startTime: start ?? startTime, timeZoneIdentifier: timeZoneIdentifier)
+        dive.location = planned?.location ?? location
         dive.gear = gear
         dive.environment.water = water
         dive.people.buddies = buddies
         dive.notes.text = notes
-        var used = tank
+        var used = planned?.tank ?? tank
         used.endPressureBar = nil
         if used.hasData { dive.gas.tanks = [used] }
         return dive
     }
 
-    public var isLogged: Bool { loggedDiveID != nil }
+    // MARK: Dives
+
+    /// Every dive in order. The first has the plan's own id.
+    public var dives: [PlannedDive] {
+        [PlannedDive(id: id, surfaceIntervalSeconds: 0, maxDepthMeters: maxDepthMeters, averageDepthMeters: averageDepthMeters,
+                     durationSeconds: durationSeconds, tank: tank, loggedDiveID: loggedDiveID)] + moreDives
+    }
+
+    /// Another dive an hour after the last, no deeper than it, with a fresh
+    /// tank of the same gas.
+    public mutating func addDive() {
+        guard let last = dives.last else { return }
+        moreDives.append(PlannedDive(maxDepthMeters: last.maxDepthMeters, averageDepthMeters: last.averageDepthMeters, tank: last.tank))
+    }
+
+    public mutating func setLogged(_ logID: UUID, for plannedID: UUID) {
+        if plannedID == id { loggedDiveID = logID }
+        if let index = moreDives.firstIndex(where: { $0.id == plannedID }) { moreDives[index].loggedDiveID = logID }
+    }
+
+    /// Every dive of the plan is in the log.
+    public var isLogged: Bool { dives.allSatisfy { $0.loggedDiveID != nil } }
 
     /// A plan stays "coming up" until this long after its start, so it is
     /// still at hand on the boat.
@@ -156,7 +187,7 @@ public struct DivePlan: Codable, Sendable, Equatable, Identifiable {
     // MARK: Coding
 
     private enum CodingKeys: String, CodingKey {
-        case id, location, startTime, timeZoneIdentifier, maxDepthMeters, averageDepthMeters, durationSeconds, tank, rmvLitersPerMinute, water, gear, buddies, notes, extraItems, packed, createdAt, loggedDiveID
+        case id, location, startTime, timeZoneIdentifier, maxDepthMeters, averageDepthMeters, durationSeconds, tank, rmvLitersPerMinute, water, caution, moreDives, gear, buddies, notes, extraItems, packed, createdAt, loggedDiveID
     }
 
     /// Missing keys read as empty, so rows from newer or older apps decode.
@@ -173,6 +204,8 @@ public struct DivePlan: Codable, Sendable, Equatable, Identifiable {
             tank: try c.decodeIfPresent(TankUse.self, forKey: .tank) ?? TankUse(),
             rmvLitersPerMinute: try c.decodeIfPresent(Double.self, forKey: .rmvLitersPerMinute),
             water: (try? c.decodeIfPresent(WaterType.self, forKey: .water)) ?? .salt,
+            caution: (try? c.decodeIfPresent(DiveCaution.self, forKey: .caution)) ?? .medium,
+            moreDives: try c.decodeIfPresent([PlannedDive].self, forKey: .moreDives) ?? [],
             gear: try c.decodeIfPresent(DiveGear.self, forKey: .gear) ?? DiveGear(),
             buddies: try c.decodeIfPresent([String].self, forKey: .buddies) ?? [],
             notes: try c.decodeIfPresent(String.self, forKey: .notes) ?? "",
@@ -195,6 +228,8 @@ public struct DivePlan: Codable, Sendable, Equatable, Identifiable {
         try c.encode(tank, forKey: .tank)
         try c.encodeIfPresent(rmvLitersPerMinute, forKey: .rmvLitersPerMinute)
         try c.encode(water, forKey: .water)
+        try c.encode(caution, forKey: .caution)
+        try c.encode(moreDives, forKey: .moreDives)
         try c.encode(gear, forKey: .gear)
         try c.encode(buddies, forKey: .buddies)
         try c.encode(notes, forKey: .notes)
@@ -238,12 +273,14 @@ public struct PackingItem: Sendable, Equatable, Identifiable {
         addGear(.bcd, gear.bcd)
         addGear(.regulator, gear.regulator)
         gear.computers.forEach { addGear(.computer, $0) }
-        if plan.tank.hasData { add("tank", .tank(plan.tank)) }
+        for (index, dive) in plan.dives.enumerated() where dive.tank.hasData {
+            add(index == 0 ? "tank" : "tank:" + dive.id.uuidString, .tank(dive.tank))
+        }
         if let weight = gear.weightKilograms, weight > 0 { add("weight", .weight(kilograms: weight)) }
         for item in locker where gear.lockerItemIDs.contains(item.id) {
             // The suit and tank lines above already stand for these.
             if item.kind == .suit, gear.suit != nil { continue }
-            if item.kind == .tank, plan.tank.hasData { continue }
+            if item.kind == .tank, plan.dives.contains(where: \.tank.hasData) { continue }
             addGear(item.kind, item.name)
         }
         gear.cameras.forEach { addGear(.camera, $0) }
@@ -256,37 +293,77 @@ public struct PackingItem: Sendable, Equatable, Identifiable {
     }
 }
 
-// MARK: Gas
+/// One dive of a plan.
+public struct PlannedDive: Codable, Sendable, Equatable, Identifiable {
+    public var id: UUID
+    /// Time at the surface since the dive before. Unused on the first dive.
+    public var surfaceIntervalSeconds: TimeInterval
+    /// Where, when it isn't the plan's own place.
+    public var location: DiveLocation?
+    public var maxDepthMeters: Double?
+    public var averageDepthMeters: Double?
+    /// Typed by the diver. Nil: worked out by `DiveSchedule`.
+    public var durationSeconds: TimeInterval?
+    public var tank: TankUse
+    /// The logged dive this became.
+    public var loggedDiveID: UUID?
 
-extension DivePlan {
-    /// What the gas plan still needs from the diver.
-    public enum GasPlanNeed: String, Sendable, CaseIterable {
-        case depth, time, tankSize, startPressure, breathingRate
+    public static let usualSurfaceInterval: TimeInterval = 3_600
+
+    public init(id: UUID = UUID(), surfaceIntervalSeconds: TimeInterval = usualSurfaceInterval, location: DiveLocation? = nil, maxDepthMeters: Double? = nil, averageDepthMeters: Double? = nil, durationSeconds: TimeInterval? = nil, tank: TankUse = TankUse(), loggedDiveID: UUID? = nil) {
+        self.id = id
+        self.surfaceIntervalSeconds = surfaceIntervalSeconds
+        self.location = location
+        self.maxDepthMeters = maxDepthMeters
+        self.averageDepthMeters = averageDepthMeters
+        self.durationSeconds = durationSeconds
+        self.tank = tank
+        self.loggedDiveID = loggedDiveID
     }
 
-    /// The gas plan, at the typed breathing rate or else the logbook's.
-    public func gasPlan(usualRMV: Double?) -> GasPlan? {
-        guard let depth = maxDepthMeters, let time = durationSeconds, let start = tank.startPressureBar,
-              let size = tank.tank.totalWaterCapacityLiters, let rmv = rmvLitersPerMinute ?? usualRMV else { return nil }
-        return GasPlan.make(GasPlan.Input(maxDepthMeters: depth, averageDepthMeters: averageDepthMeters, durationSeconds: time, startPressureBar: start,
+    private enum CodingKeys: String, CodingKey {
+        case id, surfaceIntervalSeconds, location, maxDepthMeters, averageDepthMeters, durationSeconds, tank, loggedDiveID
+    }
+
+    /// Missing keys read as empty, like `DivePlan`.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            id: try c.decode(UUID.self, forKey: .id),
+            surfaceIntervalSeconds: try c.decodeIfPresent(Double.self, forKey: .surfaceIntervalSeconds) ?? Self.usualSurfaceInterval,
+            location: try c.decodeIfPresent(DiveLocation.self, forKey: .location),
+            maxDepthMeters: try c.decodeIfPresent(Double.self, forKey: .maxDepthMeters),
+            averageDepthMeters: try c.decodeIfPresent(Double.self, forKey: .averageDepthMeters),
+            durationSeconds: try c.decodeIfPresent(Double.self, forKey: .durationSeconds),
+            tank: try c.decodeIfPresent(TankUse.self, forKey: .tank) ?? TankUse(),
+            loggedDiveID: try c.decodeIfPresent(UUID.self, forKey: .loggedDiveID)
+        )
+    }
+
+    // MARK: Gas
+
+    /// What the gas plan still needs from the diver.
+    public enum GasPlanNeed: String, Sendable, CaseIterable {
+        case depth, tankSize, startPressure, breathingRate
+    }
+
+    public func gasPlan(durationSeconds: TimeInterval, rmvLitersPerMinute rmv: Double?, water: WaterType) -> GasPlan? {
+        guard let depth = maxDepthMeters, let start = tank.startPressureBar, let size = tank.tank.totalWaterCapacityLiters, let rmv else { return nil }
+        return GasPlan.make(GasPlan.Input(maxDepthMeters: depth, averageDepthMeters: averageDepthMeters, durationSeconds: durationSeconds, startPressureBar: start,
                                           waterCapacityLiters: size, rmvLitersPerMinute: rmv, water: water))
     }
 
-    public func missingForGasPlan(usualRMV: Double?) -> [GasPlanNeed] {
+    public func missingForGasPlan(rmvLitersPerMinute rmv: Double?) -> [GasPlanNeed] {
         func known(_ value: Double?) -> Bool { (value ?? 0) > 0 }
         return GasPlanNeed.allCases.filter { need in
             switch need {
             case .depth: !known(maxDepthMeters)
-            case .time: !known(durationSeconds)
             case .tankSize: !known(tank.tank.totalWaterCapacityLiters)
             case .startPressure: !known(tank.startPressureBar)
-            case .breathingRate: !known(rmvLitersPerMinute ?? usualRMV)
+            case .breathingRate: !known(rmv)
             }
         }
     }
-
-    /// Deeper than the mix may go at a ppO2 of 1.4 bar.
-    public var isTooDeepForGas: Bool { maxDepthMeters.map { GasPlan.isTooDeep($0, for: tank.mix) } ?? false }
 }
 
 extension RegistrySite {

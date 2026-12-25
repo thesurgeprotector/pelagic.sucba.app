@@ -314,9 +314,17 @@ struct GearFields: View {
 }
 
 struct LocationFields: View {
+    /// Each pick is its own, so choosing the same site again fills it again.
+    private struct ChosenSite: Equatable {
+        let id = UUID()
+        let location: DiveLocation
+    }
+
     @Binding var location: DiveLocation
     let suggestions: DiveSuggestions
     let sites: PastDiveSites
+    /// For a form that opens on a place already chosen elsewhere.
+    var fillsOnAppear = false
     @State private var pickingPin = false
     @State private var pickingSite = false
     @State private var pickingShop = false
@@ -324,6 +332,8 @@ struct LocationFields: View {
     @State private var autofill = PlaceAutofill()
     /// A pin the diver just dropped, waiting for its country and state.
     @State private var droppedPin: Coordinate?
+    /// A chosen site, waiting for the parts of its place it lacks.
+    @State private var chosenSite: ChosenSite?
     /// The typed place, waiting to drop a pin.
     @State private var typedPlace: [String]?
     @State private var lookingUp = false
@@ -339,8 +349,10 @@ struct LocationFields: View {
         }
         .foregroundStyle(.primary)
         .sheet(isPresented: $pickingSite) {
-            SitePickerView(location: $location, sites: sites)
+            SitePickerView(location: $location, sites: sites) { chosenSite = ChosenSite(location: $0) }
         }
+        .onAppear { if fillsOnAppear, chosenSite == nil, !location.siteName.isEmpty { chosenSite = ChosenSite(location: location) } }
+        .task(id: chosenSite) { await fillFromSite() }
         CountryPicker(location: $location)
         StatePicker(location: $location)
         TextField("City / town", text: optional(\.city))
@@ -396,6 +408,20 @@ struct LocationFields: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
+    }
+
+    /// A chosen site fills in country, state, city and area: the registry's
+    /// own at once, with no signal, then what the map knows about its pin.
+    private func fillFromSite() async {
+        guard let chosen = chosenSite?.location else { return }
+        let registry = env.sites.registry.site(for: chosen)?.location()
+        PlaceAutofill.fillBlanks(of: &location, from: registry, pin: nil)
+        guard let pin = location.coordinate, (location.city ?? "").isEmpty || (location.stateOrRegion ?? "").isEmpty || location.region.isEmpty else { return }
+        lookingUp = true
+        defer { lookingUp = false }
+        let place = await PlaceGeocoder.place(at: pin)
+        guard !Task.isCancelled, location.coordinate == pin, location.siteName == chosen.siteName else { return }
+        PlaceAutofill.fillBlanks(of: &location, from: registry, pin: place)
     }
 
     /// A dropped pin fills in the country and state the diver hasn't chosen.

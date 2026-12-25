@@ -6,6 +6,8 @@ import PelagicKit
 struct SitePickerView: View {
     @Binding var location: DiveLocation
     let sites: PastDiveSites
+    /// Called with the place of a site the diver picked, not a typed name.
+    var onChoose: (DiveLocation) -> Void = { _ in }
     private var registry: DiveSiteRegistry { env.sites.registry }
     @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
@@ -104,9 +106,7 @@ struct SitePickerView: View {
             .sheet(item: $addingSite) { site in
                 DiverSiteEditor(site: site) { saved in
                     let operatorName = location.operatorName
-                    location = saved.diveLocation
-                    location.operatorName = operatorName
-                    dismiss()
+                    use(saved.diveLocation, operatorName: operatorName)
                 }
             }
             .navigationTitle("Dive Site")
@@ -128,16 +128,20 @@ struct SitePickerView: View {
     private func choose(_ site: DiveSiteOption) {
         let operatorName = location.operatorName
         let pin = location.coordinate
-        location = site.location
-        location.operatorName = operatorName
-        if location.coordinate == nil { location.coordinate = pin }
-        dismiss()
+        var chosen = site.location
+        if chosen.coordinate == nil { chosen.coordinate = pin }
+        use(chosen, operatorName: operatorName)
     }
 
     private func choose(_ site: RegistrySite) {
-        let operatorName = location.operatorName
-        location = site.location()
-        location.operatorName = operatorName
+        use(site.location(), operatorName: location.operatorName)
+    }
+
+    private func use(_ chosen: DiveLocation, operatorName: String) {
+        var chosen = chosen
+        chosen.operatorName = operatorName
+        location = chosen
+        onChoose(chosen)
         dismiss()
     }
 
