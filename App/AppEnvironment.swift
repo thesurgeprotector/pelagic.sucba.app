@@ -99,6 +99,12 @@ final class AppEnvironment {
         try dives.save(logged)
     }
 
+    /// Deletes a dive for good, then its photo files.
+    func deleteDive(_ dive: DiveLog) throws {
+        try dives.delete(id: dive.id)
+        for photo in dive.photos { try? photos.delete(id: photo.id) }
+    }
+
     /// Restores the saved sign-in. Sync follows `auth.account` (see `PelagicApp`).
     func start() async {
         timeZones.checkAll()

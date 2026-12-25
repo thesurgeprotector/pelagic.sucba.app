@@ -246,8 +246,7 @@ private struct DivePage: View {
 
     private func delete() {
         do {
-            for photo in dive.photos { try? env.photos.delete(id: photo.id) }
-            try env.dives.delete(id: dive.id)
+            try env.deleteDive(dive)
             dismiss()
         } catch {
             saveError = String(localized: "Couldn't delete: \(error.localizedDescription)")
