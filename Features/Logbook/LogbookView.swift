@@ -23,6 +23,8 @@ struct LogbookView: View {
     @State private var showingConnect = false
     @State private var showingImport = false
     @State private var showingPaperScan = false
+    @State private var showingHealth = false
+    @State private var showingTimer = false
     @State private var showingSettings = false
     @State private var stopBeforeSite = PanelStop.half
     /// The finger's live pull on the sheet, shared with the bits that
@@ -40,7 +42,7 @@ struct LogbookView: View {
                 // Flighty (Serge, 2026-12-19); the bar shows only without them.
                 .toolbar(dives?.isEmpty == false && loadError == nil ? .hidden : .visible, for: .navigationBar)
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
-                .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: .bundled) }
+                .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: env.sites.registry) }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Settings", systemImage: "gearshape") { showingSettings = true }
@@ -87,6 +89,9 @@ struct LogbookView: View {
         }
         .sheet(isPresented: $showingImport) { ImportView() }
         .sheet(isPresented: $showingPaperScan) { ScanLogbookView() }
+        .sheet(isPresented: $showingHealth) { HealthImportView() }
+        .sheet(isPresented: $showingTimer) { DiveTimerView() }
+        .onChange(of: env.router.link, initial: true) { _, link in follow(link) }
         .sheet(isPresented: $showingSettings) { LogbookSettingsView() }
         .task(id: env.dives.revision) { reload() }
         .onChange(of: env.preferences.logAutomation.diveNumbers) { reload() }
@@ -113,6 +118,7 @@ struct LogbookView: View {
                         .buttonStyle(.borderedProminent)
                     Button("Import from Another App") { showingImport = true }
                     Button("Scan Paper Logbook") { showingPaperScan = true }
+                    Button("Import from Apple Health") { showingHealth = true }
                     #if DEBUG
                     Button("Load Sample Dives (debug)") {
                         try? env.dives.save(SampleDives.all + [SampleDives.computerLogged])
@@ -245,8 +251,10 @@ struct LogbookView: View {
     private var addMenu: some View {
         Group {
             Button("Log a Dive", systemImage: "square.and.pencil") { startNewDive() }
+            Button("Start Dive Timer", systemImage: "stopwatch") { showingTimer = true }
             Button("Import from File", systemImage: "square.and.arrow.down") { showingImport = true }
             Button("Scan Paper Logbook", systemImage: "doc.viewfinder") { showingPaperScan = true }
+            Button("Import from Apple Health", systemImage: "applewatch") { showingHealth = true }
             Button("Connect Dive Computer", systemImage: "antenna.radiowaves.left.and.right") { showingConnect = true }
         }
     }
@@ -303,6 +311,19 @@ struct LogbookView: View {
         .accessibilityElement(children: .contain)
         .accessibilityAction(named: Text("Show the list full screen")) { withAnimation(Self.settle) { stop = .full } }
         .accessibilityAction(named: Text("Show the globe")) { withAnimation(Self.settle) { stop = .peek } }
+    }
+
+    /// Goes where a widget, shortcut or the Lock Screen timer asked.
+    private func follow(_ link: AppLink?) {
+        guard let link, link != .gear else { return }
+        env.router.link = nil
+        if dives == nil { reload() } // the app may have just launched
+        switch link {
+        case .dive(let id): path = dives?.contains { $0.id == id } == true ? NavigationPath([id]) : NavigationPath()
+        case .newDive: startNewDive()
+        case .diveTimer: showingTimer = true
+        case .log, .gear: path = NavigationPath()
+        }
     }
 
     private func startNewDive() {

@@ -125,10 +125,16 @@ public struct MapLayers: Codable, Sendable, Equatable {
         if shown { hiddenSiteLists.remove(id) } else { hiddenSiteLists.insert(id) }
     }
 
-    /// Registry sites to draw: every site, or those in at least one shown list.
+    /// The toggle for sites divers submitted, kept with the lists' toggles.
+    public static let submittedSitesID = "submitted"
+
+    /// Registry sites to draw: every site, or those in at least one shown
+    /// list. Divers' published sites count as a list of their own.
     public func sites(from registry: DiveSiteRegistry) -> [RegistrySite] {
         if showAllSites { return registry.sites }
-        return registry.sites.filter { site in site.lists.contains(where: showsSiteList) }
+        return registry.sites.filter { site in
+            site.lists.contains(where: showsSiteList) || (site.credit != nil && showsSiteList(Self.submittedSitesID))
+        }
     }
 
     /// A dive pin to draw, with the list it is drawn for (nil = My Dives).

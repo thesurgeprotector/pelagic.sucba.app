@@ -31,6 +31,90 @@ public final class SupabaseBackend: Sendable {
     public func syncRemote(userID: UUID) -> some SyncRemote {
         SupabaseSyncRemote(client: client, userID: userID)
     }
+
+    /// Reviewing submissions, for whichever account is signed in.
+    public var reviewRemote: some ReviewRemote { SupabaseReviewRemote(client: client) }
+
+    /// Divers' published sites.
+    public var communitySites: some CommunitySitesRemote { SupabaseCommunitySites(client: client) }
+}
+
+/// `ReviewRemote` over the functions in
+/// `supabase/migrations/20261224000000_submission_reviews_in_app.sql`.
+struct SupabaseReviewRemote: ReviewRemote {
+    let client: SupabaseClient
+
+    private struct SiteDecision: Encodable {
+        var submission_id: UUID
+        var approve: Bool
+        /// Sent as null when there is none: the function has no default.
+        var note: AnyJSON
+        var seen_version: String
+    }
+
+    private struct SpeciesDecision: Encodable {
+        var for_dive: UUID
+        var for_sighting: UUID
+        var seen_name: String
+        var accept: Bool
+    }
+
+    func isReviewer() async throws -> Bool {
+        try await mapped { try await client.rpc("is_reviewer").execute().value }
+    }
+
+    func queue() async throws -> ReviewQueue {
+        try await mapped {
+            let sites = try await client.rpc("pending_site_submissions").execute().data
+            let species = try await client.rpc("pending_species_sightings").execute().data
+            return try ReviewQueue.decode(sites: sites, species: species)
+        }
+    }
+
+    func decide(site: UUID, version: String, approve: Bool, note: String?) async throws {
+        let decision = SiteDecision(submission_id: site, approve: approve, note: note.map(AnyJSON.string) ?? .null, seen_version: version)
+        try await mapped { _ = try await client.rpc("decide_site_submission", params: decision).execute() }
+    }
+
+    func decide(species: SpeciesForReview, accept: Bool) async throws {
+        let decision = SpeciesDecision(for_dive: species.diveID, for_sighting: species.sightingID, seen_name: species.name, accept: accept)
+        try await mapped { _ = try await client.rpc("decide_species_sighting", params: decision).execute() }
+    }
+
+    private func mapped<Value>(_ work: () async throws -> Value) async throws -> Value {
+        do {
+            return try await work()
+        } catch let error as PostgrestError where error.code == "PT409" {
+            throw ReviewError.changed
+        } catch let error as PostgrestError where error.code == "42501" {
+            throw ReviewError.notReviewer
+        }
+    }
+}
+
+/// `CommunitySitesRemote` over the `community_sites` view, readable signed out.
+struct SupabaseCommunitySites: CommunitySitesRemote {
+    let client: SupabaseClient
+
+    /// The number of sites and the newest change: a site that is added,
+    /// edited or taken down changes one or the other.
+    func stamp() async throws -> String {
+        let response = try await client.from("community_sites")
+            .select("updated_at", count: .exact)
+            .order("updated_at", ascending: false)
+            .limit(1)
+            .execute()
+        return "\(response.count ?? 0) \(String(decoding: response.data, as: UTF8.self))"
+    }
+
+    func page(offset: Int, limit: Int) async throws -> Data {
+        try await client.from("community_sites")
+            .select("id,name,area,state,country_code,latitude,longitude,pin,types,sources,details,credit")
+            .order("id")
+            .range(from: offset, to: offset + limit - 1)
+            .execute()
+            .data
+    }
 }
 
 /// `SyncRemote` over PostgREST and Storage.

@@ -52,6 +52,8 @@ public enum ImportFormat: String, Codable, Sendable, CaseIterable {
     case csv
     /// Read from photos of a paper logbook.
     case paperLog
+    /// Read from Apple Health on the iPhone (Apple Watch dives), not a file.
+    case appleHealth
 }
 
 /// The dive computer that recorded a dive. Bluetooth download (v2) and

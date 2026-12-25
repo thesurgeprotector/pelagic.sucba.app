@@ -4,7 +4,7 @@ import PelagicKit
 /// Map Settings (gear at the top left of the Map tab): the Profile first,
 /// then what the map shows, then the diver's own map lists (Serge, 2026-12-11).
 struct MapSettingsView: View {
-    var registry: DiveSiteRegistry = .bundled
+    private var registry: DiveSiteRegistry { env.sites.registry }
     @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
     @State private var dives: [DiveLog] = []
@@ -56,6 +56,18 @@ struct MapSettingsView: View {
                                 Text("\(registry.sites(inList: list.id).count) sites")
                             } icon: {
                                 Image(systemName: "star")
+                            }
+                        }
+                        .disabled(layers.wrappedValue.showAllSites)
+                    }
+                    let submitted = registry.submittedSites.count
+                    if submitted > 0 {
+                        Toggle(isOn: siteListBinding(MapLayers.submittedSitesID)) {
+                            Label {
+                                Text("Added by Divers")
+                                Text("\(submitted) sites")
+                            } icon: {
+                                Image(systemName: "person.2")
                             }
                         }
                         .disabled(layers.wrappedValue.showAllSites)

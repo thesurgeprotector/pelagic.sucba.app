@@ -11,7 +11,7 @@ import PelagicKit
 /// It opens inclined and close in, on your latest dive.
 struct DiveMapView: View {
     @Environment(AppEnvironment.self) private var env
-    var registry: DiveSiteRegistry = .bundled
+    private var registry: DiveSiteRegistry { env.sites.registry }
     let dives: [DiveLog]
     /// The map can be moved and tapped (the list is pulled down).
     var interactive = true
@@ -191,7 +191,7 @@ struct DiveMapView: View {
         .onChange(of: selected) { _, id in
             if let id, divePins.contains(where: { $0.dive.id == id }), focused != id { focused = id }
         }
-        .sheet(isPresented: $showingSettings) { MapSettingsView(registry: registry) }
+        .sheet(isPresented: $showingSettings) { MapSettingsView() }
     }
 
     /// Flies to a dive, inclined, closer than the opening view.
@@ -505,16 +505,16 @@ final class SitePinCache {
         var rings: [SiteOutlineRing]
     }
 
-    private var key: (layers: MapLayers, count: Int)?
+    private var key: (layers: MapLayers, count: Int, revision: Int)?
     private var cached = Pins(all: [], circles: [], rings: [])
 
     func pins(_ layers: MapLayers, _ registry: DiveSiteRegistry) -> Pins {
-        if let key, key.layers == layers, key.count == registry.sites.count { return cached }
+        if let key, key.layers == layers, key.count == registry.sites.count, key.revision == registry.revision { return cached }
         let all = layers.sites(from: registry)
         cached = Pins(all: all,
                       circles: all.filter { !$0.pin.isExact && $0.outline == nil },
                       rings: SiteOutlineRing.rings(of: all))
-        key = (layers, registry.sites.count)
+        key = (layers, registry.sites.count, registry.revision)
         return cached
     }
 }

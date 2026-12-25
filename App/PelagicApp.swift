@@ -1,10 +1,22 @@
+import AppIntents
 import SwiftUI
 import PelagicKit
 
 @main
 struct PelagicApp: App {
-    @State private var environment = AppEnvironment.live()
+    @State private var environment: AppEnvironment
     @Environment(\.scenePhase) private var scenePhase
+
+    init() {
+        let environment = AppEnvironment.live()
+        _environment = State(initialValue: environment)
+        // Lock Screen buttons and shortcuts can start the app with no
+        // screen, so what they need is ready before any view is.
+        let timer = environment.timer
+        let router = environment.router
+        AppDependencyManager.shared.add(dependency: timer)
+        AppDependencyManager.shared.add(dependency: router)
+    }
 
     private var colorScheme: ColorScheme? {
         switch environment.preferences.appearance {
@@ -37,6 +49,10 @@ struct PelagicApp: App {
                 .environment(\.calendar, environment.preferences.firstWeekday.calendar(adjusting: .current))
                 .preferredColorScheme(colorScheme)
                 .task { await environment.start() }
+                .task { await environment.sites.refresh() }
+                .task { await environment.timer.refreshDisplay() }
+                .modifier(WidgetUpdates(env: environment))
+                .onOpenURL { environment.router.link = AppLink(url: $0) }
                 // The big bundled lists (species, sites, outlines) load in
                 // the background at launch, not on the first screen that
                 // needs them (a first dive page stalled on them, 2026-12-23).
@@ -52,9 +68,12 @@ struct PelagicApp: App {
                 // Sync runs while signed in, and catches up when the app opens.
                 .onChange(of: environment.auth.account, initial: true) { _, account in
                     environment.sync.accountChanged(account)
+                    Task { await environment.reviews.accountChanged(account) }
                 }
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { environment.sync.requestSync() }
+                    guard phase == .active else { return }
+                    environment.sync.requestSync()
+                    Task { await environment.sites.refresh() }
                 }
         }
     }

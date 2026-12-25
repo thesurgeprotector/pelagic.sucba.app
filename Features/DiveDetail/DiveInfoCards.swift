@@ -239,15 +239,16 @@ struct ConditionsCard: View {
 }
 
 struct SiteCard: View {
+    @Environment(AppEnvironment.self) private var env
     let location: DiveLocation
     let edit: () -> Void
 
     var body: some View {
         Card(title: "Site", systemImage: "mappin.and.ellipse", actionTitle: "Edit", action: edit) {
             CardRow("Site", location.siteName)
-            if let site = DiveSiteRegistry.bundled.site(for: location) {
+            if let site = env.sites.registry.site(for: location) {
                 NavigationLink {
-                    DiveSiteDetailView(site: site)
+                    DiveSiteDetailView(site: site, registry: env.sites.registry)
                 } label: {
                     HStack {
                         Label("Site page", systemImage: "water.waves")
