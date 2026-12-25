@@ -324,8 +324,8 @@ Apple-only APIs stay in thin app-side adapters.
 
 ### 8. Bluetooth download (v2)
 - Plan and per-brand status: docs/dive-computer-support.md.
-- Needs Serge's OK for libdivecomputer (LGPL-2.1) and a legal check on shipping
-  it in an App Store app. Dyvo has shipped Bluetooth download since August 2026.
+- Our own protocol code, Shearwater first (Serge, 2026-12-23), not
+  libdivecomputer. Dyvo has shipped Bluetooth download since August 2026.
 
 ## Order
 
@@ -334,4 +334,4 @@ Apple-only APIs stay in thin app-side adapters.
 3. Apple Health import (after the spike).
 4. Widgets, Lock Screen timer, Shortcuts (after the signing check).
 5. Divability score, then dive planning.
-6. Bluetooth download, once libdivecomputer is approved.
+6. Bluetooth download: Shearwater started 2026-12-23, other brands after.

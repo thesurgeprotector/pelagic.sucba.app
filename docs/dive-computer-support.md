@@ -55,21 +55,28 @@ Android also has BLE (and Classic SPP without MFi), so the same protocol layer s
 ## What this means for Pelagic
 
 1. **v1, file import (no permission needed):** UDDF, Subsurface XML, CSV, MacDive export, and **FIT**. FIT covers Garmin Descent and Suunto Ocean/Nautic, the two big brands with no direct route. All parsers live in `PelagicKit/Import/` with tests.
-2. **v2, Bluetooth download:** build on libdivecomputer (after Serge approves the dependency and the LGPL plan). Start with Shearwater, since Serge can test it on his Peregrine TX, then Suunto EON/D5, Scubapro, Mares, Aqualung/Oceanic, Cressi. Store the raw dive bytes and the libdivecomputer fingerprint per dive so a re-download only fetches new dives and we can re-parse later.
+2. **v2, Bluetooth download:** our own code (see below), not libdivecomputer. Start with Shearwater, since Serge can test it on his Peregrine TX, then Suunto EON/D5, Scubapro, Mares, Aqualung/Oceanic, Cressi. Store the raw dive bytes and the computer's fingerprint per dive so a re-download only fetches new dives and we can re-parse later.
 3. **Apple Watch:** read dives from HealthKit; no partner program needed.
 4. **Partner programs (optional, later):** Garmin Connect Developer Program for automatic Garmin sync, Suunto partner program for the Ocean. Both need a company applicant and approval, and neither documents dive data, so they are not on the v1 or v2 critical path.
 5. **Shearwater Cloud `.db`:** undocumented. Prefer Bluetooth download or Shearwater Cloud's own exports over parsing the database.
 
 ### What is built (2026-12-23)
 
-Everything around the radio is in `PelagicKit/DiveComputers/`, with tests, and does not depend on any library:
+**Decision (Serge, 2026-12-23): we write our own protocol code, Shearwater first, and do not use libdivecomputer.** It is LGPL, so never copy or port from it, and don't read its source while writing ours.
 
-- `DiveComputerConnector`: the protocol the Bluetooth layer implements (find computers, download newer dives). **Not implemented yet**: it waits for the libdivecomputer decision above. `AppEnvironment.diveComputers` is nil until then, and the Connect screen keeps pointing to file import.
+- **Source for Shearwater:** the [Dive Computer Protocols specification](https://github.com/michidk/divecomputer-rs) (MIT or Apache-2.0, commit `867ad00`), a written description, not code. It uses libdivecomputer as a factual reference and states that it copies nothing from it. It covers about 40 protocol families, so it is the place to start for the next brand. Record any future source here the same way.
+- **Provenance note:** before the decision, while weighing the library, the Claude session that later wrote this code had read libdivecomputer's Shearwater download files (`shearwater_common.c`, `shearwater_petrel.c`), not its dive parser. The code was then written from the specification with that copy deleted, and nothing was copied. If a strict clean-room record is ever needed, mention this to the lawyer.
+- `DiveComputers/Shearwater/`: framing, decompression, the download and the log reader, tested against the specification's worked examples and a pretend computer. Models: every Shearwater with Bluetooth LE except the Perdix 3.
+- `App/BluetoothDiveComputers.swift`: the Core Bluetooth side. It only carries packets.
+- `DiveComputerConnector`: what a platform supplies (find computers, download newer dives).
 - `DownloadedDive` and `DownloadedDiveConversion`: a dive as the computer sent it, and the rules that turn it into a `DiveLog`.
 - `DiveComputerDownload`: the steps (search, download, review, save). A computer's newest dive is remembered only after a complete download is saved, because computers send the newest dive first.
 - `KnownDiveComputers`: computers this phone has used, and where the last download stopped.
+- The untouched bytes of every downloaded dive are kept on the phone in Application Support/DiveComputerData, so a dive can be read again after a fix.
 
-The screens are in `Features/DiveComputer/`. Raw dive bytes are not stored yet; add that with the connector.
+**Not yet confirmed on a real computer.** The specification marks these as unsure: how lists longer than 48 dives continue, whether the first sample is at 0 or 10 seconds (we use 10), and below-zero temperatures. Computers whose firmware still writes the older log format are told to update.
+
+**Shearwater's own route.** Shearwater's [Partner Integration Program](https://shearwater.com/pages/partner-integration-program) (checked 2026-12-23) says it is not planning new direct Bluetooth integrations on the Perdix 3 and will offer an account connection (OAuth) to approved apps instead. Developers apply with a form. That is the likely way to support the Perdix 3 and later models.
 
 Free vs Pro: dive computer sync and file import are free features (CLAUDE.md), so none of this goes behind `ProFeature`.
 

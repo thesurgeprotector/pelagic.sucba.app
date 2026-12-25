@@ -43,6 +43,9 @@ public enum DiveComputerError: Error, Equatable, Sendable {
     case connectionLost
     /// Connected, but the computer didn't answer as expected.
     case protocolProblem
+    /// The computer stores dives in an old format this app can't read; its
+    /// maker's firmware update fixes that.
+    case firmwareTooOld
 }
 
 /// Finds dive computers and downloads from them. The Bluetooth work is
@@ -55,4 +58,11 @@ public protocol DiveComputerConnector: Sendable {
     /// Downloads dives newer than `knownFingerprint`, or all when nil.
     /// Finishes when done; cancelling the caller's task disconnects.
     func download(from computer: NearbyDiveComputer, after knownFingerprint: String?) -> AsyncThrowingStream<DiveComputerEvent, any Error>
+}
+
+/// Finds nothing. For previews and tests.
+public struct OfflineDiveComputers: DiveComputerConnector {
+    public init() {}
+    public func nearbyComputers() -> AsyncThrowingStream<[NearbyDiveComputer], any Error> { AsyncThrowingStream { _ in } }
+    public func download(from computer: NearbyDiveComputer, after knownFingerprint: String?) -> AsyncThrowingStream<DiveComputerEvent, any Error> { AsyncThrowingStream { _ in } }
 }

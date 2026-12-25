@@ -33,9 +33,8 @@ final class AppEnvironment {
     let conditions: ConditionsService
     /// Puts dives in their place's time zone.
     let timeZones: PlaceTimeZoneService
-    /// Reads dives from dive computers over Bluetooth. Nil until the app has
-    /// a connector; the Connect screen then points to file import.
-    let diveComputers: (any DiveComputerConnector)?
+    /// Reads dives from dive computers over Bluetooth.
+    let diveComputers: any DiveComputerConnector
     /// The dive timer, also on the Lock Screen.
     let timer: DiveTimerStore
     /// Dives an Apple Watch saved in Apple Health.
@@ -46,7 +45,7 @@ final class AppEnvironment {
     /// memory for this session. The logbook shows an error state.
     let storageError: (any Error)?
 
-    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, sites: SiteRegistryStore = SiteRegistryStore(remote: nil), reviews: SubmissionReviews = SubmissionReviews(remote: nil), conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, timer: DiveTimerStore = .scratch(), health: any HealthDiveSource = PreviewHealthDives(), storageError: (any Error)? = nil) {
+    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, sites: SiteRegistryStore = SiteRegistryStore(remote: nil), reviews: SubmissionReviews = SubmissionReviews(remote: nil), conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: any DiveComputerConnector = OfflineDiveComputers(), timer: DiveTimerStore = .scratch(), health: any HealthDiveSource = PreviewHealthDives(), storageError: (any Error)? = nil) {
         self.entitlements = entitlements
         self.backend = backend
         self.dives = dives
@@ -139,6 +138,7 @@ final class AppEnvironment {
             reviews: reviews,
             conditionsProvider: OpenMeteoProvider(),
             timeZoneLookup: GeocoderTimeZoneLookup(),
+            diveComputers: BluetoothDiveComputers(),
             timer: DiveTimerStore(display: DiveTimerActivity()),
             health: HealthDiveReader(),
             storageError: storageError
