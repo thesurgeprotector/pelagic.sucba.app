@@ -21,7 +21,7 @@ public final class DiveStore {
     /// brings in). Conditions lookups start from here.
     @ObservationIgnored public var onDivesSaved: (@MainActor ([DiveLog]) -> Void)?
 
-    public static let schema = Schema([DiveRecord.self, LogbookSettings.self, GearLockerRecord.self, DiverSiteRecord.self, SyncTombstone.self])
+    public static let schema = Schema([DiveRecord.self, LogbookSettings.self, GearLockerRecord.self, DiverSiteRecord.self, DivePlanRecord.self, SyncTombstone.self])
 
     public init(container: ModelContainer) {
         self.container = container
@@ -250,6 +250,42 @@ public final class DiveStore {
 
     func diverSiteRecord(id: UUID) throws -> DiverSiteRecord? {
         var descriptor = FetchDescriptor<DiverSiteRecord>(predicate: #Predicate { $0.id == id })
+        descriptor.fetchLimit = 1
+        return try context.fetch(descriptor).first
+    }
+
+    // MARK: Planned dives
+
+    /// Every plan, soonest first.
+    public func divePlans() throws -> [DivePlan] {
+        try context.fetch(FetchDescriptor<DivePlanRecord>(sortBy: [SortDescriptor(\.startTime)])).map(\.plan)
+    }
+
+    public func divePlan(id: UUID) throws -> DivePlan? {
+        _ = revision
+        return try divePlanRecord(id: id)?.plan
+    }
+
+    /// Saves a plan (adds it if it's new).
+    public func savePlan(_ plan: DivePlan) throws {
+        if let record = try divePlanRecord(id: plan.id) {
+            record.update(plan)
+        } else {
+            context.insert(DivePlanRecord(plan))
+            try removeTombstone(.divePlans, id: plan.id)
+        }
+        try commit()
+    }
+
+    public func deletePlan(id: UUID) throws {
+        guard let record = try divePlanRecord(id: id) else { return }
+        context.delete(record)
+        try addTombstone(.divePlans, id: id)
+        try commit()
+    }
+
+    func divePlanRecord(id: UUID) throws -> DivePlanRecord? {
+        var descriptor = FetchDescriptor<DivePlanRecord>(predicate: #Predicate { $0.id == id })
         descriptor.fetchLimit = 1
         return try context.fetch(descriptor).first
     }

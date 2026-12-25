@@ -170,6 +170,55 @@ struct SyncEngineTests {
         #expect(try tablet.dives.diverSites().isEmpty)
     }
 
+    @Test func plansSyncEditAndDelete() async throws {
+        let remote = InMemorySyncRemote()
+        let phone = device(remote)
+        var plan = DivePlan(location: DiveLocation(siteName: "Sample Reef (placeholder)"), startTime: Date(timeIntervalSince1970: 1_800_000_000), createdAt: Date(timeIntervalSince1970: 1_790_000_000))
+        try phone.dives.savePlan(plan)
+        await phone.sync.syncNow()
+        #expect(try phone.dives.pendingRows(.divePlans, userID: account.id).isEmpty)
+
+        let tablet = device(remote)
+        await tablet.sync.syncNow()
+        #expect(try tablet.dives.divePlans() == [plan])
+
+        try await tick()
+        plan.packed = ["tank"]
+        try tablet.dives.savePlan(plan)
+        await tablet.sync.syncNow()
+        await phone.sync.syncNow()
+        #expect(try phone.dives.divePlan(id: plan.id)?.packed == ["tank"])
+
+        try await tick()
+        try phone.dives.deletePlan(id: plan.id)
+        await phone.sync.syncNow()
+        await tablet.sync.syncNow()
+        #expect(try tablet.dives.divePlans().isEmpty)
+    }
+
+    /// A server without the plans table must not hold up dives.
+    @Test func divesSyncWhileTheServerHasNoPlansTable() async throws {
+        let remote = InMemorySyncRemote()
+        await remote.setMissingTables([.divePlans])
+        let phone = device(remote, seed: [SampleDives.morningReef])
+        await phone.sync.syncNow()
+        #expect(phone.sync.status == .idle)
+
+        try phone.dives.savePlan(DivePlan(startTime: Date(timeIntervalSince1970: 1_800_000_000)))
+        await phone.sync.syncNow()
+        #expect(await remote.tables[.dives]?.count == 1)
+        guard case .failed = phone.sync.status else {
+            Issue.record("Waiting plans should be reported, got \(phone.sync.status)")
+            return
+        }
+
+        // Once the table exists the waiting plan goes up by itself.
+        await remote.setMissingTables([])
+        await phone.sync.syncNow()
+        #expect(phone.sync.status == .idle)
+        #expect(await remote.tables[.divePlans]?.count == 1)
+    }
+
     @Test func profileAndPhotoSync() async throws {
         let remote = InMemorySyncRemote()
         let phone = device(remote, profile: SampleDives.diver)

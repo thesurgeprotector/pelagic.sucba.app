@@ -131,6 +131,37 @@ public final class DiverSiteRecord {
     }
 }
 
+/// A dive planned ahead (`DivePlan`), kept as JSON like dives.
+@Model
+public final class DivePlanRecord {
+    @Attribute(.unique) public var id: UUID
+    public var startTime: Date
+    /// Last change, for sync (see `DiveRecord.updatedAt`).
+    public var updatedAt: Date
+    /// The `updatedAt` the server last confirmed (see `DiveRecord.syncedAt`).
+    public var syncedAt: Date?
+    public var payload: Data
+
+    public init(_ plan: DivePlan, updatedAt: Date = .now) {
+        self.id = plan.id
+        self.startTime = plan.startTime
+        self.updatedAt = SyncCoding.truncated(updatedAt)
+        self.payload = (try? SyncCoding.encoder.encode(plan)) ?? Data()
+    }
+
+    public func update(_ plan: DivePlan, at date: Date = .now) {
+        precondition(plan.id == id, "A record keeps its plan id")
+        startTime = plan.startTime
+        updatedAt = SyncCoding.truncated(date)
+        if let data = try? SyncCoding.encoder.encode(plan) { payload = data }
+    }
+
+    /// The plan; a blank one with this id and time if the payload can't be read.
+    public var plan: DivePlan {
+        (try? SyncCoding.decoder.decode(DivePlan.self, from: payload)) ?? DivePlan(id: id, startTime: startTime)
+    }
+}
+
 /// Logbook-wide settings. One row.
 @Model
 public final class LogbookSettings {

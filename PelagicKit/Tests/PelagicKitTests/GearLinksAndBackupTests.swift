@@ -167,6 +167,13 @@ struct GearLinksAndBackupTests {
         #expect(Backup.fileName(appName: "App", date: Date(timeIntervalSince1970: 0)) == "App Backup 1970-01-01.json")
     }
 
+    @Test func backupCarriesPlansAndOlderBackupsHaveNone() throws {
+        let plan = DivePlan(startTime: Date(timeIntervalSince1970: 1_800_000_000), createdAt: Date(timeIntervalSince1970: 1_790_000_000))
+        let backup = Backup(profile: DiverProfile(), dives: [], gear: [], plans: [plan])
+        #expect(try Backup.decode(try backup.encoded()).plans == [plan])
+        #expect(try Backup.decode(try Backup(profile: DiverProfile(), dives: [], gear: []).encoded()).plans == nil)
+    }
+
     @Test func backupRefusesOtherFilesAndNewerVersions() {
         #expect(throws: Backup.ReadError.unreadable) { try Backup.decode(Data("not json".utf8)) }
         #expect(throws: Backup.ReadError.newerVersion(99)) { try Backup.decode(Data(#"{"version":99}"#.utf8)) }
