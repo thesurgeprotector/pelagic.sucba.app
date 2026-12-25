@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 import PelagicKit
 @testable import Pelagic
@@ -8,6 +9,13 @@ struct AppEnvironmentTests {
         #if DEBUG
         #expect(EntitlementsService.defaultForBuild().isPro)
         #endif
+    }
+
+    /// Runs in the app, which has an App Group: the dives must not move there.
+    @Test func divesStayInTheAppsOwnFolder() {
+        let store = DiveStore.liveConfiguration.url
+        #expect(store.deletingLastPathComponent().standardizedFileURL == URL.applicationSupportDirectory.standardizedFileURL)
+        #expect(store.lastPathComponent == "default.store")
     }
 
     @Test func displayNameComesFromInfoPlist() {
