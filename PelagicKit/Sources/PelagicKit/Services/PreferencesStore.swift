@@ -29,6 +29,7 @@ public final class PreferencesStore {
         static let gear = "gear.automation"
         static let autoFillConditions = "conditions.autoFill"
         static let logAutomation = "log.automation"
+        static let confirmSwipeDelete = "log.confirmSwipeDelete"
     }
 
     public var units: UnitPreferences {
@@ -105,6 +106,12 @@ public final class PreferencesStore {
         didSet { defaults.set(try? JSONEncoder().encode(logAutomation), forKey: Key.logAutomation) }
     }
 
+    /// Ask before deleting a dive swiped open in the Dive Log. On by default.
+    /// The dive page always asks, since its Delete is a single tap.
+    public var confirmSwipeDelete: Bool {
+        didSet { defaults.set(confirmSwipeDelete, forKey: Key.confirmSwipeDelete) }
+    }
+
     /// Reads saved settings, or picks units from the region on first launch.
     /// A single "metric or imperial" choice from an earlier version is kept.
     public init(defaults: UserDefaults = .standard, locale: Locale = .current) {
@@ -138,6 +145,7 @@ public final class PreferencesStore {
         self.mapViewport = defaults.data(forKey: Key.mapViewport).flatMap { try? JSONDecoder().decode(MapViewport.self, from: $0) }
         self.gear = defaults.data(forKey: Key.gear).flatMap { try? JSONDecoder().decode(GearAutomationSettings.self, from: $0) } ?? GearAutomationSettings()
         self.autoFillConditions = defaults.object(forKey: Key.autoFillConditions) as? Bool ?? true
+        self.confirmSwipeDelete = defaults.object(forKey: Key.confirmSwipeDelete) as? Bool ?? true
         self.logAutomation = defaults.data(forKey: Key.logAutomation).flatMap { try? JSONDecoder().decode(LogAutomationSettings.self, from: $0) } ?? LogAutomationSettings()
         self.logging = defaults.data(forKey: Key.logging).flatMap { try? JSONDecoder().decode(LoggingDefaults.self, from: $0) } ?? LoggingDefaults()
     }

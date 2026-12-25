@@ -44,7 +44,8 @@ final class RowSwipe {
 
 extension View {
     /// Swiping left uncovers a Delete button, for rows in a scroll view
-    /// (`swipeActions` works only in a `List`). `delete` should ask first.
+    /// (`swipeActions` works only in a `List`). `delete` runs on a
+    /// tap of that button, never on the swipe itself, and may ask first.
     func swipeToDelete(id: UUID, swipe: RowSwipe, delete: @escaping () -> Void) -> some View {
         modifier(SwipeToDelete(id: id, swipe: swipe, delete: delete))
     }

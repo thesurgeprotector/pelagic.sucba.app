@@ -97,6 +97,10 @@ struct LogbookView: View {
         .sheet(isPresented: $showingSettings) { LogbookSettingsView() }
         .confirmationDialog("Delete this dive?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible, presenting: deleting) { dive in
             Button("Delete", role: .destructive) { delete(dive) }
+            Button("Delete and Don't Remind Me Again", role: .destructive) {
+                env.preferences.confirmSwipeDelete = false
+                delete(dive)
+            }
         } message: { dive in
             Text("\(dive.displayTitle ?? String(localized: "Untitled dive")), \(env.preferences.dateTime.date(dive.startTime, timeZone: dive.timeZone)). Dives after it that are numbered automatically will move up by one.")
         }
@@ -245,7 +249,9 @@ struct LogbookView: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .swipeToDelete(id: dive.id, swipe: swipe) { deleting = dive }
+                    .swipeToDelete(id: dive.id, swipe: swipe) {
+                        if env.preferences.confirmSwipeDelete { deleting = dive } else { delete(dive) }
+                    }
                     Divider().padding(.leading, 80)
                 }
             }
