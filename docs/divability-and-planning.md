@@ -122,4 +122,5 @@ for the dive's gas, stopping at its ppO2 1.4 depth.
 **Past the gas's depth** (Serge, 2026-12-25). A dive planned deeper than its mix
 allows at a ppO2 of 1.4 says "Exceeds the safe depth for EAN36" in red, with the
 limit: above the dive's figures, under the max depth field, by the gas picker, in
-the gas plan and as a red line in the max time chart. No dive time is worked out.
+the gas plan and as a red line in the max time chart. No dive time or no-stop
+limit is shown, because either would read as allowed.

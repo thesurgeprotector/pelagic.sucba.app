@@ -98,7 +98,7 @@ private struct StageRows: View {
         Figure(label: "Dive time", value: stage.durationSeconds.map(Formatting.duration))
         Figure(label: "Max depth", value: stage.dive.maxDepthMeters.map { Formatting.depth($0, units) }, isPastLimit: stage.exceededGasLimitMeters != nil)
         if !stage.isLogged {
-            Figure(label: "No-stop limit", value: stage.noStopMinutes.map { Formatting.duration(Double($0) * 60) } ?? (stage.hasNoLimit ? PlanText.noLimit : nil))
+            Figure(label: "No-stop limit", value: PlanText.noStopLimit(stage))
         }
     }
 
@@ -107,7 +107,7 @@ private struct StageRows: View {
         if let text = PlanText.timeReason(stage) { Text(text).font(.subheadline).foregroundStyle(.secondary) }
         if let shape = PlanText.shape(stage, units: units) { CardRow("Counted as", shape) }
         CardRow("Average depth", stage.dive.averageDepthMeters.map { Formatting.depth($0, units) })
-        CardRow("No-stop at max depth", stage.noStopMinutesAtMaxDepth.map { Formatting.duration(Double($0) * 60) })
+        CardRow("No-stop at max depth", stage.exceededGasLimitMeters == nil ? stage.noStopMinutesAtMaxDepth.map { Formatting.duration(Double($0) * 60) } : nil)
         CardRow("Gas", stage.dive.maxDepthMeters == nil ? nil : Formatting.gas(stage.dive.tank.mix))
         CardRow("ppO2 at max depth", stage.ppO2.map { $0.formatted(.number.precision(.fractionLength(2))) + " bar" })
         CardRow("Gas limit (ppO2 1.4)", stage.ppO2 == nil ? nil : stage.maxOperatingDepthMeters.map { Formatting.depthLimit($0, units) })
@@ -164,6 +164,12 @@ extension DiveSchedule.Stage {
 enum PlanText {
     static var noLimit: String { String(localized: "Over 5 hr") }
 
+    /// Left out past the gas's depth, where a time would read as allowed.
+    static func noStopLimit(_ stage: DiveSchedule.Stage) -> String? {
+        guard stage.exceededGasLimitMeters == nil else { return nil }
+        return stage.noStopMinutes.map { Formatting.duration(Double($0) * 60) } ?? (stage.hasNoLimit ? noLimit : nil)
+    }
+
     static func exceedsSafeDepth(_ stage: DiveSchedule.Stage) -> String {
         String(localized: "Exceeds the safe depth for \(Formatting.gas(stage.dive.tank.mix))")
     }
@@ -215,7 +221,7 @@ enum PlanText {
             return String(localized: "Longer than the no-stop limit. It would fit after a surface interval of \(Formatting.duration(needed)).")
         case .notEnoughGas: return String(localized: "Not enough gas to keep the reserve.")
         case .noTimeLeft: return String(localized: "No time left at this depth. Plan a longer surface interval or a shallower dive.")
-        case .earlierDiveUnknown: return String(localized: "Fill in the dive before this one to work out its limits.")
+        case .earlierDiveUnknown: return String(localized: "The dive before this one has no dive time yet, so this one's limits can't be worked out.")
         }
     }
 }
@@ -238,9 +244,10 @@ struct MaxTimesCard: View {
                 if let tissues = stage.tissues, let chart = NoStopChart.make(for: stage.dive.tank.mix, after: tissues, water: plan.water, caution: plan.caution, in: units.depth), !chart.rows.isEmpty {
                     content(chart, stage: stage)
                 } else {
-                    Text(stage.tissues == nil ? "Fill in the dive before this one to see its times." : "There is no chart for this gas.")
+                    Text(stage.tissues == nil ? "The dive before this one has no dive time yet, so this one's times can't be worked out." : "There is no chart for this gas.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+                    if stage.exceededGasLimitMeters != nil, let depth = stage.dive.maxDepthMeters { PastLimitRow(depthMeters: depth, ppO2: stage.ppO2, units: units) }
                 }
             }
         }
@@ -338,12 +345,18 @@ private struct PastLimitRow: View {
     let depthMeters: Double
     let ppO2: Double?
     let units: UnitPreferences
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
-        HStack(spacing: 10) {
+        // The largest text sizes have no room for one line.
+        let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 10))
+        layout {
             Text(Formatting.depth(depthMeters, units)).monospacedDigit()
             Label("Exceeds safe depth", systemImage: "exclamationmark.octagon.fill").frame(maxWidth: .infinity, alignment: .leading)
-            if let ppO2 { Text(ppO2.formatted(.number.precision(.fractionLength(2)))).monospacedDigit() }
+            if let ppO2 {
+                let oxygen = ppO2.formatted(.number.precision(.fractionLength(2)))
+                Text(verbatim: textSize.isAccessibilitySize ? "ppO2 \(oxygen)" : oxygen).monospacedDigit()
+            }
         }
         .font(.subheadline.weight(.bold))
         .foregroundStyle(.red)

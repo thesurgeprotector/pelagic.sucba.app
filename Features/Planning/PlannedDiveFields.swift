@@ -16,10 +16,10 @@ struct PlannedDepthFields: View {
         MeasureField(title: "Average depth", value: $averageDepthMeters, kind: .length, units: units)
         MinutesField(title: "Dive time", seconds: $durationSeconds, placeholder: automatic)
         if let stage {
-            if let limit = stage.noStopMinutes.map({ Formatting.duration(Double($0) * 60) }) ?? (stage.hasNoLimit ? PlanText.noLimit : nil) {
+            if let limit = PlanText.noStopLimit(stage) {
                 LabeledContent("No-stop limit", value: limit)
             }
-            if averageDepthMeters != nil, let limit = stage.noStopMinutesAtMaxDepth {
+            if averageDepthMeters != nil, stage.exceededGasLimitMeters == nil, let limit = stage.noStopMinutesAtMaxDepth {
                 LabeledContent("No-stop at max depth", value: Formatting.duration(Double(limit) * 60))
             }
             ForEach(Array(stage.problemsAfterGasDepth.enumerated()), id: \.offset) { _, problem in
