@@ -59,7 +59,9 @@ struct DiveScheduleTests {
     /// itself. No time is offered past it.
     @Test func aDepthPastTheGasLimitIsReported() throws {
         let past = DiveSchedule.make(for: Self.plan(max: 30, mix: .nitrox(36))).stages[0]
-        #expect(abs(try #require(past.exceededGasLimitMeters) - (1.4 / 0.36 - 1) * 10) < 1e-9)
+        let limit = try #require(past.exceededGasLimitMeters)
+        let expected: Double = (1.4 / 0.36 - 1) * 10
+        #expect(abs(limit - expected) < 1e-9)
         #expect(past.durationSeconds == nil)
         #expect(DiveSchedule.make(for: Self.plan(max: 30, minutes: 10, mix: .nitrox(36))).stages[0].exceededGasLimitMeters != nil)
         #expect(DiveSchedule.make(for: Self.plan(max: 28.9, mix: .nitrox(36))).stages[0].exceededGasLimitMeters == nil)
