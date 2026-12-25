@@ -100,7 +100,7 @@ private struct PlanPage: View {
         if !canEdit {
             ProBadge(text: String(localized: "Planning dives is part of \(Brand.proName). Your plans stay here to read."))
         }
-        PlannedDivesCard(plan: plan, schedule: schedule, units: units, edit: canEdit ? { editing = true } : nil, addDive: canEdit && next != nil ? addDive : nil, log: { logging = $0 })
+        PlannedDivesCard(plan: plan, schedule: schedule, units: units, edit: canEdit ? { editing = true } : nil, addDive: canEdit && next != nil ? { addDive() } : nil, log: { logging = $0 })
         MaxTimesCard(plan: plan, schedule: schedule, units: units, selected: $selectedDive)
         GasPlanCard(plan: plan, schedule: schedule, usualRMV: usualRMV, units: units, selected: $selectedDive, edit: canEdit ? { editing = true } : nil)
         PlanOutlookCard(plan: plan, outlook: PlanOutlook.make(for: plan, forecast: report?.forecast, alerts: report?.alerts ?? [], registry: env.sites.registry),
