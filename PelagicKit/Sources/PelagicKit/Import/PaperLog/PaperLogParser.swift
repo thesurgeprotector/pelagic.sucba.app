@@ -233,6 +233,10 @@ public enum PaperLogParser {
             dive.location.region = entry.site == nil ? "" : entry.location ?? ""
             dive.location.country = entry.country
             if dive.location.siteName.isEmpty { doubt(.site, .missing) }
+            if let fixed = PaperLogNames.fixingSiteWords(dive.location.siteName) {
+                dive.location.siteName = fixed
+                doubt(.site, .corrected)
+            }
             dive.people.buddies = entry.buddies
             dive.people.guide = entry.guide ?? ""
             dive.notes.text = entry.notes.joined(separator: "\n")

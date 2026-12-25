@@ -44,6 +44,15 @@ private func close(_ a: Double?, _ b: Double, _ tolerance: Double = 0.02) -> Boo
     a.map { abs($0 - b) <= tolerance } ?? false
 }
 
+/// What Apple's text recognition returned for a page: "x y w h | best | second | third".
+private func recognised(_ lines: String, aspect: Double = 0.75) -> PaperPage {
+    PaperPage(texts: lines.split(separator: "\n").map { line in
+        let parts = line.split(separator: "|").map { $0.trimmingCharacters(in: .whitespaces) }
+        let box = parts[0].split(separator: " ").compactMap { Double($0) }
+        return PaperText(parts[1], x: box[0], y: box[1], width: box[2], height: box[3], alternatives: Array(parts.dropFirst(2)))
+    }, aspect: aspect)
+}
+
 struct PaperLogValueTests {
     typealias V = PaperLogValues
 
@@ -293,6 +302,67 @@ struct PaperLogFormTests {
         #expect(first.needsDate)
         #expect(first.dive.details.maxDepthMeters == 18)
         #expect(drafts.last?.dive.location.siteName == "Sample South (placeholder)")
+    }
+
+    /// iOS 27.2 on the drawn sample table: columns run together, in one row
+    /// even across the site and the depth.
+    @Test func readsATableWithColumnsRunTogether() {
+        let page = recognised("""
+        0.035 0.080 0.047 0.019 | No. | No | o.
+        0.098 0.082 0.063 0.013 | Date | Dat | ate
+        0.299 0.082 0.078 0.015 | Dive Site | Dive Ste | Dive Sit
+        0.557 0.082 0.092 0.016 | Depth (m) | Depth (m | Depth m)
+        0.695 0.082 0.057 0.013 | Time | Tim | Tie
+        0.787 0.084 0.060 0.011 | Start | Stat | Star
+        0.891 0.082 0.046 0.015 | End | En | Ed
+        0.034 0.136 0.454 0.024 | 2620/7/2021 Sample North | 26 20/7/2021 Sample North | 26 20/7/2021 Sample Nort
+        0.555 0.136 0.040 0.019 | 18 | 8 | 1
+        0.701 0.138 0.236 0.015 | 45 200 50 | 45 20050 | 45200 50
+        0.034 0.196 0.463 0.024 | 27 21/7/2021 Sample South | 2721/7/2021 Sample South | 27 21/7/2021 sample South
+        0.526 0.198 0.072 0.015 | 12 | 2 | 1
+        0.695 0.198 0.052 0.017 | 52 | 2 | 5
+        0.793 0.195 0.147 0.023 | 210 70 | 21070 | 210 70
+        0.034 0.256 0.560 0.024 | 28 22/7/2021 Sample East 31 | 2822/7/2021 Sample East 31 | 28 22/7/2021 Sample East31
+        0.695 0.256 0.043 0.017 | 38 | 8 | 3
+        0.796 0.257 0.141 0.016 | 200 60 | 20060 | 20 60
+        """)
+        let dives = PaperLogParser.drafts(from: [page], units: .imperial, dayFirst: false, now: now).map(\.dive)
+        #expect(dives.map(\.manualNumber) == [26, 27, 28])
+        #expect(dives.map(\.location.siteName) == ["Sample North", "Sample South", "Sample East"])
+        #expect(dives.map(\.details.maxDepthMeters) == [18, 12, 31])
+        #expect(dives.map(\.details.durationSeconds) == [2700, 3120, 2280])
+        #expect(dives.map(\.gas.primary?.startPressureBar) == [200, 210, 200])
+        #expect(dives.map(\.gas.primary?.endPressureBar) == [50, 70, 60])
+    }
+
+    /// A name that runs under the next heading is only taken back when it was
+    /// read in one piece with the rest of the name.
+    @Test func keepsWordsWrittenInANumberColumnApartFromTheSite() {
+        let page = recognised("""
+        0.035 0.080 0.047 0.019 | No.
+        0.098 0.082 0.063 0.013 | Date
+        0.299 0.082 0.078 0.015 | Dive Site
+        0.557 0.082 0.092 0.016 | Depth (m)
+        0.695 0.082 0.057 0.013 | Time
+        0.034 0.136 0.454 0.024 | 26 20/7/2021 Sample North
+        0.555 0.136 0.080 0.019 | shallow
+        0.701 0.138 0.040 0.015 | 45
+        0.034 0.196 0.463 0.024 | 27 21/7/2021 Sample South
+        0.526 0.198 0.072 0.015 | 12
+        0.695 0.198 0.052 0.017 | 52
+        """)
+        let drafts = PaperLogParser.drafts(from: [page], units: .metric, dayFirst: true, now: now)
+        #expect(drafts.map(\.dive.location.siteName) == ["Sample North", "Sample South"])
+        #expect(drafts.map(\.dive.details.maxDepthMeters) == [nil, 12])
+        #expect(drafts.first?.leftover == ["shallow"])
+    }
+
+    /// iOS 27 on the drawn page: "Reef" has no better guess than "Reet".
+    @Test func putsAMisreadSiteWordRightAndMarksIt() throws {
+        let page = recognised("0.06 0.10 0.60 0.02 | Date: 25/03/2019 Dive Site: Sample Reet | Date: 25/03/2019 Dive Site: sample Reet")
+        let draft = try #require(PaperLogParser.drafts(from: [page], units: .metric, dayFirst: true, now: now).first)
+        #expect(draft.dive.location.siteName == "Sample Reef")
+        #expect(draft.doubts[.site] == .corrected)
     }
 
     @Test func usesTheReadersSecondGuess() throws {
@@ -588,10 +658,56 @@ struct PaperLogScanTests {
         #expect(scan.drafts.first?.dive.location.coordinate == Coordinate(latitude: 10, longitude: 120))
     }
 
+    @Test func knowsALoggedSiteWithOneLetterMisread() async throws {
+        let log = Log()
+        let pin = Coordinate(latitude: 10, longitude: 120)
+        func logged(_ name: String, _ pin: Coordinate? = nil) -> DiveLog {
+            var dive = DiveLog(startTime: utc("2018-01-13T02:30:00Z"))
+            dive.location = DiveLocation(siteName: name, coordinate: pin)
+            return dive
+        }
+        // "Sample Reet" is this diver's own spelling and wins over the fix.
+        log.dives = [logged("Sample Kelpie", pin), logged("Sample Reet"), logged("Placeholder 1")]
+        let (scan, images) = scan([
+            "Date: 13/1/2019   Depth: 18 m   Site: Sample Kelpic",
+            "Date: 14/1/2019   Depth: 18 m   Site: Sample Reet",
+            "Date: 15/1/2019   Depth: 18 m   Site: Placeholder 2",
+        ], log: log)
+        scan.read(images)
+        await scan.waitUntilIdle()
+        #expect(scan.drafts.map(\.dive.location.siteName) == ["Sample Kelpie", "Sample Reet", "Placeholder 2"])
+        #expect(scan.drafts.map { $0.doubts[.site] } == [.corrected, .corrected, nil])
+        #expect(scan.drafts.first?.dive.location.coordinate == pin)
+    }
+
     @Test func dateOrderFollowsTheLocale() {
         #expect(!PaperLogScan.dayFirst(in: Locale(identifier: "en_US")))
         #expect(PaperLogScan.dayFirst(in: Locale(identifier: "en_GB")))
         #expect(PaperLogScan.dayFirst(in: Locale(identifier: "de_DE")))
         #expect(!PaperLogScan.dayFirst(DateTimePreferences(dateOrder: .monthDayYear), locale: Locale(identifier: "en_GB")))
+    }
+}
+
+struct PaperLogNamesTests {
+    @Test(arguments: [("Sample Reet", "Sample Reef"), ("SAMPLE REET", "SAMPLE REEF"), ("Wa1l", nil), ("Sample Waii", nil), ("North Wail", "North Wall"),
+                      ("Sample Reef", nil), ("Sample Cove", nil), ("Sample Cave", nil), ("Hale", nil), ("Sample", nil), ("", nil)] as [(String, String?)])
+    func fixesOneLookalikeLetterInASiteWord(_ read: String, _ expected: String?) {
+        #expect(PaperLogNames.fixingSiteWords(read) == expected)
+    }
+
+    @Test func matchesNamesOneLetterApart() {
+        #expect(PaperLogNames.isOneLetterApart("Sample Kelpic", "sample kelpie"))
+        #expect(PaperLogNames.isOneLetterApart("Sample Kelpe", "Sample Kelppe"))
+        #expect(PaperLogNames.isOneLetterApart("Sample Kelpi", "Sample Kelpie"))
+        #expect(!PaperLogNames.isOneLetterApart("Sample East", "Sample West"))
+        #expect(!PaperLogNames.isOneLetterApart("Wreck 1", "Wreck 2"))
+        #expect(!PaperLogNames.isOneLetterApart("Site2021", "Site2022"))
+        #expect(!PaperLogNames.isOneLetterApart("Bay A", "Bay B"))
+        #expect(!PaperLogNames.isOneLetterApart("Sample Kelpie", "Sample Kelpie"))
+    }
+
+    @Test func staysOutOfItWhenTwoLoggedSitesAreClose() {
+        #expect(PaperLogNames.misread("Sample Karn", among: ["Sample Barn", "Sample Kern"]) == nil)
+        #expect(PaperLogNames.misread("Sample Karn", among: ["Sample Barn", "Other"]) == "Sample Barn")
     }
 }

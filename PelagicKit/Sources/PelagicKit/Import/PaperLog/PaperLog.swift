@@ -119,6 +119,8 @@ public struct PaperLogDraft: Sendable, Equatable, Identifiable {
         /// Worked out from another value (a bottom time standing in for the
         /// dive time) or picked by its unit, with no label next to it.
         case inferred
+        /// A letter in the site's name looked misread and was put right.
+        case corrected
         /// Unusual for a dive, or it disagrees with another value.
         case unlikely
     }

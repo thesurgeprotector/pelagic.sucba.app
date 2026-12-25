@@ -216,6 +216,7 @@ private struct PaperDoubtNote: View {
         switch doubt {
         case .missing: "Not found on the page"
         case .unclear: "Hard to read"
+        case .corrected: "Spelling corrected"
         case .dayOrMonth: "The day and month could be the other way round"
         case .yearAssumed: "No year on the page"
         case .amOrPm: "Morning or afternoon?"

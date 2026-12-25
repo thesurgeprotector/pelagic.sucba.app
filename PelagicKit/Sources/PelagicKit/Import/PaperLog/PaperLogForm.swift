@@ -96,7 +96,8 @@ struct PaperLogEntry {
 /// - Pages are read by position. A value sits to the right of its label, or
 ///   below it, or (last choice) above it, and must be the right kind of value.
 /// - A header row with two or more rows of values under it is a table, one
-///   dive per row. A row whose date can't be read still counts.
+///   dive per row. A row whose date can't be read still counts. A name that
+///   runs under the next heading is put back in its own column.
 /// - When the "Date" (or "Dive No.") label repeats, each repeat is a dive,
 ///   and the page is cut at the same distance the labels repeat.
 /// - Without labels, each written date starts a dive, and values are told
@@ -182,11 +183,26 @@ enum PaperLogForm {
 
         // Every word goes to the column it is in: readers often join cells.
         struct Cell { var text: PaperText; var column: Int }
+        /// A long name can reach under the next heading. When the number there
+        /// can't be read because of it ("East 31" as a depth), the words that
+        /// ran on from the name go back to it.
+        func returningSpill(_ words: [Cell]) -> [Cell] {
+            var words = words
+            for c in header.indices.dropFirst() where !header[c].label.takesWords && header[c - 1].label.takesWords {
+                guard let first = words.firstIndex(where: { $0.column == c }), first > 0, words[first - 1].column == c - 1 else { continue }
+                let text = words.filter { $0.column == c }.map(\.text.text).joined(separator: " ")
+                guard header[c].label.values(in: text, hint: header[c].hint, currentYear: currentYear) == nil else { continue }
+                for i in words.indices[first...].prefix(while: { words[$0].column == c && words[$0].text.text.allSatisfy(\.isLetter) }) {
+                    words[i].column = c - 1
+                }
+            }
+            return words
+        }
         let below = date.box.bottom - date.box.height * 0.2
         let cells = (free + hits.filter { !$0.inline.isEmpty }.map(\.box)).filter { $0.midY > below }.flatMap { item -> [Cell] in
             let unit = item.width / Double(max(1, item.text.count))
             var offset = 0
-            return item.text.split(separator: " ", omittingEmptySubsequences: false).compactMap { word in
+            let words = item.text.split(separator: " ", omittingEmptySubsequences: false).compactMap { word -> Cell? in
                 defer { offset += word.count + 1 }
                 guard !word.isEmpty else { return nil }
                 var box = item
@@ -195,6 +211,7 @@ enum PaperLogForm {
                 box.width = Double(word.count) * unit
                 return Cell(text: box, column: edges.firstIndex { box.midX < $0 } ?? header.count - 1)
             }
+            return returningSpill(words)
         }
         func joined(_ cells: [Cell]) -> String { cells.sorted { $0.text.x < $1.text.x }.map(\.text.text).joined(separator: " ") }
 

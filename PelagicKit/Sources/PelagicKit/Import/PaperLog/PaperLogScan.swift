@@ -14,7 +14,8 @@ public protocol PaperPageReader: Sendable {
 /// - Only dives the diver has checked are saved.
 /// - A dive without a date can't be checked off.
 /// - A page that can't be read is counted and skipped; the others go on.
-/// - A site name the diver has logged before brings its place and pin.
+/// - A site name the diver has logged before brings its place and pin, also
+///   when one letter was misread (then it is marked).
 /// - Page photos are kept in memory for checking and never saved or sent.
 @MainActor
 @Observable
@@ -170,6 +171,10 @@ public final class PaperLogScan {
             var draft = draft
             if let known = sites.first(where: { DiveSites.key($0.name) == DiveSites.key(draft.dive.location.siteName) }) {
                 draft.dive.location = known.location
+            } else if let name = PaperLogNames.misread(draft.dive.location.siteName, among: sites.map(\.name)),
+                      let known = sites.first(where: { $0.name == name }) {
+                draft.dive.location = known.location
+                draft.doubts[.site] = .corrected
             }
             draft.mayBeLogged = !draft.needsDate && existing.contains {
                 PaperLogMatching.looksTheSame(draft.dive, timeKnown: draft.doubts[.time] != .missing, $0)

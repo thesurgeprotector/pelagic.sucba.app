@@ -34,6 +34,10 @@ synced or sent anywhere.
 - **No date:** the dive can't be added until the diver sets one.
 - **Dive numbers:** like every import, dives are numbered by date. The number on
   the paper is kept on the import record.
+- **Misread site names:** iOS 27 reads a handwritten "Reef" as "Reet". One wrong
+  letter is put right when the word is a common one in site names (reef, wall,
+  arch...) or the diver has logged that site before, and marked "Spelling
+  corrected". Rules: `PaperLogNames`.
 - **Already logged:** the same day with a similar time, or depth and dive time,
   is pointed out, not skipped, because paper is often vague.
 
