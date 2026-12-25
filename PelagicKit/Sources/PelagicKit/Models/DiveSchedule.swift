@@ -53,6 +53,13 @@ public struct DiveSchedule: Sendable, Equatable {
         public var gas: GasPlan?
         public var ppO2: Double?
         public var maxOperatingDepthMeters: Double?
+        /// The gas's limit when the dive is planned deeper than that. Shown
+        /// first and everywhere the dive is: too much oxygen can cause a
+        /// seizure under water, whatever the no-stop limit says.
+        public var exceededGasLimitMeters: Double? {
+            for case .tooDeepForGas(let limit) in problems { return limit }
+            return nil
+        }
         /// Nitrox only.
         public var equivalentAirDepthMeters: Double?
         public var problems: [Problem]

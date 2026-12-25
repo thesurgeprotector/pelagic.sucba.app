@@ -112,6 +112,9 @@ struct GasPlanCard: View {
     @ViewBuilder
     private func content(_ stage: DiveSchedule.Stage) -> some View {
         let tank = stage.dive.tank
+        if stage.exceededGasLimitMeters != nil {
+            Label(PlanText.exceedsSafeDepth(stage), systemImage: "exclamationmark.octagon.fill").font(.subheadline.weight(.semibold)).foregroundStyle(.red)
+        }
         CardRow("Tank", tank.hasData ? "\(Formatting.tank(tank.tank, units)), \(Formatting.gas(tank.mix))" : nil)
         CardRow("Start pressure", tank.startPressureBar.map(pressure))
         if let gas = stage.gas {

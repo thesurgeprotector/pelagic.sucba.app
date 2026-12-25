@@ -61,6 +61,7 @@ struct PlanEditor: View {
                 Section {
                     TankPicker(spec: $draft.tank.tank, units: units)
                     AirNitroxFields(mix: $draft.tank.mix)
+                    SafeDepthRow(mix: draft.tank.mix, stage: schedule.stages.first, units: units)
                     MeasureField(title: "Start pressure", value: $draft.tank.startPressureBar, kind: .pressure, units: units, suggestion: suggestions.startPressureBar)
                     BreathingRateField(value: $draft.rmvLitersPerMinute, usual: usualRMV, units: units)
                 } header: {

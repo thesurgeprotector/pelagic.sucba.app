@@ -4,13 +4,13 @@ import PelagicKit
 
 /// Opens one divability or planning screen straight away, for screenshots:
 /// `-planningProbe <screen>`, plus `-probeForecast sample|warning|offline|empty|live`,
-/// `-probeFree` and `-probeImperial`. Uses sample dives and plans in memory.
+/// `-probeFree`, `-probeImperial` and `-probeTooDeep` (past the gas's depth). Uses sample dives and plans in memory.
 struct PlanningDebugProbe: View {
     enum Screen: String { case site, plan, plans, noPlans, editor, log }
 
     let screen: Screen
     let env: AppEnvironment
-    private static let plans = SampleForecast.plans()
+    private static let plans = ProcessInfo.processInfo.arguments.contains("-probeTooDeep") ? [SampleForecast.tooDeepPlan()] : SampleForecast.plans()
 
     static func fromLaunchArguments(_ arguments: [String] = ProcessInfo.processInfo.arguments) -> PlanningDebugProbe? {
         func value(_ flag: String) -> String? {

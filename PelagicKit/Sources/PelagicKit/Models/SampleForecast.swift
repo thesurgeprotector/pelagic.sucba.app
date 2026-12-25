@@ -55,4 +55,16 @@ public enum SampleForecast {
         later.startTime = later.startTime.addingTimeInterval(20 * 86_400)
         return [soon, later]
     }
+
+    /// Two dives past what their mix allows, for that warning.
+    public static func tooDeepPlan(now: Date = .now) -> DivePlan {
+        var plan = plans(now: now)[0]
+        plan.maxDepthMeters = 36
+        plan.averageDepthMeters = 20
+        plan.tank.mix = .nitrox(36)
+        plan.moreDives[0].maxDepthMeters = 30
+        plan.moreDives[0].averageDepthMeters = 16
+        plan.moreDives[0].tank.mix = .nitrox(40)
+        return plan
+    }
 }

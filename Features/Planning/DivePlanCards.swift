@@ -58,6 +58,7 @@ private struct StageRows: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if !isOnly { title }
+            GasDepthWarning(stage: stage, units: units)
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: 12) { figures }.fixedSize(horizontal: false, vertical: true)
                 VStack(alignment: .leading, spacing: 8) { figures }
@@ -69,7 +70,7 @@ private struct StageRows: View {
                 }
             } else {
                 details
-                ForEach(Array(stage.problems.enumerated()), id: \.offset) { _, problem in
+                ForEach(Array(stage.problemsAfterGasDepth.enumerated()), id: \.offset) { _, problem in
                     Label(PlanText.problem(problem, stage: stage, units: units), systemImage: "exclamationmark.triangle.fill")
                         .font(.subheadline)
                         .foregroundStyle(problem == .pastRecreationalDepth || problem == .earlierDiveUnknown || problem == .helium ? .orange : .red)
@@ -95,7 +96,7 @@ private struct StageRows: View {
     @ViewBuilder
     private var figures: some View {
         Figure(label: "Dive time", value: stage.durationSeconds.map(Formatting.duration))
-        Figure(label: "Max depth", value: stage.dive.maxDepthMeters.map { Formatting.depth($0, units) })
+        Figure(label: "Max depth", value: stage.dive.maxDepthMeters.map { Formatting.depth($0, units) }, isPastLimit: stage.exceededGasLimitMeters != nil)
         if !stage.isLogged {
             Figure(label: "No-stop limit", value: stage.noStopMinutes.map { Formatting.duration(Double($0) * 60) } ?? (stage.hasNoLimit ? PlanText.noLimit : nil))
         }
@@ -117,10 +118,11 @@ private struct StageRows: View {
 private struct Figure: View {
     let label: LocalizedStringKey
     let value: String?
+    var isPastLimit = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(value ?? "–").font(.title2.weight(.bold)).lineLimit(1)
+            Text(value ?? "–").font(.title2.weight(.bold)).lineLimit(1).foregroundStyle(isPastLimit ? .red : .primary)
             Text(label).font(.caption).foregroundStyle(.secondary).lineLimit(1)
         }
         .minimumScaleFactor(0.5)
@@ -129,9 +131,48 @@ private struct Figure: View {
     }
 }
 
+/// The dive is planned deeper than its gas allows. Sits above the figures
+/// and by the max depth field, so it can't be missed. Nothing otherwise.
+struct GasDepthWarning: View {
+    let stage: DiveSchedule.Stage
+    let units: UnitPreferences
+
+    var body: some View {
+        if let limit = stage.exceededGasLimitMeters {
+            VStack(alignment: .leading, spacing: 4) {
+                Label(PlanText.exceedsSafeDepth(stage), systemImage: "exclamationmark.octagon.fill").font(.headline).foregroundStyle(.red)
+                Text(PlanText.safeDepthDetail(stage, limit: limit, units: units)).font(.subheadline)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.red.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+            .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(.red.opacity(0.6)) }
+            .accessibilityElement(children: .combine)
+        }
+    }
+}
+
+extension DiveSchedule.Stage {
+    /// Everything else to warn about, after `GasDepthWarning`.
+    var problemsAfterGasDepth: [DiveSchedule.Problem] {
+        problems.filter { if case .tooDeepForGas = $0 { false } else { true } }
+    }
+}
+
 /// Words shared by the plan page and the editor.
 enum PlanText {
     static var noLimit: String { String(localized: "Over 5 hr") }
+
+    static func exceedsSafeDepth(_ stage: DiveSchedule.Stage) -> String {
+        String(localized: "Exceeds the safe depth for \(Formatting.gas(stage.dive.tank.mix))")
+    }
+
+    static func safeDepthDetail(_ stage: DiveSchedule.Stage, limit: Double, units: UnitPreferences) -> String {
+        let depth = Formatting.depth(stage.dive.maxDepthMeters ?? 0, units)
+        let oxygen = (stage.ppO2 ?? 0).formatted(.number.precision(.fractionLength(2)))
+        return String(localized: "The limit is \(Formatting.depthLimit(limit, units)), at a ppO2 of 1.4. You planned \(depth), a ppO2 of \(oxygen). Plan a shallower dive or a mix with less oxygen.")
+    }
 
     static func caution(_ caution: DiveCaution) -> String {
         let factor = Int((caution.gradientFactor * 100).rounded())
@@ -146,6 +187,7 @@ enum PlanText {
     static func timeReason(_ stage: DiveSchedule.Stage) -> String? {
         guard stage.isAutomatic else { return nil }
         if stage.dive.maxDepthMeters == nil { return String(localized: "Add a max depth, and an average if you know it, to work out the dive time.") }
+        if stage.exceededGasLimitMeters != nil { return String(localized: "No dive time is worked out past the safe depth.") }
         switch stage.limitedBy {
         case .noStop: return String(localized: "Time set by the no-stop limit, with a tenth kept in hand.")
         case .gas: return String(localized: "Time set by your gas, with the reserve kept.")
@@ -165,7 +207,7 @@ enum PlanText {
     static func problem(_ problem: DiveSchedule.Problem, stage: DiveSchedule.Stage, units: UnitPreferences) -> String {
         let gas = Formatting.gas(stage.dive.tank.mix)
         switch problem {
-        case .tooDeepForGas(let limit): return String(localized: "Too deep for \(gas): its limit is \(Formatting.depthLimit(limit, units)) at a ppO2 of 1.4.")
+        case .tooDeepForGas(let limit): return "\(exceedsSafeDepth(stage)). \(safeDepthDetail(stage, limit: limit, units: units))"
         case .pastRecreationalDepth: return String(localized: "Deeper than \(Formatting.depth(units.depth == .metric ? 40 : UnitConversion.meters(fromFeet: 130), units)), the usual limit for recreational diving.")
         case .helium: return String(localized: "These limits cover air and nitrox only, not \(gas).")
         case .pastNoStopLimit:
@@ -209,7 +251,9 @@ struct MaxTimesCard: View {
         // The planned depth reads its times from the next deeper row, as on a dive table.
         let planned = stage.dive.maxDepthMeters.flatMap { depth in chart.rows.first { $0.depthMeters >= depth - 0.05 }?.id }
         let isRepeat = chart.rows.contains { $0.minutes != $0.restedMinutes }
-        let shortened = rows(chart, around: planned)
+        let isPastLimit = stage.exceededGasLimitMeters != nil
+        // Past the gas's limit, the rows just above the limit matter most.
+        let shortened = rows(chart, around: isPastLimit ? chart.rows.last?.id : planned)
         Text(isRepeat ? "\(Formatting.gas(stage.dive.tank.mix)), after the dives before it" : "\(Formatting.gas(stage.dive.tank.mix)), first dive")
             .font(.subheadline)
             .foregroundStyle(.secondary)
@@ -227,14 +271,15 @@ struct MaxTimesCard: View {
             .foregroundStyle(.secondary)
             .padding(.bottom, 4)
             ForEach(showsAll ? chart.rows : shortened) { row in
-                MaxTimeRow(row: row, isPlanned: row.id == planned, units: units)
+                MaxTimeRow(row: row, isPlanned: row.id == planned && !isPastLimit, units: units)
             }
+            if isPastLimit, let depth = stage.dive.maxDepthMeters { PastLimitRow(depthMeters: depth, ppO2: stage.ppO2, units: units) }
         }
         if shortened.count < chart.rows.count {
             Button(showsAll ? "Show Less" : "Show All Depths") { withAnimation { showsAll.toggle() } }.font(.subheadline.weight(.medium))
         }
         if let limit = chart.gasLimitMeters {
-            Text("Stops at \(Formatting.depthLimit(limit, units)), the limit for \(Formatting.gas(stage.dive.tank.mix)) at a ppO2 of 1.4.").font(.caption).foregroundStyle(.secondary)
+            Text("Times stop at \(Formatting.depthLimit(limit, units)), the safe depth for \(Formatting.gas(stage.dive.tank.mix)) (ppO2 1.4).").font(.caption).foregroundStyle(.secondary)
         }
         Text("Minutes for a dive spent entirely at that depth, from leaving the surface to starting up.\(isRepeat ? String(localized: " The pale bar is a first dive's time.") : "")")
             .font(.caption)
@@ -285,6 +330,26 @@ private struct MaxTimeColumns<Depth: View, Bar: View, Minutes: View, Oxygen: Vie
         }
         .lineLimit(1)
         .minimumScaleFactor(0.5)
+    }
+}
+
+/// The planned depth when it is past the gas's limit, in place of a time.
+private struct PastLimitRow: View {
+    let depthMeters: Double
+    let ppO2: Double?
+    let units: UnitPreferences
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Text(Formatting.depth(depthMeters, units)).monospacedDigit()
+            Label("Exceeds safe depth", systemImage: "exclamationmark.octagon.fill").frame(maxWidth: .infinity, alignment: .leading)
+            if let ppO2 { Text(ppO2.formatted(.number.precision(.fractionLength(2)))).monospacedDigit() }
+        }
+        .font(.subheadline.weight(.bold))
+        .foregroundStyle(.red)
+        .padding(.vertical, 6)
+        .background { RoundedRectangle(cornerRadius: 6).fill(.red.opacity(0.12)).padding(.horizontal, -6) }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -364,4 +429,6 @@ private struct DiveCardsPreview: View {
 
 #Preview("Two dives") { DiveCardsPreview(plan: SampleForecast.plans()[0]) }
 #Preview("Two dives, imperial, dark") { DiveCardsPreview(plan: SampleForecast.plans()[0], units: .imperial).preferredColorScheme(.dark) }
+#Preview("Past the gas's depth") { DiveCardsPreview(plan: SampleForecast.tooDeepPlan()) }
+#Preview("Past the gas's depth, imperial, dark") { DiveCardsPreview(plan: SampleForecast.tooDeepPlan(), units: .imperial).preferredColorScheme(.dark) }
 #Preview("No depth yet") { DiveCardsPreview(plan: SampleForecast.plans()[1]) }

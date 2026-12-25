@@ -12,6 +12,7 @@ struct PlannedDepthFields: View {
 
     var body: some View {
         MeasureField(title: "Max depth", value: $maxDepthMeters, kind: .length, units: units)
+        if let stage { GasDepthWarning(stage: stage, units: units) }
         MeasureField(title: "Average depth", value: $averageDepthMeters, kind: .length, units: units)
         MinutesField(title: "Dive time", seconds: $durationSeconds, placeholder: automatic)
         if let stage {
@@ -21,7 +22,7 @@ struct PlannedDepthFields: View {
             if averageDepthMeters != nil, let limit = stage.noStopMinutesAtMaxDepth {
                 LabeledContent("No-stop at max depth", value: Formatting.duration(Double(limit) * 60))
             }
-            ForEach(Array(stage.problems.enumerated()), id: \.offset) { _, problem in
+            ForEach(Array(stage.problemsAfterGasDepth.enumerated()), id: \.offset) { _, problem in
                 Label(PlanText.problem(problem, stage: stage, units: units), systemImage: "exclamationmark.triangle.fill").font(.footnote).foregroundStyle(.orange)
             }
         }
@@ -30,6 +31,29 @@ struct PlannedDepthFields: View {
     private var automatic: String? {
         guard let stage, stage.isAutomatic, let seconds = stage.durationSeconds else { return nil }
         return String(localized: "Auto: \(Int(seconds / 60))")
+    }
+}
+
+/// How deep the chosen mix may go, next to where the mix is picked: red once
+/// the planned depth is past it.
+struct SafeDepthRow: View {
+    let mix: GasMix
+    let stage: DiveSchedule.Stage?
+    let units: UnitPreferences
+
+    var body: some View {
+        if let limit = GasPlan.maxOperatingDepthMeters(for: mix) {
+            let isPast = stage?.exceededGasLimitMeters != nil
+            LabeledContent {
+                Text(Formatting.depthLimit(limit, units)).foregroundStyle(isPast ? .red : .secondary)
+            } label: {
+                Text("Safe depth (ppO2 1.4)")
+                if isPast, let depth = stage?.dive.maxDepthMeters {
+                    Text("Your planned \(Formatting.depth(depth, units)) exceeds it.").foregroundStyle(.red)
+                }
+            }
+            .fontWeight(isPast ? .semibold : nil)
+        }
     }
 }
 
@@ -69,8 +93,11 @@ struct MoreDivesSection: View {
             HStack(spacing: 6) {
                 Text("Dive \(stage?.number ?? 2)")
                 if stage?.problems.isEmpty == false {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange).accessibilityLabel(Text("Needs a look"))
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(stage?.exceededGasLimitMeters == nil ? .orange : .red).accessibilityLabel(Text("Needs a look"))
                 }
+            }
+            if let stage, stage.exceededGasLimitMeters != nil {
+                Text(PlanText.exceedsSafeDepth(stage)).font(.subheadline.weight(.semibold)).foregroundStyle(.red)
             }
             Text(parts.joined(separator: " · ")).font(.subheadline).foregroundStyle(.secondary)
         }
@@ -96,6 +123,7 @@ private struct PlannedDiveForm: View {
             Section("Gas") {
                 TankPicker(spec: $dive.tank.tank, units: units)
                 AirNitroxFields(mix: $dive.tank.mix)
+                SafeDepthRow(mix: dive.tank.mix, stage: stage, units: units)
                 MeasureField(title: "Start pressure", value: $dive.tank.startPressureBar, kind: .pressure, units: units, suggestion: suggestions.startPressureBar)
             }
             Section("Where") {

@@ -55,6 +55,18 @@ struct DiveScheduleTests {
         #expect(long.neededSurfaceIntervalSeconds == nil) // no earlier dive to wait for
     }
 
+    /// Said whether the time is worked out or typed, and never at the limit
+    /// itself. No time is offered past it.
+    @Test func aDepthPastTheGasLimitIsReported() throws {
+        let past = DiveSchedule.make(for: Self.plan(max: 30, mix: .nitrox(36))).stages[0]
+        #expect(abs(try #require(past.exceededGasLimitMeters) - (1.4 / 0.36 - 1) * 10) < 1e-9)
+        #expect(past.durationSeconds == nil)
+        #expect(DiveSchedule.make(for: Self.plan(max: 30, minutes: 10, mix: .nitrox(36))).stages[0].exceededGasLimitMeters != nil)
+        #expect(DiveSchedule.make(for: Self.plan(max: 28.9, mix: .nitrox(36))).stages[0].exceededGasLimitMeters == nil)
+        #expect(DiveSchedule.make(for: Self.plan(max: 30)).stages[0].exceededGasLimitMeters == nil)
+        #expect(DiveSchedule.make(for: SampleForecast.tooDeepPlan()).stages.allSatisfy { $0.exceededGasLimitMeters != nil })
+    }
+
     @Test func gasAndDepthLimitsAreFlagged() {
         #expect(DiveSchedule.make(for: Self.plan(max: 36, mix: .nitrox(32))).stages[0].problems == [.tooDeepForGas(limitMeters: (1.4 / 0.32 - 1) * 10)])
         #expect(DiveSchedule.make(for: Self.plan(max: 36, mix: .nitrox(32))).stages[0].durationSeconds == nil)
