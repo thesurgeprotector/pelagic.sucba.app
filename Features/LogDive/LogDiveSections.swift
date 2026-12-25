@@ -355,8 +355,12 @@ struct LocationFields: View {
         .task(id: chosenSite) { await fillFromSite() }
         CountryPicker(location: $location)
         StatePicker(location: $location)
-        TextField("City / town", text: optional(\.city))
-        TextField("Area (island, bay, reef…)", text: $location.region)
+        LabeledContent("City / town") {
+            TextField("City / town", text: optional(\.city), prompt: Text(verbatim: "–")).multilineTextAlignment(.trailing)
+        }
+        LabeledContent("Area") {
+            TextField("Area", text: $location.region, prompt: Text("Island, bay, reef…")).multilineTextAlignment(.trailing)
+        }
         // Searched on Apple Maps as you type (Serge, 2026-12-19); a boat
         // or anything not on the map can still be used as typed.
         Button {

@@ -48,7 +48,7 @@ struct PlanEditor: View {
                     Picker("Water", selection: $draft.water) {
                         ForEach(WaterType.allCases, id: \.self) { Text(Labels.water($0)).tag($0) }
                     }
-                    Picker("No-stop limits", selection: $draft.caution) {
+                    Picker("Caution", selection: $draft.caution) {
                         Text("Less cautious").tag(DiveCaution.low)
                         Text("Medium").tag(DiveCaution.medium)
                         Text("More cautious").tag(DiveCaution.high)

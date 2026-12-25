@@ -220,7 +220,8 @@ struct PackingCard: View {
     private func text(_ content: PackingItem.Content) -> String {
         switch content {
         case .suit(let suit): Labels.suit(suit, units: units)
-        case .tank(let tank): "\(Formatting.tank(tank.tank, units)), \(Formatting.gas(tank.mix))"
+        case .tank(let tank, let dive):
+            [Formatting.tank(tank.tank, units), Formatting.gas(tank.mix), dive.map { String(localized: "dive \($0)") }].compactMap { $0 }.joined(separator: ", ")
         case .weight(let kilograms): String(localized: "\(Formatting.measure(kilograms, .weight, units)) of weight")
         case .gear(_, let name), .extra(let name): name
         }

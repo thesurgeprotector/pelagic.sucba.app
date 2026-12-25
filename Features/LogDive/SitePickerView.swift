@@ -173,7 +173,7 @@ private struct SiteRow: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else if case .pastDive(let count) = site.origin {
-                    Text("\(count) dives").font(.caption).foregroundStyle(.secondary)
+                    Text(count == 1 ? "1 dive" : "\(count) dives").font(.caption).foregroundStyle(.secondary)
                 }
             }
         }

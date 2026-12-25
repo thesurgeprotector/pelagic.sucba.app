@@ -107,6 +107,8 @@ struct DivePlanTests {
     @Test func eachDivesTankIsPacked() {
         var plan = Self.plan()
         plan.addDive()
+        #expect(PackingItem.list(for: plan).map(\.content) == [.tank(plan.tank, dive: 1), .tank(plan.tank, dive: 2)])
+        #expect(PackingItem.list(for: Self.plan()).map(\.content) == [.tank(plan.tank, dive: nil)])
         #expect(PackingItem.list(for: plan).map(\.id) == ["tank", "tank:" + plan.moreDives[0].id.uuidString])
     }
 

@@ -59,7 +59,7 @@ private struct StageRows: View {
         VStack(alignment: .leading, spacing: 10) {
             if !isOnly { title }
             ViewThatFits(in: .horizontal) {
-                HStack(alignment: .top, spacing: 12) { figures }
+                HStack(alignment: .top, spacing: 12) { figures }.fixedSize(horizontal: false, vertical: true)
                 VStack(alignment: .leading, spacing: 8) { figures }
             }
             if stage.isLogged {
@@ -109,7 +109,7 @@ private struct StageRows: View {
         CardRow("No-stop at max depth", stage.noStopMinutesAtMaxDepth.map { Formatting.duration(Double($0) * 60) })
         CardRow("Gas", stage.dive.maxDepthMeters == nil ? nil : Formatting.gas(stage.dive.tank.mix))
         CardRow("ppO2 at max depth", stage.ppO2.map { $0.formatted(.number.precision(.fractionLength(2))) + " bar" })
-        CardRow("Gas limit (ppO2 1.4)", stage.ppO2 == nil ? nil : stage.maxOperatingDepthMeters.map { Formatting.depth($0, units) })
+        CardRow("Gas limit (ppO2 1.4)", stage.ppO2 == nil ? nil : stage.maxOperatingDepthMeters.map { Formatting.depthLimit($0, units) })
         CardRow("Equivalent air depth", stage.equivalentAirDepthMeters.map { Formatting.depth($0, units) })
     }
 }
@@ -123,7 +123,7 @@ private struct Figure: View {
             Text(value ?? "–").font(.title2.weight(.bold)).lineLimit(1)
             Text(label).font(.caption).foregroundStyle(.secondary).lineLimit(1)
         }
-        .fixedSize()
+        .minimumScaleFactor(0.5)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
@@ -131,7 +131,7 @@ private struct Figure: View {
 
 /// Words shared by the plan page and the editor.
 enum PlanText {
-    static var noLimit: String { String(localized: "Over 5 h") }
+    static var noLimit: String { String(localized: "Over 5 hr") }
 
     static func caution(_ caution: DiveCaution) -> String {
         let factor = Int((caution.gradientFactor * 100).rounded())
@@ -165,7 +165,7 @@ enum PlanText {
     static func problem(_ problem: DiveSchedule.Problem, stage: DiveSchedule.Stage, units: UnitPreferences) -> String {
         let gas = Formatting.gas(stage.dive.tank.mix)
         switch problem {
-        case .tooDeepForGas(let limit): return String(localized: "Too deep for \(gas): its limit is \(Formatting.depth(limit, units)) at a ppO2 of 1.4.")
+        case .tooDeepForGas(let limit): return String(localized: "Too deep for \(gas): its limit is \(Formatting.depthLimit(limit, units)) at a ppO2 of 1.4.")
         case .pastRecreationalDepth: return String(localized: "Deeper than \(Formatting.depth(units.depth == .metric ? 40 : UnitConversion.meters(fromFeet: 130), units)), the usual limit for recreational diving.")
         case .helium: return String(localized: "These limits cover air and nitrox only, not \(gas).")
         case .pastNoStopLimit:
@@ -234,7 +234,7 @@ struct MaxTimesCard: View {
             Button(showsAll ? "Show Less" : "Show All Depths") { withAnimation { showsAll.toggle() } }.font(.subheadline.weight(.medium))
         }
         if let limit = chart.gasLimitMeters {
-            Text("Stops at \(Formatting.depth(limit, units)), the limit for \(Formatting.gas(stage.dive.tank.mix)) at a ppO2 of 1.4.").font(.caption).foregroundStyle(.secondary)
+            Text("Stops at \(Formatting.depthLimit(limit, units)), the limit for \(Formatting.gas(stage.dive.tank.mix)) at a ppO2 of 1.4.").font(.caption).foregroundStyle(.secondary)
         }
         Text("Minutes for a dive spent entirely at that depth, from leaving the surface to starting up.\(isRepeat ? String(localized: " The pale bar is a first dive's time.") : "")")
             .font(.caption)
@@ -257,6 +257,7 @@ private struct MaxTimeColumns<Depth: View, Bar: View, Minutes: View, Oxygen: Vie
     let bar: Bar
     let minutes: Minutes
     let oxygen: Oxygen
+    @Environment(\.dynamicTypeSize) private var textSize
     @ScaledMetric(relativeTo: .subheadline) private var depthWidth = 56.0
     @ScaledMetric(relativeTo: .subheadline) private var minutesWidth = 52.0
     @ScaledMetric(relativeTo: .subheadline) private var oxygenWidth = 40.0
@@ -270,13 +271,20 @@ private struct MaxTimeColumns<Depth: View, Bar: View, Minutes: View, Oxygen: Vie
 
     var body: some View {
         HStack(spacing: 10) {
-            depth.frame(width: depthWidth, alignment: .leading)
-            bar.frame(maxWidth: .infinity)
-            minutes.frame(width: minutesWidth, alignment: .trailing)
-            oxygen.frame(width: oxygenWidth, alignment: .trailing)
+            if textSize.isAccessibilitySize {
+                // No room for the bar: three equal columns of numbers.
+                depth.frame(maxWidth: .infinity, alignment: .leading)
+                minutes.frame(maxWidth: .infinity, alignment: .trailing)
+                oxygen.frame(maxWidth: .infinity, alignment: .trailing)
+            } else {
+                depth.frame(width: depthWidth, alignment: .leading)
+                bar.frame(maxWidth: .infinity)
+                minutes.frame(width: minutesWidth, alignment: .trailing)
+                oxygen.frame(width: oxygenWidth, alignment: .trailing)
+            }
         }
         .lineLimit(1)
-        .minimumScaleFactor(0.7)
+        .minimumScaleFactor(0.5)
     }
 }
 
@@ -308,8 +316,14 @@ private struct MaxTimeRow: View {
         .font(.subheadline.weight(isPlanned ? .bold : .regular))
         .padding(.vertical, 5)
         .background { if isPlanned { RoundedRectangle(cornerRadius: 6).fill(Color.accentColor.opacity(0.12)).padding(.horizontal, -6) } }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(spoken))
         .accessibilityAddTraits(isPlanned ? .isSelected : [])
+    }
+
+    private var spoken: String {
+        let time = row.minutes.map { String(localized: "\($0) minutes") } ?? String(localized: "300 minutes or more")
+        return String(localized: "\(Formatting.depth(row.depthMeters, units)), \(time), ppO2 \(row.ppO2.formatted(.number.precision(.fractionLength(2))))")
     }
 
     private func width(_ minutes: Int?, in full: CGFloat) -> CGFloat {

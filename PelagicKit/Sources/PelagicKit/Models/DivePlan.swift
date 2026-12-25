@@ -245,7 +245,8 @@ public struct DivePlan: Codable, Sendable, Equatable, Identifiable {
 public struct PackingItem: Sendable, Equatable, Identifiable {
     public enum Content: Sendable, Equatable {
         case suit(ExposureSuit)
-        case tank(TankUse)
+        /// The dive's number, when the plan has several.
+        case tank(TankUse, dive: Int?)
         case weight(kilograms: Double)
         case gear(GearKind, String)
         case extra(String)
@@ -274,7 +275,7 @@ public struct PackingItem: Sendable, Equatable, Identifiable {
         addGear(.regulator, gear.regulator)
         gear.computers.forEach { addGear(.computer, $0) }
         for (index, dive) in plan.dives.enumerated() where dive.tank.hasData {
-            add(index == 0 ? "tank" : "tank:" + dive.id.uuidString, .tank(dive.tank))
+            add(index == 0 ? "tank" : "tank:" + dive.id.uuidString, .tank(dive.tank, dive: plan.moreDives.isEmpty ? nil : index + 1))
         }
         if let weight = gear.weightKilograms, weight > 0 { add("weight", .weight(kilograms: weight)) }
         for item in locker where gear.lockerItemIDs.contains(item.id) {
