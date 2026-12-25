@@ -24,6 +24,7 @@ struct LogbookView: View {
     @State private var newPlan: DivePlan?
     @State private var showingConnect = false
     @State private var showingImport = false
+    @State private var showingPaperScan = false
     @State private var showingHealth = false
     @State private var showingTimer = false
     @State private var showingSettings = false
@@ -97,6 +98,7 @@ struct LogbookView: View {
             }
         }
         .sheet(isPresented: $showingImport) { ImportView() }
+        .sheet(isPresented: $showingPaperScan) { ScanLogbookView() }
         .sheet(isPresented: $showingHealth) { HealthImportView() }
         .sheet(isPresented: $showingTimer) { DiveTimerView() }
         .onChange(of: env.router.link, initial: true) { _, link in follow(link) }
@@ -137,6 +139,7 @@ struct LogbookView: View {
                     Button("Log a Dive") { startNewDive() }
                         .buttonStyle(.borderedProminent)
                     Button("Import from Another App") { showingImport = true }
+                    Button("Scan Paper Logbook") { showingPaperScan = true }
                     if !plans.isEmpty {
                         Button("Planned Dives (\(plans.count))") { path.append(PlanLink.all) }
                     }
@@ -288,6 +291,7 @@ struct LogbookView: View {
             Button("Log a Dive", systemImage: "square.and.pencil") { startNewDive() }
             Button("Start Dive Timer", systemImage: "stopwatch") { showingTimer = true }
             Button("Import from File", systemImage: "square.and.arrow.down") { showingImport = true }
+            Button("Scan Paper Logbook", systemImage: "doc.viewfinder") { showingPaperScan = true }
             Button("Import from Apple Health", systemImage: "applewatch") { showingHealth = true }
             Button("Connect Dive Computer", systemImage: "antenna.radiowaves.left.and.right") { showingConnect = true }
             Divider()

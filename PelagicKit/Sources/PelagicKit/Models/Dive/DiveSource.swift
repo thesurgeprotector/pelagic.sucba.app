@@ -50,6 +50,8 @@ public enum ImportFormat: String, Codable, Sendable, CaseIterable {
     case garminFIT
     case macDive
     case csv
+    /// Read from photos of a paper logbook.
+    case paperLog
     /// Read from Apple Health on the iPhone (Apple Watch dives), not a file.
     case appleHealth
 }
