@@ -64,6 +64,11 @@ struct DiveSiteRegistryTests {
         #expect(thistlegorm.pinSource == .openStreetMap && thistlegorm.pin == .site)
     }
 
+    @Test func locationDisclaimerSaysPinsAreReferenceOnly() {
+        let text = PinSource.locationDisclaimer
+        #expect(text.contains("reference only") && text.contains("approximate") && text.contains("local dive operator"))
+    }
+
     @Test func editorPinsAreRecognised() throws {
         #expect(PinSource(url: "pelagic:editor/2026-12-12") == .editor)
         let wall = try #require(registry.sites.first { $0.name == "Yellow Wall" })

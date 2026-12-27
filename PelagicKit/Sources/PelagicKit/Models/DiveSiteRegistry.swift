@@ -460,4 +460,8 @@ public enum PinSource: String, Sendable, Equatable {
     }
 
     public static let openStreetMapAttribution = "© OpenStreetMap contributors"
+
+    /// Shown at the bottom of every dive site page (Serge, 2026-12-27): many
+    /// exact spots are never published, so a pin is a reference point only.
+    public static let locationDisclaimer = "Locations are for reference only and may be approximate for logistical or safety reasons, or to protect local knowledge. Don't use them to navigate to a dive site. Check with a local dive operator for precise access information."
 }
