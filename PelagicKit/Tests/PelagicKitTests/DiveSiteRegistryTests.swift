@@ -47,21 +47,29 @@ struct DiveSiteRegistryTests {
         #expect(caribsea.sources.first == "https://www.monitor.noaa.gov/shipwrecks/caribsea.html")
         #expect(PinSource(url: "https://www.padi.com/dive-site/mexico/punta-sur/") == .published)
         #expect(PinSource(url: "http://example.com/") == nil)
-        // Deacon's Reef: dived from Lauadi village, no published spot.
-        let deacons = try #require(registry.sites.first { $0.name == "Deacon's Reef" })
-        #expect(deacons.pin == .nearby && deacons.pinSource == .openStreetMap)
-        #expect(abs(deacons.latitude - -10.2612) < 0.001 && abs(deacons.longitude - 150.6979) < 0.001)
+        // Darwin Island: OpenStreetMap maps the island, not the dive spot off it.
+        let darwin = try #require(registry.sites.first { $0.name == "Darwin Island" })
+        #expect(darwin.pin == .nearby && darwin.pinSource == .openStreetMap)
+        #expect(abs(darwin.latitude - 1.6779) < 0.001 && abs(darwin.longitude - -92.0037) < 0.001)
+        // Split Rock: the team's general location for a spot that isn't public.
+        let splitRock = try #require(registry.sites.first { $0.name == "Split Rock" })
+        #expect(splitRock.pin == .area && splitRock.pinSource == .editor)
     }
 
     @Test func pinsComeFromOpenStreetMapWikipediaOrWikidata() throws {
         #expect(registry.sites.allSatisfy { $0.pinSource != nil })
-        #expect(registry.sites.filter { $0.pinSource == .openStreetMap }.count == 86)
+        #expect(registry.sites.filter { $0.pinSource == .openStreetMap }.count == 83)
         let eureka = try #require(registry.sites.first { $0.name == "Eureka Oil Platform" })
         #expect(eureka.pinSource == .openStreetMap && eureka.pin == .site)
         #expect(eureka.sources.first == "https://www.openstreetmap.org/node/369170149")
         #expect(abs(eureka.latitude - 33.5639) < 0.001 && abs(eureka.longitude - -118.1184) < 0.001)
         let thistlegorm = try #require(registry.sites.first { $0.name == "SS Thistlegorm" })
         #expect(thistlegorm.pinSource == .openStreetMap && thistlegorm.pin == .site)
+    }
+
+    @Test func locationDisclaimerSaysPinsAreReferenceOnly() {
+        let text = PinSource.locationDisclaimer
+        #expect(text.contains("reference only") && text.contains("approximate") && text.contains("local dive operator"))
     }
 
     @Test func editorPinsAreRecognised() throws {

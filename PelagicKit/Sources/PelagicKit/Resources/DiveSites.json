@@ -401,18 +401,18 @@
     "yearRound": false
    },
    "id": "56f3f684-26d8-516b-9604-6b856ec4ee8f",
-   "latitude": 19.65,
+   "latitude": 19.736091,
    "lists": [
     "top100",
     "scubadiving100",
     "natgeo21"
    ],
-   "longitude": -155.9942,
+   "longitude": -156.053953,
    "name": "Manta Ray Night Dive (Kona)",
    "photoSearch": "\"Manta Ray\" Kona",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Kailua-Kona,_Hawaii",
+    "pelagic:editor/2026-12-27",
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
@@ -6995,15 +6995,63 @@
     "yearRound": true
    },
    "id": "5e597cf9-f3a2-5164-a654-eb128ce2f522",
-   "latitude": 13.5,
+   "latitude": 13.5376,
    "lists": [
     "top100"
    ],
-   "longitude": 120.9542,
+   "longitude": 120.9343,
    "name": "Puerto Galera",
+   "outline": [
+    [
+     [
+      13.5162,
+      121.0004
+     ],
+     [
+      13.49,
+      120.9506
+     ],
+     [
+      13.493,
+      120.9429
+     ],
+     [
+      13.5683,
+      120.8688
+     ],
+     [
+      13.5754,
+      120.8659
+     ],
+     [
+      13.5825,
+      120.869
+     ],
+     [
+      13.5853,
+      120.8762
+     ],
+     [
+      13.5844,
+      120.88
+     ],
+     [
+      13.5298,
+      120.9999
+     ],
+     [
+      13.5231,
+      121.0028
+     ],
+     [
+      13.5162,
+      121.0004
+     ]
+    ]
+   ],
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Puerto_Galera",
+    "pelagic:editor/2026-12-27",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Oriental Mindoro",
@@ -14625,15 +14673,15 @@
    "area": "Kadavu Island",
    "countryCode": "FJ",
    "id": "988ee4d2-e346-5584-8597-1ec48a60f66f",
-   "latitude": -19.05,
+   "latitude": -18.80233,
    "lists": [
     "top100"
    ],
-   "longitude": 178.25,
+   "longitude": 178.58616,
    "name": "Split Rock",
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Kadavu_Island",
+    "pelagic:editor/2026-12-27",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Eastern",
@@ -14646,15 +14694,15 @@
    "city": "Inhambane",
    "countryCode": "MZ",
    "id": "9867ae9d-4d4e-553b-acf6-6baa644c80b0",
-   "latitude": -23.865,
+   "latitude": -23.784979,
    "lists": [
     "top100"
    ],
-   "longitude": 35.3833,
+   "longitude": 35.52676,
    "name": "Barra Reef",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Inhambane",
+    "pelagic:editor/2026-12-27",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Inhambane",
@@ -15036,15 +15084,15 @@
     "summary": "Off Hienghène, divers swim through faults and tunnels and come out on a drop-off covered in brightly coloured gorgonians, with tuna, king mackerel and grey sharks often seen offshore."
    },
    "id": "b1f5c13d-9136-5693-a936-3936f2c67b46",
-   "latitude": -20.6833,
+   "latitude": -20.683,
    "lists": [
     "top100"
    ],
-   "longitude": 164.9333,
+   "longitude": 164.95,
    "name": "La Cathédrale",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Hiengh%C3%A8ne",
+    "pelagic:editor/2026-12-27",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "North Province",
@@ -15564,15 +15612,15 @@
     "waterTempMinC": 4
    },
    "id": "93301e6c-af72-5406-8f88-95cae0f6a8fb",
-   "latitude": 50.8423,
+   "latitude": 50.842135,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -127.6439,
+   "longitude": -127.644243,
    "name": "Hussar Point, Browning Pass",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://www.openstreetmap.org/node/1630862743",
+    "pelagic:editor/2026-12-27",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "British Columbia",
@@ -15817,15 +15865,15 @@
     "yearRound": true
    },
    "id": "c4350971-8b39-5a46-87ac-b8cb34bdc8e1",
-   "latitude": 29.836,
+   "latitude": 29.836241,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -82.7,
+   "longitude": -82.700074,
    "name": "Devil's Eye",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Ginnie_Springs",
+    "pelagic:editor/2026-12-27",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Florida",
@@ -19006,15 +19054,15 @@
    "area": "Belize",
    "countryCode": "BZ",
    "id": "111a09b4-9258-50bb-9cd8-59433dc90fe4",
-   "latitude": 17.0667,
+   "latitude": 17.733333,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -88.7,
+   "longitude": -88.016667,
    "name": "Winter Wonderland",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Belize",
+    "pelagic:editor/2026-12-27",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -19330,15 +19378,15 @@
     "summary": "A Russian destroyer about 100 m long, bought from Cuba and sunk off Cayman Brac in 1996, broken by Hurricane Ivan in 2004 and storms in 2017, with barracuda and groupers in the hull."
    },
    "id": "853efc12-5d3f-5cc4-9653-b1bbbcc3374f",
-   "latitude": 19.6935,
+   "latitude": 19.678483,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -79.8877,
+   "longitude": -79.880833,
    "name": "MV Captain Keith Tibbetts",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://www.explorecayman.com/mv-captain-keith-tibbetts",
+    "pelagic:editor/2026-12-27",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -20930,15 +20978,15 @@
     "summary": "The B-24 Liberator thought to be the Tulsamerican, the last B-24J built in Tulsa, which ran out of fuel and ditched off Vis in December 1944; it lies upside down on the sand with its wings spread."
    },
    "id": "280f136b-6860-5909-978c-6e55059c6e7c",
-   "latitude": 43.0377,
+   "latitude": 43.03765,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 16.2684,
+   "longitude": 16.26835,
    "name": "Tulsamerican",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://www.padi.com/dive-site/croatia/wreck-b-24-liberator",
+    "pelagic:editor/2026-12-27",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Split-Dalmatia",
@@ -21107,15 +21155,15 @@
     "waterTempMaxC": 21
    },
    "id": "a59dca95-48fb-5ad8-87af-159b5866e0c3",
-   "latitude": -34.2304,
+   "latitude": -34.231329,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 18.4765,
+   "longitude": 18.47661,
    "name": "Miller's Point",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://www.openstreetmap.org/node/262721381",
+    "pelagic:editor/2026-12-27",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Western Cape",
@@ -27132,15 +27180,15 @@
     "summary": "A reef wall on Milne Bay's north coast covered in hard and soft corals, gorgonians, sea fans and whip corals, cut by gullies and swim-throughs, with whale sharks, hammerheads and mantas possible in the blue."
    },
    "id": "c80b90e0-c9da-5f23-ae78-fe423a406098",
-   "latitude": -10.2612,
+   "latitude": -10.25646,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 150.6979,
+   "longitude": 150.69942,
    "name": "Deacon's Reef",
-   "pin": "nearby",
+   "pin": "site",
    "sources": [
-    "https://www.openstreetmap.org/node/13924041953",
+    "pelagic:editor/2026-12-27",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Milne Bay Province",

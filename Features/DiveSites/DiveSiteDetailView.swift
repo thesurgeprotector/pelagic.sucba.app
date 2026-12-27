@@ -41,6 +41,10 @@ struct DiveSiteDetailView: View {
                 }
                 yourDives
                 sources
+                Text(LocalizedStringKey(PinSource.locationDisclaimer))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 4)
             }
             .padding()
         }
