@@ -156,26 +156,46 @@ public final class SyncEngine {
         } while runAgain && self.account?.id == account.id
     }
 
+    /// Everything else synced, but the server has nowhere to keep plans yet.
+    struct PlansNotSynced: LocalizedError {
+        var errorDescription: String? {
+            String(localized: "Dives are synced. Planned dives stay on this device until the server is updated.")
+        }
+    }
+
     // MARK: The run
 
     private func run(remote: any SyncRemote, userID: UUID) async throws {
         try adopt(userID: userID)
         try await uploadPhotos(remote)
         try await pushProfile(remote, userID: userID)
+        // A plan's table may not be on the server yet. That must not stop
+        // dives from syncing: carry on, then say so if plans are waiting.
+        var plansWaiting = false
         for table in SyncTable.pushOrder where table != .profiles {
             let rows = try dives.pendingRows(table, userID: userID)
             for start in stride(from: 0, to: rows.count, by: Self.pageSize) {
                 let page = Array(rows[start..<min(start + Self.pageSize, rows.count)])
-                try await remote.push(page, to: table)
+                do {
+                    try await remote.push(page, to: table)
+                } catch SyncRemoteError.missingTable where table == .divePlans {
+                    plansWaiting = true
+                    break
+                }
                 try dives.markPushed(page, table: table)
             }
         }
         var changed = 0
         for table in SyncTable.pushOrder {
-            changed += try await pull(table, remote: remote)
+            do {
+                changed += try await pull(table, remote: remote)
+            } catch SyncRemoteError.missingTable where table == .divePlans {
+                continue
+            }
         }
         lastPulledChanges = changed
         await downloadMissingPhotos(remote)
+        if plansWaiting { throw PlansNotSynced() }
     }
 
     /// Starts fresh marks for a new account. If this device synced with a

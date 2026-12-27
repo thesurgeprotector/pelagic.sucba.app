@@ -122,6 +122,12 @@ struct LogbookSettingsView: View {
                 }
 
                 Section {
+                    Toggle("Ask Before Deleting a Dive", isOn: $preferences.confirmSwipeDelete)
+                } footer: {
+                    Text("When you swipe left on a dive or a planned dive and tap Delete. Deleting from its own page always asks.")
+                }
+
+                Section {
                     NavigationLink("Backup and Restore") { BackupView() }
                 } footer: {
                     Text("Save all your dives and gear in one file, or move them to a new device.")

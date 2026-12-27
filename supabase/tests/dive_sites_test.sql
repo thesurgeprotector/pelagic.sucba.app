@@ -47,6 +47,12 @@ select pg_temp.check(
   'exact pins from OpenStreetMap credit the mapped object, and the Eureka pin sits on the platform');
 
 select pg_temp.check(
+  (select count(*) = 148 from public.dive_sites where city is not null)
+  and (select city = 'Key Largo' and state_region = 'Florida' from public.dive_sites where name = 'Spiegel Grove')
+  and (select city is null and state_region = 'Ralik Chain' from public.dive_sites where name = 'Bikini Atoll'),
+  'sites have their nearest town, and a state where the list had none');
+
+select pg_temp.check(
   (select pin_precision = 'site' and country_code = 'EG' and 'wreck' = any(site_types)
      from public.dive_sites where id = '4f97dab6-e5c2-5f92-9e99-e7f011f31eb2'),
   'the Thistlegorm row keeps the id the app bundles');

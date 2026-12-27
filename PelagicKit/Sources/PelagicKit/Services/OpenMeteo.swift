@@ -63,7 +63,54 @@ public enum OpenMeteo {
         return url(marineURL, c, hour, variables: seaVariables, extra: extra, apiKey: apiKey, daysAround: 1)
     }
 
+    /// The forecast ahead, from yesterday (for recent rain and the tide) to a
+    /// week from today, in the place's own days. Checked against the docs
+    /// 2026-12-24: weather reaches 16 days, the sea 8.
+    public static func forecastRequests(at c: Coordinate, includeSea: Bool, apiKey: String? = nil) -> (weather: URL, sea: URL?) {
+        func request(_ base: URL, _ variables: [String], _ extra: [URLQueryItem]) -> URL {
+            url(base, c, variables: variables, range: [
+                .init(name: "past_days", value: "1"),
+                .init(name: "forecast_days", value: String(PlanOutlook.forecastDays)),
+                .init(name: "timezone", value: "auto"),
+            ], extra: extra, apiKey: apiKey)
+        }
+        return (
+            request(forecastURL, weatherVariables, [.init(name: "wind_speed_unit", value: "ms")]),
+            includeSea ? request(marineURL, seaVariables, [.init(name: "cell_selection", value: "sea")]) : nil
+        )
+    }
+
     // MARK: Answers
+
+    /// Every hour of a weather answer with the sea's values for that hour.
+    /// Hours the source has nothing for are left out. Times stay UTC with
+    /// `timeformat=unixtime`, whatever `timezone` was asked for.
+    public static func forecast(weather: Data, sea: Data?, coordinate: Coordinate, fetchedAt: Date = .now) throws -> SiteForecast {
+        let air = try hours(in: weather)
+        let water = try sea.map(hours(in:)) ?? [:]
+        let none = Hour(values: [:])
+        let all = Set(air.keys).union(water.keys).sorted().map { time in
+            conditions(weather: air[time] ?? none, sea: water[time] ?? none, coordinate: coordinate, hour: time, fetchedAt: fetchedAt)
+        }.filter { !$0.isEmpty }
+        guard !all.isEmpty else { throw ConditionsError.badResponse }
+        let zone = (try? JSONSerialization.jsonObject(with: weather) as? [String: Any])?["timezone"] as? String
+        return SiteForecast(coordinate: coordinate, fetchedAt: fetchedAt, timeZoneIdentifier: zone.flatMap { TimeZone(identifier: $0) == nil ? nil : $0 }, includesSea: sea != nil, hours: all)
+    }
+
+    /// Every hour of an answer, by time.
+    static func hours(in data: Data) throws -> [Date: Hour] {
+        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { throw ConditionsError.badResponse }
+        if json["error"] as? Bool == true { throw ConditionsError.server(json["reason"] as? String ?? "") }
+        guard let hourly = json["hourly"] as? [String: Any], let times = hourly["time"] as? [NSNumber] else { throw ConditionsError.badResponse }
+        var result = times.map { _ in Hour(values: [:]) }
+        for (name, column) in hourly where name != "time" {
+            guard let column = column as? [Any] else { continue }
+            for (index, value) in column.enumerated() where index < result.count {
+                if let number = value as? NSNumber { result[index].values[name] = number.doubleValue }
+            }
+        }
+        return Dictionary(zip(times.map { Date(timeIntervalSince1970: $0.doubleValue) }, result)) { first, _ in first }
+    }
 
     /// One hour of values, by variable name, read from an hourly answer.
     public struct Hour: Sendable, Equatable {
@@ -134,14 +181,18 @@ public enum OpenMeteo {
 
     private static func url(_ base: URL, _ c: Coordinate, _ hour: Date, variables: [String], extra: [URLQueryItem], apiKey: String?, daysAround: Int = 0) -> URL {
         let around = TimeInterval(daysAround * 86_400)
+        return url(base, c, variables: variables, range: [
+            .init(name: "start_date", value: Self.day(hour.addingTimeInterval(-around))),
+            .init(name: "end_date", value: Self.day(hour.addingTimeInterval(around))),
+        ], extra: extra, apiKey: apiKey)
+    }
+
+    private static func url(_ base: URL, _ c: Coordinate, variables: [String], range: [URLQueryItem], extra: [URLQueryItem], apiKey: String?) -> URL {
         var items: [URLQueryItem] = [
             .init(name: "latitude", value: String(format: "%.4f", c.latitude)),
             .init(name: "longitude", value: String(format: "%.4f", c.longitude)),
             .init(name: "hourly", value: variables.joined(separator: ",")),
-            .init(name: "start_date", value: Self.day(hour.addingTimeInterval(-around))),
-            .init(name: "end_date", value: Self.day(hour.addingTimeInterval(around))),
-            .init(name: "timeformat", value: "unixtime"),
-        ] + extra
+        ] + range + [.init(name: "timeformat", value: "unixtime")] + extra
         if let apiKey, !apiKey.isEmpty { items.append(.init(name: "apikey", value: apiKey)) }
         var components = URLComponents(url: base, resolvingAgainstBaseURL: false)!
         components.queryItems = items
@@ -187,5 +238,15 @@ public struct OpenMeteoProvider: ConditionsProvider {
         }
         let weather = try OpenMeteo.hour(hour, in: try await weatherData)
         return OpenMeteo.conditions(weather: weather, sea: sea, coordinate: coordinate, hour: hour, tide: tide)
+    }
+}
+
+extension OpenMeteoProvider: ForecastProvider {
+    public func forecast(at coordinate: Coordinate, includeSea: Bool) async throws -> SiteForecast {
+        let requests = OpenMeteo.forecastRequests(at: coordinate, includeSea: includeSea, apiKey: apiKey)
+        async let weather = fetch(requests.weather)
+        var sea: Data?
+        if let url = requests.sea { sea = try await fetch(url) }
+        return try OpenMeteo.forecast(weather: try await weather, sea: sea, coordinate: coordinate)
     }
 }

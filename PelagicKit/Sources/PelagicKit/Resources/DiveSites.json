@@ -27,6 +27,7 @@
  "sites": [
   {
    "area": "Sipadan Island",
+   "city": "Semporna",
    "countryCode": "MY",
    "details": {
     "access": [
@@ -120,6 +121,7 @@
   },
   {
    "area": "Rock Islands",
+   "city": "Kloulklubed",
    "countryCode": "PW",
    "details": {
     "access": [
@@ -178,7 +180,7 @@
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Koror",
    "types": [
     "wall",
     "pelagics"
@@ -186,6 +188,7 @@
   },
   {
    "area": "Cape Bowling Green",
+   "city": "Ayr",
    "countryCode": "AU",
    "details": {
     "access": [
@@ -255,6 +258,7 @@
   },
   {
    "area": "Gulf of Suez",
+   "city": "Sharm el-Sheikh",
    "countryCode": "EG",
    "details": {
     "access": [
@@ -312,6 +316,7 @@
   },
   {
    "area": "Ras Mohammed National Park",
+   "city": "Sharm el-Sheikh",
    "countryCode": "EG",
    "details": {
     "access": [
@@ -368,6 +373,7 @@
   },
   {
    "area": "Kailua-Kona",
+   "city": "Kailua-Kona",
    "countryCode": "US",
    "details": {
     "access": [
@@ -467,7 +473,7 @@
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Belize",
    "types": [
     "blue_hole",
     "cave"
@@ -475,6 +481,7 @@
   },
   {
    "area": "Tulamben",
+   "city": "Kubu",
    "countryCode": "ID",
    "details": {
     "access": [
@@ -541,6 +548,7 @@
   },
   {
    "area": "Exmouth",
+   "city": "Exmouth",
    "countryCode": "AU",
    "details": {
     "access": [
@@ -584,6 +592,7 @@
   },
   {
    "area": "Surin Islands",
+   "city": "Khura Buri",
    "countryCode": "TH",
    "details": {
     "access": [
@@ -767,6 +776,7 @@
   },
   {
    "area": "Marsa Alam",
+   "city": "Marsa Alam",
    "countryCode": "EG",
    "details": {
     "access": [
@@ -928,6 +938,7 @@
   },
   {
    "area": "Luganville, Espiritu Santo",
+   "city": "Luganville",
    "countryCode": "VU",
    "details": {
     "access": [
@@ -979,6 +990,7 @@
   },
   {
    "area": "Brothers Islands",
+   "city": "Al Quşayr",
    "countryCode": "EG",
    "details": {
     "access": [
@@ -1088,6 +1100,7 @@
   },
   {
    "area": "Ras Mohammed National Park",
+   "city": "Sharm el-Sheikh",
    "countryCode": "EG",
    "details": {
     "access": [
@@ -1858,6 +1871,7 @@
   },
   {
    "area": "Somosomo Strait, Taveuni",
+   "city": "Savusavu",
    "countryCode": "FJ",
    "details": {
     "access": [
@@ -1902,6 +1916,7 @@
   },
   {
    "area": "Plaza Islands",
+   "city": "Puerto Ayora",
    "countryCode": "EC",
    "details": {
     "access": [
@@ -2511,6 +2526,7 @@
   },
   {
    "area": "Little Cayman",
+   "city": "Little Cayman",
    "countryCode": "KY",
    "details": {
     "commonlySeen": [
@@ -2551,6 +2567,7 @@
   },
   {
    "area": "Umkomaas",
+   "city": "eMkhomazi",
    "countryCode": "ZA",
    "details": {
     "commonlySeen": [
@@ -2594,6 +2611,7 @@
   },
   {
    "area": "Ulong Island, Rock Islands",
+   "city": "Koror",
    "countryCode": "PW",
    "details": {
     "access": [
@@ -2630,7 +2648,7 @@
     "pelagic:editor/2026-12-13",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
-   "state": "",
+   "state": "Koror",
    "types": [
     "channel",
     "drift"
@@ -2638,6 +2656,7 @@
   },
   {
    "area": "iSimangaliso Wetland Park",
+   "city": "Hlalanathi",
    "countryCode": "ZA",
    "details": {
     "access": [
@@ -2684,6 +2703,7 @@
   },
   {
    "area": "Komodo National Park",
+   "city": "Komodo",
    "countryCode": "ID",
    "details": {
     "access": [
@@ -2743,6 +2763,7 @@
   },
   {
    "area": "Tofo",
+   "city": "Inhambane",
    "countryCode": "MZ",
    "details": {
     "access": [
@@ -2792,6 +2813,7 @@
   },
   {
    "area": "Port Sudan",
+   "city": "Port Sudan",
    "countryCode": "SD",
    "details": {
     "access": [
@@ -2971,6 +2993,7 @@
   },
   {
    "area": "Ari Atoll",
+   "city": "Mahibadhoo",
    "countryCode": "MV",
    "details": {
     "access": [
@@ -3019,7 +3042,7 @@
     "https://www.openstreetmap.org/node/8584458555",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
-   "state": "",
+   "state": "Alif Alif",
    "types": [
     "pinnacle",
     "marine_park"
@@ -3027,6 +3050,7 @@
   },
   {
    "area": "Dahab",
+   "city": "Dahab",
    "countryCode": "EG",
    "details": {
     "access": [
@@ -3075,6 +3099,7 @@
   },
   {
    "area": "Verde Island Passage",
+   "city": "Ilihan",
    "countryCode": "PH",
    "details": {
     "access": [
@@ -3124,6 +3149,7 @@
   },
   {
    "area": "Tutukaka Coast",
+   "city": "Ngunguru",
    "countryCode": "NZ",
    "details": {
     "access": [
@@ -3536,6 +3562,7 @@
   },
   {
    "area": "Raja Ampat",
+   "city": "Saonek",
    "countryCode": "ID",
    "details": {
     "sources": [
@@ -5289,7 +5316,7 @@
     "https://scubatravel.co.uk/topdiveslong.html",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
    ],
-   "state": "",
+   "state": "Ralik Chain",
    "types": [
     "atoll",
     "wreck"
@@ -5297,6 +5324,7 @@
   },
   {
    "area": "Palancar Reef",
+   "city": "Cozumel",
    "countryCode": "MX",
    "details": {
     "access": [
@@ -5730,6 +5758,7 @@
   },
   {
    "area": "Sipadan Island",
+   "city": "Semporna",
    "countryCode": "MY",
    "details": {
     "access": [
@@ -5819,6 +5848,7 @@
   },
   {
    "area": "Straits of Tiran",
+   "city": "Sharm el-Sheikh",
    "countryCode": "EG",
    "details": {
     "access": [
@@ -6060,6 +6090,7 @@
   },
   {
    "area": "Chuuk Lagoon",
+   "city": "Weno",
    "countryCode": "FM",
    "details": {
     "access": [
@@ -6156,6 +6187,7 @@
   },
   {
    "area": "Bunaken National Park",
+   "city": "Wori",
    "countryCode": "ID",
    "details": {
     "access": [
@@ -6349,6 +6381,7 @@
   },
   {
    "area": "Sipadan Island",
+   "city": "Semporna",
    "countryCode": "MY",
    "details": {
     "access": [
@@ -6438,6 +6471,7 @@
   },
   {
    "area": "Apo Reef Natural Park",
+   "city": "Batasan",
    "countryCode": "PH",
    "details": {
     "access": [
@@ -6634,6 +6668,7 @@
   },
   {
    "area": "Tulum",
+   "city": "Akumal",
    "countryCode": "MX",
    "details": {
     "access": [
@@ -6684,6 +6719,7 @@
   },
   {
    "area": "Sharm El Sheikh",
+   "city": "Sharm el-Sheikh",
    "countryCode": "EG",
    "details": {
     "access": [
@@ -6865,6 +6901,7 @@
   },
   {
    "area": "Komodo National Park",
+   "city": "Komodo",
    "countryCode": "ID",
    "details": {
     "access": [
@@ -6924,6 +6961,7 @@
   },
   {
    "area": "Mindoro",
+   "city": "Puerto Galera",
    "countryCode": "PH",
    "details": {
     "access": [
@@ -6975,6 +7013,7 @@
   },
   {
    "area": "Zanzibar",
+   "city": "Kijini",
    "countryCode": "TZ",
    "details": {
     "access": [
@@ -7041,13 +7080,14 @@
     "https://www.openstreetmap.org/way/5218697",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
-   "state": "",
+   "state": "Zanzibar North",
    "types": [
     "reef"
    ]
   },
   {
    "area": "Cozumel",
+   "city": "Cozumel",
    "countryCode": "MX",
    "details": {
     "access": [
@@ -7098,6 +7138,7 @@
   },
   {
    "area": "Soufrière-Scotts Head Marine Reserve",
+   "city": "Soufrière",
    "countryCode": "DM",
    "details": {
     "access": [
@@ -7142,13 +7183,14 @@
     "pelagic:editor/2026-12-24",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
-   "state": "",
+   "state": "Saint Mark",
    "types": [
     "pinnacle"
    ]
   },
   {
    "area": "South West Rocks",
+   "city": "South West Rocks",
    "countryCode": "AU",
    "details": {
     "access": [
@@ -7631,6 +7673,7 @@
   },
   {
    "area": "Rinca, Komodo National Park",
+   "city": "Komodo",
    "countryCode": "ID",
    "details": {
     "access": [
@@ -7680,6 +7723,7 @@
   },
   {
    "area": "Larnaca",
+   "city": "Larnaca",
    "countryCode": "CY",
    "details": {
     "access": [
@@ -7725,13 +7769,14 @@
     "https://www.openstreetmap.org/node/5021578905",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
-   "state": "",
+   "state": "Larnaca",
    "types": [
     "wreck"
    ]
   },
   {
    "area": "Wakatobi National Park",
+   "city": "Wanci",
    "countryCode": "ID",
    "details": {
     "access": [
@@ -7918,6 +7963,7 @@
   },
   {
    "area": "Similan Islands",
+   "city": "Ban Khao Lak",
    "countryCode": "TH",
    "details": {
     "commonlySeen": [
@@ -8552,6 +8598,7 @@
   },
   {
    "area": "Gizo",
+   "city": "Gizo",
    "countryCode": "SB",
    "details": {
     "access": [
@@ -9321,6 +9368,7 @@
   },
   {
    "area": "Maui",
+   "city": "Wailea-Makena",
    "countryCode": "US",
    "details": {
     "access": [
@@ -9526,6 +9574,7 @@
   },
   {
    "area": "Chuuk Lagoon",
+   "city": "Weno",
    "countryCode": "FM",
    "details": {
     "access": [
@@ -9574,6 +9623,7 @@
   },
   {
    "area": "Thingvellir National Park",
+   "city": "Hveragerði",
    "countryCode": "IS",
    "details": {
     "access": [
@@ -9622,7 +9672,7 @@
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
    ],
-   "state": "",
+   "state": "Southern",
    "types": [
     "fissure",
     "fresh_water"
@@ -9630,6 +9680,7 @@
   },
   {
    "area": "Scapa Flow, Orkney",
+   "city": "Kirkwall",
    "countryCode": "GB",
    "details": {
     "access": [
@@ -9772,6 +9823,7 @@
   },
   {
    "area": "Vamizi Island, Quirimbas Archipelago",
+   "city": "Mocímboa da Praia",
    "countryCode": "MZ",
    "details": {
     "access": [
@@ -10085,6 +10137,7 @@
   },
   {
    "area": "Mu Ko Lanta National Park",
+   "city": "Ko Lanta",
    "countryCode": "TH",
    "details": {
     "access": [
@@ -10194,13 +10247,14 @@
     "https://www.openstreetmap.org/node/5484628122",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
-   "state": "",
+   "state": "Belize",
    "types": [
     "wall"
    ]
   },
   {
    "area": "Christmas Island",
+   "city": "Flying Fish Cove",
    "countryCode": "CX",
    "details": {
     "access": [
@@ -10282,13 +10336,14 @@
     "https://www.openstreetmap.org/node/5057746331",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
-   "state": "",
+   "state": "Ralik Chain",
    "types": [
     "wreck"
    ]
   },
   {
    "area": "St. John's Reefs",
+   "city": "Shalātīn",
    "countryCode": "EG",
    "details": {
     "access": [
@@ -10496,6 +10551,7 @@
   },
   {
    "area": "Ċirkewwa",
+   "city": "Mellieħa",
    "countryCode": "MT",
    "details": {
     "access": [
@@ -10542,6 +10598,7 @@
   },
   {
    "area": "Brothers Islands",
+   "city": "Al Quşayr",
    "countryCode": "EG",
    "details": {
     "access": [
@@ -10756,6 +10813,7 @@
   },
   {
    "area": "Abu Nuhas, Gulf of Suez",
+   "city": "El Gouna",
    "countryCode": "EG",
    "details": {
     "access": [
@@ -10849,6 +10907,7 @@
   },
   {
    "area": "Peleliu",
+   "city": "Kloulklubed",
    "countryCode": "PW",
    "details": {
     "access": [
@@ -11433,7 +11492,7 @@
     "https://www.openstreetmap.org/relation/13843144",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
-   "state": "",
+   "state": "Peleliu",
    "types": [
     "wall",
     "drift"
@@ -11441,6 +11500,7 @@
   },
   {
    "area": "Shelly Beach",
+   "city": "Margate",
    "countryCode": "ZA",
    "details": {
     "access": [
@@ -12295,6 +12355,7 @@
   },
   {
    "area": "Somosomo Strait, Taveuni",
+   "city": "Savusavu",
    "countryCode": "FJ",
    "details": {
     "access": [
@@ -12375,6 +12436,7 @@
   },
   {
    "area": "Sodwana Bay",
+   "city": "Hlalanathi",
    "countryCode": "ZA",
    "details": {
     "access": [
@@ -12417,6 +12479,7 @@
   },
   {
    "area": "Los Roques Archipelago National Park",
+   "city": "Los Roques",
    "countryCode": "VE",
    "details": {
     "access": [
@@ -12483,7 +12546,7 @@
     "https://www.openstreetmap.org/way/208080076",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
-   "state": "",
+   "state": "Federal Dependencies",
    "types": [
     "reef",
     "marine_park"
@@ -12491,6 +12554,7 @@
   },
   {
    "area": "Straits of Tiran",
+   "city": "Sharm el-Sheikh",
    "countryCode": "EG",
    "details": {
     "access": [
@@ -12547,6 +12611,7 @@
   },
   {
    "area": "Byron Bay",
+   "city": "Byron Bay",
    "countryCode": "AU",
    "details": {
     "access": [
@@ -13919,6 +13984,7 @@
   },
   {
    "area": "Grand Cayman",
+   "city": "East End",
    "countryCode": "KY",
    "details": {
     "access": [
@@ -13949,6 +14015,7 @@
   },
   {
    "area": "Fernando de Noronha",
+   "city": "Vila dos Remédios",
    "countryCode": "BR",
    "details": {
     "access": [
@@ -14576,6 +14643,7 @@
   },
   {
    "area": "Barra",
+   "city": "Inhambane",
    "countryCode": "MZ",
    "id": "9867ae9d-4d4e-553b-acf6-6baa644c80b0",
    "latitude": -23.865,
@@ -14925,6 +14993,7 @@
   },
   {
    "area": "Milne Bay",
+   "city": "Alotau",
    "countryCode": "PG",
    "id": "9e066423-df10-5c1b-a72e-02a36206f12b",
    "latitude": -10.25,
@@ -14945,6 +15014,7 @@
   },
   {
    "area": "Hienghène",
+   "city": "Hienghène",
    "countryCode": "NC",
    "details": {
     "access": [
@@ -14985,6 +15055,7 @@
   },
   {
    "area": "Kralendijk",
+   "city": "Kralendijk",
    "countryCode": "BQ",
    "details": {
     "access": [
@@ -15023,13 +15094,14 @@
     "https://www.openstreetmap.org/node/635881808",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
-   "state": "",
+   "state": "Bonaire",
    "types": [
     "wreck"
    ]
   },
   {
    "area": "Fesdhoo, Ari Atoll",
+   "city": "Mahibadhoo",
    "countryCode": "MV",
    "id": "5224ad45-6466-5987-8e19-6b99d612af83",
    "latitude": 4.0069,
@@ -15067,7 +15139,7 @@
     "https://www.openstreetmap.org/way/549367377",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
-   "state": "",
+   "state": "Alif Alif",
    "types": [
     "night",
     "pelagics"
@@ -15075,6 +15147,7 @@
   },
   {
    "area": "Lake Huron",
+   "city": "Alpena",
    "countryCode": "US",
    "details": {
     "access": [
@@ -15121,6 +15194,7 @@
   },
   {
    "area": "San Pedro Bay",
+   "city": "Huntington Beach",
    "countryCode": "US",
    "details": {
     "access": [
@@ -15184,6 +15258,7 @@
   },
   {
    "area": "Whalers Cove, Point Lobos",
+   "city": "Carmel-by-the-Sea",
    "countryCode": "US",
    "details": {
     "access": [
@@ -15241,6 +15316,7 @@
   },
   {
    "area": "Bell Island",
+   "city": "Wabana",
    "countryCode": "CA",
    "details": {
     "access": [
@@ -15292,6 +15368,7 @@
   },
   {
    "area": "Cape Lookout",
+   "city": "Harkers Island",
    "countryCode": "US",
    "details": {
     "access": [
@@ -15348,6 +15425,7 @@
   },
   {
    "area": "Lake Erie",
+   "city": "Port Stanley",
    "countryCode": "CA",
    "details": {
     "access": [
@@ -15394,6 +15472,7 @@
   },
   {
    "area": "Lanai",
+   "city": "Lanai City",
    "countryCode": "US",
    "details": {
     "access": [
@@ -15443,6 +15522,7 @@
   },
   {
    "area": "Port Hardy",
+   "city": "Port Hardy",
    "countryCode": "CA",
    "details": {
     "access": [
@@ -15500,6 +15580,7 @@
   },
   {
    "area": "Straits of Mackinac",
+   "city": "Saint Ignace",
    "countryCode": "US",
    "details": {
     "access": [
@@ -15551,6 +15632,7 @@
   },
   {
    "area": "Bonne Terre",
+   "city": "Bonne Terre",
    "countryCode": "US",
    "details": {
     "access": [
@@ -15602,6 +15684,7 @@
   },
   {
    "area": "Key Largo",
+   "city": "Key Largo",
    "countryCode": "US",
    "details": {
     "access": [
@@ -15649,6 +15732,7 @@
   },
   {
    "area": "Riviera Beach",
+   "city": "Riviera Beach",
    "countryCode": "US",
    "details": {
     "access": [
@@ -15700,6 +15784,7 @@
   },
   {
    "area": "Ginnie Springs",
+   "city": "High Springs",
    "countryCode": "US",
    "details": {
     "access": [
@@ -15751,6 +15836,7 @@
   },
   {
    "area": "Boynton Beach",
+   "city": "Boynton Beach",
    "countryCode": "US",
    "details": {
     "access": [
@@ -15802,6 +15888,7 @@
   },
   {
    "area": "Waikīkī, Oahu",
+   "city": "Waikīkī",
    "countryCode": "US",
    "details": {
     "access": [
@@ -17073,6 +17160,7 @@
   },
   {
    "area": "Easter Island",
+   "city": "Hanga Roa",
    "countryCode": "CL",
    "details": {
     "access": [
@@ -17109,6 +17197,7 @@
   },
   {
    "area": "Cabo Pulmo",
+   "city": "La Ribera",
    "countryCode": "MX",
    "details": {
     "access": [
@@ -17751,6 +17840,7 @@
   },
   {
    "area": "Saba",
+   "city": "The Bottom",
    "countryCode": "BQ",
    "details": {
     "access": [
@@ -18043,7 +18133,7 @@
     "https://www.openstreetmap.org/relation/3690682",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Saba",
    "types": [
     "pinnacle"
    ]
@@ -18091,6 +18181,7 @@
   },
   {
    "area": "Desecheo Island",
+   "city": "Rincón",
    "countryCode": "PR",
    "details": {
     "access": [
@@ -18134,6 +18225,7 @@
   },
   {
    "area": "West Caicos",
+   "city": "Providenciales",
    "countryCode": "TC",
    "details": {
     "access": [
@@ -18362,6 +18454,7 @@
   },
   {
    "area": "Curaçao",
+   "city": "Willemstad",
    "countryCode": "CW",
    "details": {
     "access": [
@@ -18407,6 +18500,7 @@
   },
   {
    "area": "Eleuthera",
+   "city": "Freetown",
    "countryCode": "BS",
    "details": {
     "access": [
@@ -18448,13 +18542,14 @@
     "pelagic:editor/2026-12-14",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "South Eleuthera",
    "types": [
     "pelagics"
    ]
   },
   {
    "area": "St. Croix",
+   "city": "Christiansted",
    "countryCode": "VI",
    "details": {
     "access": [
@@ -18506,6 +18601,7 @@
   },
   {
    "area": "Roatán",
+   "city": "Sandy Bay",
    "countryCode": "HN",
    "details": {
     "access": [
@@ -18547,6 +18643,7 @@
   },
   {
    "area": "St. Eustatius",
+   "city": "Oranjestad",
    "countryCode": "BQ",
    "details": {
     "access": [
@@ -18853,11 +18950,12 @@
     "https://www.openstreetmap.org/relation/3684720",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Sint Eustatius",
    "types": []
   },
   {
    "area": "Bonaire",
+   "city": "Kralendijk",
    "countryCode": "BQ",
    "details": {
     "access": [
@@ -18901,7 +18999,7 @@
     "https://www.padi.com/dive-site/bonaire/margate-bay-2/",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Bonaire",
    "types": []
   },
   {
@@ -18926,6 +19024,7 @@
   },
   {
    "area": "Cancún",
+   "city": "Isla Mujeres",
    "countryCode": "MX",
    "details": {
     "access": [
@@ -18966,6 +19065,7 @@
   },
   {
    "area": "Cozumel",
+   "city": "Cozumel",
    "countryCode": "MX",
    "details": {
     "access": [
@@ -19013,6 +19113,7 @@
   },
   {
    "area": "Isla Contoy",
+   "city": "Isla Mujeres",
    "countryCode": "MX",
    "details": {
     "access": [
@@ -19060,6 +19161,7 @@
   },
   {
    "area": "Riviera Maya",
+   "city": "Puerto Aventuras",
    "countryCode": "MX",
    "details": {
     "access": [
@@ -19106,6 +19208,7 @@
   },
   {
    "area": "Grand Cayman",
+   "city": "West Bay",
    "countryCode": "KY",
    "details": {
     "access": [
@@ -19152,6 +19255,7 @@
   },
   {
    "area": "Bonaire",
+   "city": "Kralendijk",
    "countryCode": "BQ",
    "details": {
     "access": [
@@ -19193,7 +19297,7 @@
     "https://www.openstreetmap.org/way/438308251",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Bonaire",
    "types": [
     "pier"
    ]
@@ -19244,6 +19348,7 @@
   },
   {
    "area": "Salt Island",
+   "city": "Road Town",
    "countryCode": "VG",
    "details": {
     "access": [
@@ -19324,6 +19429,7 @@
   },
   {
    "area": "Grand Bahama",
+   "city": "High Rock",
    "countryCode": "BS",
    "details": {
     "access": [
@@ -19362,13 +19468,14 @@
     "https://www.openstreetmap.org/node/658939634",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "East Grand Bahama",
    "types": [
     "cave"
    ]
   },
   {
    "area": "Grenada",
+   "city": "Saint George's",
    "countryCode": "GD",
    "details": {
     "access": [
@@ -19419,13 +19526,14 @@
     "https://en.wikipedia.org/wiki/Bianca_C",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Saint George",
    "types": [
     "wreck"
    ]
   },
   {
    "area": "New Providence",
+   "city": "Killarney",
    "countryCode": "BS",
    "details": {
     "access": [
@@ -19461,13 +19569,14 @@
     "pelagic:editor/2026-12-14",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "New Providence",
    "types": [
     "wreck"
    ]
   },
   {
    "area": "Barbados",
+   "city": "Holetown",
    "countryCode": "BB",
    "details": {
     "access": [
@@ -19507,13 +19616,14 @@
     "https://www.openstreetmap.org/node/13461568301",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Saint James",
    "types": [
     "wreck"
    ]
   },
   {
    "area": "Puerto del Carmen, Lanzarote",
+   "city": "Puerto del Carmen",
    "countryCode": "ES",
    "details": {
     "access": [
@@ -19592,6 +19702,7 @@
   },
   {
    "area": "Scapa Flow, Orkney",
+   "city": "Stromness",
    "countryCode": "GB",
    "details": {
     "access": [
@@ -20790,6 +20901,7 @@
   },
   {
    "area": "Vis",
+   "city": "Vis",
    "countryCode": "HR",
    "details": {
     "access": [
@@ -20836,6 +20948,7 @@
   },
   {
    "area": "Andenes",
+   "city": "Andenes",
    "countryCode": "NO",
    "details": {
     "access": [
@@ -20885,6 +20998,7 @@
   },
   {
    "area": "Orda",
+   "city": "Orda",
    "countryCode": "RU",
    "details": {
     "access": [
@@ -20925,6 +21039,7 @@
   },
   {
    "area": "Limassol",
+   "city": "Limassol",
    "countryCode": "CY",
    "details": {
     "access": [
@@ -20958,13 +21073,14 @@
     "https://en.wikipedia.org/wiki/Constandis_(wreck)",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Limassol",
    "types": [
     "wreck"
    ]
   },
   {
    "area": "Simon's Town",
+   "city": "Simon's Town",
    "countryCode": "ZA",
    "details": {
     "access": [
@@ -21007,6 +21123,7 @@
   },
   {
    "area": "Tenerife",
+   "city": "Santa Úrsula",
    "countryCode": "ES",
    "details": {
     "access": [
@@ -21052,6 +21169,7 @@
   },
   {
    "area": "Cornwall",
+   "city": "Marazion",
    "countryCode": "GB",
    "details": {
     "commonlySeen": [
@@ -21139,6 +21257,7 @@
   },
   {
    "area": "Malin Head",
+   "city": "Buncrana",
    "countryCode": "IE",
    "details": {
     "access": [
@@ -21186,6 +21305,7 @@
   },
   {
    "area": "Dubník",
+   "city": "Strekov",
    "countryCode": "SK",
    "details": {
     "access": [
@@ -21227,13 +21347,14 @@
     "https://en.wikipedia.org/wiki/Dubn%C3%ADk",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Nitra",
    "types": [
     "fresh_water"
    ]
   },
   {
    "area": "Tasiilaq",
+   "city": "Tasiilaq",
    "countryCode": "GL",
    "details": {
     "access": [
@@ -21273,7 +21394,7 @@
     "https://en.wikipedia.org/wiki/Tasiilaq",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Sermersooq",
    "types": []
   },
   {
@@ -21358,6 +21479,7 @@
   },
   {
    "area": "Abu Nuhas, Gulf of Suez",
+   "city": "El Gouna",
    "countryCode": "EG",
    "details": {
     "access": [
@@ -21394,13 +21516,14 @@
     "https://www.openstreetmap.org/node/663869809",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Red Sea",
    "types": [
     "wreck"
    ]
   },
   {
    "area": "Wild Coast",
+   "city": "Port Saint John’s",
    "countryCode": "ZA",
    "details": {
     "access": [
@@ -21456,6 +21579,7 @@
   },
   {
    "area": "Portofino",
+   "city": "Portofino",
    "countryCode": "IT",
    "details": {
     "access": [
@@ -21508,6 +21632,7 @@
   },
   {
    "area": "Lembeh Strait",
+   "city": "Bitung",
    "countryCode": "ID",
    "details": {
     "access": [
@@ -21560,6 +21685,7 @@
   },
   {
    "area": "Vava'u",
+   "city": "Neiafu",
    "countryCode": "TO",
    "details": {
     "access": [
@@ -21598,13 +21724,14 @@
     "https://en.wikipedia.org/wiki/Vava'u",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Vavaʻu",
    "types": [
     "pelagics"
    ]
   },
   {
    "area": "Tulagi",
+   "city": "Tulagi",
    "countryCode": "SB",
    "details": {
     "access": [
@@ -21652,6 +21779,7 @@
   },
   {
    "area": "Spencer Gulf",
+   "city": "Port Lincoln",
    "countryCode": "AU",
    "details": {
     "access": [
@@ -21776,6 +21904,7 @@
   },
   {
    "area": "Kimbe Bay",
+   "city": "Kimbe",
    "countryCode": "PG",
    "id": "65848a89-c639-5d43-a50f-cae20136188c",
    "latitude": -5.1667,
@@ -21794,6 +21923,7 @@
   },
   {
    "area": "Ari Atoll",
+   "city": "Mahibadhoo",
    "countryCode": "MV",
    "details": {
     "access": [
@@ -21843,11 +21973,12 @@
     "https://www.openstreetmap.org/node/7156015485",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Alif Dhaal",
    "types": []
   },
   {
    "area": "Baa Atoll",
+   "city": "Eydhafushi",
    "countryCode": "MV",
    "id": "d3dd69f2-45bd-57c9-b0d7-d026fdfbcc56",
    "latitude": 5.204333,
@@ -21861,11 +21992,12 @@
     "pelagic:editor/2026-12-24",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Baa",
    "types": []
   },
   {
    "area": "Similan Islands",
+   "city": "Ban Khao Lak",
    "countryCode": "TH",
    "details": {
     "access": [
@@ -26059,6 +26191,7 @@
   },
   {
    "area": "Komodo National Park",
+   "city": "Komodo",
    "countryCode": "ID",
    "details": {
     "access": [
@@ -26110,6 +26243,7 @@
   },
   {
    "area": "Raja Ampat",
+   "city": "Saonek",
    "countryCode": "ID",
    "details": {
     "access": [
@@ -26150,6 +26284,7 @@
   },
   {
    "area": "Beqa Lagoon",
+   "city": "Navua",
    "countryCode": "FJ",
    "details": {
     "access": [
@@ -26188,11 +26323,12 @@
     "pelagic:editor/2026-12-24",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Central",
    "types": []
   },
   {
    "area": "Dauin",
+   "city": "Dauin",
    "countryCode": "PH",
    "details": {
     "access": [
@@ -26260,6 +26396,7 @@
   },
   {
    "area": "Poor Knights Islands",
+   "city": "Ngunguru",
    "countryCode": "NZ",
    "details": {
     "access": [
@@ -26656,11 +26793,12 @@
     "https://www.openstreetmap.org/relation/15464884",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Northland",
    "types": []
   },
   {
    "area": "Koror",
+   "city": "Koror",
    "countryCode": "PW",
    "details": {
     "access": [
@@ -26700,7 +26838,7 @@
     "https://www.openstreetmap.org/node/4031041873",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
-   "state": "",
+   "state": "Koror",
    "types": [
     "cave"
    ]
@@ -26908,6 +27046,7 @@
   },
   {
    "area": "Raja Ampat",
+   "city": "Waisai",
    "countryCode": "ID",
    "id": "c3d555b7-0862-5760-9a65-28cd0db2bbf9",
    "latitude": -0.2333,
@@ -26926,6 +27065,7 @@
   },
   {
    "area": "Moorea",
+   "city": "Papetoai",
    "countryCode": "PF",
    "details": {
     "access": [
@@ -26966,6 +27106,7 @@
   },
   {
    "area": "Milne Bay",
+   "city": "Alotau",
    "countryCode": "PG",
    "details": {
     "access": [
@@ -27106,6 +27247,7 @@
   },
   {
    "area": "Tulum",
+   "city": "Tulum",
    "countryCode": "MX",
    "details": {
     "access": [
@@ -27191,6 +27333,7 @@
   },
   {
    "area": "Fiordland National Park",
+   "city": "Te Anau",
    "countryCode": "NZ",
    "details": {
     "commonlySeen": [
@@ -27260,6 +27403,7 @@
   },
   {
    "area": "Bonaire",
+   "city": "Kralendijk",
    "countryCode": "BQ",
    "details": {
     "access": [
@@ -27292,13 +27436,14 @@
     "https://en.wikipedia.org/wiki/Bonaire_National_Marine_Park",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
    ],
-   "state": "",
+   "state": "Bonaire",
    "types": [
     "marine_park"
    ]
   },
   {
    "area": "Vancouver Island",
+   "city": "Ucluelet",
    "countryCode": "CA",
    "details": {
     "commonlySeen": [
@@ -27334,6 +27479,7 @@
   },
   {
    "area": "Grand Bahama",
+   "city": "West End",
    "countryCode": "BS",
    "details": {
     "access": [
@@ -27389,13 +27535,14 @@
     "https://padi.com/dive-site/bahamas/tiger-beach",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
    ],
-   "state": "",
+   "state": "West Grand Bahama",
    "types": [
     "pelagics"
    ]
   },
   {
    "area": "Ari Atoll",
+   "city": "Mahibadhoo",
    "countryCode": "MV",
    "details": {
     "access": [
@@ -27447,11 +27594,12 @@
     "https://www.openstreetmap.org/node/8584302416",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
    ],
-   "state": "",
+   "state": "Alif Dhaal",
    "types": []
   },
   {
    "area": "Key Largo",
+   "city": "Key Largo",
    "countryCode": "US",
    "details": {
     "access": [

@@ -11,6 +11,8 @@ struct DiveSiteDetailView: View {
     @Environment(\.dateTimePreferences) private var dateTime
     @State private var dives: [DiveLog]?
     @State private var loadError: String?
+    @State private var newPlan: DivePlan?
+    @State private var openedPlan: PlanLink?
 
     var body: some View {
         ScrollView {
@@ -23,6 +25,8 @@ struct DiveSiteDetailView: View {
                         }
                     }
                 }
+                DivabilityCard(coordinate: site.coordinate, water: site.water, countryCode: site.countryCode)
+                planButton
                 SiteDetailsCards(details: site.details)
                 Card(title: "Place", systemImage: "mappin.and.ellipse") {
                     CardRow("Area", site.area == site.name ? nil : site.area)
@@ -44,6 +48,21 @@ struct DiveSiteDetailView: View {
         .navigationTitle(site.name)
         .navigationBarTitleDisplayMode(.inline)
         .task(id: env.dives.revision) { reload() }
+        .planEditor($newPlan) { openedPlan = .plan($0) }
+        .navigationDestination(item: $openedPlan) { $0.destination }
+    }
+
+    @ViewBuilder
+    private var planButton: some View {
+        if env.entitlements.access(to: .divePlanning).canEdit {
+            Button { newPlan = env.newPlan(at: site.location(), water: site.water) } label: {
+                Label("Plan a Dive Here", systemImage: "calendar.badge.plus").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+        } else {
+            ProBadge(text: String(localized: "Planning dives is part of \(Brand.proName)."))
+        }
     }
 
     private var header: some View {
