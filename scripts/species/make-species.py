@@ -203,6 +203,11 @@ def main():
             'photos': photos, 'needsPhoto': s['needsPhoto'], 'range': ranges(s['grid'], LAND),
         })
         print(sid, s['commonName'], {k: len(v) for k, v in species[-1]['range'].items()})
+        # Every species needs a range on land-clipped water; one whose
+        # reports all fall inland (freshwater) has none, so it is left out.
+        if not any(species[-1]['range'].values()):
+            print('skip, no sea range:', s['scientificName'])
+            species.pop()
     by_name = {s['scientificName']: s['id'] for s in species}
     areas = []
     for a in src['areas']:

@@ -37,12 +37,9 @@ public enum LikelySpecies {
     static func order(_ a: SpeciesSiteList.Entry, _ b: SpeciesSiteList.Entry) -> Bool {
         let ra = rank(a.likelihood), rb = rank(b.likelihood)
         if ra != rb { return ra < rb }
-        if a.monthCount != b.monthCount { return a.monthCount > b.monthCount }
-        if a.yearCount != b.yearCount { return a.yearCount > b.yearCount }
-        // Species with an English name before Latin-only ones.
-        let la = a.profile.commonName == a.profile.scientificName, lb = b.profile.commonName == b.profile.scientificName
-        if la != lb { return lb }
-        return a.profile.commonName < b.profile.commonName
+        // The same order as each group's own list, so a group cut to its
+        // top few still holds every species this list would show.
+        return SpeciesSiteList.Entry.reportOrder(a, b)
     }
 
     private static func rank(_ l: Likelihood) -> Int {

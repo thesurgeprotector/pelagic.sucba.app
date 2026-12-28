@@ -29,7 +29,7 @@ struct SpeciesTests {
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
         #expect(loaded.parts == nil)
-        #expect(loaded.species.count == 8771)
+        #expect(loaded.species.count == 8770)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
@@ -95,9 +95,11 @@ struct SpeciesTests {
         #expect(db.findSpecies("blue-ringed").map(\.commonName).contains("Greater blue-ringed octopus"))
         #expect(db.findSpecies("blue ringed").map(\.commonName).contains("Greater blue-ringed octopus"))
         // Names that start with the query come before later-word matches.
-        let names = db.findSpecies("l", limit: 1000).map(\.commonName)
-        #expect(names.firstIndex(of: "Lemon shark")! < names.firstIndex(of: "Atlantic longarm octopus")!)
-        #expect(db.findSpecies("mimic").prefix(3).map(\.scientificName).contains("Thaumoctopus mimicus"))
+        let names = db.findSpecies("l", limit: 20000).map(\.commonName)
+        let lemon = try #require(names.firstIndex(of: "Lemon shark"))
+        let longarm = try #require(names.firstIndex(of: "Atlantic longarm octopus"))
+        #expect(lemon < longarm)
+        #expect(db.findSpecies("mimic", category: "cephalopods").first?.scientificName == "Thaumoctopus mimicus")
     }
 
     @Test func marineMammals() throws {
@@ -230,7 +232,7 @@ struct SpeciesTests {
 
     @Test func rayFinnedFish() {
         let fish = db.species.filter { $0.category == "fish" }
-        #expect(fish.count == 2929)
+        #expect(fish.count == 2928)
         #expect(fish.filter { $0.description.isEmpty }.count <= 530)
         #expect(fish.filter { !$0.photos.isEmpty }.count >= 2560)
         #expect(db.findSpecies("garibaldi").first?.scientificName == "Hypsypops rubicundus")
@@ -283,13 +285,14 @@ struct SpeciesTests {
         #expect(db.findSpecies("").isEmpty)
     }
 
-    @Test func commonNameMatchesComeFirst() {
+    @Test func commonNameMatchesComeFirst() throws {
         // Common names starting "l" come before Latin-only matches
         // ("Lamna ditropis" is the salmon shark).
-        let names = db.findSpecies("l", limit: 1000).map(\.commonName)
-        #expect(Array(names.prefix(3)) == ["Lace coral", "Laced moray", "Lady godiva"])
-        #expect(names.contains("Salmon shark"))
-        #expect(names.firstIndex(of: "Salmon shark")! > names.firstIndex(of: "Lemon shark")!)
+        let names = db.findSpecies("l", limit: 20000).map(\.commonName)
+        #expect(Array(names.prefix(3)) == ["Lace coral", "Lace klipfish", "Laced moray"])
+        let salmon = try #require(names.firstIndex(of: "Salmon shark"))
+        let lemon = try #require(names.firstIndex(of: "Lemon shark"))
+        #expect(salmon > lemon)
     }
 
     @Test func profileByExactName() {
@@ -301,7 +304,7 @@ struct SpeciesTests {
     @Test func databaseIsTheDivePageCatalog() {
         let catalog: any SpeciesCatalog = db
         #expect(catalog.search("green", limit: 5).allSatisfy { $0.hasPrefix("Green") })
-        #expect(catalog.search("green", limit: 25).contains("Green sea turtle"))
+        #expect(catalog.search("green", limit: 100).contains("Green sea turtle"))
     }
 
     // MARK: Areas

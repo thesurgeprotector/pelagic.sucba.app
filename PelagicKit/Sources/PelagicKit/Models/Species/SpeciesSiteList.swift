@@ -104,9 +104,7 @@ public struct SpeciesSiteList: Sendable, Equatable {
             // Serge (2026-12-15): Likely always first, then Possible, then
             // Unlikely; most reports first within each.
             if a.likelihood != b.likelihood { return a.likelihood.order < b.likelihood.order }
-            if a.count != b.count { return a.count > b.count }
-            if a.yearCount != b.yearCount { return a.yearCount > b.yearCount }
-            return a.profile.commonName < b.profile.commonName
+            return Entry.reportOrder(a, b)
         }
         if entries.isEmpty { chosen = .range }
         if entries.count < limit {
@@ -117,10 +115,7 @@ public struct SpeciesSiteList: Sendable, Equatable {
                     guard let level = profile.range.level(near: point) else { return nil }
                     return Entry(profile: profile, count: 0, monthCount: 0, yearCount: 0, likelihood: level == .rare ? .unlikely : .possible, rangeLevel: level)
                 }
-                .sorted { a, b in
-                    let ra = a.rangeLevel.map(SpeciesRange.rank) ?? -1, rb = b.rangeLevel.map(SpeciesRange.rank) ?? -1
-                    return ra != rb ? ra > rb : a.profile.commonName < b.profile.commonName
-                }
+                .sorted(by: Entry.reportOrder)
             entries += inRange
             // Range-only species are never Likely; keep them after reported
             // species of the same or a stronger label.
@@ -199,5 +194,23 @@ extension DiveLog {
         var calendar = Calendar(identifier: .gregorian)
         if let id = timeZoneIdentifier, let zone = TimeZone(identifier: id) { calendar.timeZone = zone }
         return calendar.component(.month, from: startTime)
+    }
+}
+
+extension SpeciesSiteList.Entry {
+    /// The order within one likelihood label, shared by a group's site list
+    /// and the mixed likely-species list so that cutting each group to its
+    /// top few never changes which species the mixed list shows: most
+    /// reports, then most reports all year, then the strongest range, then
+    /// English names before Latin-only ones, then by name and id.
+    static func reportOrder(_ a: Self, _ b: Self) -> Bool {
+        if a.count != b.count { return a.count > b.count }
+        if a.yearCount != b.yearCount { return a.yearCount > b.yearCount }
+        let ra = a.rangeLevel.map(SpeciesRange.rank) ?? -1, rb = b.rangeLevel.map(SpeciesRange.rank) ?? -1
+        if a.count == 0, ra != rb { return ra > rb }
+        let la = a.profile.commonName == a.profile.scientificName, lb = b.profile.commonName == b.profile.scientificName
+        if la != lb { return lb }
+        if a.profile.commonName != b.profile.commonName { return a.profile.commonName < b.profile.commonName }
+        return a.id < b.id
     }
 }
