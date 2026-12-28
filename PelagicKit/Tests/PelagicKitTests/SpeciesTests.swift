@@ -29,7 +29,7 @@ struct SpeciesTests {
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
         #expect(loaded.parts == nil)
-        #expect(loaded.species.count == 5842)
+        #expect(loaded.species.count == 8771)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
@@ -60,7 +60,7 @@ struct SpeciesTests {
             // article or no IUCN status under their current name yet: they
             // show none rather than a guess. Sharks and turtles have both.
             // Jellyfish are rarely assessed by the IUCN, so most have no status.
-            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans", "echinoderms", "corals", "sponges", "algae"].contains(profile.category) {
+            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans", "echinoderms", "corals", "sponges", "algae", "fish"].contains(profile.category) {
                 #expect(profile.iucn != nil)
                 #expect(!profile.description.isEmpty)
             }
@@ -226,6 +226,24 @@ struct SpeciesTests {
         #expect(db.findSpecies("kelp").first?.category == "algae")
         #expect(db.findSpecies("manatee").last?.commonName == "Manatee grass")
         #expect(db.category(id: "algae")?.systemImage == "SpeciesKelp")
+    }
+
+    @Test func rayFinnedFish() {
+        let fish = db.species.filter { $0.category == "fish" }
+        #expect(fish.count == 2929)
+        #expect(fish.filter { $0.description.isEmpty }.count <= 530)
+        #expect(fish.filter { !$0.photos.isEmpty }.count >= 2560)
+        #expect(db.findSpecies("garibaldi").first?.scientificName == "Hypsypops rubicundus")
+        #expect(db.findSpecies("great barracuda").first?.scientificName == "Sphyraena barracuda")
+        #expect(db.findSpecies("mandarinfish").first?.scientificName == "Synchiropus splendidus")
+        // Well-known names that differ from the listed one are other names.
+        #expect(db.findSpecies("ocean sunfish").first?.scientificName == "Mola mola")
+        #expect(db.findSpecies("humphead wrasse").first?.scientificName == "Cheilinus undulatus")
+        #expect(db.findSpecies("clownfish").map(\.scientificName).contains("Amphiprion ocellaris"))
+        #expect(db.findSpecies("red sea anemonefish").first?.commonName == "Red Sea anemonefish")
+        #expect(db.findSpecies("grouper").count >= 20)
+        // Fish split into parts under GitHub's file size limit.
+        #expect(db.category(id: "fish")?.systemImage == "fish")
     }
 
     @Test func raysAtDiveSites() throws {
