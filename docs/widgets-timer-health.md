@@ -18,7 +18,10 @@ The 4 m and 5 minute lines for that last rule are the app's own choice.
   starts within 2 minutes and 1 m of the other (`ImportDeduplication`).
 - Nothing is written to Health. Debug builds can add two made-up dives to the
   simulator's Health from the import screen.
-- Not yet tried with dives from a real Apple Watch.
+- No dive starts ticked, and only ticked dives are imported (`ImportSelection`).
+  Every likely dive used to start ticked, so tapping the one dive you wanted
+  unticked it and imported the rest. Select All leaves out possible snorkels.
+- Tried with real Apple Watch dives on 2026-12-24: the import reads them.
 
 ## Widgets
 

@@ -46,11 +46,13 @@ struct MeasureField: View {
 struct MinutesField: View {
     let title: LocalizedStringKey
     @Binding var seconds: TimeInterval?
+    /// Shown while empty, such as a time that will be worked out.
+    var placeholder: String? = nil
 
     var body: some View {
         LabeledContent(title) {
             HStack(spacing: 4) {
-                TextField("–", value: minutes, format: .number.precision(.fractionLength(0)))
+                TextField(placeholder ?? "–", value: minutes, format: .number.precision(.fractionLength(0)))
                     .keyboardType(.numberPad)
                     .multilineTextAlignment(.trailing)
                 Text("min").foregroundStyle(.secondary)

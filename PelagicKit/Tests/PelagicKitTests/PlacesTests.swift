@@ -119,6 +119,36 @@ struct PlaceAutofillTests {
         #expect(location.stateOrRegion == nil)
     }
 
+    // MARK: Choosing a site
+
+    @Test func aChosenSiteFillsOnlyItsBlanks() {
+        let place = GeocodedPlace(countryCode: "US", stateOrRegion: "FL", city: "Key Largo", area: "Sample Bay (placeholder)")
+        var blank = DiveLocation(siteName: "Sample Reef (placeholder)")
+        PlaceAutofill.fillBlanks(of: &blank, from: nil, pin: place, locale: english)
+        #expect(blank.country == "United States" && blank.countryCode == "US")
+        #expect(blank.stateOrRegion == "Florida" && blank.city == "Key Largo" && blank.region == "Sample Bay (placeholder)")
+
+        var full = DiveLocation(country: "United States", stateOrRegion: "Hawaii", city: "Hilo", region: "Sample Point (placeholder)", countryCode: "US")
+        let before = full
+        PlaceAutofill.fillBlanks(of: &full, from: nil, pin: place, locale: english)
+        #expect(full == before)
+    }
+
+    @Test func theRegistryComesBeforeThePin() {
+        let registry = DiveLocation(country: "United States", stateOrRegion: "Florida", city: "Islamorada", region: "Sample Reef Tract (placeholder)", countryCode: "US")
+        var location = DiveLocation(siteName: "Sample Reef (placeholder)", country: "USA") // typed by hand long ago
+        PlaceAutofill.fillBlanks(of: &location, from: registry, pin: nil, locale: english)
+        #expect(location.city == "Islamorada" && location.stateOrRegion == "Florida" && location.region == "Sample Reef Tract (placeholder)")
+        PlaceAutofill.fillBlanks(of: &location, from: registry, pin: GeocodedPlace(countryCode: "US", city: "Key Largo"), locale: english)
+        #expect(location.city == "Islamorada")
+    }
+
+    @Test func aPinInAnotherCountryFillsNoStateOrCity() {
+        var location = DiveLocation(country: "Mexico", countryCode: "MX")
+        PlaceAutofill.fillBlanks(of: &location, from: nil, pin: GeocodedPlace(countryCode: "US", stateOrRegion: "Texas", city: "Brownsville"), locale: english)
+        #expect(location.stateOrRegion == nil && location.city == nil && location.country == "Mexico")
+    }
+
     @Test func typedPlaceMovesOnlyAnAutomaticPin() {
         var location = DiveLocation()
         var autofill = PlaceAutofill()

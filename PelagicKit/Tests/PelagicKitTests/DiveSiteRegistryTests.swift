@@ -47,21 +47,29 @@ struct DiveSiteRegistryTests {
         #expect(caribsea.sources.first == "https://www.monitor.noaa.gov/shipwrecks/caribsea.html")
         #expect(PinSource(url: "https://www.padi.com/dive-site/mexico/punta-sur/") == .published)
         #expect(PinSource(url: "http://example.com/") == nil)
-        // Deacon's Reef: dived from Lauadi village, no published spot.
-        let deacons = try #require(registry.sites.first { $0.name == "Deacon's Reef" })
-        #expect(deacons.pin == .nearby && deacons.pinSource == .openStreetMap)
-        #expect(abs(deacons.latitude - -10.2612) < 0.001 && abs(deacons.longitude - 150.6979) < 0.001)
+        // Darwin Island: OpenStreetMap maps the island, not the dive spot off it.
+        let darwin = try #require(registry.sites.first { $0.name == "Darwin Island" })
+        #expect(darwin.pin == .nearby && darwin.pinSource == .openStreetMap)
+        #expect(abs(darwin.latitude - 1.6779) < 0.001 && abs(darwin.longitude - -92.0037) < 0.001)
+        // Split Rock: the team's general location for a spot that isn't public.
+        let splitRock = try #require(registry.sites.first { $0.name == "Split Rock" })
+        #expect(splitRock.pin == .area && splitRock.pinSource == .editor)
     }
 
     @Test func pinsComeFromOpenStreetMapWikipediaOrWikidata() throws {
         #expect(registry.sites.allSatisfy { $0.pinSource != nil })
-        #expect(registry.sites.filter { $0.pinSource == .openStreetMap }.count == 86)
+        #expect(registry.sites.filter { $0.pinSource == .openStreetMap }.count == 83)
         let eureka = try #require(registry.sites.first { $0.name == "Eureka Oil Platform" })
         #expect(eureka.pinSource == .openStreetMap && eureka.pin == .site)
         #expect(eureka.sources.first == "https://www.openstreetmap.org/node/369170149")
         #expect(abs(eureka.latitude - 33.5639) < 0.001 && abs(eureka.longitude - -118.1184) < 0.001)
         let thistlegorm = try #require(registry.sites.first { $0.name == "SS Thistlegorm" })
         #expect(thistlegorm.pinSource == .openStreetMap && thistlegorm.pin == .site)
+    }
+
+    @Test func locationDisclaimerSaysPinsAreReferenceOnly() {
+        let text = PinSource.locationDisclaimer
+        #expect(text.contains("reference only") && text.contains("approximate") && text.contains("local dive operator"))
     }
 
     @Test func editorPinsAreRecognised() throws {
@@ -147,13 +155,27 @@ struct DiveSiteRegistryTests {
         #expect(location.countryCode == "AU")
         #expect(location.stateOrRegion == "Queensland")
         #expect(location.region == "Cape Bowling Green")
+        #expect(location.city == "Ayr")
         #expect(location.operatorName.isEmpty)
         #expect(registry.site(for: location) == site)
     }
 
+    /// Nearest towns from GeoNames; atolls and whole regions have none.
+    @Test func mostSitesHaveATown() throws {
+        #expect(registry.sites.filter { $0.city != nil }.count >= 145)
+        #expect(try #require(registry.sites.first { $0.name == "Bikini Atoll" }).city == nil)
+        let site = try #require(registry.sites.first { $0.name == "Spiegel Grove" })
+        #expect(site.city == "Key Largo")
+        #expect(try JSONDecoder().decode(RegistrySite.self, from: JSONEncoder().encode(site)) == site)
+        // A state is always one the state picker offers.
+        for site in registry.sites where !site.state.isEmpty && !Subdivisions.list(for: site.countryCode).isEmpty && ["MV", "PW", "BQ", "CY", "BS"].contains(site.countryCode) {
+            #expect(Subdivisions.match(site.state, in: site.countryCode) != nil, "\(site.name): \(site.state)")
+        }
+    }
+
     @Test func areaThatRepeatsTheNameIsLeftOut() throws {
         let site = try #require(registry.searchSites("bikini atoll", locale: english).first { $0.name == "Bikini Atoll" })
-        #expect(site.placeDescription(locale: english) == "Marshall Islands")
+        #expect(site.placeDescription(locale: english) == "Ralik Chain, Marshall Islands")
         #expect(site.location(locale: english).region.isEmpty)
     }
 

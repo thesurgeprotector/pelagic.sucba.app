@@ -306,6 +306,8 @@ Apple-only APIs stay in thin app-side adapters.
 - Tests use typed-out text from real log pages (Serge can supply photos).
 
 ### 6. Divability score and marine warnings
+Built: see `docs/divability-and-planning.md`.
+
 - `Conditions/Divability`: a 0-100 score from waves, swell period, wind,
   current, rain and visibility hints, using the Open-Meteo marine and weather
   forecasts we already call (`ConditionsProvider`). The bands are the app's own
@@ -316,11 +318,17 @@ Apple-only APIs stay in thin app-side adapters.
   launch (see docs/conditions.md).
 
 ### 7. Dive planning
+Built: see `docs/divability-and-planning.md`.
+
 - Plan a dive at a registry or own site on a date: divability by day, tide and
   slack windows, sun and moon, water temperature, likely species, the default
   gear kit as a checklist, and a gas plan from the diver's own SAC history.
 - A planned dive turns into a pre-filled draft log afterwards.
-- No decompression or no-stop planning: that is left to dive computers.
+- No-stop planning for air and nitrox (Serge, 2026-12-25, replacing the earlier
+  rule against it): Bühlmann ZH-L16C, his choice of model. Dive time worked out
+  from max and average depth, no-stop limits, ppO2, surface intervals, several
+  dives per plan, and a max time chart in 1 m or 5 ft steps.
+- Still not planned: decompression stops, helium, rebreathers, altitude.
 
 ### 8. Bluetooth download (v2)
 - Plan and per-brand status: docs/dive-computer-support.md.

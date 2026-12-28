@@ -58,6 +58,9 @@ public extension UnitPreferences {
     func displayVolume(_ liters: Double) -> Double {
         volume == .liters ? liters : UnitConversion.cubicFeet(fromLiters: liters)
     }
+    func storedVolume(_ display: Double) -> Double {
+        volume == .liters ? display : UnitConversion.liters(fromCubicFeet: display)
+    }
 
     /// Starting units from the device region: imperial for regions that
     /// use US customary units, metric everywhere else.

@@ -144,12 +144,15 @@ public struct GeocodedPlace: Sendable, Equatable {
     public var country: String?
     public var stateOrRegion: String?
     public var city: String?
+    /// An island, bay, park or neighborhood.
+    public var area: String?
 
-    public init(countryCode: String? = nil, country: String? = nil, stateOrRegion: String? = nil, city: String? = nil) {
+    public init(countryCode: String? = nil, country: String? = nil, stateOrRegion: String? = nil, city: String? = nil, area: String? = nil) {
         self.countryCode = countryCode
         self.country = country
         self.stateOrRegion = stateOrRegion
         self.city = city
+        self.area = area
     }
 }
 
@@ -224,6 +227,39 @@ public struct PlaceAutofill: Sendable, Equatable {
             location.stateOrRegion = name
             filledState = name
         }
+    }
+
+    /// After choosing a dive site: fills the country, state, city and area the
+    /// site leaves blank, first from the registry's own entry (a site logged
+    /// before may lack them), then from what is at its pin. Never changes
+    /// what is there, and leaves state and city alone in another country.
+    public static func fillBlanks(of location: inout DiveLocation, from registry: DiveLocation?, pin place: GeocodedPlace?, locale: Locale = .current) {
+        func text(_ value: String?) -> String? {
+            let trimmed = (value ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? nil : trimmed
+        }
+        let country = place.flatMap { place in
+            place.countryCode.flatMap { code in Countries.name(for: code, locale: locale).map { Country(code: code.uppercased(), name: $0) } }
+                ?? place.country.flatMap { Countries.match($0, locale: locale) }
+        }
+        let known = registry?.resolvedCountry(locale: locale) ?? country
+        if text(location.country) == nil, let known {
+            location.country = known.name
+            location.countryCode = known.code
+        }
+        let code = location.resolvedCountry(locale: locale)?.code
+        if let registry, registry.resolvedCountry(locale: locale)?.code == code {
+            if text(location.stateOrRegion) == nil { location.stateOrRegion = text(registry.stateOrRegion) }
+            if text(location.city) == nil { location.city = text(registry.city) }
+            if text(location.region) == nil { location.region = registry.region }
+        }
+        if let place, let country, country.code == code {
+            if text(location.stateOrRegion) == nil, let state = text(place.stateOrRegion) {
+                location.stateOrRegion = Subdivisions.match(state, in: country.code)?.name ?? state
+            }
+            if text(location.city) == nil { location.city = text(place.city) }
+        }
+        if text(location.region) == nil, let area = text(place?.area), area != text(location.siteName) { location.region = area }
     }
 
     private func isBlank(_ text: String?) -> Bool {

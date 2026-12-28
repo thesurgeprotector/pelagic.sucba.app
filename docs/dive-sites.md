@@ -57,6 +57,10 @@ Only `site` pins are drawn as a pin. `nearby` and `area` sites are drawn as a sh
 
 Not changed in this pass: whole regions (Raja Ampat, Galápagos, Ross Sea, Tubbataha…) and sites OpenStreetMap has no object for, which keep their Wikipedia pin. Rejected matches: a "Purple Rock" for Hin Muang (wrong place), a different spring for Devil's Eye, land points for Punta Sur, park boundaries for Protea Banks and Aliwal Shoal, and a fjord 50 km from Tasiilaq. A better pin needs a source: replace `latitude`, `longitude`, `pin_source` and set `pin` to `site`.
 
+## Nearest town and state (2026-12-25)
+
+Choosing a site fills in its whole place (Serge, 2026-12-25). `nearest-towns.py` writes `towns.json`: the nearest town in the same country within 70 km, from GeoNames (geonames.org, CC BY 4.0, credited on the site list), and the state where `sites.csv` has none. Picks checked by hand are in `TOWN_FIXES` and `STATE_FIXES`. 148 of 195 sites have a town; atolls, open sea and entries that stand for a region have none, and some places have no states. A new site without an entry in `towns.json` gets no town: run the script again. Column `dive_sites.city`, migration `20261225030000_dive_site_towns.sql`. For anything still blank, including divers' own sites, the app asks Apple's map service about the pin when there is a signal.
+
 ## Divers' sites and public submissions (2026-12-12)
 
 Serge's ask: when a diver adds a dive site, a toggle lets them submit it to the public list; the team reviews it before it is published; the page credits them by name or as "a <app> user", their choice.

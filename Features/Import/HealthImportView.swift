@@ -84,7 +84,7 @@ struct HealthImportView: View {
             ContentUnavailableView {
                 Label(count == 1 ? "Imported 1 dive" : "Imported \(count) dives", systemImage: "checkmark.circle")
             } description: {
-                Text("They're in your logbook now. Open one to add the site, gear and photos.")
+                Text(count == 1 ? "It's in your logbook now. Open it to add the site, gear and photos." : "They're in your logbook now. Open one to add the site, gear and photos.")
             } actions: {
                 Button("Done") { dismiss() }.buttonStyle(.borderedProminent)
             }
@@ -120,14 +120,14 @@ private struct HealthReview: View {
     let duplicates: Int
     let units: UnitPreferences
     let save: ([DiveLog]) -> Void
-    @State private var chosen: Set<UUID>
+    @State private var selection: ImportSelection
 
     init(found: [HealthDive], duplicates: Int, units: UnitPreferences, save: @escaping ([DiveLog]) -> Void) {
         self.found = found
         self.duplicates = duplicates
         self.units = units
         self.save = save
-        _chosen = State(initialValue: Set(found.filter(\.isSuggested).map(\.id)))
+        _selection = State(initialValue: ImportSelection(offered: found.map(\.id), suggested: Set(found.filter(\.isSuggested).map(\.id))))
     }
 
     private var dives: [HealthDive] { found.filter(\.isSuggested) }
@@ -143,7 +143,19 @@ private struct HealthReview: View {
                 }
             }
             if !dives.isEmpty {
-                Section("New dives") { rows(dives) }
+                Section {
+                    rows(dives)
+                } header: {
+                    HStack {
+                        Text("New dives")
+                        Spacer()
+                        Button(selection.hasAllSuggested ? "Deselect All" : "Select All") { selection.toggleAllSuggested() }
+                            .font(.subheadline)
+                            .textCase(nil)
+                    }
+                } footer: {
+                    Text("Only the dives you tick are imported.")
+                }
             }
             if !unsure.isEmpty {
                 Section {
@@ -157,13 +169,13 @@ private struct HealthReview: View {
         }
         .safeAreaInset(edge: .bottom) {
             Button {
-                save(found.filter { chosen.contains($0.id) }.map(\.log))
+                save(found.filter { selection.contains($0.id) }.map(\.log))
             } label: {
                 Text(title).frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            .disabled(chosen.isEmpty)
+            .disabled(selection.chosen.isEmpty)
             .padding()
             .background(.bar)
         }
@@ -171,14 +183,18 @@ private struct HealthReview: View {
 
     private var title: String {
         if found.isEmpty { return String(localized: "Nothing new to import") }
-        return chosen.count == 1 ? String(localized: "Import 1 Dive") : String(localized: "Import \(chosen.count) Dives")
+        switch selection.chosen.count {
+        case 0: return String(localized: "Tick the dives to import")
+        case 1: return String(localized: "Import 1 Dive")
+        case let count: return String(localized: "Import \(count) Dives")
+        }
     }
 
     private func rows(_ dives: [HealthDive]) -> some View {
         ForEach(dives) { dive in
-            let isChosen = chosen.contains(dive.id)
+            let isChosen = selection.contains(dive.id)
             Button {
-                if isChosen { chosen.remove(dive.id) } else { chosen.insert(dive.id) }
+                selection.toggle(dive.id)
             } label: {
                 HStack {
                     ImportedDiveRow(dive: dive.log, units: units)
