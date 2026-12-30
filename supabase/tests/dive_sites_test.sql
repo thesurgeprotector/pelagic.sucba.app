@@ -66,7 +66,7 @@ select pg_temp.check(
   'a park border used as an outline names the park and credits OpenStreetMap; Yellow Wall has the confirmed spot');
 
 select pg_temp.check(
-  (select outline is not null and outline_area is null and sources->>0 = 'pelagic:editor/2026-12-13'
+  (select outline is not null and outline_area is null and sources->>0 = 'pelagic:editor/2026-12-30'
      from public.dive_sites where name = 'St Johns'),
   'an outline drawn around points Serge gave credits the team');
 
