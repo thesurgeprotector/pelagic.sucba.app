@@ -95,7 +95,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 94,Split Rock,Kadavu Island,Eastern,FJ,-18.80233,178.58616,area,editor:2026-12-27,reef,,
 95,Barra Reef,Barra,Inhambane,MZ,-23.784979,35.52676,site,editor:2026-12-27,reef,,
 96,Aldabra Atoll,Aldabra,,SC,-9.4298,46.3625,area,osm:relation/13904477,atoll;marine_park,Aldabra underwater,
-97,Paradise Point,Milne Bay,Milne Bay,PG,-10.33,150.47,area,editor:2026-12-30,wall,,
+97,Paradise Point,Milne Bay,Milne Bay,PG,-10.33,150.47,site,editor:2026-12-30,wall,,
 98,La Cathédrale,Hienghène,North Province,NC,-20.683,164.95,site,editor:2026-12-27,wall;cave,,
 99,Hilma Hooker,Kralendijk,,BQ,12.1038,-68.2901,site,osm:node/635881808,wreck,"""Hilma Hooker""",
 100,Manta Night Dive (Fesdhoo),"Fesdhoo, Ari Atoll",,MV,4.0069,72.8110,nearby,osm:way/549367377,night;pelagics,,
@@ -104,7 +104,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Point Lobos,"Whalers Cove, Point Lobos",California,US,36.5194,-121.9386,site,Q49374579,marine_park,,scubadiving100:3
 ,SS Lord Strathcona,Bell Island,Newfoundland and Labrador,CA,47.5882,-52.9681,site,osm:node/9802778110,wreck,,scubadiving100:4
 ,Caribsea,Cape Lookout,North Carolina,US,34.6069,-76.3141,site,https://www.monitor.noaa.gov/shipwrecks/caribsea.html,wreck,,scubadiving100:6
-,Jana's Wreck,Lake Erie,Ontario,CA,41.98425,-82.942556,area,editor:2026-12-30,wreck;fresh_water,,scubadiving100:7
+,Jana's Wreck,Lake Erie,Ontario,CA,41.98425,-82.942556,site,editor:2026-12-30,wreck;fresh_water,,scubadiving100:7
 ,First Cathedral,Lanai,Hawaii,US,20.7341,-156.8879,site,https://www.padi.com/ko/dive-site/amerika-habjunggug-usa/first-cathedrals/,cave,,scubadiving100:8
 ,"Hussar Point, Browning Pass",Port Hardy,British Columbia,CA,50.842135,-127.644243,site,editor:2026-12-27,,,scubadiving100:9
 ,SS Cedarville,Straits of Mackinac,Michigan,US,45.7873,-84.6708,site,osm:node/663869532,wreck;fresh_water,,scubadiving100:10
