@@ -22,7 +22,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 21,Bloody Bay Wall,Little Cayman,,KY,19.7019,-80.0800,site,https://yachtway.com/places-to-go/bloody-bay-wall/,wall,,scubadiving100:25;natgeo21:9
 22,Aliwal Shoal,Umkomaas,KwaZulu-Natal,ZA,-30.2670,30.8873,site,Aliwal Shoal,reef;marine_park,,natgeo21:21
 23,Ulong Channel,"Ulong Island, Rock Islands",,PW,7.288017,134.251231,site,editor:2026-12-13,channel;drift,,
-24,Sodwana Bay,iSimangaliso Wetland Park,KwaZulu-Natal,ZA,-27.5333,32.6833,area,Sodwana Bay,reef,,
+24,Sodwana Bay,iSimangaliso Wetland Park,KwaZulu-Natal,ZA,-27.51225,32.68435,area,editor:2026-12-30,reef,,
 25,Castle Rock,Komodo National Park,East Nusa Tenggara,ID,-8.4289,119.5628,site,https://www.padi.com/ko/dive-site/indonesia/castle-rock/,reef;pelagics,,
 26,Manta Reef,Tofo,Inhambane,MZ,-23.97653,35.52361,site,editor:2026-12-13,reef;pelagics,,scubadiving100:54
 27,Sha'ab Rumi South,Port Sudan,Red Sea,SD,19.9408,37.4073,nearby,osm:relation/15017643,reef,,
@@ -84,7 +84,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 83,Dos Amigos Pequeña,Cocos Island,Puntarenas,CR,5.5312,-87.0611,area,osm:relation/11787037,reef,,
 84,Rainbow Reef,"Somosomo Strait, Taveuni",Northern,FJ,-16.7770,179.9322,site,Rainbow Reef (Fiji),reef,,
 85,Ball's Pyramid,Lord Howe Island,New South Wales,AU,-31.7542,159.2517,site,Ball's Pyramid,pinnacle,,
-86,Seven Mile Reef,Sodwana Bay,KwaZulu-Natal,ZA,-27.5333,32.6833,area,Sodwana Bay,reef,,
+86,Seven Mile Reef,Sodwana Bay,KwaZulu-Natal,ZA,-27.452915,32.7115,area,editor:2026-12-30,reef,,
 87,Los Roques,Los Roques Archipelago National Park,,VE,11.8575,-66.7575,area,Los Roques Archipelago,reef;marine_park,"""Los Roques"" underwater",
 88,The Canyon (Thomas Reef),Straits of Tiran,South Sinai,EG,27.9929,34.4602,site,Q14221722,reef;wall,"""Thomas Reef""",
 89,Julian Rocks,Byron Bay,New South Wales,AU,-28.6114,153.6290,site,Julian Rocks,reef,"""Julian Rocks""",natgeo21:18
@@ -115,7 +115,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,M/V Castor,Boynton Beach,Florida,US,26.4787,-80.0373,site,https://pbcmaps.pbcgov.org/arcgis/rest/services/OpenData/Environment_Open_Data/MapServer/0,wreck,,scubadiving100:15
 ,YO-257,"Waikīkī, Oahu",Hawaii,US,21.261067,-157.837583,site,editor:2026-12-14,wreck,,scubadiving100:16
 ,Cabo Douglas,Fernandina Island,Galápagos,EC,-0.3167,-91.6667,site,osm:node/249409779,,,scubadiving100:18
-,Sea Lions,Sea of Cortez,,MX,28.0,-112.0,area,Gulf of California,pelagics,,scubadiving100:19
+,Sea Lions,Sea of Cortez,,MX,24.598056,-110.401111,site,editor:2026-12-30,pelagics,,scubadiving100:19
 ,Isla Guadalupe,Guadalupe Island,Baja California,MX,29.0346,-118.2931,nearby,osm:relation/6951997,,,scubadiving100:20
 ,Sunken Moai,Easter Island,Valparaíso,CL,-27.1479,-109.434,site,editor:2026-12-14,,,scubadiving100:21
 ,Los Morros,Cabo Pulmo,Baja California Sur,MX,23.4377,-109.4135,site,editor:2026-12-24,marine_park,,scubadiving100:22
@@ -156,7 +156,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,The Rapadura,Tenerife,Canary Islands,ES,28.4417,-16.4953,site,https://www.padi.com/ja/dive-site/suhein/la-rapadura/,,,scubadiving100:63
 ,St Michael's Mount,Cornwall,England,GB,50.1176,-5.4779,nearby,osm:way/147209474,,,scubadiving100:64
 ,SS Laurentic,Malin Head,Donegal,IE,55.3036,-7.5908,site,SS Laurentic (1908),wreck,,scubadiving100:65
-,Slovak Opal Mine,Dubník,,SK,47.95,18.42,area,Dubník,fresh_water,,scubadiving100:66
+,Slovak Opal Mine,Dubník,,SK,48.904276,21.461079,site,editor:2026-12-30,fresh_water,,scubadiving100:66
 ,Tasiilaq Fjord,Tasiilaq,,GL,65.6136,-37.6311,area,Tasiilaq,,,scubadiving100:67
 ,Rocky Island,Southern Red Sea,,EG,23.5637,36.2459,nearby,osm:way/14325574,,,scubadiving100:68
 ,SS Carnatic,"Abu Nuhas, Gulf of Suez",,EG,27.5793,33.9269,site,osm:node/663869809,wreck,,scubadiving100:69

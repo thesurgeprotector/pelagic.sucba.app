@@ -67,6 +67,17 @@ struct DiveSiteRegistryTests {
         #expect(thistlegorm.pinSource == .openStreetMap && thistlegorm.pin == .site)
     }
 
+    @Test func sitesListTheirNamedDives() throws {
+        let json = #"{"summary":"Sample Reef (placeholder)","spots":[{"name":"North End (placeholder)","depthMinMeters":18,"depthMaxMeters":24,"note":"Wall."},{"name":"Bowl (placeholder)"}]}"#
+        let details = try JSONDecoder().decode(SiteDetails.self, from: Data(json.utf8))
+        #expect(details.spots == [SiteSpot(name: "North End (placeholder)", depthMinMeters: 18, depthMaxMeters: 24, note: "Wall."), SiteSpot(name: "Bowl (placeholder)")])
+        #expect(try JSONDecoder().decode(SiteDetails.self, from: Data(#"{"summary":"x"}"#.utf8)).spots.isEmpty)
+        // Seven Mile Reef (Sodwana): four sections Serge listed, inside its drawn outline.
+        let seven = try #require(registry.sites.first { $0.name == "Seven Mile Reef" })
+        #expect(seven.details?.spots.map(\.name) == ["Northern Wall", "Amphitheatre", "Castle Rock", "Mushroom Rocks"])
+        #expect(seven.outline != nil && seven.pin == .area && seven.pinSource == .editor)
+    }
+
     @Test func locationDisclaimerSaysPinsAreReferenceOnly() {
         let text = PinSource.locationDisclaimer
         #expect(text.contains("reference only") && text.contains("approximate") && text.contains("local dive operator"))

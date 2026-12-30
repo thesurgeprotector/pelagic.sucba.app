@@ -301,6 +301,24 @@ struct SiteDetailsCards: View {
                 CardRow("Specialties", details.specialties.isEmpty ? nil : ListFormatter.localizedString(byJoining: details.specialties.map(\.title)))
                 CardRow("Nitrox", details.nitroxRecommended == true ? String(localized: "Recommended") : nil)
             }
+            if !details.spots.isEmpty {
+                Card(title: "Dives Here", systemImage: "point.topleft.down.to.point.bottomright.curvepath") {
+                    ForEach(details.spots, id: \.self) { spot in
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(alignment: .firstTextBaseline) {
+                                Text(spot.name).font(.subheadline.weight(.semibold))
+                                Spacer()
+                                if let depth = units.lengthRangeText(min: spot.depthMinMeters, max: spot.depthMaxMeters) {
+                                    Text(depth).font(.subheadline).foregroundStyle(.secondary)
+                                }
+                            }
+                            if let note = spot.note {
+                                Text(units.localizingMeasurements(in: note)).font(.subheadline).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
             let measured: [Double?] = [details.depthMinMeters, details.depthMaxMeters, details.waterTempMinC, details.waterTempMaxC, details.visibilityMinMeters, details.visibilityMaxMeters]
             if measured.contains(where: { $0 != nil }) || details.current != nil {
                 Card(title: "Conditions", systemImage: "thermometer.medium") {

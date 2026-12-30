@@ -85,6 +85,23 @@ public struct SiteShop: Codable, Sendable, Equatable, Hashable {
     }
 }
 
+/// A named dive within a larger site, such as one section of a long reef.
+/// Metric: meters.
+public struct SiteSpot: Codable, Sendable, Equatable, Hashable {
+    public var name: String
+    public var depthMinMeters: Double?
+    public var depthMaxMeters: Double?
+    /// What makes this part of the site worth a dive.
+    public var note: String?
+
+    public init(name: String, depthMinMeters: Double? = nil, depthMaxMeters: Double? = nil, note: String? = nil) {
+        self.name = name
+        self.depthMinMeters = depthMinMeters
+        self.depthMaxMeters = depthMaxMeters
+        self.note = note
+    }
+}
+
 /// What a diver wants to know before diving a site. Every value is
 /// optional, and filled only from the sources listed with it.
 /// Metric: meters and °C.
@@ -117,10 +134,12 @@ public struct SiteDetails: Codable, Sendable, Equatable, Hashable {
     /// Nearest town or airport, or "liveaboard only".
     public var gettingThere: String?
     public var diveShops: [SiteShop]
+    /// Named dives within the site, in the order a diver meets them.
+    public var spots: [SiteSpot]
     /// URLs backing these details.
     public var sources: [String]
 
-    public init(summary: String? = nil, commonlySeen: [String] = [], access: [SiteAccess] = [], bestMonths: [Int] = [], yearRound: Bool = false, level: DiverLevel? = nil, specialties: [SiteSpecialty] = [], depthMinMeters: Double? = nil, depthMaxMeters: Double? = nil, waterTempMinC: Double? = nil, waterTempMaxC: Double? = nil, visibilityMinMeters: Double? = nil, visibilityMaxMeters: Double? = nil, current: CurrentStrength? = nil, nitroxRecommended: Bool? = nil, hazards: [String] = [], entryNotes: String? = nil, parkRules: String? = nil, gettingThere: String? = nil, diveShops: [SiteShop] = [], sources: [String] = []) {
+    public init(summary: String? = nil, commonlySeen: [String] = [], access: [SiteAccess] = [], bestMonths: [Int] = [], yearRound: Bool = false, level: DiverLevel? = nil, specialties: [SiteSpecialty] = [], depthMinMeters: Double? = nil, depthMaxMeters: Double? = nil, waterTempMinC: Double? = nil, waterTempMaxC: Double? = nil, visibilityMinMeters: Double? = nil, visibilityMaxMeters: Double? = nil, current: CurrentStrength? = nil, nitroxRecommended: Bool? = nil, hazards: [String] = [], entryNotes: String? = nil, parkRules: String? = nil, gettingThere: String? = nil, diveShops: [SiteShop] = [], spots: [SiteSpot] = [], sources: [String] = []) {
         self.summary = summary
         self.commonlySeen = commonlySeen
         self.access = access
@@ -141,13 +160,14 @@ public struct SiteDetails: Codable, Sendable, Equatable, Hashable {
         self.parkRules = parkRules
         self.gettingThere = gettingThere
         self.diveShops = diveShops
+        self.spots = spots
         self.sources = sources
     }
 
     private enum CodingKeys: String, CodingKey {
         case summary, commonlySeen, access, bestMonths, yearRound, level, specialties
         case depthMinMeters, depthMaxMeters, waterTempMinC, waterTempMaxC, visibilityMinMeters, visibilityMaxMeters
-        case current, nitroxRecommended, hazards, entryNotes, parkRules, gettingThere, diveShops, sources
+        case current, nitroxRecommended, hazards, entryNotes, parkRules, gettingThere, diveShops, spots, sources
     }
 
     /// Missing keys read as empty, so older and partial rows decode.
@@ -173,6 +193,7 @@ public struct SiteDetails: Codable, Sendable, Equatable, Hashable {
         parkRules = try c.decodeIfPresent(String.self, forKey: .parkRules)
         gettingThere = try c.decodeIfPresent(String.self, forKey: .gettingThere)
         diveShops = try c.decodeIfPresent([SiteShop].self, forKey: .diveShops) ?? []
+        spots = try c.decodeIfPresent([SiteSpot].self, forKey: .spots) ?? []
         sources = try c.decodeIfPresent([String].self, forKey: .sources) ?? []
     }
 

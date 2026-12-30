@@ -2685,15 +2685,67 @@
     "yearRound": true
    },
    "id": "ffe44162-ee33-588d-acd3-d39e2bbe5c4a",
-   "latitude": -27.5333,
+   "latitude": -27.51225,
    "lists": [
     "top100"
    ],
-   "longitude": 32.6833,
+   "longitude": 32.68435,
    "name": "Sodwana Bay",
+   "outline": [
+    [
+     [
+      -27.5433,
+      32.6771
+     ],
+     [
+      -27.5425,
+      32.6731
+     ],
+     [
+      -27.539,
+      32.671
+     ],
+     [
+      -27.5369,
+      32.6712
+     ],
+     [
+      -27.4844,
+      32.688
+     ],
+     [
+      -27.4814,
+      32.6906
+     ],
+     [
+      -27.4812,
+      32.6946
+     ],
+     [
+      -27.4841,
+      32.6974
+     ],
+     [
+      -27.4861,
+      32.6977
+     ],
+     [
+      -27.5373,
+      32.6955
+     ],
+     [
+      -27.5399,
+      32.6921
+     ],
+     [
+      -27.5433,
+      32.6771
+     ]
+    ]
+   ],
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Sodwana_Bay",
+    "pelagic:editor/2026-12-30",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "KwaZulu-Natal",
@@ -12503,21 +12555,183 @@
     "sources": [
      "https://divernet.com/world-dives/africa/discovering-sodwana-bay/"
     ],
+    "spots": [
+     {
+      "depthMaxMeters": 24,
+      "depthMinMeters": 18,
+      "name": "Northern Wall",
+      "note": "Vertical drop-off of about 6 m that runs some 800 m south."
+     },
+     {
+      "depthMaxMeters": 22,
+      "depthMinMeters": 20,
+      "name": "Amphitheatre",
+      "note": "Sunken bowl slightly deeper than the surrounding reef."
+     },
+     {
+      "depthMaxMeters": 20,
+      "depthMinMeters": 16,
+      "name": "Castle Rock",
+      "note": "Coral-covered pinnacle near the southern end."
+     },
+     {
+      "depthMaxMeters": 22,
+      "depthMinMeters": 18,
+      "name": "Mushroom Rocks",
+      "note": "Top-heavy bommies covered in soft thistle coral."
+     }
+    ],
     "summary": "One of Sodwana Bay's named reefs, seven miles up the coast from the Jesser Point launch, with sites such as Northern Wall and Mushroom Rocks.",
     "visibilityMaxMeters": 30,
     "visibilityMinMeters": 20,
     "yearRound": true
    },
    "id": "bb05ff60-e81f-5919-b89e-36deff316882",
-   "latitude": -27.5333,
+   "latitude": -27.452915,
    "lists": [
     "top100"
    ],
-   "longitude": 32.6833,
+   "longitude": 32.7115,
    "name": "Seven Mile Reef",
+   "outline": [
+    [
+     [
+      -27.45384,
+      32.71435
+     ],
+     [
+      -27.45497,
+      32.71383
+     ],
+     [
+      -27.45603,
+      32.71321
+     ],
+     [
+      -27.45697,
+      32.71253
+     ],
+     [
+      -27.45775,
+      32.7118
+     ],
+     [
+      -27.45834,
+      32.71107
+     ],
+     [
+      -27.45873,
+      32.71035
+     ],
+     [
+      -27.45889,
+      32.70968
+     ],
+     [
+      -27.45883,
+      32.70908
+     ],
+     [
+      -27.45853,
+      32.70857
+     ],
+     [
+      -27.45802,
+      32.70817
+     ],
+     [
+      -27.45732,
+      32.7079
+     ],
+     [
+      -27.45644,
+      32.70777
+     ],
+     [
+      -27.45543,
+      32.70778
+     ],
+     [
+      -27.45433,
+      32.70794
+     ],
+     [
+      -27.45317,
+      32.70823
+     ],
+     [
+      -27.452,
+      32.70865
+     ],
+     [
+      -27.45086,
+      32.70917
+     ],
+     [
+      -27.4498,
+      32.70979
+     ],
+     [
+      -27.44887,
+      32.71047
+     ],
+     [
+      -27.44809,
+      32.7112
+     ],
+     [
+      -27.44749,
+      32.71193
+     ],
+     [
+      -27.44711,
+      32.71265
+     ],
+     [
+      -27.44694,
+      32.71332
+     ],
+     [
+      -27.44701,
+      32.71392
+     ],
+     [
+      -27.4473,
+      32.71443
+     ],
+     [
+      -27.44781,
+      32.71483
+     ],
+     [
+      -27.44852,
+      32.7151
+     ],
+     [
+      -27.44939,
+      32.71523
+     ],
+     [
+      -27.4504,
+      32.71522
+     ],
+     [
+      -27.45151,
+      32.71506
+     ],
+     [
+      -27.45267,
+      32.71477
+     ],
+     [
+      -27.45384,
+      32.71435
+     ]
+    ]
+   ],
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Sodwana_Bay",
+    "pelagic:editor/2026-12-30",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "KwaZulu-Natal",
@@ -16071,15 +16285,15 @@
     "waterTempMinC": 20
    },
    "id": "72542e33-2b0f-5b31-b5bd-105f70d8849e",
-   "latitude": 28.0,
+   "latitude": 24.598056,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -112.0,
+   "longitude": -110.401111,
    "name": "Sea Lions",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Gulf_of_California",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -21384,15 +21598,15 @@
     "waterTempMinC": 3
    },
    "id": "a78cb9c9-ac85-5382-8770-a3ba6231e8df",
-   "latitude": 47.95,
+   "latitude": 48.904276,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 18.42,
+   "longitude": 21.461079,
    "name": "Slovak Opal Mine",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Dubn%C3%ADk",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Nitra",

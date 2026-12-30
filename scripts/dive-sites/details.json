@@ -5280,7 +5280,33 @@
   "summary": "One of Sodwana Bay's named reefs, seven miles up the coast from the Jesser Point launch, with sites such as Northern Wall and Mushroom Rocks.",
   "visibilityMaxMeters": 30,
   "visibilityMinMeters": 20,
-  "yearRound": true
+  "yearRound": true,
+  "spots": [
+   {
+    "name": "Northern Wall",
+    "depthMinMeters": 18,
+    "depthMaxMeters": 24,
+    "note": "Vertical drop-off of about 6 m that runs some 800 m south."
+   },
+   {
+    "name": "Amphitheatre",
+    "depthMinMeters": 20,
+    "depthMaxMeters": 22,
+    "note": "Sunken bowl slightly deeper than the surrounding reef."
+   },
+   {
+    "name": "Castle Rock",
+    "depthMinMeters": 16,
+    "depthMaxMeters": 20,
+    "note": "Coral-covered pinnacle near the southern end."
+   },
+   {
+    "name": "Mushroom Rocks",
+    "depthMinMeters": 18,
+    "depthMaxMeters": 22,
+    "note": "Top-heavy bommies covered in soft thistle coral."
+   }
+  ]
  },
  "ZA|Sodwana Bay": {
   "access": [
