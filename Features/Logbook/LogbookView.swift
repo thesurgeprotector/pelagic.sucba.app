@@ -222,10 +222,14 @@ struct LogbookView: View {
             }
         }
         .ignoresSafeArea(.container, edges: .top)
+        // Typing in the map's search must not squeeze the globe or lift the
+        // hidden sheet; the full list still makes room for the keyboard.
+        .ignoresSafeArea(.keyboard, edges: stop == .full ? [] : .bottom)
     }
 
-    /// Tapping a dive site slides the Dive Log off the bottom so the site's
-    /// card has the lower third; letting it go brings the log back.
+    /// Tapping a dive site, or searching for one, slides the Dive Log off
+    /// the bottom so the card or the results have room; letting it go
+    /// brings the log back.
     private func siteSelectionChanged(_ selected: Bool) {
         withAnimation(Self.settle) {
             if selected {
