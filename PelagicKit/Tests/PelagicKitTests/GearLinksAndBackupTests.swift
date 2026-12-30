@@ -123,6 +123,14 @@ struct GearLinksAndBackupTests {
         #expect(DiveShops.adding(DiveShop(name: "  "), to: shops).count == 2)
     }
 
+    @Test func renamingAShopRenamesItOnItsDives() {
+        let dives = [dive(1, operatorName: "Boat Co (placeholder)"), dive(2, operatorName: " boat co (placeholder) "), dive(3, operatorName: "Other Shop (placeholder)")]
+        let changed = DiveShops.renaming("Boat Co (placeholder)", to: "Boat Company (placeholder)", in: dives)
+        #expect(changed.count == 2)
+        #expect(changed.allSatisfy { $0.location.operatorName == "Boat Company (placeholder)" })
+        #expect(DiveShops.renaming("Boat Co (placeholder)", to: "  ", in: dives).isEmpty)
+    }
+
     @Test func operatorsAndPurchasePlacesAreCollected() {
         var mask = GearLockerItem(kind: .mask, name: "Mask")
         mask.specs.purchasedFrom = DiveShop(name: "Gear Store (placeholder)")
@@ -157,6 +165,13 @@ struct GearLinksAndBackupTests {
         let plan = read.plan(existingDives: [a], existingGear: [])
         #expect(plan == Backup.Plan(newDives: 1, updatedDives: 1, newGear: 1, updatedGear: 0))
         #expect(Backup.fileName(appName: "App", date: Date(timeIntervalSince1970: 0)) == "App Backup 1970-01-01.json")
+    }
+
+    @Test func backupCarriesPlansAndOlderBackupsHaveNone() throws {
+        let plan = DivePlan(startTime: Date(timeIntervalSince1970: 1_800_000_000), createdAt: Date(timeIntervalSince1970: 1_790_000_000))
+        let backup = Backup(profile: DiverProfile(), dives: [], gear: [], plans: [plan])
+        #expect(try Backup.decode(try backup.encoded()).plans == [plan])
+        #expect(try Backup.decode(try Backup(profile: DiverProfile(), dives: [], gear: []).encoded()).plans == nil)
     }
 
     @Test func backupRefusesOtherFilesAndNewerVersions() {

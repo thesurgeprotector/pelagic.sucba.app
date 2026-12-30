@@ -60,6 +60,17 @@ Android also has BLE (and Classic SPP without MFi), so the same protocol layer s
 4. **Partner programs (optional, later):** Garmin Connect Developer Program for automatic Garmin sync, Suunto partner program for the Ocean. Both need a company applicant and approval, and neither documents dive data, so they are not on the v1 or v2 critical path.
 5. **Shearwater Cloud `.db`:** undocumented. Prefer Bluetooth download or Shearwater Cloud's own exports over parsing the database.
 
+### What is built (2026-12-23)
+
+Everything around the radio is in `PelagicKit/DiveComputers/`, with tests, and does not depend on any library:
+
+- `DiveComputerConnector`: the protocol the Bluetooth layer implements (find computers, download newer dives). **Not implemented yet**: it waits for the libdivecomputer decision above. `AppEnvironment.diveComputers` is nil until then, and the Connect screen keeps pointing to file import.
+- `DownloadedDive` and `DownloadedDiveConversion`: a dive as the computer sent it, and the rules that turn it into a `DiveLog`.
+- `DiveComputerDownload`: the steps (search, download, review, save). A computer's newest dive is remembered only after a complete download is saved, because computers send the newest dive first.
+- `KnownDiveComputers`: computers this phone has used, and where the last download stopped.
+
+The screens are in `Features/DiveComputer/`. Raw dive bytes are not stored yet; add that with the connector.
+
 Free vs Pro: dive computer sync and file import are free features (CLAUDE.md), so none of this goes behind `ProFeature`.
 
 ## Sources

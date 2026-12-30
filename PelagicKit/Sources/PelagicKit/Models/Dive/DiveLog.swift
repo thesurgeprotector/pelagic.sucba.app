@@ -639,13 +639,32 @@ public struct DivePeople: Codable, Sendable, Equatable {
     public var guideAgency: TrainingAgency?
     /// The agency's instructor or professional number, as typed.
     public var guideNumber: String?
+    /// Guide or instructor (Serge, 2026-12-23). Nil on older dives, shown
+    /// as a guide.
+    public var guideRole: GuideRole?
+    /// The certification in the diver's profile this instructor taught,
+    /// by `Certification.id`. Only for instructors.
+    public var certificationID: UUID?
 
-    public init(buddies: [String] = [], guide: String = "", guideCenter: String? = nil, guideAgency: TrainingAgency? = nil, guideNumber: String? = nil) {
+    public enum GuideRole: String, Codable, Sendable, CaseIterable {
+        case guide, instructor
+    }
+
+    public init(buddies: [String] = [], guide: String = "", guideCenter: String? = nil, guideAgency: TrainingAgency? = nil, guideNumber: String? = nil, guideRole: GuideRole? = nil, certificationID: UUID? = nil) {
         self.buddies = buddies
         self.guide = guide
         self.guideCenter = guideCenter
         self.guideAgency = guideAgency
         self.guideNumber = guideNumber
+        self.guideRole = guideRole
+        self.certificationID = certificationID
+    }
+
+    /// The certification this dive's instructor taught, if it is still
+    /// in `certifications` and the guide is an instructor.
+    public func certification(in certifications: [Certification]) -> Certification? {
+        guard guideRole == .instructor, let certificationID else { return nil }
+        return certifications.first { $0.id == certificationID }
     }
 }
 

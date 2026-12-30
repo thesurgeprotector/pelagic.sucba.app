@@ -4,7 +4,7 @@ import PelagicKit
 /// Map Settings (gear at the top left of the Map tab): the Profile first,
 /// then what the map shows, then the diver's own map lists (Serge, 2026-12-11).
 struct MapSettingsView: View {
-    var registry: DiveSiteRegistry = .bundled
+    private var registry: DiveSiteRegistry { env.sites.registry }
     @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
     @State private var dives: [DiveLog] = []
@@ -34,6 +34,18 @@ struct MapSettingsView: View {
                 }
 
                 Section {
+                    Picker(selection: layers.start) {
+                        ForEach(GlobeStart.allCases, id: \.self) { Text($0.title).tag($0) }
+                    } label: {
+                        Label("Start On", systemImage: "globe")
+                    }
+                } header: {
+                    Text("Globe")
+                } footer: {
+                    Text("Your dives glow green, your map lists in their own colour, dive site lists orange, and planned dives blue.")
+                }
+
+                Section {
                     Toggle(isOn: layers.showMyDives) {
                         Label("My Dives", systemImage: "fish.fill")
                     }
@@ -44,6 +56,18 @@ struct MapSettingsView: View {
                                 Text("\(registry.sites(inList: list.id).count) sites")
                             } icon: {
                                 Image(systemName: "star")
+                            }
+                        }
+                        .disabled(layers.wrappedValue.showAllSites)
+                    }
+                    let submitted = registry.submittedSites.count
+                    if submitted > 0 {
+                        Toggle(isOn: siteListBinding(MapLayers.submittedSitesID)) {
+                            Label {
+                                Text("Added by Divers")
+                                Text("\(submitted) sites")
+                            } icon: {
+                                Image(systemName: "person.2")
                             }
                         }
                         .disabled(layers.wrappedValue.showAllSites)
@@ -174,4 +198,31 @@ private struct MapListRow: View {
     let env = AppEnvironment.preview(dives: [])
     env.preferences.mapLayers = MapLayers()
     return MapSettingsView().environment(env).preferredColorScheme(.dark)
+}
+
+extension GlobeAppearance {
+    var title: String {
+        switch self {
+        case .day: String(localized: "Day")
+        case .night: String(localized: "Night")
+        }
+    }
+}
+
+extension GlobeStart {
+    var title: String {
+        switch self {
+        case .latestDive: String(localized: "Latest Dive")
+        case .northAmerica: String(localized: "North America")
+        case .southAmerica: String(localized: "South America")
+        case .europe: String(localized: "Europe")
+        case .africa: String(localized: "Africa")
+        case .asia: String(localized: "Asia")
+        case .australia: String(localized: "Australia & Oceania")
+        case .northPacific: String(localized: "North Pacific (Guam)")
+        case .southPacific: String(localized: "South Pacific (Fiji)")
+        case .indianOcean: String(localized: "Indian Ocean (Maldives)")
+        case .atlantic: String(localized: "North Atlantic")
+        }
+    }
 }

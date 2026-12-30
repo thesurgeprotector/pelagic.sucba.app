@@ -28,7 +28,9 @@ enum GearReminderScheduler {
     /// Reschedules from the app's current gear, profile and settings.
     @MainActor
     static func reschedule(env: AppEnvironment) {
-        reschedule(items: (try? env.dives.lockerItems()) ?? [], certifications: env.diver.profile.certifications, settings: env.preferences.gear)
+        // Gear reminders are Pro; certification expiry is free.
+        let items = env.entitlements.access(to: .gearMaintenance).canEdit ? (try? env.dives.lockerItems()) ?? [] : []
+        reschedule(items: items, certifications: env.diver.profile.certifications, settings: env.preferences.gear)
     }
 
     /// Replaces every scheduled gear notification with the current set,

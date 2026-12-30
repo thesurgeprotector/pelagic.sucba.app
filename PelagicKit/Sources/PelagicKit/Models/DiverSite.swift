@@ -149,6 +149,19 @@ public struct DiverSite: Codable, Sendable, Equatable, Identifiable {
     /// published site stay on the diver's copy.
     public var isPublished: Bool { submission?.status == .approved }
 
+    /// The public page as it would look once published, for the reviewer's
+    /// preview: the same fields `review_site_submission` copies. Nil while
+    /// the pin or country is missing.
+    public func publicPreview(on date: Date = .now) -> RegistrySite? {
+        guard let pin = location.coordinate, let country = location.countryCode, country.count == 2 else { return nil }
+        return RegistrySite(
+            id: id, name: name, area: location.region, state: location.stateOrRegion ?? "", countryCode: country.uppercased(),
+            latitude: pin.latitude, longitude: pin.longitude, types: types,
+            sources: [PinSource.diverPrefix + String(SyncCoding.format(date).prefix(10))],
+            details: details, credit: submission?.credit ?? .anonymous
+        )
+    }
+
     // MARK: Submitting
 
     /// What stops a submission from being sent. The team needs a name, an
@@ -300,6 +313,34 @@ public extension DiverSite {
 }
 
 public enum MyDiveSites {
+    /// The logbook dives at one of the diver's sites: linked to it, or
+    /// (for a site made from logged dives) unlinked with the same name.
+    public static func dives(at site: DiverSite, in dives: [DiveLog]) -> [DiveLog] {
+        let name = DiveSites.key(site.name)
+        return dives.filter { dive in
+            if let id = dive.location.siteID { return id == site.id }
+            return !name.isEmpty && DiveSites.key(dive.location.siteName) == name
+        }
+    }
+
+    /// Dives assigned to a site from My Dive Sites (Serge, 2026-12-23) take
+    /// its name, pin and place, keeping their own dive shop; dives taken off
+    /// it keep their place but lose the link. Returns only the dives that
+    /// change, ready to save. Also carries an edited site onto its dives.
+    public static func applying(_ site: DiverSite, assigned: Set<UUID>, to dives: [DiveLog]) -> [DiveLog] {
+        dives.compactMap { dive in
+            var copy = dive
+            if assigned.contains(dive.id) {
+                var location = site.diveLocation
+                location.operatorName = dive.location.operatorName
+                copy.location = location
+            } else if dive.location.siteID == site.id {
+                copy.location.siteID = nil
+            }
+            return copy == dive ? nil : copy
+        }
+    }
+
     /// Sites from the diver's dives that they could add to My Dive Sites:
     /// not linked to a public site, and not already one of theirs (by link
     /// or by name). Most recently dived first.

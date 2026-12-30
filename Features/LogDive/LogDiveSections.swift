@@ -100,19 +100,7 @@ struct GasFields: View {
             }
         }
         TankPicker(spec: tank.tank, units: units)
-        if tank.wrappedValue.mix.isRecreational {
-            Picker("Gas", selection: isNitrox) {
-                Text("Air").tag(false)
-                Text("Nitrox (EAN)").tag(true)
-            }
-            .pickerStyle(.segmented)
-            if isNitrox.wrappedValue {
-                NumberField(title: "Oxygen", value: oxygenPercent, suffix: "%", placeholder: "32", fractionDigits: 0)
-            }
-        } else {
-            LabeledContent("Gas", value: Formatting.gas(tank.wrappedValue.mix))
-            Text("Trimix is edited under Tech Diving.").font(.footnote).foregroundStyle(.secondary)
-        }
+        AirNitroxFields(mix: tank.mix)
         MeasureField(title: "Start pressure", value: tank.startPressureBar, kind: .pressure, units: units, suggestion: suggestions.startPressureBar)
         MeasureField(title: "End pressure", value: tank.endPressureBar, kind: .pressure, units: units)
         if showsConsumption {
@@ -124,16 +112,35 @@ struct GasFields: View {
     private var tank: Binding<TankUse> {
         Binding(get: { dive.gas.primary ?? TankUse() }, set: { dive.gas.primary = $0 })
     }
+}
+
+/// Air or nitrox, and the oxygen share. Trimix shows but is edited under
+/// Tech Diving.
+struct AirNitroxFields: View {
+    @Binding var mix: GasMix
+
+    var body: some View {
+        if mix.isRecreational {
+            Picker("Gas", selection: isNitrox) {
+                Text("Air").tag(false)
+                Text("Nitrox (EAN)").tag(true)
+            }
+            .pickerStyle(.segmented)
+            if isNitrox.wrappedValue {
+                NumberField(title: "Oxygen", value: oxygenPercent, suffix: "%", placeholder: "32", fractionDigits: 0)
+            }
+        } else {
+            LabeledContent("Gas", value: Formatting.gas(mix))
+            Text("Trimix is edited under Tech Diving.").font(.footnote).foregroundStyle(.secondary)
+        }
+    }
 
     private var isNitrox: Binding<Bool> {
-        Binding(
-            get: { tank.wrappedValue.mix.kind != .air },
-            set: { tank.wrappedValue.mix = $0 ? .nitrox(32) : .air }
-        )
+        Binding(get: { mix.kind != .air }, set: { mix = $0 ? .nitrox(32) : .air })
     }
 
     private var oxygenPercent: Binding<Double?> {
-        Binding(get: { tank.wrappedValue.mix.oxygen * 100 }, set: { if let v = $0 { tank.wrappedValue.mix.oxygen = min(100, max(0, v)) / 100 } })
+        Binding(get: { mix.oxygen * 100 }, set: { if let v = $0 { mix.oxygen = min(100, max(0, v)) / 100 } })
     }
 }
 
@@ -307,14 +314,26 @@ struct GearFields: View {
 }
 
 struct LocationFields: View {
+    /// Each pick is its own, so choosing the same site again fills it again.
+    private struct ChosenSite: Equatable {
+        let id = UUID()
+        let location: DiveLocation
+    }
+
     @Binding var location: DiveLocation
     let suggestions: DiveSuggestions
     let sites: PastDiveSites
+    /// For a form that opens on a place already chosen elsewhere.
+    var fillsOnAppear = false
     @State private var pickingPin = false
     @State private var pickingSite = false
+    @State private var pickingShop = false
+    @Environment(AppEnvironment.self) private var env
     @State private var autofill = PlaceAutofill()
     /// A pin the diver just dropped, waiting for its country and state.
     @State private var droppedPin: Coordinate?
+    /// A chosen site, waiting for the parts of its place it lacks.
+    @State private var chosenSite: ChosenSite?
     /// The typed place, waiting to drop a pin.
     @State private var typedPlace: [String]?
     @State private var lookingUp = false
@@ -330,13 +349,35 @@ struct LocationFields: View {
         }
         .foregroundStyle(.primary)
         .sheet(isPresented: $pickingSite) {
-            SitePickerView(location: $location, sites: sites)
+            SitePickerView(location: $location, sites: sites) { chosenSite = ChosenSite(location: $0) }
         }
+        .onAppear { if fillsOnAppear, chosenSite == nil, !location.siteName.isEmpty { chosenSite = ChosenSite(location: location) } }
+        .task(id: chosenSite) { await fillFromSite() }
         CountryPicker(location: $location)
         StatePicker(location: $location)
-        TextField("City / town", text: optional(\.city))
-        TextField("Area (island, bay, reef…)", text: $location.region)
-        TextField("Dive shop or boat", text: $location.operatorName)
+        LabeledContent("City / town") {
+            TextField("City / town", text: optional(\.city), prompt: Text(verbatim: "–")).multilineTextAlignment(.trailing)
+        }
+        LabeledContent("Area") {
+            TextField("Area", text: $location.region, prompt: Text("Island, bay, reef…")).multilineTextAlignment(.trailing)
+        }
+        // Searched on Apple Maps as you type (Serge, 2026-12-19); a boat
+        // or anything not on the map can still be used as typed.
+        Button {
+            pickingShop = true
+        } label: {
+            LabeledContent("Dive shop or boat") {
+                Text(location.operatorName.isEmpty ? String(localized: "Search") : location.operatorName)
+                    .foregroundStyle(location.operatorName.isEmpty ? .secondary : .primary)
+            }
+        }
+        .foregroundStyle(.primary)
+        .sheet(isPresented: $pickingShop) {
+            ShopSearchSheet(savedShops: env.diver.profile.shops, title: "Dive Shop or Boat",
+                            prompt: "Search dive shops, centers and boats", near: location.coordinate) {
+                location.operatorName = $0.name
+            }
+        }
         if location.operatorName.isEmpty, let name = suggestions.operatorName {
             SuggestionChip(label: Text(name)) { location.operatorName = name }
         }
@@ -371,6 +412,20 @@ struct LocationFields: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
+    }
+
+    /// A chosen site fills in country, state, city and area: the registry's
+    /// own at once, with no signal, then what the map knows about its pin.
+    private func fillFromSite() async {
+        guard let chosen = chosenSite?.location else { return }
+        let registry = env.sites.registry.site(for: chosen)?.location()
+        PlaceAutofill.fillBlanks(of: &location, from: registry, pin: nil)
+        guard let pin = location.coordinate, (location.city ?? "").isEmpty || (location.stateOrRegion ?? "").isEmpty || location.region.isEmpty else { return }
+        lookingUp = true
+        defer { lookingUp = false }
+        let place = await PlaceGeocoder.place(at: pin)
+        guard !Task.isCancelled, location.coordinate == pin, location.siteName == chosen.siteName else { return }
+        PlaceAutofill.fillBlanks(of: &location, from: registry, pin: place)
     }
 
     /// A dropped pin fills in the country and state the diver hasn't chosen.

@@ -6,6 +6,10 @@ import PelagicKit
 struct PeopleFields: View {
     @Binding var people: DivePeople
     let past: PastPeople
+    /// Where the dive was, so map results for the center start nearby.
+    var near: Coordinate? = nil
+    @Environment(AppEnvironment.self) private var env
+    @State private var pickingCenter = false
 
     var body: some View {
         NameMenuRow(
@@ -34,24 +38,86 @@ struct PeopleFields: View {
             )
         }
         if !people.guide.trimmingCharacters(in: .whitespaces).isEmpty {
-            TextField("Dive center or company", text: optional(\.guideCenter))
+            Picker("Role", selection: role) {
+                Text("Guide").tag(DivePeople.GuideRole.guide)
+                Text("Instructor").tag(DivePeople.GuideRole.instructor)
+            }
+            .pickerStyle(.segmented)
+            if people.guideRole == .instructor {
+                certificationRow
+            }
+            // Picked from My Shops and Dive Centers first, else the map,
+            // else as typed (Serge, 2026-12-23).
+            HStack(spacing: 10) {
+                Button {
+                    pickingCenter = true
+                } label: {
+                    LabeledContent("Dive center") {
+                        Text(people.guideCenter ?? String(localized: "Choose"))
+                            .foregroundStyle(people.guideCenter == nil ? .secondary : .primary)
+                            .lineLimit(1)
+                    }
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.primary)
+                if people.guideCenter != nil {
+                    Button("Clear", systemImage: "xmark.circle.fill") { people.guideCenter = nil }
+                        .labelStyle(.iconOnly)
+                        .foregroundStyle(.secondary)
+                        .buttonStyle(.borderless)
+                }
+            }
+            .sheet(isPresented: $pickingCenter) {
+                ShopSearchSheet(savedShops: env.diver.profile.shops, title: "Dive Center",
+                                prompt: "Search your dive centers or the map", near: near) {
+                    people.guideCenter = $0.name
+                }
+            }
             Picker("Agency", selection: $people.guideAgency) {
                 Text("None").tag(TrainingAgency?.none)
                 ForEach(TrainingAgency.allCases, id: \.self) { agency in
                     Text(agency == .other ? String(localized: "Other") : agency.shortName).tag(Optional(agency))
                 }
             }
-            TextField(numberTitle, text: optional(\.guideNumber))
-                .textInputAutocapitalization(.characters)
-                .autocorrectionDisabled()
+            // Labelled, so a filled-in number still says what it is.
+            LabeledContent(numberTitle) {
+                TextField(numberTitle, text: optional(\.guideNumber), prompt: Text("Number"))
+                    .multilineTextAlignment(.trailing)
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
+            }
+        }
+    }
+
+    /// Older dives have no role: they count as guided.
+    private var role: Binding<DivePeople.GuideRole> {
+        Binding(get: { people.guideRole ?? .guide }, set: { people.guideRole = $0 })
+    }
+
+    /// The certification in the diver's profile this instructor taught
+    /// (Serge, 2026-12-23).
+    @ViewBuilder
+    private var certificationRow: some View {
+        let cards = env.diver.profile.certifications
+        if cards.isEmpty {
+            LabeledContent("Certification") {
+                Text("Add one in your profile").foregroundStyle(.secondary)
+            }
+        } else {
+            Picker("Certification", selection: $people.certificationID) {
+                Text("None").tag(UUID?.none)
+                ForEach(cards) { card in
+                    Text(card.course.displayName).tag(Optional(card.id))
+                }
+            }
         }
     }
 
     private var numberTitle: LocalizedStringKey {
         if let agency = people.guideAgency, agency != .other {
-            return "\(agency.shortName) instructor number"
+            return "\(agency.shortName) number"
         }
-        return "Instructor number"
+        return "Instructor #"
     }
 
     /// Typing or picking a guide fills their center, agency and number from past dives.
@@ -323,11 +389,13 @@ struct CourseListSheet: View {
 #Preview("People") {
     @Previewable @State var people = SampleDives.morningReef.people
     Form { PeopleFields(people: $people, past: PastPeople(dives: SampleDives.all)) }
+        .environment(AppEnvironment.preview())
 }
 
 #Preview("People, first dive, dark") {
     @Previewable @State var people = DivePeople()
     Form { PeopleFields(people: $people, past: PastPeople(dives: [])) }
+        .environment(AppEnvironment.preview())
         .preferredColorScheme(.dark)
 }
 

@@ -21,15 +21,22 @@ public final class DiveStore {
     /// brings in). Conditions lookups start from here.
     @ObservationIgnored public var onDivesSaved: (@MainActor ([DiveLog]) -> Void)?
 
-    public static let schema = Schema([DiveRecord.self, LogbookSettings.self, GearLockerRecord.self, DiverSiteRecord.self, SyncTombstone.self])
+    public static let schema = Schema([DiveRecord.self, LogbookSettings.self, GearLockerRecord.self, DiverSiteRecord.self, DivePlanRecord.self, SyncTombstone.self])
 
     public init(container: ModelContainer) {
         self.container = container
     }
 
+    /// Where the app's dives are kept: always its own folder. Left to choose,
+    /// SwiftData moves the store into the App Group shared with the widgets,
+    /// and a build without the group would then open an older copy.
+    public static var liveConfiguration: ModelConfiguration {
+        ModelConfiguration(schema: schema, groupContainer: .none)
+    }
+
     /// On-disk store for the app.
     public static func live() throws -> DiveStore {
-        DiveStore(container: try ModelContainer(for: schema))
+        DiveStore(container: try ModelContainer(for: schema, configurations: liveConfiguration))
     }
 
     /// In-memory store, optionally seeded. For previews and tests.
@@ -45,11 +52,22 @@ public final class DiveStore {
 
     // MARK: Reading
 
-    /// Every dive, newest first.
+    /// Every dive, newest first. Read from the store once per change and
+    /// kept: after a save the logbook, stats, tab badge and the open dive
+    /// all ask at once, and decoding every dive for each of them made a
+    /// save take over a second on the phone (2026-12-23).
     public func allDives() throws -> [DiveLog] {
+        if let cachedDives { return cachedDives }
         let descriptor = FetchDescriptor<DiveRecord>(sortBy: [SortDescriptor(\.startTime, order: .reverse)])
-        return try context.fetch(descriptor).map(\.log)
+        let dives = try context.fetch(descriptor).map(\.log)
+        cachedDives = dives
+        return dives
     }
+
+    @ObservationIgnored private var cachedDives: [DiveLog]?
+
+    /// Forgets the kept dives; every save to the context calls it.
+    func invalidateDives() { cachedDives = nil }
 
     public func dive(id: UUID) throws -> DiveLog? {
         try record(id: id)?.log
@@ -236,6 +254,42 @@ public final class DiveStore {
         return try context.fetch(descriptor).first
     }
 
+    // MARK: Planned dives
+
+    /// Every plan, soonest first.
+    public func divePlans() throws -> [DivePlan] {
+        try context.fetch(FetchDescriptor<DivePlanRecord>(sortBy: [SortDescriptor(\.startTime)])).map(\.plan)
+    }
+
+    public func divePlan(id: UUID) throws -> DivePlan? {
+        _ = revision
+        return try divePlanRecord(id: id)?.plan
+    }
+
+    /// Saves a plan (adds it if it's new).
+    public func savePlan(_ plan: DivePlan) throws {
+        if let record = try divePlanRecord(id: plan.id) {
+            record.update(plan)
+        } else {
+            context.insert(DivePlanRecord(plan))
+            try removeTombstone(.divePlans, id: plan.id)
+        }
+        try commit()
+    }
+
+    public func deletePlan(id: UUID) throws {
+        guard let record = try divePlanRecord(id: id) else { return }
+        context.delete(record)
+        try addTombstone(.divePlans, id: id)
+        try commit()
+    }
+
+    func divePlanRecord(id: UUID) throws -> DivePlanRecord? {
+        var descriptor = FetchDescriptor<DivePlanRecord>(predicate: #Predicate { $0.id == id })
+        descriptor.fetchLimit = 1
+        return try context.fetch(descriptor).first
+    }
+
     // MARK: Private
 
     func record(id: UUID) throws -> DiveRecord? {
@@ -253,6 +307,7 @@ public final class DiveStore {
 
     /// Saves. `local` is false for changes sync brings in.
     func commit(local: Bool = true) throws {
+        invalidateDives()
         try context.save()
         revision += 1
         if local { onLocalChange?() }

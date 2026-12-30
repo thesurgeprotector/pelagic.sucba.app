@@ -41,7 +41,9 @@ struct ProfileView: View {
                         ProgressView().padding(.top, 60)
                     }
                     accountCard
+                    if env.reviews.isReviewer { reviewCard }
                     certifications
+                    stampsCard
                     lifeListCard
                     sitesCard
                     shopsCard
@@ -68,6 +70,35 @@ struct ProfileView: View {
             .sheet(isPresented: $showingAccount) { AccountView() }
         }
         .task(id: env.dives.revision) { reload() }
+        .task { await env.reviews.reload() }
+    }
+
+    /// Submissions waiting for the team. Only reviewer accounts see it.
+    private var reviewCard: some View {
+        NavigationLink { ReviewSubmissionsView() } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "checkmark.seal").font(.title3).foregroundStyle(.tint).frame(width: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Review Submissions").font(.headline).foregroundStyle(.primary)
+                    Text(reviewSummary).font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 8)
+    }
+
+    private var reviewSummary: String {
+        let count = env.reviews.queue.count
+        switch env.reviews.state {
+        case .loading: return String(localized: "Checking…")
+        case .failed where count == 0: return String(localized: "Couldn't check for submissions")
+        default: return count == 0 ? String(localized: "Nothing waiting") : String(localized: "\(count) waiting")
+        }
     }
 
     private func header(_ totals: LogbookTotals) -> some View {
@@ -171,6 +202,31 @@ struct ProfileView: View {
     }
 
     /// Every species logged (free for everyone).
+    private var stampsCard: some View {
+        NavigationLink { StampsView() } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "seal").font(.title3).foregroundStyle(.tint).frame(width: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Stamps").font(.headline).foregroundStyle(.primary)
+                    Text(stampsSummary).font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 8)
+    }
+
+    private var stampsSummary: String {
+        _ = env.dives.revision
+        let stamps = StampBook.stamps(dives: (try? env.dives.allDives()) ?? [], certifications: env.diver.profile.certifications)
+        let summary = StampSummary(stamps)
+        return summary.earned == 0 ? String(localized: "Log a dive to earn your first stamp") : String(localized: "\(summary.earned) of \(summary.total) stamped")
+    }
+
     private var lifeListCard: some View {
         NavigationLink { LifeListView() } label: {
             HStack(spacing: 12) {
@@ -264,6 +320,10 @@ struct ProfileView: View {
 
 #Preview("Profile") {
     ProfileView().environment(AppEnvironment.preview())
+}
+
+#Preview("Profile, reviewer") {
+    ProfileView().environment(AppEnvironment.preview(reviews: SubmissionReviews(previewQueue: .sample)))
 }
 
 #Preview("Profile, empty, dark") {

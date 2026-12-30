@@ -44,4 +44,4 @@ Android and the web follow the same rules: `PelagicKitTests/Sync` and `supabase/
 - Photo files removed from a dive stay in storage (no clean-up job yet).
 - Video clips stay in the Photos library; only their poster frame syncs.
 - Friends and shared trips from the app come with their own features.
-- Reviewing site submissions is done in the SQL editor: see "Divers' sites and public submissions" in `docs/dive-sites.md`.
+- Adding a reviewer is done in the SQL editor: see "Divers' sites and public submissions" in `docs/dive-sites.md`.

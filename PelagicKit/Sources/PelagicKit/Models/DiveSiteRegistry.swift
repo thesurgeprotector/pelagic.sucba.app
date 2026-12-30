@@ -97,6 +97,9 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     public var area: String
     /// State, province or region, e.g. "Sabah" ("" when not set).
     public var state: String
+    /// The nearest town (GeoNames), at most 70 km away. Nil when there is
+    /// none, or for sites divers added.
+    public var city: String?
     /// ISO 3166-1 alpha-2, e.g. "MY".
     public var countryCode: String
     public var latitude: Double
@@ -130,11 +133,12 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     /// Where the pin's coordinates come from: the first source.
     public var pinSource: PinSource? { sources.first.flatMap(PinSource.init(url:)) }
 
-    public init(id: UUID, name: String, area: String = "", state: String = "", countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil, photoSearch: String? = nil, outline: [[Coordinate]]? = nil, outlineArea: String? = nil, credit: SiteCredit? = nil) {
+    public init(id: UUID, name: String, area: String = "", state: String = "", city: String? = nil, countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil, photoSearch: String? = nil, outline: [[Coordinate]]? = nil, outlineArea: String? = nil, credit: SiteCredit? = nil) {
         self.id = id
         self.name = name
         self.area = area
         self.state = state
+        self.city = city
         self.countryCode = countryCode
         self.latitude = latitude
         self.longitude = longitude
@@ -150,7 +154,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, area, state, countryCode, latitude, longitude, pin, types, sources, lists, details, photoSearch, outline, outlineArea, credit
+        case id, name, area, state, city, countryCode, latitude, longitude, pin, types, sources, lists, details, photoSearch, outline, outlineArea, credit
     }
 
     public init(from decoder: any Decoder) throws {
@@ -159,6 +163,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         name = try c.decode(String.self, forKey: .name)
         area = try c.decodeIfPresent(String.self, forKey: .area) ?? ""
         state = try c.decodeIfPresent(String.self, forKey: .state) ?? ""
+        city = try c.decodeIfPresent(String.self, forKey: .city).flatMap { $0.isEmpty ? nil : $0 }
         countryCode = try c.decode(String.self, forKey: .countryCode)
         latitude = try c.decode(Double.self, forKey: .latitude)
         longitude = try c.decode(Double.self, forKey: .longitude)
@@ -182,6 +187,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         try c.encode(name, forKey: .name)
         try c.encode(area, forKey: .area)
         try c.encode(state, forKey: .state)
+        try c.encodeIfPresent(city, forKey: .city)
         try c.encode(countryCode, forKey: .countryCode)
         try c.encode(latitude, forKey: .latitude)
         try c.encode(longitude, forKey: .longitude)
@@ -221,7 +227,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     }
 
     /// The dive location a diver gets by choosing this site: name, link,
-    /// pin, area, state and country.
+    /// pin, area, city, state and country.
     public func location(locale: Locale = .current) -> DiveLocation {
         DiveLocation(
             siteName: name,
@@ -229,6 +235,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
             coordinate: coordinate,
             country: countryName(locale: locale),
             stateOrRegion: state.isEmpty ? nil : state,
+            city: city,
             region: area == name ? "" : area,
             countryCode: countryCode
         )
@@ -251,15 +258,28 @@ public struct DiveSiteRegistry: DiveSiteSource {
     public let lists: [SiteList]
     /// When the pins and sources were last checked (yyyy-MM-dd).
     public let checkedOn: String?
+    /// Goes up each time downloaded sites are added, so caches notice a
+    /// change that keeps the number of sites. 0 for the bundled list.
+    public let revision: Int
     private let byID: [UUID: RegistrySite]
 
-    public init(sites: [RegistrySite], list: ListSource? = nil, lists: [SiteList] = [], checkedOn: String? = nil) {
+    public init(sites: [RegistrySite], list: ListSource? = nil, lists: [SiteList] = [], checkedOn: String? = nil, revision: Int = 0) {
+        self.revision = revision
         self.sites = sites
         self.list = list
         self.lists = lists
         self.checkedOn = checkedOn
         self.byID = Dictionary(sites.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
+
+    /// This registry with divers' published sites added (`SiteRegistryStore`).
+    /// A site already here is kept as it is.
+    public func adding(_ published: [RegistrySite], revision: Int) -> DiveSiteRegistry {
+        DiveSiteRegistry(sites: sites + published.filter { byID[$0.id] == nil }, list: list, lists: lists, checkedOn: checkedOn, revision: revision)
+    }
+
+    /// Sites divers submitted.
+    public var submittedSites: [RegistrySite] { sites.filter { $0.credit != nil } }
 
     // MARK: Loading
 
@@ -440,4 +460,8 @@ public enum PinSource: String, Sendable, Equatable {
     }
 
     public static let openStreetMapAttribution = "© OpenStreetMap contributors"
+
+    /// Shown at the bottom of every dive site page (Serge, 2026-12-27): many
+    /// exact spots are never published, so a pin is a reference point only.
+    public static let locationDisclaimer = "Locations are for reference only and may be approximate for logistical or safety reasons, or to protect local knowledge. Don't use them to navigate to a dive site. Check with a local dive operator for precise access information."
 }

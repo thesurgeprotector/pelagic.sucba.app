@@ -22,7 +22,7 @@ struct DiveSkyRows: View {
                 SkyRow("Dive started", icon: Self.periodIcon(period), value: Self.periodLabel(period))
             }
             if let moon = sky.moon {
-                SkyRow("Moon", icon: Self.moonIcon(moon.name), value: "\(Self.moonLabel(moon.name)), \(Int((moon.illumination * 100).rounded())) % lit")
+                SkyRow("Moon", icon: Self.moonIcon(moon.name), value: "\(Self.moonLabel(moon.name)), \(Int((moon.illumination * 100).rounded()))% lit")
             }
             if let tide = sky.tide {
                 SkyRow("Tide", icon: tide.stage == .falling || tide.stage == .high ? "water.waves.and.arrow.down" : "water.waves.and.arrow.up", value: tideText(tide))

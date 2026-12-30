@@ -45,7 +45,7 @@ struct BackupView: View {
             } header: {
                 Text("Back Up")
             } footer: {
-                Text("One file with your dives, gear locker, profile, certifications, and shops and dive centers. Save it to Files or AirDrop it to your new device. Dive photos and videos aren't in the file yet.")
+                Text("One file with your dives, planned dives, gear locker, profile, certifications, and shops and dive centers. Save it to Files or AirDrop it to your new device. Dive photos and videos aren't in the file yet.")
             }
 
             Section {
@@ -56,7 +56,7 @@ struct BackupView: View {
             } header: {
                 Text("Restore")
             } footer: {
-                Text("Adds the backup's dives and gear to this device. Items that are already here are replaced by the backup's copy. Nothing is deleted.")
+                Text("Adds the backup's dives, planned dives and gear to this device. Items that are already here are replaced by the backup's copy. Nothing is deleted.")
             }
 
             if let errorMessage {
@@ -89,7 +89,7 @@ struct BackupView: View {
         preparing = true
         defer { preparing = false }
         do {
-            let backup = Backup(profile: env.diver.profile, profilePhoto: env.diver.profile.hasPhoto ? env.diver.photoData() : nil, dives: try env.dives.allDives(), gear: try env.dives.lockerItems())
+            let backup = Backup(profile: env.diver.profile, profilePhoto: env.diver.profile.hasPhoto ? env.diver.photoData() : nil, dives: try env.dives.allDives(), gear: try env.dives.lockerItems(), plans: try env.dives.divePlans())
             let data = try backup.encoded()
             let folder = FileManager.default.temporaryDirectory.appending(path: "Backup", directoryHint: .isDirectory)
             try? FileManager.default.removeItem(at: folder)
@@ -122,6 +122,7 @@ struct BackupView: View {
         do {
             try env.dives.save(backup.dives)
             for item in backup.gear { try env.dives.updateLockerItem(item) }
+            for plan in backup.plans ?? [] { try env.dives.savePlan(plan) }
             let current = env.diver.profile
             let takesPhoto = !current.hasPhoto && backup.profilePhoto != nil
             env.diver.update { profile in

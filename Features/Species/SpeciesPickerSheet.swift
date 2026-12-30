@@ -22,10 +22,19 @@ struct SpeciesPickerSheet: View {
     /// The dive's pin, else its reports area's centre.
     private var point: Coordinate? { dive.location.coordinate ?? area?.center }
 
-    private var siteList: SpeciesSiteList? {
-        guard let point else { return nil }
-        let own = area.map { a in LifeList.ownSightings(in: a, dives: otherDives.filter { $0.id != dive.id } + [dive], database: database) } ?? [:]
-        return SpeciesSiteList.make(area: area, point: point, category: category.id, month: month, database: database, ownSightings: own)
+    /// Worked out once, off the main thread, when the sheet opens
+    /// (2026-12-23: in `body` it ran on every keystroke).
+    @State private var siteList: SpeciesSiteList?
+
+    private func makeSiteList() async {
+        guard let point, siteList == nil else { return }
+        let area = area, dives = otherDives.filter { $0.id != dive.id } + [dive]
+        let category = category.id, month = month, database = database
+        let made = await Task.detached(priority: .userInitiated) {
+            let own = area.map { LifeList.ownSightings(in: $0, dives: dives, database: database) } ?? [:]
+            return SpeciesSiteList.make(area: area, point: point, category: category, month: month, database: database, ownSightings: own)
+        }.value
+        withAnimation(.easeOut(duration: 0.2)) { siteList = made }
     }
 
     private var results: [SpeciesProfile] {
@@ -46,6 +55,7 @@ struct SpeciesPickerSheet: View {
             }
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search \(category.name.lowercased())"))
             .autocorrectionDisabled()
+            .task { await makeSiteList() }
             .navigationTitle(category.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -81,6 +91,13 @@ struct SpeciesPickerSheet: View {
                 }
             } footer: {
                 Text(footer(for: siteList))
+            }
+        } else if point != nil, siteList == nil {
+            Section {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text("Finding what's here…").foregroundStyle(.secondary)
+                }
             }
         } else {
             Section {
@@ -124,8 +141,10 @@ struct SpeciesPickerSheet: View {
     }
 
     private func row(_ profile: SpeciesProfile, count: Int?, likelihood: Likelihood?, inRangeOnly: Bool = false) -> some View {
+        // Tapping the row opens the species, with "Add to Dive"; the +
+        // adds it straight away (Serge, 2026-12-23: look before adding).
         HStack(spacing: 12) {
-            Button { pick(profile) } label: {
+            NavigationLink(value: profile) {
                 HStack(spacing: 12) {
                     SpeciesThumbnail(profile: profile, systemImage: category.systemImage)
                     VStack(alignment: .leading, spacing: 3) {
@@ -141,18 +160,18 @@ struct SpeciesPickerSheet: View {
                         }
                     }
                     Spacer(minLength: 0)
-                    Image(systemName: alreadyLogged.contains(profile.id) ? "checkmark.circle.fill" : "plus.circle.fill")
-                        .font(.title2)
-                        .foregroundStyle(.tint)
                 }
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.borderless)
-            NavigationLink(value: profile) {
-                Image(systemName: "info.circle").foregroundStyle(.secondary)
+            .accessibilityHint(Text("Shows the species"))
+            Button { pick(profile) } label: {
+                Image(systemName: alreadyLogged.contains(profile.id) ? "checkmark.circle.fill" : "plus.circle.fill")
+                    .font(.title2)
+                    .foregroundStyle(.tint)
             }
+            .buttonStyle(.borderless)
             .fixedSize()
-            .accessibilityLabel(Text("About \(profile.commonName)"))
+            .accessibilityLabel(Text("Add \(profile.commonName)"))
         }
     }
 

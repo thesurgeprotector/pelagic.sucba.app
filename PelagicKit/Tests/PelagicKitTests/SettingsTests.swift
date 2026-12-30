@@ -124,3 +124,20 @@ struct FullDateTests {
         #expect(prefs.fullDateAndTime(date, timeZone: TimeZone(identifier: "UTC")!, locale: Locale(identifier: "en_US")) == "Saturday, 5 Dec 2026, 14:07")
     }
 }
+
+@MainActor
+struct ConfirmSwipeDeleteTests {
+    @Test func asksUntilTurnedOffAndCanBeTurnedBackOn() throws {
+        let name = "ConfirmSwipeDeleteTests"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defaults.removePersistentDomain(forName: name)
+        defer { defaults.removePersistentDomain(forName: name) }
+
+        let store = PreferencesStore(defaults: defaults)
+        #expect(store.confirmSwipeDelete)
+        store.confirmSwipeDelete = false
+        #expect(!PreferencesStore(defaults: defaults).confirmSwipeDelete)
+        store.confirmSwipeDelete = true
+        #expect(PreferencesStore(defaults: defaults).confirmSwipeDelete)
+    }
+}

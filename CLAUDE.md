@@ -41,8 +41,9 @@ Never bury logic that Android or the web will also need inside a view or an Appl
 
 (The tier is "<display name> Pro"; use `Brand.proName` in UI.)
 
-- **Free:** log dives by hand and edit any field (including the dive title), dive count, file import and dive computer sync, a map pin per dive, export, friends, sharing dives to Instagram and with friends, and species (the species list, species pages and the life list; Serge, 2026-12-12).
-- **Pro (paid):** everything else: the full interactive profile chart and advanced stats, dive site registry pages, gear locker and maintenance, photos, trips and buddy dives, year in review, conditions, the tech diving section (trimix, doubles, stage and deco tanks, deco stops, tech equipment).
+- **Free:** log dives by hand and edit any field (including the dive title), dive count, file import and dive computer sync, a map pin per dive, export, friends, sharing dives to Instagram and with friends, trips, buddy dives and buddy sharing, the Gear Locker itself with kits and usage (Serge, 2026-12-15), and species (the species list, species pages and the life list; Serge, 2026-12-12).
+- **Give more away free than rivals do** (Serge, 2026-12-15). Before gating anything new, check `docs/feature-plan.md` and the free tiers it lists for competing apps.
+- **Pro (paid):** everything else: the full interactive profile chart and advanced stats, dive site registry pages, gear service schedules and reminders (`gearMaintenance`), photos, year in review, conditions, the tech diving section (trimix, doubles, stage and deco tanks, deco stops, tech equipment).
 - Every Pro feature checks the one **`EntitlementsService`** (`PelagicKit/Sources/PelagicKit/Services/EntitlementsService.swift`) with `access(to: ProFeature)`. Never check StoreKit, a flag or a user default directly from a feature. Free features are never gated and must not be added to `ProFeature`.
 - Debug builds can switch Pro on and off (`EntitlementsService.debugOverride`). Debug builds start as Pro. Only expose the switch in `#if DEBUG` UI.
 - **If Pro lapses, nothing is deleted or hidden: Pro data becomes read-only** (`FeatureAccess.readOnly`). It stays visible and exportable.
@@ -65,6 +66,8 @@ Never bury logic that Android or the web will also need inside a view or an Appl
 - **v3:** species catalog for more regions (started early: see `docs/species.md`), "who saw what" on each dive, ID help.
 - **v4:** weather, tides and dive conditions.
 
+Features added to match or beat competing apps (Serge, 2026-12-15): Stamps (our badges; never call them "badges" in the app), a stats section as deep as Slopes or Flighty, Home Screen widgets, a Lock Screen and Dynamic Island dive timer, Apple Health import (Apple Watch Ultra dives), paper logbook scanning, a dive "divability" score and dive planning. How and when each is built: **`docs/feature-plan.md`**. Divability, planning and no-stop limit rules (Bühlmann ZH-L16C, air and nitrox; Serge, 2026-12-25): `docs/divability-and-planning.md`.
+
 ## Repository layout
 
 ```
@@ -73,6 +76,8 @@ App/                      App entry point and wiring (PelagicApp, AppEnvironment
 Features/                 One folder per feature; small SwiftUI views only
 DesignSystem/             Brand, colors, typography, reusable components
 Resources/                Assets.xcassets; SupabaseConfig.plist (gitignored)
+Widgets/                  Widget extension: widgets and the dive timer's Live Activity
+WidgetShared/             Compiled into both the app and the widget extension
 PelagicTests/             App test target (wiring, not logic)
 Config/                   xcconfigs (Brand = display name + bundle ID) and the Supabase example plist
 PelagicKit/               Local Swift package: all non-view code
@@ -86,7 +91,7 @@ PelagicKit/               Local Swift package: all non-view code
 docs/                     Research and decision records (dive-computer-support.md)
 ```
 
-The project uses **folder-synced groups**: any file you add under `App/`, `Features/`, `DesignSystem/`, `Resources/` or `PelagicTests/` is picked up by its target automatically. Do not hand-edit `project.pbxproj` to add files. Anything placed in `Resources/` is bundled into the app.
+The project uses **folder-synced groups**: any file you add under `App/`, `Features/`, `DesignSystem/`, `Resources/`, `Widgets/`, `WidgetShared/` or `PelagicTests/` is picked up by its target automatically. Do not hand-edit `project.pbxproj` to add files. Anything placed in `Resources/` is bundled into the app.
 
 PelagicKit folders are organisation inside one module. Split into separate modules only if build times or boundaries call for it, and ask first.
 
@@ -95,7 +100,7 @@ PelagicKit folders are organisation inside one module. Split into separate modul
 - Supabase URL and key are read from `Resources/SupabaseConfig.plist`, which is **gitignored**. Copy `Config/SupabaseConfig.example.plist` there and fill in `SUPABASE_URL` and `SUPABASE_ANON_KEY` (Supabase dashboard, Project Settings > API).
 - Only the anon (publishable) key goes in the app. **Never the service role key.** Security comes from Row Level Security policies in Postgres.
 - If the file is missing or still holds `REPLACE_ME`, the app runs offline (`AppEnvironment.Backend.unavailable`) rather than crashing.
-- Bundle ID is set in `Config/Brand.xcconfig` (`PELAGIC_BUNDLE_ID`).
+- Bundle ID is set in `Config/Brand.xcconfig` (`PELAGIC_BUNDLE_ID`). To sign with another ID on the command line, override `PELAGIC_BUNDLE_ID`, never `PRODUCT_BUNDLE_IDENTIFIER`: the widget extension and the App Group are named from it.
 
 ## How to build and test
 
@@ -108,7 +113,7 @@ PelagicKit folders are organisation inside one module. Split into separate modul
 - Swift 6 strict concurrency: UI-facing services are `@MainActor @Observable`; value types and protocols crossing actors are `Sendable`.
 - Inject services through `AppEnvironment` and the SwiftUI environment, not singletons.
 - Write new calculations as pure functions or value types in PelagicKit with tests next to them in `PelagicKitTests`.
-- Name Pro checks after the feature (`entitlements.access(to: .gearLocker)`), and handle `.readOnly` by disabling edits, never by hiding data.
+- Name Pro checks after the feature (`entitlements.access(to: .gearMaintenance)`), and handle `.readOnly` by disabling edits, never by hiding data.
 - The Supabase schema lives in `supabase/migrations/` (one new file per change, never edit an applied one) with SQL checks in `supabase/tests/`. Synced tables share one shape (id, user_id, modified_at, deleted, payload, updated_at) and last write wins; see `docs/supabase-setup.md`. A new synced object needs a table in that shape, a `SyncTable` case and tests in `PelagicKitTests/Sync`.
 
 ## Open decisions

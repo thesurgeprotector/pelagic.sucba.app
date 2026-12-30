@@ -13,6 +13,21 @@ struct DiveStoreTests {
         #expect(dives.last == SampleDives.morningReef)
     }
 
+    @Test func keptDivesFollowEverySaveAndDelete() throws {
+        let store = DiveStore.inMemory(seed: SampleDives.all)
+        #expect(try store.allDives().count == 3)
+        var dive = SampleDives.nightShore
+        dive.title = "Kept, then edited"
+        try store.save(dive)
+        #expect(try store.allDives().first { $0.id == dive.id }?.title == "Kept, then edited")
+        try store.delete(id: dive.id)
+        #expect(try store.allDives().count == 2)
+        var new = SampleDives.morningReef
+        new.id = UUID()
+        try store.save([new])
+        #expect(try store.allDives().contains { $0.id == new.id })
+    }
+
     @Test func saveUpdatesAnExistingDive() throws {
         let store = DiveStore.inMemory(seed: SampleDives.all)
         var dive = SampleDives.nightShore

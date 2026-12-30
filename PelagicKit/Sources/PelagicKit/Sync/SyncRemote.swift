@@ -29,6 +29,8 @@ public enum SyncBucket: String, Sendable, CaseIterable {
 public enum SyncRemoteError: Error, Equatable, Sendable {
     case notFound
     case notSignedIn
+    /// The server doesn't have this table yet: its migration hasn't been run.
+    case missingTable
 }
 
 /// Keeps rows and files in memory and applies the same last-write-wins rule
@@ -38,14 +40,19 @@ public actor InMemorySyncRemote: SyncRemote {
     public private(set) var files: [String: Data] = [:]
     /// Set to make every call fail, e.g. with `URLError(.notConnectedToInternet)`.
     public var failure: (any Error)?
+    /// Tables this server doesn't have, as before their migration is run.
+    public var missingTables: Set<SyncTable> = []
     private var clock = 0
 
     public init() {}
 
     public func setFailure(_ error: (any Error)?) { failure = error }
 
+    public func setMissingTables(_ tables: Set<SyncTable>) { missingTables = tables }
+
     public func push(_ rows: [SyncRow], to table: SyncTable) async throws {
         if let failure { throw failure }
+        if missingTables.contains(table) { throw SyncRemoteError.missingTable }
         for row in rows {
             if let existing = tables[table]?[row.id], row.modifiedAt < existing.modifiedAt { continue }
             clock += 1
@@ -58,6 +65,7 @@ public actor InMemorySyncRemote: SyncRemote {
 
     public func pull(_ table: SyncTable, after cursor: String?, limit: Int) async throws -> [SyncRow] {
         if let failure { throw failure }
+        if missingTables.contains(table) { throw SyncRemoteError.missingTable }
         let rows = (tables[table] ?? [:]).values
             .filter { cursor == nil || $0.serverUpdatedAt! > cursor! }
             .sorted { $0.serverUpdatedAt! < $1.serverUpdatedAt! }

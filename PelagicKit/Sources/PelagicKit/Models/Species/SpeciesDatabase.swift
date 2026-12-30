@@ -78,12 +78,33 @@ public struct SpeciesPhoto: Codable, Sendable, Equatable, Hashable {
 
 /// One filled area of a range map, latitude/longitude rings.
 public struct RangePolygon: Codable, Sendable, Equatable, Hashable {
-    public var outer: [Coordinate]
+    public var outer: [Coordinate] { didSet { bounds = Bounds(outer) } }
     public var holes: [[Coordinate]]
+    /// The outer ring's box, so a point far away is ruled out at once
+    /// instead of walking every edge (a dive page spent 3 s here on the
+    /// phone, 2026-12-23).
+    private var bounds: Bounds
+
+    struct Bounds: Sendable, Equatable, Hashable {
+        var minLat = 0.0, maxLat = 0.0, minLon = 0.0, maxLon = 0.0
+        init(_ ring: [Coordinate]) {
+            guard let first = ring.first else { return }
+            minLat = first.latitude; maxLat = first.latitude
+            minLon = first.longitude; maxLon = first.longitude
+            for c in ring {
+                minLat = min(minLat, c.latitude); maxLat = max(maxLat, c.latitude)
+                minLon = min(minLon, c.longitude); maxLon = max(maxLon, c.longitude)
+            }
+        }
+        func contains(_ p: Coordinate) -> Bool {
+            p.latitude >= minLat && p.latitude <= maxLat && p.longitude >= minLon && p.longitude <= maxLon
+        }
+    }
 
     public init(outer: [Coordinate], holes: [[Coordinate]] = []) {
         self.outer = outer
         self.holes = holes
+        self.bounds = Bounds(outer)
     }
 
     enum CodingKeys: String, CodingKey { case outer, holes }
@@ -96,6 +117,7 @@ public struct RangePolygon: Codable, Sendable, Equatable, Hashable {
         }
         outer = ring(try c.decode([[Double]].self, forKey: .outer))
         holes = (try c.decodeIfPresent([[[Double]]].self, forKey: .holes) ?? []).map(ring)
+        bounds = Bounds(outer)
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -106,7 +128,7 @@ public struct RangePolygon: Codable, Sendable, Equatable, Hashable {
 
     /// Inside the outer ring and outside every hole (even-odd rule).
     public func contains(_ point: Coordinate) -> Bool {
-        guard Self.ring(outer, contains: point) else { return false }
+        guard bounds.contains(point), Self.ring(outer, contains: point) else { return false }
         return !holes.contains { Self.ring($0, contains: point) }
     }
 

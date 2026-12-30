@@ -25,15 +25,30 @@ final class AppEnvironment {
     let auth: AuthService
     /// Keeps this device in step with Supabase while signed in.
     let sync: SyncEngine
+    /// The dive sites the app shows: bundled, plus divers' published ones.
+    let sites: SiteRegistryStore
+    /// Submissions waiting for the team; only for reviewer accounts.
+    let reviews: SubmissionReviews
     /// Looks up weather and sea conditions for dives (Pro).
     let conditions: ConditionsService
+    /// Forecasts and official warnings ahead, for divability and plans.
+    let forecasts: ForecastService
     /// Puts dives in their place's time zone.
     let timeZones: PlaceTimeZoneService
+    /// Reads dives from dive computers over Bluetooth. Nil until the app has
+    /// a connector; the Connect screen then points to file import.
+    let diveComputers: (any DiveComputerConnector)?
+    /// The dive timer, also on the Lock Screen.
+    let timer: DiveTimerStore
+    /// Dives an Apple Watch saved in Apple Health.
+    let health: any HealthDiveSource
+    /// Where a widget or shortcut asked to go.
+    let router = AppRouter()
     /// Set when the on-disk store could not open and dives are kept in
     /// memory for this session. The logbook shows an error state.
     let storageError: (any Error)?
 
-    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), storageError: (any Error)? = nil) {
+    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, sites: SiteRegistryStore = SiteRegistryStore(remote: nil), reviews: SubmissionReviews = SubmissionReviews(remote: nil), conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), forecasts: ForecastService? = nil, timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, timer: DiveTimerStore = .scratch(), health: any HealthDiveSource = PreviewHealthDives(), storageError: (any Error)? = nil) {
         self.entitlements = entitlements
         self.backend = backend
         self.dives = dives
@@ -42,9 +57,15 @@ final class AppEnvironment {
         self.diver = diver
         self.auth = auth ?? AuthService(provider: nil)
         self.sync = sync ?? SyncEngine(dives: dives, diver: diver, photos: photos, stateURL: nil, makeRemote: nil)
+        self.sites = sites
+        self.reviews = reviews
+        self.diveComputers = diveComputers
+        self.timer = timer
+        self.health = health
         self.storageError = storageError
         let conditions = ConditionsService(provider: conditionsProvider, store: dives)
         self.conditions = conditions
+        self.forecasts = forecasts ?? ForecastService(provider: PreviewForecasts(mode: .offline), alerts: PreviewForecasts(mode: .offline))
         conditions.lookupsAllowed = { [entitlements] in entitlements.access(to: .conditions).canEdit }
         conditions.autoFillEnabled = { [entitlements, preferences] in
             entitlements.access(to: .conditions).canEdit && preferences.autoFillConditions
@@ -53,6 +74,12 @@ final class AppEnvironment {
         self.timeZones = timeZones
         timeZones.sunTagsEnabled = { [preferences] in preferences.logAutomation.sunTags }
         timeZones.onSettled = { [weak conditions] settled in conditions?.divesSaved(settled) }
+        // A published site shows here at once, and its status comes back to
+        // the diver through sync.
+        reviews.onPublished = { [weak sites, weak sync = self.sync] in
+            Task { await sites?.refresh(force: true) }
+            sync?.requestSync()
+        }
         // A dive that may be in the wrong time zone is looked up for
         // conditions after its zone is checked, at its corrected time.
         dives.onDivesSaved = { [weak conditions, weak timeZones] saved in
@@ -61,6 +88,21 @@ final class AppEnvironment {
             timeZones.divesSaved(waiting)
             conditions?.divesSaved(saved.filter { !timeZones.needsCheck($0) })
         }
+    }
+
+    /// Saves dives from a file or a dive computer, tagged like any new dive.
+    func saveImported(_ imported: [DiveLog]) throws {
+        var logged = imported
+        if preferences.logAutomation.sunTags {
+            logged = logged.map { SunTags.applying(to: $0, previous: nil) }
+        }
+        try dives.save(logged)
+    }
+
+    /// Deletes a dive for good, then its photo files.
+    func deleteDive(_ dive: DiveLog) throws {
+        try dives.delete(id: dive.id)
+        for photo in dive.photos { try? photos.delete(id: photo.id) }
     }
 
     /// Restores the saved sign-in. Sync follows `auth.account` (see `PelagicApp`).
@@ -87,11 +129,15 @@ final class AppEnvironment {
         let diver = DiverProfileStore.live()
         var auth: AuthService?
         var sync: SyncEngine?
+        var sites = SiteRegistryStore(remote: nil)
+        var reviews = SubmissionReviews(remote: nil)
         if case .ready(let supabase) = backend {
             auth = AuthService(provider: supabase.authProvider)
             sync = SyncEngine(dives: dives, diver: diver, photos: photos, stateURL: SyncEngine.defaultStateURL()) { userID in
                 supabase.syncRemote(userID: userID)
             }
+            sites = SiteRegistryStore(remote: supabase.communitySites, cacheURL: SiteRegistryStore.defaultCacheURL())
+            reviews = SubmissionReviews(remote: supabase.reviewRemote)
         }
         return AppEnvironment(
             entitlements: .defaultForBuild(),
@@ -102,24 +148,34 @@ final class AppEnvironment {
             diver: diver,
             auth: auth,
             sync: sync,
+            sites: sites,
+            reviews: reviews,
             conditionsProvider: OpenMeteoProvider(),
+            forecasts: ForecastService(provider: OpenMeteoProvider(), alerts: NationalWeatherServiceProvider(), folder: ForecastService.defaultFolder()),
             timeZoneLookup: GeocoderTimeZoneLookup(),
+            timer: DiveTimerStore(display: DiveTimerActivity()),
+            health: HealthDiveReader(),
             storageError: storageError
         )
     }
 
     /// For Xcode Previews and tests: Pro on (unless `tier` says otherwise), no backend, in-memory dives.
-    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver, auth: AuthService.State = .signedOut, sync: SyncEngine.Status = .signedOut) -> AppEnvironment {
+    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver, auth: AuthService.State = .signedOut, sync: SyncEngine.Status = .signedOut, reviews: SubmissionReviews = SubmissionReviews(remote: nil), forecasts: PreviewForecasts.Mode = .sample, plans: [DivePlan] = [], forecastService: ForecastService? = nil, timer: DiveTimer = .init()) -> AppEnvironment {
         let preferences = PreferencesStore(defaults: UserDefaults(suiteName: "preview")!)
         preferences.units = units
+        let store = DiveStore.inMemory(seed: seed)
+        for plan in plans { try? store.savePlan(plan) }
         return AppEnvironment(
             entitlements: EntitlementsService(source: StubEntitlementSource(tier: tier), initialTier: tier),
             backend: .unavailable(.fileMissing),
-            dives: DiveStore.inMemory(seed: seed),
+            dives: store,
             preferences: preferences,
             diver: .temporary(diver),
             auth: AuthService(previewState: auth),
-            sync: .preview(sync, lastSyncedAt: sync == .idle ? .now.addingTimeInterval(-300) : nil)
+            sync: .preview(sync, lastSyncedAt: sync == .idle ? .now.addingTimeInterval(-300) : nil),
+            reviews: reviews,
+            forecasts: forecastService ?? ForecastService(provider: PreviewForecasts(mode: forecasts), alerts: PreviewForecasts(mode: forecasts)),
+            timer: .scratch(timer)
         )
     }
 
@@ -140,6 +196,13 @@ extension PhotoStore {
     /// Application Support cannot be opened.
     static func temporary() -> PhotoStore {
         PhotoStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent("DivePhotos", isDirectory: true))
+    }
+}
+
+extension DiveTimerStore {
+    /// Kept nowhere and shown nowhere else, for previews and tests.
+    static func scratch(_ timer: DiveTimer = .init()) -> DiveTimerStore {
+        DiveTimerStore(timer: timer, defaults: UserDefaults(suiteName: "preview.timer")!)
     }
 }
 
@@ -167,4 +230,22 @@ struct OfflineConditionsProvider: ConditionsProvider {
     func conditions(at coordinate: Coordinate, hour: Date, includeSea: Bool) async throws -> MeasuredConditions {
         throw URLError(.notConnectedToInternet)
     }
+}
+
+/// For previews and tests: never touches the network.
+struct PreviewForecasts: ForecastProvider, MarineAlertsProvider {
+    enum Mode { case sample, warning, empty, loading, offline }
+    var mode: Mode
+
+    func forecast(at coordinate: Coordinate, includeSea: Bool) async throws -> SiteForecast {
+        switch mode {
+        case .sample, .warning: return SampleForecast.forecast(at: coordinate, includesSea: includeSea)
+        case .empty: return SiteForecast(coordinate: coordinate, includesSea: includeSea, hours: [])
+        case .loading: try await Task.sleep(for: .seconds(3600)); throw URLError(.timedOut)
+        case .offline: throw URLError(.notConnectedToInternet)
+        }
+    }
+
+    func covers(countryCode: String?) -> Bool { mode == .warning }
+    func alerts(at coordinate: Coordinate) async throws -> [MarineAlert] { [SampleForecast.alert()] }
 }

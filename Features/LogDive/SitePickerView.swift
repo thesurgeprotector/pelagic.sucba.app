@@ -6,7 +6,9 @@ import PelagicKit
 struct SitePickerView: View {
     @Binding var location: DiveLocation
     let sites: PastDiveSites
-    var registry: DiveSiteRegistry = .bundled
+    /// Called with the place of a site the diver picked, not a typed name.
+    var onChoose: (DiveLocation) -> Void = { _ in }
+    private var registry: DiveSiteRegistry { env.sites.registry }
     @Environment(AppEnvironment.self) private var env
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
@@ -18,7 +20,9 @@ struct SitePickerView: View {
         NavigationStack {
             List {
                 let trimmed = query.trimmingCharacters(in: .whitespaces)
-                let registryMatches = trimmed.isEmpty ? [] : registry.searchSites(trimmed)
+                // A published site of the diver's own is listed under My dive sites.
+                let myIDs = Set(mySites.map(\.id))
+                let registryMatches = trimmed.isEmpty ? [] : registry.searchSites(trimmed).filter { !myIDs.contains($0.id) }
                 let mine = DiverSitesSource(sites: mySites)
                 let myMatches = mine.search(trimmed)
                 if !trimmed.isEmpty, !sites.sites.contains(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }),
@@ -102,9 +106,7 @@ struct SitePickerView: View {
             .sheet(item: $addingSite) { site in
                 DiverSiteEditor(site: site) { saved in
                     let operatorName = location.operatorName
-                    location = saved.diveLocation
-                    location.operatorName = operatorName
-                    dismiss()
+                    use(saved.diveLocation, operatorName: operatorName)
                 }
             }
             .navigationTitle("Dive Site")
@@ -126,16 +128,20 @@ struct SitePickerView: View {
     private func choose(_ site: DiveSiteOption) {
         let operatorName = location.operatorName
         let pin = location.coordinate
-        location = site.location
-        location.operatorName = operatorName
-        if location.coordinate == nil { location.coordinate = pin }
-        dismiss()
+        var chosen = site.location
+        if chosen.coordinate == nil { chosen.coordinate = pin }
+        use(chosen, operatorName: operatorName)
     }
 
     private func choose(_ site: RegistrySite) {
-        let operatorName = location.operatorName
-        location = site.location()
-        location.operatorName = operatorName
+        use(site.location(), operatorName: location.operatorName)
+    }
+
+    private func use(_ chosen: DiveLocation, operatorName: String) {
+        var chosen = chosen
+        chosen.operatorName = operatorName
+        location = chosen
+        onChoose(chosen)
         dismiss()
     }
 
@@ -167,7 +173,7 @@ private struct SiteRow: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else if case .pastDive(let count) = site.origin {
-                    Text("\(count) dives").font(.caption).foregroundStyle(.secondary)
+                    Text(count == 1 ? "1 dive" : "\(count) dives").font(.caption).foregroundStyle(.secondary)
                 }
             }
         }

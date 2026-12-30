@@ -25,6 +25,8 @@ let package = Package(
             dependencies: [.product(name: "Supabase", package: "supabase-swift")],
             // Subdivisions.json: state/province lists from Unicode CLDR
             // (Unicode License v3, notice in CLDR-LICENSE.txt).
+            // Resources include CountryOutlines.json, simplified from Natural Earth
+            // (public domain; credit "Made with Natural Earth"), see scripts/stamps.
             resources: [.process("Resources")]
         ),
         .testTarget(name: "PelagicKitTests", dependencies: ["PelagicKit"]),

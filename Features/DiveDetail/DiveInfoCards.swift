@@ -239,15 +239,16 @@ struct ConditionsCard: View {
 }
 
 struct SiteCard: View {
+    @Environment(AppEnvironment.self) private var env
     let location: DiveLocation
     let edit: () -> Void
 
     var body: some View {
         Card(title: "Site", systemImage: "mappin.and.ellipse", actionTitle: "Edit", action: edit) {
             CardRow("Site", location.siteName)
-            if let site = DiveSiteRegistry.bundled.site(for: location) {
+            if let site = env.sites.registry.site(for: location) {
                 NavigationLink {
-                    DiveSiteDetailView(site: site)
+                    DiveSiteDetailView(site: site, registry: env.sites.registry)
                 } label: {
                     HStack {
                         Label("Site page", systemImage: "water.waves")
@@ -317,6 +318,8 @@ struct GearCard: View {
 
 struct BuddiesCard: View {
     let people: DivePeople
+    /// The diver's cards, to name the one an instructor taught.
+    var certifications: [Certification] = []
     let edit: () -> Void
 
     var body: some View {
@@ -349,7 +352,9 @@ struct BuddiesCard: View {
         let number = people.guideNumber.map { number in
             [people.guideAgency.map { $0 == .other ? "" : $0.shortName } ?? "", number].filter { !$0.isEmpty }.joined(separator: " ")
         }
-        return [String(localized: "Guide"), people.guideCenter, number].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+        let role = people.guideRole == .instructor ? String(localized: "Instructor") : String(localized: "Guide")
+        let taught = people.certification(in: certifications)?.course.displayName
+        return [role, taught, people.guideCenter, number].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 }
 

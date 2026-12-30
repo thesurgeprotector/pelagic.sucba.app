@@ -113,10 +113,12 @@ select pg_temp.check(
   'the published site and its credit are public');
 reset role;
 
+-- Edits after a review need a later time than the review's (the real clock),
+-- so they are dated far ahead.
 -- Diver A tries to withdraw it and change the credit: a published site stays.
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
-update public.diver_sites set modified_at = '2026-12-13T09:00:00.000Z',
+update public.diver_sites set modified_at = '2099-12-13T09:00:00.000Z',
   payload = payload - 'submission' || '{"name":"Renamed (placeholder)"}'
   where id = '20000000-0000-0000-0000-000000000002';
 select pg_temp.check(
@@ -125,8 +127,8 @@ select pg_temp.check(
   'a published site cannot be withdrawn from the app; the diver''s own copy still takes edits');
 
 -- An anonymous submission, declined, then resubmitted.
-update public.diver_sites set modified_at = '2026-12-13T09:00:00.000Z',
-  payload = payload || '{"submission":{"credit":{"anonymous":true},"submittedAt":"2026-12-13T09:00:00.000Z"}}'
+update public.diver_sites set modified_at = '2099-12-13T09:00:00.000Z',
+  payload = payload || '{"submission":{"credit":{"anonymous":true},"submittedAt":"2099-12-13T09:00:00.000Z"}}'
   where id = '20000000-0000-0000-0000-000000000001';
 reset role;
 
@@ -141,15 +143,15 @@ select pg_temp.check(
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
 -- An edit to the same submission keeps the team's decision...
-update public.diver_sites set modified_at = '2026-12-14T09:00:00.000Z',
+update public.diver_sites set modified_at = '2099-12-14T09:00:00.000Z',
   payload = jsonb_set(payload, '{submission,review}', 'null')
   where id = '20000000-0000-0000-0000-000000000001';
 select pg_temp.check(
   (select submission_status = 'rejected' from public.diver_sites where id = '20000000-0000-0000-0000-000000000001'),
   'clearing the review without resubmitting changes nothing');
 -- ...and a resubmission (new submittedAt) waits for review again.
-update public.diver_sites set modified_at = '2026-12-14T10:00:00.000Z',
-  payload = jsonb_set(payload, '{submission}', '{"credit":{"anonymous":true},"submittedAt":"2026-12-14T10:00:00.000Z","review":{"status":"approved"}}')
+update public.diver_sites set modified_at = '2099-12-14T10:00:00.000Z',
+  payload = jsonb_set(payload, '{submission}', '{"credit":{"anonymous":true},"submittedAt":"2099-12-14T10:00:00.000Z","review":{"status":"approved"}}')
   where id = '20000000-0000-0000-0000-000000000001';
 select pg_temp.check(
   (select submission_status = 'pending' from public.diver_sites where id = '20000000-0000-0000-0000-000000000001'),
@@ -165,7 +167,7 @@ select pg_temp.check(
 -- A dive at the diver's site links to the public site once it is published.
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
-insert into public.dives (id, modified_at, payload) values ('10000000-0000-0000-0000-0000000000d1', '2026-12-14T11:00:00.000Z',
+insert into public.dives (id, modified_at, payload) values ('10000000-0000-0000-0000-0000000000d1', '2099-12-14T11:00:00.000Z',
   '{"id":"10000000-0000-0000-0000-0000000000d1","startTime":"2026-12-10T01:00:00.000Z",
     "location":{"siteName":"Sample Wall (placeholder)","siteID":"20000000-0000-0000-0000-000000000002"}}');
 select pg_temp.check(

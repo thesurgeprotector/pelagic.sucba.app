@@ -41,10 +41,16 @@ select pg_temp.check(
   'list membership and photo searches are seeded');
 
 select pg_temp.check(
-  (select count(*) = 87 from public.dive_sites where sources->>0 like 'https://www.openstreetmap.org/%')
+  (select count(*) = 83 from public.dive_sites where sources->>0 like 'https://www.openstreetmap.org/%')
   and (select pin_precision = 'site' and sources->>0 = 'https://www.openstreetmap.org/node/369170149'
          from public.dive_sites where name = 'Eureka Oil Platform'),
   'exact pins from OpenStreetMap credit the mapped object, and the Eureka pin sits on the platform');
+
+select pg_temp.check(
+  (select count(*) = 148 from public.dive_sites where city is not null)
+  and (select city = 'Key Largo' and state_region = 'Florida' from public.dive_sites where name = 'Spiegel Grove')
+  and (select city is null and state_region = 'Ralik Chain' from public.dive_sites where name = 'Bikini Atoll'),
+  'sites have their nearest town, and a state where the list had none');
 
 select pg_temp.check(
   (select pin_precision = 'site' and country_code = 'EG' and 'wreck' = any(site_types)
@@ -58,6 +64,11 @@ select pg_temp.check(
      from public.dive_sites where name = 'Yellow Wall')
   and (select count(*) = 0 from public.dive_sites where outline_area is not null and outline is null),
   'a park border used as an outline names the park and credits OpenStreetMap; Yellow Wall has the confirmed spot');
+
+select pg_temp.check(
+  (select outline is not null and outline_area is null and sources->>0 = 'pelagic:editor/2026-12-13'
+     from public.dive_sites where name = 'St Johns'),
+  'an outline drawn around points Serge gave credits the team');
 
 -- Signed out: approved sites only.
 set local role anon;
