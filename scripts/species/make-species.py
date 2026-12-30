@@ -149,6 +149,12 @@ def load_pulls():
             pulls[f[:-5]] = json.load(open(os.path.join(SITE_REPORTS, f)))
     return pulls
 
+# Species id -> its category, set in main(). A pull can report species
+# that belong to another group (the fish pull covers every ray-finned fish,
+# eels included): each row goes under its species' own category, and the
+# species' own pull wins when both report it.
+CATEGORY_OF = {}
+
 def reports_at(pulls, by_name, lat, lon):
     """Category -> report rows for the pulled place at lat, lon."""
     key = f"{round(lat, 3)},{round(lon, 3)}"
@@ -156,13 +162,14 @@ def reports_at(pulls, by_name, lat, lon):
     for cat, pull in pulls.items():
         r = pull.get(key)
         if not r: continue
-        rows = []
         for n in sorted(set(r.get('i', {})) | set(r.get('o', {}))):
             conf, unconf = r.get('i', {}).get(n, [[0] * 12, [0] * 12])
             survey = r.get('o', {}).get(n, [0] * 12)
             if sum(conf) + sum(unconf) + sum(survey) == 0 or n not in by_name: continue
-            rows.append({'species': by_name[n], 'sightings': conf, 'unconfirmed': unconf, 'survey': survey})
-        if rows: cats[cat] = rows
+            own = CATEGORY_OF.get(by_name[n], cat)
+            if own != cat and n in pulls.get(own, {}).get(key, {}).get('i', {}) | pulls.get(own, {}).get(key, {}).get('o', {}):
+                continue
+            cats.setdefault(own, []).append({'species': by_name[n], 'sightings': conf, 'unconfirmed': unconf, 'survey': survey})
     return cats
 
 def site_areas(by_name):
@@ -209,6 +216,7 @@ def main():
             print('skip, no sea range:', s['scientificName'])
             species.pop()
     by_name = {s['scientificName']: s['id'] for s in species}
+    CATEGORY_OF.update({s['id']: s['category'] for s in species})
     areas = []
     for a in src['areas']:
         cats = {}

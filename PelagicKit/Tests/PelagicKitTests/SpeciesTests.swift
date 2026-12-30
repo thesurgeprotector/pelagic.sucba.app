@@ -36,7 +36,7 @@ struct SpeciesTests {
         #expect(loaded.species.filter { $0.category == "cephalopods" }.count == 114)
         #expect(loaded.species.filter { $0.category == "mammals" }.count == 67)
         #expect(loaded.species.filter { $0.category == "jellies" }.count == 93)
-        #expect(loaded.species.filter { $0.category == "eels" }.count == 149)
+        #expect(loaded.species.filter { $0.category == "eels" }.count == 156)
         #expect(loaded.species.filter { $0.category == "nudibranchs" }.count == 1272)
         #expect(loaded.species.filter { $0.category == "crustaceans" }.count == 1219)
         #expect(loaded.species.filter { $0.category == "echinoderms" }.count == 555)
@@ -142,6 +142,21 @@ struct SpeciesTests {
         let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
         let list = SpeciesSiteList.make(area: catalinaArea, category: "eels", month: 12, database: db)
         #expect(list.entries.contains { $0.profile.commonName == "California moray" })
+        // Freshwater eels (Anguillidae) are eels too, not fish.
+        #expect(db.profile(named: "American eel")?.category == "eels")
+        // The fish pull also reported eels: they show only under Eels.
+        let fish = SpeciesSiteList.make(area: catalinaArea, category: "fish", month: 12, database: db, limit: 500)
+        #expect(!fish.entries.contains { $0.profile.commonName == "California moray" })
+    }
+
+    @Test func everyReportSitsInItsSpeciesGroup() {
+        for area in db.areas {
+            for (category, rows) in area.categories {
+                for row in rows {
+                    #expect(db.profile(id: row.species)?.category == category, "\(area.name): \(row.species) under \(category)")
+                }
+            }
+        }
     }
 
     @Test func seaSlugs() {
@@ -232,7 +247,7 @@ struct SpeciesTests {
 
     @Test func rayFinnedFish() {
         let fish = db.species.filter { $0.category == "fish" }
-        #expect(fish.count == 2928)
+        #expect(fish.count == 2921)
         #expect(fish.filter { $0.description.isEmpty }.count <= 530)
         #expect(fish.filter { !$0.photos.isEmpty }.count >= 2560)
         #expect(db.findSpecies("garibaldi").first?.scientificName == "Hypsypops rubicundus")
