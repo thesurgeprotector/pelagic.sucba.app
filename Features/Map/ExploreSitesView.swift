@@ -13,13 +13,16 @@ struct ExploreSitesView: View {
     let openDive: (UUID) -> Void
     let openSite: (RegistrySite) -> Void
     @State private var focused: UUID?
+    /// Lifts a tapped site's card clear of the Apple Maps logo and Legal link,
+    /// which Apple requires to stay visible.
+    private static let attributionHeight: CGFloat = 24
 
     var body: some View {
         Group {
             if env.sites.registry.sites.isEmpty {
                 ContentUnavailableView("Couldn't load dive sites", systemImage: "exclamationmark.triangle", description: Text("The dive site list that comes with the app could not be read. Reinstalling the app should fix it."))
             } else {
-                DiveMapView(dives: dives, opensFullScreen: true, focused: $focused, openDive: openDive, openSite: openSite)
+                DiveMapView(dives: dives, opensFullScreen: true, focused: $focused, bottomInset: Self.attributionHeight, openDive: openDive, openSite: openSite)
             }
         }
         .navigationTitle("Dive Sites")
