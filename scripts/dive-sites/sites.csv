@@ -46,7 +46,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 45,Dos Ojos,Tulum,Quintana Roo,MX,20.3247,-87.3919,site,Dos Ojos Cenote,cenote;cave,"""Dos Ojos"" cenote",
 46,Straits of Tiran,Sharm El Sheikh,South Sinai,EG,27.9984,34.4627,area,osm:way/23185893,reef,,
 47,Batu Bolong,Komodo National Park,East Nusa Tenggara,ID,-8.5369,119.6140,site,osm:way/1337519113,reef,,
-48,Puerto Galera,Mindoro,Oriental Mindoro,PH,13.5376,120.9343,area,editor:2026-12-27,reef,,
+48,Puerto Galera,Mindoro,Oriental Mindoro,PH,13.54348,120.93435,area,editor:2026-12-30,reef,,
 49,Mnemba Island,Zanzibar,,TZ,-5.8193,39.3837,nearby,osm:way/5218697,reef,,
 50,Punta Sur (Devil's Throat),Cozumel,Quintana Roo,MX,20.3060,-87.0257,site,https://www.padi.com/dive-site/mexico/punta-sur/,wall;cave,,
 51,Scotts Head Pinnacle,Soufrière-Scotts Head Marine Reserve,,DM,15.214444,-61.371667,site,editor:2026-12-24,pinnacle,,
@@ -71,7 +71,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 70,Half Moon Wall,"Half Moon Caye, Lighthouse Reef",,BZ,17.2083,-87.5358,site,osm:node/5484628122,wall,,
 71,Perpendicular Wall,Christmas Island,,CX,-10.4472,105.561,site,editor:2026-12-24,wall,,
 72,USS Saratoga,Bikini Atoll,,MH,11.5814,165.4983,site,osm:node/5057746331,wreck,,
-73,St Johns,St. John's Reefs,Red Sea,EG,23.5297,35.8548,area,editor:2026-12-13,reef,,
+73,St Johns,St. John's Reefs,Red Sea,EG,23.5277,35.84955,area,editor:2026-12-30,reef,,
 74,Ċirkewwa,Ċirkewwa,,MT,35.9871,14.3274,site,osm:node/13614926340,wreck;reef,,scubadiving100:70
 75,Little Brother,Brothers Islands,Red Sea,EG,26.3008,34.8626,site,osm:node/5610583021,reef;wall,,scubadiving100:55
 76,Roca Partida,Revillagigedo Islands,Colima,MX,19.0000,-112.0722,site,osm:way/300381089,pinnacle;pelagics,,scubadiving100:17;natgeo21:11
@@ -95,7 +95,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 94,Split Rock,Kadavu Island,Eastern,FJ,-18.80233,178.58616,area,editor:2026-12-27,reef,,
 95,Barra Reef,Barra,Inhambane,MZ,-23.784979,35.52676,site,editor:2026-12-27,reef,,
 96,Aldabra Atoll,Aldabra,,SC,-9.4298,46.3625,area,osm:relation/13904477,atoll;marine_park,Aldabra underwater,
-97,Paradise Point,Milne Bay,Milne Bay,PG,-10.33,150.47,area,editor:2026-12-30,wall,,
+97,Paradise Point,Milne Bay,Milne Bay,PG,-10.33,150.47,site,editor:2026-12-30,wall,,
 98,La Cathédrale,Hienghène,North Province,NC,-20.683,164.95,site,editor:2026-12-27,wall;cave,,
 99,Hilma Hooker,Kralendijk,,BQ,12.1038,-68.2901,site,osm:node/635881808,wreck,"""Hilma Hooker""",
 100,Manta Night Dive (Fesdhoo),"Fesdhoo, Ari Atoll",,MV,4.0069,72.8110,nearby,osm:way/549367377,night;pelagics,,
@@ -104,7 +104,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Point Lobos,"Whalers Cove, Point Lobos",California,US,36.5194,-121.9386,site,Q49374579,marine_park,,scubadiving100:3
 ,SS Lord Strathcona,Bell Island,Newfoundland and Labrador,CA,47.5882,-52.9681,site,osm:node/9802778110,wreck,,scubadiving100:4
 ,Caribsea,Cape Lookout,North Carolina,US,34.6069,-76.3141,site,https://www.monitor.noaa.gov/shipwrecks/caribsea.html,wreck,,scubadiving100:6
-,Jana's Wreck,Lake Erie,Ontario,CA,41.98425,-82.942556,area,editor:2026-12-30,wreck;fresh_water,,scubadiving100:7
+,Jana's Wreck,Lake Erie,Ontario,CA,41.98425,-82.942556,site,editor:2026-12-30,wreck;fresh_water,,scubadiving100:7
 ,First Cathedral,Lanai,Hawaii,US,20.7341,-156.8879,site,https://www.padi.com/ko/dive-site/amerika-habjunggug-usa/first-cathedrals/,cave,,scubadiving100:8
 ,"Hussar Point, Browning Pass",Port Hardy,British Columbia,CA,50.842135,-127.644243,site,editor:2026-12-27,,,scubadiving100:9
 ,SS Cedarville,Straits of Mackinac,Michigan,US,45.7873,-84.6708,site,osm:node/663869532,wreck;fresh_water,,scubadiving100:10
