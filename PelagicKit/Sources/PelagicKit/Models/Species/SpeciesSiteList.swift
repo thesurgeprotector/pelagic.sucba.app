@@ -65,13 +65,16 @@ public struct SpeciesSiteList: Sendable, Equatable {
     /// Builds the list for an area's centre. `ownSightings` are the diver's
     /// own logged counts by species id and month (1-12) in this area; they
     /// join at step 2.
-    public static func make(area: SpeciesArea, category: String, month: Int, database: SpeciesDatabase, ownSightings: [String: [Int: Int]] = [:], limit: Int = limit) -> SpeciesSiteList {
-        make(area: area, point: area.center, category: category, month: month, database: database, ownSightings: ownSightings, limit: limit)
+    public static func make(area: SpeciesArea, category: String, month: Int, database: SpeciesDatabase, ownSightings: [String: [Int: Int]] = [:], excluding: Set<String> = [], limit: Int = limit) -> SpeciesSiteList {
+        make(area: area, point: area.center, category: category, month: month, database: database, ownSightings: ownSightings, excluding: excluding, limit: limit)
     }
 
     /// Builds the list for a place: its area's reports (if any), topped up
-    /// with species whose range covers `point`.
-    public static func make(area: SpeciesArea?, point: Coordinate, category: String, month: Int, database: SpeciesDatabase, ownSightings: [String: [Int: Int]] = [:], limit: Int = limit) -> SpeciesSiteList {
+    /// with species whose range covers `point`. Species in `excluding` (ids
+    /// already on the dive) are left out and the next ones move up, so the
+    /// top slots always hold species not yet logged (Serge, 2026-12-30);
+    /// they still count when choosing how far to fall back.
+    public static func make(area: SpeciesArea?, point: Coordinate, category: String, month: Int, database: SpeciesDatabase, ownSightings: [String: [Int: Int]] = [:], excluding: Set<String> = [], limit: Int = limit) -> SpeciesSiteList {
         let rows = (area?.categories[category] ?? []).filter { database.profile(id: $0.species) != nil }
         let i = min(max(month, 1), 12) - 1
         func own(_ id: String) -> Int { ownSightings[id]?[i + 1] ?? 0 }
@@ -92,7 +95,7 @@ public struct SpeciesSiteList: Sendable, Equatable {
         }
         let ranking = counts[chosen]!
         var entries = rows.compactMap { row -> Entry? in
-            guard let profile = database.profile(id: row.species) else { return nil }
+            guard !excluding.contains(row.species), let profile = database.profile(id: row.species) else { return nil }
             let monthCount = row.total(month: i + 1) + own(row.species)
             let count = ranking[row.species] ?? 0
             guard count > 0 else { return nil }
@@ -108,7 +111,7 @@ public struct SpeciesSiteList: Sendable, Equatable {
         }
         if entries.isEmpty { chosen = .range }
         if entries.count < limit {
-            let listed = Set(entries.map(\.id))
+            let listed = Set(entries.map(\.id)).union(excluding)
             let inRange = database.species
                 .filter { $0.category == category && !listed.contains($0.id) }
                 .compactMap { profile -> Entry? in

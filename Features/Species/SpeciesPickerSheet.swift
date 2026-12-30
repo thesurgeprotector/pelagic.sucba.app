@@ -2,7 +2,7 @@ import SwiftUI
 import PelagicKit
 
 /// Pick a species from one group at the dive's place: the top 5 reported
-/// there this month (falling back as `SpeciesSiteList` explains), a name
+/// there this month that aren't on the dive yet (falling back as `SpeciesSiteList` explains), a name
 /// search, and hand entry with "Submit species for public record".
 struct SpeciesPickerSheet: View {
     let category: SpeciesCategory
@@ -29,10 +29,13 @@ struct SpeciesPickerSheet: View {
     private func makeSiteList() async {
         guard let point, siteList == nil else { return }
         let area = area, dives = otherDives.filter { $0.id != dive.id } + [dive]
-        let category = category.id, month = month, database = database
+        let category = category.id, month = month, database = database, dive = dive
         let made = await Task.detached(priority: .userInitiated) {
             let own = area.map { LifeList.ownSightings(in: $0, dives: dives, database: database) } ?? [:]
-            return SpeciesSiteList.make(area: area, point: point, category: category, month: month, database: database, ownSightings: own)
+            // Species already on this dive leave the top list and the next
+            // ones move up (Serge, 2026-12-30); search still finds them.
+            let logged = LikelySpecies.loggedIDs(on: dive, database: database)
+            return SpeciesSiteList.make(area: area, point: point, category: category, month: month, database: database, ownSightings: own, excluding: logged)
         }.value
         withAnimation(.easeOut(duration: 0.2)) { siteList = made }
     }

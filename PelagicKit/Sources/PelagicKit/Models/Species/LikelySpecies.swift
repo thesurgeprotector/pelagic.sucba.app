@@ -13,8 +13,10 @@ import Foundation
 /// - Likely comes before Possible; then more reports this month first,
 ///   then more this year, then species with an English name before
 ///   Latin-only ones, then name. Top 10.
-/// - Species already on the dive leave the list, so ticking one off brings
-///   in the next (Serge, 2026-12-14).
+/// - Species already on the dive leave the list, however they were added
+///   (tick, group list, typed name), so adding one brings in the next. Only
+///   on that dive: other dives still suggest it (Serge, 2026-12-14 and
+///   2026-12-30).
 public enum LikelySpecies {
     public static let limit = 10
 
@@ -22,16 +24,22 @@ public enum LikelySpecies {
         let area = database.area(for: dive.location)
         guard let point = dive.location.coordinate ?? area?.center else { return [] }
         let own = area.map { LifeList.ownSightings(in: $0, dives: otherDives.filter { $0.id != dive.id }, database: database) } ?? [:]
-        var seen = Set(dive.species.compactMap(\.speciesID))
-        let perGroup = limit + seen.count
+        let logged = loggedIDs(on: dive, database: database)
+        var seen = logged
         var entries: [SpeciesSiteList.Entry] = []
         for category in database.categories {
-            let list = SpeciesSiteList.make(area: area, point: point, category: category.id, month: dive.localMonth, database: database, ownSightings: own, limit: perGroup)
+            let list = SpeciesSiteList.make(area: area, point: point, category: category.id, month: dive.localMonth, database: database, ownSightings: own, excluding: logged, limit: limit)
             for entry in list.entries where entry.likelihood != .unlikely && seen.insert(entry.id).inserted {
                 entries.append(entry)
             }
         }
         return Array(entries.sorted(by: order).prefix(limit))
+    }
+
+    /// Species ids already on the dive: linked sightings, and names typed
+    /// without a link that match a species' common, other or Latin name.
+    public static func loggedIDs(on dive: DiveLog, database: SpeciesDatabase = .bundled) -> Set<String> {
+        Set(dive.species.compactMap { $0.speciesID ?? database.profile(named: $0.name)?.id })
     }
 
     static func order(_ a: SpeciesSiteList.Entry, _ b: SpeciesSiteList.Entry) -> Bool {
