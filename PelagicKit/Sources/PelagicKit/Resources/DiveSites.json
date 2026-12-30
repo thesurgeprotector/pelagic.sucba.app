@@ -2685,15 +2685,67 @@
     "yearRound": true
    },
    "id": "ffe44162-ee33-588d-acd3-d39e2bbe5c4a",
-   "latitude": -27.5333,
+   "latitude": -27.51225,
    "lists": [
     "top100"
    ],
-   "longitude": 32.6833,
+   "longitude": 32.68435,
    "name": "Sodwana Bay",
+   "outline": [
+    [
+     [
+      -27.5433,
+      32.6771
+     ],
+     [
+      -27.5425,
+      32.6731
+     ],
+     [
+      -27.539,
+      32.671
+     ],
+     [
+      -27.5369,
+      32.6712
+     ],
+     [
+      -27.4844,
+      32.688
+     ],
+     [
+      -27.4814,
+      32.6906
+     ],
+     [
+      -27.4812,
+      32.6946
+     ],
+     [
+      -27.4841,
+      32.6974
+     ],
+     [
+      -27.4861,
+      32.6977
+     ],
+     [
+      -27.5373,
+      32.6955
+     ],
+     [
+      -27.5399,
+      32.6921
+     ],
+     [
+      -27.5433,
+      32.6771
+     ]
+    ]
+   ],
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Sodwana_Bay",
+    "pelagic:editor/2026-12-30",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "KwaZulu-Natal",
@@ -12503,21 +12555,183 @@
     "sources": [
      "https://divernet.com/world-dives/africa/discovering-sodwana-bay/"
     ],
+    "spots": [
+     {
+      "depthMaxMeters": 24,
+      "depthMinMeters": 18,
+      "name": "Northern Wall",
+      "note": "Vertical drop-off of about 6 m that runs some 800 m south."
+     },
+     {
+      "depthMaxMeters": 22,
+      "depthMinMeters": 20,
+      "name": "Amphitheatre",
+      "note": "Sunken bowl slightly deeper than the surrounding reef."
+     },
+     {
+      "depthMaxMeters": 20,
+      "depthMinMeters": 16,
+      "name": "Castle Rock",
+      "note": "Coral-covered pinnacle near the southern end."
+     },
+     {
+      "depthMaxMeters": 22,
+      "depthMinMeters": 18,
+      "name": "Mushroom Rocks",
+      "note": "Top-heavy bommies covered in soft thistle coral."
+     }
+    ],
     "summary": "One of Sodwana Bay's named reefs, seven miles up the coast from the Jesser Point launch, with sites such as Northern Wall and Mushroom Rocks.",
     "visibilityMaxMeters": 30,
     "visibilityMinMeters": 20,
     "yearRound": true
    },
    "id": "bb05ff60-e81f-5919-b89e-36deff316882",
-   "latitude": -27.5333,
+   "latitude": -27.452915,
    "lists": [
     "top100"
    ],
-   "longitude": 32.6833,
+   "longitude": 32.7115,
    "name": "Seven Mile Reef",
+   "outline": [
+    [
+     [
+      -27.45384,
+      32.71435
+     ],
+     [
+      -27.45497,
+      32.71383
+     ],
+     [
+      -27.45603,
+      32.71321
+     ],
+     [
+      -27.45697,
+      32.71253
+     ],
+     [
+      -27.45775,
+      32.7118
+     ],
+     [
+      -27.45834,
+      32.71107
+     ],
+     [
+      -27.45873,
+      32.71035
+     ],
+     [
+      -27.45889,
+      32.70968
+     ],
+     [
+      -27.45883,
+      32.70908
+     ],
+     [
+      -27.45853,
+      32.70857
+     ],
+     [
+      -27.45802,
+      32.70817
+     ],
+     [
+      -27.45732,
+      32.7079
+     ],
+     [
+      -27.45644,
+      32.70777
+     ],
+     [
+      -27.45543,
+      32.70778
+     ],
+     [
+      -27.45433,
+      32.70794
+     ],
+     [
+      -27.45317,
+      32.70823
+     ],
+     [
+      -27.452,
+      32.70865
+     ],
+     [
+      -27.45086,
+      32.70917
+     ],
+     [
+      -27.4498,
+      32.70979
+     ],
+     [
+      -27.44887,
+      32.71047
+     ],
+     [
+      -27.44809,
+      32.7112
+     ],
+     [
+      -27.44749,
+      32.71193
+     ],
+     [
+      -27.44711,
+      32.71265
+     ],
+     [
+      -27.44694,
+      32.71332
+     ],
+     [
+      -27.44701,
+      32.71392
+     ],
+     [
+      -27.4473,
+      32.71443
+     ],
+     [
+      -27.44781,
+      32.71483
+     ],
+     [
+      -27.44852,
+      32.7151
+     ],
+     [
+      -27.44939,
+      32.71523
+     ],
+     [
+      -27.4504,
+      32.71522
+     ],
+     [
+      -27.45151,
+      32.71506
+     ],
+     [
+      -27.45267,
+      32.71477
+     ],
+     [
+      -27.45384,
+      32.71435
+     ]
+    ]
+   ],
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Sodwana_Bay",
+    "pelagic:editor/2026-12-30",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "KwaZulu-Natal",
@@ -15044,15 +15258,15 @@
    "city": "Alotau",
    "countryCode": "PG",
    "id": "9e066423-df10-5c1b-a72e-02a36206f12b",
-   "latitude": -10.25,
+   "latitude": -10.33,
    "lists": [
     "top100"
    ],
-   "longitude": 150.0,
+   "longitude": 150.47,
    "name": "Paradise Point",
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Milne_Bay_Province",
+    "pelagic:editor/2026-12-30",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Milne Bay",
@@ -15501,15 +15715,15 @@
     "waterTempMinC": 1
    },
    "id": "e6754572-1cee-54f6-b35f-35e891c8d4da",
-   "latitude": 42.2,
+   "latitude": 41.98425,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -81.2,
+   "longitude": -82.942556,
    "name": "Jana's Wreck",
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Lake_Erie",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Ontario",
@@ -16071,15 +16285,15 @@
     "waterTempMinC": 20
    },
    "id": "72542e33-2b0f-5b31-b5bd-105f70d8849e",
-   "latitude": 28.0,
+   "latitude": 24.598056,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -112.0,
+   "longitude": -110.401111,
    "name": "Sea Lions",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Gulf_of_California",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -19191,15 +19405,151 @@
     "summary": "Snorkelling with sailfish off Isla Contoy as groups of a dozen or more herd and slash through balls of sardines, sometimes with manta rays, dolphins and whale sharks nearby. Scuba isn't allowed and sightings aren't guaranteed."
    },
    "id": "613efe96-6b7d-5bb4-9e68-dd7140373353",
-   "latitude": 21.5064,
+   "latitude": 21.49861,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -86.7983,
+   "longitude": -86.80459,
    "name": "Sailfish Safari",
-   "pin": "nearby",
+   "outline": [
+    [
+     [
+      21.49861,
+      -86.78905
+     ],
+     [
+      21.4913,
+      -86.78935
+     ],
+     [
+      21.48426,
+      -86.79023
+     ],
+     [
+      21.47778,
+      -86.79167
+     ],
+     [
+      21.47209,
+      -86.7936
+     ],
+     [
+      21.46743,
+      -86.79596
+     ],
+     [
+      21.46397,
+      -86.79864
+     ],
+     [
+      21.46183,
+      -86.80156
+     ],
+     [
+      21.46111,
+      -86.80459
+     ],
+     [
+      21.46183,
+      -86.80762
+     ],
+     [
+      21.46397,
+      -86.81054
+     ],
+     [
+      21.46743,
+      -86.81322
+     ],
+     [
+      21.47209,
+      -86.81558
+     ],
+     [
+      21.47778,
+      -86.81751
+     ],
+     [
+      21.48426,
+      -86.81895
+     ],
+     [
+      21.4913,
+      -86.81983
+     ],
+     [
+      21.49861,
+      -86.82013
+     ],
+     [
+      21.50593,
+      -86.81983
+     ],
+     [
+      21.51296,
+      -86.81895
+     ],
+     [
+      21.51944,
+      -86.81751
+     ],
+     [
+      21.52513,
+      -86.81558
+     ],
+     [
+      21.52979,
+      -86.81322
+     ],
+     [
+      21.53326,
+      -86.81054
+     ],
+     [
+      21.53539,
+      -86.80762
+     ],
+     [
+      21.53611,
+      -86.80459
+     ],
+     [
+      21.53539,
+      -86.80156
+     ],
+     [
+      21.53326,
+      -86.79864
+     ],
+     [
+      21.52979,
+      -86.79596
+     ],
+     [
+      21.52513,
+      -86.7936
+     ],
+     [
+      21.51944,
+      -86.79167
+     ],
+     [
+      21.51296,
+      -86.79023
+     ],
+     [
+      21.50593,
+      -86.78935
+     ],
+     [
+      21.49861,
+      -86.78905
+     ]
+    ]
+   ],
+   "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Isla_Contoy",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Quintana Roo",
@@ -21384,15 +21734,15 @@
     "waterTempMinC": 3
    },
    "id": "a78cb9c9-ac85-5382-8770-a3ba6231e8df",
-   "latitude": 47.95,
+   "latitude": 48.904276,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 18.42,
+   "longitude": 21.461079,
    "name": "Slovak Opal Mine",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Dubn%C3%ADk",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Nitra",
@@ -21963,7 +22313,7 @@
    "name": "Lama Shoals",
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Kimbe_Bay",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "West New Britain",
@@ -26423,20 +26773,277 @@
     ],
     "gettingThere": "West of the Russell Islands, Solomon Islands.",
     "sources": [
-     "https://www.divessi.com/uk/blog/the-solomon-islands-special-places-i-688"
+     "https://www.divessi.com/uk/blog/the-solomon-islands-special-places-i-688",
+     "https://www.openstreetmap.org/relation/18313680"
     ],
     "summary": "A rarely visited extinct volcano west of the Russell Islands rising from deep water, where Barracuda Point and Jackfish Point live up to their names with huge schools of barracuda and jacks."
    },
    "id": "5a0d1a62-d13b-5462-b895-41120bacc2e6",
-   "latitude": -9.02,
+   "latitude": -9.021665,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 158.74,
+   "longitude": 158.741485,
    "name": "Mary Island",
+   "outline": [
+    [
+     [
+      -9.02287,
+      158.72772
+     ],
+     [
+      -9.02027,
+      158.7287
+     ],
+     [
+      -9.02009,
+      158.72883
+     ],
+     [
+      -9.0183,
+      158.73093
+     ],
+     [
+      -9.01804,
+      158.73078
+     ],
+     [
+      -9.01771,
+      158.73083
+     ],
+     [
+      -9.01611,
+      158.73283
+     ],
+     [
+      -9.01566,
+      158.7329
+     ],
+     [
+      -9.01553,
+      158.73299
+     ],
+     [
+      -9.01454,
+      158.73527
+     ],
+     [
+      -9.0124,
+      158.73726
+     ],
+     [
+      -9.01242,
+      158.73765
+     ],
+     [
+      -9.01271,
+      158.73818
+     ],
+     [
+      -9.01254,
+      158.73861
+     ],
+     [
+      -9.01164,
+      158.73954
+     ],
+     [
+      -9.01113,
+      158.7396
+     ],
+     [
+      -9.01085,
+      158.73974
+     ],
+     [
+      -9.01024,
+      158.74126
+     ],
+     [
+      -9.01025,
+      158.74231
+     ],
+     [
+      -9.0103,
+      158.74252
+     ],
+     [
+      -9.01052,
+      158.74274
+     ],
+     [
+      -9.01015,
+      158.74334
+     ],
+     [
+      -9.01029,
+      158.74488
+     ],
+     [
+      -9.01439,
+      158.74828
+     ],
+     [
+      -9.01545,
+      158.75146
+     ],
+     [
+      -9.01757,
+      158.75312
+     ],
+     [
+      -9.01783,
+      158.75442
+     ],
+     [
+      -9.018,
+      158.75469
+     ],
+     [
+      -9.01988,
+      158.75525
+     ],
+     [
+      -9.02197,
+      158.75452
+     ],
+     [
+      -9.02664,
+      158.7544
+     ],
+     [
+      -9.02907,
+      158.75216
+     ],
+     [
+      -9.03254,
+      158.75021
+     ],
+     [
+      -9.03318,
+      158.74895
+     ],
+     [
+      -9.0326,
+      158.74625
+     ],
+     [
+      -9.03165,
+      158.7455
+     ],
+     [
+      -9.02989,
+      158.74512
+     ],
+     [
+      -9.02936,
+      158.74418
+     ],
+     [
+      -9.02917,
+      158.74399
+     ],
+     [
+      -9.02739,
+      158.74307
+     ],
+     [
+      -9.02719,
+      158.74303
+     ],
+     [
+      -9.02699,
+      158.74307
+     ],
+     [
+      -9.0255,
+      158.74384
+     ],
+     [
+      -9.02498,
+      158.74374
+     ],
+     [
+      -9.02531,
+      158.74284
+     ],
+     [
+      -9.02502,
+      158.74227
+     ],
+     [
+      -9.026,
+      158.74227
+     ],
+     [
+      -9.02737,
+      158.74171
+     ],
+     [
+      -9.0284,
+      158.74009
+     ],
+     [
+      -9.02796,
+      158.73672
+     ],
+     [
+      -9.03015,
+      158.7335
+     ],
+     [
+      -9.03044,
+      158.73203
+     ],
+     [
+      -9.03043,
+      158.7318
+     ],
+     [
+      -9.03013,
+      158.73089
+     ],
+     [
+      -9.02998,
+      158.73068
+     ],
+     [
+      -9.02837,
+      158.72937
+     ],
+     [
+      -9.02614,
+      158.72849
+     ],
+     [
+      -9.02584,
+      158.72858
+     ],
+     [
+      -9.02542,
+      158.72892
+     ],
+     [
+      -9.0252,
+      158.72844
+     ],
+     [
+      -9.02503,
+      158.72833
+     ],
+     [
+      -9.02317,
+      158.72772
+     ],
+     [
+      -9.02287,
+      158.72772
+     ]
+    ]
+   ],
    "pin": "nearby",
    "sources": [
-    "https://en.wikipedia.org/wiki/Mborokua",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -27097,15 +27704,15 @@
    "city": "Waisai",
    "countryCode": "ID",
    "id": "c3d555b7-0862-5760-9a65-28cd0db2bbf9",
-   "latitude": -0.2333,
+   "latitude": -2.321806,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 130.5079,
+   "longitude": 129.724611,
    "name": "Two Tree Rock",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Raja_Ampat_Islands",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Southwest Papua",
@@ -27252,19 +27859,123 @@
     "summary": "An archipelago off West Papua with about 500 coral species, from gorgonians to sea pens; a liveaboard is the easiest way to reach its reefs."
    },
    "id": "34031601-7958-5eab-b9c3-8c6e683f16f9",
-   "latitude": -0.2333,
+   "latitude": -0.367411,
    "lists": [
     "natgeo21"
    ],
-   "longitude": 130.5079,
+   "longitude": 130.446992,
    "name": "Raja Ampat",
+   "outline": [
+    [
+     [
+      -1.263,
+      129.085
+     ],
+     [
+      -2.269,
+      129.085
+     ],
+     [
+      -2.266,
+      129.437
+     ],
+     [
+      -2.608,
+      130.58
+     ],
+     [
+      -2.191,
+      131.125
+     ],
+     [
+      -1.294,
+      130.617
+     ],
+     [
+      -1.101,
+      130.652
+     ],
+     [
+      -1.039,
+      130.714
+     ],
+     [
+      -1.116,
+      130.8
+     ],
+     [
+      -1.128,
+      130.95
+     ],
+     [
+      -1.216,
+      131.046
+     ],
+     [
+      -1.214,
+      131.095
+     ],
+     [
+      -1.092,
+      131.196
+     ],
+     [
+      -0.784,
+      131.127
+     ],
+     [
+      -0.192,
+      131.515
+     ],
+     [
+      0.595,
+      131.814
+     ],
+     [
+      1.212,
+      131.425
+     ],
+     [
+      1.282,
+      131.31
+     ],
+     [
+      1.268,
+      131.172
+     ],
+     [
+      0.746,
+      130.656
+     ],
+     [
+      0.868,
+      129.64
+     ],
+     [
+      0.482,
+      130.069
+     ],
+     [
+      -0.172,
+      129.791
+     ],
+     [
+      -1.263,
+      129.085
+     ]
+    ]
+   ],
+   "outlineArea": "Raja Ampat Regency",
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Raja_Ampat_Islands",
+    "pelagic:editor/2026-12-30",
+    "https://www.openstreetmap.org/relation/14954983",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
    ],
    "state": "Southwest Papua",
-   "types": []
+   "types": [
+    "region"
+   ]
   },
   {
    "area": "Puerto Rico",

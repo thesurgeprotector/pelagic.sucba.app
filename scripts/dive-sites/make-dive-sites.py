@@ -64,14 +64,14 @@ LIST = LISTS[0]
 LIST_BY_ID = {l["id"]: l for l in LISTS}
 TYPES = {"reef", "wall", "wreck", "drift", "pinnacle", "seamount", "cave", "cenote", "blue_hole",
          "fissure", "fresh_water", "night", "pelagics", "pier", "channel", "pass", "atoll",
-         "marine_park", "sandbar"}
+         "marine_park", "sandbar", "region"}
 PINS = {"site", "nearby", "area"}
 DETAIL_KEYS = {
     "summary": str, "commonlySeen": list, "access": list, "bestMonths": list, "yearRound": bool,
     "level": str, "specialties": list, "depthMinMeters": (int, float), "depthMaxMeters": (int, float),
     "waterTempMinC": (int, float), "waterTempMaxC": (int, float), "visibilityMinMeters": (int, float),
     "visibilityMaxMeters": (int, float), "current": str, "nitroxRecommended": bool, "hazards": list,
-    "entryNotes": str, "parkRules": str, "gettingThere": str, "diveShops": list, "sources": list,
+    "entryNotes": str, "parkRules": str, "gettingThere": str, "diveShops": list, "spots": list, "sources": list,
 }
 ACCESS = {"shore", "boat", "liveaboard"}
 LEVELS = {"open_water", "advanced", "tech"}
@@ -117,6 +117,7 @@ def check_details(key, d):
     # Measurements in text are converted to feet/miles/°F in the app, so an
     # article in front of one ("an 80 m wall" -> "an 260 ft wall") can end up wrong.
     texts = [v for v in d.values() if isinstance(v, str)] + [t for v in d.values() if isinstance(v, list) for t in v if isinstance(t, str)]
+    texts += [s["note"] for s in d.get("spots", []) if isinstance(s, dict) and isinstance(s.get("note"), str)]
     for t in texts:
         if re.search(r"\b[Aa]n? \d[\d,.]*(?:\s?[–-]\s?\d[\d,.]*)?\s?(?:km²|km|m|°C)(?![^\W\d_])", t):
             fail(f"reword 'a/an' before a measurement: {t[:60]}")
@@ -129,6 +130,9 @@ def check_details(key, d):
         if lo in d and hi in d and d[lo] > d[hi]: fail(f"{lo} is above {hi}")
     for shop in d.get("diveShops", []):
         if not isinstance(shop, dict) or not shop.get("name") or set(shop) - {"name", "url"}: fail("bad dive shop")
+    for spot in d.get("spots", []):
+        if not isinstance(spot, dict) or not spot.get("name") or set(spot) - {"name", "depthMinMeters", "depthMaxMeters", "note"}: fail("bad spot")
+        if spot.get("depthMinMeters", 0) > spot.get("depthMaxMeters", 10**6): fail(f"spot {spot['name']} depths are reversed")
 
 
 def load_details():
@@ -225,6 +229,7 @@ def load():
         town = towns.get(key, {})
         if town.get("city"): sites[-1]["city"] = town["city"]
         sites[-1]["state"] = sites[-1]["state"] or town.get("state", "")
+        if "region" in types and key not in outlines: fail("a dive region needs an outline")
         if key in outlines:
             o = outlines[key]
             if row["pin"] == "site": fail("a site pin needs no outline")

@@ -39,6 +39,7 @@ struct DiveSiteDetailView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                regionSites
                 yourDives
                 sources
                 Text(LocalizedStringKey(PinSource.locationDisclaimer))
@@ -191,6 +192,34 @@ struct DiveSiteDetailView: View {
         }
     }
 
+    /// A region's page lists the registry sites inside its outline (Serge, 2026-12-30).
+    @ViewBuilder
+    private var regionSites: some View {
+        let inside = registry.sites(inRegion: site)
+        if !inside.isEmpty {
+            Card(title: "Dive Sites in This Region", systemImage: "map") {
+                ForEach(inside) { other in
+                    NavigationLink {
+                        DiveSiteDetailView(site: other, registry: registry)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(other.name).font(.subheadline.weight(.semibold))
+                            if let summary = other.details?.summary {
+                                Text(env.preferences.units.localizingMeasurements(in: summary))
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(3)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
     @ViewBuilder
     private var yourDives: some View {
         Card(title: "Your dives here", systemImage: "book.pages") {
@@ -300,6 +329,24 @@ struct SiteDetailsCards: View {
                 CardRow("Level", details.level?.title)
                 CardRow("Specialties", details.specialties.isEmpty ? nil : ListFormatter.localizedString(byJoining: details.specialties.map(\.title)))
                 CardRow("Nitrox", details.nitroxRecommended == true ? String(localized: "Recommended") : nil)
+            }
+            if !details.spots.isEmpty {
+                Card(title: "Dives Here", systemImage: "point.topleft.down.to.point.bottomright.curvepath") {
+                    ForEach(details.spots, id: \.self) { spot in
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(alignment: .firstTextBaseline) {
+                                Text(spot.name).font(.subheadline.weight(.semibold))
+                                Spacer()
+                                if let depth = units.lengthRangeText(min: spot.depthMinMeters, max: spot.depthMaxMeters) {
+                                    Text(depth).font(.subheadline).foregroundStyle(.secondary)
+                                }
+                            }
+                            if let note = spot.note {
+                                Text(units.localizingMeasurements(in: note)).font(.subheadline).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
             }
             let measured: [Double?] = [details.depthMinMeters, details.depthMaxMeters, details.waterTempMinC, details.waterTempMaxC, details.visibilityMinMeters, details.visibilityMaxMeters]
             if measured.contains(where: { $0 != nil }) || details.current != nil {

@@ -4253,7 +4253,8 @@
   ],
   "gettingThere": "West of the Russell Islands, Solomon Islands.",
   "sources": [
-   "https://www.divessi.com/uk/blog/the-solomon-islands-special-places-i-688"
+   "https://www.divessi.com/uk/blog/the-solomon-islands-special-places-i-688",
+   "https://www.openstreetmap.org/relation/18313680"
   ],
   "summary": "A rarely visited extinct volcano west of the Russell Islands rising from deep water, where Barracuda Point and Jackfish Point live up to their names with huge schools of barracuda and jacks."
  },
@@ -5280,7 +5281,33 @@
   "summary": "One of Sodwana Bay's named reefs, seven miles up the coast from the Jesser Point launch, with sites such as Northern Wall and Mushroom Rocks.",
   "visibilityMaxMeters": 30,
   "visibilityMinMeters": 20,
-  "yearRound": true
+  "yearRound": true,
+  "spots": [
+   {
+    "name": "Northern Wall",
+    "depthMinMeters": 18,
+    "depthMaxMeters": 24,
+    "note": "Vertical drop-off of about 6 m that runs some 800 m south."
+   },
+   {
+    "name": "Amphitheatre",
+    "depthMinMeters": 20,
+    "depthMaxMeters": 22,
+    "note": "Sunken bowl slightly deeper than the surrounding reef."
+   },
+   {
+    "name": "Castle Rock",
+    "depthMinMeters": 16,
+    "depthMaxMeters": 20,
+    "note": "Coral-covered pinnacle near the southern end."
+   },
+   {
+    "name": "Mushroom Rocks",
+    "depthMinMeters": 18,
+    "depthMaxMeters": 22,
+    "note": "Top-heavy bommies covered in soft thistle coral."
+   }
+  ]
  },
  "ZA|Sodwana Bay": {
   "access": [
