@@ -78,6 +78,21 @@ struct DiveSiteRegistryTests {
         #expect(seven.outline != nil && seven.pin == .area && seven.pinSource == .editor)
     }
 
+    @Test func regionsListTheSitesInsideThem() throws {
+        // Raja Ampat (Serge, 2026-12-30): a pin on the map; its page draws the
+        // regency border and lists the registry sites inside it.
+        let raja = try #require(registry.sites.first { $0.name == "Raja Ampat" })
+        #expect(raja.isRegion && raja.outline != nil && raja.outlineArea == "Raja Ampat Regency")
+        let inside = registry.sites(inRegion: raja).map(\.name)
+        #expect(Set(["Blue Magic", "Magic Mountain", "Arborek Jetty", "Two Tree Rock"]).isSubset(of: Set(inside)))
+        #expect(!inside.contains("Raja Ampat") && !inside.contains("Yellow Wall"))
+        #expect(inside == inside.sorted { $0.localizedStandardCompare($1) == .orderedAscending })
+        // Only regions list sites, and divers can't tag their own sites as one.
+        let blueMagic = try #require(registry.sites.first { $0.name == "Blue Magic" })
+        #expect(registry.sites(inRegion: blueMagic).isEmpty && !blueMagic.isRegion)
+        #expect(!SiteType.diverChoices.contains(.region) && SiteType.diverChoices.count == SiteType.allCases.count - 1)
+    }
+
     @Test func locationDisclaimerSaysPinsAreReferenceOnly() {
         let text = PinSource.locationDisclaimer
         #expect(text.contains("reference only") && text.contains("approximate") && text.contains("local dive operator"))

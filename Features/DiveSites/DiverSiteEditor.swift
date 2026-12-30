@@ -49,7 +49,7 @@ struct DiverSiteEditor: View {
                 locationSection
                 Section("Kind of dive") {
                     FlowLayout {
-                        ForEach(SiteType.allCases, id: \.self) { type in
+                        ForEach(SiteType.diverChoices, id: \.self) { type in
                             SelectChip(title: type.title, selected: site.types.contains(type)) { toggle(type) }
                         }
                     }

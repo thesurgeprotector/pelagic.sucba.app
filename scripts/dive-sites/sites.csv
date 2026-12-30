@@ -95,7 +95,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 94,Split Rock,Kadavu Island,Eastern,FJ,-18.80233,178.58616,area,editor:2026-12-27,reef,,
 95,Barra Reef,Barra,Inhambane,MZ,-23.784979,35.52676,site,editor:2026-12-27,reef,,
 96,Aldabra Atoll,Aldabra,,SC,-9.4298,46.3625,area,osm:relation/13904477,atoll;marine_park,Aldabra underwater,
-97,Paradise Point,Milne Bay,Milne Bay,PG,-10.2500,150.0000,area,Milne Bay Province,wall,,
+97,Paradise Point,Milne Bay,Milne Bay,PG,-10.33,150.47,area,editor:2026-12-30,wall,,
 98,La Cathédrale,Hienghène,North Province,NC,-20.683,164.95,site,editor:2026-12-27,wall;cave,,
 99,Hilma Hooker,Kralendijk,,BQ,12.1038,-68.2901,site,osm:node/635881808,wreck,"""Hilma Hooker""",
 100,Manta Night Dive (Fesdhoo),"Fesdhoo, Ari Atoll",,MV,4.0069,72.8110,nearby,osm:way/549367377,night;pelagics,,
@@ -104,7 +104,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Point Lobos,"Whalers Cove, Point Lobos",California,US,36.5194,-121.9386,site,Q49374579,marine_park,,scubadiving100:3
 ,SS Lord Strathcona,Bell Island,Newfoundland and Labrador,CA,47.5882,-52.9681,site,osm:node/9802778110,wreck,,scubadiving100:4
 ,Caribsea,Cape Lookout,North Carolina,US,34.6069,-76.3141,site,https://www.monitor.noaa.gov/shipwrecks/caribsea.html,wreck,,scubadiving100:6
-,Jana's Wreck,Lake Erie,Ontario,CA,42.2,-81.2,area,Lake Erie,wreck;fresh_water,,scubadiving100:7
+,Jana's Wreck,Lake Erie,Ontario,CA,41.98425,-82.942556,area,editor:2026-12-30,wreck;fresh_water,,scubadiving100:7
 ,First Cathedral,Lanai,Hawaii,US,20.7341,-156.8879,site,https://www.padi.com/ko/dive-site/amerika-habjunggug-usa/first-cathedrals/,cave,,scubadiving100:8
 ,"Hussar Point, Browning Pass",Port Hardy,British Columbia,CA,50.842135,-127.644243,site,editor:2026-12-27,,,scubadiving100:9
 ,SS Cedarville,Straits of Mackinac,Michigan,US,45.7873,-84.6708,site,osm:node/663869532,wreck;fresh_water,,scubadiving100:10
@@ -133,7 +133,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Winter Wonderland,Belize,,BZ,17.733333,-88.016667,site,editor:2026-12-27,cave,,scubadiving100:37
 ,MUSA Underwater Museum,Cancún,Quintana Roo,MX,21.2009,-86.7255,site,osm:way/708312807,,,scubadiving100:38
 ,Cedar Pass,Cozumel,Quintana Roo,MX,20.374381,-87.029481,site,editor:2026-12-14,,,scubadiving100:39
-,Sailfish Safari,Isla Contoy,Quintana Roo,MX,21.5064,-86.7983,nearby,Isla Contoy,pelagics,,scubadiving100:40
+,Sailfish Safari,Isla Contoy,Quintana Roo,MX,21.49861,-86.80459,area,editor:2026-12-30,pelagics,,scubadiving100:40
 ,Chac Mool Cenote,Riviera Maya,Quintana Roo,MX,20.5132,-87.2470,site,osm:way/493566400,cenote,,scubadiving100:41
 ,USS Kittiwake,Grand Cayman,,KY,19.3621,-81.4014,site,osm:node/8817882426,wreck,,scubadiving100:42
 ,Salt Pier,Bonaire,,BQ,12.0830,-68.2828,site,osm:way/438308251,pier,,scubadiving100:43
@@ -166,7 +166,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Humpback Whales,Vava'u,,TO,-18.6514,-173.9836,area,Vava'u,pelagics,,scubadiving100:75
 ,PBY-5A Catalina,Tulagi,Central,SB,-9.095028,160.149222,site,editor:2026-12-24,wreck,,scubadiving100:77
 ,Hopkins Island,Spencer Gulf,South Australia,AU,-34.9642,136.0605,nearby,osm:way/5213781,,,scubadiving100:78
-,Lama Shoals,Kimbe Bay,West New Britain,PG,-5.1667,150.5,area,Kimbe Bay,,,scubadiving100:79
+,Lama Shoals,Kimbe Bay,West New Britain,PG,-5.1667,150.5,area,editor:2026-12-30,,,scubadiving100:79
 ,Rangali Madivaru,Ari Atoll,,MV,3.5955,72.7189,site,osm:node/7156015485,,,scubadiving100:80
 ,Kakani,Baa Atoll,,MV,5.204333,73.131306,site,editor:2026-12-24,,,scubadiving100:81
 ,Fantasy Reef,Similan Islands,Phang Nga,TH,8.6558,97.6376,site,editor:2026-12-12,reef,,scubadiving100:83
@@ -175,15 +175,15 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Arborek Jetty,Raja Ampat,Southwest Papua,ID,-0.563427,130.518807,site,editor:2026-12-13,pier,,scubadiving100:88
 ,Cathedral,Beqa Lagoon,,FJ,-18.34279,178.09044,site,editor:2026-12-24,,,scubadiving100:89
 ,Dauin North,Dauin,Negros Oriental,PH,9.184714,123.265745,site,editor:2026-12-24,,,scubadiving100:91
-,Mary Island,Russell Islands,,SB,-9.02,158.74,nearby,Mborokua,,,scubadiving100:93
+,Mary Island,Russell Islands,,SB,-9.021665,158.741485,nearby,editor:2026-12-30,,,scubadiving100:93
 ,Tie-Dye Arch,Poor Knights Islands,,NZ,-35.4663,174.7386,nearby,osm:relation/15464884,,,scubadiving100:94
 ,Chandelier Cave,Koror,,PW,7.3407,134.4507,site,osm:node/4031041873,cave,,scubadiving100:95
 ,Kuba Island,Kerama Islands,Okinawa,JP,26.1726,127.2381,nearby,osm:relation/4860909,,,scubadiving100:97
-,Two Tree Rock,Raja Ampat,Southwest Papua,ID,-0.2333,130.5079,area,Raja Ampat Islands,,,scubadiving100:98
+,Two Tree Rock,Raja Ampat,Southwest Papua,ID,-2.321806,129.724611,site,editor:2026-12-30,,,scubadiving100:98
 ,Tao Toi,Moorea,,PF,-17.4817,-149.8900,site,editor:2026-12-13,,,scubadiving100:99
 ,Deacon's Reef,Milne Bay,Milne Bay Province,PG,-10.25646,150.69942,site,editor:2026-12-27,reef,,scubadiving100:100
 ,Tuamotu Islands,Tuamotu Archipelago,,PF,-18.75,-141.76,site,Tuamotus,,,natgeo21:1
-,Raja Ampat,Raja Ampat,Southwest Papua,ID,-0.2333,130.5079,area,Raja Ampat Islands,,,natgeo21:3
+,Raja Ampat,Raja Ampat,Southwest Papua,ID,-0.367411,130.446992,area,editor:2026-12-30,region,,natgeo21:3
 ,Puerto Rico,Puerto Rico,,PR,18.2167,-66.5,area,Puerto Rico,reef,,natgeo21:5
 ,Gran Cenote,Tulum,Quintana Roo,MX,20.2466,-87.4641,site,osm:node/976101133,cenote,,natgeo21:6
 ,Ross Sea,Ross Sea,,AQ,-75.0,-175.0,site,Ross Sea,,,natgeo21:7

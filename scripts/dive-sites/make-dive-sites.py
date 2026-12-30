@@ -64,7 +64,7 @@ LIST = LISTS[0]
 LIST_BY_ID = {l["id"]: l for l in LISTS}
 TYPES = {"reef", "wall", "wreck", "drift", "pinnacle", "seamount", "cave", "cenote", "blue_hole",
          "fissure", "fresh_water", "night", "pelagics", "pier", "channel", "pass", "atoll",
-         "marine_park", "sandbar"}
+         "marine_park", "sandbar", "region"}
 PINS = {"site", "nearby", "area"}
 DETAIL_KEYS = {
     "summary": str, "commonlySeen": list, "access": list, "bestMonths": list, "yearRound": bool,
@@ -229,6 +229,7 @@ def load():
         town = towns.get(key, {})
         if town.get("city"): sites[-1]["city"] = town["city"]
         sites[-1]["state"] = sites[-1]["state"] or town.get("state", "")
+        if "region" in types and key not in outlines: fail("a dive region needs an outline")
         if key in outlines:
             o = outlines[key]
             if row["pin"] == "site": fail("a site pin needs no outline")

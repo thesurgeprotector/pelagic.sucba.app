@@ -513,7 +513,7 @@ final class SitePinCache {
         let all = layers.sites(from: registry)
         cached = Pins(all: all,
                       circles: all.filter { !$0.pin.isExact && $0.outline == nil },
-                      rings: SiteOutlineRing.rings(of: all))
+                      rings: SiteOutlineRing.rings(of: all.filter { !$0.isRegion }))
         key = (layers, registry.sites.count, registry.revision)
         return cached
     }

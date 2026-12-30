@@ -39,6 +39,7 @@ struct DiveSiteDetailView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                regionSites
                 yourDives
                 sources
                 Text(LocalizedStringKey(PinSource.locationDisclaimer))
@@ -186,6 +187,34 @@ struct DiveSiteDetailView: View {
                         .padding(.vertical, 5)
                         .background(.orange.opacity(0.14), in: Capsule())
                         .accessibilityLabel(Text("On the list: \(list.title)"))
+                }
+            }
+        }
+    }
+
+    /// A region's page lists the registry sites inside its outline (Serge, 2026-12-30).
+    @ViewBuilder
+    private var regionSites: some View {
+        let inside = registry.sites(inRegion: site)
+        if !inside.isEmpty {
+            Card(title: "Dive Sites in This Region", systemImage: "map") {
+                ForEach(inside) { other in
+                    NavigationLink {
+                        DiveSiteDetailView(site: other, registry: registry)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(other.name).font(.subheadline.weight(.semibold))
+                            if let summary = other.details?.summary {
+                                Text(env.preferences.units.localizingMeasurements(in: summary))
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(3)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }

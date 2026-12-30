@@ -10,6 +10,13 @@ public enum SiteType: String, Codable, Sendable, CaseIterable {
     case night, pelagics, pier, channel, pass, atoll
     case marinePark = "marine_park"
     case sandbar
+    /// A whole diving region (Raja Ampat): the map shows its pin only, and
+    /// its page draws the outline and lists the registry sites inside it
+    /// (Serge, 2026-12-30). Registry only: divers don't tag their own sites with it.
+    case region
+
+    /// The kinds a diver can pick for their own site.
+    public static var diverChoices: [SiteType] { allCases.filter { $0 != .region } }
 
     public var title: String {
         switch self {
@@ -32,6 +39,7 @@ public enum SiteType: String, Codable, Sendable, CaseIterable {
         case .atoll: String(localized: "Atoll")
         case .marinePark: String(localized: "Marine park")
         case .sandbar: String(localized: "Sandbar")
+        case .region: String(localized: "Dive region")
         }
     }
 
@@ -53,6 +61,7 @@ public enum SiteType: String, Codable, Sendable, CaseIterable {
         case .atoll: "circle.dashed"
         case .marinePark: "checkmark.shield"
         case .sandbar: "beach.umbrella"
+        case .region: "map"
         }
     }
 }
@@ -215,6 +224,14 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
 
     public var coordinate: Coordinate { Coordinate(latitude: latitude, longitude: longitude) }
 
+    /// A whole diving region: its outline is drawn on its own page, not on the map.
+    public var isRegion: Bool { types.contains(.region) }
+
+    /// Inside any ring of the outline (even-odd rule); false without one.
+    public func outlineContains(_ point: Coordinate) -> Bool {
+        (outline ?? []).contains { RangePolygon.ring($0, contains: point) }
+    }
+
     public func countryName(locale: Locale = .current) -> String {
         Countries.name(for: countryCode, locale: locale) ?? countryCode
     }
@@ -357,6 +374,13 @@ public struct DiveSiteRegistry: DiveSiteSource {
     }
 
     /// Sites near a point, nearest first.
+    /// The other registry sites inside a region's outline, by name.
+    public func sites(inRegion region: RegistrySite) -> [RegistrySite] {
+        guard region.isRegion, region.outline != nil else { return [] }
+        return sites.filter { $0.id != region.id && !$0.isRegion && region.outlineContains($0.coordinate) }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
     public func nearestSites(to point: Coordinate, limit: Int = 5, radiusMeters: Double = 50_000) -> [(site: RegistrySite, meters: Double)] {
         sites.map { ($0, DiveSites.distanceMeters(point, $0.coordinate)) }
             .filter { $0.1 <= radiusMeters }

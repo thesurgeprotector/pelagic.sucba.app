@@ -15258,15 +15258,15 @@
    "city": "Alotau",
    "countryCode": "PG",
    "id": "9e066423-df10-5c1b-a72e-02a36206f12b",
-   "latitude": -10.25,
+   "latitude": -10.33,
    "lists": [
     "top100"
    ],
-   "longitude": 150.0,
+   "longitude": 150.47,
    "name": "Paradise Point",
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Milne_Bay_Province",
+    "pelagic:editor/2026-12-30",
     "https://scubatravel.co.uk/topdiveslong.html"
    ],
    "state": "Milne Bay",
@@ -15715,15 +15715,15 @@
     "waterTempMinC": 1
    },
    "id": "e6754572-1cee-54f6-b35f-35e891c8d4da",
-   "latitude": 42.2,
+   "latitude": 41.98425,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -81.2,
+   "longitude": -82.942556,
    "name": "Jana's Wreck",
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Lake_Erie",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Ontario",
@@ -19405,15 +19405,151 @@
     "summary": "Snorkelling with sailfish off Isla Contoy as groups of a dozen or more herd and slash through balls of sardines, sometimes with manta rays, dolphins and whale sharks nearby. Scuba isn't allowed and sightings aren't guaranteed."
    },
    "id": "613efe96-6b7d-5bb4-9e68-dd7140373353",
-   "latitude": 21.5064,
+   "latitude": 21.49861,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": -86.7983,
+   "longitude": -86.80459,
    "name": "Sailfish Safari",
-   "pin": "nearby",
+   "outline": [
+    [
+     [
+      21.49861,
+      -86.78905
+     ],
+     [
+      21.4913,
+      -86.78935
+     ],
+     [
+      21.48426,
+      -86.79023
+     ],
+     [
+      21.47778,
+      -86.79167
+     ],
+     [
+      21.47209,
+      -86.7936
+     ],
+     [
+      21.46743,
+      -86.79596
+     ],
+     [
+      21.46397,
+      -86.79864
+     ],
+     [
+      21.46183,
+      -86.80156
+     ],
+     [
+      21.46111,
+      -86.80459
+     ],
+     [
+      21.46183,
+      -86.80762
+     ],
+     [
+      21.46397,
+      -86.81054
+     ],
+     [
+      21.46743,
+      -86.81322
+     ],
+     [
+      21.47209,
+      -86.81558
+     ],
+     [
+      21.47778,
+      -86.81751
+     ],
+     [
+      21.48426,
+      -86.81895
+     ],
+     [
+      21.4913,
+      -86.81983
+     ],
+     [
+      21.49861,
+      -86.82013
+     ],
+     [
+      21.50593,
+      -86.81983
+     ],
+     [
+      21.51296,
+      -86.81895
+     ],
+     [
+      21.51944,
+      -86.81751
+     ],
+     [
+      21.52513,
+      -86.81558
+     ],
+     [
+      21.52979,
+      -86.81322
+     ],
+     [
+      21.53326,
+      -86.81054
+     ],
+     [
+      21.53539,
+      -86.80762
+     ],
+     [
+      21.53611,
+      -86.80459
+     ],
+     [
+      21.53539,
+      -86.80156
+     ],
+     [
+      21.53326,
+      -86.79864
+     ],
+     [
+      21.52979,
+      -86.79596
+     ],
+     [
+      21.52513,
+      -86.7936
+     ],
+     [
+      21.51944,
+      -86.79167
+     ],
+     [
+      21.51296,
+      -86.79023
+     ],
+     [
+      21.50593,
+      -86.78935
+     ],
+     [
+      21.49861,
+      -86.78905
+     ]
+    ]
+   ],
+   "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Isla_Contoy",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Quintana Roo",
@@ -22177,7 +22313,7 @@
    "name": "Lama Shoals",
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Kimbe_Bay",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "West New Britain",
@@ -26637,20 +26773,277 @@
     ],
     "gettingThere": "West of the Russell Islands, Solomon Islands.",
     "sources": [
-     "https://www.divessi.com/uk/blog/the-solomon-islands-special-places-i-688"
+     "https://www.divessi.com/uk/blog/the-solomon-islands-special-places-i-688",
+     "https://www.openstreetmap.org/relation/18313680"
     ],
     "summary": "A rarely visited extinct volcano west of the Russell Islands rising from deep water, where Barracuda Point and Jackfish Point live up to their names with huge schools of barracuda and jacks."
    },
    "id": "5a0d1a62-d13b-5462-b895-41120bacc2e6",
-   "latitude": -9.02,
+   "latitude": -9.021665,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 158.74,
+   "longitude": 158.741485,
    "name": "Mary Island",
+   "outline": [
+    [
+     [
+      -9.02287,
+      158.72772
+     ],
+     [
+      -9.02027,
+      158.7287
+     ],
+     [
+      -9.02009,
+      158.72883
+     ],
+     [
+      -9.0183,
+      158.73093
+     ],
+     [
+      -9.01804,
+      158.73078
+     ],
+     [
+      -9.01771,
+      158.73083
+     ],
+     [
+      -9.01611,
+      158.73283
+     ],
+     [
+      -9.01566,
+      158.7329
+     ],
+     [
+      -9.01553,
+      158.73299
+     ],
+     [
+      -9.01454,
+      158.73527
+     ],
+     [
+      -9.0124,
+      158.73726
+     ],
+     [
+      -9.01242,
+      158.73765
+     ],
+     [
+      -9.01271,
+      158.73818
+     ],
+     [
+      -9.01254,
+      158.73861
+     ],
+     [
+      -9.01164,
+      158.73954
+     ],
+     [
+      -9.01113,
+      158.7396
+     ],
+     [
+      -9.01085,
+      158.73974
+     ],
+     [
+      -9.01024,
+      158.74126
+     ],
+     [
+      -9.01025,
+      158.74231
+     ],
+     [
+      -9.0103,
+      158.74252
+     ],
+     [
+      -9.01052,
+      158.74274
+     ],
+     [
+      -9.01015,
+      158.74334
+     ],
+     [
+      -9.01029,
+      158.74488
+     ],
+     [
+      -9.01439,
+      158.74828
+     ],
+     [
+      -9.01545,
+      158.75146
+     ],
+     [
+      -9.01757,
+      158.75312
+     ],
+     [
+      -9.01783,
+      158.75442
+     ],
+     [
+      -9.018,
+      158.75469
+     ],
+     [
+      -9.01988,
+      158.75525
+     ],
+     [
+      -9.02197,
+      158.75452
+     ],
+     [
+      -9.02664,
+      158.7544
+     ],
+     [
+      -9.02907,
+      158.75216
+     ],
+     [
+      -9.03254,
+      158.75021
+     ],
+     [
+      -9.03318,
+      158.74895
+     ],
+     [
+      -9.0326,
+      158.74625
+     ],
+     [
+      -9.03165,
+      158.7455
+     ],
+     [
+      -9.02989,
+      158.74512
+     ],
+     [
+      -9.02936,
+      158.74418
+     ],
+     [
+      -9.02917,
+      158.74399
+     ],
+     [
+      -9.02739,
+      158.74307
+     ],
+     [
+      -9.02719,
+      158.74303
+     ],
+     [
+      -9.02699,
+      158.74307
+     ],
+     [
+      -9.0255,
+      158.74384
+     ],
+     [
+      -9.02498,
+      158.74374
+     ],
+     [
+      -9.02531,
+      158.74284
+     ],
+     [
+      -9.02502,
+      158.74227
+     ],
+     [
+      -9.026,
+      158.74227
+     ],
+     [
+      -9.02737,
+      158.74171
+     ],
+     [
+      -9.0284,
+      158.74009
+     ],
+     [
+      -9.02796,
+      158.73672
+     ],
+     [
+      -9.03015,
+      158.7335
+     ],
+     [
+      -9.03044,
+      158.73203
+     ],
+     [
+      -9.03043,
+      158.7318
+     ],
+     [
+      -9.03013,
+      158.73089
+     ],
+     [
+      -9.02998,
+      158.73068
+     ],
+     [
+      -9.02837,
+      158.72937
+     ],
+     [
+      -9.02614,
+      158.72849
+     ],
+     [
+      -9.02584,
+      158.72858
+     ],
+     [
+      -9.02542,
+      158.72892
+     ],
+     [
+      -9.0252,
+      158.72844
+     ],
+     [
+      -9.02503,
+      158.72833
+     ],
+     [
+      -9.02317,
+      158.72772
+     ],
+     [
+      -9.02287,
+      158.72772
+     ]
+    ]
+   ],
    "pin": "nearby",
    "sources": [
-    "https://en.wikipedia.org/wiki/Mborokua",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "",
@@ -27311,15 +27704,15 @@
    "city": "Waisai",
    "countryCode": "ID",
    "id": "c3d555b7-0862-5760-9a65-28cd0db2bbf9",
-   "latitude": -0.2333,
+   "latitude": -2.321806,
    "lists": [
     "scubadiving100"
    ],
-   "longitude": 130.5079,
+   "longitude": 129.724611,
    "name": "Two Tree Rock",
-   "pin": "area",
+   "pin": "site",
    "sources": [
-    "https://en.wikipedia.org/wiki/Raja_Ampat_Islands",
+    "pelagic:editor/2026-12-30",
     "https://www.scubadiving.com/de/100-best-scuba-diving-sites-planet"
    ],
    "state": "Southwest Papua",
@@ -27466,19 +27859,123 @@
     "summary": "An archipelago off West Papua with about 500 coral species, from gorgonians to sea pens; a liveaboard is the easiest way to reach its reefs."
    },
    "id": "34031601-7958-5eab-b9c3-8c6e683f16f9",
-   "latitude": -0.2333,
+   "latitude": -0.367411,
    "lists": [
     "natgeo21"
    ],
-   "longitude": 130.5079,
+   "longitude": 130.446992,
    "name": "Raja Ampat",
+   "outline": [
+    [
+     [
+      -1.263,
+      129.085
+     ],
+     [
+      -2.269,
+      129.085
+     ],
+     [
+      -2.266,
+      129.437
+     ],
+     [
+      -2.608,
+      130.58
+     ],
+     [
+      -2.191,
+      131.125
+     ],
+     [
+      -1.294,
+      130.617
+     ],
+     [
+      -1.101,
+      130.652
+     ],
+     [
+      -1.039,
+      130.714
+     ],
+     [
+      -1.116,
+      130.8
+     ],
+     [
+      -1.128,
+      130.95
+     ],
+     [
+      -1.216,
+      131.046
+     ],
+     [
+      -1.214,
+      131.095
+     ],
+     [
+      -1.092,
+      131.196
+     ],
+     [
+      -0.784,
+      131.127
+     ],
+     [
+      -0.192,
+      131.515
+     ],
+     [
+      0.595,
+      131.814
+     ],
+     [
+      1.212,
+      131.425
+     ],
+     [
+      1.282,
+      131.31
+     ],
+     [
+      1.268,
+      131.172
+     ],
+     [
+      0.746,
+      130.656
+     ],
+     [
+      0.868,
+      129.64
+     ],
+     [
+      0.482,
+      130.069
+     ],
+     [
+      -0.172,
+      129.791
+     ],
+     [
+      -1.263,
+      129.085
+     ]
+    ]
+   ],
+   "outlineArea": "Raja Ampat Regency",
    "pin": "area",
    "sources": [
-    "https://en.wikipedia.org/wiki/Raja_Ampat_Islands",
+    "pelagic:editor/2026-12-30",
+    "https://www.openstreetmap.org/relation/14954983",
     "https://www.nationalgeographic.com/travel/article/best-dive-sites"
    ],
    "state": "Southwest Papua",
-   "types": []
+   "types": [
+    "region"
+   ]
   },
   {
    "area": "Puerto Rico",
