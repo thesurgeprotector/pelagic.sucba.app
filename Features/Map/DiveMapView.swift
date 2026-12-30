@@ -15,6 +15,8 @@ struct DiveMapView: View {
     let dives: [DiveLog]
     /// The map can be moved and tapped (the list is pulled down).
     var interactive = true
+    /// No dive list over the map, so it opens centred on the whole screen.
+    var opensFullScreen = false
     /// The dive the card at the bottom is on.
     @Binding var focused: UUID?
     /// The tab bar's height, so the site card stays above it.
@@ -186,7 +188,7 @@ struct DiveMapView: View {
         // (Serge, 2026-12-19: adjustable at every stop).
         .onChange(of: interactive) { _, live in if !live { selected = nil } }
         .onChange(of: layers.start) { _, start in
-            withAnimation(.easeInOut(duration: 1.2)) { position = .camera(Self.openingCamera(for: dives, start: start)) }
+            withAnimation(.easeInOut(duration: 1.2)) { position = .camera(Self.openingCamera(for: dives, start: start, fullScreen: opensFullScreen)) }
         }
         .onChange(of: selected) { _, id in
             if let id, divePins.contains(where: { $0.dive.id == id }), focused != id { focused = id }
@@ -230,12 +232,12 @@ struct DiveMapView: View {
     private func placeCameraOnce() {
         guard !placedCamera else { return }
         placedCamera = true
-        position = .camera(Self.openingCamera(for: dives, start: layers.start))
+        position = .camera(Self.openingCamera(for: dives, start: layers.start, fullScreen: opensFullScreen))
         // MapKit sometimes skips annotations placed before its first frame;
         // setting the camera again once it has drawn brings them in.
         Task {
             try? await Task.sleep(for: .milliseconds(700))
-            var camera = Self.openingCamera(for: dives, start: layers.start)
+            var camera = Self.openingCamera(for: dives, start: layers.start, fullScreen: opensFullScreen)
             camera.distance += 1 // a real change, so MapKit redraws
             position = .camera(camera)
         }

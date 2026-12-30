@@ -6,7 +6,7 @@ import PelagicKit
 /// `-planningProbe <screen>`, plus `-probeForecast sample|warning|offline|empty|live`,
 /// `-probeFree`, `-probeImperial` and `-probeTooDeep` (past the gas's depth). Uses sample dives and plans in memory.
 struct PlanningDebugProbe: View {
-    enum Screen: String { case site, plan, plans, noPlans, editor, log }
+    enum Screen: String { case site, plan, plans, noPlans, editor, log, emptyLog }
 
     let screen: Screen
     let env: AppEnvironment
@@ -19,7 +19,7 @@ struct PlanningDebugProbe: View {
         guard let screen = value("-planningProbe").flatMap(Screen.init(rawValue:)) else { return nil }
         let units: UnitPreferences = arguments.contains("-probeImperial") ? .imperial : .metric
         let tier: Tier = arguments.contains("-probeFree") ? .free : .pro
-        let plans = screen == .noPlans ? [] : Self.plans
+        let plans = screen == .noPlans || screen == .emptyLog ? [] : Self.plans
         let mode: PreviewForecasts.Mode = switch value("-probeForecast") {
         case "warning": .warning
         case "offline": .offline
@@ -28,7 +28,7 @@ struct PlanningDebugProbe: View {
         }
         let live = value("-probeForecast") == "live"
             ? ForecastService(provider: OpenMeteoProvider(), alerts: NationalWeatherServiceProvider()) : nil
-        return PlanningDebugProbe(screen: screen, env: .preview(units: units, tier: tier, forecasts: mode, plans: plans, forecastService: live))
+        return PlanningDebugProbe(screen: screen, env: .preview(dives: screen == .emptyLog ? [] : SampleDives.all, units: units, tier: tier, forecasts: mode, plans: plans, forecastService: live))
     }
 
     var body: some View {
@@ -42,7 +42,7 @@ struct PlanningDebugProbe: View {
         case .plan: NavigationStack { PlanView(planID: Self.plans[0].id) }
         case .plans, .noPlans: NavigationStack { PlannedDivesView() }
         case .editor: PlanEditor(plan: Self.plans[0], mode: .edit) { _ in }
-        case .log: MainTabView()
+        case .log, .emptyLog: MainTabView()
         }
     }
 
