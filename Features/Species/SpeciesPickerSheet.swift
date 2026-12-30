@@ -2,14 +2,16 @@ import SwiftUI
 import PelagicKit
 
 /// Pick a species from one group at the dive's place: the top 5 reported
-/// there this month that aren't on the dive yet (falling back as `SpeciesSiteList` explains), a name
-/// search, and hand entry with "Submit species for public record".
+/// there this month that aren't on the dive yet (falling back as
+/// `SpeciesSiteList` explains), a name search, and hand entry with "Submit
+/// species for public record". A row's + adds and keeps the list open; a
+/// species page's "Add to Dive" adds and closes.
 struct SpeciesPickerSheet: View {
     let category: SpeciesCategory
     let dive: DiveLog
     let otherDives: [DiveLog]
     var database: SpeciesDatabase = .bundled
-    /// Called with the new sighting; the sheet closes after.
+    /// Called with each new sighting.
     let add: (SpeciesSighting) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -22,22 +24,26 @@ struct SpeciesPickerSheet: View {
     /// The dive's pin, else its reports area's centre.
     private var point: Coordinate? { dive.location.coordinate ?? area?.center }
 
-    /// Worked out once, off the main thread, when the sheet opens
-    /// (2026-12-23: in `body` it ran on every keystroke).
+    /// Worked out off the main thread when the sheet opens and again after
+    /// each + (2026-12-23: in `body` it ran on every keystroke).
     @State private var siteList: SpeciesSiteList?
+    /// Species added with + while the sheet stays open (Serge, 2026-12-30:
+    /// + adds and keeps the list open; "Add to Dive" on a species page
+    /// adds and closes).
+    @State private var added: Set<String> = []
 
     private func makeSiteList() async {
-        guard let point, siteList == nil else { return }
+        guard let point else { return }
         let area = area, dives = otherDives.filter { $0.id != dive.id } + [dive]
-        let category = category.id, month = month, database = database, dive = dive
+        let category = category.id, month = month, database = database, dive = dive, added = added
         let made = await Task.detached(priority: .userInitiated) {
             let own = area.map { LifeList.ownSightings(in: $0, dives: dives, database: database) } ?? [:]
             // Species already on this dive leave the top list and the next
             // ones move up (Serge, 2026-12-30); search still finds them.
-            let logged = LikelySpecies.loggedIDs(on: dive, database: database)
+            let logged = LikelySpecies.loggedIDs(on: dive, database: database).union(added)
             return SpeciesSiteList.make(area: area, point: point, category: category, month: month, database: database, ownSightings: own, excluding: logged)
         }.value
-        withAnimation(.easeOut(duration: 0.2)) { siteList = made }
+        withAnimation(.snappy) { siteList = made }
     }
 
     private var results: [SpeciesProfile] {
@@ -45,7 +51,7 @@ struct SpeciesPickerSheet: View {
     }
 
     private var typed: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
-    private var alreadyLogged: Set<String> { Set(dive.species.compactMap(\.speciesID)) }
+    private var alreadyLogged: Set<String> { Set(dive.species.compactMap(\.speciesID)).union(added) }
 
     var body: some View {
         NavigationStack {
@@ -58,11 +64,11 @@ struct SpeciesPickerSheet: View {
             }
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search \(category.name.lowercased())"))
             .autocorrectionDisabled()
-            .task { await makeSiteList() }
+            .task(id: added) { await makeSiteList() }
             .navigationTitle(category.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button(added.isEmpty ? "Cancel" : "Done") { dismiss() } }
             }
             .navigationDestination(for: SpeciesProfile.self) { profile in
                 SpeciesDetailView(profile: profile, place: dive.location.coordinate ?? area?.center, area: area, placeName: dive.location.siteName, month: month, database: database) {
@@ -167,7 +173,7 @@ struct SpeciesPickerSheet: View {
                 .contentShape(Rectangle())
             }
             .accessibilityHint(Text("Shows the species"))
-            Button { pick(profile) } label: {
+            Button { addKeepingOpen(profile) } label: {
                 Image(systemName: alreadyLogged.contains(profile.id) ? "checkmark.circle.fill" : "plus.circle.fill")
                     .font(.title2)
                     .foregroundStyle(.tint)
@@ -195,6 +201,15 @@ struct SpeciesPickerSheet: View {
         return base
     }
 
+    /// The + on a row: adds it and keeps the sheet open; in the top list
+    /// the next species slides into its place. Already on the dive: nothing.
+    private func addKeepingOpen(_ profile: SpeciesProfile) {
+        guard !alreadyLogged.contains(profile.id) else { return }
+        add(SpeciesSighting(name: profile.commonName, speciesID: profile.id))
+        added.insert(profile.id)
+    }
+
+    /// "Add to Dive" on a species page: adds it and closes the sheet.
     private func pick(_ profile: SpeciesProfile) {
         add(SpeciesSighting(name: profile.commonName, speciesID: profile.id))
         dismiss()
