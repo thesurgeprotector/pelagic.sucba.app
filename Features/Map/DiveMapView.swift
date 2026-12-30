@@ -28,6 +28,8 @@ struct DiveMapView: View {
     /// A dive site was tapped or the search opened (true), or both let go
     /// (false), so the Dive Log can slide away meanwhile (Serge, 2026-12-19).
     var siteSelectionChanged: (Bool) -> Void = { _ in }
+    /// The search bar opened (true) or closed (false).
+    var searchChanged: (Bool) -> Void = { _ in }
 
     @State private var selected: UUID?
     /// Satellite (true, the default) or the plain map.
@@ -195,6 +197,7 @@ struct DiveMapView: View {
         // The keyboard slides over the map instead of resizing it.
         .ignoresSafeArea(.keyboard, edges: .bottom)
         .onChange(of: hasSelectionCard || searching) { _, needsMap in siteSelectionChanged(needsMap) }
+        .onChange(of: searching) { _, open in searchChanged(open) }
         .animation(.snappy, value: selected)
         .animation(.snappy, value: searching)
         .animation(.snappy, value: interactive)

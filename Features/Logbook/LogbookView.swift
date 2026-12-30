@@ -28,6 +28,8 @@ struct LogbookView: View {
     @State private var showingTimer = false
     @State private var showingSettings = false
     @State private var stopBeforeSite = PanelStop.half
+    /// The map's dive site search is open.
+    @State private var searchingMap = false
     /// The dive swiped open to show Delete, and the one waiting for a yes.
     @State private var swipe = RowSwipe()
     @State private var deleting: DiveLog?
@@ -196,7 +198,8 @@ struct LogbookView: View {
                 DiveMapView(dives: dives, interactive: stop != .full, focused: $focused, bottomInset: bottom, topInset: status,
                             openDive: { path.append($0) }, openSite: { path.append($0) },
                             openSettings: { showingSettings = true },
-                            siteSelectionChanged: siteSelectionChanged)
+                            siteSelectionChanged: siteSelectionChanged,
+                            searchChanged: { open in withAnimation(Self.settle) { searchingMap = open } })
                     .allowsHitTesting(stop != .full)
                 DivePanel(stop: $stop, pull: pull, swipe: swipe, height: height, bottomInset: bottom,
                           onStopChange: {
@@ -212,6 +215,9 @@ struct LogbookView: View {
                         .modifier(PanelReveal(base: Self.panelTop(stop, height: height), pull: pull, height: height, effect: .lift(Self.searchSlot)))
                 }
                 .padding(.top, status)
+                // The hidden sheet rests just behind the tab bar, where it
+                // would peek out around the keyboard's round corners.
+                .opacity(searchingMap ? 0 : 1)
             }
             // Each dive's site picture is made ahead of time, newest first,
             // so a dive page shows its place the moment it opens.

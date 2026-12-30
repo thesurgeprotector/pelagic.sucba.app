@@ -30,7 +30,7 @@ struct SiteSearchBar: View {
     private var bar: some View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-            TextField("Site, island or country", text: $query)
+            TextField("Site, island or country", text: $query, prompt: Text("Site, island or country").foregroundStyle(.secondary))
                 .focused($focused)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
