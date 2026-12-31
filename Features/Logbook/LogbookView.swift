@@ -28,6 +28,8 @@ struct LogbookView: View {
     @State private var showingTimer = false
     @State private var showingSettings = false
     @State private var stopBeforeSite = PanelStop.half
+    /// The map's dive site search is open.
+    @State private var searchingMap = false
     /// The dive swiped open to show Delete, and the one waiting for a yes.
     @State private var swipe = RowSwipe()
     @State private var deleting: DiveLog?
@@ -50,6 +52,9 @@ struct LogbookView: View {
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: env.sites.registry) }
                 .navigationDestination(for: PlanLink.self) { $0.destination }
+                .navigationDestination(for: ExploreSitesView.Link.self) { _ in
+                    ExploreSitesView(dives: dives ?? [], openDive: { path.append($0) }, openSite: { path.append($0) })
+                }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Settings", systemImage: "gearshape") { showingSettings = true }
@@ -132,10 +137,13 @@ struct LogbookView: View {
                 ContentUnavailableView {
                     Label("No dives yet", systemImage: "water.waves")
                 } description: {
-                    Text("Log your first dive. It takes under a minute.")
+                    Text("Log your first dive in under a minute, or look around the map first.")
                 } actions: {
                     Button("Log a Dive") { startNewDive() }
                         .buttonStyle(.borderedProminent)
+                    // Looking around needs no dive first (Serge, 2026-12-30).
+                    Button("Explore Dive Sites", systemImage: "map") { path.append(ExploreSitesView.Link()) }
+                        .buttonStyle(.bordered)
                     Button("Import from Another App") { showingImport = true }
                     if !plans.isEmpty {
                         Button("Planned Dives (\(plans.count))") { path.append(PlanLink.all) }
@@ -196,7 +204,8 @@ struct LogbookView: View {
                 DiveMapView(dives: dives, interactive: stop != .full, focused: $focused, bottomInset: bottom, topInset: status,
                             openDive: { path.append($0) }, openSite: { path.append($0) },
                             openSettings: { showingSettings = true },
-                            siteSelectionChanged: siteSelectionChanged)
+                            siteSelectionChanged: siteSelectionChanged,
+                            searchChanged: { open in withAnimation(Self.settle) { searchingMap = open } })
                     .allowsHitTesting(stop != .full)
                 DivePanel(stop: $stop, pull: pull, swipe: swipe, height: height, bottomInset: bottom,
                           onStopChange: {
@@ -212,6 +221,9 @@ struct LogbookView: View {
                         .modifier(PanelReveal(base: Self.panelTop(stop, height: height), pull: pull, height: height, effect: .lift(Self.searchSlot)))
                 }
                 .padding(.top, status)
+                // The hidden sheet rests just behind the tab bar, where it
+                // would peek out around the keyboard's round corners.
+                .opacity(searchingMap ? 0 : 1)
             }
             // Each dive's site picture is made ahead of time, newest first,
             // so a dive page shows its place the moment it opens.
@@ -222,10 +234,14 @@ struct LogbookView: View {
             }
         }
         .ignoresSafeArea(.container, edges: .top)
+        // Typing in the map's search must not squeeze the globe or lift the
+        // hidden sheet; the full list still makes room for the keyboard.
+        .ignoresSafeArea(.keyboard, edges: stop == .full ? [] : .bottom)
     }
 
-    /// Tapping a dive site slides the Dive Log off the bottom so the site's
-    /// card has the lower third; letting it go brings the log back.
+    /// Tapping a dive site, or searching for one, slides the Dive Log off
+    /// the bottom so the card or the results have room; letting it go
+    /// brings the log back.
     private func siteSelectionChanged(_ selected: Bool) {
         withAnimation(Self.settle) {
             if selected {
@@ -698,6 +714,10 @@ private struct StorageWarning: View {
 
 #Preview("Empty") {
     LogbookView().environment(AppEnvironment.preview(dives: []))
+}
+
+#Preview("Empty, dark") {
+    LogbookView().environment(AppEnvironment.preview(dives: [])).preferredColorScheme(.dark)
 }
 
 #Preview("Duplicate numbers") {

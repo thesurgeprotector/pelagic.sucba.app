@@ -130,10 +130,12 @@ public struct MapLayers: Codable, Sendable, Equatable {
 
     /// Registry sites to draw: every site, or those in at least one shown
     /// list. Divers' published sites count as a list of their own.
-    public func sites(from registry: DiveSiteRegistry) -> [RegistrySite] {
+    /// `found` is a site the diver searched for: drawn even when its lists
+    /// are switched off, without changing the switches.
+    public func sites(from registry: DiveSiteRegistry, found: UUID? = nil) -> [RegistrySite] {
         if showAllSites { return registry.sites }
         return registry.sites.filter { site in
-            site.lists.contains(where: showsSiteList) || (site.credit != nil && showsSiteList(Self.submittedSitesID))
+            site.id == found || site.lists.contains(where: showsSiteList) || (site.credit != nil && showsSiteList(Self.submittedSitesID))
         }
     }
 
