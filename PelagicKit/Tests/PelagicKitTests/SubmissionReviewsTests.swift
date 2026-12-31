@@ -167,7 +167,9 @@ struct SubmissionReviewsTests {
         let site = try #require(queue.sites.first)
         #expect(site.version == "2026-12-24T01:40:00.123456+00:00") // Every digit goes back.
         #expect(site.republishing && site.nearby.first?.meters == 556)
-        #expect(site.site.canSubmit && site.site.submission?.status == .pending)
+        // Sent before access and a description were required: still publishable.
+        #expect(site.site.canPublish && !site.site.canSubmit)
+        #expect(site.site.submission?.status == .pending)
         #expect(queue.species.first?.coordinate == Coordinate(latitude: 33.4, longitude: -118.4))
         #expect(queue.species.first?.startTime == SyncCoding.parse("2026-12-06T18:00:00Z"))
         #expect(queue.unreadable == 1 && queue.count == 3)
