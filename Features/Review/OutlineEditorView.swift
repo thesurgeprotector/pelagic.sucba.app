@@ -36,7 +36,8 @@ struct OutlineEditorView: View {
 
     private var isUnsaved: Bool { (start != nil && !edit.shape.matches(start!)) || note != savedNote || !tapped.isEmpty }
     /// One or two corners tapped: not a shape yet, so there is nothing to save.
-    private var isHalfTapped: Bool { (1...2).contains(tapped.count) }
+    private var isHalfTapped: Bool { !tapped.isEmpty && !canClose }
+    private var canClose: Bool { OutlineShape.canClose(tapped) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -111,7 +112,7 @@ struct OutlineEditorView: View {
         switch tool {
         case .adjust where edit.shape.isEmpty: "This site is a pin. If it's right, go on; or add an outline with Tap Points or Draw."
         case .adjust: "Drag a point to move it, or a small dot to add one. Zoom in if you don't see any."
-        case .tap where tapped.count < 3: "Tap the corners in order, all the way around."
+        case .tap where !canClose: "Tap the corners in order, all the way around."
         case .tap: "Keep tapping corners, then choose Close Shape."
         case .draw: "Draw around the site in one stroke. To move the map, switch to Adjust."
         }
@@ -119,7 +120,11 @@ struct OutlineEditorView: View {
 
     private var panel: some View {
         VStack(spacing: 12) {
-            if problems.contains(.crossesItself) {
+            if problems.contains(.tooFewPoints) {
+                Label("A shape needs three separate points. Drag them apart, or undo.", systemImage: "exclamationmark.triangle")
+                    .font(.footnote)
+                    .foregroundStyle(.orange)
+            } else if problems.contains(.crossesItself) {
                 Label("The line crosses itself. Undo, or drag the points apart.", systemImage: "exclamationmark.triangle")
                     .font(.footnote)
                     .foregroundStyle(.orange)
@@ -140,7 +145,7 @@ struct OutlineEditorView: View {
                     Button("Delete Point", systemImage: "trash", role: .destructive) { edit.change { $0.remove(selected) } }.tint(.red)
                 }
                 Spacer()
-                if tapped.count > 2 {
+                if canClose {
                     Button("Close Shape", action: closeTapped).font(.subheadline.weight(.semibold))
                 } else {
                     Text(position).font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
@@ -187,8 +192,8 @@ struct OutlineEditorView: View {
 
     private var mainTitle: LocalizedStringKey {
         let last = next == nil
-        if edit.isChanged || tapped.count > 2 {
-            return edit.shape.isEmpty && tapped.count < 3 ? (last ? "Save Without an Outline" : "Save Without an Outline & Next") : (last ? "Save" : "Save & Next")
+        if edit.isChanged || canClose {
+            return edit.shape.isEmpty && !canClose ? (last ? "Save Without an Outline" : "Save Without an Outline & Next") : (last ? "Save" : "Save & Next")
         }
         return last ? "Looks Right" : "Looks Right, Next"
     }
@@ -220,7 +225,11 @@ struct OutlineEditorView: View {
     }
 
     private func save() -> Bool {
-        if tapped.count > 2 { closeTapped() }
+        if canClose { closeTapped() }
+        guard !edit.shape.problems.contains(.tooFewPoints) else {
+            problems = edit.shape.problems
+            return false
+        }
         env.outlines.save(OutlineDecision(site: site, shape: edit.shape, note: note))
         return env.outlines.saveError == nil
     }

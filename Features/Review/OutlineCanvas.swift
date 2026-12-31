@@ -141,7 +141,10 @@ struct OutlineCanvas: View {
 
     private func tap(_ point: CGPoint, _ map: MapProxy) {
         switch tool {
-        case .tap: if let c = map.convert(point, from: .named(Self.space)) { tapped.append(Coordinate(c)) }
+        case .tap:
+            // A double tap is one corner (and zooms the map).
+            if let last = tapped.last, let at = map.convert(last.location, to: .named(Self.space)), hypot(at.x - point.x, at.y - point.y) < 12 { return }
+            if let c = map.convert(point, from: .named(Self.space)) { tapped.append(Coordinate(c)) }
         case .adjust: selected = nil
         case .draw: break
         }

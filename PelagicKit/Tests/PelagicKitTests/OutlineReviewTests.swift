@@ -46,6 +46,9 @@ struct OutlineShapeTests {
         var shape = OutlineShape([Self.square])
         shape.add([Self.c(1, 1), Self.c(1, 2)], keepingOthers: true)
         #expect(shape.rings.count == 1) // two points are no shape
+        // A corner tapped twice counts once.
+        shape.add([Self.c(1, 1), Self.c(1, 2), Self.c(1.000001, 2)], keepingOthers: false)
+        #expect(shape.closedRings == [Self.square])
         shape.add([Self.c(1, 1), Self.c(1, 2), Self.c(2, 2)], keepingOthers: true)
         #expect(shape.rings.count == 2)
         shape.add([Self.c(1, 1), Self.c(1, 2), Self.c(2, 2)], keepingOthers: false)

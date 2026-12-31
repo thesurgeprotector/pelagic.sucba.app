@@ -83,15 +83,18 @@ public struct OutlineShape: Sendable, Equatable {
     /// - Parameter keepingOthers: false replaces the whole outline with it.
     public mutating func add(_ ring: [Coordinate], keepingOthers: Bool) {
         let ring = Self.opened(ring)
-        guard ring.count >= 3 else { return }
+        guard Self.canClose(ring) else { return }
         rings = keepingOthers ? rings + [ring] : [ring]
     }
 
     // MARK: Checks
 
+    /// At least three different corners, once stored.
+    public static func canClose(_ corners: [Coordinate]) -> Bool { Set(corners.map(rounded)).count >= 3 }
+
     public var problems: [Problem] {
         var found: [Problem] = []
-        if rings.contains(where: { Set($0.map(Self.rounded)).count < 3 }) { found.append(.tooFewPoints) }
+        if !rings.allSatisfy(Self.canClose) { found.append(.tooFewPoints) }
         if rings.contains(where: Self.crossesItself) { found.append(.crossesItself) }
         return found
     }

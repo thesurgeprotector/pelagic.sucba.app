@@ -16,7 +16,7 @@ For each site:
   removed   the outline is dropped; the pin stays where it is
 
 Skipped, and listed: a site whose outline changed since it was drawn
-(decisions only apply to what was on screen), and an exact pin that falls
+(decisions only apply to what was on screen), a shape that can't be used, and an exact pin that falls
 outside the new shape, because one of the two must be wrong.
 
 A dropped OpenStreetMap outline also leaves outline-ids.csv, so
@@ -60,15 +60,19 @@ def same(a, b):
     return [[[round(v, 5) for v in p] for p in r] for r in a] == [[[round(v, 5) for v in p] for p in r] for r in b]
 
 
-def check(key, rings):
+def problem(rings):
+    """Why a drawn outline can't be used, or None."""
+    if not rings:
+        return "has no shape"
     for ring in rings:
-        if len(ring) < 4 or ring[0] != ring[-1]:
-            sys.exit(f"{key}: each shape needs 3+ corners and must close")
         if not all(len(p) == 2 and -90 <= p[0] <= 90 and -180 <= p[1] <= 180 for p in ring):
-            sys.exit(f"{key}: bad point")
+            return "has a bad point"
+        if len({tuple(p) for p in ring}) < 3 or ring[0] != ring[-1]:
+            return "has a shape without 3 different corners, or not closed"
         lons = [p[1] for p in ring]
         if max(lons) - min(lons) > 180:
-            sys.exit(f"{key}: crosses the 180° line; split it there by hand")
+            return "crosses the 180° line; split it there by hand"
+    return None
 
 
 def inside(row, rings):
@@ -128,6 +132,8 @@ def main():
             applied.append(f"{key}: already applied{note}")
         elif not same(current, o["basis"]):
             skipped.append(f"{key}: the outline changed since this was drawn{note}")
+        elif o["decision"] == "changed" and problem(o["rings"]):
+            skipped.append(f"{key}: the new outline {problem(o['rings'])}{note}")
         elif o["decision"] == "changed" and row["pin"] == "site" and not inside(row, o["rings"]):
             skipped.append(f"{key}: the exact pin is outside the new outline{note}")
         elif o["decision"] == "removed" and "region" in row["types"].split(";"):
@@ -139,7 +145,6 @@ def main():
             drawn.pop(key, None)
             ids = [i for i in ids if i["key"] != key]
             if o["decision"] == "changed":
-                check(key, o["rings"])
                 source = f"editor:{o['decidedAt'][:10]}"
                 drawn[key] = {"source": source, "rings": o["rings"]}
                 points = [p for ring in o["rings"] for p in ring]
