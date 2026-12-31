@@ -8,7 +8,7 @@ struct DiveSiteRegistryTests {
 
     @Test func bundledStarterListLoads() throws {
         let loaded = try DiveSiteRegistry.loadBundled()
-        #expect(loaded.sites.count == 195)
+        #expect(loaded.sites.count == 194)
         #expect(loaded.list?.url == "https://scubatravel.co.uk/topdiveslong.html")
         #expect(loaded.lists.map(\.id) == ["top100", "scubadiving100", "natgeo21"])
         #expect(loaded.checkedOn == "2026-12-12")
@@ -158,7 +158,7 @@ struct DiveSiteRegistryTests {
         #expect(registry.searchSites("wall belize", locale: english).map(\.name) == ["Half Moon Wall"])
         // Name matches first.
         #expect(registry.searchSites("sipadan", locale: english).first?.name == "Sipadan Drop Off")
-        #expect(registry.searchSites("", locale: english).count == 195)
+        #expect(registry.searchSites("", locale: english).count == 194)
         #expect(registry.searchSites("nowhere at all", locale: english).isEmpty)
     }
 
@@ -236,7 +236,7 @@ struct DiveSiteRegistryTests {
     @Test func groupsByCountryAlphabetically() {
         let groups = registry.byCountry(locale: english)
         #expect(groups.map(\.country.name) == groups.map(\.country.name).sorted { $0.localizedStandardCompare($1) == .orderedAscending })
-        #expect(groups.reduce(0) { $0 + $1.sites.count } == 195)
+        #expect(groups.reduce(0) { $0 + $1.sites.count } == 194)
         #expect(groups.first { $0.country.code == "EG" }?.sites.count == 15)
     }
 
@@ -253,7 +253,7 @@ struct DiveSiteRegistryTests {
     /// list (Serge, 2026-12-12).
     @Test func listsMergeOverlapsIntoOneSite() throws {
         #expect(registry.sites(inList: "top100").count == 100)
-        #expect(registry.sites(inList: "scubadiving100").count == 101) // The Brothers Islands entry covers Big and Little Brother.
+        #expect(registry.sites(inList: "scubadiving100").count == 100) // The Brothers Islands entry covers Big and Little Brother; Humpback Whales (Tonga) was dropped, since diving with them is not allowed there.
         #expect(registry.sites(inList: "natgeo21").count == 21)
         #expect(registry.sites.filter { $0.name == "Silfra" }.count == 1)
         let silfra = try #require(registry.sites.first { $0.name == "Silfra" })
