@@ -80,7 +80,7 @@ struct OutlineReviewView: View {
         Section {
             if waiting > 0 {
                 Button { store.submit() } label: {
-                    Label("Submit \(waiting) Sites", systemImage: "paperplane.fill").font(.headline).frame(maxWidth: .infinity)
+                    Label("Submit ^[\(waiting) Site](inflect: true)", systemImage: "paperplane.fill").font(.headline).frame(maxWidth: .infinity)
                 }
             }
             if let file = store.lastSubmission {

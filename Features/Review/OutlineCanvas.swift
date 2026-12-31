@@ -52,6 +52,10 @@ struct OutlineCanvas: View {
                 .overlay { if tool == .adjust { handles(map) } }
                 .overlay { if tool == .draw { drawing(map) } }
                 .coordinateSpace(.named(Self.space))
+                // Last, so the map, the points and the coordinate space all
+                // fill the same frame. The map draws under the top bar either
+                // way; without this the points sat a bar's height off it.
+                .ignoresSafeArea(edges: .top)
         }
     }
 
@@ -97,7 +101,7 @@ struct OutlineCanvas: View {
         if let bounds = site.outlineBounds {
             let sw = bounds.southWest, ne = bounds.northEast
             return MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: (sw.latitude + ne.latitude) / 2, longitude: (sw.longitude + ne.longitude) / 2),
-                                      span: MKCoordinateSpan(latitudeDelta: max(0.004, (ne.latitude - sw.latitude) * 1.5),
+                                      span: MKCoordinateSpan(latitudeDelta: max(0.004, (ne.latitude - sw.latitude) * 2),
                                                              longitudeDelta: max(0.004, (ne.longitude - sw.longitude) * 1.4)))
         }
         let across = (site.pin.areaRadiusMeters ?? 1_000) * 3

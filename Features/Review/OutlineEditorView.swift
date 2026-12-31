@@ -37,22 +37,26 @@ struct OutlineEditorView: View {
     private var isUnsaved: Bool { (start != nil && !edit.shape.matches(start!)) || note != savedNote || tapped.count > 2 }
 
     var body: some View {
-        OutlineCanvas(site: site, edit: $edit, tool: tool, tapped: $tapped, selected: $selected, satellite: satellite, finishedStroke: finish)
-            .overlay(alignment: .top) { hint }
-            .overlay(alignment: .topTrailing) {
-                Button(satellite ? "Map" : "Satellite", systemImage: satellite ? "map" : "globe.americas") { satellite.toggle() }
-                    .labelStyle(.iconOnly)
-                    .font(.title3)
-                    .buttonStyle(.plain)
-                    .frame(width: 44, height: 44)
-                    .glassPill()
-                    .padding(12)
-                    .padding(.top, 44)
-            }
-            .safeAreaInset(edge: .bottom, spacing: 0) { panel }
+        VStack(spacing: 0) {
+            OutlineCanvas(site: site, edit: $edit, tool: tool, tapped: $tapped, selected: $selected, satellite: satellite, finishedStroke: finish)
+                .overlay(alignment: .top) { hint }
+                .overlay(alignment: .topTrailing) {
+                    Button(satellite ? "Map" : "Satellite", systemImage: satellite ? "map" : "globe.americas") { satellite.toggle() }
+                        .labelStyle(.iconOnly)
+                        .font(.title3)
+                        .buttonStyle(.plain)
+                        .frame(width: 44, height: 44)
+                        .glassPill()
+                        .padding(12)
+                        .padding(.top, 44)
+                }
+            panel
+        }
             .navigationTitle(site.name)
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()
+            // The site's name stays readable over dark water in light mode.
+            .toolbarColorScheme(satellite ? .dark : nil, for: .navigationBar)
             .toolbar { bar }
             .onAppear(perform: load)
             .onChange(of: tool) { selected = nil; tapped = [] }
