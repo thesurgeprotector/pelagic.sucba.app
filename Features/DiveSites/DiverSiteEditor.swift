@@ -20,6 +20,9 @@ struct DiverSiteEditor: View {
     @State private var assigned: Set<UUID> = []
     @State private var originalAssigned: Set<UUID> = []
     @State private var choosingDives = false
+    /// Photo and video files copied while editing, and how many still are.
+    @State private var addedMedia: [SiteMedia] = []
+    @State private var importingMedia = 0
     /// Called with the saved site, e.g. to use it on the dive being logged.
     private let onSave: ((DiverSite) -> Void)?
 
@@ -33,7 +36,7 @@ struct DiverSiteEditor: View {
     private var isNew: Bool { (try? env.dives.diverSite(id: original.id)) == nil }
     private var submitting: Bool { site.submission != nil }
     private var canSave: Bool {
-        !site.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && (!submitting || site.isPublished || site.canSubmit)
+        importingMedia == 0 && !site.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && (!submitting || site.isPublished || site.canSubmit)
     }
 
     var body: some View {
@@ -58,6 +61,9 @@ struct DiverSiteEditor: View {
                 DiverSiteDetailsFields(details: $site.details, units: units)
                 divesSection
                 PublicSubmissionSection(site: $site, registry: env.sites.registry)
+                if submitting, !site.isPublished {
+                    SiteMediaSection(site: $site, added: $addedMedia, importing: $importingMedia)
+                }
             }
             .navigationTitle(isNew ? "New Dive Site" : "Edit Dive Site")
             .navigationBarTitleDisplayMode(.inline)
@@ -72,7 +78,10 @@ struct DiverSiteEditor: View {
                 }
             }
             .confirmationDialog("Discard your changes?", isPresented: $confirmingDiscard, titleVisibility: .visible) {
-                Button("Discard Changes", role: .destructive) { dismiss() }
+                Button("Discard Changes", role: .destructive) {
+                    addedMedia.forEach(env.siteMedia.store.delete)
+                    dismiss()
+                }
                 Button("Keep Editing", role: .cancel) {}
             }
             .interactiveDismissDisabled(hasChanges)
@@ -100,7 +109,7 @@ struct DiverSiteEditor: View {
         }
     }
 
-    private var hasChanges: Bool { site != original || assigned != originalAssigned }
+    private var hasChanges: Bool { site != original || assigned != originalAssigned || importingMedia > 0 }
 
     /// The logbook dives at this site, and a way to assign more.
     private var divesSection: some View {
@@ -171,6 +180,9 @@ struct DiverSiteEditor: View {
             // Assigned dives, and edits to the site, carry onto the logbook.
             let changed = MyDiveSites.applying(site, assigned: assigned, to: allDives)
             if !changed.isEmpty { try env.dives.save(changed) }
+            for item in original.media + addedMedia where !site.media.contains(where: { $0.id == item.id }) {
+                env.siteMedia.store.delete(item)
+            }
             onSave?(site)
             dismiss()
         } catch {

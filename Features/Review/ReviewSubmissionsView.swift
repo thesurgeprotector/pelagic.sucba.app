@@ -60,6 +60,8 @@ struct ReviewSubmissionsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await reviews.reload() }
         .task { await reviews.reload() }
+        // Seen here, so no alert for them later.
+        .onChange(of: reviews.queue, initial: true) { reviews.markAlerted() }
     }
 
     private func siteRow(_ submission: SiteForReview) -> some View {
@@ -69,6 +71,10 @@ struct ReviewSubmissionsView: View {
             if !place.isEmpty { Text(place).font(.caption).foregroundStyle(.secondary) }
             if let sent = submission.site.submission?.submittedAt {
                 Text("Sent \(dateTime.date(sent, timeZone: .current))").font(.caption).foregroundStyle(.secondary)
+            }
+            if let listed = submission.possibleDuplicates(in: env.sites.registry).first {
+                Label("May already be listed: \(listed.name)", systemImage: "exclamationmark.triangle")
+                    .font(.caption).foregroundStyle(.orange)
             }
         }
     }

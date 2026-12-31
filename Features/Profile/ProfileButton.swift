@@ -10,6 +10,9 @@ struct ProfileButton: View {
     /// 30 in a toolbar; bigger on the Dive Log sheet.
     var size: CGFloat = 30
 
+    /// Submissions waiting for this reviewer; 0 for everyone else.
+    private var waiting: Int { env.reviews.isReviewer ? env.reviews.queue.count : 0 }
+
     var body: some View {
         Button { showing = true } label: {
             if env.diver.profile.hasPhoto {
@@ -24,7 +27,14 @@ struct ProfileButton: View {
                 Image(systemName: "person.crop.circle")
             }
         }
-        .accessibilityLabel(Text("Profile"))
+        .overlay(alignment: .topTrailing) {
+            if waiting > 0 {
+                Circle().fill(.red).frame(width: 10, height: 10)
+                    .overlay(Circle().stroke(Color(.systemBackground), lineWidth: 1.5))
+                    .accessibilityHidden(true)
+            }
+        }
+        .accessibilityLabel(waiting > 0 ? Text("Profile, submissions to review") : Text("Profile"))
         .sheet(isPresented: $showing) { ProfileView(isSheet: true) }
     }
 }

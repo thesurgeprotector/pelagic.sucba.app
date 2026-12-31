@@ -2,8 +2,8 @@ import SwiftUI
 import PelagicKit
 
 /// The public sites' detail fields (`SiteDetails`) for a diver's own site,
-/// so a submitted site's page looks like every other site page. All
-/// optional. Measurements show in the diver's units and are stored metric.
+/// so a submitted site's page looks like every other site page. Submitting
+/// needs the description and access; the rest is optional. Measurements show in the diver's units and are stored metric.
 struct DiverSiteDetailsFields: View {
     @Binding var details: SiteDetails
     let units: UnitPreferences

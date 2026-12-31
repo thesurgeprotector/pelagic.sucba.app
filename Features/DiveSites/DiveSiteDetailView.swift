@@ -127,7 +127,9 @@ struct DiveSiteDetailView: View {
             }
             .frame(height: 220)
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-            if let photos = SitePhotoSource(site: site) {
+            if !site.media.isEmpty {
+                SiteMediaStrip(media: site.media, siteID: site.id)
+            } else if let photos = SitePhotoSource(site: site) {
                 SitePhotoCarousel(site: site, source: photos)
             }
             Text(site.name).font(.largeTitle.bold())

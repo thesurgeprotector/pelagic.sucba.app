@@ -10,8 +10,16 @@ struct SiteReviewView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var confirmingPublish = false
     @State private var declining = false
+    /// Photos and videos to leave off the public page.
+    @State private var excluded: Set<UUID> = []
 
     private var site: DiverSite { submission.site }
+    private var duplicates: [SiteForReview.Nearby] { submission.possibleDuplicates(in: env.sites.registry) }
+    private var published: DiverSite {
+        var copy = site
+        copy.media.removeAll { excluded.contains($0.id) }
+        return copy
+    }
 
     var body: some View {
         ScrollView {
@@ -19,6 +27,7 @@ struct SiteReviewView: View {
                 if let error = env.reviews.decisionError {
                     Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
                 }
+                if !duplicates.isEmpty { duplicateWarning }
                 if let pin = site.location.coordinate {
                     ReviewPinMap(name: site.name, pin: pin)
                 }
@@ -41,9 +50,12 @@ struct SiteReviewView: View {
                         Label(problem.message, systemImage: "exclamationmark.circle").font(.footnote).foregroundStyle(.orange)
                     }
                 }
-                if !submission.nearby.isEmpty { nearby }
+                if !site.media.isEmpty {
+                    SiteMediaReviewCard(media: site.media, siteID: site.id, excluded: $excluded)
+                }
+                if !others.isEmpty { nearby }
                 SiteDetailsCards(details: site.details.isEmpty ? SiteDetails(summary: String(localized: "The diver added no details.")) : site.details)
-                if let page = site.publicPreview() {
+                if let page = published.publicPreview() {
                     NavigationLink {
                         DiveSiteDetailView(site: page, registry: env.sites.registry)
                     } label: {
@@ -65,18 +77,46 @@ struct SiteReviewView: View {
         .onAppear { env.reviews.decisionError = nil }
     }
 
-    private var nearby: some View {
-        Card(title: "Already Listed Nearby", systemImage: "exclamationmark.magnifyingglass") {
-            ForEach(submission.nearby) { listed in
-                HStack(alignment: .firstTextBaseline) {
-                    Text(verbatim: listed.name)
-                    Spacer(minLength: 16)
-                    Text(Formatting.measure(listed.meters, .length, env.preferences.units))
-                        .foregroundStyle(.secondary)
-                }
-                .font(.subheadline)
-            }
+    /// Listed close by or under the same name (Serge, 2026-12-31).
+    private var duplicateWarning: some View {
+        Card(title: "This May Already Be Listed", systemImage: "exclamationmark.triangle") {
+            ForEach(duplicates) { listedRow($0) }
             Text("If it's the same site, decline this one and say which to use.").font(.footnote).foregroundStyle(.secondary)
+        }
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(.orange, lineWidth: 1.5))
+    }
+
+    private var others: [SiteForReview.Nearby] {
+        submission.nearby.filter { listed in !duplicates.contains { $0.id == listed.id } }
+    }
+
+    private var nearby: some View {
+        Card(title: "Also Listed Nearby", systemImage: "mappin.and.ellipse") {
+            ForEach(others) { listedRow($0) }
+        }
+    }
+
+    /// A listed site and how far off it is; opens its page.
+    @ViewBuilder
+    private func listedRow(_ listed: SiteForReview.Nearby) -> some View {
+        let row = HStack(alignment: .firstTextBaseline) {
+            Text(verbatim: listed.name)
+            Spacer(minLength: 16)
+            Text("\(Formatting.measure(listed.meters, .length, env.preferences.units)) away")
+                .foregroundStyle(.secondary)
+        }
+        .font(.subheadline)
+        if let page = env.sites.registry.site(id: listed.id) {
+            NavigationLink { DiveSiteDetailView(site: page, registry: env.sites.registry) } label: {
+                HStack {
+                    row
+                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        } else {
+            row
         }
     }
 
@@ -87,9 +127,9 @@ struct SiteReviewView: View {
                 .tint(.red)
             Button { confirmingPublish = true } label: { Text("Publish").frame(maxWidth: .infinity) }
                 .buttonStyle(.borderedProminent)
-                .disabled(!site.canSubmit)
+                .disabled(!site.canPublish)
                 .confirmationDialog("Publish \(site.name)?", isPresented: $confirmingPublish, titleVisibility: .visible) {
-                    Button("Publish") { Task { if await env.reviews.decide(submission, approve: true) { dismiss() } } }
+                    Button("Publish") { Task { if await env.reviews.decide(submission, approve: true, leavingOut: excluded) { dismiss() } } }
                 } message: {
                     Text("Every diver will be able to find it. You can't take it down from the app.")
                 }
