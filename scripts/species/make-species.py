@@ -37,6 +37,7 @@ CATEGORIES = [
     ('eels', 'Eels', 'SpeciesEel', ['Anguilliformes']),
     ('cephalopods', 'Octopus, Squid & Cuttlefish', 'SpeciesOctopus', ['Cephalopoda']),
     ('nudibranchs', 'Nudibranchs & Sea Slugs', 'SpeciesNudibranch', ['Nudibranchia', 'Heterobranchia']),
+    ('mollusks', 'Mollusks', 'SpeciesShell', ['Gastropoda', 'Bivalvia', 'Polyplacophora']),
     ('crustaceans', 'Crabs, Lobsters & Shrimp', 'SpeciesCrab', ['Decapoda']),
     ('echinoderms', 'Sea Stars, Urchins & Cucumbers', 'SpeciesStar', ['Echinodermata']),
     ('corals', 'Corals & Anemones', 'SpeciesCoral', ['Anthozoa']),

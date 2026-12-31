@@ -29,7 +29,7 @@ struct SpeciesTests {
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
         #expect(loaded.parts == nil)
-        #expect(loaded.species.count == 8770)
+        #expect(loaded.species.count == 10170)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
@@ -42,6 +42,7 @@ struct SpeciesTests {
         #expect(loaded.species.filter { $0.category == "echinoderms" }.count == 555)
         #expect(loaded.species.filter { $0.category == "corals" }.count == 859)
         #expect(loaded.species.filter { $0.category == "sponges" }.count == 558)
+        #expect(loaded.species.filter { $0.category == "mollusks" }.count == 1400)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
@@ -60,7 +61,7 @@ struct SpeciesTests {
             // article or no IUCN status under their current name yet: they
             // show none rather than a guess. Sharks and turtles have both.
             // Jellyfish are rarely assessed by the IUCN, so most have no status.
-            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans", "echinoderms", "corals", "sponges", "algae", "fish"].contains(profile.category) {
+            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans", "echinoderms", "corals", "sponges", "algae", "fish", "mollusks"].contains(profile.category) {
                 #expect(profile.iucn != nil)
                 #expect(!profile.description.isEmpty)
             }
@@ -144,6 +145,8 @@ struct SpeciesTests {
         #expect(list.entries.contains { $0.profile.commonName == "California moray" })
         // Freshwater eels (Anguillidae) are eels too, not fish.
         #expect(db.profile(named: "American eel")?.category == "eels")
+        // An Atlantic eel: stray far-off records don't put it in California.
+        #expect(db.profile(named: "American eel")?.range.level(near: catalina) == nil)
         // The fish pull also reported eels: they show only under Eels.
         let fish = SpeciesSiteList.make(area: catalinaArea, category: "fish", month: 12, database: db, limit: 500)
         #expect(!fish.entries.contains { $0.profile.commonName == "California moray" })
@@ -243,6 +246,26 @@ struct SpeciesTests {
         #expect(db.findSpecies("kelp").first?.category == "algae")
         #expect(db.findSpecies("manatee").last?.commonName == "Manatee grass")
         #expect(db.category(id: "algae")?.systemImage == "SpeciesKelp")
+    }
+
+    @Test func mollusks() throws {
+        let mollusks = db.species.filter { $0.category == "mollusks" }
+        #expect(mollusks.count == 1400)
+        #expect(mollusks.filter { !$0.photos.isEmpty }.count >= 920)
+        #expect(db.findSpecies("red abalone").first?.scientificName == "Haliotis rufescens")
+        #expect(db.findSpecies("abalone").count >= 10)
+        #expect(db.findSpecies("abalone").first?.category == "mollusks")
+        #expect(db.findSpecies("tiger cowrie").first?.scientificName == "Cypraea tigris")
+        #expect(db.findSpecies("flamingo tongue").first?.scientificName == "Cyphoma gibbosum")
+        #expect(db.findSpecies("cowrie").count >= 20)
+        // Sea slugs keep their own group; freshwater snails are left out.
+        #expect(db.profile(named: "Spanish dancer")?.category == "nudibranchs")
+        #expect(db.findSpecies("Lymnaea stagnalis").isEmpty)
+        #expect(db.category(id: "mollusks")?.systemImage == "SpeciesShell")
+        // Catalina: abalone, snails and limpets reported there list under Mollusks.
+        let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
+        let list = SpeciesSiteList.make(area: catalinaArea, category: "mollusks", month: 12, database: db)
+        #expect(list.entries.count == 5)
     }
 
     @Test func rayFinnedFish() {
