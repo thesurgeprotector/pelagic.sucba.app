@@ -314,8 +314,10 @@ struct SpeciesTests {
     // MARK: Search
 
     @Test func searchFindsCommonOtherAndScientificNames() {
-        #expect(db.findSpecies("horn").first?.id == horn)
-        #expect(db.findSpecies("horn").map(\.commonName).contains("Mexican horn shark"))
+        // "Horn" alone also finds horn snails and horn corals, A to Z.
+        #expect(db.findSpecies("horn").map(\.id).contains(horn))
+        #expect(db.findSpecies("horn shark").first?.id == horn)
+        #expect(db.findSpecies("horn shark").map(\.commonName).contains("Mexican horn shark"))
         #expect(db.findSpecies("HETERODONTUS").map(\.id).contains(horn))
         #expect(db.findSpecies("tope").map(\.commonName) == ["School shark"])
         #expect(db.findSpecies("turtle", category: "turtles").count == 7)
@@ -327,7 +329,7 @@ struct SpeciesTests {
         // Common names starting "l" come before Latin-only matches
         // ("Lamna ditropis" is the salmon shark).
         let names = db.findSpecies("l", limit: 20000).map(\.commonName)
-        #expect(Array(names.prefix(3)) == ["Lace coral", "Lace klipfish", "Laced moray"])
+        #expect(Array(names.prefix(3)) == ["Labiate stromb", "Lace coral", "Lace klipfish"])
         let salmon = try #require(names.firstIndex(of: "Salmon shark"))
         let lemon = try #require(names.firstIndex(of: "Lemon shark"))
         #expect(salmon > lemon)
