@@ -59,6 +59,17 @@ struct MapLayersTests {
         #expect(MapLayers(hiddenSiteLists: [RegistrySite.top100]).sites(from: registry).isEmpty)
     }
 
+    @Test func aSearchedSiteShowsEvenWhenItsListIsOff() {
+        let hidden = RegistrySite(id: UUID(), name: "A", countryCode: "AU", latitude: 0, longitude: 0, lists: [RegistrySite.top100])
+        let other = RegistrySite(id: UUID(), name: "B", countryCode: "AU", latitude: 0, longitude: 0)
+        let registry = DiveSiteRegistry(sites: [hidden, other])
+        let layers = MapLayers(hiddenSiteLists: [RegistrySite.top100])
+        #expect(layers.sites(from: registry, found: hidden.id) == [hidden])
+        #expect(MapLayers().sites(from: registry, found: hidden.id) == [hidden]) // Not drawn twice.
+        #expect(MapLayers().sites(from: registry, found: other.id) == [hidden, other])
+        #expect(layers.sites(from: registry, found: UUID()).isEmpty)
+    }
+
     @Test func eachListHasItsOwnToggle() {
         let both = RegistrySite(id: UUID(), name: "A", countryCode: "IS", latitude: 0, longitude: 0, lists: ["top100", "natgeo21"])
         let magazine = RegistrySite(id: UUID(), name: "B", countryCode: "US", latitude: 0, longitude: 0, lists: ["scubadiving100"])

@@ -27,22 +27,29 @@ struct DiveMapView: View {
     let openSite: (RegistrySite) -> Void
     /// Opens the Dive Log settings from the gear in the top-left corner.
     var openSettings: (() -> Void)? = nil
-    /// A dive site was tapped (true) or let go (false), so the Dive Log
-    /// can slide away while its card shows (Serge, 2026-12-19).
+    /// A dive site was tapped or the search opened (true), or both let go
+    /// (false), so the Dive Log can slide away meanwhile (Serge, 2026-12-19).
     var siteSelectionChanged: (Bool) -> Void = { _ in }
+    /// The search bar opened (true) or closed (false).
+    var searchChanged: (Bool) -> Void = { _ in }
 
     @State private var selected: UUID?
     /// Satellite (true, the default) or the plain map.
     @State private var satellite: Bool?
     @State private var position: MapCameraPosition = .automatic
     @State private var showingSettings = false
+    /// The dive site search bar is open over the map (Serge, 2026-12-30).
+    @State private var searching = false
+    /// The site last picked in the search, drawn even if its list is off.
+    @State private var foundSite: UUID?
     /// The camera is placed once; after that it stays where the diver left it.
     @State private var placedCamera = false
 
     private var layers: MapLayers { env.preferences.mapLayers }
     /// Dive sites show only on the live globe; the still one shows your dives.
     /// Always drawn, so coming down from full screen adds nothing.
-    private var sitePins: [RegistrySite] { SitePinCache.shared.pins(layers, registry).all }
+    private var pins: SitePinCache.Pins { SitePinCache.shared.pins(layers, registry, found: foundSite) }
+    private var sitePins: [RegistrySite] { pins.all }
     private var divePins: [MapLayers.DivePin] { layers.divePins(from: dives) }
 
     private struct DiveAnnotation: Identifiable {
@@ -91,13 +98,13 @@ struct DiveMapView: View {
             // Inexact sites: the mapped outline of the reef, atoll or island
             // when there is one (Serge, 2026-12-12), else a shaded circle;
             // never a pin that can land on an island.
-            ForEach(SitePinCache.shared.pins(layers, registry).circles) { site in
+            ForEach(pins.circles) { site in
                 MapCircle(center: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude),
                           radius: site.pin.areaRadiusMeters ?? 3_000)
                     .foregroundStyle(.orange.opacity(0.18))
                     .stroke(.orange.opacity(0.8), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round, dash: [5, 4]))
             }
-            ForEach(SitePinCache.shared.pins(layers, registry).rings) { ring in
+            ForEach(pins.rings) { ring in
                 MapPolygon(coordinates: ring.coordinates)
                     .foregroundStyle(.orange.opacity(0.18))
                     .stroke(.orange.opacity(0.9), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round, dash: [5, 4]))
@@ -130,7 +137,7 @@ struct DiveMapView: View {
         .ignoresSafeArea(edges: .top)
         .onAppear { placeCameraOnce() }
         .overlay(alignment: .topTrailing) {
-            if interactive {
+            if interactive, !searching {
                 VStack(spacing: 14) {
                     Button("Map Settings", systemImage: "square.3.layers.3d") { showingSettings = true }
                     Divider().frame(width: 24)
@@ -148,18 +155,29 @@ struct DiveMapView: View {
                 .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .topTrailing)))
             }
         }
-        // Settings on its own round glass button, top left (Serge, 2026-12-19).
+        // Round glass buttons, top left: dive site search (Serge, 2026-12-30)
+        // above settings (Serge, 2026-12-19).
         .overlay(alignment: .topLeading) {
-            if interactive, let openSettings {
-                Button("Settings", systemImage: "gearshape", action: openSettings)
-                    .labelStyle(.iconOnly)
-                    .font(.title3)
-                    .buttonStyle(.plain)
-                    .frame(width: 48, height: 48)
-                    .glassPill()
+            if interactive, !searching {
+                VStack(spacing: 12) {
+                    Button { openSearch() } label: { roundIcon("Search Dive Sites", "magnifyingglass") }
+                    if let openSettings {
+                        Button(action: openSettings) { roundIcon("Settings", "gearshape") }
+                    }
+                }
+                .buttonStyle(.plain)
+                .padding()
+                .padding(.top, topInset)
+                .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .topLeading)))
+            }
+        }
+        // The search button opens into a bar across the top of the map.
+        .overlay(alignment: .top) {
+            if interactive, searching {
+                SiteSearchBar(registry: registry, pick: show) { searching = false }
                     .padding()
                     .padding(.top, topInset)
-                    .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .topLeading)))
+                    .transition(.opacity.combined(with: .scale(scale: 0.3, anchor: .topLeading)))
             }
         }
         // The tapped site's card sits in the bottom third; the Dive Log has
@@ -178,22 +196,55 @@ struct DiveMapView: View {
             .padding(.bottom, bottomInset)
             .transition(.move(edge: .bottom).combined(with: .opacity))
         }
-        .onChange(of: hasSelectionCard) { _, shown in siteSelectionChanged(shown) }
+        // The keyboard slides over the map instead of resizing it.
+        .ignoresSafeArea(.keyboard, edges: .bottom)
+        .onChange(of: hasSelectionCard || searching) { _, needsMap in siteSelectionChanged(needsMap) }
+        .onChange(of: searching) { _, open in searchChanged(open) }
         .animation(.snappy, value: selected)
+        .animation(.snappy, value: searching)
         .animation(.snappy, value: interactive)
         // The globe only flies while it is live (list pulled down); the
         // still globe keeps the wide, inclined opening view.
         .onChange(of: focused) { _, id in if interactive { fly(to: id) } }
         // The globe stays where the diver left it as the sheet moves
         // (Serge, 2026-12-19: adjustable at every stop).
-        .onChange(of: interactive) { _, live in if !live { selected = nil } }
+        .onChange(of: interactive) { _, live in if !live { selected = nil; searching = false } }
         .onChange(of: layers.start) { _, start in
             withAnimation(.easeInOut(duration: 1.2)) { position = .camera(Self.openingCamera(for: dives, start: start, fullScreen: opensFullScreen)) }
         }
         .onChange(of: selected) { _, id in
+            if id != nil { searching = false } // a dot tapped behind the search
             if let id, divePins.contains(where: { $0.dive.id == id }), focused != id { focused = id }
         }
         .sheet(isPresented: $showingSettings) { MapSettingsView() }
+    }
+
+    private func roundIcon(_ title: LocalizedStringKey, _ symbol: String) -> some View {
+        Label(title, systemImage: symbol)
+            .labelStyle(.iconOnly)
+            .font(.title3)
+            .frame(width: 48, height: 48)
+            .contentShape(Circle())
+            .glassPill()
+    }
+
+    private func openSearch() {
+        selected = nil
+        searching = true
+    }
+
+    /// A site picked in the search: the globe flies there and its card shows.
+    private func show(_ site: RegistrySite) {
+        foundSite = site.id
+        selected = site.id
+        searching = false
+        // Far enough out to fit a whole region, such as Raja Ampat.
+        let span = site.outlineBounds.map { DiveSites.distanceMeters($0.southWest, $0.northEast) } ?? 0
+        let distance = max(450_000, span * 2.5)
+        withAnimation(.easeInOut(duration: 1.4)) {
+            position = .camera(MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: max(-85, site.latitude - 0.6 * distance / 450_000), longitude: site.longitude),
+                                         distance: distance, heading: 0, pitch: 50))
+        }
     }
 
     /// Flies to a dive, inclined, closer than the opening view.
@@ -507,16 +558,16 @@ final class SitePinCache {
         var rings: [SiteOutlineRing]
     }
 
-    private var key: (layers: MapLayers, count: Int, revision: Int)?
+    private var key: (layers: MapLayers, count: Int, revision: Int, found: UUID?)?
     private var cached = Pins(all: [], circles: [], rings: [])
 
-    func pins(_ layers: MapLayers, _ registry: DiveSiteRegistry) -> Pins {
-        if let key, key.layers == layers, key.count == registry.sites.count, key.revision == registry.revision { return cached }
-        let all = layers.sites(from: registry)
+    func pins(_ layers: MapLayers, _ registry: DiveSiteRegistry, found: UUID? = nil) -> Pins {
+        if let key, key.layers == layers, key.count == registry.sites.count, key.revision == registry.revision, key.found == found { return cached }
+        let all = layers.sites(from: registry, found: found)
         cached = Pins(all: all,
                       circles: all.filter { !$0.pin.isExact && $0.outline == nil },
                       rings: SiteOutlineRing.rings(of: all.filter { !$0.isRegion }))
-        key = (layers, registry.sites.count, registry.revision)
+        key = (layers, registry.sites.count, registry.revision, found)
         return cached
     }
 }
