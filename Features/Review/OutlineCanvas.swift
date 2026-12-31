@@ -2,9 +2,9 @@ import SwiftUI
 import MapKit
 import PelagicKit
 
-/// The map under the outline editor. The shape is map content; its points
-/// are drawn on top so they can be dragged while the map still pans and
-/// zooms around them.
+/// The map under the outline editor. Everything that changes while editing is
+/// drawn on top of the map, not as map content: MapKit left new shapes
+/// undrawn until the map was moved (Mac test, 2026-12-31).
 struct OutlineCanvas: View {
     let site: RegistrySite
     @Binding var edit: OutlineEdit
@@ -15,6 +15,8 @@ struct OutlineCanvas: View {
     /// A freehand line, and how far a point may be off to be dropped.
     let finishedStroke: ([Coordinate], Double) -> Void
 
+    @State private var position = MapCameraPosition.automatic
+    @State private var camera: MapCamera?
     @State private var region: MKCoordinateRegion?
     @State private var stroke: [CGPoint] = []
     @State private var drag: Drag?
@@ -44,11 +46,12 @@ struct OutlineCanvas: View {
 
     var body: some View {
         MapReader { map in
-            Map(initialPosition: .region(openingRegion), interactionModes: [.pan, .zoom]) { content }
+            Map(position: $position, interactionModes: [.pan, .zoom]) { content }
                 .mapStyle(satellite ? .hybrid(elevation: .flat) : .standard(elevation: .flat))
                 .mapControls { MapScaleView() }
-                .onMapCameraChange(frequency: .continuous) { region = $0.region }
+                .onMapCameraChange(frequency: .continuous) { region = $0.region; camera = $0.camera }
                 .onTapGesture(coordinateSpace: .named(Self.space)) { tap($0, map) }
+                .overlay { shapes(map).allowsHitTesting(false) }
                 .overlay { if tool == .adjust { handles(map) } }
                 .overlay { if tool == .draw { drawing(map) } }
                 .coordinateSpace(.named(Self.space))
@@ -57,35 +60,24 @@ struct OutlineCanvas: View {
                 // way; without this the points sat a bar's height off it.
                 .ignoresSafeArea(edges: .top)
         }
+        .onAppear { position = .region(openingRegion) }
+        // MapKit keeps the old style until the camera moves, so move it a hair.
+        .task(id: satellite) {
+            try? await Task.sleep(for: .milliseconds(100))
+            guard !Task.isCancelled, var nudged = camera else { return }
+            nudged.distance *= 1.001
+            position = .camera(nudged)
+        }
     }
 
     // MARK: Map content
 
     @MapContentBuilder
     private var content: some MapContent {
-        if edit.isChanged {
-            // What the app shows now, faint, to compare with.
-            ForEach(rings(edit.original, "old")) { ring in
-                MapPolygon(coordinates: ring.coordinates)
-                    .foregroundStyle(.clear)
-                    .stroke(.white.opacity(0.7), style: StrokeStyle(lineWidth: 1.5, dash: [3, 4]))
-            }
-        }
-        if edit.shape.isEmpty, let radius = site.pin.areaRadiusMeters {
+        if edit.original.isEmpty, let radius = site.pin.areaRadiusMeters {
             MapCircle(center: site.coordinate.location, radius: radius)
                 .foregroundStyle(.orange.opacity(0.1))
                 .stroke(.orange.opacity(0.6), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
-        }
-        ForEach(rings(edit.shape, "new")) { ring in
-            MapPolygon(coordinates: ring.coordinates)
-                .foregroundStyle(.orange.opacity(0.2))
-                .stroke(.orange, style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
-        }
-        if tapped.count > 1 {
-            MapPolyline(coordinates: tapped.map(\.location)).stroke(.yellow, lineWidth: 2.5)
-        }
-        ForEach(Array(tapped.enumerated()), id: \.offset) { _, point in
-            Annotation("Corner", coordinate: point.location, anchor: .center) { OutlineDot(color: .yellow) }.annotationTitles(.hidden)
         }
         Annotation(site.name, coordinate: site.coordinate.location, anchor: .center) {
             GlowDot(color: .orange, size: 7).allowsHitTesting(false)
@@ -93,8 +85,43 @@ struct OutlineCanvas: View {
         .annotationTitles(.hidden)
     }
 
-    private func rings(_ shape: OutlineShape, _ prefix: String) -> [SiteOutlineRing] {
-        shape.rings.enumerated().map { SiteOutlineRing(id: "\(prefix)-\($0.offset)", coordinates: $0.element.map(\.location)) }
+    // MARK: Shapes
+
+    private func shapes(_ map: MapProxy) -> some View {
+        // Read here so the shapes follow the map as it moves.
+        let ready = region != nil
+        let rings = ready ? edit.shape.rings.map { onScreen($0, map) } : []
+        let old = ready && edit.isChanged ? edit.original.rings.map { onScreen($0, map) } : []
+        let corners = ready ? onScreen(tapped, map) : []
+        return Canvas { context, _ in
+            // What the app shows now, faint, to compare with.
+            for ring in old {
+                context.stroke(Self.path(ring, closed: true), with: .color(.white.opacity(0.7)), style: StrokeStyle(lineWidth: 1.5, dash: [3, 4]))
+            }
+            for ring in rings {
+                let path = Self.path(ring, closed: true)
+                context.fill(path, with: .color(.orange.opacity(0.2)), style: FillStyle(eoFill: true))
+                context.stroke(path, with: .color(.orange), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+            }
+            context.stroke(Self.path(corners, closed: false), with: .color(.yellow), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+            for corner in corners {
+                let dot = Path(ellipseIn: CGRect(x: corner.x - 7, y: corner.y - 7, width: 14, height: 14))
+                context.fill(dot, with: .color(.white))
+                context.stroke(dot, with: .color(.yellow), lineWidth: 2.5)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func onScreen(_ line: [Coordinate], _ map: MapProxy) -> [CGPoint] {
+        line.compactMap { map.convert($0.location, to: .named(Self.space)) }
+    }
+
+    private static func path(_ points: [CGPoint], closed: Bool) -> Path {
+        Path { path in
+            path.addLines(points)
+            if closed, points.count > 2 { path.closeSubpath() }
+        }
     }
 
     private var openingRegion: MKCoordinateRegion {
