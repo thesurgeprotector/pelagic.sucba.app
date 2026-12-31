@@ -52,6 +52,9 @@ struct LogbookView: View {
                 .navigationDestination(for: UUID.self) { DiveDetailView(diveID: $0) }
                 .navigationDestination(for: RegistrySite.self) { DiveSiteDetailView(site: $0, registry: env.sites.registry) }
                 .navigationDestination(for: PlanLink.self) { $0.destination }
+                .navigationDestination(for: ExploreSitesView.Link.self) { _ in
+                    ExploreSitesView(dives: dives ?? [], openDive: { path.append($0) }, openSite: { path.append($0) })
+                }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Settings", systemImage: "gearshape") { showingSettings = true }
@@ -134,10 +137,13 @@ struct LogbookView: View {
                 ContentUnavailableView {
                     Label("No dives yet", systemImage: "water.waves")
                 } description: {
-                    Text("Log your first dive. It takes under a minute.")
+                    Text("Log your first dive in under a minute, or look around the map first.")
                 } actions: {
                     Button("Log a Dive") { startNewDive() }
                         .buttonStyle(.borderedProminent)
+                    // Looking around needs no dive first (Serge, 2026-12-30).
+                    Button("Explore Dive Sites", systemImage: "map") { path.append(ExploreSitesView.Link()) }
+                        .buttonStyle(.bordered)
                     Button("Import from Another App") { showingImport = true }
                     if !plans.isEmpty {
                         Button("Planned Dives (\(plans.count))") { path.append(PlanLink.all) }
@@ -708,6 +714,10 @@ private struct StorageWarning: View {
 
 #Preview("Empty") {
     LogbookView().environment(AppEnvironment.preview(dives: []))
+}
+
+#Preview("Empty, dark") {
+    LogbookView().environment(AppEnvironment.preview(dives: [])).preferredColorScheme(.dark)
 }
 
 #Preview("Duplicate numbers") {
