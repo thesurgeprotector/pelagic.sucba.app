@@ -339,7 +339,7 @@ public final class SyncEngine {
         let listed = Set(try dives.diverSites().flatMap { site in site.media.map { $0.path(site: site.id) } })
         let dropped = uploaded.subtracting(listed)
         guard !dropped.isEmpty else { return }
-        let thumbnails = dropped.compactMap { path in path.lastIndex(of: ".").map { path[..<$0] + "-thumb.jpg" } }
+        let thumbnails = dropped.compactMap { path in path.lastIndex(of: ".").map { String(path[..<$0]) + "-thumb.jpg" } }
         guard (try? await remote.remove(bucket: .siteMedia, paths: dropped.sorted() + thumbnails.sorted())) != nil else { return }
         state.uploadedSiteMedia = uploaded.intersection(listed)
         saveState()
