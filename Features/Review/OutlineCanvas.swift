@@ -50,7 +50,9 @@ struct OutlineCanvas: View {
                 .mapStyle(satellite ? .hybrid(elevation: .flat) : .standard(elevation: .flat))
                 .mapControls { MapScaleView() }
                 .onMapCameraChange(frequency: .continuous) { region = $0.region; camera = $0.camera }
-                .onTapGesture(coordinateSpace: .named(Self.space)) { tap($0, map) }
+                // Alongside the map's own double-tap zoom, which otherwise
+                // swallowed every second corner tapped quickly.
+                .simultaneousGesture(SpatialTapGesture(coordinateSpace: .named(Self.space)).onEnded { tap($0.location, map) })
                 .overlay { shapes(map).allowsHitTesting(false) }
                 .overlay { if tool == .adjust { handles(map) } }
                 .overlay { if tool == .draw { drawing(map) } }

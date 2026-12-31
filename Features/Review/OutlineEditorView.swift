@@ -34,7 +34,9 @@ struct OutlineEditorView: View {
 
     private enum Way { case back, previous, next }
 
-    private var isUnsaved: Bool { (start != nil && !edit.shape.matches(start!)) || note != savedNote || tapped.count > 2 }
+    private var isUnsaved: Bool { (start != nil && !edit.shape.matches(start!)) || note != savedNote || !tapped.isEmpty }
+    /// One or two corners tapped: not a shape yet, so there is nothing to save.
+    private var isHalfTapped: Bool { (1...2).contains(tapped.count) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -69,9 +71,9 @@ struct OutlineEditorView: View {
                 guard !Task.isCancelled else { return }
                 problems = edit.isChanged ? edit.shape.problems : []
             }
-            .confirmationDialog("Save your changes to \(site.name)?", isPresented: Binding { leaving != nil } set: { if !$0 { leaving = nil } }, titleVisibility: .visible, presenting: leaving) { way in
-                Button("Save") { if save() { go(way) } }
-                Button("Don't Save", role: .destructive) { go(way) }
+            .confirmationDialog(isHalfTapped ? "A shape needs at least three points. Leave without it?" : "Save your changes to \(site.name)?", isPresented: Binding { leaving != nil } set: { if !$0 { leaving = nil } }, titleVisibility: .visible, presenting: leaving) { way in
+                if !isHalfTapped { Button("Save") { if save() { go(way) } } }
+                Button(isHalfTapped ? "Leave" : "Don't Save", role: .destructive) { go(way) }
             }
             .alert("Note", isPresented: $editingNote) {
                 TextField("Anything to know about this outline", text: $note)
@@ -180,6 +182,7 @@ struct OutlineEditorView: View {
         }
         .buttonStyle(.borderedProminent)
         .controlSize(.large)
+        .disabled(isHalfTapped)
     }
 
     private var mainTitle: LocalizedStringKey {
