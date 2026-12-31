@@ -149,7 +149,10 @@ def load_details():
 def load_outlines():
     """outlines.json: "CC|Name" -> {"source": "osm:way/123", "rings": [[[lat, lon], ...], ...]}
     and, for a park or protected-area border used as the fallback, "park": its name.
-    Outer rings of the OpenStreetMap shape, simplified to about 50 m."""
+    Outer rings of the OpenStreetMap shape, simplified to about 50 m.
+    "keepsPin": true on a drawn outline leaves the site its own pin and pin
+    source inside the shape: an exact pin, a region, or a former park border
+    (apply-outline-submission.py)."""
     outlines = {}
     # outlines.json comes from OpenStreetMap (fetch-outlines.py, rewritten on
     # each fetch); drawn-outlines.json holds shapes drawn by hand around
@@ -164,7 +167,7 @@ def load_outlines():
     for key, o in outlines.items():
         def fail(msg):
             sys.exit(f"outlines.json {key}: {msg}")
-        if not {"source", "rings"} <= set(o) <= {"source", "rings", "park"}: fail("needs source and rings, and optionally park")
+        if not {"source", "rings"} <= set(o) <= {"source", "rings", "park", "keepsPin"}: fail("needs source and rings, and optionally park or keepsPin")
         if "park" in o and not (isinstance(o["park"], str) and o["park"].strip()): fail("park must be a name")
         if not o["source"].startswith(("osm:", "editor:")): fail("outlines come from OpenStreetMap or are drawn by the team")
         if o["source"].startswith("editor:") and "park" in o: fail("a drawn outline is the site's own shape")
@@ -232,7 +235,7 @@ def load():
         if "region" in types and key not in outlines: fail("a dive region needs an outline")
         if key in outlines:
             o = outlines[key]
-            if row["pin"] == "site": fail("a site pin needs no outline")
+            if row["pin"] == "site" and not o.get("keepsPin"): fail("a site pin needs no outline, unless it keeps its pin")
             pts = [p for ring in o["rings"] for p in ring]
             lats, lons = [p[0] for p in pts], [p[1] for p in pts]
             if "park" in o:
@@ -243,6 +246,9 @@ def load():
                     fail("pin must lie inside the park outline")
                 if source_url(o["source"]) not in sites[-1]["sources"]:
                     sites[-1]["sources"].insert(1, source_url(o["source"]))
+            elif o.get("keepsPin"):
+                if not (min(lats) <= lat <= max(lats) and min(lons) <= lon <= max(lons)):
+                    fail("pin must lie inside the outline")
             else:
                 if source_url(row["pin_source"].strip()) != source_url(o["source"]): fail("pin_source must be the outline's source")
                 # The pin sits at the centre of the outline's bounding box.

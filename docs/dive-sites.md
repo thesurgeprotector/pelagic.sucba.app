@@ -61,6 +61,16 @@ Only `site` pins are drawn as a pin. `nearby` and `area` sites are drawn as a sh
 
 Not changed in this pass: whole regions (Raja Ampat, Galápagos, Ross Sea, Tubbataha…) and sites OpenStreetMap has no object for, which keep their Wikipedia pin. Rejected matches: a "Purple Rock" for Hin Muang (wrong place), a different spring for Devil's Eye, land points for Punta Sur, park boundaries for Protea Banks and Aliwal Shoal, and a fjord 50 km from Tasiilaq. A better pin needs a source: replace `latitude`, `longitude`, `pin_source` and set `pin` to `site`.
 
+## Drawing outlines in the app (2026-12-31)
+
+Serge asked to look at every outline and draw them himself. **Profile > Dive Site Outlines** steps through every listed site on satellite: approve the outline, drag its points, tap out a new one, draw it freehand, or remove it, with an optional note. Sites shown as a pin or circle are in a second tab.
+
+- Who sees it: reviewer accounts (`SubmissionReviews.isReviewer`), and every debug build, because the phone can't sign in under free signing. Release builds never show it to divers.
+- Decisions stay on the device (`OutlineReviewStore`, `Application Support/OutlineReview/decisions.json`) and need no account or signal. **Submit** writes the new ones to `Documents/Outline Submissions/outlines-<time>.json` in the app's container, where they can be copied off a simulator or a connected phone, or shared from the app.
+- The file (`OutlineSubmission`): `format` `pelagic-outlines`, `version` 1, and per site `decision` (`approved`, `changed`, `removed`), `rings` (closed, `[latitude, longitude]`, 5 decimals), `basis` (the outline on screen at the time) and `note`.
+- Adding them: `python3 -I scripts/dive-sites/apply-outline-submission.py <file.json>` (try `--dry-run` first), then `make-dive-sites.py --migration …` as for any change. Shapes land in `drawn-outlines.json`. A site whose outline changed since it was drawn is skipped and listed. Exact pins, regions and former park borders keep their own pin inside the new shape (`keepsPin`); other pins move to the shape's centre.
+- A site is "In the app" once the bundled outline matches what was drawn.
+
 ## Nearest town and state (2026-12-25)
 
 Choosing a site fills in its whole place (Serge, 2026-12-25). `nearest-towns.py` writes `towns.json`: the nearest town in the same country within 70 km, from GeoNames (geonames.org, CC BY 4.0, credited on the site list), and the state where `sites.csv` has none. Picks checked by hand are in `TOWN_FIXES` and `STATE_FIXES`. 148 of 195 sites have a town; atolls, open sea and entries that stand for a region have none, and some places have no states. A new site without an entry in `towns.json` gets no town: run the script again. Column `dive_sites.city`, migration `20261225030000_dive_site_towns.sql`. For anything still blank, including divers' own sites, the app asks Apple's map service about the pin when there is a signal.
