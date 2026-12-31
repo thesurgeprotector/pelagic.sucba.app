@@ -76,7 +76,7 @@ public final class DiveComputerDownload {
 
     /// For previews: starts in the given phase and never touches Bluetooth.
     public static func preview(_ phase: Phase) -> DiveComputerDownload {
-        let download = DiveComputerDownload(connector: SilentConnector(), known: KnownDiveComputers(defaults: UserDefaults(suiteName: "preview") ?? .standard), existingDives: { [] }, saveDives: { _ in })
+        let download = DiveComputerDownload(connector: OfflineDiveComputers(), known: KnownDiveComputers(defaults: UserDefaults(suiteName: "preview") ?? .standard), existingDives: { [] }, saveDives: { _ in })
         download.phase = phase
         return download
     }
@@ -198,10 +198,4 @@ public final class DiveComputerDownload {
     private static func problem(_ error: any Error) -> DiveComputerError {
         error as? DiveComputerError ?? .connectionLost
     }
-}
-
-/// Finds nothing. For previews.
-private struct SilentConnector: DiveComputerConnector {
-    func nearbyComputers() -> AsyncThrowingStream<[NearbyDiveComputer], any Error> { AsyncThrowingStream { _ in } }
-    func download(from computer: NearbyDiveComputer, after knownFingerprint: String?) -> AsyncThrowingStream<DiveComputerEvent, any Error> { AsyncThrowingStream { _ in } }
 }
