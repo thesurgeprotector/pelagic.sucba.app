@@ -30,7 +30,19 @@ struct SiteSearchBar: View {
     private var bar: some View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-            TextField("Site, island or country", text: $query, prompt: Text("Site, island or country").foregroundStyle(.secondary))
+            // The placeholder is its own text: the field's prompt keeps the
+            // light-mode grey when the glass turns dark over the globe.
+            TextField("", text: $query)
+                .accessibilityLabel(Text("Site, island or country"))
+                .overlay(alignment: .leading) {
+                    if query.isEmpty {
+                        Text("Site, island or country")
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
                 .focused($focused)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
