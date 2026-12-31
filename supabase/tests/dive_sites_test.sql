@@ -19,8 +19,8 @@ begin
 end; $$;
 
 select pg_temp.check(
-  (select count(*) = 195 from public.dive_sites where status = 'approved'),
-  'the 195 listed sites are seeded and approved');
+  (select count(*) = 194 from public.dive_sites where status = 'approved'),
+  'the 194 listed sites are seeded and approved');
 
 select pg_temp.check(
   (select bool_and(jsonb_array_length(sources) = 1 + cardinality(lists) + (case when outline_area is null then 0 else 1 end) and verified_on is not null and cardinality(lists) > 0)
@@ -47,7 +47,7 @@ select pg_temp.check(
   'exact pins from OpenStreetMap credit the mapped object, and the Eureka pin sits on the platform');
 
 select pg_temp.check(
-  (select count(*) = 148 from public.dive_sites where city is not null)
+  (select count(*) = 147 from public.dive_sites where city is not null)
   and (select city = 'Key Largo' and state_region = 'Florida' from public.dive_sites where name = 'Spiegel Grove')
   and (select city is null and state_region = 'Ralik Chain' from public.dive_sites where name = 'Bikini Atoll'),
   'sites have their nearest town, and a state where the list had none');
@@ -72,7 +72,7 @@ select pg_temp.check(
 
 -- Signed out: approved sites only.
 set local role anon;
-select pg_temp.check((select count(*) = 195 from public.dive_sites), 'signed out, the starter sites are readable');
+select pg_temp.check((select count(*) = 194 from public.dive_sites), 'signed out, the starter sites are readable');
 reset role;
 
 -- Diver A submits a site; diver B cannot see it.
@@ -84,9 +84,9 @@ select pg_temp.check(
   (select details->>'summary' = 'Placeholder submission.' and status = 'pending'
      from public.dive_sites where name = 'Sample Reef (placeholder)'),
   'a diver submission carries the same details object as the starter sites');
-select pg_temp.check((select count(*) = 196 from public.dive_sites), 'a submitter sees the starter sites and their own submission');
+select pg_temp.check((select count(*) = 195 from public.dive_sites), 'a submitter sees the starter sites and their own submission');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
-select pg_temp.check((select count(*) = 195 from public.dive_sites), 'another diver does not see a pending submission');
+select pg_temp.check((select count(*) = 194 from public.dive_sites), 'another diver does not see a pending submission');
 reset role;
 
 -- A dive linked to a starter site keeps the link.

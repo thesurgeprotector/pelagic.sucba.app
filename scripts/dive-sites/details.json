@@ -1182,7 +1182,8 @@
   "parkRules": "Swimming with the whales is tightly licensed: in 2019 the rules allowed 10 licences a year, groups of up to six, and only three swimmers in the water at once. The reserve limits disturbance and manages how many people go in the water, so check the current rules before booking.",
   "sources": [
    "https://hauteliving.com/2026/09/the-only-place-you-can-swim-with-sperm-whales-has-written-their-protection-into-law/796478/",
-   "https://deeperblue.com/freediving-with-whales-is-now-regulated-in-dominica"
+   "https://deeperblue.com/freediving-with-whales-is-now-regulated-in-dominica",
+   "https://www.openstreetmap.org/relation/7161200"
   ],
   "specialties": [
    "boat"
@@ -4066,7 +4067,8 @@
  "PR|Puerto Rico": {
   "gettingThere": "Puerto Rico.",
   "sources": [
-   "https://www.nationalgeographic.com/travel/article/best-dive-sites"
+   "https://www.nationalgeographic.com/travel/article/best-dive-sites",
+   "https://www.openstreetmap.org/relation/7117066"
   ],
   "summary": "The island's reefs got a rest from visitors after Hurricane Maria, and nearly all hotels and dive businesses have since reopened. See Las Pezones at Desecheo Island for one of its offshore sites."
  },
@@ -4554,31 +4556,6 @@
   "visibilityMinMeters": 15,
   "waterTempMaxC": 29,
   "waterTempMinC": 26
- },
- "TO|Humpback Whales": {
-  "access": [
-   "boat"
-  ],
-  "bestMonths": [
-   8,
-   9
-  ],
-  "commonlySeen": [
-   "Humpback whales",
-   "Mothers and calves"
-  ],
-  "entryNotes": "Snorkel encounters; a 3 mm wetsuit is enough.",
-  "gettingThere": "Vava'u, Tonga.",
-  "parkRules": "Only licensed providers may put swimmers in the water: at most four guests and one guide at a time, one operator per pod. Scuba and artificial lights near whales are forbidden.",
-  "sources": [
-   "https://www.oceanicsociety.org/travel-ideas/swimming-with-whales-in-tonga-common-questions/"
-  ],
-  "specialties": [
-   "boat"
-  ],
-  "summary": "Swimming with humpback whales in Vava'u, Tonga, where the whales gather from late June to October; mothers with calves are among the encounters.",
-  "waterTempMaxC": 24,
-  "waterTempMinC": 24
  },
  "TZ|Mnemba Island": {
   "access": [
