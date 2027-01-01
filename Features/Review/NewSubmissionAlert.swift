@@ -16,12 +16,14 @@ struct NewSubmissionAlert: ViewModifier {
     private var reviews: SubmissionReviews { env.reviews }
 
     func body(content: Content) -> some View {
-        content
-            .overlay(alignment: .top) {
-                if !reviews.newSites.isEmpty, !reviewing {
-                    banner.transition(.move(edge: .top).combined(with: .opacity))
-                }
+        // Above the app, not over it, so it never hides a button.
+        VStack(spacing: 0) {
+            if !reviews.newSites.isEmpty, !reviewing {
+                banner.transition(.move(edge: .top).combined(with: .opacity))
             }
+            content
+        }
+        .background(Color(.systemGroupedBackground))
             .animation(.snappy, value: reviews.newSites.isEmpty)
             .sheet(isPresented: $reviewing) {
                 NavigationStack {
@@ -44,7 +46,10 @@ struct NewSubmissionAlert: ViewModifier {
         HStack(spacing: 12) {
             Button { reviewing = true } label: {
                 HStack(spacing: 12) {
-                    Image(systemName: "mappin.circle.fill").font(.title2).foregroundStyle(.orange)
+                    Image(systemName: "mappin.circle.fill")
+                        .font(.title2)
+                        .symbolRenderingMode(.palette)
+                        .foregroundStyle(.white, .orange)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
                         Text(ListFormatter.localizedString(byJoining: reviews.newSites.prefix(3).map(\.site.name)))
@@ -63,10 +68,9 @@ struct NewSubmissionAlert: ViewModifier {
             .accessibilityLabel(Text("Close"))
         }
         .padding(14)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .shadow(color: .black.opacity(0.18), radius: 12, y: 4)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .padding(.horizontal, 12)
-        .padding(.top, 4)
+        .padding(.vertical, 6)
     }
 }
 

@@ -79,7 +79,7 @@ struct SiteReviewView: View {
 
     /// Listed close by or under the same name (Serge, 2026-12-31).
     private var duplicateWarning: some View {
-        Card(title: "This May Already Be Listed", systemImage: "exclamationmark.triangle") {
+        Card(title: "This May Already Be Listed", systemImage: "exclamationmark.triangle", iconColor: .orange) {
             ForEach(duplicates) { listedRow($0) }
             Text("If it's the same site, decline this one and say which to use.").font(.footnote).foregroundStyle(.secondary)
         }
