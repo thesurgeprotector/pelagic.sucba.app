@@ -29,7 +29,7 @@ struct SpeciesTests {
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
         #expect(loaded.parts == nil)
-        #expect(loaded.species.count == 10170)
+        #expect(loaded.species.count == 10754)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
@@ -42,7 +42,7 @@ struct SpeciesTests {
         #expect(loaded.species.filter { $0.category == "echinoderms" }.count == 555)
         #expect(loaded.species.filter { $0.category == "corals" }.count == 859)
         #expect(loaded.species.filter { $0.category == "sponges" }.count == 558)
-        #expect(loaded.species.filter { $0.category == "mollusks" }.count == 1400)
+        #expect(loaded.species.filter { $0.category == "mollusks" }.count == 1984)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
@@ -250,14 +250,19 @@ struct SpeciesTests {
 
     @Test func mollusks() throws {
         let mollusks = db.species.filter { $0.category == "mollusks" }
-        #expect(mollusks.count == 1400)
-        #expect(mollusks.filter { !$0.photos.isEmpty }.count >= 920)
+        #expect(mollusks.count == 1984)
+        #expect(mollusks.filter { !$0.photos.isEmpty }.count >= 1080)
         #expect(db.findSpecies("red abalone").first?.scientificName == "Haliotis rufescens")
         #expect(db.findSpecies("abalone").count >= 10)
         #expect(db.findSpecies("abalone").first?.category == "mollusks")
         #expect(db.findSpecies("tiger cowrie").first?.scientificName == "Cypraea tigris")
         #expect(db.findSpecies("flamingo tongue").first?.scientificName == "Cyphoma gibbosum")
         #expect(db.findSpecies("cowrie").count >= 20)
+        // Bivalves: giant clams, scallops, oysters and mussels.
+        #expect(db.findSpecies("giant clam").first?.scientificName == "Tridacna gigas")
+        #expect(db.findSpecies("scallop").count >= 10)
+        #expect(db.findSpecies("California mussel").first?.scientificName == "Mytilus californianus")
+        #expect(db.findSpecies("Freshwater pearl mussel").isEmpty)
         // Sea slugs keep their own group; freshwater snails are left out.
         #expect(db.profile(named: "Spanish dancer")?.category == "nudibranchs")
         #expect(db.findSpecies("Lymnaea stagnalis").isEmpty)
