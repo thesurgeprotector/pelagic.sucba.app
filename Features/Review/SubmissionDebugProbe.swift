@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Opens one submission screen with placeholder data, to check it in the
 /// simulator without an account: `-submissionProbe form`, `new`, `alert`,
-/// `queue` or `review`. Add `-probeBottom YES` to open at the end of the page.
+/// `queue` or `review`. Add `-probeBottom YES` to open `review` at its end (forms ignore it).
 struct SubmissionDebugProbe: View {
     enum Screen: String { case form, new, alert, queue, review }
     let screen: Screen
