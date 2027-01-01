@@ -32,7 +32,7 @@ TOWN_FIXES = {
 STATE_FIXES = {
     "BZ|Great Blue Hole": "Belize", "BZ|Half Moon Wall": "Belize", "IS|Silfra": "Southern", "VE|Los Roques": "Federal Dependencies",
     "MV|Maaya Thila": "Alif Alif", "MV|Manta Night Dive (Fesdhoo)": "Alif Alif", "MV|Rangali Madivaru": "Alif Dhaal",
-    "MV|Kuda Rah Thila": "Alif Dhaal", "MV|Kakani": "Baa", "PW|Blue Corner": "Koror", "TO|Humpback Whales": "Vavaʻu",
+    "MV|Kuda Rah Thila": "Alif Dhaal", "MV|Kakani": "Baa", "PW|Blue Corner": "Koror",
     "MH|Bikini Atoll": "Ralik Chain", "MH|USS Saratoga": "Ralik Chain", "CY|Zenobia": "Larnaca",
     "BS|Ben's Cave": "East Grand Bahama", "BS|Tiger Beach": "West Grand Bahama",
 }

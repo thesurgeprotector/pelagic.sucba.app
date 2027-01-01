@@ -139,7 +139,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Salt Pier,Bonaire,,BQ,12.0830,-68.2828,site,osm:way/438308251,pier,,scubadiving100:43
 ,MV Captain Keith Tibbetts,Cayman Brac,,KY,19.678483,-79.880833,site,editor:2026-12-27,wreck,,scubadiving100:44
 ,RMS Rhone,Salt Island,,VG,18.3689,-64.5346,site,osm:node/302028648,wreck,,scubadiving100:45
-,Sperm Whales,Dominica,,DM,15.4167,-61.3333,area,Dominica,pelagics,,scubadiving100:46
+,Sperm Whales,Dominica,,DM,15.37762,-61.44286,area,editor:2026-12-31,pelagics,,scubadiving100:46
 ,Ben's Cave,Grand Bahama,,BS,26.6054,-78.4018,site,osm:node/658939634,cave,,scubadiving100:47
 ,Bianca C,Grenada,,GD,12.053,-61.759,site,Bianca C,wreck,,scubadiving100:48
 ,Ray of Hope,New Providence,,BS,24.994600,-77.523903,site,editor:2026-12-14,wreck,,scubadiving100:49
@@ -149,7 +149,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,SMS Kronprinz Wilhelm,"Scapa Flow, Orkney",Scotland,GB,58.8942,-3.1631,site,osm:node/663869632,wreck,,scubadiving100:53
 ,Al-Hallaniyah Island,Hallaniyat Islands,Dhofar,OM,17.5168,56.0264,nearby,osm:relation/13012755,,,scubadiving100:56
 ,Tulsamerican,Vis,Split-Dalmatia,HR,43.03765,16.26835,site,editor:2026-12-27,wreck,,scubadiving100:57
-,Andenes Fjord,Andenes,Nordland,NO,69.3144,16.1194,area,Andenes,,,scubadiving100:58
+,Andenes Fjord,Andenes,Nordland,NO,69.22971,16.2359,area,editor:2026-12-31,,,scubadiving100:58
 ,Orda Cave,Orda,Perm Krai,RU,57.182,56.8881,site,Orda Cave,cave;fresh_water,,scubadiving100:59
 ,Constandis,Limassol,,CY,34.6450,33.0330,site,Constandis (wreck),wreck,,scubadiving100:61
 ,Miller's Point,Simon's Town,Western Cape,ZA,-34.231329,18.47661,site,editor:2026-12-27,,,scubadiving100:62
@@ -157,13 +157,12 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,St Michael's Mount,Cornwall,England,GB,50.1176,-5.4779,nearby,osm:way/147209474,,,scubadiving100:64
 ,SS Laurentic,Malin Head,Donegal,IE,55.3036,-7.5908,site,SS Laurentic (1908),wreck,,scubadiving100:65
 ,Slovak Opal Mine,Dubník,,SK,48.904276,21.461079,site,editor:2026-12-30,fresh_water,,scubadiving100:66
-,Tasiilaq Fjord,Tasiilaq,,GL,65.6136,-37.6311,area,Tasiilaq,,,scubadiving100:67
+,Tasiilaq Fjord,Tasiilaq,,GL,65.63728,-37.65767,site,editor:2026-12-31,,,scubadiving100:67
 ,Rocky Island,Southern Red Sea,,EG,23.5637,36.2459,nearby,osm:way/14325574,,,scubadiving100:68
 ,SS Carnatic,"Abu Nuhas, Gulf of Suez",,EG,27.5793,33.9269,site,osm:node/663869809,wreck,,scubadiving100:69
-,The Sardine Run,Wild Coast,Eastern Cape,ZA,-31.6288,29.5369,area,Port St. Johns,pelagics,,scubadiving100:71
+,The Sardine Run,Wild Coast,Eastern Cape,ZA,-32.66061,28.6405,area,editor:2026-12-31,pelagics,,scubadiving100:71
 ,Portofino Lighthouse,Portofino,Liguria,IT,44.29853,9.21899,site,editor:2026-12-24,,,scubadiving100:72
 ,Hairball,Lembeh Strait,North Sulawesi,ID,1.497,125.2418,site,editor:2026-12-24,,,scubadiving100:73
-,Humpback Whales,Vava'u,,TO,-18.6514,-173.9836,area,Vava'u,pelagics,,scubadiving100:75
 ,PBY-5A Catalina,Tulagi,Central,SB,-9.095028,160.149222,site,editor:2026-12-24,wreck,,scubadiving100:77
 ,Hopkins Island,Spencer Gulf,South Australia,AU,-34.9642,136.0605,nearby,osm:way/5213781,,,scubadiving100:78
 ,Lama Shoals,Kimbe Bay,West New Britain,PG,-5.1667,150.5,area,editor:2026-12-30,,,scubadiving100:79
@@ -184,7 +183,7 @@ rank,name,area,state,country_code,latitude,longitude,pin,pin_source,types,photo_
 ,Deacon's Reef,Milne Bay,Milne Bay Province,PG,-10.25646,150.69942,site,editor:2026-12-27,reef,,scubadiving100:100
 ,Tuamotu Islands,Tuamotu Archipelago,,PF,-18.75,-141.76,site,Tuamotus,,,natgeo21:1
 ,Raja Ampat,Raja Ampat,Southwest Papua,ID,-0.367411,130.446992,area,editor:2026-12-30,region,,natgeo21:3
-,Puerto Rico,Puerto Rico,,PR,18.2167,-66.5,area,Puerto Rico,reef,,natgeo21:5
+,Puerto Rico,Puerto Rico,,PR,18.22099,-66.43083,area,editor:2026-12-31,reef;region,,natgeo21:5
 ,Gran Cenote,Tulum,Quintana Roo,MX,20.2466,-87.4641,site,osm:node/976101133,cenote,,natgeo21:6
 ,Ross Sea,Ross Sea,,AQ,-75.0,-175.0,site,Ross Sea,,,natgeo21:7
 ,Doubtful Sound,Fiordland National Park,Southland,NZ,-45.3167,166.9833,site,Doubtful Sound,,,natgeo21:12
