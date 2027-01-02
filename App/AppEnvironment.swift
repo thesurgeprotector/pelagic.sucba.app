@@ -66,7 +66,10 @@ final class AppEnvironment {
         self.sites = sites
         self.reviews = reviews
         self.reviewPush = reviewPush
-        self.auth.beforeSignOut = { await reviewPush.stop() }
+        self.auth.beforeSignOut = {
+            await reviewPush.stop()
+            await AppDelegate.showBadge(0)
+        }
         self.outlines = outlines
         self.siteMedia = siteMedia
         self.diveComputers = diveComputers

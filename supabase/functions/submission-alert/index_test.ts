@@ -20,8 +20,8 @@ Deno.test("only the database gets in, and each phone gets a signed notification"
     if (url.endsWith("submission_alert_targets")) {
       if (JSON.parse(init.body as string).secret !== "right") return Promise.resolve(Response.json({ code: "42501" }, { status: 403 }));
       return Promise.resolve(Response.json([
-        { site_name: "Sample Wall (placeholder)", token: "aa", environment: "sandbox" },
-        { site_name: "Sample Wall (placeholder)", token: "bb", environment: "production" },
+        { site_name: "Sample Wall (placeholder)", token: "aa", environment: "sandbox", waiting: 2 },
+        { site_name: "Sample Wall (placeholder)", token: "bb", environment: "production", waiting: 2 },
       ]));
     }
     if (url.endsWith("/bb")) return Promise.resolve(Response.json({ reason: "Unregistered" }, { status: 410 }));
@@ -41,6 +41,7 @@ Deno.test("only the database gets in, and each phone gets a signed notification"
     assert(urls.some((u) => u.endsWith("/rpc/forget_review_device")), "a phone without the app is forgotten");
 
     const push = calls.find((c) => c.url.endsWith("/aa"))!;
+    assert(JSON.parse(push.init.body as string).aps.badge === 2, "the icon shows how many sites wait");
     const [header, claims, signature] = (push.init.headers as Record<string, string>).authorization.slice(7).split(".");
     const bytes = (s: string) => Uint8Array.from(atob(s.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
     assert(await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pair.publicKey, bytes(signature), new TextEncoder().encode(`${header}.${claims}`)), "signature");

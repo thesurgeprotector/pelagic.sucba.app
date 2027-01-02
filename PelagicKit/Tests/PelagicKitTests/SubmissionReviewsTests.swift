@@ -50,6 +50,27 @@ struct SubmissionReviewsTests {
         #expect(!reviewer.isReviewer && reviewer.queue.isEmpty)
     }
 
+    @Test func theBadgeCountsWaitingSitesOnceKnown() async throws {
+        let remote = StubReviewRemote()
+        let reviews = SubmissionReviews(remote: remote)
+        #expect(reviews.badgeCount == nil)
+        await reviews.accountChanged(account)
+        #expect(reviews.badgeCount == ReviewQueue.sample.sites.count)
+
+        await remote.fail(with: URLError(.notConnectedToInternet))
+        await reviews.reload()
+        #expect(reviews.badgeCount == nil) // Unknown, so left as it was.
+
+        await remote.fail(with: nil)
+        await reviews.reload()
+        for site in reviews.queue.sites { await reviews.decide(site, approve: true) }
+        #expect(reviews.badgeCount == 0)
+
+        let diver = SubmissionReviews(remote: StubReviewRemote(reviewer: false))
+        await diver.accountChanged(account)
+        #expect(diver.badgeCount == nil)
+    }
+
     @Test func aNewSiteAlertsOnce() async throws {
         let suite = "reviews-\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))

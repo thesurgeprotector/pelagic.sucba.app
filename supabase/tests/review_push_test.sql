@@ -1,5 +1,5 @@
 -- Checks phone notifications to reviewers (20270102020000_review_push.sql and
--- 20270102040000_review_push_secret_fix.sql):
+-- 20270102040000_review_push_secret_fix.sql, 20270102050000_review_push_badge.sql):
 -- only reviewers can register a phone, and only a new or repeated
 -- submission calls the Edge Function.
 --
@@ -69,7 +69,7 @@ select public.register_review_device('aabbccdd', 'production');
 select public.register_review_device('aabbccdd', 'sandbox');
 reset role;
 set local role service_role;
-select pg_temp.check((select count(*) = 1 and bool_and(environment = 'sandbox' and site_name = 'Sample Wall (placeholder)') from public.submission_alert_targets('20000000-0000-0000-0000-000000000001', 'test')), 'a registered phone is told once, where it belongs');
+select pg_temp.check((select count(*) = 1 and bool_and(environment = 'sandbox' and site_name = 'Sample Wall (placeholder)' and waiting = 1) from public.submission_alert_targets('20000000-0000-0000-0000-000000000001', 'test')), 'a registered phone is told once, where it belongs');
 select pg_temp.refused($$select * from public.submission_alert_targets('20000000-0000-0000-0000-000000000001', 'wrong')$$, '42501', 'a wrong secret gets nothing');
 reset role;
 set local role authenticated;

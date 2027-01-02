@@ -6,7 +6,7 @@
 // Secrets: APNS_KEY (the .p8 file's text), APNS_KEY_ID, APPLE_TEAM_ID, APP_BUNDLE_ID.
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.
 
-type Target = { site_name: string | null; token: string; environment: string };
+type Target = { site_name: string | null; token: string; environment: string; waiting: number };
 
 const env = (name: string) => {
   const value = Deno.env.get(name);
@@ -62,7 +62,7 @@ async function send(target: Target, site: string) {
       "apns-collapse-id": site,
     },
     body: JSON.stringify({
-      aps: { alert: { title: "New dive site to review", body: target.site_name ?? "Tap to open the review list" }, sound: "default" },
+      aps: { alert: { title: "New dive site to review", body: target.site_name ?? "Tap to open the review list" }, sound: "default", badge: target.waiting },
     }),
   });
   if (response.ok) return true;

@@ -85,6 +85,9 @@ struct PelagicApp: App {
                     delegate.env = environment
                     if isReviewer { Task { await delegate.askForReviewAlerts() } }
                 }
+                .onChange(of: environment.reviews.badgeCount, initial: true) { _, count in
+                    if let count { Task { await AppDelegate.showBadge(count) } }
+                }
                 .onChange(of: scenePhase) { _, phase in
                     guard phase == .active else { return }
                     environment.sync.requestSync()
