@@ -1,9 +1,9 @@
 // Tells reviewers' phones that a dive site was submitted. Called by the
 // database (supabase/migrations/20270102020000_review_push.sql), never by
-// the app. Deploy with JWT checking off: the shared secret is the check.
+// the app. Deploy with JWT checking off: the shared secret, which the
+// database checks (20270102030000_review_push_secret.sql), is the check.
 //
-// Secrets: ALERT_SECRET (same as the Vault's submission_alert_secret),
-// APNS_KEY (the .p8 file's text), APNS_KEY_ID, APPLE_TEAM_ID, APP_BUNDLE_ID.
+// Secrets: APNS_KEY (the .p8 file's text), APNS_KEY_ID, APPLE_TEAM_ID, APP_BUNDLE_ID.
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.
 
 type Target = { site_name: string | null; token: string; environment: string };
@@ -37,6 +37,8 @@ async function currentToken() {
   return cached.token;
 }
 
+class Forbidden extends Error {}
+
 async function rpc(name: string, body: unknown) {
   const key = env("SUPABASE_SERVICE_ROLE_KEY");
   const response = await fetch(`${env("SUPABASE_URL")}/rest/v1/rpc/${name}`, {
@@ -44,6 +46,7 @@ async function rpc(name: string, body: unknown) {
     headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
+  if (response.status === 401 || response.status === 403) throw new Forbidden();
   if (!response.ok) throw new Error(`${name}: ${response.status} ${await response.text()}`);
   return response.status === 204 ? null : await response.json();
 }
@@ -70,10 +73,17 @@ async function send(target: Target, site: string) {
 }
 
 export async function handle(request: Request): Promise<Response> {
-  if (request.headers.get("x-alert-secret") !== env("ALERT_SECRET")) return new Response("Forbidden", { status: 403 });
+  const secret = request.headers.get("x-alert-secret");
+  if (!secret) return new Response("Forbidden", { status: 403 });
   const { site } = await request.json().catch(() => ({}));
   if (typeof site !== "string" || !/^[0-9a-f-]{36}$/i.test(site)) return new Response("Bad request", { status: 400 });
-  const targets: Target[] = await rpc("submission_alert_targets", { site });
+  let targets: Target[];
+  try {
+    targets = await rpc("submission_alert_targets", { site, secret });
+  } catch (error) {
+    if (error instanceof Forbidden) return new Response("Forbidden", { status: 403 });
+    throw error;
+  }
   const sent = await Promise.allSettled(targets.map((target) => send(target, site)));
   for (const result of sent) if (result.status === "rejected") console.error(result.reason);
   return Response.json({ targets: targets.length, sent: sent.filter((r) => r.status === "fulfilled" && r.value).length });

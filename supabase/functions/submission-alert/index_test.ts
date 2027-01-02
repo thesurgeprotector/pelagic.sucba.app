@@ -10,7 +10,7 @@ Deno.test("only the database gets in, and each phone gets a signed notification"
   const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]) as CryptoKeyPair;
   const der = new Uint8Array(await crypto.subtle.exportKey("pkcs8", pair.privateKey));
   const pem = `-----BEGIN PRIVATE KEY-----\n${btoa(String.fromCharCode(...der))}\n-----END PRIVATE KEY-----`;
-  const settings = { ALERT_SECRET: "right", APNS_KEY: pem, APNS_KEY_ID: "KEY", APPLE_TEAM_ID: "TEAM", APP_BUNDLE_ID: "com.example.app", SUPABASE_URL: "http://db", SUPABASE_SERVICE_ROLE_KEY: "service" };
+  const settings = { APNS_KEY: pem, APNS_KEY_ID: "KEY", APPLE_TEAM_ID: "TEAM", APP_BUNDLE_ID: "com.example.app", SUPABASE_URL: "http://db", SUPABASE_SERVICE_ROLE_KEY: "service" };
   for (const [name, value] of Object.entries(settings)) Deno.env.set(name, value);
 
   const calls: { url: string; init: RequestInit }[] = [];
@@ -18,6 +18,7 @@ Deno.test("only the database gets in, and each phone gets a signed notification"
   globalThis.fetch = ((url: string, init: RequestInit) => {
     calls.push({ url, init });
     if (url.endsWith("submission_alert_targets")) {
+      if (JSON.parse(init.body as string).secret !== "right") return Promise.resolve(Response.json({ code: "42501" }, { status: 403 }));
       return Promise.resolve(Response.json([
         { site_name: "Sample Wall (placeholder)", token: "aa", environment: "sandbox" },
         { site_name: "Sample Wall (placeholder)", token: "bb", environment: "production" },
@@ -30,7 +31,7 @@ Deno.test("only the database gets in, and each phone gets a signed notification"
   try {
     assert((await post("wrong", { site })).status === 403, "a wrong secret is refused");
     assert((await post("right", { site: "x" })).status === 400, "a bad id is refused");
-    assert(calls.length === 0, "refused calls reach nobody");
+    assert(!calls.some((c) => c.url.includes("push.apple.com")), "refused calls reach nobody");
 
     const answer = await (await post("right", { site })).json();
     assert(answer.targets === 2 && answer.sent === 1, "one sent, one phone gone");

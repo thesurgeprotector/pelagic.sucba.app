@@ -35,12 +35,12 @@ When a dive site is submitted, the database calls the Edge Function `submission-
 
 1. Apple Developer site, **Certificates, Identifiers & Profiles > Keys**: create a key with **Apple Push Notifications service (APNs)**, for both sandbox and production. Download the `.p8` file (Apple offers it once) and keep it out of the repository.
 2. Supabase, **Edge Functions**: deploy `supabase/functions/submission-alert` with JWT checking off (`supabase functions deploy submission-alert --no-verify-jwt`). Its own shared secret is the check.
-3. Supabase, **Edge Functions > Secrets**: `APNS_KEY` (the `.p8` file's text), `APNS_KEY_ID`, `APPLE_TEAM_ID`, `APP_BUNDLE_ID`, and `ALERT_SECRET` (any long random string).
-4. SQL editor, with the same random string:
+3. Supabase, **Edge Functions > Secrets**: `APNS_KEY` (the `.p8` file's text), `APNS_KEY_ID`, `APPLE_TEAM_ID` and `APP_BUNDLE_ID`.
+4. SQL editor (the database makes its own secret and checks it, so there is nothing to copy):
 
    ```sql
    select vault.create_secret('https://<project ref>.supabase.co/functions/v1/submission-alert', 'submission_alert_url');
-   select vault.create_secret('<ALERT_SECRET>', 'submission_alert_secret');
+   select vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'submission_alert_secret');
    ```
 
 Debug builds from Xcode register as `sandbox`, other builds as `production`. Checks: `supabase/tests/review_push_test.sql` (local database only), `deno test --allow-env supabase/functions/submission-alert` and `ReviewPushTests`.
