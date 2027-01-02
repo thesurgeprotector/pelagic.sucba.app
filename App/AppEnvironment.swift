@@ -29,6 +29,8 @@ final class AppEnvironment {
     let sites: SiteRegistryStore
     /// Submissions waiting for the team; only for reviewer accounts.
     let reviews: SubmissionReviews
+    /// Tells a reviewer's phone about new submissions.
+    let reviewPush: ReviewPush
     /// Dive site outlines the team checked or drew on this device.
     let outlines: OutlineReviewStore
     /// Photos and videos of dive sites: the diver's own and published ones.
@@ -52,7 +54,7 @@ final class AppEnvironment {
     /// memory for this session. The logbook shows an error state.
     let storageError: (any Error)?
 
-    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, sites: SiteRegistryStore = SiteRegistryStore(remote: nil), reviews: SubmissionReviews = SubmissionReviews(remote: nil), outlines: OutlineReviewStore = .temporary(), siteMedia: SiteMediaLoader = .scratch(), conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), forecasts: ForecastService? = nil, timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, timer: DiveTimerStore = .scratch(), health: any HealthDiveSource = PreviewHealthDives(), storageError: (any Error)? = nil) {
+    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, sites: SiteRegistryStore = SiteRegistryStore(remote: nil), reviews: SubmissionReviews = SubmissionReviews(remote: nil), reviewPush: ReviewPush = ReviewPush(remote: nil), outlines: OutlineReviewStore = .temporary(), siteMedia: SiteMediaLoader = .scratch(), conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), forecasts: ForecastService? = nil, timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, timer: DiveTimerStore = .scratch(), health: any HealthDiveSource = PreviewHealthDives(), storageError: (any Error)? = nil) {
         self.entitlements = entitlements
         self.backend = backend
         self.dives = dives
@@ -63,6 +65,11 @@ final class AppEnvironment {
         self.sync = sync ?? SyncEngine(dives: dives, diver: diver, photos: photos, stateURL: nil, makeRemote: nil)
         self.sites = sites
         self.reviews = reviews
+        self.reviewPush = reviewPush
+        self.auth.beforeSignOut = {
+            await reviewPush.stop()
+            await AppDelegate.showBadge(0)
+        }
         self.outlines = outlines
         self.siteMedia = siteMedia
         self.diveComputers = diveComputers
@@ -137,6 +144,7 @@ final class AppEnvironment {
         var sync: SyncEngine?
         var sites = SiteRegistryStore(remote: nil)
         var reviews = SubmissionReviews(remote: nil)
+        var reviewPush = ReviewPush(remote: nil)
         let mediaStore = (try? SiteMediaStore.live()) ?? .scratch()
         let mediaCache = SiteMediaStore(directory: URL.cachesDirectory.appending(path: "SiteMedia", directoryHint: .isDirectory))
         var siteMedia = SiteMediaLoader(store: mediaStore, cache: mediaCache, remote: nil)
@@ -147,6 +155,7 @@ final class AppEnvironment {
             }
             sites = SiteRegistryStore(remote: supabase.communitySites, cacheURL: SiteRegistryStore.defaultCacheURL())
             reviews = SubmissionReviews(remote: supabase.reviewRemote, defaults: .standard)
+            reviewPush = ReviewPush(remote: supabase.reviewDevices)
             siteMedia = SiteMediaLoader(store: mediaStore, cache: mediaCache, remote: supabase.siteMedia)
         }
         return AppEnvironment(
@@ -160,6 +169,7 @@ final class AppEnvironment {
             sync: sync,
             sites: sites,
             reviews: reviews,
+            reviewPush: reviewPush,
             outlines: .live(),
             siteMedia: siteMedia,
             conditionsProvider: OpenMeteoProvider(),

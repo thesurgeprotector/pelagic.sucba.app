@@ -35,6 +35,9 @@ public final class SupabaseBackend: Sendable {
     /// Reviewing submissions, for whichever account is signed in.
     public var reviewRemote: some ReviewRemote { SupabaseReviewRemote(client: client) }
 
+    /// Phone notifications about new submissions, for reviewers.
+    public var reviewDevices: some ReviewDeviceRemote { SupabaseReviewDevices(client: client) }
+
     /// Divers' published sites.
     public var communitySites: some CommunitySitesRemote { SupabaseCommunitySites(client: client) }
 
@@ -95,6 +98,20 @@ struct SupabaseReviewRemote: ReviewRemote {
         } catch let error as PostgrestError where error.code == "42501" {
             throw ReviewError.notReviewer
         }
+    }
+}
+
+/// `ReviewDeviceRemote` over the functions in
+/// `supabase/migrations/20270102020000_review_push.sql`.
+struct SupabaseReviewDevices: ReviewDeviceRemote {
+    let client: SupabaseClient
+
+    func register(token: String, environment: PushEnvironment) async throws {
+        _ = try await client.rpc("register_review_device", params: ["device_token": token, "apns_environment": environment.rawValue]).execute()
+    }
+
+    func unregister(token: String) async throws {
+        _ = try await client.rpc("unregister_review_device", params: ["device_token": token]).execute()
     }
 }
 

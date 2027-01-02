@@ -218,6 +218,13 @@ public final class SubmissionReviews {
         isReviewer ? queue.sites.filter { !alerted.contains(Self.alertKey($0)) } : []
     }
 
+    /// Dive sites waiting, for the badge on the app's icon (Serge,
+    /// 2027-01-01). Nil until this account's queue is known, so the badge the
+    /// last notification set stays; signing out clears it.
+    public var badgeCount: Int? {
+        isReviewer && state == .loaded ? queue.sites.count : nil
+    }
+
     /// The reviewer saw or closed the alert, or opened the queue.
     public func markAlerted() {
         // Only what is still waiting is worth remembering, once that is known.

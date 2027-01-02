@@ -5,6 +5,7 @@ import PelagicKit
 @main
 struct PelagicApp: App {
     @State private var environment: AppEnvironment
+    @UIApplicationDelegateAdaptor private var delegate: AppDelegate
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -78,6 +79,14 @@ struct PelagicApp: App {
                 .onChange(of: environment.auth.account, initial: true) { _, account in
                     environment.sync.accountChanged(account)
                     Task { await environment.reviews.accountChanged(account) }
+                }
+                // Only reviewers are asked to allow notifications.
+                .onChange(of: environment.reviews.isReviewer, initial: true) { _, isReviewer in
+                    delegate.env = environment
+                    if isReviewer { Task { await delegate.askForReviewAlerts() } }
+                }
+                .onChange(of: environment.reviews.badgeCount, initial: true) { _, count in
+                    if let count { Task { await AppDelegate.showBadge(count) } }
                 }
                 .onChange(of: scenePhase) { _, phase in
                     guard phase == .active else { return }
