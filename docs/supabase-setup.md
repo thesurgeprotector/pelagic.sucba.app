@@ -29,6 +29,22 @@ To check the rules, paste `supabase/tests/sync_rules_test.sql` into the SQL edit
 
 Copy `Config/SupabaseConfig.example.plist` to `Resources/SupabaseConfig.plist` (it is gitignored) and fill in `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Without this file the app runs offline and the Profile tab says sync isn't set up.
 
+## 5. Phone notifications for reviewers (optional)
+
+When a dive site is submitted, the database calls the Edge Function `submission-alert`, which notifies every phone signed in to an account in `reviewers`. Without this setup, submissions work and reviewers only see the alert inside the app. Needs a paid Apple Developer account.
+
+1. Apple Developer site, **Certificates, Identifiers & Profiles > Keys**: create a key with **Apple Push Notifications service (APNs)**, for both sandbox and production. Download the `.p8` file (Apple offers it once) and keep it out of the repository.
+2. Supabase, **Edge Functions**: deploy `supabase/functions/submission-alert` with JWT checking off (`supabase functions deploy submission-alert --no-verify-jwt`). Its own shared secret is the check.
+3. Supabase, **Edge Functions > Secrets**: `APNS_KEY` (the `.p8` file's text), `APNS_KEY_ID`, `APPLE_TEAM_ID`, `APP_BUNDLE_ID`, and `ALERT_SECRET` (any long random string).
+4. SQL editor, with the same random string:
+
+   ```sql
+   select vault.create_secret('https://<project ref>.supabase.co/functions/v1/submission-alert', 'submission_alert_url');
+   select vault.create_secret('<ALERT_SECRET>', 'submission_alert_secret');
+   ```
+
+Debug builds from Xcode register as `sandbox`, other builds as `production`. Checks: `supabase/tests/review_push_test.sql` (local database only), `deno test --allow-env supabase/functions/submission-alert` and `ReviewPushTests`.
+
 ## How sync works
 
 - Every write lands in the local SwiftData store first. Sync runs after edits (2 seconds later), when the app opens, and on "Sync now" in Profile > Account & Sync. No signal just means "Offline, changes will sync later".

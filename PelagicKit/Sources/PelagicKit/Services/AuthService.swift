@@ -60,6 +60,9 @@ public final class AuthService {
     /// Set after an email sign-up or password reset that sent an email.
     public private(set) var notice: String?
 
+    /// Runs while still signed in, right before signing out.
+    public var beforeSignOut: (() async -> Void)?
+
     private let provider: (any AuthProvider)?
     private var listening: Task<Void, Never>?
 
@@ -125,6 +128,7 @@ public final class AuthService {
     /// Signs out. Dives stay on this device.
     public func signOut() async {
         await run { provider in
+            await self.beforeSignOut?()
             try await provider.signOut()
             self.state = .signedOut
         }

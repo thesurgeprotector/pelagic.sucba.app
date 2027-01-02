@@ -3,8 +3,8 @@ import SwiftUI
 
 /// Tells a reviewer, wherever they are in the app, that a dive site was
 /// submitted (Serge, 2026-12-31). Shown until opened or closed; the badge on
-/// the Profile button stays until the queue is empty. Phone notifications
-/// come later: they need the paid Apple account.
+/// the Profile button stays until the queue is empty. When the app is closed,
+/// `ReviewPush` sends a phone notification instead; tapping it lands here.
 struct NewSubmissionAlert: ViewModifier {
     @Environment(AppEnvironment.self) private var env
     @Environment(\.scenePhase) private var scenePhase
@@ -30,6 +30,11 @@ struct NewSubmissionAlert: ViewModifier {
                     ReviewSubmissionsView()
                         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { reviewing = false } } }
                 }
+            }
+            .onChange(of: env.router.link, initial: true) { _, link in
+                guard link == .review else { return }
+                env.router.link = nil
+                reviewing = true
             }
             .task(id: scenePhase == .active && reviews.isReviewer) {
                 guard scenePhase == .active, reviews.isReviewer else { return }
