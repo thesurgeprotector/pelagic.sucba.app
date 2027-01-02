@@ -35,13 +35,19 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         Task { await env?.reviewPush.received(token: deviceToken, environment: environment) }
     }
 
+    // iOS calls these on the main thread and wants the answer there, which the
+    // async versions don't promise.
+
     /// The app is open: its own alert shows instead.
-    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
-        await env?.reviews.reload()
-        return []
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        Task { @MainActor in await env?.reviews.reload() }
+        completionHandler([])
     }
 
-    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        if let env { env.router.link = .review } else { tappedBeforeReady = true }
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+        MainActor.assumeIsolated {
+            if let env { env.router.link = .review } else { tappedBeforeReady = true }
+        }
+        completionHandler()
     }
 }

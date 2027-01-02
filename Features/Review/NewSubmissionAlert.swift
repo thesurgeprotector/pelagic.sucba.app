@@ -9,6 +9,8 @@ struct NewSubmissionAlert: ViewModifier {
     @Environment(AppEnvironment.self) private var env
     @Environment(\.scenePhase) private var scenePhase
     @State private var reviewing = false
+    /// A notification asked for the queue.
+    @State private var wantsReview = false
 
     /// How often an open app looks for new submissions.
     private static let checkEvery: Duration = .seconds(300)
@@ -34,6 +36,12 @@ struct NewSubmissionAlert: ViewModifier {
             .onChange(of: env.router.link, initial: true) { _, link in
                 guard link == .review else { return }
                 env.router.link = nil
+                wantsReview = true
+            }
+            // At launch, whether this account reviews is known a little later.
+            .onChange(of: wantsReview && reviews.isReviewer, initial: true) { _, open in
+                guard open else { return }
+                wantsReview = false
                 reviewing = true
             }
             .task(id: scenePhase == .active && reviews.isReviewer) {
