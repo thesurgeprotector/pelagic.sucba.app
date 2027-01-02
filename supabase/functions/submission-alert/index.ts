@@ -89,4 +89,4 @@ export async function handle(request: Request): Promise<Response> {
   return Response.json({ targets: targets.length, sent: sent.filter((r) => r.status === "fulfilled" && r.value).length });
 }
 
-if (import.meta.main) Deno.serve(handle);
+export default { fetch: handle };
