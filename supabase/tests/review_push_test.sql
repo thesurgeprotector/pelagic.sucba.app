@@ -1,5 +1,5 @@
 -- Checks phone notifications to reviewers (20270102020000_review_push.sql and
--- 20270102030000_review_push_secret.sql):
+-- 20270102040000_review_push_secret_fix.sql):
 -- only reviewers can register a phone, and only a new or repeated
 -- submission calls the Edge Function.
 --
