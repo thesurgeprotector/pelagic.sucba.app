@@ -34,7 +34,7 @@ struct MainTabView: View {
         }
         .modifier(NewSubmissionAlert())
         .onChange(of: env.router.link, initial: true) { _, link in
-            guard let link, link != .review else { return } // `NewSubmissionAlert` opens the queue
+            guard let link, link != .review, link != .siteEdits else { return } // `NewSubmissionAlert` opens those
             selection = link == .gear ? .gear : .log
             if link == .gear { env.router.link = nil } // the rest is up to the Dive Log
         }

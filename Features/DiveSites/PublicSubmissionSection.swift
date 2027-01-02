@@ -70,7 +70,7 @@ struct PublicSubmissionSection: View {
         HStack {
             Text("Status")
             Spacer()
-            SubmissionBadge(submission: submission)
+            SubmissionBadge(submission: submission, needsInfo: !site.canSubmit)
         }
         switch submission.status {
         case .pending:

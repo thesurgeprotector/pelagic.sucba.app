@@ -15,6 +15,18 @@ struct MyDiveSitesView: View {
             if let loadError {
                 Section { Label(loadError, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
             }
+            if !env.siteEdits.edits.isEmpty {
+                Section {
+                    NavigationLink { SiteEditsView() } label: {
+                        LabeledContent {
+                            let waiting = env.siteEdits.waiting.count
+                            if waiting > 0 { Text("\(waiting) to answer").foregroundStyle(.orange) }
+                        } label: {
+                            Label("Edits to Your Sites", systemImage: "pencil.line")
+                        }
+                    }
+                }
+            }
             if let sites {
                 if sites.isEmpty {
                     ContentUnavailableView {
@@ -107,14 +119,16 @@ struct DiverSiteRow: View {
                 if !place.isEmpty { Text(place).font(.caption).foregroundStyle(.secondary) }
             }
             Spacer()
-            SubmissionBadge(submission: site.submission)
+            SubmissionBadge(submission: site.submission, needsInfo: !site.canSubmit)
         }
     }
 }
 
-/// "Private", "In review", "Public" or "Not accepted".
+/// "Private", "Needs info", "In review", "Public" or "Not accepted".
 struct SubmissionBadge: View {
     let submission: SiteSubmission?
+    /// Something required is missing, so it doesn't reach the team.
+    var needsInfo = false
 
     var body: some View {
         Label(title, systemImage: symbol)
@@ -128,7 +142,7 @@ struct SubmissionBadge: View {
     private var title: LocalizedStringKey {
         switch submission?.status {
         case nil: "Private"
-        case .pending: "In review"
+        case .pending: needsInfo ? "Needs info" : "In review"
         case .approved: "Public"
         case .rejected: "Not accepted"
         }
@@ -137,7 +151,7 @@ struct SubmissionBadge: View {
     private var symbol: String {
         switch submission?.status {
         case nil: "lock"
-        case .pending: "hourglass"
+        case .pending: needsInfo ? "exclamationmark.circle" : "hourglass"
         case .approved: "checkmark.seal.fill"
         case .rejected: "xmark.circle"
         }

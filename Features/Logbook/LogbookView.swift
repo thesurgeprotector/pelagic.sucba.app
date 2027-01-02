@@ -370,14 +370,14 @@ struct LogbookView: View {
 
     /// Goes where a widget, shortcut or the Lock Screen timer asked.
     private func follow(_ link: AppLink?) {
-        guard let link, link != .gear, link != .review else { return } // others follow those
+        guard let link, link != .gear, link != .review, link != .siteEdits else { return } // others follow those
         env.router.link = nil
         if dives == nil { reload() } // the app may have just launched
         switch link {
         case .dive(let id): path = dives?.contains { $0.id == id } == true ? NavigationPath([id]) : NavigationPath()
         case .newDive: startNewDive()
         case .diveTimer: showingTimer = true
-        case .log, .gear, .review: path = NavigationPath()
+        case .log, .gear, .review, .siteEdits: path = NavigationPath()
         }
     }
 

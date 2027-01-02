@@ -29,7 +29,9 @@ final class AppEnvironment {
     let sites: SiteRegistryStore
     /// Submissions waiting for the team; only for reviewer accounts.
     let reviews: SubmissionReviews
-    /// Tells a reviewer's phone about new submissions.
+    /// The team's edits to the diver's submitted sites, to accept or reject.
+    let siteEdits: SiteEditsStore
+    /// Tells the server which phone to notify about submissions and edits.
     let reviewPush: ReviewPush
     /// Dive site outlines the team checked or drew on this device.
     let outlines: OutlineReviewStore
@@ -54,7 +56,7 @@ final class AppEnvironment {
     /// memory for this session. The logbook shows an error state.
     let storageError: (any Error)?
 
-    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, sites: SiteRegistryStore = SiteRegistryStore(remote: nil), reviews: SubmissionReviews = SubmissionReviews(remote: nil), reviewPush: ReviewPush = ReviewPush(remote: nil), outlines: OutlineReviewStore = .temporary(), siteMedia: SiteMediaLoader = .scratch(), conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), forecasts: ForecastService? = nil, timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, timer: DiveTimerStore = .scratch(), health: any HealthDiveSource = PreviewHealthDives(), storageError: (any Error)? = nil) {
+    init(entitlements: EntitlementsService, backend: Backend, dives: DiveStore, preferences: PreferencesStore, photos: PhotoStore = .temporary(), diver: DiverProfileStore = .temporary(), auth: AuthService? = nil, sync: SyncEngine? = nil, sites: SiteRegistryStore = SiteRegistryStore(remote: nil), reviews: SubmissionReviews = SubmissionReviews(remote: nil), siteEdits: SiteEditsStore = SiteEditsStore(remote: nil), reviewPush: ReviewPush = ReviewPush(remote: nil), outlines: OutlineReviewStore = .temporary(), siteMedia: SiteMediaLoader = .scratch(), conditionsProvider: any ConditionsProvider = OfflineConditionsProvider(), forecasts: ForecastService? = nil, timeZoneLookup: any PlaceTimeZoneLookup = OfflineTimeZoneLookup(), diveComputers: (any DiveComputerConnector)? = nil, timer: DiveTimerStore = .scratch(), health: any HealthDiveSource = PreviewHealthDives(), storageError: (any Error)? = nil) {
         self.entitlements = entitlements
         self.backend = backend
         self.dives = dives
@@ -65,6 +67,7 @@ final class AppEnvironment {
         self.sync = sync ?? SyncEngine(dives: dives, diver: diver, photos: photos, stateURL: nil, makeRemote: nil)
         self.sites = sites
         self.reviews = reviews
+        self.siteEdits = siteEdits
         self.reviewPush = reviewPush
         self.auth.beforeSignOut = {
             await reviewPush.stop()
@@ -93,6 +96,7 @@ final class AppEnvironment {
             Task { await sites?.refresh(force: true) }
             sync?.requestSync()
         }
+        siteEdits.onAccepted = { [weak sync = self.sync] in sync?.requestSync() }
         // A dive that may be in the wrong time zone is looked up for
         // conditions after its zone is checked, at its corrected time.
         dives.onDivesSaved = { [weak conditions, weak timeZones] saved in
@@ -101,6 +105,13 @@ final class AppEnvironment {
             timeZones.divesSaved(waiting)
             conditions?.divesSaved(saved.filter { !timeZones.needsCheck($0) })
         }
+    }
+
+    /// Whether this account has something to be notified about: it reviews,
+    /// or it sent a site the team may edit.
+    var wantsAlerts: Bool {
+        guard auth.account != nil else { return false }
+        return reviews.isReviewer || ((try? dives.diverSites()) ?? []).contains { $0.submission != nil }
     }
 
     /// Saves dives from a file or a dive computer, tagged like any new dive.
@@ -144,6 +155,7 @@ final class AppEnvironment {
         var sync: SyncEngine?
         var sites = SiteRegistryStore(remote: nil)
         var reviews = SubmissionReviews(remote: nil)
+        var siteEdits = SiteEditsStore(remote: nil)
         var reviewPush = ReviewPush(remote: nil)
         let mediaStore = (try? SiteMediaStore.live()) ?? .scratch()
         let mediaCache = SiteMediaStore(directory: URL.cachesDirectory.appending(path: "SiteMedia", directoryHint: .isDirectory))
@@ -155,6 +167,7 @@ final class AppEnvironment {
             }
             sites = SiteRegistryStore(remote: supabase.communitySites, cacheURL: SiteRegistryStore.defaultCacheURL())
             reviews = SubmissionReviews(remote: supabase.reviewRemote, defaults: .standard)
+            siteEdits = SiteEditsStore(remote: supabase.siteEdits, defaults: .standard)
             reviewPush = ReviewPush(remote: supabase.reviewDevices)
             siteMedia = SiteMediaLoader(store: mediaStore, cache: mediaCache, remote: supabase.siteMedia)
         }
@@ -169,6 +182,7 @@ final class AppEnvironment {
             sync: sync,
             sites: sites,
             reviews: reviews,
+            siteEdits: siteEdits,
             reviewPush: reviewPush,
             outlines: .live(),
             siteMedia: siteMedia,
@@ -182,7 +196,7 @@ final class AppEnvironment {
     }
 
     /// For Xcode Previews and tests: Pro on (unless `tier` says otherwise), no backend, in-memory dives.
-    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver, auth: AuthService.State = .signedOut, sync: SyncEngine.Status = .signedOut, reviews: SubmissionReviews = SubmissionReviews(remote: nil), outlines: OutlineReviewStore = .temporary(), forecasts: PreviewForecasts.Mode = .sample, plans: [DivePlan] = [], forecastService: ForecastService? = nil, timer: DiveTimer = .init(), siteMedia: PreviewSiteMedia = PreviewSiteMedia()) -> AppEnvironment {
+    static func preview(dives seed: [DiveLog] = SampleDives.all, units: UnitPreferences = .metric, tier: Tier = .pro, diver: DiverProfile = SampleDives.diver, auth: AuthService.State = .signedOut, sync: SyncEngine.Status = .signedOut, reviews: SubmissionReviews = SubmissionReviews(remote: nil), outlines: OutlineReviewStore = .temporary(), forecasts: PreviewForecasts.Mode = .sample, plans: [DivePlan] = [], forecastService: ForecastService? = nil, timer: DiveTimer = .init(), siteMedia: PreviewSiteMedia = PreviewSiteMedia(), siteEdits: SiteEditsStore = SiteEditsStore(preview: [])) -> AppEnvironment {
         let preferences = PreferencesStore(defaults: UserDefaults(suiteName: "preview")!)
         preferences.units = units
         let store = DiveStore.inMemory(seed: seed)
@@ -196,6 +210,7 @@ final class AppEnvironment {
             auth: AuthService(previewState: auth),
             sync: .preview(sync, lastSyncedAt: sync == .idle ? .now.addingTimeInterval(-300) : nil),
             reviews: reviews,
+            siteEdits: siteEdits,
             outlines: outlines,
             siteMedia: .scratch(remote: siteMedia),
             forecasts: forecastService ?? ForecastService(provider: PreviewForecasts(mode: forecasts), alerts: PreviewForecasts(mode: forecasts)),

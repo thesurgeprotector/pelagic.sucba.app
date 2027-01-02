@@ -2,18 +2,19 @@ import PelagicKit
 import UIKit
 import UserNotifications
 
-/// Phone notifications about new submissions, for reviewers. SwiftUI has no
-/// other way to receive a push token.
+/// Phone notifications about submissions (reviewers) and edits to a diver's
+/// sites. SwiftUI has no other way to receive a push token.
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     var env: AppEnvironment? {
         didSet {
-            guard tappedBeforeReady, let env else { return }
-            tappedBeforeReady = false
-            env.router.link = .review
+            guard let link = tappedBeforeReady, let env else { return }
+            tappedBeforeReady = nil
+            env.router.link = link
         }
     }
-    /// A notification opened the app before its first screen was there.
-    private var tappedBeforeReady = false
+    /// Where a notification leads that opened the app before its first
+    /// screen was there.
+    private var tappedBeforeReady: AppLink?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
@@ -21,12 +22,12 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     }
 
     /// Asks once; iOS remembers the answer.
-    func askForReviewAlerts() async {
+    func askForAlerts() async {
         let allowed = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])) ?? false
         if allowed { UIApplication.shared.registerForRemoteNotifications() }
     }
 
-    /// The number on the app's icon: dive sites waiting for review.
+    /// The number on the app's icon (`AppBadge`).
     static func showBadge(_ count: Int) async {
         try? await UNUserNotificationCenter.current().setBadgeCount(count)
     }
@@ -45,13 +46,18 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
     /// The app is open: its own alert shows instead.
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-        Task { @MainActor in await env?.reviews.reload() }
+        Task { @MainActor in
+            await env?.reviews.reload()
+            await env?.siteEdits.reload()
+        }
         completionHandler([])
     }
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+        // Older notifications carry no link; they were all about the queue.
+        let link = (response.notification.request.content.userInfo["link"] as? String).flatMap(URL.init(string:)).flatMap(AppLink.init(url:)) ?? .review
         MainActor.assumeIsolated {
-            if let env { env.router.link = .review } else { tappedBeforeReady = true }
+            if let env { env.router.link = link } else { tappedBeforeReady = link }
         }
         completionHandler()
     }

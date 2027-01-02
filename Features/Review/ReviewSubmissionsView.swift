@@ -25,6 +25,22 @@ struct ReviewSubmissionsView: View {
                     }
                 }
             }
+            if !reviews.queue.edits.isEmpty {
+                Section {
+                    ForEach(reviews.queue.edits) { edit in
+                        NavigationLink { RejectedEditView(edit: edit) } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(edit.edited.name)
+                                if let note = edit.note { Text(note).font(.caption).foregroundStyle(.secondary).lineLimit(2) }
+                            }
+                        }
+                    }
+                } header: {
+                    Text("Rejected edits")
+                } footer: {
+                    Text("The diver didn't agree with your changes. They stay public until you decide.")
+                }
+            }
             if !reviews.queue.species.isEmpty {
                 Section {
                     ForEach(reviews.queue.species) { sighting in

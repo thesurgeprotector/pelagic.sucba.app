@@ -7,6 +7,8 @@ struct PelagicApp: App {
     @State private var environment: AppEnvironment
     @UIApplicationDelegateAdaptor private var delegate: AppDelegate
     @Environment(\.scenePhase) private var scenePhase
+    /// The account whose alerts were asked for since the app started.
+    @State private var askedFor: UUID?
 
     init() {
         let environment = AppEnvironment.live()
@@ -79,13 +81,19 @@ struct PelagicApp: App {
                 .onChange(of: environment.auth.account, initial: true) { _, account in
                     environment.sync.accountChanged(account)
                     Task { await environment.reviews.accountChanged(account) }
+                    Task { await environment.siteEdits.accountChanged(account) }
                 }
-                // Only reviewers are asked to allow notifications.
-                .onChange(of: environment.reviews.isReviewer, initial: true) { _, isReviewer in
+                // Only reviewers, and divers who sent a site, are asked to
+                // allow notifications.
+                .task(id: AlertsKey(account: environment.auth.account?.id, reviewer: environment.reviews.isReviewer, sites: environment.dives.revision)) {
                     delegate.env = environment
-                    if isReviewer { Task { await delegate.askForReviewAlerts() } }
+                    let account = environment.auth.account?.id
+                    if account == nil { askedFor = nil }
+                    guard account != askedFor, environment.wantsAlerts else { return }
+                    askedFor = account
+                    await delegate.askForAlerts()
                 }
-                .onChange(of: environment.reviews.badgeCount, initial: true) { _, count in
+                .onChange(of: AppBadge.count(reviews: environment.reviews, edits: environment.siteEdits), initial: true) { _, count in
                     if let count { Task { await AppDelegate.showBadge(count) } }
                 }
                 .onChange(of: scenePhase) { _, phase in
@@ -93,7 +101,14 @@ struct PelagicApp: App {
                     environment.sync.requestSync()
                     Task { await environment.sites.refresh() }
                     Task { await environment.reviews.reload() }
+                    Task { await environment.siteEdits.reload() }
                 }
         }
+    }
+
+    private struct AlertsKey: Equatable {
+        var account: UUID?
+        var reviewer: Bool
+        var sites: Int
     }
 }

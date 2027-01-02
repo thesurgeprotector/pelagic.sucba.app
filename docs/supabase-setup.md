@@ -29,9 +29,9 @@ To check the rules, paste `supabase/tests/sync_rules_test.sql` into the SQL edit
 
 Copy `Config/SupabaseConfig.example.plist` to `Resources/SupabaseConfig.plist` (it is gitignored) and fill in `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Without this file the app runs offline and the Profile tab says sync isn't set up.
 
-## 5. Phone notifications for reviewers (optional)
+## 5. Phone notifications (optional)
 
-When a dive site is submitted, the database calls the Edge Function `submission-alert`, which notifies every phone signed in to an account in `reviewers`. Without this setup, submissions work and reviewers only see the alert inside the app. Needs a paid Apple Developer account.
+When a dive site is submitted, the database calls the Edge Function `submission-alert`, which notifies every phone signed in to an account in `reviewers`. The same function tells a diver that the team edited their site, and the reviewers that a diver rejected an edit. Without this setup, submissions work and reviewers only see the alert inside the app. Needs a paid Apple Developer account.
 
 1. Apple Developer site, **Certificates, Identifiers & Profiles > Keys**: create a key with **Apple Push Notifications service (APNs)**, for both sandbox and production. Download the `.p8` file (Apple offers it once) and keep it out of the repository.
 2. Supabase, **Edge Functions**: deploy `supabase/functions/submission-alert` with JWT checking off (`supabase functions deploy submission-alert --no-verify-jwt`). Its own shared secret is the check.

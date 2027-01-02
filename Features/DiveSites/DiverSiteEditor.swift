@@ -25,11 +25,27 @@ struct DiverSiteEditor: View {
     @State private var importingMedia = 0
     /// Called with the saved site, e.g. to use it on the dive being logged.
     private let onSave: ((DiverSite) -> Void)?
+    /// A reviewer edits somebody's submission: nothing is stored here, and
+    /// the diver's dives, credit and photos aren't theirs to change.
+    private let reviewed: ((SiteFields) -> Void)?
+    private let saveTitle: LocalizedStringKey
 
     init(site: DiverSite, onSave: ((DiverSite) -> Void)? = nil) {
         _site = State(initialValue: site)
         original = site
         self.onSave = onSave
+        reviewed = nil
+        saveTitle = "Save"
+    }
+
+    /// Edits a submission before it is published (or a rejected edit).
+    /// `onDone` gets the changed fields.
+    init(reviewing site: DiverSite, saveTitle: LocalizedStringKey = "Save", onDone: @escaping (SiteFields) -> Void) {
+        _site = State(initialValue: site)
+        original = site
+        onSave = nil
+        reviewed = onDone
+        self.saveTitle = saveTitle
     }
 
     private var units: UnitPreferences { env.preferences.units }
@@ -37,9 +53,14 @@ struct DiverSiteEditor: View {
     private var submitting: Bool { site.submission != nil }
     /// Whether submitting still waits for one of these.
     private func needs(_ problems: DiverSite.Problem...) -> Bool {
-        submitting && !site.isPublished && !Set(site.submissionProblems).isDisjoint(with: problems)
+        if reviewed != nil { return !Set(site.submissionProblems).isDisjoint(with: problems) }
+        return submitting && !site.isPublished && !Set(site.submissionProblems).isDisjoint(with: problems)
     }
     private var canSave: Bool {
+        if reviewed != nil { return site.canPublish && hasChanges }
+        return savable
+    }
+    private var savable: Bool {
         importingMedia == 0 && !site.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && (!submitting || site.isPublished || site.canSubmit)
     }
 
@@ -67,13 +88,15 @@ struct DiverSiteEditor: View {
                     NeededHeader("Kind of dive", needed: needs(.missingType))
                 }
                 DiverSiteDetailsFields(details: $site.details, units: units, needsDescription: needs(.shortDescription), needsAccess: needs(.missingAccess))
-                divesSection
-                PublicSubmissionSection(site: $site, registry: env.sites.registry)
-                if submitting, !site.isPublished {
-                    SiteMediaSection(site: $site, added: $addedMedia, importing: $importingMedia)
+                if reviewed == nil {
+                    divesSection
+                    PublicSubmissionSection(site: $site, registry: env.sites.registry)
+                    if submitting, !site.isPublished {
+                        SiteMediaSection(site: $site, added: $addedMedia, importing: $importingMedia)
+                    }
                 }
             }
-            .navigationTitle(isNew ? "New Dive Site" : "Edit Dive Site")
+            .navigationTitle(reviewed != nil ? "Edit Submission" : isNew ? "New Dive Site" : "Edit Dive Site")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -82,7 +105,7 @@ struct DiverSiteEditor: View {
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", action: save).disabled(!canSave)
+                    Button(saveTitle, action: save).disabled(!canSave)
                 }
             }
             .confirmationDialog("Discard your changes?", isPresented: $confirmingDiscard, titleVisibility: .visible) {
@@ -97,7 +120,7 @@ struct DiverSiteEditor: View {
                 AssignDivesSheet(dives: allDives, assigned: $assigned, siteName: site.name)
             }
             .task {
-                guard allDives.isEmpty, let dives = try? env.dives.allDives() else { return }
+                guard reviewed == nil, allDives.isEmpty, let dives = try? env.dives.allDives() else { return }
                 allDives = dives.sorted { $0.startTime > $1.startTime }
                 let here = Set(MyDiveSites.dives(at: original, in: dives).map(\.id))
                 assigned = here
@@ -182,8 +205,15 @@ struct DiverSiteEditor: View {
     }
 
     private func save() {
+        site.name = site.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        // The server goes by the code, and only queues a complete submission.
+        if submitting || reviewed != nil { site.fillCountryCode() }
+        if let reviewed {
+            reviewed(site.fields)
+            dismiss()
+            return
+        }
         do {
-            site.name = site.name.trimmingCharacters(in: .whitespacesAndNewlines)
             try env.dives.saveDiverSite(site)
             // Assigned dives, and edits to the site, carry onto the logbook.
             let changed = MyDiveSites.applying(site, assigned: assigned, to: allDives)
@@ -249,6 +279,11 @@ struct SelectChip: View {
     DiverSiteEditor(site: DiverSite.samples[1])
         .environment(AppEnvironment.preview(units: .imperial))
         .preferredColorScheme(.dark)
+}
+
+#Preview("Reviewer") {
+    DiverSiteEditor(reviewing: DiverSite.samples[1]) { _ in }
+        .environment(AppEnvironment.preview())
 }
 
 #Preview("Not accepted") {

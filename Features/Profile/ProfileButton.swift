@@ -10,8 +10,10 @@ struct ProfileButton: View {
     /// 30 in a toolbar; bigger on the Dive Log sheet.
     var size: CGFloat = 30
 
-    /// Submissions waiting for this reviewer; 0 for everyone else.
-    private var waiting: Int { env.reviews.isReviewer ? env.reviews.queue.count : 0 }
+    /// Submissions waiting for this reviewer.
+    private var toReview: Int { env.reviews.isReviewer ? env.reviews.queue.count : 0 }
+    /// With the team's edits to the diver's own sites.
+    private var waiting: Int { toReview + env.siteEdits.waiting.count }
 
     var body: some View {
         Button { showing = true } label: {
@@ -34,7 +36,7 @@ struct ProfileButton: View {
                     .accessibilityHidden(true)
             }
         }
-        .accessibilityLabel(waiting > 0 ? Text("Profile, submissions to review") : Text("Profile"))
+        .accessibilityLabel(toReview > 0 ? Text("Profile, submissions to review") : waiting > 0 ? Text("Profile, edits to your sites") : Text("Profile"))
         .sheet(isPresented: $showing) { ProfileView(isSheet: true) }
     }
 }

@@ -13,8 +13,16 @@ struct SiteReviewView: View {
     /// Photos and videos to leave off the public page.
     @State private var excluded: Set<UUID> = []
 
-    private var site: DiverSite { submission.site }
-    private var duplicates: [SiteForReview.Nearby] { submission.possibleDuplicates(in: env.sites.registry) }
+    @State private var editing = false
+
+    /// The submission with the reviewer's edits, as it would be published.
+    private var current: SiteForReview {
+        env.reviews.draft(for: submission).map { submission.edited($0, registry: env.sites.registry) } ?? submission
+    }
+    private var site: DiverSite { current.site }
+    /// The reviewer's own submission: nobody else to ask about edits.
+    private var isOwn: Bool { ((try? env.dives.diverSite(id: submission.id)) ?? nil) != nil }
+    private var duplicates: [SiteForReview.Nearby] { current.possibleDuplicates(in: env.sites.registry) }
     private var published: DiverSite {
         var copy = site
         copy.media.removeAll { excluded.contains($0.id) }
@@ -29,7 +37,12 @@ struct SiteReviewView: View {
                 }
                 if !duplicates.isEmpty { duplicateWarning }
                 if let pin = site.location.coordinate {
-                    ReviewPinMap(name: site.name, pin: pin)
+                    ReviewPinMap(name: site.name, pin: pin).id(pin)
+                }
+                if let draft = env.reviews.draft(for: submission) {
+                    SiteChangesCard(title: "Your Edits", before: submission.site.fields, after: draft)
+                    Button("Undo My Edits", systemImage: "arrow.uturn.backward", role: .destructive) { env.reviews.setDraft(nil, for: submission) }
+                        .font(.subheadline)
                 }
                 Card(title: "Submission", systemImage: "tray.and.arrow.down") {
                     CardRow("Name", site.name)
@@ -71,8 +84,21 @@ struct SiteReviewView: View {
         .navigationTitle(site.name)
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) { buttons }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) { Button("Edit") { editing = true }.disabled(env.reviews.isDeciding) }
+        }
+        .sheet(isPresented: $editing) {
+            DiverSiteEditor(reviewing: site) { env.reviews.setDraft($0, for: submission) }
+        }
         .sheet(isPresented: $declining) {
-            DeclineSiteSheet(submission: submission) { dismiss() }
+            // The diver reads the note, so it is required.
+            ReasonSheet(title: "Decline Site", prompt: "Note to the diver",
+                        footer: "The diver sees this note, and can fix the site and send it again.",
+                        button: "Decline", error: env.reviews.decisionError, busy: env.reviews.isDeciding) { note in
+                let declined = await env.reviews.decide(submission, approve: false, note: note)
+                if declined { dismiss() }
+                return declined
+            }
         }
         .onAppear { env.reviews.decisionError = nil }
     }
@@ -87,7 +113,7 @@ struct SiteReviewView: View {
     }
 
     private var others: [SiteForReview.Nearby] {
-        submission.nearby.filter { listed in !duplicates.contains { $0.id == listed.id } }
+        current.nearby.filter { listed in !duplicates.contains { $0.id == listed.id } }
     }
 
     private var nearby: some View {
@@ -131,7 +157,11 @@ struct SiteReviewView: View {
                 .confirmationDialog("Publish \(site.name)?", isPresented: $confirmingPublish, titleVisibility: .visible) {
                     Button("Publish") { Task { if await env.reviews.decide(submission, approve: true, leavingOut: excluded) { dismiss() } } }
                 } message: {
-                    Text("Every diver will be able to find it. You can't take it down from the app.")
+                    if env.reviews.draft(for: submission) != nil, !isOwn {
+                        Text("Every diver will be able to find it. You can't take it down from the app. The diver is told what you changed, and can accept or reject it.")
+                    } else {
+                        Text("Every diver will be able to find it. You can't take it down from the app.")
+                    }
                 }
         }
         .controlSize(.large)
@@ -185,49 +215,6 @@ private struct ReviewPinMap: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("Map of the pin, opens larger"))
-    }
-}
-
-/// Why a site isn't published. The diver reads the note, so it is required.
-private struct DeclineSiteSheet: View {
-    let submission: SiteForReview
-    let declined: () -> Void
-    @Environment(AppEnvironment.self) private var env
-    @Environment(\.dismiss) private var dismiss
-    @State private var note = ""
-
-    private var trimmed: String { note.trimmingCharacters(in: .whitespacesAndNewlines) }
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    TextField("Note to the diver", text: $note, axis: .vertical).lineLimit(3...8)
-                } footer: {
-                    Text("The diver sees this note, and can fix the site and send it again.")
-                }
-                if let error = env.reviews.decisionError {
-                    Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
-                }
-            }
-            .navigationTitle("Decline Site")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Decline") {
-                        Task {
-                            if await env.reviews.decide(submission, approve: false, note: trimmed) {
-                                dismiss()
-                                declined()
-                            }
-                        }
-                    }
-                    .disabled(trimmed.isEmpty || env.reviews.isDeciding)
-                }
-            }
-        }
-        .presentationDetents([.medium, .large])
     }
 }
 

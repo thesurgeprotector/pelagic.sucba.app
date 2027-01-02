@@ -72,6 +72,7 @@ struct ProfileView: View {
         }
         .task(id: env.dives.revision) { reload() }
         .task { await env.reviews.reload() }
+        .task { await env.siteEdits.reload() }
     }
 
     /// Submissions waiting for the team. Only reviewer accounts see it.
@@ -284,6 +285,8 @@ struct ProfileView: View {
         _ = env.dives.revision
         let sites = (try? env.dives.diverSites()) ?? []
         if sites.isEmpty { return String(localized: "Add your spots, and submit them to the public list") }
+        let edited = env.siteEdits.waiting.count
+        if edited > 0 { return String(localized: "\(sites.count) saved, \(edited) edited by the team") }
         let inReview = sites.filter { $0.submission?.status == .pending }.count
         return inReview == 0 ? String(localized: "\(sites.count) saved") : String(localized: "\(sites.count) saved, \(inReview) in review")
     }
