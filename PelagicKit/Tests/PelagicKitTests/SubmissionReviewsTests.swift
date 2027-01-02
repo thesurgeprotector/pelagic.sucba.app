@@ -22,9 +22,9 @@ actor StubReviewRemote: ReviewRemote {
         if let failure, !(failure is ReviewError) { throw failure }
         return waiting
     }
-    func decide(site: UUID, version: String, approve: Bool, note: String?) async throws {
+    func decide(site: UUID, version: String, approve: Bool, note: String?, leavingOut excluded: [UUID]) async throws {
         if let failure { throw failure }
-        decisions.append("site \(version) \(approve) \(note ?? "-")")
+        decisions.append("site \(version) \(approve) \(note ?? "-")" + excluded.map { " without \($0)" }.joined())
     }
     func decide(species: SpeciesForReview, accept: Bool) async throws {
         if let failure { throw failure }
@@ -48,6 +48,59 @@ struct SubmissionReviewsTests {
 
         await reviewer.accountChanged(nil)
         #expect(!reviewer.isReviewer && reviewer.queue.isEmpty)
+    }
+
+    @Test func aNewSiteAlertsOnce() async throws {
+        let suite = "reviews-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let remote = StubReviewRemote()
+        let reviews = SubmissionReviews(remote: remote, defaults: defaults)
+        #expect(reviews.newSites.isEmpty)
+        await reviews.accountChanged(account)
+        #expect(reviews.newSites == ReviewQueue.sample.sites)
+        reviews.markAlerted()
+        #expect(reviews.newSites.isEmpty && !reviews.queue.sites.isEmpty)
+
+        // Remembered after a relaunch, until it is sent again.
+        let relaunched = SubmissionReviews(remote: remote, defaults: defaults)
+        await relaunched.accountChanged(account)
+        #expect(relaunched.newSites.isEmpty)
+        var again = ReviewQueue.sample
+        again.sites[0].site.submission?.submittedAt += 60
+        await remote.setQueue(again)
+        await relaunched.reload()
+        #expect(relaunched.newSites.count == 1)
+
+        // Divers who aren't reviewers are never alerted.
+        let diver = SubmissionReviews(remote: StubReviewRemote(reviewer: false))
+        await diver.accountChanged(account)
+        #expect(diver.newSites.isEmpty)
+    }
+
+    @Test func possibleDuplicatesAreFlagged() throws {
+        var submission = try #require(ReviewQueue.sample.sites.first)
+        let pin = try #require(submission.site.location.coordinate)
+        submission.nearby = [
+            .init(id: UUID(), name: "Close Reef (placeholder)", meters: 300),
+            .init(id: UUID(), name: "Farther Reef (placeholder)", meters: 1_500),
+            .init(id: UUID(), name: submission.site.name.uppercased(), meters: 1_800),
+        ]
+        // Same name, about 11 km off: only the app's own list knows it.
+        let sameName = RegistrySite(id: UUID(), name: submission.site.name, countryCode: "PH", latitude: pin.latitude + 0.1, longitude: pin.longitude)
+        let found = submission.possibleDuplicates(in: DiveSiteRegistry(sites: [sameName]))
+        #expect(found.map(\.id) == [submission.nearby[0].id, submission.nearby[2].id, sameName.id])
+        #expect(found[2].meters > 11_000 && found[2].meters < 11_300)
+    }
+
+    @Test func mediaLeftOutIsSentWithTheDecision() async throws {
+        let remote = StubReviewRemote()
+        let reviews = SubmissionReviews(remote: remote)
+        await reviews.accountChanged(account)
+        let submission = try #require(reviews.queue.sites.first)
+        let out = submission.site.media[1].id
+        #expect(await reviews.decide(submission, approve: true, leavingOut: [out]))
+        #expect(await remote.decisions == ["site \(submission.version) true - without \(out)"])
     }
 
     @Test func publishingSendsTheVersionAndClearsTheRow() async throws {
@@ -114,7 +167,9 @@ struct SubmissionReviewsTests {
         let site = try #require(queue.sites.first)
         #expect(site.version == "2026-12-24T01:40:00.123456+00:00") // Every digit goes back.
         #expect(site.republishing && site.nearby.first?.meters == 556)
-        #expect(site.site.canSubmit && site.site.submission?.status == .pending)
+        // Sent before access and a description were required: still publishable.
+        #expect(site.site.canPublish && !site.site.canSubmit)
+        #expect(site.site.submission?.status == .pending)
         #expect(queue.species.first?.coordinate == Coordinate(latitude: 33.4, longitude: -118.4))
         #expect(queue.species.first?.startTime == SyncCoding.parse("2026-12-06T18:00:00Z"))
         #expect(queue.unreadable == 1 && queue.count == 3)

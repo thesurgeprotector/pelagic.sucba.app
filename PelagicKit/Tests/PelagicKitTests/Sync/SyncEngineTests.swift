@@ -236,6 +236,42 @@ struct SyncEngineTests {
         #expect(phone.diver.profile.name == "Renamed on the tablet")
     }
 
+    @Test func siteMediaGoesUpBeforeItsSite() async throws {
+        let remote = InMemorySyncRemote()
+        let dives = DiveStore.inMemory(seed: [SampleDives.morningReef])
+        let media = SiteMediaStore(directory: FileManager.default.temporaryDirectory.appending(path: "Media-\(UUID().uuidString)"))
+        let sync = SyncEngine(dives: dives, diver: .temporary(), photos: PhotoStore(directory: media.directory), siteMedia: media, stateURL: nil) { _ in remote }
+        sync.debounce = .seconds(3600)
+        sync.accountChanged(account, startSync: false)
+        var site = DiverSite.samples[1]
+        let (photo, video, missing) = (site.media[0], site.media[2], site.media[1])
+        for item in [photo, video] { try media.store(file: Data("file".utf8), thumbnail: Data("thumb".utf8), for: item) }
+        try dives.saveDiverSite(site)
+
+        // The files can't be sent: the site waits for them, dives don't.
+        await remote.setMissingBuckets([.siteMedia])
+        await sync.syncNow()
+        #expect(await remote.tables[.diverSites] == nil)
+        #expect(await remote.tables[.dives]?.count == 1)
+        guard case .failed = sync.status else { Issue.record("Expected a failed status"); return }
+
+        await remote.setMissingBuckets([])
+        await sync.syncNow()
+        #expect(sync.status == .idle)
+        #expect(await remote.tables[.diverSites]?.count == 1)
+        // A file that isn't on this device doesn't hold the site back.
+        let sent = Set([photo, video].flatMap { ["site-media/" + $0.path(site: site.id), "site-media/" + $0.thumbnailPath(site: site.id)] })
+        #expect(await Set(remote.files.keys) == sent)
+        #expect(!sent.contains("site-media/" + missing.path(site: site.id)))
+
+        // Taken off the site: taken off the server.
+        site.media.removeAll { $0.id == video.id }
+        try dives.saveDiverSite(site)
+        await sync.syncNow()
+        #expect(await remote.files.count == 2)
+        #expect(await remote.files["site-media/" + photo.path(site: site.id)] != nil)
+    }
+
     @Test func photoFilesTravelWithTheDive() async throws {
         let remote = InMemorySyncRemote()
         let phone = device(remote)

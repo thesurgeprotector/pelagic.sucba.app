@@ -9,6 +9,12 @@ public struct SiteForReview: Sendable, Equatable, Identifiable, Hashable {
         public var name: String
         public var meters: Double
 
+        /// So close, or so alike in name, that it is probably the same site:
+        /// the rule the diver's own warning uses (`possibleDuplicates`).
+        public func isProbably(_ site: DiverSite) -> Bool {
+            meters <= 500 || (!DiveSites.key(name).isEmpty && DiveSites.key(name) == DiveSites.key(site.name))
+        }
+
         public init(id: UUID, name: String, meters: Double) {
             self.id = id
             self.name = name
@@ -25,6 +31,18 @@ public struct SiteForReview: Sendable, Equatable, Identifiable, Hashable {
     public var nearby: [Nearby]
 
     public var id: UUID { site.id }
+
+    /// Listed sites this is probably a second copy of, nearest first: the
+    /// server's nearby ones, and the same name farther off in the app's list.
+    /// The diver saw the same warning before sending it.
+    public func possibleDuplicates(in registry: DiveSiteRegistry) -> [Nearby] {
+        var found = nearby.filter { $0.isProbably(site) }
+        guard let pin = site.location.coordinate else { return found }
+        for listed in site.possibleDuplicates(in: registry) where listed.id != site.id && !found.contains(where: { $0.id == listed.id }) {
+            found.append(Nearby(id: listed.id, name: listed.name, meters: DiveSites.distanceMeters(pin, listed.coordinate).rounded()))
+        }
+        return found.sorted { $0.meters < $1.meters }
+    }
 
     public init(site: DiverSite, version: String, republishing: Bool = false, nearby: [Nearby] = []) {
         self.site = site
@@ -140,7 +158,7 @@ public enum ReviewError: Error, Equatable, Sendable {
 public protocol ReviewRemote: Sendable {
     func isReviewer() async throws -> Bool
     func queue() async throws -> ReviewQueue
-    func decide(site: UUID, version: String, approve: Bool, note: String?) async throws
+    func decide(site: UUID, version: String, approve: Bool, note: String?, leavingOut excluded: [UUID]) async throws
     func decide(species: SpeciesForReview, accept: Bool) async throws
 }
 
@@ -169,17 +187,49 @@ public final class SubmissionReviews {
 
     private let remote: (any ReviewRemote)?
     private var account: Account?
+    private let defaults: UserDefaults?
+    /// Site submissions the reviewer has been alerted to, on this device.
+    private var alerted: Set<String>
+    private static let alertedKey = "reviews.alertedSites"
 
-    public init(remote: (any ReviewRemote)?) {
+    /// - Parameter defaults: remembers which submissions were alerted; nil
+    ///   keeps it in memory.
+    public init(remote: (any ReviewRemote)?, defaults: UserDefaults? = nil) {
         self.remote = remote
+        self.defaults = defaults
+        alerted = Set(defaults?.stringArray(forKey: Self.alertedKey) ?? [])
     }
 
     /// A fixed state, for previews.
     public init(previewQueue: ReviewQueue, state: State = .loaded) {
         self.remote = nil
+        self.defaults = nil
+        self.alerted = []
         self.isReviewer = true
         self.queue = previewQueue
         self.state = state
+    }
+
+    // MARK: Alert
+
+    /// Submitted sites the reviewer hasn't been alerted to yet, oldest first
+    /// (Serge, 2026-12-31). A site that is sent again counts as new.
+    public var newSites: [SiteForReview] {
+        isReviewer ? queue.sites.filter { !alerted.contains(Self.alertKey($0)) } : []
+    }
+
+    /// The reviewer saw or closed the alert, or opened the queue.
+    public func markAlerted() {
+        // Only what is still waiting is worth remembering, once that is known.
+        let waiting = Set(queue.sites.map(Self.alertKey))
+        let seen = state == .loaded ? waiting : alerted.union(waiting)
+        guard seen != alerted else { return }
+        alerted = seen
+        defaults?.set(seen.sorted(), forKey: Self.alertedKey)
+    }
+
+    private static func alertKey(_ submission: SiteForReview) -> String {
+        "\(submission.id.uuidString) \(submission.site.submission.map { SyncCoding.format($0.submittedAt) } ?? "")"
     }
 
     /// Follows sign-in: asks whether this account reviews, and loads the queue.
@@ -211,10 +261,11 @@ public final class SubmissionReviews {
     }
 
     /// Publishes a site, or declines it with a note its diver sees.
+    /// - Parameter excluded: photos and videos to leave off the public page.
     /// - Returns: whether the decision was saved.
     @discardableResult
-    public func decide(_ submission: SiteForReview, approve: Bool, note: String? = nil) async -> Bool {
-        let done = await send { try await $0.decide(site: submission.id, version: submission.version, approve: approve, note: note) }
+    public func decide(_ submission: SiteForReview, approve: Bool, note: String? = nil, leavingOut excluded: Set<UUID> = []) async -> Bool {
+        let done = await send { try await $0.decide(site: submission.id, version: submission.version, approve: approve, note: note, leavingOut: excluded.sorted { $0.uuidString < $1.uuidString }) }
         if done {
             queue.sites.removeAll { $0.id == submission.id }
             if approve { onPublished?() }
@@ -263,7 +314,7 @@ public extension ReviewQueue {
     /// Placeholder submissions for previews. Not real sites or species.
     static let sample = ReviewQueue(
         sites: DiverSite.samples.filter { $0.submission?.status == .pending }.map {
-            SiteForReview(site: $0, version: "1", nearby: [.init(id: DiverSite.samples[2].id, name: "Sample Pinnacle (placeholder)", meters: 640)])
+            SiteForReview(site: $0, version: "1", nearby: [.init(id: DiverSite.samples[2].id, name: "Sample Pinnacle (placeholder)", meters: 320)])
         },
         species: [
             SpeciesForReview(diveID: UUID(uuidString: "5A3E0000-0000-4000-8000-0000000000D1")!, sightingID: UUID(uuidString: "5A3E0000-0000-4000-8000-0000000000E1")!,

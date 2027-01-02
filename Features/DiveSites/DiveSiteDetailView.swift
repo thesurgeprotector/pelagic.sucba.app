@@ -127,7 +127,9 @@ struct DiveSiteDetailView: View {
             }
             .frame(height: 220)
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-            if let photos = SitePhotoSource(site: site) {
+            if !site.media.isEmpty {
+                SiteMediaStrip(media: site.media, siteID: site.id)
+            } else if let photos = SitePhotoSource(site: site) {
                 SitePhotoCarousel(site: site, source: photos)
             }
             Text(site.name).font(.largeTitle.bold())
@@ -152,6 +154,13 @@ struct DiveSiteDetailView: View {
     }
 
     private var headerRegion: MKCoordinateRegion {
+        if site.pin.isExact, let bounds = site.outlineBounds {
+            // The exact pin is drawn at the centre, so the map centres on it.
+            let north = max(bounds.northEast.latitude - site.latitude, site.latitude - bounds.southWest.latitude)
+            let east = max(bounds.northEast.longitude - site.longitude, site.longitude - bounds.southWest.longitude)
+            return MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: site.latitude, longitude: site.longitude),
+                                      span: MKCoordinateSpan(latitudeDelta: max(north * 2.6, 0.01), longitudeDelta: max(east * 2.6, 0.01)))
+        }
         if let bounds = site.outlineBounds {
             let center = CLLocationCoordinate2D(latitude: (bounds.southWest.latitude + bounds.northEast.latitude) / 2,
                                                 longitude: (bounds.southWest.longitude + bounds.northEast.longitude) / 2)

@@ -34,17 +34,18 @@ CATEGORIES = [
     ('sharks', 'Sharks', 'fish.fill', ['Selachii']),
     ('rays', 'Rays & Skates', 'water.waves', ['Batoidea']),
     ('fish', 'Fish', 'fish', ['Actinopterygii']),
-    ('eels', 'Eels', 'scribble.variable', ['Anguilliformes']),
-    ('cephalopods', 'Octopus, Squid & Cuttlefish', 'tornado', ['Cephalopoda']),
-    ('nudibranchs', 'Nudibranchs & Sea Slugs', 'ladybug.fill', ['Nudibranchia', 'Heterobranchia']),
-    ('crustaceans', 'Crabs, Lobsters & Shrimp', 'ant.fill', ['Decapoda']),
-    ('echinoderms', 'Sea Stars, Urchins & Cucumbers', 'star.fill', ['Echinodermata']),
-    ('corals', 'Corals & Anemones', 'sparkles', ['Anthozoa']),
-    ('jellies', 'Jellyfish', 'drop.fill', ['Medusozoa']),
-    ('sponges', 'Sponges', 'circle.hexagongrid.fill', ['Porifera']),
+    ('eels', 'Eels', 'SpeciesEel', ['Anguilliformes']),
+    ('cephalopods', 'Octopus, Squid & Cuttlefish', 'SpeciesOctopus', ['Cephalopoda']),
+    ('nudibranchs', 'Nudibranchs & Sea Slugs', 'SpeciesNudibranch', ['Nudibranchia', 'Heterobranchia']),
+    ('mollusks', 'Mollusks', 'SpeciesShell', ['Gastropoda', 'Bivalvia', 'Polyplacophora']),
+    ('crustaceans', 'Crabs, Lobsters & Shrimp', 'SpeciesCrab', ['Decapoda']),
+    ('echinoderms', 'Sea Stars, Urchins & Cucumbers', 'SpeciesStar', ['Echinodermata']),
+    ('corals', 'Corals & Anemones', 'SpeciesCoral', ['Anthozoa']),
+    ('jellies', 'Jellyfish', 'SpeciesJellyfish', ['Medusozoa']),
+    ('sponges', 'Sponges', 'SpeciesSponge', ['Porifera']),
     ('turtles', 'Sea Turtles', 'tortoise.fill', ['Chelonioidea']),
     ('mammals', 'Marine Mammals', 'pawprint.fill', ['Cetacea', 'Pinnipedia', 'Sirenia']),
-    ('algae', 'Kelp, Seaweed & Seagrass', 'leaf.fill', ['Phaeophyceae', 'Rhodophyta', 'Chlorophyta', 'Zosteraceae']),
+    ('algae', 'Kelp, Seaweed & Seagrass', 'SpeciesKelp', ['Phaeophyceae', 'Rhodophyta', 'Chlorophyta', 'Zosteraceae']),
     ('other', 'Other', 'questionmark.circle', []),
 ]
 LICENSES = {
@@ -149,6 +150,12 @@ def load_pulls():
             pulls[f[:-5]] = json.load(open(os.path.join(SITE_REPORTS, f)))
     return pulls
 
+# Species id -> its category, set in main(). A pull can report species
+# that belong to another group (the fish pull covers every ray-finned fish,
+# eels included): each row goes under its species' own category, and the
+# species' own pull wins when both report it.
+CATEGORY_OF = {}
+
 def reports_at(pulls, by_name, lat, lon):
     """Category -> report rows for the pulled place at lat, lon."""
     key = f"{round(lat, 3)},{round(lon, 3)}"
@@ -156,13 +163,14 @@ def reports_at(pulls, by_name, lat, lon):
     for cat, pull in pulls.items():
         r = pull.get(key)
         if not r: continue
-        rows = []
         for n in sorted(set(r.get('i', {})) | set(r.get('o', {}))):
             conf, unconf = r.get('i', {}).get(n, [[0] * 12, [0] * 12])
             survey = r.get('o', {}).get(n, [0] * 12)
             if sum(conf) + sum(unconf) + sum(survey) == 0 or n not in by_name: continue
-            rows.append({'species': by_name[n], 'sightings': conf, 'unconfirmed': unconf, 'survey': survey})
-        if rows: cats[cat] = rows
+            own = CATEGORY_OF.get(by_name[n], cat)
+            if own != cat and n in pulls.get(own, {}).get(key, {}).get('i', {}) | pulls.get(own, {}).get(key, {}).get('o', {}):
+                continue
+            cats.setdefault(own, []).append({'species': by_name[n], 'sightings': conf, 'unconfirmed': unconf, 'survey': survey})
     return cats
 
 def site_areas(by_name):
@@ -203,7 +211,13 @@ def main():
             'photos': photos, 'needsPhoto': s['needsPhoto'], 'range': ranges(s['grid'], LAND),
         })
         print(sid, s['commonName'], {k: len(v) for k, v in species[-1]['range'].items()})
+        # Every species needs a range on land-clipped water; one whose
+        # reports all fall inland (freshwater) has none, so it is left out.
+        if not any(species[-1]['range'].values()):
+            print('skip, no sea range:', s['scientificName'])
+            species.pop()
     by_name = {s['scientificName']: s['id'] for s in species}
+    CATEGORY_OF.update({s['id']: s['category'] for s in species})
     areas = []
     for a in src['areas']:
         cats = {}
@@ -220,9 +234,47 @@ def main():
     db = {'version': 1, 'pulled': src['pulled'],
           'categories': [{'id': i, 'name': n, 'systemImage': img, 'taxa': t} for i, n, img, t in CATEGORIES],
           'species': species, 'areas': areas}
+    write_split(db)
+
+
+# GitHub refuses files over 100 MB, so the species go in parts of at most
+# PART_BYTES each: Species-<category>.json, or Species-<category>-<n>.json
+# when one category is bigger. Species.json lists them in load order.
+PART_BYTES = 40_000_000
+
+
+def write_split(db):
+    folder = os.path.dirname(OUT)
+    for name in os.listdir(folder):
+        if name.startswith('Species-') and name.endswith('.json'):
+            os.remove(os.path.join(folder, name))
+    parts, chunks = [], {}
+    for s in db['species']:
+        chunks.setdefault(s['category'], []).append(s)
+    for cat in [c[0] for c in CATEGORIES] + sorted(set(chunks) - {c[0] for c in CATEGORIES}):
+        rows = chunks.get(cat, [])
+        groups, size = [[]], 0
+        for s in rows:
+            n = len(json.dumps(s, ensure_ascii=False, separators=(',', ':')).encode())
+            if groups[-1] and size + n > PART_BYTES:
+                groups.append([]); size = 0
+            groups[-1].append(s); size += n
+        for i, group in enumerate(g for g in groups if g):
+            name = f'Species-{cat}' if len(groups) == 1 else f'Species-{cat}-{i + 1}'
+            path = os.path.join(folder, name + '.json')
+            with open(path, 'w') as f:
+                json.dump({'species': group}, f, ensure_ascii=False, separators=(',', ':'))
+            parts.append(name)
+            print('wrote', path, os.path.getsize(path), 'bytes')
+    main_db = dict(db, species=[], parts=parts)
     with open(OUT, 'w') as f:
-        json.dump(db, f, ensure_ascii=False, separators=(',', ':'))
+        json.dump(main_db, f, ensure_ascii=False, separators=(',', ':'))
     print('wrote', OUT, os.path.getsize(OUT), 'bytes')
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:] == ['--split']:
+        db = json.load(open(OUT))
+        assert db['species'], 'Species.json is already split'
+        write_split(db)
+    else:
+        main()

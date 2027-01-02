@@ -37,6 +37,52 @@ struct LikelySpeciesTests {
         if before.count == LikelySpecies.limit { #expect(after.count == LikelySpecies.limit) }
     }
 
+    @Test func addingSeveralKeepsTheListFull() throws {
+        // Each species added leaves and a new one fills the last slot, over
+        // and over (Serge, 2026-12-30).
+        var dive = Self.catalinaDive()
+        var shown = Set<String>()
+        for _ in 0..<4 {
+            let list = LikelySpecies.list(for: dive, otherDives: [], database: db)
+            #expect(list.count == LikelySpecies.limit)
+            let first = try #require(list.first)
+            shown.insert(first.id)
+            dive = LikelySpecies.toggling(first.profile, on: dive)
+            #expect(!LikelySpecies.list(for: dive, otherDives: [], database: db).contains { shown.contains($0.id) })
+        }
+    }
+
+    @Test func aTypedNameLeavesTheListToo() throws {
+        // A sighting typed by name, with no link, still counts as on the dive.
+        var dive = Self.catalinaDive()
+        let first = try #require(LikelySpecies.list(for: dive, otherDives: [], database: db).first)
+        dive.species = [SpeciesSighting(name: first.profile.commonName.uppercased())]
+        #expect(!LikelySpecies.list(for: dive, otherDives: [], database: db).contains { $0.id == first.id })
+    }
+
+    @Test func onlyThatDiveDropsIt() throws {
+        var dive = Self.catalinaDive()
+        let first = try #require(LikelySpecies.list(for: dive, otherDives: [], database: db).first)
+        dive = LikelySpecies.toggling(first.profile, on: dive)
+        // Another dive at the same place still suggests it.
+        var other = Self.catalinaDive()
+        other.id = UUID()
+        #expect(LikelySpecies.list(for: other, otherDives: [dive], database: db).contains { $0.id == first.id })
+    }
+
+    @Test func groupListSkipsLoggedSpecies() throws {
+        // The top 5 in a group (the Sharks, Fish… lists) leave out what's
+        // already on the dive and the next ones move up.
+        let area = try #require(db.areas.first { $0.id == "catalina-island-ca" })
+        let before = SpeciesSiteList.make(area: area, category: "fish", month: 12, database: db)
+        let first = try #require(before.entries.first)
+        let after = SpeciesSiteList.make(area: area, category: "fish", month: 12, database: db, excluding: [first.id])
+        #expect(!after.entries.contains { $0.id == first.id })
+        #expect(after.entries.count == before.entries.count)
+        #expect(Array(after.entries.prefix(before.entries.count - 1)).map(\.id) == Array(before.entries.dropFirst()).map(\.id))
+        #expect(after.step == before.step)
+    }
+
     @Test func noPlaceNoList() {
         #expect(LikelySpecies.list(for: DiveLog(startTime: .now), otherDives: [], database: db).isEmpty)
     }

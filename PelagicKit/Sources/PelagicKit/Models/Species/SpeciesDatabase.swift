@@ -416,13 +416,23 @@ public struct SpeciesDatabase: Codable, Sendable, Equatable {
     public var categories: [SpeciesCategory]
     public var species: [SpeciesProfile]
     public var areas: [SpeciesArea]
+    /// The bundled file keeps its species in separate files, listed here in
+    /// load order (Species-<category>.json, so no file passes GitHub's
+    /// 100 MB limit). Nil once loaded or when the species are inline.
+    public var parts: [String]?
 
-    public init(version: Int = 1, pulled: String = "", categories: [SpeciesCategory] = [], species: [SpeciesProfile] = [], areas: [SpeciesArea] = []) {
+    public init(version: Int = 1, pulled: String = "", categories: [SpeciesCategory] = [], species: [SpeciesProfile] = [], areas: [SpeciesArea] = [], parts: [String]? = nil) {
         self.version = version
         self.pulled = pulled
         self.categories = categories
         self.species = species
         self.areas = areas
+        self.parts = parts
+    }
+
+    /// One species file: `{"species": [...]}`.
+    struct Part: Codable {
+        var species: [SpeciesProfile]
     }
 
     public enum LoadError: Error { case missing, unreadable }
@@ -432,9 +442,22 @@ public struct SpeciesDatabase: Codable, Sendable, Equatable {
     }
 
     public static func loadBundled() throws -> SpeciesDatabase {
-        guard let url = Bundle.module.url(forResource: "Species", withExtension: "json") else { throw LoadError.missing }
-        guard let data = try? Data(contentsOf: url) else { throw LoadError.unreadable }
-        return try decode(data)
+        try load { name in
+            guard let url = Bundle.module.url(forResource: name, withExtension: "json") else { throw LoadError.missing }
+            guard let data = try? Data(contentsOf: url) else { throw LoadError.unreadable }
+            return data
+        }
+    }
+
+    /// Reads Species.json and then each species file it lists, through
+    /// `read` (a file name without ".json" to its bytes).
+    public static func load(_ read: (String) throws -> Data) throws -> SpeciesDatabase {
+        var db = try decode(read("Species"))
+        for name in db.parts ?? [] {
+            db.species += try JSONDecoder().decode(Part.self, from: read(name)).species
+        }
+        db.parts = nil
+        return db
     }
 
     /// The bundled database, loaded once. Empty if the file can't be read.
@@ -465,22 +488,40 @@ public struct SpeciesDatabase: Codable, Sendable, Equatable {
     }
 
     /// Species whose common, other or scientific name starts with `text`
-    /// (any word), optionally in one category. Common-name matches first,
-    /// then alphabetical.
+    /// (any word), optionally in one category. Common names first: an exact
+    /// name, then names whose last word is a one-word `text` (so "manatee"
+    /// lists West Indian manatee before Manatee grass, and "kelp" lists
+    /// kelps before kelp crabs), then names that start with `text`, then
+    /// those where a later word does. Then other names, then scientific
+    /// names; alphabetical within each.
     public func findSpecies(_ text: String, category: String? = nil, limit: Int = 25) -> [SpeciesProfile] {
         let query = DiveMediaMatching.fold(text)
         guard !query.isEmpty else { return [] }
         let pool = species.filter { category == nil || $0.category == category }
         let ranked = pool.compactMap { profile -> (SpeciesProfile, Int)? in
-            if DiveMediaMatching.matches(DiveMediaMatching.fold(profile.commonName), query) { return (profile, 0) }
-            if profile.otherNames.contains(where: { DiveMediaMatching.matches(DiveMediaMatching.fold($0), query) }) { return (profile, 1) }
-            if DiveMediaMatching.matches(DiveMediaMatching.fold(profile.scientificName), query) { return (profile, 2) }
+            // A species with no English name shows its Latin one as its
+            // common name; it ranks with the Latin matches.
+            if profile.commonName != profile.scientificName {
+                let name = DiveMediaMatching.fold(profile.commonName)
+                if let rank = DiveMediaMatching.matchRank(name, query) {
+                    let nameWords = Self.searchWords(name), queryWords = Self.searchWords(query)
+                    if nameWords == queryWords { return (profile, -2) }
+                    if queryWords.count == 1, nameWords.last == queryWords[0] { return (profile, -1) }
+                    return (profile, rank)
+                }
+            }
+            if profile.otherNames.contains(where: { DiveMediaMatching.matches(DiveMediaMatching.fold($0), query) }) { return (profile, 2) }
+            if DiveMediaMatching.matches(DiveMediaMatching.fold(profile.scientificName), query) { return (profile, 3) }
             return nil
         }
         return ranked
             .sorted { a, b in a.1 != b.1 ? a.1 < b.1 : a.0.commonName.localizedStandardCompare(b.0.commonName) == .orderedAscending }
             .prefix(limit)
             .map(\.0)
+    }
+
+    private static func searchWords(_ text: String) -> [Substring] {
+        text.split(whereSeparator: { $0 == " " || $0 == "-" })
     }
 
     /// The area a dive location falls in: within the area's radius of its

@@ -85,7 +85,10 @@ struct MyDiveSitesView: View {
     private func delete(at offsets: IndexSet) {
         guard let sites else { return }
         do {
-            for index in offsets { try env.dives.deleteDiverSite(id: sites[index].id) }
+            for index in offsets {
+                try env.dives.deleteDiverSite(id: sites[index].id)
+                sites[index].media.forEach(env.siteMedia.store.delete)
+            }
         } catch {
             loadError = error.localizedDescription
         }

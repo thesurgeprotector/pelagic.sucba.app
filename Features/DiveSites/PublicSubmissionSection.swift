@@ -92,9 +92,9 @@ struct PublicSubmissionSection: View {
 
     private var footer: String {
         if site.submission == nil {
-            String(localized: "Off: only you see this site. On: the \(Brand.appName) team reviews it, then adds it to the public list with your name or as \(SiteCredit.article(before: Brand.appName)) \(Brand.appName) user, as you choose.")
+            String(localized: "Off: only you see this site. On: the \(Brand.appName) team reviews it, then adds it to the public list with your name or as \(SiteCredit.article(before: Brand.appName)) \(Brand.appName) user, as you choose. You'll need a pin, the state or area, the kind of dive, how to get there and a short description.")
         } else {
-            String(localized: "Your pin, place, kind of dive and details are sent. Your dives are not.")
+            String(localized: "Your pin, place, kind of dive, details, photos and videos are sent. Your dives are not.")
         }
     }
 

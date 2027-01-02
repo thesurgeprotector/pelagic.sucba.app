@@ -88,12 +88,16 @@ public struct SiteSubmission: Codable, Sendable, Equatable, Hashable {
     public var credit: SiteCredit
     /// When the diver sent it (or last resubmitted it).
     public var submittedAt: Date
+    /// When the diver confirmed that they own the site's photos and videos
+    /// and that the app may show them. Nil: not confirmed.
+    public var mediaPermissionAt: Date?
     /// Nil until the team has looked at it.
     public var review: SiteReview?
 
-    public init(credit: SiteCredit, submittedAt: Date = .now, review: SiteReview? = nil) {
+    public init(credit: SiteCredit, submittedAt: Date = .now, mediaPermissionAt: Date? = nil, review: SiteReview? = nil) {
         self.credit = credit
         self.submittedAt = submittedAt
+        self.mediaPermissionAt = mediaPermissionAt
         self.review = review
     }
 
@@ -114,16 +118,19 @@ public struct DiverSite: Codable, Sendable, Equatable, Identifiable {
     public var location: DiveLocation
     public var types: [SiteType]
     public var details: SiteDetails
+    /// Photos and videos to show on the public page.
+    public var media: [SiteMedia]
     public var createdAt: Date
     /// Nil: private. Set: sent to the team for the public list.
     public var submission: SiteSubmission?
 
-    public init(id: UUID = UUID(), name: String = "", location: DiveLocation = DiveLocation(), types: [SiteType] = [], details: SiteDetails = SiteDetails(), createdAt: Date = .now, submission: SiteSubmission? = nil) {
+    public init(id: UUID = UUID(), name: String = "", location: DiveLocation = DiveLocation(), types: [SiteType] = [], details: SiteDetails = SiteDetails(), media: [SiteMedia] = [], createdAt: Date = .now, submission: SiteSubmission? = nil) {
         self.id = id
         self.name = name
         self.location = location
         self.types = types
         self.details = details
+        self.media = media
         self.createdAt = createdAt
         self.submission = submission
     }
@@ -158,24 +165,39 @@ public struct DiverSite: Codable, Sendable, Equatable, Identifiable {
             id: id, name: name, area: location.region, state: location.stateOrRegion ?? "", countryCode: country.uppercased(),
             latitude: pin.latitude, longitude: pin.longitude, types: types,
             sources: [PinSource.diverPrefix + String(SyncCoding.format(date).prefix(10))],
-            details: details, credit: submission?.credit ?? .anonymous
+            details: details, credit: submission?.credit ?? .anonymous, media: media
         )
     }
 
     // MARK: Submitting
 
-    /// What stops a submission from being sent. The team needs a name, an
-    /// exact pin and a country to publish a site.
+    /// Shortest description a submission may have, in characters.
+    public static let minDescriptionLength = 10
+
+    /// What stops a submission from being sent (Serge, 2026-12-31): a name,
+    /// a pin that gives a country and a place, the kind of dive, how to get
+    /// there, a short description, and the owner's permission for any photos
+    /// and videos. Depth, level, hazards and the rest are optional.
     public enum Problem: String, Sendable, Equatable, CaseIterable {
         case missingName
         case missingPin
         case missingCountry
+        case missingPlace
+        case missingType
+        case missingAccess
+        case shortDescription
+        case missingMediaPermission
 
         public var message: String {
             switch self {
             case .missingName: String(localized: "Give the site a name.")
             case .missingPin: String(localized: "Drop a pin on the spot you dive.")
             case .missingCountry: String(localized: "Choose the country.")
+            case .missingPlace: String(localized: "Add the state or the area, such as the island or bay.")
+            case .missingType: String(localized: "Choose at least one kind of dive.")
+            case .missingAccess: String(localized: "Choose how divers get there. You can pick more than one.")
+            case .shortDescription: String(localized: "Describe the site in at least \(DiverSite.minDescriptionLength) characters.")
+            case .missingMediaPermission: String(localized: "Confirm that the photos and videos are yours, or remove them.")
             }
         }
     }
@@ -185,10 +207,26 @@ public struct DiverSite: Codable, Sendable, Equatable, Identifiable {
         if name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { problems.append(.missingName) }
         if location.coordinate == nil { problems.append(.missingPin) }
         if (location.resolvedCountry()?.code ?? location.countryCode).map({ $0.count == 2 }) != true { problems.append(.missingCountry) }
+        if [location.region, location.city ?? "", location.stateOrRegion ?? ""].allSatisfy({ $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
+            problems.append(.missingPlace)
+        }
+        if types.isEmpty { problems.append(.missingType) }
+        if details.access.isEmpty { problems.append(.missingAccess) }
+        if (details.summary ?? "").trimmingCharacters(in: .whitespacesAndNewlines).count < Self.minDescriptionLength { problems.append(.shortDescription) }
+        if !media.isEmpty, submission?.mediaPermissionAt == nil { problems.append(.missingMediaPermission) }
         return problems
     }
 
     public var canSubmit: Bool { submissionProblems.isEmpty }
+
+    /// Whether the server can publish it: a name, a pin and a country. The
+    /// team may publish a site sent before the other fields were required.
+    public var canPublish: Bool { Set(submissionProblems).isDisjoint(with: [.missingName, .missingPin, .missingCountry]) }
+
+    /// The diver ticks or unticks "I own these photos and videos".
+    public mutating func setMediaPermission(_ given: Bool, at date: Date = .now) {
+        submission?.mediaPermissionAt = given ? date : nil
+    }
 
     /// Turns the public toggle on or off. Turning it on sends a new
     /// submission; off withdraws one the team has not published. A
@@ -213,7 +251,7 @@ public struct DiverSite: Codable, Sendable, Equatable, Identifiable {
     /// Sends a rejected site again after edits.
     public mutating func resubmit(at date: Date = .now) {
         guard let current = submission, current.status == .rejected else { return }
-        submission = SiteSubmission(credit: current.credit, submittedAt: date)
+        submission = SiteSubmission(credit: current.credit, submittedAt: date, mediaPermissionAt: current.mediaPermissionAt)
     }
 
     /// Public sites close to this one, so the diver can see if it is already
@@ -237,7 +275,7 @@ public struct DiverSite: Codable, Sendable, Equatable, Identifiable {
 
     // MARK: Coding
 
-    private enum CodingKeys: String, CodingKey { case id, name, location, types, details, createdAt, submission }
+    private enum CodingKeys: String, CodingKey { case id, name, location, types, details, media, createdAt, submission }
 
     /// Missing keys read as empty, so rows from newer or older apps decode.
     public init(from decoder: any Decoder) throws {
@@ -248,6 +286,7 @@ public struct DiverSite: Codable, Sendable, Equatable, Identifiable {
         // Unknown types from a newer app are dropped, not fatal.
         types = (try c.decodeIfPresent([String].self, forKey: .types) ?? []).compactMap(SiteType.init(rawValue:))
         details = try c.decodeIfPresent(SiteDetails.self, forKey: .details) ?? SiteDetails()
+        media = try c.decodeMedia(forKey: .media)
         createdAt = try c.decodeIfPresent(Date.self, forKey: .createdAt) ?? .distantPast
         submission = try c.decodeIfPresent(SiteSubmission.self, forKey: .submission)
     }
@@ -289,7 +328,7 @@ public extension DiverSite {
     /// Placeholder sites for previews and tests, one in each state. Not real sites.
     static let samples: [DiverSite] = {
         let base = Date(timeIntervalSince1970: 1_796_000_000)
-        func site(_ number: Int, _ name: String, _ lat: Double, _ lon: Double, submission: SiteSubmission?) -> DiverSite {
+        func site(_ number: Int, _ name: String, _ lat: Double, _ lon: Double, media: [SiteMedia] = [], submission: SiteSubmission?) -> DiverSite {
             let id = UUID(uuidString: "5A3E0000-0000-4000-8000-00000000000\(number)")!
             var site = DiverSite(
                 id: id,
@@ -297,15 +336,20 @@ public extension DiverSite {
                 location: DiveLocation(siteName: name, siteID: id, coordinate: Coordinate(latitude: lat, longitude: lon), country: "Philippines", stateOrRegion: "Bohol", region: "Sample Island (placeholder)", countryCode: "PH"),
                 types: [.reef, .wall],
                 details: SiteDetails(summary: "Placeholder description of a sample site.", access: [.boat], level: .openWater, depthMinMeters: 5, depthMaxMeters: 28),
+                media: media,
                 createdAt: base.addingTimeInterval(Double(number) * 86_400),
                 submission: submission
             )
             site.location.siteName = name
             return site
         }
+        let media = [SiteMedia.Kind.photo, .photo, .video].enumerated().map { index, kind in
+            SiteMedia(id: UUID(uuidString: "5A3E0000-0000-4000-8000-0000000000F\(index)")!, kind: kind, pixelWidth: 640, pixelHeight: 480,
+                      durationSeconds: kind == .video ? 24 : nil, addedAt: base)
+        }
         return [
             site(1, "House Reef (placeholder)", 9.51, 123.26, submission: nil),
-            site(2, "Sample Wall (placeholder)", 9.50, 123.25, submission: SiteSubmission(credit: .name("Sample Diver"), submittedAt: base)),
+            site(2, "Sample Wall (placeholder)", 9.50, 123.25, media: media, submission: SiteSubmission(credit: .name("Sample Diver"), submittedAt: base, mediaPermissionAt: base)),
             site(3, "Sample Pinnacle (placeholder)", 9.52, 123.27, submission: SiteSubmission(credit: .anonymous, submittedAt: base, review: SiteReview(status: .approved, reviewedAt: base.addingTimeInterval(86_400), publishedSiteID: UUID(uuidString: "5A3E0000-0000-4000-8000-000000000003")))),
             site(4, "Sample Bommie (placeholder)", 9.53, 123.28, submission: SiteSubmission(credit: .anonymous, submittedAt: base, review: SiteReview(status: .rejected, note: "Placeholder note: please move the pin onto the reef.", reviewedAt: base.addingTimeInterval(86_400)))),
         ]
