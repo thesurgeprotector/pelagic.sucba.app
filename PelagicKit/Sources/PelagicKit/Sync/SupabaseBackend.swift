@@ -37,6 +37,9 @@ public final class SupabaseBackend: Sendable {
 
     /// Divers' published sites.
     public var communitySites: some CommunitySitesRemote { SupabaseCommunitySites(client: client) }
+
+    /// Photos and videos on site pages and submissions.
+    public var siteMedia: some SiteMediaRemote { SupabaseSiteMedia(client: client) }
 }
 
 /// `ReviewRemote` over the functions in
@@ -50,6 +53,8 @@ struct SupabaseReviewRemote: ReviewRemote {
         /// Sent as null when there is none: the function has no default.
         var note: AnyJSON
         var seen_version: String
+        /// Left out when empty.
+        var excluded_media: [UUID]?
     }
 
     private struct SpeciesDecision: Encodable {
@@ -71,8 +76,9 @@ struct SupabaseReviewRemote: ReviewRemote {
         }
     }
 
-    func decide(site: UUID, version: String, approve: Bool, note: String?) async throws {
-        let decision = SiteDecision(submission_id: site, approve: approve, note: note.map(AnyJSON.string) ?? .null, seen_version: version)
+    func decide(site: UUID, version: String, approve: Bool, note: String?, leavingOut excluded: [UUID]) async throws {
+        let decision = SiteDecision(submission_id: site, approve: approve, note: note.map(AnyJSON.string) ?? .null, seen_version: version,
+                                    excluded_media: excluded.isEmpty ? nil : excluded)
         try await mapped { _ = try await client.rpc("decide_site_submission", params: decision).execute() }
     }
 
@@ -109,11 +115,25 @@ struct SupabaseCommunitySites: CommunitySitesRemote {
 
     func page(offset: Int, limit: Int) async throws -> Data {
         try await client.from("community_sites")
-            .select("id,name,area,state,country_code,latitude,longitude,pin,types,sources,details,credit")
+            // Everything, so a server without the newest column still answers.
+            .select()
             .order("id")
             .range(from: offset, to: offset + limit - 1)
             .execute()
             .data
+    }
+}
+
+/// `SiteMediaRemote` over Storage, readable signed out for public sites.
+struct SupabaseSiteMedia: SiteMediaRemote {
+    let client: SupabaseClient
+
+    func data(path: String) async throws -> Data {
+        try await client.storage.from(SyncBucket.siteMedia.rawValue).download(path: path)
+    }
+
+    func streamingURL(path: String) async throws -> URL {
+        try await client.storage.from(SyncBucket.siteMedia.rawValue).createSignedURL(path: path, expiresIn: 3600)
     }
 }
 
@@ -184,13 +204,23 @@ struct SupabaseSyncRemote: SyncRemote {
     }
 
     func upload(_ data: Data, bucket: SyncBucket, path: String, contentType: String) async throws {
-        _ = try await client.storage.from(bucket.rawValue)
-            .upload(objectPath(path), data: data, options: FileOptions(contentType: contentType, upsert: true))
+        // Site media never changes once sent: a second upload is refused,
+        // which means the file is there.
+        let replaces = bucket != .siteMedia
+        do {
+            _ = try await client.storage.from(bucket.rawValue)
+                .upload(objectPath(path, in: bucket), data: data, options: FileOptions(contentType: contentType, upsert: replaces))
+        } catch let error as StorageError where !replaces && (error.statusCode == "409" || error.message.localizedCaseInsensitiveContains("already exists")) {}
+    }
+
+    func remove(bucket: SyncBucket, paths: [String]) async throws {
+        guard !paths.isEmpty else { return }
+        _ = try await client.storage.from(bucket.rawValue).remove(paths: paths.map { objectPath($0, in: bucket) })
     }
 
     func download(bucket: SyncBucket, path: String) async throws -> Data {
         do {
-            return try await client.storage.from(bucket.rawValue).download(path: objectPath(path))
+            return try await client.storage.from(bucket.rawValue).download(path: objectPath(path, in: bucket))
         } catch let error as StorageError where error.statusCode == "404" || error.message.localizedCaseInsensitiveContains("not found") {
             throw SyncRemoteError.notFound
         }
@@ -205,8 +235,9 @@ struct SupabaseSyncRemote: SyncRemote {
         return timestamp
     }
 
-    /// Files live in a folder named by the user id (enforced by RLS).
-    private func objectPath(_ path: String) -> String {
-        "\(userID.uuidString.lowercased())/\(path)"
+    /// Files live in a folder named by the user id (enforced by RLS), except
+    /// site media, which is filed by site so its path names no account.
+    private func objectPath(_ path: String, in bucket: SyncBucket) -> String {
+        bucket == .siteMedia ? path : "\(userID.uuidString.lowercased())/\(path)"
     }
 }

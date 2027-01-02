@@ -11,12 +11,16 @@ public protocol SyncRemote: Sendable {
     /// first, at most `limit`.
     func pull(_ table: SyncTable, after cursor: String?, limit: Int) async throws -> [SyncRow]
 
-    /// Stores a file at `path` inside the user's folder of `bucket`.
+    /// Stores a file at `path` inside the user's folder of `bucket`
+    /// (`siteMedia` has no user folders, and keeps a file already there).
     func upload(_ data: Data, bucket: SyncBucket, path: String, contentType: String) async throws
 
     /// Reads a file from the user's folder. Throws `SyncRemoteError.notFound`
     /// when there is none.
     func download(bucket: SyncBucket, path: String) async throws -> Data
+
+    /// Deletes files. Missing ones, and ones the server keeps, are skipped.
+    func remove(bucket: SyncBucket, paths: [String]) async throws
 }
 
 public enum SyncBucket: String, Sendable, CaseIterable {
@@ -24,6 +28,8 @@ public enum SyncBucket: String, Sendable, CaseIterable {
     case divePhotos = "dive-photos"
     /// `avatar.jpg`.
     case avatars
+    /// Photos and videos of submitted sites: `SiteMedia.path(site:)`.
+    case siteMedia = "site-media"
 }
 
 public enum SyncRemoteError: Error, Equatable, Sendable {
@@ -42,6 +48,8 @@ public actor InMemorySyncRemote: SyncRemote {
     public var failure: (any Error)?
     /// Tables this server doesn't have, as before their migration is run.
     public var missingTables: Set<SyncTable> = []
+    /// Buckets that refuse uploads, as before their migration is run.
+    public var missingBuckets: Set<SyncBucket> = []
     private var clock = 0
 
     public init() {}
@@ -49,6 +57,8 @@ public actor InMemorySyncRemote: SyncRemote {
     public func setFailure(_ error: (any Error)?) { failure = error }
 
     public func setMissingTables(_ tables: Set<SyncTable>) { missingTables = tables }
+
+    public func setMissingBuckets(_ buckets: Set<SyncBucket>) { missingBuckets = buckets }
 
     public func push(_ rows: [SyncRow], to table: SyncTable) async throws {
         if let failure { throw failure }
@@ -74,7 +84,13 @@ public actor InMemorySyncRemote: SyncRemote {
 
     public func upload(_ data: Data, bucket: SyncBucket, path: String, contentType: String) async throws {
         if let failure { throw failure }
+        if missingBuckets.contains(bucket) { throw SyncRemoteError.notFound }
         files["\(bucket.rawValue)/\(path)"] = data
+    }
+
+    public func remove(bucket: SyncBucket, paths: [String]) async throws {
+        if let failure { throw failure }
+        for path in paths { files["\(bucket.rawValue)/\(path)"] = nil }
     }
 
     public func download(bucket: SyncBucket, path: String) async throws -> Data {

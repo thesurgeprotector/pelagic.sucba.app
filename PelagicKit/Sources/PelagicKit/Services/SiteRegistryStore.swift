@@ -24,7 +24,7 @@ public enum CommunitySites {
         var site: RegistrySite
 
         enum CodingKeys: String, CodingKey {
-            case id, name, area, state, latitude, longitude, pin, types, sources, details, credit
+            case id, name, area, state, latitude, longitude, pin, types, sources, details, credit, media
             case countryCode = "country_code"
         }
 
@@ -42,7 +42,8 @@ public enum CommunitySites {
                 types: (try c.decodeIfPresent([String].self, forKey: .types) ?? []).compactMap(SiteType.init(rawValue:)),
                 sources: try c.decodeIfPresent([String].self, forKey: .sources) ?? [],
                 details: try? c.decodeIfPresent(SiteDetails.self, forKey: .details),
-                credit: try c.decodeIfPresent(SiteCredit.self, forKey: .credit) ?? .anonymous
+                credit: try c.decodeIfPresent(SiteCredit.self, forKey: .credit) ?? .anonymous,
+                media: (try? c.decodeMedia(forKey: .media)) ?? []
             )
         }
     }

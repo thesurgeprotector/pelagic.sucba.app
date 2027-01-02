@@ -20,6 +20,9 @@ struct DiverSiteEditor: View {
     @State private var assigned: Set<UUID> = []
     @State private var originalAssigned: Set<UUID> = []
     @State private var choosingDives = false
+    /// Photo and video files copied while editing, and how many still are.
+    @State private var addedMedia: [SiteMedia] = []
+    @State private var importingMedia = 0
     /// Called with the saved site, e.g. to use it on the dive being logged.
     private let onSave: ((DiverSite) -> Void)?
 
@@ -32,8 +35,12 @@ struct DiverSiteEditor: View {
     private var units: UnitPreferences { env.preferences.units }
     private var isNew: Bool { (try? env.dives.diverSite(id: original.id)) == nil }
     private var submitting: Bool { site.submission != nil }
+    /// Whether submitting still waits for one of these.
+    private func needs(_ problems: DiverSite.Problem...) -> Bool {
+        submitting && !site.isPublished && !Set(site.submissionProblems).isDisjoint(with: problems)
+    }
     private var canSave: Bool {
-        !site.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && (!submitting || site.isPublished || site.canSubmit)
+        importingMedia == 0 && !site.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && (!submitting || site.isPublished || site.canSubmit)
     }
 
     var body: some View {
@@ -42,22 +49,29 @@ struct DiverSiteEditor: View {
                 if let saveError {
                     Section { Label(saveError, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
                 }
-                Section("Site") {
+                Section {
                     TextField("Site name", text: $site.name)
                         .textInputAutocapitalization(.words)
+                } header: {
+                    NeededHeader("Site", needed: needs(.missingName))
                 }
                 locationSection
-                Section("Kind of dive") {
+                Section {
                     FlowLayout {
                         ForEach(SiteType.diverChoices, id: \.self) { type in
                             SelectChip(title: type.title, selected: site.types.contains(type)) { toggle(type) }
                         }
                     }
                     .padding(.vertical, 4)
+                } header: {
+                    NeededHeader("Kind of dive", needed: needs(.missingType))
                 }
-                DiverSiteDetailsFields(details: $site.details, units: units)
+                DiverSiteDetailsFields(details: $site.details, units: units, needsDescription: needs(.shortDescription), needsAccess: needs(.missingAccess))
                 divesSection
                 PublicSubmissionSection(site: $site, registry: env.sites.registry)
+                if submitting, !site.isPublished {
+                    SiteMediaSection(site: $site, added: $addedMedia, importing: $importingMedia)
+                }
             }
             .navigationTitle(isNew ? "New Dive Site" : "Edit Dive Site")
             .navigationBarTitleDisplayMode(.inline)
@@ -72,7 +86,10 @@ struct DiverSiteEditor: View {
                 }
             }
             .confirmationDialog("Discard your changes?", isPresented: $confirmingDiscard, titleVisibility: .visible) {
-                Button("Discard Changes", role: .destructive) { dismiss() }
+                Button("Discard Changes", role: .destructive) {
+                    addedMedia.forEach(env.siteMedia.store.delete)
+                    dismiss()
+                }
                 Button("Keep Editing", role: .cancel) {}
             }
             .interactiveDismissDisabled(hasChanges)
@@ -100,7 +117,7 @@ struct DiverSiteEditor: View {
         }
     }
 
-    private var hasChanges: Bool { site != original || assigned != originalAssigned }
+    private var hasChanges: Bool { site != original || assigned != originalAssigned || importingMedia > 0 }
 
     /// The logbook dives at this site, and a way to assign more.
     private var divesSection: some View {
@@ -144,7 +161,7 @@ struct DiverSiteEditor: View {
             StatePicker(location: $site.location)
             TextField("Area (island, bay, reef…)", text: $site.location.region)
         } header: {
-            Text("Location")
+            NeededHeader("Location", needed: needs(.missingPin, .missingCountry, .missingPlace))
         } footer: {
             Text("Put the pin where you go in, or over the spot you dive.")
         }
@@ -171,10 +188,33 @@ struct DiverSiteEditor: View {
             // Assigned dives, and edits to the site, carry onto the logbook.
             let changed = MyDiveSites.applying(site, assigned: assigned, to: allDives)
             if !changed.isEmpty { try env.dives.save(changed) }
+            for item in original.media + addedMedia where !site.media.contains(where: { $0.id == item.id }) {
+                env.siteMedia.store.delete(item)
+            }
             onSave?(site)
             dismiss()
         } catch {
             saveError = error.localizedDescription
+        }
+    }
+}
+
+/// A section title that says when submitting the site still needs something
+/// in that section.
+struct NeededHeader: View {
+    let title: LocalizedStringKey
+    let needed: Bool
+
+    init(_ title: LocalizedStringKey, needed: Bool) {
+        self.title = title
+        self.needed = needed
+    }
+
+    var body: some View {
+        HStack {
+            Text(title)
+            Spacer()
+            if needed { Text("Needed to submit").font(.footnote).foregroundStyle(.orange) }
         }
     }
 }

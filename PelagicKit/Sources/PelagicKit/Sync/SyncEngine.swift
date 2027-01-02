@@ -10,6 +10,9 @@ public struct SyncState: Codable, Equatable, Sendable {
     public var cursors: [String: String] = [:]
     /// Photo ids whose files are on the server.
     public var uploadedPhotoIDs: Set<UUID> = []
+    /// Main files of site media on the server (`SiteMedia.path(site:)`).
+    /// Optional so state saved by older versions still reads.
+    public var uploadedSiteMedia: Set<String>?
     public var lastSyncedAt: Date?
 
     public init(userID: UUID? = nil) {
@@ -63,6 +66,7 @@ public final class SyncEngine {
     private let dives: DiveStore
     private let diver: DiverProfileStore
     private let photos: PhotoStore
+    private let siteMedia: SiteMediaStore?
     private let stateURL: URL?
     private let makeRemote: (@Sendable (UUID) -> any SyncRemote)?
     private var state: SyncState
@@ -74,10 +78,11 @@ public final class SyncEngine {
     /// - Parameters:
     ///   - stateURL: where `SyncState` is saved; nil keeps it in memory.
     ///   - makeRemote: the server for a user id; nil turns sync off.
-    public init(dives: DiveStore, diver: DiverProfileStore, photos: PhotoStore, stateURL: URL?, makeRemote: (@Sendable (UUID) -> any SyncRemote)?) {
+    public init(dives: DiveStore, diver: DiverProfileStore, photos: PhotoStore, siteMedia: SiteMediaStore? = nil, stateURL: URL?, makeRemote: (@Sendable (UUID) -> any SyncRemote)?) {
         self.dives = dives
         self.diver = diver
         self.photos = photos
+        self.siteMedia = siteMedia
         self.stateURL = stateURL
         self.makeRemote = makeRemote
         let saved = stateURL.flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode(SyncState.self, from: $0) }
@@ -156,6 +161,13 @@ public final class SyncEngine {
         } while runAgain && self.account?.id == account.id
     }
 
+    /// Everything else synced, but a submitted site's files didn't go up.
+    struct SiteMediaNotSynced: LocalizedError {
+        var errorDescription: String? {
+            String(localized: "Dives are synced. A dive site is waiting because its photos or videos couldn't be sent. It will try again.")
+        }
+    }
+
     /// Everything else synced, but the server has nowhere to keep plans yet.
     struct PlansNotSynced: LocalizedError {
         var errorDescription: String? {
@@ -168,12 +180,15 @@ public final class SyncEngine {
     private func run(remote: any SyncRemote, userID: UUID) async throws {
         try adopt(userID: userID)
         try await uploadPhotos(remote)
+        let heldSites = try await uploadSiteMedia(remote)
         try await pushProfile(remote, userID: userID)
         // A plan's table may not be on the server yet. That must not stop
         // dives from syncing: carry on, then say so if plans are waiting.
         var plansWaiting = false
         for table in SyncTable.pushOrder where table != .profiles {
-            let rows = try dives.pendingRows(table, userID: userID)
+            var rows = try dives.pendingRows(table, userID: userID)
+            // A site goes up after its files, or its reviewer would miss them.
+            if table == .diverSites { rows.removeAll { heldSites.contains($0.id) } }
             for start in stride(from: 0, to: rows.count, by: Self.pageSize) {
                 let page = Array(rows[start..<min(start + Self.pageSize, rows.count)])
                 do {
@@ -194,8 +209,10 @@ public final class SyncEngine {
             }
         }
         lastPulledChanges = changed
+        try await removeDroppedSiteMedia(remote)
         await downloadMissingPhotos(remote)
         if plansWaiting { throw PlansNotSynced() }
+        if !heldSites.isEmpty { throw SiteMediaNotSynced() }
     }
 
     /// Starts fresh marks for a new account. If this device synced with a
@@ -283,6 +300,48 @@ public final class SyncEngine {
                 state.uploadedPhotoIDs.insert(photo.id)
             }
         }
+        saveState()
+    }
+
+    // MARK: Site media
+
+    /// Sends the files of the diver's sites, thumbnail first, so a listed
+    /// main file always has one.
+    /// - Returns: sites with a file that didn't go up. With no connection it
+    ///   throws, like every other step.
+    private func uploadSiteMedia(_ remote: any SyncRemote) async throws -> Set<UUID> {
+        guard let siteMedia else { return [] }
+        var held: Set<UUID> = []
+        for site in try dives.diverSites() where !site.isPublished {
+            for item in site.media {
+                let path = item.path(site: site.id)
+                if state.uploadedSiteMedia?.contains(path) == true { continue }
+                // Not on this device: the one it was added on sends it.
+                guard let file = try? Data(contentsOf: siteMedia.fileURL(for: item)),
+                      let thumbnail = try? Data(contentsOf: siteMedia.thumbnailURL(for: item)) else { continue }
+                do {
+                    try await remote.upload(thumbnail, bucket: .siteMedia, path: item.thumbnailPath(site: site.id), contentType: "image/jpeg")
+                    try await remote.upload(file, bucket: .siteMedia, path: path, contentType: item.contentType)
+                    state.uploadedSiteMedia = (state.uploadedSiteMedia ?? []).union([path])
+                    saveState()
+                } catch where !Self.isOffline(error) && !(error is CancellationError) {
+                    held.insert(site.id)
+                }
+            }
+        }
+        return held
+    }
+
+    /// Deletes files this device sent that no site lists any more. The
+    /// server keeps the ones on a public page. Best effort.
+    private func removeDroppedSiteMedia(_ remote: any SyncRemote) async throws {
+        guard let uploaded = state.uploadedSiteMedia, !uploaded.isEmpty else { return }
+        let listed = Set(try dives.diverSites().flatMap { site in site.media.map { $0.path(site: site.id) } })
+        let dropped = uploaded.subtracting(listed)
+        guard !dropped.isEmpty else { return }
+        let thumbnails = dropped.compactMap { path in path.lastIndex(of: ".").map { String(path[..<$0]) + "-thumb.jpg" } }
+        guard (try? await remote.remove(bucket: .siteMedia, paths: dropped.sorted() + thumbnails.sorted())) != nil else { return }
+        state.uploadedSiteMedia = uploaded.intersection(listed)
         saveState()
     }
 

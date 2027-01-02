@@ -134,6 +134,8 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     /// Who submitted the site, for sites divers added (`SiteCredit`). Nil
     /// for the curated lists' sites, which show no credit line.
     public var credit: SiteCredit?
+    /// Photos and videos the submitting diver sent, for divers' sites.
+    public var media: [SiteMedia]
 
     /// The id of the starter list (`lists`).
     public static let top100 = "top100"
@@ -142,7 +144,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
     /// Where the pin's coordinates come from: the first source.
     public var pinSource: PinSource? { sources.first.flatMap(PinSource.init(url:)) }
 
-    public init(id: UUID, name: String, area: String = "", state: String = "", city: String? = nil, countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil, photoSearch: String? = nil, outline: [[Coordinate]]? = nil, outlineArea: String? = nil, credit: SiteCredit? = nil) {
+    public init(id: UUID, name: String, area: String = "", state: String = "", city: String? = nil, countryCode: String, latitude: Double, longitude: Double, pin: PinPrecision = .site, types: [SiteType] = [], sources: [String] = [], lists: [String] = [], details: SiteDetails? = nil, photoSearch: String? = nil, outline: [[Coordinate]]? = nil, outlineArea: String? = nil, credit: SiteCredit? = nil, media: [SiteMedia] = []) {
         self.id = id
         self.name = name
         self.area = area
@@ -160,10 +162,11 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         self.outline = outline
         self.outlineArea = outlineArea
         self.credit = credit
+        self.media = media
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, area, state, city, countryCode, latitude, longitude, pin, types, sources, lists, details, photoSearch, outline, outlineArea, credit
+        case id, name, area, state, city, countryCode, latitude, longitude, pin, types, sources, lists, details, photoSearch, outline, outlineArea, credit, media
     }
 
     public init(from decoder: any Decoder) throws {
@@ -188,6 +191,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         }.flatMap { $0.isEmpty ? nil : $0 }
         outlineArea = outline == nil ? nil : try c.decodeIfPresent(String.self, forKey: .outlineArea).flatMap { $0.isEmpty ? nil : $0 }
         credit = try c.decodeIfPresent(SiteCredit.self, forKey: .credit)
+        media = try c.decodeMedia(forKey: .media)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -209,6 +213,7 @@ public struct RegistrySite: Codable, Sendable, Identifiable, Equatable, Hashable
         try c.encodeIfPresent(outline?.map { $0.map { [$0.latitude, $0.longitude] } }, forKey: .outline)
         try c.encodeIfPresent(outlineArea, forKey: .outlineArea)
         try c.encodeIfPresent(credit, forKey: .credit)
+        if !media.isEmpty { try c.encode(media, forKey: .media) }
     }
 
     /// The outline's south-west and north-east corners, for framing a map.
