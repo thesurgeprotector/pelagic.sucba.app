@@ -106,3 +106,5 @@ space before the unit and `–` for ranges ("18–24 m"). The app converts those
 measurements to the diver's units when it shows them
 (`UnitPreferences.localizingMeasurements(in:)`), so the text matches the
 Conditions rows. Other platforms should do the same.
+
+Island outlines reach 3 miles out to sea (Serge, 2027-01-02): every site whose outline was an OpenStreetMap island or islet (30 sites, plus Mary Island) now has a drawn outline, that island's shape buffered by 3 miles, with other land cut out (Natural Earth 10 m: Cornwall around St Michael's Mount, Zanzibar by Mnemba, the Mozambique coast by Vamizi, the islands near Hopkins Island). They keep their OpenStreetMap pins ("keepsPin"). Puerto Rico stays at the 5 miles Serge asked for. Reef, atoll and park-border outlines are unchanged.
