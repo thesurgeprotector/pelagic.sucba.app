@@ -22,9 +22,13 @@ actor StubReviewRemote: ReviewRemote {
         if let failure, !(failure is ReviewError) { throw failure }
         return waiting
     }
-    func decide(site: UUID, version: String, approve: Bool, note: String?, leavingOut excluded: [UUID]) async throws {
+    func decide(site: UUID, version: String, approve: Bool, note: String?, leavingOut excluded: [UUID], edits: SiteFields?) async throws {
         if let failure { throw failure }
-        decisions.append("site \(version) \(approve) \(note ?? "-")" + excluded.map { " without \($0)" }.joined())
+        decisions.append("site \(version) \(approve) \(note ?? "-")" + excluded.map { " without \($0)" }.joined() + (edits.map { " as \($0.name)" } ?? ""))
+    }
+    func settle(edit: UUID, outcome: SiteEdit.Outcome, fields: SiteFields?) async throws {
+        if let failure { throw failure }
+        decisions.append("edit \(outcome) \(fields?.name ?? "-")")
     }
     func decide(species: SpeciesForReview, accept: Bool) async throws {
         if let failure { throw failure }
@@ -55,7 +59,7 @@ struct SubmissionReviewsTests {
         let reviews = SubmissionReviews(remote: remote)
         #expect(reviews.badgeCount == nil)
         await reviews.accountChanged(account)
-        #expect(reviews.badgeCount == ReviewQueue.sample.sites.count)
+        #expect(reviews.badgeCount == ReviewQueue.sample.sites.count + ReviewQueue.sample.edits.count)
 
         await remote.fail(with: URLError(.notConnectedToInternet))
         await reviews.reload()
@@ -64,6 +68,7 @@ struct SubmissionReviewsTests {
         await remote.fail(with: nil)
         await reviews.reload()
         for site in reviews.queue.sites { await reviews.decide(site, approve: true) }
+        for edit in reviews.queue.edits { await reviews.settle(edit, .kept) }
         #expect(reviews.badgeCount == 0)
 
         let diver = SubmissionReviews(remote: StubReviewRemote(reviewer: false))
@@ -144,7 +149,7 @@ struct SubmissionReviewsTests {
         #expect(await reviews.decide(try #require(reviews.queue.sites.first), approve: false, note: "Please move the pin."))
         #expect(await reviews.decide(try #require(reviews.queue.species.first), accept: false))
         #expect(await remote.decisions == ["site 1 false Please move the pin.", "species Sample fish (placeholder) false"])
-        #expect(reviews.queue.isEmpty)
+        #expect(reviews.queue.sites.isEmpty && reviews.queue.species.isEmpty)
     }
 
     @Test func aChangedSubmissionReloadsInsteadOfPublishing() async throws {

@@ -38,11 +38,12 @@ insert into public.diver_sites (id, modified_at, payload) values
   ('20000000-0000-0000-0000-000000000001', '2026-12-20T09:00:00.000Z',
    '{"id":"20000000-0000-0000-0000-000000000001","name":"Sample Wall (placeholder)","types":["wall"],
      "location":{"siteName":"Sample Wall (placeholder)","countryCode":"PH","stateOrRegion":"Bohol","region":"Sample Island","coordinate":{"latitude":9.5,"longitude":123.25}},
-     "details":{"summary":"Placeholder wall."},
+     "details":{"summary":"Placeholder wall.","access":["boat"]},
      "submission":{"credit":{"name":"Diver A"},"submittedAt":"2026-12-20T09:00:00.000Z"}}'),
   ('20000000-0000-0000-0000-000000000002', '2026-12-20T10:00:00.000Z',
-   '{"id":"20000000-0000-0000-0000-000000000002","name":"Sample Reef (placeholder)",
-     "location":{"siteName":"Sample Reef (placeholder)","countryCode":"PH","coordinate":{"latitude":9.505,"longitude":123.25}},
+   '{"id":"20000000-0000-0000-0000-000000000002","name":"Sample Reef (placeholder)","types":["reef"],
+     "location":{"siteName":"Sample Reef (placeholder)","countryCode":"PH","region":"Sample Island","coordinate":{"latitude":9.505,"longitude":123.25}},
+     "details":{"summary":"Placeholder reef.","access":["shore"]},
      "submission":{"credit":{"anonymous":true},"submittedAt":"2026-12-20T10:00:00.000Z"}}');
 insert into public.dives (id, modified_at, payload) values
   ('30000000-0000-0000-0000-000000000001', '2026-12-20T09:00:00.000Z',

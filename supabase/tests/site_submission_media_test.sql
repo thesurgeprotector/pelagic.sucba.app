@@ -51,6 +51,7 @@ insert into public.diver_sites (id, modified_at, payload) values
   ('20000000-0000-0000-0000-000000000001', '2026-12-31T09:00:00.000Z',
    '{"id":"20000000-0000-0000-0000-000000000001","name":"Sample Wall (placeholder)","types":["wall"],
      "location":{"countryCode":"PH","region":"Sample Island","coordinate":{"latitude":9.5,"longitude":123.25}},
+     "details":{"summary":"Placeholder wall.","access":["boat"]},
      "media":[{"id":"50000000-0000-0000-0000-000000000001","kind":"photo"},
               {"id":"50000000-0000-0000-0000-000000000002","kind":"video","durationSeconds":12},
               {"id":"50000000-0000-0000-0000-000000000003","kind":"photo"},
@@ -58,8 +59,9 @@ insert into public.diver_sites (id, modified_at, payload) values
               {"id":"odd","kind":"photo"}],
      "submission":{"credit":{"anonymous":true},"submittedAt":"2026-12-31T09:00:00.000Z","mediaPermissionAt":"2026-12-31T08:59:00.000Z"}}'),
   ('20000000-0000-0000-0000-000000000002', '2026-12-31T10:00:00.000Z',
-   '{"id":"20000000-0000-0000-0000-000000000002","name":"Sample Reef (placeholder)",
-     "location":{"countryCode":"PH","coordinate":{"latitude":9.9,"longitude":123.25}},
+   '{"id":"20000000-0000-0000-0000-000000000002","name":"Sample Reef (placeholder)","types":["reef"],
+     "location":{"countryCode":"PH","region":"Sample Island","coordinate":{"latitude":9.9,"longitude":123.25}},
+     "details":{"summary":"Placeholder reef.","access":["boat"]},
      "media":[{"id":"50000000-0000-0000-0000-000000000005","kind":"photo"}],
      "submission":{"credit":{"anonymous":true},"submittedAt":"2026-12-31T10:00:00.000Z"}}');
 -- Too late: this file was not there when the site was sent.

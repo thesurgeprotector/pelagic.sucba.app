@@ -1,12 +1,15 @@
-// Tells reviewers' phones that a dive site was submitted. Called by the
-// database (supabase/migrations/20270102020000_review_push.sql), never by
-// the app. Deploy with JWT checking off: the shared secret, which the
+// Tells reviewers' phones that a dive site was submitted ({"site": id}), a
+// diver's that the team edited their site, and reviewers' that the diver
+// rejected an edit ({"edit": id}). Called by the database
+// (supabase/migrations/20270102020000_review_push.sql and
+// 20270102100000_site_edits.sql), never by the app. Deploy with JWT checking off: the shared secret, which the
 // database checks (20270102030000_review_push_secret.sql), is the check.
 //
 // Secrets: APNS_KEY (the .p8 file's text), APNS_KEY_ID, APPLE_TEAM_ID, APP_BUNDLE_ID.
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.
 
-type Target = { site_name: string | null; token: string; environment: string; waiting: number };
+type Event = "submitted" | "edited" | "rejected";
+type Target = { event?: Event; site_name: string | null; token: string; environment: string; waiting: number };
 
 const env = (name: string) => {
   const value = Deno.env.get(name);
@@ -51,7 +54,15 @@ async function rpc(name: string, body: unknown) {
   return response.status === 204 ? null : await response.json();
 }
 
-async function send(target: Target, site: string) {
+// `link` is where a tap leads (PelagicKit AppLink).
+const messages: Record<Event, { title: string; empty: string; link: string }> = {
+  submitted: { title: "New dive site to review", empty: "Tap to open the review list", link: "divelog://review" },
+  edited: { title: "Your dive site was edited", empty: "Tap to see what changed", link: "divelog://site-edits" },
+  rejected: { title: "A diver rejected your edits", empty: "Tap to open the review list", link: "divelog://review" },
+};
+
+async function send(target: Target, id: string) {
+  const message = messages[target.event ?? "submitted"];
   const host = target.environment === "production" ? "api.push.apple.com" : "api.sandbox.push.apple.com";
   const response = await fetch(`https://${host}/3/device/${target.token}`, {
     method: "POST",
@@ -59,10 +70,11 @@ async function send(target: Target, site: string) {
       authorization: `bearer ${await currentToken()}`,
       "apns-topic": env("APP_BUNDLE_ID"),
       "apns-push-type": "alert",
-      "apns-collapse-id": site,
+      "apns-collapse-id": id,
     },
     body: JSON.stringify({
-      aps: { alert: { title: "New dive site to review", body: target.site_name ?? "Tap to open the review list" }, sound: "default", badge: target.waiting },
+      link: message.link,
+      aps: { alert: { title: message.title, body: target.site_name ?? message.empty }, sound: "default", badge: target.waiting },
     }),
   });
   if (response.ok) return true;
@@ -75,16 +87,17 @@ async function send(target: Target, site: string) {
 export async function handle(request: Request): Promise<Response> {
   const secret = request.headers.get("x-alert-secret");
   if (!secret) return new Response("Forbidden", { status: 403 });
-  const { site } = await request.json().catch(() => ({}));
-  if (typeof site !== "string" || !/^[0-9a-f-]{36}$/i.test(site)) return new Response("Bad request", { status: 400 });
+  const { site, edit } = await request.json().catch(() => ({}));
+  const id = site ?? edit;
+  if (typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id)) return new Response("Bad request", { status: 400 });
   let targets: Target[];
   try {
-    targets = await rpc("submission_alert_targets", { site, secret });
+    targets = site ? await rpc("submission_alert_targets", { site, secret }) : await rpc("site_edit_alert_targets", { edit, secret });
   } catch (error) {
     if (error instanceof Forbidden) return new Response("Forbidden", { status: 403 });
     throw error;
   }
-  const sent = await Promise.allSettled(targets.map((target) => send(target, site)));
+  const sent = await Promise.allSettled(targets.map((target) => send(target, id)));
   for (const result of sent) if (result.status === "rejected") console.error(result.reason);
   return Response.json({ targets: targets.length, sent: sent.filter((r) => r.status === "fulfilled" && r.value).length });
 }

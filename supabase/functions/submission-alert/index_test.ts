@@ -24,6 +24,9 @@ Deno.test("only the database gets in, and each phone gets a signed notification"
         { site_name: "Sample Wall (placeholder)", token: "bb", environment: "production", waiting: 2 },
       ]));
     }
+    if (url.endsWith("site_edit_alert_targets")) {
+      return Promise.resolve(Response.json([{ event: "edited", site_name: "Sample Wall (placeholder)", token: "cc", environment: "production", waiting: 1 }]));
+    }
     if (url.endsWith("/bb")) return Promise.resolve(Response.json({ reason: "Unregistered" }, { status: 410 }));
     return Promise.resolve(new Response(null, { status: url.includes("/rpc/") ? 204 : 200 }));
   }) as typeof fetch;
@@ -42,6 +45,10 @@ Deno.test("only the database gets in, and each phone gets a signed notification"
 
     const push = calls.find((c) => c.url.endsWith("/aa"))!;
     assert(JSON.parse(push.init.body as string).aps.badge === 2, "the icon shows how many sites wait");
+    assert(JSON.parse(push.init.body as string).link === "divelog://review", "a tap opens the queue");
+    assert((await (await post("right", { edit: site })).json()).sent === 1, "the diver is told about an edit");
+    const edited = JSON.parse(calls.find((c) => c.url.endsWith("/cc"))!.init.body as string);
+    assert(edited.aps.alert.title === "Your dive site was edited" && edited.link === "divelog://site-edits", "a tap opens the changes");
     const [header, claims, signature] = (push.init.headers as Record<string, string>).authorization.slice(7).split(".");
     const bytes = (s: string) => Uint8Array.from(atob(s.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
     assert(await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pair.publicKey, bytes(signature), new TextEncoder().encode(`${header}.${claims}`)), "signature");

@@ -35,7 +35,8 @@ create or replace function pg_temp.submit(site_name text, sent text, edited text
   insert into public.diver_sites (id, modified_at, payload) values
     ('20000000-0000-0000-0000-000000000001', edited::timestamptz, jsonb_build_object(
       'id', '20000000-0000-0000-0000-000000000001', 'name', site_name,
-      'location', '{"countryCode":"PH","coordinate":{"latitude":9.5,"longitude":123.25}}'::jsonb)
+      'location', '{"countryCode":"PH","region":"Sample Island","coordinate":{"latitude":9.5,"longitude":123.25}}'::jsonb,
+      'types', '["wall"]'::jsonb, 'details', '{"summary":"Placeholder wall.","access":["boat"]}'::jsonb)
       || case when sent is null then '{}'::jsonb else jsonb_build_object('submission', jsonb_build_object('submittedAt', sent, 'review', review::jsonb)) end)
   on conflict (id) do update set modified_at = excluded.modified_at, payload = excluded.payload;
 $$;
@@ -61,7 +62,7 @@ select pg_temp.check((select count(*) = 1 and bool_and(headers ->> 'x-alert-secr
 
 -- Registering a phone.
 set local role authenticated;
-select pg_temp.refused($$select public.register_review_device('aabbccdd', 'sandbox')$$, '42501', 'a diver cannot register a phone');
+select public.register_review_device('ddeeff00', 'sandbox'); -- A diver's phone: told about edits, never about submissions.
 select pg_temp.refused('select * from public.review_devices', '42501', 'phones cannot be listed');
 select pg_temp.refused($$select * from public.submission_alert_targets('20000000-0000-0000-0000-000000000001', 'test')$$, '42501', 'the app cannot ask whom to alert');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000c","role":"authenticated"}', true);
@@ -76,12 +77,12 @@ set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
 select public.unregister_review_device('aabbccdd');
 reset role;
-select pg_temp.check((select count(*) = 1 from public.review_devices), 'another account cannot remove a phone');
+select pg_temp.check((select count(*) = 2 from public.review_devices), 'another account cannot remove a phone');
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000c","role":"authenticated"}', true);
 select public.unregister_review_device('aabbccdd');
 reset role;
-select pg_temp.check((select count(*) = 0 from public.review_devices), 'signing out removes the phone');
+select pg_temp.check((select count(*) = 1 from public.review_devices), 'signing out removes the phone');
 
 -- Declined, then sent again.
 select public.review_site_submission('20000000-0000-0000-0000-000000000001', false, 'Needs a pin');

@@ -130,6 +130,23 @@ select pg_temp.check(
 update public.diver_sites set modified_at = '2099-12-13T09:00:00.000Z',
   payload = payload || '{"submission":{"credit":{"anonymous":true},"submittedAt":"2099-12-13T09:00:00.000Z"}}'
   where id = '20000000-0000-0000-0000-000000000001';
+select pg_temp.check(
+  (select submission_status is null and payload #>> '{submission,submittedAt}' is not null from public.diver_sites where id = '20000000-0000-0000-0000-000000000001'),
+  'a submission without the required information does not wait for review');
+update public.diver_sites set modified_at = '2099-12-13T09:30:00.000Z',
+  payload = jsonb_set(payload, '{location,region}', '"Sample Island"')
+    || '{"types":["reef"],"details":{"summary":"Placeholder reef.","access":["shore"]}}'
+  where id = '20000000-0000-0000-0000-000000000001';
+select pg_temp.check(
+  (select submission_status = 'pending' from public.diver_sites where id = '20000000-0000-0000-0000-000000000001'),
+  'completing it sends it');
+update public.diver_sites set modified_at = '2099-12-13T09:40:00.000Z', payload = payload - 'types'
+  where id = '20000000-0000-0000-0000-000000000001';
+select pg_temp.check(
+  (select submission_status = 'pending' from public.diver_sites where id = '20000000-0000-0000-0000-000000000001'),
+  'one already waiting stays in the queue');
+update public.diver_sites set modified_at = '2099-12-13T09:50:00.000Z', payload = payload || '{"types":["reef"]}'
+  where id = '20000000-0000-0000-0000-000000000001';
 reset role;
 
 select public.review_site_submission('20000000-0000-0000-0000-000000000001', false, 'Please move the pin onto the reef.');

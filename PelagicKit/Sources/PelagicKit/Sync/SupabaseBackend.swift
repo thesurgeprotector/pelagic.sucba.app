@@ -35,7 +35,10 @@ public final class SupabaseBackend: Sendable {
     /// Reviewing submissions, for whichever account is signed in.
     public var reviewRemote: some ReviewRemote { SupabaseReviewRemote(client: client) }
 
-    /// Phone notifications about new submissions, for reviewers.
+    /// What the team changed on the signed-in diver's submitted sites.
+    public var siteEdits: some SiteEditsRemote { SupabaseSiteEdits(client: client) }
+
+    /// The phones to notify about submissions and edits.
     public var reviewDevices: some ReviewDeviceRemote { SupabaseReviewDevices(client: client) }
 
     /// Divers' published sites.
@@ -58,6 +61,14 @@ struct SupabaseReviewRemote: ReviewRemote {
         var seen_version: String
         /// Left out when empty.
         var excluded_media: [UUID]?
+        /// Left out when there are none.
+        var edits: SiteFields?
+    }
+
+    private struct EditDecision: Encodable {
+        var edit_id: UUID
+        var outcome: SiteEdit.Outcome
+        var fields: SiteFields?
     }
 
     private struct SpeciesDecision: Encodable {
@@ -75,14 +86,20 @@ struct SupabaseReviewRemote: ReviewRemote {
         try await mapped {
             let sites = try await client.rpc("pending_site_submissions").execute().data
             let species = try await client.rpc("pending_species_sightings").execute().data
-            return try ReviewQueue.decode(sites: sites, species: species)
+            let edits = try await client.siteEdits("rejected_site_edits")
+            return try ReviewQueue.decode(sites: sites, species: species, edits: edits)
         }
     }
 
-    func decide(site: UUID, version: String, approve: Bool, note: String?, leavingOut excluded: [UUID]) async throws {
+    func decide(site: UUID, version: String, approve: Bool, note: String?, leavingOut excluded: [UUID], edits: SiteFields?) async throws {
         let decision = SiteDecision(submission_id: site, approve: approve, note: note.map(AnyJSON.string) ?? .null, seen_version: version,
-                                    excluded_media: excluded.isEmpty ? nil : excluded)
+                                    excluded_media: excluded.isEmpty ? nil : excluded, edits: edits)
         try await mapped { _ = try await client.rpc("decide_site_submission", params: decision).execute() }
+    }
+
+    func settle(edit: UUID, outcome: SiteEdit.Outcome, fields: SiteFields?) async throws {
+        let decision = EditDecision(edit_id: edit, outcome: outcome, fields: fields)
+        try await mapped { _ = try await client.rpc("settle_site_edit", params: decision).execute() }
     }
 
     func decide(species: SpeciesForReview, accept: Bool) async throws {
@@ -97,6 +114,42 @@ struct SupabaseReviewRemote: ReviewRemote {
             throw ReviewError.changed
         } catch let error as PostgrestError where error.code == "42501" {
             throw ReviewError.notReviewer
+        }
+    }
+}
+
+/// `SiteEditsRemote` over the functions in
+/// `supabase/migrations/20270102100000_site_edits.sql`.
+struct SupabaseSiteEdits: SiteEditsRemote {
+    let client: SupabaseClient
+
+    private struct Answer: Encodable {
+        var edit_id: UUID
+        var accept: Bool
+        var note: String?
+    }
+
+    func mine() async throws -> [SiteEdit] {
+        try SiteEdit.decode(try await client.siteEdits("my_site_edits")).edits
+    }
+
+    func answer(_ edit: UUID, accept: Bool, note: String?) async throws {
+        do {
+            _ = try await client.rpc("answer_site_edit", params: Answer(edit_id: edit, accept: accept, note: note)).execute()
+        } catch let error as PostgrestError where error.code == "PT409" {
+            throw ReviewError.changed
+        }
+    }
+}
+
+private extension SupabaseClient {
+    /// Rows of a function that lists edits; none while the database doesn't
+    /// have the function yet.
+    func siteEdits(_ function: String) async throws -> Data {
+        do {
+            return try await rpc(function).execute().data
+        } catch let error as PostgrestError where error.code == "PGRST202" {
+            return Data("[]".utf8)
         }
     }
 }

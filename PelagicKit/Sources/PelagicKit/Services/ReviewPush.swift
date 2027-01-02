@@ -8,15 +8,15 @@ public enum PushEnvironment: String, Sendable {
     case production
 }
 
-/// The server's list of reviewers' phones, for the signed-in account.
+/// The server's list of phones to notify, for the signed-in account.
 public protocol ReviewDeviceRemote: Sendable {
     func register(token: String, environment: PushEnvironment) async throws
     func unregister(token: String) async throws
 }
 
-/// Keeps the server told which phone to notify about new submissions. The
-/// server refuses accounts that don't review, and sends the notifications
-/// itself (`supabase/functions/submission-alert`).
+/// Keeps the server told which phone to notify: a reviewer's about new
+/// submissions and rejected edits, a diver's about edits to their sites. The
+/// server decides who hears what and sends the notifications itself (`supabase/functions/submission-alert`).
 @MainActor
 public final class ReviewPush {
     private let remote: (any ReviewDeviceRemote)?

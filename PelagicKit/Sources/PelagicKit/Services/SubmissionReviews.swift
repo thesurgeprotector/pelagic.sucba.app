@@ -44,6 +44,20 @@ public struct SiteForReview: Sendable, Equatable, Identifiable, Hashable {
         return found.sorted { $0.meters < $1.meters }
     }
 
+    /// The same submission with the reviewer's edits. A moved pin has other
+    /// neighbours, found in the app's list.
+    public func edited(_ fields: SiteFields, registry: DiveSiteRegistry) -> SiteForReview {
+        var copy = self
+        copy.site.fields = fields
+        if let pin = fields.location.coordinate, pin != site.location.coordinate {
+            copy.nearby = registry.sites.filter { $0.id != id }
+                .map { Nearby(id: $0.id, name: $0.name, meters: DiveSites.distanceMeters(pin, $0.coordinate).rounded()) }
+                .filter { $0.meters <= 2_000 }
+                .sorted { $0.meters < $1.meters }
+        }
+        return copy
+    }
+
     public init(site: DiverSite, version: String, republishing: Bool = false, nearby: [Nearby] = []) {
         self.site = site
         self.version = version
@@ -96,20 +110,23 @@ public struct SpeciesForReview: Sendable, Equatable, Identifiable, Hashable {
 public struct ReviewQueue: Sendable, Equatable {
     public var sites: [SiteForReview]
     public var species: [SpeciesForReview]
+    /// Edits of ours that the diver rejected.
+    public var edits: [SiteEdit]
     /// Rows this version of the app can't read.
     public var unreadable: Int
 
-    public init(sites: [SiteForReview] = [], species: [SpeciesForReview] = [], unreadable: Int = 0) {
+    public init(sites: [SiteForReview] = [], species: [SpeciesForReview] = [], edits: [SiteEdit] = [], unreadable: Int = 0) {
         self.sites = sites
         self.species = species
+        self.edits = edits
         self.unreadable = unreadable
     }
 
-    public var count: Int { sites.count + species.count + unreadable }
+    public var count: Int { sites.count + species.count + edits.count + unreadable }
     public var isEmpty: Bool { count == 0 }
 
-    /// Reads the JSON rows of the two queue functions.
-    public static func decode(sites: Data, species: Data) throws -> ReviewQueue {
+    /// Reads the JSON rows of the queue functions.
+    public static func decode(sites: Data, species: Data, edits: Data = Data("[]".utf8)) throws -> ReviewQueue {
         let siteRows = try SyncCoding.decoder.decode([Lossy<SiteRow>].self, from: sites)
         let speciesRows = try SyncCoding.decoder.decode([Lossy<SpeciesRow>].self, from: species)
         var queue = ReviewQueue()
@@ -123,6 +140,9 @@ public struct ReviewQueue: Sendable, Equatable {
                                     startTime: row.start_time, siteName: row.site_name, countryCode: row.country_code, coordinate: pin)
         }
         queue.unreadable = siteRows.count + speciesRows.count - queue.sites.count - queue.species.count
+        let rejected = try SiteEdit.decode(edits)
+        queue.edits = rejected.edits
+        queue.unreadable += rejected.unreadable
         return queue
     }
 
@@ -158,7 +178,9 @@ public enum ReviewError: Error, Equatable, Sendable {
 public protocol ReviewRemote: Sendable {
     func isReviewer() async throws -> Bool
     func queue() async throws -> ReviewQueue
-    func decide(site: UUID, version: String, approve: Bool, note: String?, leavingOut excluded: [UUID]) async throws
+    func decide(site: UUID, version: String, approve: Bool, note: String?, leavingOut excluded: [UUID], edits: SiteFields?) async throws
+    /// Decides about an edit the diver rejected. `fields` only for `.changed`.
+    func settle(edit: UUID, outcome: SiteEdit.Outcome, fields: SiteFields?) async throws
     func decide(species: SpeciesForReview, accept: Bool) async throws
 }
 
@@ -176,6 +198,8 @@ public final class SubmissionReviews {
     }
 
     public private(set) var isReviewer = false
+    /// The server said whether this account reviews.
+    public private(set) var knowsRole = false
     public private(set) var state: State = .loading
     public private(set) var queue = ReviewQueue()
     /// A decision is being sent.
@@ -187,6 +211,8 @@ public final class SubmissionReviews {
 
     private let remote: (any ReviewRemote)?
     private var account: Account?
+    /// Unsent edits to submissions, kept while the app is open.
+    private var drafts: [String: SiteFields] = [:]
     private let defaults: UserDefaults?
     /// Site submissions the reviewer has been alerted to, on this device.
     private var alerted: Set<String>
@@ -206,6 +232,7 @@ public final class SubmissionReviews {
         self.defaults = nil
         self.alerted = []
         self.isReviewer = true
+        self.knowsRole = true
         self.queue = previewQueue
         self.state = state
     }
@@ -218,17 +245,22 @@ public final class SubmissionReviews {
         isReviewer ? queue.sites.filter { !alerted.contains(Self.alertKey($0)) } : []
     }
 
-    /// Dive sites waiting, for the badge on the app's icon (Serge,
+    /// Rejected edits the reviewer hasn't been alerted to yet.
+    public var newEdits: [SiteEdit] {
+        isReviewer ? queue.edits.filter { !alerted.contains(Self.alertKey($0)) } : []
+    }
+
+    /// Dive sites and rejected edits waiting, for the badge on the app's icon (Serge,
     /// 2027-01-01). Nil until this account's queue is known, so the badge the
     /// last notification set stays; signing out clears it.
     public var badgeCount: Int? {
-        isReviewer && state == .loaded ? queue.sites.count : nil
+        isReviewer && state == .loaded ? queue.sites.count + queue.edits.count : nil
     }
 
     /// The reviewer saw or closed the alert, or opened the queue.
     public func markAlerted() {
         // Only what is still waiting is worth remembering, once that is known.
-        let waiting = Set(queue.sites.map(Self.alertKey))
+        let waiting = Set(queue.sites.map { Self.alertKey($0) } + queue.edits.map { Self.alertKey($0) })
         let seen = state == .loaded ? waiting : alerted.union(waiting)
         guard seen != alerted else { return }
         alerted = seen
@@ -239,11 +271,27 @@ public final class SubmissionReviews {
         "\(submission.id.uuidString) \(submission.site.submission.map { SyncCoding.format($0.submittedAt) } ?? "")"
     }
 
+    private static func alertKey(_ edit: SiteEdit) -> String { "edit \(edit.id.uuidString)" }
+
+    // MARK: Edits before publishing
+
+    /// The reviewer's changes to this version of a submission, not sent yet.
+    public func draft(for submission: SiteForReview) -> SiteFields? { drafts[Self.draftKey(submission)] }
+
+    /// Nil, or the site as it was sent, drops the changes.
+    public func setDraft(_ fields: SiteFields?, for submission: SiteForReview) {
+        drafts[Self.draftKey(submission)] = fields == submission.site.fields ? nil : fields
+    }
+
+    private static func draftKey(_ submission: SiteForReview) -> String { "\(submission.id.uuidString) \(submission.version)" }
+
     /// Follows sign-in: asks whether this account reviews, and loads the queue.
     public func accountChanged(_ account: Account?) async {
         guard remote != nil, account != self.account else { return }
         self.account = account
         isReviewer = false
+        knowsRole = false
+        drafts = [:]
         queue = ReviewQueue()
         state = .loading
         decisionError = nil
@@ -256,6 +304,7 @@ public final class SubmissionReviews {
             let reviewer = try await remote.isReviewer()
             guard account == asking else { return }
             isReviewer = reviewer
+            knowsRole = true
             guard reviewer else { return }
             let latest = try await remote.queue()
             guard account == asking else { return }
@@ -267,15 +316,30 @@ public final class SubmissionReviews {
         }
     }
 
-    /// Publishes a site, or declines it with a note its diver sees.
+    /// Publishes a site, with the reviewer's edits if there are any (the diver
+    /// is then asked about them), or declines it with a note its diver sees.
     /// - Parameter excluded: photos and videos to leave off the public page.
     /// - Returns: whether the decision was saved.
     @discardableResult
     public func decide(_ submission: SiteForReview, approve: Bool, note: String? = nil, leavingOut excluded: Set<UUID> = []) async -> Bool {
-        let done = await send { try await $0.decide(site: submission.id, version: submission.version, approve: approve, note: note, leavingOut: excluded.sorted { $0.uuidString < $1.uuidString }) }
+        let edits = approve ? draft(for: submission) : nil
+        let done = await send { try await $0.decide(site: submission.id, version: submission.version, approve: approve, note: note, leavingOut: excluded.sorted { $0.uuidString < $1.uuidString }, edits: edits) }
         if done {
+            setDraft(nil, for: submission)
             queue.sites.removeAll { $0.id == submission.id }
             if approve { onPublished?() }
+        }
+        return done
+    }
+
+    /// Decides about an edit its diver rejected: keep it, go back to the
+    /// diver's version, or publish `fields` instead.
+    @discardableResult
+    public func settle(_ edit: SiteEdit, _ outcome: SiteEdit.Outcome, fields: SiteFields? = nil) async -> Bool {
+        let done = await send { try await $0.settle(edit: edit.id, outcome: outcome, fields: outcome == .changed ? fields : nil) }
+        if done {
+            queue.edits.removeAll { $0.id == edit.id }
+            if outcome != .kept { onPublished?() }
         }
         return done
     }
@@ -327,6 +391,7 @@ public extension ReviewQueue {
             SpeciesForReview(diveID: UUID(uuidString: "5A3E0000-0000-4000-8000-0000000000D1")!, sightingID: UUID(uuidString: "5A3E0000-0000-4000-8000-0000000000E1")!,
                              name: "Sample fish (placeholder)", count: 2, note: "Under a ledge (placeholder)", startTime: Date(timeIntervalSince1970: 1_796_000_000),
                              siteName: "Sample Cove (placeholder)", countryCode: "PH", coordinate: Coordinate(latitude: 9.5, longitude: 123.25)),
-        ]
+        ],
+        edits: SiteEdit.samples.filter { $0.status == .rejected }
     )
 }
