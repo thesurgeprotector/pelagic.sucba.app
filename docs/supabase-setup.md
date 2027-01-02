@@ -22,7 +22,7 @@ To check the rules, paste `supabase/tests/sync_rules_test.sql` into the SQL edit
 
 **Sign in with Apple** (needs a paid Apple Developer account):
 
-1. In Xcode, set your team on the Pelagic target, change the bundle ID in `Config/Brand.xcconfig` from the placeholder, and add the **Sign in with Apple** capability (Signing & Capabilities > + Capability).
+1. In Xcode, set your paid team on the Pelagic and widget targets, and change the bundle ID in `Config/Brand.xcconfig` from the placeholder. The **Sign in with Apple** capability is already in `Config/App.entitlements`; automatic signing registers it. A free team can't sign it.
 2. In Supabase, **Authentication > Sign In / Providers > Apple**: turn it on and add the app's bundle ID under **Client IDs**. The native iPhone flow needs nothing else (no secret key, no redirect URL).
 
 ## 4. Give the app the keys
