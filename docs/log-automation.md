@@ -13,7 +13,7 @@ the app filling or showing it; nothing the diver typed is deleted.
 | Night and early morning tags | Tags the dive Night or Early Morning (`dawn`) from sunrise and sunset at its pin or site. | `SunTimes`, `DaylightPeriod`, `SunTags` |
 | Moon phase | Phase and lit fraction at the dive's start. | `MoonPhase` |
 | Tide stage | High, low, rising or falling, from the conditions lookup's sea levels. | `TideStage` |
-| Likely species | Top 10 species likely (then possible, never unlikely) at the place this month; tapping one adds it and the next moves up. | `LikelySpecies` |
+| Likely species | Top 10 species likely (then possible, never unlikely) at the place this month; tapping one adds it and the next moves up. Any species already on the dive, however it was added (tick, group list, typed name), is left out of this list and of each group's top 5, on that dive only (Serge, 2026-12-30). | `LikelySpecies` |
 
 Dive site auto-match (nearest site from the pin) is left for later, when the
 site catalog is bigger (Serge, 2026-12-14).

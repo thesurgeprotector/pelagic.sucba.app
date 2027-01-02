@@ -69,7 +69,7 @@ struct DiveSpeciesCard: View {
             HStack(spacing: 8) {
                 ForEach(orderedCategories) { category in
                     Button { picking = category } label: {
-                        Label(category.name, systemImage: category.systemImage)
+                        SpeciesSymbolLabel(title: category.name, symbol: category.systemImage)
                             .font(.subheadline)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 7)

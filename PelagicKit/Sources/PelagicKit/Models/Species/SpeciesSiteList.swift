@@ -65,13 +65,16 @@ public struct SpeciesSiteList: Sendable, Equatable {
     /// Builds the list for an area's centre. `ownSightings` are the diver's
     /// own logged counts by species id and month (1-12) in this area; they
     /// join at step 2.
-    public static func make(area: SpeciesArea, category: String, month: Int, database: SpeciesDatabase, ownSightings: [String: [Int: Int]] = [:], limit: Int = limit) -> SpeciesSiteList {
-        make(area: area, point: area.center, category: category, month: month, database: database, ownSightings: ownSightings, limit: limit)
+    public static func make(area: SpeciesArea, category: String, month: Int, database: SpeciesDatabase, ownSightings: [String: [Int: Int]] = [:], excluding: Set<String> = [], limit: Int = limit) -> SpeciesSiteList {
+        make(area: area, point: area.center, category: category, month: month, database: database, ownSightings: ownSightings, excluding: excluding, limit: limit)
     }
 
     /// Builds the list for a place: its area's reports (if any), topped up
-    /// with species whose range covers `point`.
-    public static func make(area: SpeciesArea?, point: Coordinate, category: String, month: Int, database: SpeciesDatabase, ownSightings: [String: [Int: Int]] = [:], limit: Int = limit) -> SpeciesSiteList {
+    /// with species whose range covers `point`. Species in `excluding` (ids
+    /// already on the dive) are left out and the next ones move up, so the
+    /// top slots always hold species not yet logged (Serge, 2026-12-30);
+    /// they still count when choosing how far to fall back.
+    public static func make(area: SpeciesArea?, point: Coordinate, category: String, month: Int, database: SpeciesDatabase, ownSightings: [String: [Int: Int]] = [:], excluding: Set<String> = [], limit: Int = limit) -> SpeciesSiteList {
         let rows = (area?.categories[category] ?? []).filter { database.profile(id: $0.species) != nil }
         let i = min(max(month, 1), 12) - 1
         func own(_ id: String) -> Int { ownSightings[id]?[i + 1] ?? 0 }
@@ -92,7 +95,7 @@ public struct SpeciesSiteList: Sendable, Equatable {
         }
         let ranking = counts[chosen]!
         var entries = rows.compactMap { row -> Entry? in
-            guard let profile = database.profile(id: row.species) else { return nil }
+            guard !excluding.contains(row.species), let profile = database.profile(id: row.species) else { return nil }
             let monthCount = row.total(month: i + 1) + own(row.species)
             let count = ranking[row.species] ?? 0
             guard count > 0 else { return nil }
@@ -101,24 +104,29 @@ public struct SpeciesSiteList: Sendable, Equatable {
                          rangeLevel: profile.range.level(near: point))
         }
         .sorted { a, b in
-            if a.count != b.count { return a.count > b.count }
-            if a.yearCount != b.yearCount { return a.yearCount > b.yearCount }
-            return a.profile.commonName < b.profile.commonName
+            // Serge (2026-12-15): Likely always first, then Possible, then
+            // Unlikely; most reports first within each.
+            if a.likelihood != b.likelihood { return a.likelihood.order < b.likelihood.order }
+            return Entry.reportOrder(a, b)
         }
         if entries.isEmpty { chosen = .range }
         if entries.count < limit {
-            let listed = Set(entries.map(\.id))
+            let listed = Set(entries.map(\.id)).union(excluding)
             let inRange = database.species
                 .filter { $0.category == category && !listed.contains($0.id) }
                 .compactMap { profile -> Entry? in
                     guard let level = profile.range.level(near: point) else { return nil }
                     return Entry(profile: profile, count: 0, monthCount: 0, yearCount: 0, likelihood: level == .rare ? .unlikely : .possible, rangeLevel: level)
                 }
-                .sorted { a, b in
-                    let ra = a.rangeLevel.map(SpeciesRange.rank) ?? -1, rb = b.rangeLevel.map(SpeciesRange.rank) ?? -1
-                    return ra != rb ? ra > rb : a.profile.commonName < b.profile.commonName
-                }
+                .sorted(by: Entry.reportOrder)
             entries += inRange
+            // Range-only species are never Likely; keep them after reported
+            // species of the same or a stronger label.
+            entries = entries.enumerated()
+                .sorted { a, b in
+                    a.element.likelihood != b.element.likelihood ? a.element.likelihood.order < b.element.likelihood.order : a.offset < b.offset
+                }
+                .map(\.element)
         }
         return SpeciesSiteList(area: area, point: point, category: category, month: i + 1, step: chosen, stepTotals: totals, entries: Array(entries.prefix(limit)))
     }
@@ -142,6 +150,15 @@ public enum Likelihood: String, Sendable, Equatable, CaseIterable {
     case unlikely
 
     public static let minimumMonthReports = 3
+
+    /// List order: Likely, then Possible, then Unlikely.
+    public var order: Int {
+        switch self {
+        case .likely: 0
+        case .possible: 1
+        case .unlikely: 2
+        }
+    }
 
     public static func at(_ point: Coordinate, profile: SpeciesProfile, month: Int, reports: AreaSpeciesReports?, ownReports: Int = 0) -> Likelihood {
         guard let level = profile.range.level(near: point) else { return .unlikely }
@@ -180,5 +197,23 @@ extension DiveLog {
         var calendar = Calendar(identifier: .gregorian)
         if let id = timeZoneIdentifier, let zone = TimeZone(identifier: id) { calendar.timeZone = zone }
         return calendar.component(.month, from: startTime)
+    }
+}
+
+extension SpeciesSiteList.Entry {
+    /// The order within one likelihood label, shared by a group's site list
+    /// and the mixed likely-species list so that cutting each group to its
+    /// top few never changes which species the mixed list shows: most
+    /// reports, then most reports all year, then the strongest range, then
+    /// English names before Latin-only ones, then by name and id.
+    static func reportOrder(_ a: Self, _ b: Self) -> Bool {
+        if a.count != b.count { return a.count > b.count }
+        if a.yearCount != b.yearCount { return a.yearCount > b.yearCount }
+        let ra = a.rangeLevel.map(SpeciesRange.rank) ?? -1, rb = b.rangeLevel.map(SpeciesRange.rank) ?? -1
+        if a.count == 0, ra != rb { return ra > rb }
+        let la = a.profile.commonName == a.profile.scientificName, lb = b.profile.commonName == b.profile.scientificName
+        if la != lb { return lb }
+        if a.profile.commonName != b.profile.commonName { return a.profile.commonName < b.profile.commonName }
+        return a.id < b.id
     }
 }

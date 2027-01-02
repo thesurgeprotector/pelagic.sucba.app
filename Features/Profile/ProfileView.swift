@@ -42,6 +42,7 @@ struct ProfileView: View {
                     }
                     accountCard
                     if env.reviews.isReviewer { reviewCard }
+                    if showsOutlines { outlinesCard }
                     certifications
                     stampsCard
                     lifeListCard
@@ -81,6 +82,34 @@ struct ProfileView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Review Submissions").font(.headline).foregroundStyle(.primary)
                     Text(reviewSummary).font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 8)
+    }
+
+    /// The outline tool is for the team. Debug builds always show it: the
+    /// phone can't sign in yet (Serge, 2026-12-31).
+    private var showsOutlines: Bool {
+        #if DEBUG
+        true
+        #else
+        env.reviews.isReviewer
+        #endif
+    }
+
+    private var outlinesCard: some View {
+        NavigationLink { OutlineReviewView() } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "lasso").font(.title3).foregroundStyle(.tint).frame(width: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Dive Site Outlines").font(.headline).foregroundStyle(.primary)
+                    Text("Check, adjust and draw them").font(.subheadline).foregroundStyle(.secondary)
                 }
                 Spacer()
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)

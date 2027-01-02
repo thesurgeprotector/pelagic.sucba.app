@@ -111,7 +111,7 @@ struct SpeciesThumbnail: View {
     }
 
     private var symbol: some View {
-        Image(systemName: systemImage).font(.title3).foregroundStyle(.secondary)
+        Image(speciesSymbol: systemImage).font(.title3).foregroundStyle(.secondary)
     }
 }
 
@@ -481,8 +481,31 @@ struct MonthReportsChart: View {
     }
 }
 
+extension Image {
+    /// A species group's symbol: an icon in the app's asset catalog when
+    /// there is one by that name (the octopus, which SF Symbols lacks),
+    /// else the SF Symbol.
+    init(speciesSymbol name: String) {
+        if UIImage(named: name) != nil {
+            self.init(name)
+        } else {
+            self.init(systemName: name)
+        }
+    }
+}
+
+/// A label whose icon is a species group's symbol.
+struct SpeciesSymbolLabel: View {
+    let title: String
+    let symbol: String
+
+    var body: some View {
+        Label { Text(title) } icon: { Image(speciesSymbol: symbol) }
+    }
+}
+
 extension SpeciesDatabase {
-    /// SF Symbol for a species' group.
+    /// Symbol (SF Symbol or app icon) for a species' group.
     func systemImage(for profile: SpeciesProfile?) -> String {
         category(id: profile?.category)?.systemImage ?? "fish"
     }
