@@ -36,6 +36,8 @@ struct PelagicApp: App {
         #if DEBUG
         if let probe = SpeciesDebugProbe.fromLaunchArguments() {
             probe
+        } else if let probe = SubmissionDebugProbe.fromLaunchArguments() {
+            probe
         } else if let probe = planningProbe {
             probe
         } else {
@@ -81,6 +83,7 @@ struct PelagicApp: App {
                     guard phase == .active else { return }
                     environment.sync.requestSync()
                     Task { await environment.sites.refresh() }
+                    Task { await environment.reviews.reload() }
                 }
         }
     }

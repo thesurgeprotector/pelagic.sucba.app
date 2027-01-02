@@ -2,18 +2,21 @@ import SwiftUI
 import PelagicKit
 
 /// The public sites' detail fields (`SiteDetails`) for a diver's own site,
-/// so a submitted site's page looks like every other site page. All
-/// optional. Measurements show in the diver's units and are stored metric.
+/// so a submitted site's page looks like every other site page. Submitting
+/// needs the description and access; the rest is optional. Measurements show in the diver's units and are stored metric.
 struct DiverSiteDetailsFields: View {
     @Binding var details: SiteDetails
     let units: UnitPreferences
+    /// Marked while submitting the site still needs them.
+    var needsDescription = false
+    var needsAccess = false
 
     var body: some View {
         Section {
             TextField("What makes it worth diving?", text: text(\.summary), axis: .vertical)
                 .lineLimit(3...8)
             VStack(alignment: .leading, spacing: 8) {
-                Text("Access")
+                NeededHeader("Access", needed: needsAccess)
                 HStack {
                     ForEach(SiteAccess.allCases, id: \.self) { access in
                         SelectChip(title: access.title, selected: details.access.contains(access)) {
@@ -27,7 +30,7 @@ struct DiverSiteDetailsFields: View {
             MeasureField(title: "Deepest", value: $details.depthMaxMeters, kind: .length, units: units)
             OptionalPicker(title: "Current", selection: $details.current) { $0.title }
         } header: {
-            Text("About the site")
+            NeededHeader("About the site", needed: needsDescription)
         }
         Section {
             TextField("Getting in and out", text: text(\.entryNotes), axis: .vertical)

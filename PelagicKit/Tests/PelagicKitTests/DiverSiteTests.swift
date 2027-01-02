@@ -8,7 +8,8 @@ struct DiverSiteTests {
     static let pin = Coordinate(latitude: 9.5, longitude: 123.25)
 
     static func site(name: String = "Sample Wall (placeholder)", pin: Coordinate? = pin, countryCode: String? = "PH") -> DiverSite {
-        DiverSite(name: name, location: DiveLocation(coordinate: pin, country: countryCode == nil ? nil : "Philippines", countryCode: countryCode))
+        DiverSite(name: name, location: DiveLocation(coordinate: pin, country: countryCode == nil ? nil : "Philippines", region: "Sample Island (placeholder)", countryCode: countryCode),
+                  types: [.wall], details: SiteDetails(summary: "Ten chars.", access: [.boat]))
     }
 
     // MARK: Credit
@@ -36,6 +37,59 @@ struct DiverSiteTests {
         #expect(Self.site(name: " ").submissionProblems == [.missingName])
         #expect(Self.site(pin: nil).submissionProblems == [.missingPin])
         #expect(Self.site(countryCode: nil).submissionProblems == [.missingCountry])
+    }
+
+    @Test func submissionNeedsPlaceTypeAccessAndDescription() {
+        var site = Self.site()
+        site.location.region = " "
+        #expect(site.submissionProblems == [.missingPlace])
+        site.location.stateOrRegion = "Bohol"
+        #expect(site.canSubmit)
+
+        site.types = []
+        site.details.access = []
+        site.details.summary = "  Nine char  "
+        #expect(site.submissionProblems == [.missingType, .missingAccess, .shortDescription])
+        // The team can still publish a site sent before these were required.
+        #expect(site.canPublish)
+        #expect(!Self.site(pin: nil).canPublish)
+
+        // Depth, level and hazards stay optional, and there can be several ways in.
+        site = Self.site()
+        site.details.access = [.shore, .boat]
+        #expect(site.canSubmit && site.details.depthMaxMeters == nil && site.details.level == nil && site.details.hazards.isEmpty)
+    }
+
+    @Test func mediaNeedsTheOwnersPermission() {
+        var site = Self.site()
+        site.media = [SiteMedia()]
+        site.setSubmitted(true, credit: .anonymous)
+        #expect(site.submissionProblems == [.missingMediaPermission])
+        let given = Date(timeIntervalSince1970: 1_800_000_000)
+        site.setMediaPermission(true, at: given)
+        #expect(site.canSubmit && site.submission?.mediaPermissionAt == given)
+
+        // It holds when the site is sent again, and can be taken back.
+        site.submission?.review = SiteReview(status: .rejected)
+        site.resubmit()
+        #expect(site.canSubmit)
+        site.setMediaPermission(false)
+        #expect(!site.canSubmit)
+    }
+
+    @Test func mediaPathsNameNoAccount() throws {
+        let id = try #require(UUID(uuidString: "5A3E0000-0000-4000-8000-0000000000F1"))
+        let site = try #require(UUID(uuidString: "5A3E0000-0000-4000-8000-000000000001"))
+        #expect(SiteMedia(id: id).path(site: site) == "5a3e0000-0000-4000-8000-000000000001/5a3e0000-0000-4000-8000-0000000000f1.jpg")
+        #expect(SiteMedia(id: id, kind: .video).path(site: site) == "5a3e0000-0000-4000-8000-000000000001/5a3e0000-0000-4000-8000-0000000000f1.mp4")
+        #expect(SiteMedia(id: id, kind: .video).thumbnailPath(site: site) == "5a3e0000-0000-4000-8000-000000000001/5a3e0000-0000-4000-8000-0000000000f1-thumb.jpg")
+    }
+
+    @Test func mediaSurvivesCodingAndOddItemsAreLeftOut() throws {
+        let site = DiverSite.samples[1]
+        #expect(try SyncCoding.decoder.decode(DiverSite.self, from: SyncCoding.encoder.encode(site)) == site)
+        let odd = #"{"id":"5A3E0000-0000-4000-8000-000000000001","media":[{"id":"5A3E0000-0000-4000-8000-0000000000F1","kind":"photo"},{"id":"5A3E0000-0000-4000-8000-0000000000F2","kind":"hologram"},3]}"#
+        #expect(try SyncCoding.decoder.decode(DiverSite.self, from: Data(odd.utf8)).media.count == 1)
     }
 
     // MARK: The toggle

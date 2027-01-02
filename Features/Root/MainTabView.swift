@@ -32,6 +32,7 @@ struct MainTabView: View {
                 FriendsView()
             }
         }
+        .modifier(NewSubmissionAlert())
         .onChange(of: env.router.link, initial: true) { _, link in
             guard let link else { return }
             selection = link == .gear ? .gear : .log

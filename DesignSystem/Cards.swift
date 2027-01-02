@@ -9,6 +9,8 @@ struct Card<Content: View>: View {
     var action: (() -> Void)? = nil
     /// Extra control in the title row, such as a menu.
     var accessory: AnyView? = nil
+    /// Color of the title's icon, e.g. orange for a warning.
+    var iconColor: Color? = nil
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -16,7 +18,7 @@ struct Card<Content: View>: View {
             HStack {
                 Label(title, systemImage: systemImage)
                     .font(.headline)
-                    .labelStyle(CardTitleLabelStyle())
+                    .labelStyle(CardTitleLabelStyle(iconColor: iconColor))
                 Spacer()
                 if let accessory { accessory }
                 if let actionTitle, let action {
@@ -33,9 +35,11 @@ struct Card<Content: View>: View {
 }
 
 private struct CardTitleLabelStyle: LabelStyle {
+    let iconColor: Color?
+
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 8) {
-            configuration.icon.foregroundStyle(.tint).imageScale(.medium)
+            configuration.icon.foregroundStyle(iconColor.map { AnyShapeStyle($0) } ?? AnyShapeStyle(.tint)).imageScale(.medium)
             configuration.title
         }
     }
