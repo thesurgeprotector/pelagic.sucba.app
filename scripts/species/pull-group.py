@@ -31,6 +31,11 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 SITES = os.path.join(ROOT, 'PelagicKit/Sources/PelagicKit/Resources/DiveSites.json')
 MIN_OBS = 2
 RADIUS_KM = 20
+# iNaturalist names WoRMS doesn't know yet, looked up under WoRMS's name.
+WORMS_NAMES = {
+    'Aethalodelphis obliquidens': 'Lagenorhynchus obliquidens',  # Pacific white-sided dolphin
+    'Aethalodelphis obscurus': 'Lagenorhynchus obscurus',  # dusky dolphin
+}
 UA = {'User-Agent': 'PelagicSpeciesPull/1.0 (dive log species list; build-time script)'}
 B32 = '0123456789bcdefghjkmnpqrstuvwxyz'
 
@@ -47,6 +52,14 @@ def get(url, tries=5):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
+            if e.code == 429:
+                # Rate limited: pause for hours rather than keep knocking (Serge, 2026-12-15).
+                # PELAGIC_429_PAUSE sets the pause in seconds (default 3 hours).
+                pause = int(os.environ.get('PELAGIC_429_PAUSE', 3 * 3600))
+                print(time.strftime('%H:%M'), '429 from', url.split('?')[0][:80],
+                      '- pausing', pause // 60, 'min', flush=True)
+                time.sleep(pause)
+                continue
             time.sleep(5 * (t + 1))
         except Exception:
             time.sleep(5 * (t + 1))
@@ -54,8 +67,8 @@ def get(url, tries=5):
 
 
 def inat(path, **q):
-    time.sleep(1.1)
-    return get('https://api.inaturalist.org/v1/' + path + '?' + urllib.parse.urlencode(q))
+    time.sleep(1.5)
+    return get('https://api.inaturalist.org/v1/' + path + '?' + urllib.parse.urlencode(q), tries=4)
 
 
 def geohash(lat, lon, p):
@@ -152,10 +165,10 @@ def main():
 
     # 2. Profiles.
     for j, name in enumerate(names):
-        if name in C['species']: continue
+        if name in C['species'] and (C['species'][name].get('aphia') or name not in WORMS_NAMES): continue
         t = total[name]
         p = {'inat': t['inat'], 'common': t['common'], 'sites': t['sites'], 'obs': t['obs']}
-        w = get('https://www.marinespecies.org/rest/AphiaRecordsByName/' + urllib.parse.quote(name) + '?like=false&marine_only=true') or []
+        w = get('https://www.marinespecies.org/rest/AphiaRecordsByName/' + urllib.parse.quote(WORMS_NAMES.get(name, name)) + '?like=false&marine_only=true') or []
         a = next((x for x in w if x['status'] == 'accepted'), w[0] if w else None)
         if a:
             p.update(aphia=a['AphiaID'] if a['status'] == 'accepted' else a['valid_AphiaID'], valid=a['valid_name'],
@@ -164,9 +177,12 @@ def main():
             print('no WoRMS record, skipped:', name, flush=True)
         tx = inat('taxa/' + str(t['inat']))['results'][0]
         p['wikipedia_url'] = tx.get('wikipedia_url')
-        q = f'SELECT ?i ?s WHERE {{?i wdt:P225 "{name}". OPTIONAL{{?i wdt:P141 ?st. ?st rdfs:label ?s FILTER(lang(?s)="en")}}}}'
-        wd = get('https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(q))
-        b = (wd or {}).get('results', {}).get('bindings', [])
+        b = []
+        for taxon in dict.fromkeys([name, WORMS_NAMES.get(name, name)]):
+            q = f'SELECT ?i ?s WHERE {{?i wdt:P225 "{taxon}". OPTIONAL{{?i wdt:P141 ?st. ?st rdfs:label ?s FILTER(lang(?s)="en")}}}}'
+            wd = get('https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(q))
+            b = (wd or {}).get('results', {}).get('bindings', [])
+            if b: break
         if b:
             p['wikidata'] = b[0]['i']['value'].rsplit('/', 1)[-1]
             p['iucn'] = b[0].get('s', {}).get('value')
@@ -189,7 +205,11 @@ def main():
                  term_id=17, term_value_id=18, order_by='votes', per_page=8)
         p['photos'] = []
         for o in r['results']:
-            ph = o['photos'][0]
+            # The filter matches observations with at least one free photo,
+            # not only the first one: take the first photo that is free.
+            ph = next((x for x in o['photos'] if x.get('license_code') in ('cc0', 'cc-by', 'cc-by-sa')), None)
+            if not ph:
+                continue
             m = re.search(r'photos/(\d+)/square\.(\w+)', ph['url'])
             if m: p['photos'].append([m.group(1), m.group(2), ph.get('license_code'), o['user'].get('name') or o['user']['login']])
         C['species'][name] = p
@@ -207,13 +227,32 @@ def main():
         if k in C['sites']: continue
         lat, lon = k.split(',')
         out = {'i': {}, 'o': {}}
-        for tid, name, _, _ in C['counts'].get(k, []):
-            if name not in want: continue
-            h = []
-            for q in ({'quality_grade': 'research'}, {'verifiable': 'true'}):
-                r = inat('observations/histogram', taxon_id=tid, lat=lat, lng=lon, radius=RADIUS_KM, interval='month_of_year', date_field='observed', **q)
-                h.append([r['results']['month_of_year'].get(str(m), 0) for m in range(1, 13)])
-            out['i'][name] = [h[0], [max(0, b - a) for a, b in zip(*h)]]
+        here = [(tid, name) for tid, name, _, _ in C['counts'].get(k, []) if name in want]
+        if len(here) > 12:
+            # Many species here: 24 species-count calls (12 months x research /
+            # all verifiable) cost fewer requests than 2 histograms each.
+            h = {name: [[0] * 12, [0] * 12] for _, name in here}
+            names_here = {tid: name for tid, name in here}
+            for mi in range(12):
+                for qi, q in enumerate(({'quality_grade': 'research'}, {'verifiable': 'true'})):
+                    page = 1
+                    while True:
+                        r = inat('observations/species_counts', taxon_id=group_inat, lat=lat, lng=lon, radius=RADIUS_KM,
+                                 month=mi + 1, per_page=500, page=page, **q)
+                        for x in r['results']:
+                            nm = names_here.get(x['taxon']['id'])
+                            if nm: h[nm][qi][mi] = x['count']
+                        if page * 500 >= r.get('total_results', 0): break
+                        page += 1
+            for name, (rg, allv) in h.items():
+                out['i'][name] = [rg, [max(0, b - a) for a, b in zip(rg, allv)]]
+        else:
+            for tid, name in here:
+                h = []
+                for q in ({'quality_grade': 'research'}, {'verifiable': 'true'}):
+                    r = inat('observations/histogram', taxon_id=tid, lat=lat, lng=lon, radius=RADIUS_KM, interval='month_of_year', date_field='observed', **q)
+                    h.append([r['results']['month_of_year'].get(str(m), 0) for m in range(1, 13)])
+                out['i'][name] = [h[0], [max(0, b - a) for a, b in zip(*h)]]
         geo = urllib.parse.quote(circle(float(lat), float(lon), RADIUS_KM))
         ob = get(f'https://api.obis.org/v3/occurrence?taxonid={group_obis}&geometry={geo}&size=10000&fields=scientificName,month,eventDate,datasetName') or {}
         if ob.get('total', 0) > 10000: out['cap'] = ob['total']

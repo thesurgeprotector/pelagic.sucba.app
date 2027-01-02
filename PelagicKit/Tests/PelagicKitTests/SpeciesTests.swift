@@ -13,12 +13,36 @@ struct SpeciesTests {
 
     // MARK: Bundled data
 
+    @Test func speciesLoadFromSeparateFiles() throws {
+        let main = #"{"version":1,"pulled":"x","categories":[],"species":[],"areas":[],"parts":["Species-a","Species-b"]}"#
+        let files = ["Species": main, "Species-a": #"{"species":[]}"#, "Species-b": #"{"species":[]}"#]
+        var read: [String] = []
+        let db = try SpeciesDatabase.load { name in
+            read.append(name)
+            return Data(try #require(files[name]).utf8)
+        }
+        #expect(read == ["Species", "Species-a", "Species-b"])
+        #expect(db.parts == nil)
+        #expect(throws: (any Error).self) { try SpeciesDatabase.load { _ in throw SpeciesDatabase.LoadError.missing } }
+    }
+
     @Test func bundledDatabaseLoads() throws {
         let loaded = try SpeciesDatabase.loadBundled()
-        #expect(loaded.species.count == 208)
+        #expect(loaded.parts == nil)
+        #expect(loaded.species.count == 10871)
         #expect(loaded.species.filter { $0.category == "sharks" }.count == 90)
         #expect(loaded.species.filter { $0.category == "turtles" }.count == 7)
         #expect(loaded.species.filter { $0.category == "rays" }.count == 111)
+        #expect(loaded.species.filter { $0.category == "cephalopods" }.count == 114)
+        #expect(loaded.species.filter { $0.category == "mammals" }.count == 67)
+        #expect(loaded.species.filter { $0.category == "jellies" }.count == 93)
+        #expect(loaded.species.filter { $0.category == "eels" }.count == 156)
+        #expect(loaded.species.filter { $0.category == "nudibranchs" }.count == 1272)
+        #expect(loaded.species.filter { $0.category == "crustaceans" }.count == 1219)
+        #expect(loaded.species.filter { $0.category == "echinoderms" }.count == 555)
+        #expect(loaded.species.filter { $0.category == "corals" }.count == 859)
+        #expect(loaded.species.filter { $0.category == "sponges" }.count == 558)
+        #expect(loaded.species.filter { $0.category == "mollusks" }.count == 2101)
         #expect(loaded.categories.first?.id == "sharks")
         #expect(loaded.categories.last?.id == "other")
         #expect(loaded.categories.contains { $0.id == "turtles" && $0.name == "Sea Turtles" })
@@ -36,7 +60,8 @@ struct SpeciesTests {
             // Some newly described or renamed rays have no English Wikipedia
             // article or no IUCN status under their current name yet: they
             // show none rather than a guess. Sharks and turtles have both.
-            if profile.category != "rays" {
+            // Jellyfish are rarely assessed by the IUCN, so most have no status.
+            if !["rays", "cephalopods", "mammals", "jellies", "eels", "nudibranchs", "crustaceans", "echinoderms", "corals", "sponges", "algae", "fish", "mollusks"].contains(profile.category) {
                 #expect(profile.iucn != nil)
                 #expect(!profile.description.isEmpty)
             }
@@ -55,6 +80,217 @@ struct SpeciesTests {
         let rays = db.species.filter { $0.category == "rays" }
         #expect(rays.filter { $0.iucn == nil }.count <= 7)
         #expect(rays.filter { $0.description.isEmpty }.count <= 11)
+    }
+
+    @Test func almostEveryCephalopodHasAStatusAndDescription() {
+        let cephalopods = db.species.filter { $0.category == "cephalopods" }
+        #expect(cephalopods.filter { $0.iucn == nil }.count <= 15)
+        #expect(cephalopods.filter { $0.description.isEmpty }.count <= 17)
+    }
+
+    @Test func cephalopodsAtDiveSites() throws {
+        // Catalina in December: the lesser two-spot octopus is the most reported.
+        let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
+        let december = SpeciesSiteList.make(area: catalinaArea, category: "cephalopods", month: 12, database: db)
+        #expect(december.entries.first?.profile.commonName == "Lesser two-spot octopus")
+        #expect(db.findSpecies("blue-ringed").map(\.commonName).contains("Greater blue-ringed octopus"))
+        #expect(db.findSpecies("blue ringed").map(\.commonName).contains("Greater blue-ringed octopus"))
+        // Names that start with the query come before later-word matches.
+        let names = db.findSpecies("l", limit: 20000).map(\.commonName)
+        let lemon = try #require(names.firstIndex(of: "Lemon shark"))
+        let longarm = try #require(names.firstIndex(of: "Atlantic longarm octopus"))
+        #expect(lemon < longarm)
+        #expect(db.findSpecies("mimic", category: "cephalopods").first?.scientificName == "Thaumoctopus mimicus")
+    }
+
+    @Test func marineMammals() throws {
+        let mammals = db.species.filter { $0.category == "mammals" }
+        #expect(mammals.allSatisfy { !$0.description.isEmpty })
+        #expect(mammals.filter { $0.iucn == nil }.count <= 1)
+        // Catalina in December: California sea lions lead the confirmed
+        // sightings, then Risso's dolphins.
+        let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
+        let december = SpeciesSiteList.make(area: catalinaArea, category: "mammals", month: 12, database: db)
+        let names = december.entries.map(\.profile.commonName)
+        #expect(names.first == "California sea lion")
+        #expect(names.contains("Risso's dolphin"))
+        // Renamed dolphins are found by their common names.
+        #expect(db.findSpecies("dusky").map(\.commonName).contains("Dusky dolphin"))
+        #expect(db.findSpecies("white-sided").map(\.commonName).contains("Pacific white-sided dolphin"))
+        #expect(db.findSpecies("manatee").first?.commonName == "West Indian manatee")
+        #expect(db.findSpecies("sea otter").first?.scientificName == "Enhydra lutris")
+    }
+
+    @Test func jellyfish() {
+        let jellies = db.species.filter { $0.category == "jellies" }
+        #expect(jellies.filter { $0.description.isEmpty }.count <= 19)
+        #expect(db.findSpecies("man o' war").map(\.scientificName).contains("Physalia physalis"))
+        #expect(db.findSpecies("box jelly").count >= 3)
+        #expect(db.findSpecies("moon jelly").map(\.scientificName).contains("Aurelia aurita"))
+        #expect(db.category(id: "jellies")?.systemImage == "SpeciesJellyfish")
+    }
+
+    @Test func eels() throws {
+        let eels = db.species.filter { $0.category == "eels" }
+        #expect(eels.filter { $0.description.isEmpty }.count <= 6)
+        #expect(eels.filter { $0.iucn == nil }.count <= 5)
+        #expect(db.findSpecies("ribbon eel").first?.scientificName == "Rhinomuraena quaesita")
+        #expect(db.findSpecies("green moray").first?.scientificName == "Gymnothorax funebris")
+        #expect(db.findSpecies("garden eel").count >= 5)
+        #expect(db.findSpecies("snowflake").map(\.scientificName).contains("Echidna nebulosa"))
+        #expect(db.category(id: "eels")?.systemImage == "SpeciesEel")
+        // Catalina: the California moray is the eel divers report there.
+        let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
+        let list = SpeciesSiteList.make(area: catalinaArea, category: "eels", month: 12, database: db)
+        #expect(list.entries.contains { $0.profile.commonName == "California moray" })
+        // Freshwater eels (Anguillidae) are eels too, not fish.
+        #expect(db.profile(named: "American eel")?.category == "eels")
+        // An Atlantic eel: stray far-off records don't put it in California.
+        #expect(db.profile(named: "American eel")?.range.level(near: catalina) == nil)
+        // The fish pull also reported eels: they show only under Eels.
+        let fish = SpeciesSiteList.make(area: catalinaArea, category: "fish", month: 12, database: db, limit: 500)
+        #expect(!fish.entries.contains { $0.profile.commonName == "California moray" })
+    }
+
+    @Test func everyReportSitsInItsSpeciesGroup() {
+        for area in db.areas {
+            for (category, rows) in area.categories {
+                for row in rows {
+                    #expect(db.profile(id: row.species)?.category == category, "\(area.name): \(row.species) under \(category)")
+                }
+            }
+        }
+    }
+
+    @Test func seaSlugs() {
+        let slugs = db.species.filter { $0.category == "nudibranchs" }
+        // Sea slugs are almost never assessed by the IUCN, and many have
+        // no English common name: those show their Latin name.
+        #expect(slugs.filter { $0.description.isEmpty }.count <= 360)
+        #expect(db.findSpecies("spanish dancer").map(\.scientificName).contains("Hexabranchus sanguineus"))
+        #expect(db.findSpecies("sea bunny").first?.scientificName == "Jorunna parva")
+        #expect(db.findSpecies("sea swallow").map(\.scientificName).contains("Glaucus atlanticus"))
+        #expect(db.findSpecies("blue dragon").map(\.scientificName).contains("Pteraeolidia semperi"))
+        #expect(db.findSpecies("Chromodoris annae").first?.commonName == "Anna's chromodoris")
+        #expect(db.category(id: "nudibranchs")?.systemImage == "SpeciesNudibranch")
+    }
+
+    @Test func crabsLobstersAndShrimp() throws {
+        let crustaceans = db.species.filter { $0.category == "crustaceans" }
+        // Few crabs and shrimp are assessed by the IUCN or have an English
+        // Wikipedia article; those show no status or description.
+        #expect(crustaceans.filter { $0.description.isEmpty }.count <= 770)
+        #expect(crustaceans.filter { !$0.photos.isEmpty }.count >= 870)
+        #expect(db.findSpecies("peacock mantis").first?.scientificName == "Odontodactylus scyllarus")
+        #expect(db.findSpecies("harlequin shrimp").first?.scientificName == "Hymenocera picta")
+        #expect(db.findSpecies("coconut crab").first?.scientificName == "Birgus latro")
+        #expect(db.findSpecies("sally lightfoot").first?.scientificName == "Grapsus grapsus")
+        #expect(db.findSpecies("cleaner shrimp").count >= 4)
+        #expect(db.findSpecies("spiny lobster").count >= 10)
+        #expect(db.category(id: "crustaceans")?.systemImage == "SpeciesCrab")
+        // Catalina in December: striped shore crabs (13 confirmed reports)
+        // edge out California spiny lobsters (12); both make the list.
+        let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
+        let list = SpeciesSiteList.make(area: catalinaArea, category: "crustaceans", month: 12, database: db)
+        let names = list.entries.map(\.profile.commonName)
+        #expect(names.first == "Striped shore crab")
+        #expect(names.contains("California spiny lobster"))
+    }
+
+    @Test func seaStarsUrchinsAndCucumbers() {
+        let echinoderms = db.species.filter { $0.category == "echinoderms" }
+        #expect(echinoderms.filter { $0.description.isEmpty }.count <= 225)
+        #expect(echinoderms.filter { !$0.photos.isEmpty }.count >= 430)
+        #expect(db.findSpecies("bat star").first?.scientificName == "Patiria miniata")
+        #expect(db.findSpecies("sunflower sea star").first?.scientificName == "Pycnopodia helianthoides")
+        #expect(db.findSpecies("crown-of-thorns").count >= 4)
+        #expect(db.findSpecies("sand dollar").count >= 4)
+        #expect(db.findSpecies("Red Sea fire urchin").first?.scientificName == "Asthenosoma marisrubri")
+        #expect(db.category(id: "echinoderms")?.systemImage == "SpeciesStar")
+    }
+
+    @Test func coralsAndAnemones() {
+        let corals = db.species.filter { $0.category == "corals" }
+        #expect(corals.filter { $0.description.isEmpty }.count <= 480)
+        #expect(corals.filter { !$0.photos.isEmpty }.count >= 670)
+        #expect(db.findSpecies("elkhorn coral").first?.scientificName == "Acropora palmata")
+        #expect(db.findSpecies("staghorn coral").first?.scientificName == "Acropora cervicornis")
+        #expect(db.findSpecies("giant green anemone").first?.scientificName == "Anthopleura xanthogrammica")
+        #expect(db.findSpecies("bubble-tip anemone").first?.scientificName == "Entacmaea quadricolor")
+        #expect(db.findSpecies("brain coral").count >= 4)
+        #expect(db.category(id: "corals")?.systemImage == "SpeciesCoral")
+    }
+
+    @Test func sponges() {
+        let sponges = db.species.filter { $0.category == "sponges" }
+        #expect(sponges.filter { $0.description.isEmpty }.count <= 430)
+        #expect(sponges.filter { !$0.photos.isEmpty }.count >= 430)
+        #expect(db.findSpecies("giant barrel sponge").first?.scientificName == "Xestospongia muta")
+        #expect(db.findSpecies("yellow tube sponge").first?.scientificName == "Aplysina fistularis")
+        #expect(db.findSpecies("orange puffball").first?.scientificName == "Tethya citrina")
+        #expect(db.findSpecies("barrel sponge").count >= 3)
+        #expect(db.category(id: "sponges")?.systemImage == "SpeciesSponge")
+    }
+
+    @Test func kelpSeaweedAndSeagrass() {
+        let algae = db.species.filter { $0.category == "algae" }
+        #expect(algae.count == 748)
+        #expect(algae.filter { $0.description.isEmpty }.count <= 530)
+        #expect(algae.filter { !$0.photos.isEmpty }.count >= 470)
+        #expect(db.findSpecies("giant kelp").first?.scientificName == "Macrocystis pyrifera")
+        #expect(db.findSpecies("bull kelp").first?.scientificName == "Nereocystis luetkeana")
+        #expect(db.findSpecies("eelgrass").first?.scientificName == "Zostera marina")
+        #expect(db.findSpecies("neptune grass").first?.scientificName == "Posidonia oceanica")
+        #expect(db.findSpecies("kelp").count >= 5)
+        // A one-word search lists species that are one first: kelps before kelp crabs.
+        #expect(db.findSpecies("kelp").first?.category == "algae")
+        #expect(db.findSpecies("manatee").last?.commonName == "Manatee grass")
+        #expect(db.category(id: "algae")?.systemImage == "SpeciesKelp")
+    }
+
+    @Test func mollusks() throws {
+        let mollusks = db.species.filter { $0.category == "mollusks" }
+        #expect(mollusks.count == 2101)
+        #expect(mollusks.filter { !$0.photos.isEmpty }.count >= 1170)
+        #expect(db.findSpecies("red abalone").first?.scientificName == "Haliotis rufescens")
+        #expect(db.findSpecies("abalone").count >= 10)
+        #expect(db.findSpecies("abalone").first?.category == "mollusks")
+        #expect(db.findSpecies("tiger cowrie").first?.scientificName == "Cypraea tigris")
+        #expect(db.findSpecies("flamingo tongue").first?.scientificName == "Cyphoma gibbosum")
+        #expect(db.findSpecies("cowrie").count >= 20)
+        // Bivalves: giant clams, scallops, oysters and mussels.
+        #expect(db.findSpecies("giant clam").first?.scientificName == "Tridacna gigas")
+        #expect(db.findSpecies("scallop").count >= 10)
+        #expect(db.findSpecies("California mussel").first?.scientificName == "Mytilus californianus")
+        #expect(db.findSpecies("Freshwater pearl mussel").isEmpty)
+        // Chitons.
+        #expect(db.findSpecies("gumboot chiton").first?.scientificName == "Cryptochiton stelleri")
+        // Sea slugs keep their own group; freshwater snails are left out.
+        #expect(db.profile(named: "Spanish dancer")?.category == "nudibranchs")
+        #expect(db.findSpecies("Lymnaea stagnalis").isEmpty)
+        #expect(db.category(id: "mollusks")?.systemImage == "SpeciesShell")
+        // Catalina: abalone, snails and limpets reported there list under Mollusks.
+        let catalinaArea = try #require(db.areas.first { $0.id == "catalina-island-ca" })
+        let list = SpeciesSiteList.make(area: catalinaArea, category: "mollusks", month: 12, database: db)
+        #expect(list.entries.count == 5)
+    }
+
+    @Test func rayFinnedFish() {
+        let fish = db.species.filter { $0.category == "fish" }
+        #expect(fish.count == 2921)
+        #expect(fish.filter { $0.description.isEmpty }.count <= 530)
+        #expect(fish.filter { !$0.photos.isEmpty }.count >= 2560)
+        #expect(db.findSpecies("garibaldi").first?.scientificName == "Hypsypops rubicundus")
+        #expect(db.findSpecies("great barracuda").first?.scientificName == "Sphyraena barracuda")
+        #expect(db.findSpecies("mandarinfish").first?.scientificName == "Synchiropus splendidus")
+        // Well-known names that differ from the listed one are other names.
+        #expect(db.findSpecies("ocean sunfish").first?.scientificName == "Mola mola")
+        #expect(db.findSpecies("humphead wrasse").first?.scientificName == "Cheilinus undulatus")
+        #expect(db.findSpecies("clownfish").map(\.scientificName).contains("Amphiprion ocellaris"))
+        #expect(db.findSpecies("red sea anemonefish").first?.commonName == "Red Sea anemonefish")
+        #expect(db.findSpecies("grouper").count >= 20)
+        // Fish split into parts under GitHub's file size limit.
+        #expect(db.category(id: "fish")?.systemImage == "fish")
     }
 
     @Test func raysAtDiveSites() throws {
@@ -85,8 +321,10 @@ struct SpeciesTests {
     // MARK: Search
 
     @Test func searchFindsCommonOtherAndScientificNames() {
-        #expect(db.findSpecies("horn").first?.id == horn)
-        #expect(db.findSpecies("horn").map(\.commonName).contains("Mexican horn shark"))
+        // "Horn" alone also finds horn snails and horn corals, A to Z.
+        #expect(db.findSpecies("horn").map(\.id).contains(horn))
+        #expect(db.findSpecies("horn shark").first?.id == horn)
+        #expect(db.findSpecies("horn shark").map(\.commonName).contains("Mexican horn shark"))
         #expect(db.findSpecies("HETERODONTUS").map(\.id).contains(horn))
         #expect(db.findSpecies("tope").map(\.commonName) == ["School shark"])
         #expect(db.findSpecies("turtle", category: "turtles").count == 7)
@@ -94,13 +332,14 @@ struct SpeciesTests {
         #expect(db.findSpecies("").isEmpty)
     }
 
-    @Test func commonNameMatchesComeFirst() {
+    @Test func commonNameMatchesComeFirst() throws {
         // Common names starting "l" come before Latin-only matches
         // ("Lamna ditropis" is the salmon shark).
-        let names = db.findSpecies("l", limit: 500).map(\.commonName)
-        #expect(Array(names.prefix(3)) == ["Leatherback sea turtle", "Lemon shark", "Leopard catshark"])
-        #expect(names.contains("Salmon shark"))
-        #expect(names.firstIndex(of: "Salmon shark")! > names.firstIndex(of: "Lemon shark")!)
+        let names = db.findSpecies("l", limit: 20000).map(\.commonName)
+        #expect(Array(names.prefix(3)) == ["Labiate stromb", "Lace coral", "Lace klipfish"])
+        let salmon = try #require(names.firstIndex(of: "Salmon shark"))
+        let lemon = try #require(names.firstIndex(of: "Lemon shark"))
+        #expect(salmon > lemon)
     }
 
     @Test func profileByExactName() {
@@ -111,7 +350,8 @@ struct SpeciesTests {
 
     @Test func databaseIsTheDivePageCatalog() {
         let catalog: any SpeciesCatalog = db
-        #expect(catalog.search("green", limit: 5) == ["Green sea turtle"])
+        #expect(catalog.search("green", limit: 5).allSatisfy { $0.hasPrefix("Green") })
+        #expect(catalog.search("green", limit: 100).contains("Green sea turtle"))
     }
 
     // MARK: Areas
@@ -157,11 +397,13 @@ struct SpeciesTests {
         #expect(list.isYearRound)
         #expect(list.stepTotals[.survey] == 1)
         #expect(list.stepTotals[.yearRound] == 30)
-        #expect(list.entries.prefix(4).map(\.count) == [26, 2, 1, 1])
-        #expect(list.entries.first?.profile.id == green)
-        // The rest of the top 5 are turtles whose range covers Catalina.
+        let reported = list.entries.filter { !$0.inRangeOnly }
+        #expect(reported.map(\.count).sorted(by: >) == [26, 2, 1, 1])
+        #expect(reported.first { $0.count == 26 }?.profile.id == green)
+        // The fifth is a turtle whose range covers Catalina.
         #expect(list.entries.count == SpeciesSiteList.limit)
-        #expect(list.entries.dropFirst(4).allSatisfy { $0.inRangeOnly && $0.rangeLevel != nil && $0.likelihood != .likely })
+        #expect(list.entries.filter(\.inRangeOnly).count == 1)
+        #expect(list.entries.filter(\.inRangeOnly).allSatisfy { $0.rangeLevel != nil && $0.likelihood != .likely })
     }
 
     @Test func registrySiteUsesItsOwnReports() throws {
@@ -201,7 +443,7 @@ struct SpeciesTests {
     }
 
     @Test func emptyCategoryHasNoEntries() {
-        let list = SpeciesSiteList.make(area: area, category: "nudibranchs", month: 6, database: db)
+        let list = SpeciesSiteList.make(area: area, category: "other", month: 6, database: db)
         #expect(list.entries.isEmpty)
         #expect(list.step == .range)
     }
@@ -247,6 +489,20 @@ struct SpeciesTests {
         // unlikely on the Rarely reported edge.
         let turtles = SpeciesSiteList.make(area: area, category: "turtles", month: 12, database: db)
         #expect(turtles.entries.filter(\.inRangeOnly).allSatisfy { $0.likelihood == ($0.rangeLevel == .rare ? .unlikely : .possible) })
+    }
+
+    @Test func likelySpeciesAlwaysComeFirst() throws {
+        // Serge (2026-12-15): Likely, then Possible, then Unlikely, in every
+        // site list, whatever the report counts.
+        let sipadan = try #require(db.areas.first { $0.id == "6bb99db3-821d-56ca-b390-9c56b254f8d5" })
+        for place in [area, sipadan] {
+            for category in ["sharks", "rays", "turtles", "cephalopods"] {
+                for month in [1, 6, 12] {
+                    let order = SpeciesSiteList.make(area: place, category: category, month: month, database: db).entries.map(\.likelihood.order)
+                    #expect(order == order.sorted(), "\(place.id) \(category) \(month)")
+                }
+            }
+        }
     }
 
     @Test func pointInPolygonWithHole() {
